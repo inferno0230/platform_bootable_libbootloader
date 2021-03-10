@@ -1,0 +1,19 @@
+cc_test {
+    name: "VtsBootconfigTest",
+    defaults: [
+    ],
+    srcs: [
+        "VtsBootconfigTest.cpp",
+    ],
+    shared_libs: [
+      "libbase",
+      "libbpf_android",
+    ],
+    static_libs: [
+    ],
+    test_suites: [
+        "general-tests",
+        "vts",
+    ],
+    require_root: true,
+}
