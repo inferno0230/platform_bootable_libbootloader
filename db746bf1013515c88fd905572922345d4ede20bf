@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9949fc2b_7e0c2eff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733527
+      },
+      "writtenOn": "2022-01-10T05:43:39Z",
+      "side": 1,
+      "message": "android 12\n",
+      "revId": "db746bf1013515c88fd905572922345d4ede20bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
