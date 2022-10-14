@@ -28,5 +28,5 @@ cc_test {
         "general-tests",
         "vts",
     ],
-    require_root: true,
+    require_root: false,
 }
