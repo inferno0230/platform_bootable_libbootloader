@@ -1,0 +1,402 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051036075",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2706638?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "6ffdad5a_0936d310",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "libgbl/WORKSPACE.bazel",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "libgbl/WORKSPACE.bazel",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "    patches \u003d [\"//bazel_patches:0001-rules_rust-support-uefi-system.patch\"],\n    sha256 \u003d \"9d04e658878d23f4b00163a72da3db03ddb451273eb347df7d7c50838d698f49\",\n    urls \u003d [\"https://github.com/bazelbuild/rules_rust/releases/download/0.26.0/rules_rust-v0.26.0.tar.gz\"],\n"
+            },
+            {
+              "path": "libgbl/WORKSPACE.bazel",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "    name \u003d \"rust_uefi\",\n    edition \u003d \"2021\",\n    exec_triple \u003d \"x86_64-unknown-linux-gnu\",\n    extra_target_triples \u003d {\n        \"x86_64-unknown-uefi\": [\n            \"@gbl//toolchain:uefi\",\n            \"@platforms//cpu:x86_64\",\n        ],\n        \"aarch64-unknown-uefi\": [\n            \"@gbl//toolchain:uefi\",\n            \"@platforms//cpu:aarch64\",\n        ],\n    },\n    versions \u003d [\"1.71.0\"],\n)\n"
+            },
+            {
+              "path": "libgbl/WORKSPACE.bazel",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "register_toolchains(\"//toolchain:all\")\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "4bb41064_04d82611",
+        "filename": "libgbl/WORKSPACE.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-14T20:37:35Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier libgbl/WORKSPACE.bazel` to format the file, or apply the suggested fix.",
+      "revId": "099f7748f1a362b66dc602376e6c19b2b3c3fef2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051036075",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2706638?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "a37c22f1_5e6b6137",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "libgbl/toolchain/BUILD",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "    constraint_setting \u003d \"@platforms//os:os\",\n"
+            },
+            {
+              "path": "libgbl/toolchain/BUILD",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "    ],\n"
+            },
+            {
+              "path": "libgbl/toolchain/BUILD",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "    ],\n"
+            },
+            {
+              "path": "libgbl/toolchain/BUILD",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "        \"x86_64\": \":x86_64_uefi_clang_cc_toolchain\",\n"
+            },
+            {
+              "path": "libgbl/toolchain/BUILD",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "cc_flags_common \u003d [\"-ffreestanding\"]\n"
+            },
+            {
+              "path": "libgbl/toolchain/BUILD",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "gbl_clang_cc_toolchain(\n"
+            },
+            {
+              "path": "libgbl/toolchain/BUILD",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "    cc_flags \u003d cc_flags_common,\n    ld_flags \u003d ld_flags_common,\n"
+            },
+            {
+              "path": "libgbl/toolchain/BUILD",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "libgbl/toolchain/BUILD",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "    exec_compatible_with \u003d [\"@platforms//os:linux\"],\n"
+            },
+            {
+              "path": "libgbl/toolchain/BUILD",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "gbl_clang_cc_toolchain(\n"
+            },
+            {
+              "path": "libgbl/toolchain/BUILD",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "    cc_flags \u003d cc_flags_common,\n    ld_flags \u003d ld_flags_common,\n"
+            },
+            {
+              "path": "libgbl/toolchain/BUILD",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "libgbl/toolchain/BUILD",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "    exec_compatible_with \u003d [\"@platforms//os:linux\"],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "a82d2815_507842b0",
+        "filename": "libgbl/toolchain/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-14T20:37:35Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier libgbl/toolchain/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "099f7748f1a362b66dc602376e6c19b2b3c3fef2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051036075",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2706638?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "d0c46c81_b09925f9",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "libgbl/toolchain/gbl_clang_cc_toolchain.bzl",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "load(\"@gbl_llvm_toolchain_info//:info.bzl\", \"gbl_llvm_builtin_include\", \"gbl_llvm_tool_path\")\n"
+            },
+            {
+              "path": "libgbl/toolchain/gbl_clang_cc_toolchain.bzl",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "    \"\"\"Convert a list of compile/link flags to a flag_set type.\"\"\"\n    return flag_set(\n        flag_groups \u003d [\n            flag_group(\n                flags \u003d flags,\n            ),\n        ],\n    )\n"
+            },
+            {
+              "path": "libgbl/toolchain/gbl_clang_cc_toolchain.bzl",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "        cxx_builtin_include_directories \u003d [gbl_llvm_builtin_include()],\n"
+            },
+            {
+              "path": "libgbl/toolchain/gbl_clang_cc_toolchain.bzl",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "                action_name \u003d ACTION_NAMES.cpp_compile,\n"
+            },
+            {
+              "path": "libgbl/toolchain/gbl_clang_cc_toolchain.bzl",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "def gbl_clang_cc_toolchain(\n        name,\n        target_cpu,\n        target_system_triple,\n        cc_flags,\n        ld_flags):\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "d32c84e1_0edfd633",
+        "filename": "libgbl/toolchain/gbl_clang_cc_toolchain.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-14T20:37:35Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier libgbl/toolchain/gbl_clang_cc_toolchain.bzl` to format the file, or apply the suggested fix.",
+      "revId": "099f7748f1a362b66dc602376e6c19b2b3c3fef2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051036075",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2706638?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "c1042974_f26090d7",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "libgbl/toolchain/gbl_workspace_util.bzl",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "libgbl/toolchain/gbl_workspace_util.bzl",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "libgbl/toolchain/gbl_workspace_util.bzl",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "libgbl/toolchain/gbl_workspace_util.bzl",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "libgbl/toolchain/gbl_workspace_util.bzl",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "libgbl/toolchain/gbl_workspace_util.bzl",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "libgbl/toolchain/gbl_workspace_util.bzl",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "    environ \u003d [\"GBL_LLVM_BIN_DIR\"],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "4bc4d669_ea740007",
+        "filename": "libgbl/toolchain/gbl_workspace_util.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-14T20:37:35Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier libgbl/toolchain/gbl_workspace_util.bzl` to format the file, or apply the suggested fix.",
+      "revId": "099f7748f1a362b66dc602376e6c19b2b3c3fef2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
