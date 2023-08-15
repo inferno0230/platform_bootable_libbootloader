@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4991ea9c_720c9652",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-15T17:35:53Z",
+      "side": 1,
+      "message": "This is great, thanks Yecheng! Just a few suggestions/nits, and then let\u0027s have Ram take a look and see if this seems OK to him for now or if he thinks we really do need to integrate it more into the Android build to start.",
+      "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7674aad9_577f3375",
+        "filename": "libgbl/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-15T17:35:53Z",
+      "side": 1,
+      "message": "nit: I think you might need a blank newline before and after the triple-tick code blocks for full markdown compliance (e.g. it might help Gerrit\u0027s syntax highlighting correctly identify these blocks).",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a32b0cd_0aff6230",
+        "filename": "libgbl/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-15T17:35:53Z",
+      "side": 1,
+      "message": "Does Android come with a prebuilt `clang` we can use instead, or does the Android prebuilt not have support for PE/COFF?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 71
+      },
+      "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "332937f3_899b4884",
+        "filename": "libgbl/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-15T17:35:53Z",
+      "side": 1,
+      "message": "Eventually we will probably want to either replace or supplement these with instructions using cuttlefish instead (e.g. maybe based on https://source.android.com/docs/setup/create/cuttlefish-bootloader-dev) but this is fine to start. Maybe add a TODO comment here just as an indicator that we\u0027re heading in this direction?",
+      "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60834348_66ea2d07",
+        "filename": "libgbl/WORKSPACE.bazel",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-15T17:35:53Z",
+      "side": 1,
+      "message": "This comment is super helpful, if possible I think it might be useful to add a few more comments in the other Bazel files (or the readme) indicating why we need them and/or what it would take to \"upstream\" support into the actual Android build.\n\nAs a reader who\u0027s new to Bazel I just see a bunch of definitions that I don\u0027t really understand why we need, and it\u0027s unclear to me if we\u0027re doing something super wacky to require all these custom steps, or if this is mostly boilerplate and there are just a few tweaks that we could upstream to get rid of them.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 61
+      },
+      "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8884536c_05cad0a8",
+        "filename": "libgbl/bazel_patches/BUILD",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-15T17:35:53Z",
+      "side": 1,
+      "message": "Is this empty file needed?",
+      "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a7f3f8_9f5d4fad",
+        "filename": "libgbl/libgbl/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-15T17:35:53Z",
+      "side": 1,
+      "message": "nit: would it be possible to leave the main `libgbl` in the top-level dir and just tuck all the EFI build stuff under an `efi` subdir? The repeated `libgbl/libgbl` is just slightly annoying :)\n\nAlternatively maybe we could rename the parent dir just `gbl` and then underneath it have `libgbl` for the library and `efi` for the EFI target?",
+      "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
