@@ -43,6 +43,43 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2710377?revision\u003d2",
       "fixSuggestions": [
         {
+          "fixId": "ae163f9e_87294624",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/WORKSPACE.bazel",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "    remote \u003d \"https://android.googlesource.com/platform/external/elfutils\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "db3da750_68c2e2f1",
+        "filename": "gbl/WORKSPACE.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-15T19:03:06Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/WORKSPACE.bazel` to format the file, or apply the suggested fix.",
+      "revId": "0bc0599afcade18e6996e5a4e708c23c32c8841a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051130041",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2710377?revision\u003d2",
+      "fixSuggestions": [
+        {
           "fixId": "e14c77d3_12d076ab",
           "description": "Buildifier Suggestion",
           "replacements": [
@@ -80,6 +117,43 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2710377?revision\u003d2",
       "fixSuggestions": [
         {
+          "fixId": "b4303305_1202a30a",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "libgbl/elf/BUILD",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "    srcs \u003d [\"relocation.cpp\"],\n    includes \u003d [\"@elfutils//:all\"],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "43ef1ee8_dd155a46",
+        "filename": "libgbl/elf/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-15T19:03:06Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier libgbl/elf/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "0bc0599afcade18e6996e5a4e708c23c32c8841a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051130041",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2710377?revision\u003d2",
+      "fixSuggestions": [
+        {
           "fixId": "ccb42149_e1d68b42",
           "description": "Buildifier Suggestion",
           "replacements": [
@@ -106,6 +180,43 @@
         "id": 1757831
       },
       "writtenOn": "2023-08-15T19:02:53Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier libgbl/elf/elfutils.BUILD` to format the file, or apply the suggested fix.",
+      "revId": "0bc0599afcade18e6996e5a4e708c23c32c8841a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051130041",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2710377?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "761adf65_6f2c577d",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "libgbl/elf/elfutils.BUILD",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ab2334e2_4fbc9695",
+        "filename": "libgbl/elf/elfutils.BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-15T19:03:06Z",
       "side": 1,
       "message": "File is not formatted. Run `buildifier libgbl/elf/elfutils.BUILD` to format the file, or apply the suggested fix.",
       "revId": "0bc0599afcade18e6996e5a4e708c23c32c8841a",
