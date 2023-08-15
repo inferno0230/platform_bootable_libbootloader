@@ -75,3 +75,10 @@ gbl_llvm_toolchain_info_repo(name = "gbl_llvm_toolchain_info")
 
 # Register all the clang toolchains defined for gbl.
 register_toolchains("//toolchain:all")
+
+# The repo contains ELF definitions needed for our elf library.
+git_repository(
+    name = "elfutils",
+    commit = "c960c2539c11a01346c58f8bafde978fc413d19f",
+    remote = "https://android.googlesource.com/platform/external/elfutils",    
+)
