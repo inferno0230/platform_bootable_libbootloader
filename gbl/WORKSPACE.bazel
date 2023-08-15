@@ -67,6 +67,15 @@ rust_repository_set(
     versions = ["1.71.0"],
 )
 
+rust_repository_set(
+    name = "rust_elf_riscv64",
+    edition = "2021",
+    exec_triple = "x86_64-unknown-linux-gnu",
+    extra_target_triples = ["riscv64gc-unknown-linux-gnu"],
+    target_settings = ["@gbl//toolchain:gbl_rust_elf_riscv64"],
+    versions = ["1.71.0"],
+)
+
 load("//toolchain:gbl_workspace_util.bzl", "gbl_llvm_toolchain_info_repo")
 
 # Set up a repo to export llvm tool path and builtin include directory needed
@@ -75,3 +84,23 @@ gbl_llvm_toolchain_info_repo(name = "gbl_llvm_toolchain_info")
 
 # Register all the clang toolchains defined for gbl.
 register_toolchains("//toolchain:all")
+
+# The repo contains ELF definitions needed for our elf library.
+git_repository(
+    name = "elfutils",
+    build_file_content = """
+cc_library(
+    name = "elf_type_header",
+    hdrs = ["libelf/elf.h"],
+    visibility = ["//visibility:public"],
+)
+""",
+    commit = "c960c2539c11a01346c58f8bafde978fc413d19f",
+    remote = "https://android.googlesource.com/platform/external/elfutils",
+)
+
+git_repository(
+    name = "googletest",
+    commit = "817e9f6edc2fc8301b92403962478d2df0024924",
+    remote = "https://android.googlesource.com/platform/external/googletest",
+)
