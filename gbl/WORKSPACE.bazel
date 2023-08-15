@@ -59,6 +59,15 @@ rust_repository_set(
 )
 
 rust_repository_set(
+    name = "rust_uefi_x86_32",
+    edition = "2021",
+    exec_triple = "x86_64-unknown-linux-gnu",
+    extra_target_triples = ["i686-unknown-uefi"],
+    target_settings = ["@gbl//toolchain:gbl_rust_uefi_x86_32"],
+    versions = ["1.71.0"],
+)
+
+rust_repository_set(
     name = "rust_uefi_aarch64",
     edition = "2021",
     exec_triple = "x86_64-unknown-linux-gnu",
@@ -68,11 +77,11 @@ rust_repository_set(
 )
 
 rust_repository_set(
-    name = "rust_uefi_x86_32",
+    name = "rust_elf_riscv64",
     edition = "2021",
     exec_triple = "x86_64-unknown-linux-gnu",
-    extra_target_triples = ["i686-unknown-uefi"],
-    target_settings = ["@gbl//toolchain:gbl_rust_uefi_x86_32"],
+    extra_target_triples = ["riscv64gc-unknown-linux-gnu"],
+    target_settings = ["@gbl//toolchain:gbl_rust_elf_riscv64"],
     versions = ["1.71.0"],
 )
 
@@ -104,4 +113,11 @@ git_repository(
     name = "googletest",
     commit = "817e9f6edc2fc8301b92403962478d2df0024924",
     remote = "https://android.googlesource.com/platform/external/googletest",
+)
+
+# Upstream UEFI Rust library.
+git_repository(
+    name = "uefi-rs-git",
+    commit = "708343be383297a64c2de9205a05c4b131abaee1",
+    remote = "https://github.com/rust-osdev/uefi-rs.git",
 )
