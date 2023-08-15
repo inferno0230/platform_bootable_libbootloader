@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93aac3df_2d5dedc4",
+        "filename": "libgbl/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-15T19:03:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7674aad9_577f3375",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a32b0cd_0aff6230",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-15T17:35:53Z",
       "side": 1,
       "message": "Does Android come with a prebuilt `clang` we can use instead, or does the Android prebuilt not have support for PE/COFF?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 71
+      },
+      "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd6d1f2_3fe98696",
+        "filename": "libgbl/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-15T19:03:40Z",
+      "side": 1,
+      "message": "Yes, android has a clang prebuilt repo upstream. Once we switch to `repo init` to checkout these projects, we can point bazel to the prebuilt instead. Added a TODO about this.",
+      "parentUuid": "7a32b0cd_0aff6230",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "947870c1_4c3e04f8",
+        "filename": "libgbl/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-15T19:03:40Z",
+      "side": 1,
+      "message": "Done. Added a TODO for integrating the EFI image into cuttlefish workflow as the long term plan.",
+      "parentUuid": "332937f3_899b4884",
+      "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60834348_66ea2d07",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-08-15T17:35:53Z",
       "side": 1,
       "message": "This comment is super helpful, if possible I think it might be useful to add a few more comments in the other Bazel files (or the readme) indicating why we need them and/or what it would take to \"upstream\" support into the actual Android build.\n\nAs a reader who\u0027s new to Bazel I just see a bunch of definitions that I don\u0027t really understand why we need, and it\u0027s unclear to me if we\u0027re doing something super wacky to require all these custom steps, or if this is mostly boilerplate and there are just a few tweaks that we could upstream to get rid of them.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 61
+      },
+      "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6571ae66_3e45b4ef",
+        "filename": "libgbl/WORKSPACE.bazel",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-15T19:03:40Z",
+      "side": 1,
+      "message": "Done. Added a few more comment: In gbl/toolchain/BUILD, explains the purpose of the new constraint settings, platform settings and the cc toolchains declaration. In gbl/README.md explains next step for resolving LLVM toolchains from prebuilts.",
+      "parentUuid": "60834348_66ea2d07",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -121,6 +211,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4397951_492bcd9a",
+        "filename": "libgbl/bazel_patches/BUILD",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-15T19:03:40Z",
+      "side": 1,
+      "message": "Yeah. Bazel requires a BUILD file to recognize it\u0027s a package and therefore the patch file can be referenced in bazel. Added a comment in the file explaning this.",
+      "parentUuid": "8884536c_05cad0a8",
+      "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2a7f3f8_9f5d4fad",
@@ -134,6 +242,24 @@
       "writtenOn": "2023-08-15T17:35:53Z",
       "side": 1,
       "message": "nit: would it be possible to leave the main `libgbl` in the top-level dir and just tuck all the EFI build stuff under an `efi` subdir? The repeated `libgbl/libgbl` is just slightly annoying :)\n\nAlternatively maybe we could rename the parent dir just `gbl` and then underneath it have `libgbl` for the library and `efi` for the EFI target?",
+      "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe02e7c_9c75dfdc",
+        "filename": "libgbl/libgbl/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-15T19:03:40Z",
+      "side": 1,
+      "message": "Done. Renamed to top level dir to `gbl`. Let\u0027s put libgbl underneath it so it can be built by bazel too.",
+      "parentUuid": "a2a7f3f8_9f5d4fad",
       "revId": "fdffca104cff648d1bf2b5087039298de1bf345b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
