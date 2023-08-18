@@ -1,0 +1,65 @@
+// Copyright 2023, The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+rust_library {
+    name: "libzbi",
+    crate_name: "zbi",
+    edition: "2021",
+    host_supported: true,
+    srcs: ["src/lib.rs"],
+    rustlibs: ["libbitflags","libzerocopy"],
+}
+
+rust_library_rlib {
+    name: "libzbi_nostd",
+    crate_name: "zbi",
+    edition: "2021",
+    no_stdlibs: true,
+    prefer_rlib: true,
+    srcs: ["src/lib.rs"],
+    features: [],
+    rustlibs: ["libbitflags","libzerocopy_nostd"],
+}
+
+// libzbi unit tests.
+//
+// Rust unit tests always use std, so this module performs our main logic
+// unit testing but cannot test a full [no_std] compilation.
+rust_test {
+   name: "libzbi_test",
+   srcs: [ "src/lib.rs" ],
+   // Also build the module which can test [no_std] compilation.
+   rustlibs: ["libbitflags","libzerocopy","libhex"],
+   // required: [ "libzbi_test_nostd" ],
+}
+
+// TODO fix nostd build
+// Test building with libzbi in a [no_std] environment.
+//
+// This is a compile-only test to ensure [no_std] works and demonstrate
+// which Rust hooks are required to implement. This code will not be exeuted,
+// so actual logic unittests go in libzbi_test instead.
+// rust_binary {
+//   name: "libzbi_test_nostd",
+//   no_stdlibs: true,
+//   prefer_rlib: true,
+//   srcs: [ "tests/nostd.rs" ],
+//   rustlibs: [ "libzbi_nostd" ],
+//   // panic=abort to satisfy the eh_personality compile requirement.
+//   flags: [ "-C", "panic=abort" ],
+// }
