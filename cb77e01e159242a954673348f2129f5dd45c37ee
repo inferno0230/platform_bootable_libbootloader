@@ -73,6 +73,73 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2710377?revision\u003d4",
       "fixSuggestions": [
         {
+          "fixId": "9e9594af_11d05a20",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/efi/arch/riscv64/BUILD",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/efi/arch/riscv64/BUILD",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "        \"riscv64_efi_header.S\",\n"
+            },
+            {
+              "path": "gbl/efi/arch/riscv64/BUILD",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "    ],\n"
+            },
+            {
+              "path": "gbl/efi/arch/riscv64/BUILD",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "    deps \u003d [\"@gbl//elf:relocation\"],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f10f63f9_8f2dd74d",
+        "filename": "gbl/efi/arch/riscv64/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-18T16:47:00Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/efi/arch/riscv64/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "cb77e01e159242a954673348f2129f5dd45c37ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051449276",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2710377?revision\u003d4",
+      "fixSuggestions": [
+        {
           "fixId": "4e181cd6_99b06ff1",
           "description": "Buildifier Suggestion",
           "replacements": [
@@ -119,6 +186,63 @@
         "id": 1757831
       },
       "writtenOn": "2023-08-18T16:46:36Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/elf/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "cb77e01e159242a954673348f2129f5dd45c37ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051449276",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2710377?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "557df388_2bf4a368",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/elf/BUILD",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "    srcs \u003d [\"elf_static_relocation_checker.cpp\"],\n    copts \u003d [\"-std\u003dc++17\"],\n"
+            },
+            {
+              "path": "gbl/elf/BUILD",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "        \"@elfutils//:elf_type_header\",\n"
+            },
+            {
+              "path": "gbl/elf/BUILD",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "47344c7b_48fa0203",
+        "filename": "gbl/elf/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-18T16:47:00Z",
       "side": 1,
       "message": "File is not formatted. Run `buildifier gbl/elf/BUILD` to format the file, or apply the suggested fix.",
       "revId": "cb77e01e159242a954673348f2129f5dd45c37ee",
