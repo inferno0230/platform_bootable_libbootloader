@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d49226c_4dbafbdb",
+        "filename": "gbl/libelf/elf_static_relocation_checker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-21T21:38:02Z",
+      "side": 1,
+      "message": "nit: should these be `uint8_t` to better represent arbitrary byte data?",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc64706e_02a77082",
+        "filename": "gbl/libelf/elf_static_relocation_checker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-21T21:38:02Z",
+      "side": 1,
+      "message": "optional: maybe something like `dynamic_section_offset` might be a little more descriptive.",
+      "range": {
+        "startLine": 73,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 41
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe0eed83_5953113b",
+        "filename": "gbl/libelf/elf_static_relocation_checker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-21T21:38:02Z",
+      "side": 1,
+      "message": "nit: section start? \"program start\" sounds like the main entry point (or is that what we are finding?)",
+      "range": {
+        "startLine": 82,
+        "startChar": 52,
+        "endLine": 82,
+        "endChar": 59
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4f5086_40f977a7",
+        "filename": "gbl/libelf/public/elf/relocation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-21T21:38:02Z",
+      "side": 1,
+      "message": "Are there any alignment requirements here that we should call out? Or maybe it\u0027s not generally possible to control this alignment given that whatever loaded this program didn\u0027t know that it was secretly an ELF? But it would be a bummer to have to manually work around potential unaligned access in all this code.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574cb704_4ebb68ac",
+        "filename": "gbl/libelf/relocation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-21T21:38:02Z",
+      "side": 1,
+      "message": "Would it be possible eventually to implement the relocation logic in `[no_std]` Rust as well, or does this require raw C?\n\nI imagine since we\u0027re basically mucking around with pointers in arbitrary program memory it could be that it\u0027s just not really feasible in Rust, but it would be nice if possible.",
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77573ffc_410950a7",
+        "filename": "gbl/libelf/relocation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-21T21:38:02Z",
+      "side": 1,
+      "message": "I think it would probably be worth adding some documentation here re: the current running environment - what kinds of things are not allowed before relocation? No globals/static variables? No heap allocation I assume? Are we always able to define and call helper functions e.g. regular functions never get relocated?",
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3003d010_c1948a8d",
+        "filename": "gbl/libelf/relocation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-21T21:38:02Z",
+      "side": 1,
+      "message": "nit: can these params be `const\u0026` or does that mess up the template type deduction?",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b17a094_12eb55df",
+        "filename": "gbl/libelf/relocation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-21T21:38:02Z",
+      "side": 1,
+      "message": "optional nit: can help readability to put `\u0027` digit separators, e.g. here it could be `0xffff\u0027ffff`",
+      "range": {
+        "startLine": 68,
+        "startChar": 41,
+        "endLine": 68,
+        "endChar": 51
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b80ce3c_28b6363f",
+        "filename": "gbl/libelf/relocation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-21T21:38:02Z",
+      "side": 1,
+      "message": "Should we check for overflow here?\n\nI guess it may not be necessary since we\u0027re checking our own executable, so e.g. if someone was able to tamper with this information then they could have just as easily overwritten this code itself so there\u0027s no point checking for malicious input? (Assuming any validation in the previous stage is performed over the entire image)",
+      "range": {
+        "startLine": 70,
+        "startChar": 49,
+        "endLine": 70,
+        "endChar": 78
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb05603_22a081cf",
+        "filename": "gbl/libelf/relocation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-21T21:38:02Z",
+      "side": 1,
+      "message": "Would it be possible to do allow-list checking instead e.g. look at all the dynamic sections and make sure we properly understand all of them? That way if we accidentally build something that introduces an unsupported section type we will know right away.\n\nOr optionally maybe instead of doing an O(N) lookup on `dynamic_section` each time we need an entry we can pre-parse and fail out if we don\u0027t know a type? e.g. something like:\n\n```\nstruct DynamicEntries {\n  Elf64_Dyn* rel;\n  Elf64_Dyn* rela;\n  Elf64_Dyn* symtab;\n};\n\nbool InitializeDynamicEntries(uintptr_t dynamic_section, DynamicEntries* entries) {\n  ...\n}\n```",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 76
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
