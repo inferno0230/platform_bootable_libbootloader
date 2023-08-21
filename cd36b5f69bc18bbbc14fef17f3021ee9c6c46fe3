@@ -46,6 +46,53 @@
       "message": "File is not formatted. Run `buildifier gbl/libelf/BUILD` to format the file, or apply the suggested fix.",
       "revId": "cd36b5f69bc18bbbc14fef17f3021ee9c6c46fe3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051632422",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2710377?revision\u003d10",
+      "fixSuggestions": [
+        {
+          "fixId": "e838204a_188018d7",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/libelf/BUILD",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "    target_compatible_with \u003d [\n        \"@platforms//os:linux\",\n    ],\n"
+            },
+            {
+              "path": "gbl/libelf/BUILD",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "9351d5b9_3193d90e",
+        "filename": "gbl/libelf/BUILD",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-21T23:18:57Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/libelf/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "cd36b5f69bc18bbbc14fef17f3021ee9c6c46fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
