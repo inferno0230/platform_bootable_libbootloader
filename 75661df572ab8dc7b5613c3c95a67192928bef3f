@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0017bc_8ca475bc",
+        "filename": "gbl/libelf/elf_static_relocation_checker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-21T23:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d49226c_4dbafbdb",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc64706e_02a77082",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-21T21:38:02Z",
       "side": 1,
       "message": "optional: maybe something like `dynamic_section_offset` might be a little more descriptive.",
+      "range": {
+        "startLine": 73,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 41
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff28a776_d5c51416",
+        "filename": "gbl/libelf/elf_static_relocation_checker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-21T23:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc64706e_02a77082",
       "range": {
         "startLine": 73,
         "startChar": 26,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8679fc8c_88096f9f",
+        "filename": "gbl/libelf/elf_static_relocation_checker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-21T23:22:19Z",
+      "side": 1,
+      "message": "Done. Clarify that it\u0027s relative to file start.",
+      "parentUuid": "fe0eed83_5953113b",
+      "range": {
+        "startLine": 82,
+        "startChar": 52,
+        "endLine": 82,
+        "endChar": 59
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f4f5086_40f977a7",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-08-21T21:38:02Z",
       "side": 1,
       "message": "Are there any alignment requirements here that we should call out? Or maybe it\u0027s not generally possible to control this alignment given that whatever loaded this program didn\u0027t know that it was secretly an ELF? But it would be a bummer to have to manually work around potential unaligned access in all this code.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d82c6ad_dd1ceb9a",
+        "filename": "gbl/libelf/public/elf/relocation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-21T23:22:19Z",
+      "side": 1,
+      "message": "Yeah I think for 64 bit ELF application, it won\u0027t work if it\u0027s not loaded such that sections are aligned to at least a 8-byte boundary. Usually, linker script file will explicitly make all sections aligned. We should be able to safely assume proper assumption. I added additional comment about this.",
+      "parentUuid": "4f4f5086_40f977a7",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -110,6 +206,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6fbd4a0_f407e584",
+        "filename": "gbl/libelf/relocation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-21T23:22:19Z",
+      "side": 1,
+      "message": "I feel rust is not very clean at low level structure and pointer manipulation without using additional library. But using them makes dependency difficult to manage. But it might be possible. Added a comment for further investigation.",
+      "parentUuid": "574cb704_4ebb68ac",
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77573ffc_410950a7",
@@ -127,6 +241,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "430eab76_60b5244d",
+        "filename": "gbl/libelf/relocation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-21T23:22:19Z",
+      "side": 1,
+      "message": "Done. Added comment about requirement.",
+      "parentUuid": "77573ffc_410950a7",
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3003d010_c1948a8d",
@@ -140,6 +272,30 @@
       "writtenOn": "2023-08-21T21:38:02Z",
       "side": 1,
       "message": "nit: can these params be `const\u0026` or does that mess up the template type deduction?",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbb508f_4352ce17",
+        "filename": "gbl/libelf/relocation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-21T23:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3003d010_c1948a8d",
       "range": {
         "startLine": 49,
         "startChar": 27,
@@ -173,6 +329,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "018ef906_6283b849",
+        "filename": "gbl/libelf/relocation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-21T23:22:19Z",
+      "side": 1,
+      "message": "Hmm the compiler doesn\u0027t seem to like it\n\n```\nwarning: missing terminating \u0027 character\n   69 |     uint64_t reloc_type \u003d entry.r_info \u0026 0xfff\u0027fffff;\n\n```",
+      "parentUuid": "5b17a094_12eb55df",
+      "range": {
+        "startLine": 68,
+        "startChar": 41,
+        "endLine": 68,
+        "endChar": 51
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b80ce3c_28b6363f",
@@ -196,6 +376,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0c78c5_6f02655c",
+        "filename": "gbl/libelf/relocation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-21T23:22:19Z",
+      "side": 1,
+      "message": "Suppose the EFI is bundled with vendor firmware, we can assume it\u0027s verified with vendor firmware. It might be possible to add additional symbol at the end in linker script file to tell the program how big it is. I\u0027ll take a look when integrating this into RISCV",
+      "parentUuid": "1b80ce3c_28b6363f",
+      "range": {
+        "startLine": 70,
+        "startChar": 49,
+        "endLine": 70,
+        "endChar": 78
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb05603_22a081cf",
@@ -209,6 +413,30 @@
       "writtenOn": "2023-08-21T21:38:02Z",
       "side": 1,
       "message": "Would it be possible to do allow-list checking instead e.g. look at all the dynamic sections and make sure we properly understand all of them? That way if we accidentally build something that introduces an unsupported section type we will know right away.\n\nOr optionally maybe instead of doing an O(N) lookup on `dynamic_section` each time we need an entry we can pre-parse and fail out if we don\u0027t know a type? e.g. something like:\n\n```\nstruct DynamicEntries {\n  Elf64_Dyn* rel;\n  Elf64_Dyn* rela;\n  Elf64_Dyn* symtab;\n};\n\nbool InitializeDynamicEntries(uintptr_t dynamic_section, DynamicEntries* entries) {\n  ...\n}\n```",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 76
+      },
+      "revId": "75661df572ab8dc7b5613c3c95a67192928bef3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2219b8_173b7231",
+        "filename": "gbl/libelf/relocation.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-21T23:22:19Z",
+      "side": 1,
+      "message": "Done. Added more tests for different cases.",
+      "parentUuid": "cfb05603_22a081cf",
       "range": {
         "startLine": 146,
         "startChar": 0,
