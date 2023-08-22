@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051742518",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2710377?revision\u003d17",
+      "fixSuggestions": [
+        {
+          "fixId": "bdb36e17_360152eb",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/efi/arch/riscv64/BUILD",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "        \"deps.cpp\",\n"
+            },
+            {
+              "path": "gbl/efi/arch/riscv64/BUILD",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "481cb7b0_bddfed79",
+        "filename": "gbl/efi/arch/riscv64/BUILD",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-22T22:15:46Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/efi/arch/riscv64/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "c4480410130f2c23a721ec604aa478053f9043d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
