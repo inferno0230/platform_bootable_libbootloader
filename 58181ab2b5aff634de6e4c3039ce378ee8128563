@@ -16,6 +16,24 @@
       "message": "nit: I would separate these into separate comment blocks just to help any programs that might be trying to auto-detect license information.",
       "revId": "58181ab2b5aff634de6e4c3039ce378ee8128563",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2ec317_7bbf0740",
+        "filename": "gbl/libelf/relocation.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-22T03:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac8c5a39_f1d90515",
+      "revId": "58181ab2b5aff634de6e4c3039ce378ee8128563",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
