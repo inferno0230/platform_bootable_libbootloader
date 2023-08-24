@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a74b60f_0905d4c2",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 19
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-24T21:30:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb7dafbc_74a5e3a9",
+      "range": {
+        "startLine": 47,
+        "startChar": 65,
+        "endLine": 47,
+        "endChar": 68
+      },
+      "revId": "a602d77f8a0a53de6894d43410bd34759b766042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d46de6f2_40de7701",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-24T20:21:19Z",
       "side": 1,
       "message": "Is this somehow also related to the PE/COFF incompatibility issue, or is this something else? Seems odd that the toolchain doesn\u0027t provide these for R-V but does for the others.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "a602d77f8a0a53de6894d43410bd34759b766042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9341a4c_914b9319",
+        "filename": "gbl/efi/arch/riscv64/deps.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-24T21:30:57Z",
+      "side": 1,
+      "message": "UEFI is basically a bare metal environment. We need to bring in our own standard C/C++ library. We don\u0027t use them explicitly so far but turns out the R-V ELF compiler sometimes can emit code that calls memcmp/memcpy, most likely for string copying and passing as function argument. Haven\u0027t looked deeply into what was going on. UEFI toolchains so far don\u0027t do this in our use cases.",
+      "parentUuid": "d46de6f2_40de7701",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "788a0798_8f15af0f",
+        "filename": "gbl/efi/arch/riscv64/deps.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-24T21:30:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a76c029_1b4efaf9",
+      "revId": "a602d77f8a0a53de6894d43410bd34759b766042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a48b1c7_f7d2083e",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-08-24T20:21:19Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "a602d77f8a0a53de6894d43410bd34759b766042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ad7f71_4b4e4bb6",
+        "filename": "gbl/efi/arch/riscv64/riscv64_efi.lds",
+        "patchSetId": 19
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-24T21:30:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a48b1c7_f7d2083e",
       "range": {
         "startLine": 34,
         "startChar": 5,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "addbbe9f_49a7b978",
+        "filename": "gbl/efi/arch/riscv64/riscv64_efi_header.S",
+        "patchSetId": 19
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-24T21:30:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "608946eb_88cd3a3c",
+      "range": {
+        "startLine": 149,
+        "startChar": 42,
+        "endLine": 149,
+        "endChar": 50
+      },
+      "revId": "a602d77f8a0a53de6894d43410bd34759b766042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2faeaa4_efb3b2cd",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-08-24T20:21:19Z",
       "side": 1,
       "message": "Is unsafe necessary here just to return a pointer?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "a602d77f8a0a53de6894d43410bd34759b766042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe8826f_a011b845",
+        "filename": "gbl/efi/src/riscv64.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-24T21:30:57Z",
+      "side": 1,
+      "message": "It\u0027s probably because it\u0027s an extern static pointer. Rust worries about data races\n```\nerror[E0133]: use of extern static is unsafe and requires unsafe function or block\n  --\u003e efi/src/riscv64.rs:37:5\n   |\n37 |     dos_header\n   |     ^^^^^^^^^^ use of extern static\n   |\n   \u003d note: extern statics are not controlled by the Rust type system: invalid data, aliasing violations or data races will cause undefined behavior\n\n```",
+      "parentUuid": "f2faeaa4_efb3b2cd",
       "range": {
         "startLine": 36,
         "startChar": 4,
