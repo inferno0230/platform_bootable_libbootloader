@@ -40,7 +40,15 @@ load(
 
 rules_rust_dependencies()
 
-rust_register_toolchains()
+rust_register_toolchains(
+    edition = "2021",
+    # This has to be the same as other cross-compile Rust toolchains defined below. Otherwise
+    # it might run into dylib metadata version mismatch issue. Specifically, proc-macro crates
+    # are compiled using host rust toolchain. The resulting dylib are then added as input when
+    # cross-compiling for target architecture. If version doesn't match, rustc compalins about
+    # invalid metadata version.
+    versions = ["1.71.0"],
+)
 
 # We need "x86_64-unknown-uefi", "aarch64-unknown-uefi" variants of rust toolchain.
 # Fetch directly from upstream rust distribution.
@@ -114,3 +122,23 @@ git_repository(
     commit = "817e9f6edc2fc8301b92403962478d2df0024924",
     remote = "https://android.googlesource.com/platform/external/googletest",
 )
+
+load("@rules_rust//crate_universe:repositories.bzl", "crate_universe_dependencies")
+
+crate_universe_dependencies(bootstrap = True)
+
+load("//rust_crates:gbl_rust_crates.bzl", "gbl_remote_rust_crate")
+
+gbl_remote_rust_crate(
+    name = "zerocopy",
+    urls = [
+        # This is equivalent to a git_repository() with:
+        #   commit = "af0663b274a233cd4b16275533df71e5f4a9a06b",
+        #   remote = "https://android.googlesource.com/platform/external/rust/crates/zerocopy",
+        "https://android.googlesource.com/platform/external/rust/crates/zerocopy/+archive/af0663b274a23c3d4b16275533df71e5f4a9a06b.tar.gz",
+    ],
+)
+
+load("@zerocopy_crate_index//:defs.bzl", rust_zerocopy_crate_repositories = "crate_repositories")
+
+rust_zerocopy_crate_repositories()
