@@ -269,6 +269,30 @@
       },
       "revId": "a602d77f8a0a53de6894d43410bd34759b766042",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7c1c4c_14a47456",
+        "filename": "gbl/efi/src/riscv64.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-24T21:34:45Z",
+      "side": 1,
+      "message": "Ah cool TIL thanks",
+      "parentUuid": "1fe8826f_a011b845",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "a602d77f8a0a53de6894d43410bd34759b766042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
