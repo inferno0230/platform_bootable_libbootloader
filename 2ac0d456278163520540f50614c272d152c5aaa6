@@ -43,6 +43,43 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2725936?revision\u003d2",
       "fixSuggestions": [
         {
+          "fixId": "0f17e863_b3e5d366",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/WORKSPACE.bazel",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "        \"https://android.googlesource.com/platform/external/rust/crates/zerocopy/+archive/af0663b274a23c3d4b16275533df71e5f4a9a06b.tar.gz\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c1bf6b17_5796253e",
+        "filename": "gbl/WORKSPACE.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-24T21:42:28Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/WORKSPACE.bazel` to format the file, or apply the suggested fix.",
+      "revId": "2ac0d456278163520540f50614c272d152c5aaa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051970323",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2725936?revision\u003d2",
+      "fixSuggestions": [
+        {
           "fixId": "cbe03701_92015d5a",
           "description": "Buildifier Suggestion",
           "replacements": [
@@ -69,6 +106,43 @@
         "id": 1757831
       },
       "writtenOn": "2023-08-24T21:42:17Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/efi/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "2ac0d456278163520540f50614c272d152c5aaa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051970323",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2725936?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "cc53be32_a5080ba6",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/efi/BUILD",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "        \"@zerocopy\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "46b711a2_0ace1972",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-24T21:42:28Z",
       "side": 1,
       "message": "File is not formatted. Run `buildifier gbl/efi/BUILD` to format the file, or apply the suggested fix.",
       "revId": "2ac0d456278163520540f50614c272d152c5aaa6",
@@ -146,6 +220,83 @@
         "id": 1757831
       },
       "writtenOn": "2023-08-24T21:42:17Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/rust_crates/gbl_rust_crates.bzl` to format the file, or apply the suggested fix.",
+      "revId": "2ac0d456278163520540f50614c272d152c5aaa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051970323",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2725936?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "3497c60b_c76aee43",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/rust_crates/gbl_rust_crates.bzl",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/rust_crates/gbl_rust_crates.bzl",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/rust_crates/gbl_rust_crates.bzl",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "        name,\n        urls):\n"
+            },
+            {
+              "path": "gbl/rust_crates/gbl_rust_crates.bzl",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "        ],\n"
+            },
+            {
+              "path": "gbl/rust_crates/gbl_rust_crates.bzl",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ea2b5a67_a07796ea",
+        "filename": "gbl/rust_crates/gbl_rust_crates.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-24T21:42:28Z",
       "side": 1,
       "message": "File is not formatted. Run `buildifier gbl/rust_crates/gbl_rust_crates.bzl` to format the file, or apply the suggested fix.",
       "revId": "2ac0d456278163520540f50614c272d152c5aaa6",
