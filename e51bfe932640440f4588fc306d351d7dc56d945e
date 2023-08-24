@@ -22,6 +22,30 @@
       },
       "revId": "e51bfe932640440f4588fc306d351d7dc56d945e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22414b0e_69730326",
+        "filename": "gbl/WORKSPACE.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-24T00:05:48Z",
+      "side": 1,
+      "message": "IIUC, the `exec_triple` is for constraining the host system architecture. It basically says this toolchain can only be selected when the host system is running Linux on x86_64.\n\nofficial doc is http://bazelbuild.github.io/rules_rust/flatten.html#rust_repository_set",
+      "parentUuid": "d097fbdf_0e9e14b7",
+      "range": {
+        "startLine": 73,
+        "startChar": 19,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "e51bfe932640440f4588fc306d351d7dc56d945e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
