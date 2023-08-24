@@ -46,6 +46,30 @@
       },
       "revId": "e51bfe932640440f4588fc306d351d7dc56d945e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b438ff9_70816d34",
+        "filename": "gbl/WORKSPACE.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-24T00:17:44Z",
+      "side": 1,
+      "message": "Oh I see the target triple is the line below, sgtm thanks",
+      "parentUuid": "22414b0e_69730326",
+      "range": {
+        "startLine": 73,
+        "startChar": 19,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "e51bfe932640440f4588fc306d351d7dc56d945e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
