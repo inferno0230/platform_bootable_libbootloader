@@ -46,6 +46,53 @@
       "message": "File is not formatted. Run `buildifier gbl/WORKSPACE.bazel` to format the file, or apply the suggested fix.",
       "revId": "1d4bdef721e0def5620aae6e6e7e276b3e66a56a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000052071812",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2726762?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "387beed2_ae8cbe74",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/WORKSPACE.bazel",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "    url \u003d \"https://android.googlesource.com/platform/external/elfutils/+archive/refs/heads/main.tar.gz\",\n"
+            },
+            {
+              "path": "gbl/WORKSPACE.bazel",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "    url \u003d \"https://android.googlesource.com/platform/external/googletest/+archive/refs/heads/main.tar.gz\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "998e0080_49bec42b",
+        "filename": "gbl/WORKSPACE.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-25T21:28:04Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/WORKSPACE.bazel` to format the file, or apply the suggested fix.",
+      "revId": "1d4bdef721e0def5620aae6e6e7e276b3e66a56a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
