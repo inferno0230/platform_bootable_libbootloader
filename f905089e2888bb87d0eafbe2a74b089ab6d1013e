@@ -117,6 +117,30 @@
       },
       "revId": "f905089e2888bb87d0eafbe2a74b089ab6d1013e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1651ef2a_76a413eb",
+        "filename": "gbl/rust_crates/gbl_rust_crates.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-25T18:21:37Z",
+      "side": 1,
+      "message": "Android\u0027s forked crates are under `platform/external/rust/crates/**`(https://android.googlesource.com/platform/). I believe they are dependencies for top level android applications only and not for transitive dependencies of individual crates. \n\nIIUC different crates can have their own versions of dependencies even for the same crate. Thus their dependencies have to be resolved from the Cargo.toml for each of them. This makes sure correct version dpes are used when building them.\n\nBesides Android has its own modified version of Cargo.toml for zerocopy (there\u0027s a `Cargo.toml` and `Cargo.toml.orig`).\nhttps://android.googlesource.com/platform/external/rust/crates/zerocopy/+/refs/heads/main. It should indicate that everything in it is intentional and approved.",
+      "parentUuid": "4aaba3ce_a8e7de8e",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "f905089e2888bb87d0eafbe2a74b089ab6d1013e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
