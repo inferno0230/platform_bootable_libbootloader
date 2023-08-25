@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5086cf3_8388f29f",
+        "filename": "gbl/WORKSPACE.bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-25T17:52:31Z",
+      "side": 1,
+      "message": "Done. Added `RUST_VERSION`",
+      "parentUuid": "84f7534b_45ffaa20",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "f905089e2888bb87d0eafbe2a74b089ab6d1013e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa8f6f19_ac848973",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-25T16:48:47Z",
       "side": 1,
       "message": "Why can\u0027t we use `crates_repository()` to fetch all the deps? IIUC this code will do a bunch of manual work to download the top-level lib, but then `crates_repository()` can handle the rest?",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "f905089e2888bb87d0eafbe2a74b089ab6d1013e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad562ac5_f5fc3617",
+        "filename": "gbl/rust_crates/gbl_rust_crates.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-25T17:52:31Z",
+      "side": 1,
+      "message": "crates_repository() downloads from `https://crates.io/`. But Android is hosting it\u0027s own forked of zerocopy. If we want to use that specific fork, we need to treat it as the top level lib.",
+      "parentUuid": "aa8f6f19_ac848973",
       "range": {
         "startLine": 98,
         "startChar": 4,
