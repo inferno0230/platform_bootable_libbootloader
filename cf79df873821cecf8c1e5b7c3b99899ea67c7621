@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d70119_5e4c6a96",
+        "filename": "libzbi/Android.bp",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2023-08-25T13:31:51Z",
+      "side": 1,
+      "message": "Seems like this dependency isn\u0027t getting linked in on some builds on downstream branches. But it is getting linked in here.\n\nAnd the crate in question has been around for a while (~1.5 years). https://cs.android.com/android/platform/superproject/+/master:external/rust/crates/zerocopy\n\nMight be worth asking the android rust team (i.e. qwandor@) how they would recommend resolving.",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 55
+      },
+      "revId": "cf79df873821cecf8c1e5b7c3b99899ea67c7621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
