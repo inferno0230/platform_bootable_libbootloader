@@ -93,6 +93,30 @@
       },
       "revId": "f905089e2888bb87d0eafbe2a74b089ab6d1013e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aaba3ce_a8e7de8e",
+        "filename": "gbl/rust_crates/gbl_rust_crates.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-25T17:56:41Z",
+      "side": 1,
+      "message": "Does Android also host its own forked copy of zerocopy\u0027s deps as well? I think each dep chain will need to come from the same place to make sure it\u0027s compatible, e.g. either Android all the way down the chain or crates.io all the way down.\n\nBut if Android also forks just `zerocopy` and uses crates.io for all the other sub-deps then it seems fine to do the same here.",
+      "parentUuid": "ad562ac5_f5fc3617",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "f905089e2888bb87d0eafbe2a74b089ab6d1013e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
