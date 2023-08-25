@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f7534b_45ffaa20",
+        "filename": "gbl/WORKSPACE.bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-25T16:48:47Z",
+      "side": 1,
+      "message": "Is it worth setting this to some `rust_toolchain_version` variable and have all the targets reference that instead so we\u0027re sure they all stay in sync?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "f905089e2888bb87d0eafbe2a74b089ab6d1013e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8f6f19_ac848973",
+        "filename": "gbl/rust_crates/gbl_rust_crates.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-25T16:48:47Z",
+      "side": 1,
+      "message": "Why can\u0027t we use `crates_repository()` to fetch all the deps? IIUC this code will do a bunch of manual work to download the top-level lib, but then `crates_repository()` can handle the rest?",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "f905089e2888bb87d0eafbe2a74b089ab6d1013e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
