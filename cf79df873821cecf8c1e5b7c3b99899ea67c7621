@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7f81a1_2e47d72b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-08-28T05:35:51Z",
+      "side": 1,
+      "message": "Added section on how to get sources and specific revision.",
+      "parentUuid": "73240cfd_6c61c23a",
+      "revId": "cf79df873821cecf8c1e5b7c3b99899ea67c7621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8717ebe0_dc3dbf76",
@@ -64,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b353b244_bcb811f1",
+        "filename": "libzbi/Android.bp",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-08-28T05:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1704eb6a_dcb703d8",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "cf79df873821cecf8c1e5b7c3b99899ea67c7621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4d70119_5e4c6a96",
@@ -77,6 +119,30 @@
       "writtenOn": "2023-08-25T13:31:51Z",
       "side": 1,
       "message": "Seems like this dependency isn\u0027t getting linked in on some builds on downstream branches. But it is getting linked in here.\n\nAnd the crate in question has been around for a while (~1.5 years). https://cs.android.com/android/platform/superproject/+/master:external/rust/crates/zerocopy\n\nMight be worth asking the android rust team (i.e. qwandor@) how they would recommend resolving.",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 55
+      },
+      "revId": "cf79df873821cecf8c1e5b7c3b99899ea67c7621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ad8d44_2b8f1638",
+        "filename": "libzbi/Android.bp",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-08-28T05:35:51Z",
+      "side": 1,
+      "message": "Oh, yes. I had changes to that crate to add target without `alloc`:\nhttps://r.android.com/2727193\n\nIt\u0027s merged now, I\u0027ll rebase so it should be good now.",
+      "parentUuid": "e4d70119_5e4c6a96",
       "range": {
         "startLine": 37,
         "startChar": 30,
@@ -110,6 +176,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41543e7_a9b47fdd",
+        "filename": "libzbi/Android.bp",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-08-28T05:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33b9961f_55c0cf85",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 55
+      },
+      "revId": "cf79df873821cecf8c1e5b7c3b99899ea67c7621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6382fcd1_6c3ba1ba",
@@ -123,6 +213,24 @@
       "writtenOn": "2023-08-25T21:05:37Z",
       "side": 1,
       "message": "optional: I would add separate Android/Fuchsia sections here to clarify where source comes from, how to modify it, etc. Recommended flow for now should probably be to modify Fuchsia first then copy changes into AOSP, but let\u0027s also file a bug about coming up with a better way to share code and link it here with TODO so readers know that this isn\u0027t the final long-term plan.",
+      "revId": "cf79df873821cecf8c1e5b7c3b99899ea67c7621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242abed4_f3876e43",
+        "filename": "libzbi/README.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-08-28T05:35:51Z",
+      "side": 1,
+      "message": "Added notes to README.\nBut to track better way: b/297795783.",
+      "parentUuid": "6382fcd1_6c3ba1ba",
       "revId": "cf79df873821cecf8c1e5b7c3b99899ea67c7621",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
