@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190e1f11_36517780",
+        "filename": "gbl/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-28T20:41:02Z",
+      "side": 1,
+      "message": "Is it possible to auto-detect when this is being run from an AOSP checking? e.g. maybe just examine the paths for the tooling we need as if we were running from AOSP, and if they exist use them?",
+      "range": {
+        "startLine": 19,
+        "startChar": 21,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "3fea3a48d0e9365e567757c3fa565a2541e50665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb3dae3_bd4641c8",
+        "filename": "gbl/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-28T20:41:02Z",
+      "side": 1,
+      "message": "So cool! Love how easy this is now, thanks for all your work here!",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 59
+      },
+      "revId": "3fea3a48d0e9365e567757c3fa565a2541e50665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751eca0b_83aedc49",
+        "filename": "gbl/tools/build/build_gbl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-28T20:41:02Z",
+      "side": 1,
+      "message": "optional: should we add a `/usr/bin/env python3` shebang for convenience, or do you think it\u0027s better to always require callers to explicitly route it through their python?",
+      "revId": "3fea3a48d0e9365e567757c3fa565a2541e50665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5897fe67_9e9fa476",
+        "filename": "gbl/tools/build/build_gbl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-28T20:41:02Z",
+      "side": 1,
+      "message": "optional: it may make this slightly easier to use if this a repeatable `--arch` arg that defaults to all if unspecified. e.g. callers could do:\n\n```\n$ build_gbl.py                                # build all archs\n$ build_gbl.py --arch x86_32                  # x86_32 only\n$ build_gbl.py --arch aarch64 --arch riscv64  # ARM and RISC-V only\n```\n\nbut it\u0027s also fine to leave it for now and see if it would be useful first.",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "3fea3a48d0e9365e567757c3fa565a2541e50665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1706719_f39b4c7c",
+        "filename": "gbl/tools/build/build_gbl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-28T20:41:02Z",
+      "side": 1,
+      "message": "nit: prefer to use parens for implicit line continuation rather than escaping the newline (https://google.github.io/styleguide/pyguide.html#s3.2-line-length)",
+      "range": {
+        "startLine": 60,
+        "startChar": 28,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "3fea3a48d0e9365e567757c3fa565a2541e50665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6fdd534_8da452cc",
+        "filename": "gbl/tools/build/build_gbl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-28T20:41:02Z",
+      "side": 1,
+      "message": "nit: since `aosp_root` is a `Path` object anyway I would separate these fields and use the `/` operator e.g.\n\n```\naosp_root / \"prebuilts\" / \"clang\" / ...\n```\n\nThat\u0027s just personal preference though, if you like this way better it\u0027s also OK to leave it as-is.",
+      "range": {
+        "startLine": 61,
+        "startChar": 25,
+        "endLine": 61,
+        "endChar": 90
+      },
+      "revId": "3fea3a48d0e9365e567757c3fa565a2541e50665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
