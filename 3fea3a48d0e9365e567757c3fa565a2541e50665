@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "182c26cb_b8ed8b94",
+        "filename": "gbl/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-28T21:46:25Z",
+      "side": 1,
+      "message": "Done. I found a `ANDROID_BUILD_TOP` env variable which will be created when AOSP is setup. The script now check it to detect root dir.",
+      "parentUuid": "190e1f11_36517780",
+      "range": {
+        "startLine": 19,
+        "startChar": 21,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "3fea3a48d0e9365e567757c3fa565a2541e50665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2eb3dae3_bd4641c8",
         "filename": "gbl/README.md",
         "patchSetId": 3
@@ -64,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2160053_4f7a1da4",
+        "filename": "gbl/tools/build/build_gbl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-28T21:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "751eca0b_83aedc49",
+      "revId": "3fea3a48d0e9365e567757c3fa565a2541e50665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5897fe67_9e9fa476",
@@ -77,6 +119,30 @@
       "writtenOn": "2023-08-28T20:41:02Z",
       "side": 1,
       "message": "optional: it may make this slightly easier to use if this a repeatable `--arch` arg that defaults to all if unspecified. e.g. callers could do:\n\n```\n$ build_gbl.py                                # build all archs\n$ build_gbl.py --arch x86_32                  # x86_32 only\n$ build_gbl.py --arch aarch64 --arch riscv64  # ARM and RISC-V only\n```\n\nbut it\u0027s also fine to leave it for now and see if it would be useful first.",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "3fea3a48d0e9365e567757c3fa565a2541e50665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d80a2b_d87c74a2",
+        "filename": "gbl/tools/build/build_gbl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-28T21:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5897fe67_9e9fa476",
       "range": {
         "startLine": 39,
         "startChar": 25,
@@ -110,6 +176,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e474b7e_08600b2d",
+        "filename": "gbl/tools/build/build_gbl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-28T21:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1706719_f39b4c7c",
+      "range": {
+        "startLine": 60,
+        "startChar": 28,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "3fea3a48d0e9365e567757c3fa565a2541e50665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6fdd534_8da452cc",
@@ -123,6 +213,30 @@
       "writtenOn": "2023-08-28T20:41:02Z",
       "side": 1,
       "message": "nit: since `aosp_root` is a `Path` object anyway I would separate these fields and use the `/` operator e.g.\n\n```\naosp_root / \"prebuilts\" / \"clang\" / ...\n```\n\nThat\u0027s just personal preference though, if you like this way better it\u0027s also OK to leave it as-is.",
+      "range": {
+        "startLine": 61,
+        "startChar": 25,
+        "endLine": 61,
+        "endChar": 90
+      },
+      "revId": "3fea3a48d0e9365e567757c3fa565a2541e50665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38dd5746_6e0cdaeb",
+        "filename": "gbl/tools/build/build_gbl.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-08-28T21:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6fdd534_8da452cc",
       "range": {
         "startLine": 61,
         "startChar": 25,
