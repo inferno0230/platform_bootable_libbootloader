@@ -35,6 +35,7 @@ rust_binary(
     ],
     deps = [
         "@zerocopy",
+        "@gbl//libstorage:gbl_libstorage",
     ] + select({
         "@gbl//toolchain:gbl_rust_elf_riscv64": ["@gbl//efi/arch/riscv64:efi_arch_deps_riscv64"],
         "//conditions:default": [],
