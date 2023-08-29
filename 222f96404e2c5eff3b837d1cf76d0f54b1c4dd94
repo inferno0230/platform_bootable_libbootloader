@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000052296097",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2731476?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "7869d838_553f6108",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/WORKSPACE.bazel",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "    # We re-define the toolchain in \"toolchain/BUILD\" to override `stdlib_linkflags`.\n    register_toolchain \u003d False,\n"
+            },
+            {
+              "path": "gbl/WORKSPACE.bazel",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "a0709eed_d5a176aa",
+        "filename": "gbl/WORKSPACE.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-29T18:30:40Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/WORKSPACE.bazel` to format the file, or apply the suggested fix.",
+      "revId": "222f96404e2c5eff3b837d1cf76d0f54b1c4dd94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
