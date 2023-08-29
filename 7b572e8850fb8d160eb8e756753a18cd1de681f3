@@ -66,6 +66,73 @@
       "message": "File is not formatted. Run `buildifier gbl/libstorage/BUILD` to format the file, or apply the suggested fix.",
       "revId": "7b572e8850fb8d160eb8e756753a18cd1de681f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000052322655",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2729621?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "4ea98798_b8eba1ee",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/libstorage/BUILD",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "        \"src/gpt.rs\",\n"
+            },
+            {
+              "path": "gbl/libstorage/BUILD",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libstorage/BUILD",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libstorage/BUILD",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "    deps \u003d [\"@zerocopy\"],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c56b70be_ae4e7892",
+        "filename": "gbl/libstorage/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-29T22:46:53Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/libstorage/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "7b572e8850fb8d160eb8e756753a18cd1de681f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
