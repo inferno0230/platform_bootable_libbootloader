@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98da59cb_57b00f22",
+        "filename": "gbl/third_party/libzbi/Android.bp",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-29T15:33:01Z",
+      "side": 1,
+      "message": "I\u0027m becoming less confident about this information lol. It seemed to be the case when I was developing the initial build rules but that might be for host-side tests only?\n\nThe thing that confuses me is that if this was the case, then the common pattern\n\n```\n#![cfg_attr(not(test), no_std)]\n```\n\ndoesn\u0027t make any sense, because tests would always have `std`?\n\nIf you know what\u0027s going on feel free to keep or modify this info, but otherwise maybe for the time being we should just delete it to avoid potential misinformation.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 60
+      },
+      "revId": "8e081f2f33e6d6bb59e1967b38c5bf67506f8a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803ec5de_790e0783",
+        "filename": "gbl/third_party/libzbi/Android.bp",
+        "patchSetId": 21
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-29T15:33:01Z",
+      "side": 1,
+      "message": "Is it possible to make this a `rust_test_host`? Host tests are a bit simpler to manage because they automatically get run in CQ from what I can tell.\n\nDevice-side tests take up more infra resources, and IIUC you have to set up an explicit [`TEST_MAPPING` file](https://source.android.com/docs/core/tests/development/test-mapping) and start the tests in postsubmit until you have a weeks\u0027 worth of successful runs (to prove they aren\u0027t flaky or too slow) and then you can \"promote\" them to presubmit.\n\nIt\u0027s fine to do device-side testing if we have to or want to, it\u0027s just a bit more cumbersome.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 9
+      },
+      "revId": "8e081f2f33e6d6bb59e1967b38c5bf67506f8a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc510ab9_f54b559d",
+        "filename": "gbl/third_party/libzbi/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-08-29T15:33:01Z",
+      "side": 1,
+      "message": "optional: we could probably omit copying this file since it doesn\u0027t do anything for Android. But it\u0027s also fine to keep it if it makes copying easier.",
+      "revId": "8e081f2f33e6d6bb59e1967b38c5bf67506f8a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
