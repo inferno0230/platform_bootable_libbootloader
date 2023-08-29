@@ -107,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e59e05_af3f867f",
+        "filename": "libzbi/Android.bp",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-08-29T00:48:33Z",
+      "side": 1,
+      "message": "Reverting back unless we find better approach.",
+      "parentUuid": "750638bf_c402f2e2",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 1
+      },
+      "revId": "cf79df873821cecf8c1e5b7c3b99899ea67c7621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1704eb6a_dcb703d8",
