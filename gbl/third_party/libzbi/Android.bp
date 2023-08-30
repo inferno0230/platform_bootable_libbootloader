@@ -20,7 +20,6 @@ rust_library {
     name: "libzbi",
     crate_name: "zbi",
     edition: "2021",
-    host_supported: true,
     features: ["zerocopy_0_6"],
     srcs: ["src/lib.rs"],
     rustlibs: ["libbitflags","libzerocopy"],
