@@ -19,3 +19,7 @@
 [package]
 name = "gbl"
 version = "0.1.0"
+
+[dependencies]
+zbi = {version = "0.1", path = "../third_party/libzbi"}
+
