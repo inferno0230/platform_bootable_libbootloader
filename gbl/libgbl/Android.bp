@@ -32,21 +32,34 @@ rust_defaults {
 // in-tree except for testing; bootloaders will need to copy this code out to
 // their external codebase, so they will not be consuming these build targets
 // directly.
-rust_library_host_rlib {
+rust_library {
     name: "libgbl",
+    host_supported: true,
     crate_name: "gbl",
     defaults: [ "libgbl_defaults" ],
+    rustlibs: ["libzbi"],
+}
+
+rust_library_rlib {
+    name: "libgbl_nostd",
+    crate_name: "gbl",
+    defaults: [ "libgbl_defaults" ],
+    rlibs: ["libzbi_nostd"],
+    no_stdlibs: true,
+    prefer_rlib: true,
 }
 
 // libgbl unit tests.
-//
-// Rust unit tests always use std, so this module performs our main logic
-// unit testing but cannot test a full [no_std] compilation.
-rust_test_host {
-    name: "libgbl_test",
+rust_test {
+    name: "libgbl_device_test",
     defaults: [ "libgbl_defaults" ],
-    // Also build the module which can test [no_std] compilation.
-    required: [ "libgbl_test_nostd" ],
+    rustlibs: ["libzbi"],
+}
+
+rust_test_host {
+    name: "libgbl_host_test",
+    defaults: [ "libgbl_defaults" ],
+    rustlibs: ["libzbi"],
 }
 
 // Test building with libgbl in a [no_std] environment.
@@ -54,10 +67,12 @@ rust_test_host {
 // This is a compile-only test to ensure [no_std] works and demonstrate
 // which Rust hooks are required to implement. This code will not be exeuted,
 // so actual logic unittests go in libgbl_test instead.
-rust_binary_host {
+rust_binary {
     name: "libgbl_test_nostd",
     srcs: [ "tests/nostd.rs" ],
-    rlibs: [ "libgbl" ],
+    rustlibs: [ "libgbl_nostd" ],
     // panic=abort to satisfy the eh_personality compile requirement.
     flags: [ "-C", "panic=abort" ],
+    no_stdlibs: true,
+    prefer_rlib: true,
 }
