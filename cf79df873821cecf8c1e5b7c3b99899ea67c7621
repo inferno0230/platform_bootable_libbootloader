@@ -225,6 +225,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c0e9c4_dbef4b5f",
+        "filename": "libzbi/Android.bp",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-08-30T00:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59ad8d44_2b8f1638",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 55
+      },
+      "revId": "cf79df873821cecf8c1e5b7c3b99899ea67c7621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33b9961f_55c0cf85",
@@ -303,6 +327,24 @@
       "side": 1,
       "message": "Added notes to README.\nBut to track better way: b/297795783.",
       "parentUuid": "6382fcd1_6c3ba1ba",
+      "revId": "cf79df873821cecf8c1e5b7c3b99899ea67c7621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b022db3_f37e7a1a",
+        "filename": "libzbi/README.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-08-30T00:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "242abed4_f3876e43",
       "revId": "cf79df873821cecf8c1e5b7c3b99899ea67c7621",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

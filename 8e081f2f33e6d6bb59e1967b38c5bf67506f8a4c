@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c2a4bcb_8c130b1f",
+        "filename": "gbl/third_party/libzbi/Android.bp",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-08-30T00:24:44Z",
+      "side": 1,
+      "message": "I think unittests can be no_std, if you use `#![cfg(no_std)]` at the top of file. But it makes tests very hard.\n\nProbably same is true for integration tests. (but I\u0027m not sure)",
+      "parentUuid": "98da59cb_57b00f22",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 60
+      },
+      "revId": "8e081f2f33e6d6bb59e1967b38c5bf67506f8a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "803ec5de_790e0783",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbdf5d9c_5b466bab",
+        "filename": "gbl/third_party/libzbi/Android.bp",
+        "patchSetId": 21
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-08-30T00:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803ec5de_790e0783",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 9
+      },
+      "revId": "8e081f2f33e6d6bb59e1967b38c5bf67506f8a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc510ab9_f54b559d",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-08-29T15:33:01Z",
       "side": 1,
       "message": "optional: we could probably omit copying this file since it doesn\u0027t do anything for Android. But it\u0027s also fine to keep it if it makes copying easier.",
+      "revId": "8e081f2f33e6d6bb59e1967b38c5bf67506f8a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b44863_73c6343f",
+        "filename": "gbl/third_party/libzbi/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-08-30T00:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc510ab9_f54b559d",
       "revId": "8e081f2f33e6d6bb59e1967b38c5bf67506f8a4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
