@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7c62e7_1b1cb65e",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-08-31T06:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aec385f_65d65ee0",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "d2899e7afd8be3f09f62300f2f9aff39df90b69f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c64bde1a_0988f185",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-30T23:48:26Z",
       "side": 1,
       "message": "Not sure how this happened, could you fix this license header too as long as we\u0027re here? Thanks!",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "d2899e7afd8be3f09f62300f2f9aff39df90b69f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "291f5297_4dcdb683",
+        "filename": "gbl/libgbl/Cargo.toml",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-08-31T06:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c64bde1a_0988f185",
       "range": {
         "startLine": 7,
         "startChar": 11,
