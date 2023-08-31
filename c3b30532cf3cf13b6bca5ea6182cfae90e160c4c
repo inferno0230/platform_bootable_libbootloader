@@ -46,6 +46,53 @@
       "message": "File is not formatted. Run `buildifier gbl/efi/BUILD` to format the file, or apply the suggested fix.",
       "revId": "c3b30532cf3cf13b6bca5ea6182cfae90e160c4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000052484895",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2732715?revision\u003d5",
+      "fixSuggestions": [
+        {
+          "fixId": "ee75debc_21fed3ef",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/efi/BUILD",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "        \"@gbl//third_party/libzbi\",\n"
+            },
+            {
+              "path": "gbl/efi/BUILD",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "55c22211_247bf72a",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-31T05:21:39Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/efi/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "c3b30532cf3cf13b6bca5ea6182cfae90e160c4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
