@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "249e6c8c_26411879",
+        "filename": "gbl/TEST_MAPPING",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-06T23:08:14Z",
+      "side": 1,
+      "message": "SLO?",
+      "range": {
+        "startLine": 2,
+        "startChar": 36,
+        "endLine": 2,
+        "endChar": 39
+      },
+      "revId": "40ddf0987493bceeb5e944e3fc7f01c7f783ac71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8bf895e_7b76d248",
+        "filename": "gbl/TEST_MAPPING",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-06T23:08:14Z",
+      "side": 1,
+      "message": "You can use 292250955 for this one",
+      "range": {
+        "startLine": 2,
+        "startChar": 10,
+        "endLine": 2,
+        "endChar": 12
+      },
+      "revId": "40ddf0987493bceeb5e944e3fc7f01c7f783ac71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37d5b47_603b1736",
+        "filename": "gbl/third_party/libzbi/TEST_MAPPING",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-06T23:08:14Z",
+      "side": 1,
+      "message": "This one can probably be the libzbi bug",
+      "range": {
+        "startLine": 2,
+        "startChar": 10,
+        "endLine": 2,
+        "endChar": 12
+      },
+      "revId": "40ddf0987493bceeb5e944e3fc7f01c7f783ac71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c5d9b0_79e40c14",
+        "filename": "gbl/third_party/libzbi/TEST_MAPPING",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-06T23:08:14Z",
+      "side": 1,
+      "message": "SLO?",
+      "range": {
+        "startLine": 2,
+        "startChar": 36,
+        "endLine": 2,
+        "endChar": 39
+      },
+      "revId": "40ddf0987493bceeb5e944e3fc7f01c7f783ac71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
