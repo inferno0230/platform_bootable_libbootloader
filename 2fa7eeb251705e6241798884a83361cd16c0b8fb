@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c55e5b2_7316c446",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-06T19:53:02Z",
+      "side": 1,
+      "message": "As long as we\u0027re cleaning things up here, I didn\u0027t know about the `_nostd` naming convention before, let\u0027s maybe rename this `libgbl_nostd` to match.",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "2fa7eeb251705e6241798884a83361cd16c0b8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca00013_262b2876",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-06T19:53:02Z",
+      "side": 1,
+      "message": "We probably don\u0027t need both host and device tests, IIUC they will both be `std` builds so just running the same code.\n\nWould it be possible to build a device-side `rust_binary()` with `nostd` so we can continue to at least get some compile-time confirmation that we can actually build a `nostd` target?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "2fa7eeb251705e6241798884a83361cd16c0b8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
