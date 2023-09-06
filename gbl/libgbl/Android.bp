@@ -45,6 +45,7 @@ rust_library_rlib {
 rust_test {
     name: "libgbl_device_test",
     defaults: [ "libgbl_defaults" ],
+    test_suites: ["general-tests"],
 }
 
 rust_test_host {
