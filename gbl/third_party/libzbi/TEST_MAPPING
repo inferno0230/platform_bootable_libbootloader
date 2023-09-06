@@ -1,0 +1,8 @@
+{
+  // TODO(b/) Enable presumbit when TLO is met
+  "postsubmit": [
+    {
+       "name": "libzbi_device_test"
+    }
+  ]
+}
