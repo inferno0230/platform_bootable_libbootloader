@@ -36,10 +36,19 @@ rust_library_rlib {
     rustlibs: ["libbitflags","libzerocopy_nostd_noalloc"],
 }
 
-// libzbi unit tests.
+// libzbi unit tests to run on host.
 rust_test_host {
-   name: "libzbi_test",
+   name: "libzbi_host_test",
    features: ["zerocopy_0_6"],
    srcs: [ "src/lib.rs" ],
    rustlibs: ["libbitflags","libzerocopy","libhex"],
+}
+
+// libzbi unit tests to run on devices.
+rust_test {
+   name: "libzbi_device_test",
+   features: ["zerocopy_0_6"],
+   srcs: [ "src/lib.rs" ],
+   rustlibs: ["libbitflags","libzerocopy","libhex"],
+   test_suites: ["general-tests"],
 }
