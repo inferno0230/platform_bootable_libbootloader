@@ -37,6 +37,7 @@ rust_library_rlib {
     no_stdlibs: true,
     prefer_rlib: true,
     rustlibs: ["libbitflags","libzerocopy_nostd_noalloc"],
+    host_supported: true,
 }
 
 // libzbi unit tests to run on host.

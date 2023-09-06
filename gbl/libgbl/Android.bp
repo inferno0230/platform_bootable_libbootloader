@@ -19,7 +19,7 @@ package {
 rust_defaults {
     name: "libgbl_defaults",
     srcs: ["src/lib.rs"],
-    rustlibs: ["libzbi_nostd"],
+    rlibs: ["libzbi_nostd"],
 }
 
 // GBL Rust library.
@@ -39,6 +39,7 @@ rust_library_rlib {
     defaults: [ "libgbl_defaults" ],
     no_stdlibs: true,
     prefer_rlib: true,
+    host_supported: true,
 }
 
 // libgbl unit tests.
@@ -52,4 +53,19 @@ rust_test_host {
     name: "libgbl_host_test",
     srcs: ["src/lib.rs"],
     rustlibs: ["libzbi"],
+}
+
+// Test building with libgbl in a [no_std] environment.
+//
+// This is a compile-only test to ensure [no_std] works and demonstrate
+// which Rust hooks are required to implement. This code will not be exeuted,
+// so actual logic unittests go in libgbl_test instead.
+rust_binary_host {
+    name: "libgbl_test_nostd",
+    srcs: [ "tests/nostd.rs" ],
+    rustlibs: [ "libgbl" ],
+    // panic=abort to satisfy the eh_personality compile requirement.
+    flags: [ "-C", "panic=abort" ],
+    no_stdlibs: true,
+    prefer_rlib: true,
 }
