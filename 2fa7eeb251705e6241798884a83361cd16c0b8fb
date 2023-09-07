@@ -93,6 +93,30 @@
       },
       "revId": "2fa7eeb251705e6241798884a83361cd16c0b8fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf37d01b_e9e6fe88",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T23:29:26Z",
+      "side": 1,
+      "message": "Makes sense, let\u0027s keep it at host + device tests for now and we can re-assess later on if they are both still necessary. Given that we\u0027re targeting some unknown bootloader environment for this code anyway it seems reasonable to at least spread our tests out a bit and run against a few different environments.",
+      "parentUuid": "7c18b9d6_7cfc54d2",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "2fa7eeb251705e6241798884a83361cd16c0b8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
