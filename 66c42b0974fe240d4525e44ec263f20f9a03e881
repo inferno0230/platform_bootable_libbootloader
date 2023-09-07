@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf155990_80ac5e0f",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T15:56:12Z",
+      "side": 1,
+      "message": "This comment should be updated now (rlib stuff can go on the `nostd` target below, can probably delete the stuff about host lib since we are building for device now)",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "66c42b0974fe240d4525e44ec263f20f9a03e881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b283c3_b7d6b5e2",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T15:56:12Z",
+      "side": 1,
+      "message": "nit: no longer a target name, maybe something more general like \"go in the libgbl tests instead\"",
+      "range": {
+        "startLine": 69,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 46
+      },
+      "revId": "66c42b0974fe240d4525e44ec263f20f9a03e881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
