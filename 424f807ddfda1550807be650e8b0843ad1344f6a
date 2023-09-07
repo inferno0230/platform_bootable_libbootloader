@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16880d3f_d69eaea5",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-07T17:24:27Z",
+      "side": 1,
+      "message": "Yeah I was thinking about the same cases. It\u0027s difficult to tell what implementation requires to query these values. Since we don\u0027t really depend on these being \u0026self for the library, we might as well give more flexibility to users and not assume how they want to implement them.",
+      "parentUuid": "fc9aaaf4_09764812",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a27d36a7_ac2ed9b0",
         "filename": "gbl/libstorage/src/lib.rs",
         "patchSetId": 5
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Ha I asked about this too, the fact that it confused both of us maybe means we should at least add one more quick comment here indicating why we need the `Result` (IIUC it\u0027s because of possible divide-by-zero if `alignment` is zero)",
       "parentUuid": "a27d36a7_ac2ed9b0",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 1
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cfafdf_eca0b4a4",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-07T17:24:27Z",
+      "side": 1,
+      "message": "Done. Added comment about failing",
+      "parentUuid": "85a1708e_d283b4c3",
       "range": {
         "startLine": 123,
         "startChar": 0,
@@ -160,6 +208,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de8b8ba5_edeaea37",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-07T17:24:27Z",
+      "side": 1,
+      "message": "Yeah I was hoping and trying to do that initially. Then I realize everything put into the trait becomes public interface, which we probably don\u0027t want for some of these private helpers. If I put read()/write() into trait, I\u0027ll need to put all other internal helper such as `read_aligned_offset_and_buffer` into it as well to switch to use `\u0026mut self`. I was surprised that I can\u0027t pass a `\u0026mut impl BlockDevice` type argument from method inside the `BlockDevice` trait either by `self` or `*self`.",
+      "parentUuid": "d5b4bfd4_9dbe360b",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 45
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd49561_a2f785f7",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-07T17:24:27Z",
+      "side": 1,
+      "message": "Done. Mutability discussion above",
+      "parentUuid": "843f5dee_be7dd5ee",
+      "range": {
+        "startLine": 145,
+        "startChar": 15,
+        "endLine": 145,
+        "endChar": 46
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80ac21dd_b43f4e17",
         "filename": "gbl/libstorage/src/lib.rs",
         "patchSetId": 5
@@ -171,6 +267,30 @@
       "writtenOn": "2023-09-07T06:13:03Z",
       "side": 1,
       "message": "Is block_scratch something that is relied on? This seems to overwrite previous one. We probably should use different half of the scratch, if the assumption is that it is the tail of last block.",
+      "range": {
+        "startLine": 234,
+        "startChar": 3,
+        "endLine": 234,
+        "endChar": 61
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf8f007_14d08c6d",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-07T17:24:27Z",
+      "side": 1,
+      "message": "The scratch is partitioned upon entering read()/write()\n```\nlet (buffer_alignment_scratch, block_alignment_scratch) \u003d split_scratch(blk_dev, scratch)?;\n```\n\nThese helpers are using the `block_alignment_scratch` part, which should be fine. It\u0027s also guaranteed that when the helper returns, they finish using the scratch, so there should be no interference.",
+      "parentUuid": "80ac21dd_b43f4e17",
       "range": {
         "startLine": 234,
         "startChar": 3,
@@ -194,6 +314,30 @@
       "writtenOn": "2023-09-07T06:13:03Z",
       "side": 1,
       "message": "Is this similar idea abstraction to [zerocopy::ByteSlice](https://docs.rs/zerocopy/latest/zerocopy/trait.ByteSlice.html)?",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 588,
+        "endChar": 17
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c142bb8_f2913c19",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-07T17:24:27Z",
+      "side": 1,
+      "message": "Yeah. I was looking for solution to achieve function overloading. This seems to be a good fit for the purpose.",
+      "parentUuid": "e91a7d49_07ea330d",
       "range": {
         "startLine": 588,
         "startChar": 0,
