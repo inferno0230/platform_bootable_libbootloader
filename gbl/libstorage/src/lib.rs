@@ -26,6 +26,8 @@
 
 use core::cmp::min;
 
+pub mod gpt;
+
 /// The type of Result used in this library.
 pub type Result<T> = core::result::Result<T, StorageError>;
 
@@ -37,6 +39,8 @@ pub enum StorageError {
     ScratchTooSmall,
     BlockDeviceError,
     InvalidInput,
+    NoValidGpt,
+    NotExist,
 }
 
 impl Into<&'static str> for StorageError {
@@ -47,6 +51,8 @@ impl Into<&'static str> for StorageError {
             StorageError::ScratchTooSmall => "Not enough scratch buffer",
             StorageError::BlockDeviceError => "Block device error",
             StorageError::InvalidInput => "Invalid input",
+            StorageError::NoValidGpt => "GPT not found",
+            StorageError::NotExist => "Not exists",
         }
     }
 }
@@ -620,6 +626,16 @@ pub trait WriteBuffer {
 
     /// Return a bytes slice for the data. Return None if not supported.
     fn as_slice(&mut self) -> Option<&[u8]>;
+
+    // Provided methods
+
+    /// Return the length of the data.
+    fn data_len(&mut self) -> Result<usize> {
+        self.as_slice()
+            .map(|v| v.len())
+            .or(self.as_mut_slice().map(|v| v.len()))
+            .ok_or(StorageError::InvalidInput)
+    }
 }
 
 impl WriteBuffer for &[u8] {
