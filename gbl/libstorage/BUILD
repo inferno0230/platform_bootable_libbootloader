@@ -20,12 +20,24 @@ package(
 
 rust_library(
     name = "libstorage",
-    srcs = ["src/lib.rs"],
+    srcs = [
+        "src/gpt.rs",
+        "src/lib.rs",
+    ],
     crate_name = "gbl_storage",
     edition = "2021",
+    deps = [
+        "@crc32fast",
+        "@zerocopy",
+    ],
 )
 
 rust_test(
     name = "gbl_libstorage_test",
+    compile_data = [
+        "@gbl//libstorage/test:gpt_test.bin",
+        "@gbl//libstorage/test:boot_a.bin",
+        "@gbl//libstorage/test:boot_b.bin",
+    ],
     crate = ":libstorage",
 )
