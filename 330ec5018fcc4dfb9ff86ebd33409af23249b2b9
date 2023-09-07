@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a594967_0ab54535",
+        "filename": "gbl/libstorage/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T00:13:20Z",
+      "side": 1,
+      "message": "Ack got it thanks, yeah I think for individual libraries keeping a parallel Android.bp just to get presubmit tests wired up makes sense, but agreed for the EFI app it\u0027s going to be more complicated.",
+      "parentUuid": "43b0810c_61de3d3a",
+      "revId": "330ec5018fcc4dfb9ff86ebd33409af23249b2b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bff04f0_73fba2bc",
@@ -417,6 +435,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc841d1_cb769173",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T00:13:20Z",
+      "side": 1,
+      "message": "Ah right thanks missed that one.",
+      "parentUuid": "74110c2c_8be8b086",
+      "range": {
+        "startLine": 73,
+        "startChar": 49,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "330ec5018fcc4dfb9ff86ebd33409af23249b2b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4c3feb2_69ac5f8f",
@@ -595,6 +637,30 @@
       "side": 1,
       "message": "Done. The second piece is guaranteed to have at least a full block size. We should always be able to read a full single block into it.",
       "parentUuid": "928d3261_7c438dc7",
+      "range": {
+        "startLine": 210,
+        "startChar": 32,
+        "endLine": 210,
+        "endChar": 65
+      },
+      "revId": "330ec5018fcc4dfb9ff86ebd33409af23249b2b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc8f03f_ac270daa",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T00:13:20Z",
+      "side": 1,
+      "message": "Ah yep sorry, I thought the second buffer had to be block-aligned, but you\u0027re right it has to be block-sized but alignment-aligned,",
+      "parentUuid": "6b012b35_296bfbf9",
       "range": {
         "startLine": 210,
         "startChar": 32,
@@ -1112,6 +1178,30 @@
       "side": 1,
       "message": "Done. Used macro for generating test code blocks.",
       "parentUuid": "946c9eaf_7d140a2f",
+      "range": {
+        "startLine": 643,
+        "startChar": 7,
+        "endLine": 643,
+        "endChar": 42
+      },
+      "revId": "330ec5018fcc4dfb9ff86ebd33409af23249b2b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec04e472_143f55e0",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T00:13:20Z",
+      "side": 1,
+      "message": "Very cool, thanks!",
+      "parentUuid": "fbbafd96_a6be1054",
       "range": {
         "startLine": 643,
         "startChar": 7,

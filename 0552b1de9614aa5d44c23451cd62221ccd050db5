@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d67edd7_6aa5f8ee",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T00:13:20Z",
+      "side": 1,
+      "message": "leftover test code?",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 77
+      },
+      "revId": "0552b1de9614aa5d44c23451cd62221ccd050db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9327d7e_d4fb767c",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T00:13:20Z",
+      "side": 1,
+      "message": "Does `self.into()` work here, or does the compiler not like it?",
+      "range": {
+        "startLine": 55,
+        "startChar": 24,
+        "endLine": 55,
+        "endChar": 57
+      },
+      "revId": "0552b1de9614aa5d44c23451cd62221ccd050db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b1c077_ef5d99b1",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T00:13:20Z",
+      "side": 1,
+      "message": "optional: Rust has some cool ways to consolidate these patterns.\n\nA match statement might be a little more Rust-y:\n\n```\nmatch (add(blk_offset, blk_count)? \u003c\u003d blk_dev.num_blocks()) {\n  true \u003d\u003e Ok(blk_offset),\n  false \u003d\u003e Err(StorageError::OutOfRange)\n}\n```\n\nAlternatively if you like more functional-style programming I think you could do something like this:\n\n```\n(add(blk_offset, blk_count)? \u003c\u003d blk_dev.num_blocks)\n  .then_some(blk_offset)\n  .ok_or(StorageError::BlockDeviceError)\n```\n\nI don\u0027t have a strong preference, it\u0027s very possible for something like this a simple `if` statement is cleaner and more readable :) Just wanted to mention as options.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 18
+      },
+      "revId": "0552b1de9614aa5d44c23451cd62221ccd050db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1d9d77_e41b84e5",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T00:13:20Z",
+      "side": 1,
+      "message": "Oh hmm sorry I may have misunderstood, this feels a bit more confusing to me. My idea was whether we can hide the `BlockWrite` stuff entirely, e.g. something like:\n\n```\npub fn write\u003cB\u003e(\n  blk_dev: \u0026mut impl BlockDevice,\n  offset: usize,\n  data: B,\n  scratch: \u0026mut [u8]\n) -\u003e Result\u003c()\u003e {\n  BlockWrite\u003cB\u003e::write(blk_dev, offset, data, scratch)\n}\n```\n\nNot sure if the compiler allows something like this, but it would be ideal if we could keep the `BlockWrite` wrapper out of the public API entirely (I think, unless it serves a purpose I\u0027m not seeing)",
+      "range": {
+        "startLine": 569,
+        "startChar": 4,
+        "endLine": 569,
+        "endChar": 40
+      },
+      "revId": "0552b1de9614aa5d44c23451cd62221ccd050db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
