@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "536fe692_b0d6f3cb",
+        "filename": "gbl/third_party/libzbi/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-07T01:50:38Z",
+      "side": 1,
+      "message": "Oh I thought you can only override defaults. Looks like they are appended.",
+      "parentUuid": "b5cf790e_73851423",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "cf213a20b9f4154d580f18813b9cb9c240cc55fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d067c5d5_78e875f7",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-06T23:05:27Z",
       "side": 1,
       "message": "Unless we have some specific logic that runs on the device and not the host, I would say we can probably just do one of them. Maybe just host tests for simplicity?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "cf213a20b9f4154d580f18813b9cb9c240cc55fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380dc7ec_c8b41298",
+        "filename": "gbl/third_party/libzbi/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-07T01:50:38Z",
+      "side": 1,
+      "message": "I would feel safer to know tests are passing on target arch. E.g. there are tests that verify `usize`. + it would be good to to be sure about endianness.",
+      "parentUuid": "d067c5d5_78e875f7",
       "range": {
         "startLine": 49,
         "startChar": 0,
