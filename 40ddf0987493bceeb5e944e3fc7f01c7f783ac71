@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93589eff_7bbb90f7",
+        "filename": "gbl/TEST_MAPPING",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-07T03:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8bf895e_7b76d248",
+      "range": {
+        "startLine": 2,
+        "startChar": 10,
+        "endLine": 2,
+        "endChar": 12
+      },
+      "revId": "40ddf0987493bceeb5e944e3fc7f01c7f783ac71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d79f03a_93745e32",
+        "filename": "gbl/TEST_MAPPING",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-07T03:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "249e6c8c_26411879",
+      "range": {
+        "startLine": 2,
+        "startChar": 36,
+        "endLine": 2,
+        "endChar": 39
+      },
+      "revId": "40ddf0987493bceeb5e944e3fc7f01c7f783ac71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f37d5b47_603b1736",
@@ -83,6 +131,30 @@
       "writtenOn": "2023-09-06T23:08:14Z",
       "side": 1,
       "message": "SLO?",
+      "range": {
+        "startLine": 2,
+        "startChar": 36,
+        "endLine": 2,
+        "endChar": 39
+      },
+      "revId": "40ddf0987493bceeb5e944e3fc7f01c7f783ac71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b09f435_3a514910",
+        "filename": "gbl/third_party/libzbi/TEST_MAPPING",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-07T03:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38c5d9b0_79e40c14",
       "range": {
         "startLine": 2,
         "startChar": 36,
