@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c64747c_96b47d55",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T17:47:01Z",
+      "side": 1,
+      "message": "optional: this name was confusing to me, I thought this was from the [bytes crate](https://docs.rs/bytes/latest/bytes/) and spent a bit of time wondering why I couldn\u0027t find the `as_mut_slice()` function anywhere :) Maybe something like `WriteBuffer` would be a bit more unique?",
+      "range": {
+        "startLine": 577,
+        "startChar": 7,
+        "endLine": 577,
+        "endChar": 12
+      },
+      "revId": "c09ca69e285b65aea48acd523b88aacb0ba7f024",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e224db94_6ef2b1b5",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T17:47:01Z",
+      "side": 1,
+      "message": "nit: do we need this namespace? I think `Option` is automatically brought in by the Rust [prelude](https://doc.rust-lang.org/core/prelude/index.html)",
+      "range": {
+        "startLine": 594,
+        "startChar": 34,
+        "endLine": 594,
+        "endChar": 48
+      },
+      "revId": "c09ca69e285b65aea48acd523b88aacb0ba7f024",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

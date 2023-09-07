@@ -187,6 +187,30 @@
       },
       "revId": "0552b1de9614aa5d44c23451cd62221ccd050db5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2cfed40_52a38c64",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T17:47:01Z",
+      "side": 1,
+      "message": "Ack, makes sense thanks for checking, this approach seems reasonable to me. mut/immut param variants are the main case where I really wish Rust had function overloading.",
+      "parentUuid": "b7288ef0_1dac28bd",
+      "range": {
+        "startLine": 569,
+        "startChar": 4,
+        "endLine": 569,
+        "endChar": 40
+      },
+      "revId": "0552b1de9614aa5d44c23451cd62221ccd050db5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
