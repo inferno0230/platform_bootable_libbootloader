@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6e8187_4257bd9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-07T06:13:03Z",
+      "side": 1,
+      "message": "LGTM, few small notes.",
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c4b5c8_290c6016",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-07T06:13:03Z",
+      "side": 1,
+      "message": "Is there a reason that these functions need `\u0026mut self`? Looks like `\u0026self` should be sufficient. Or does block device implementation need to change some state to return this value?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27d36a7_ac2ed9b0",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-07T06:13:03Z",
+      "side": 1,
+      "message": "Can result be just `bool`?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 1
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843f5dee_be7dd5ee",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-07T06:13:03Z",
+      "side": 1,
+      "message": "Possibly no need for `blk_dev: \u0026mut ...` if we can change `num_blocks()` mutability.",
+      "range": {
+        "startLine": 145,
+        "startChar": 15,
+        "endLine": 145,
+        "endChar": 46
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b4bfd4_9dbe360b",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-07T06:13:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be part of the trait? As default implementation. This would make it more object oriented. (same for other functions like write/read)",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 45
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ac21dd_b43f4e17",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-07T06:13:03Z",
+      "side": 1,
+      "message": "Is block_scratch something that is relied on? This seems to overwrite previous one. We probably should use different half of the scratch, if the assumption is that it is the tail of last block.",
+      "range": {
+        "startLine": 234,
+        "startChar": 3,
+        "endLine": 234,
+        "endChar": 61
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91a7d49_07ea330d",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-07T06:13:03Z",
+      "side": 1,
+      "message": "Is this similar idea abstraction to [zerocopy::ByteSlice](https://docs.rs/zerocopy/latest/zerocopy/trait.ByteSlice.html)?",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 588,
+        "endChar": 17
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
