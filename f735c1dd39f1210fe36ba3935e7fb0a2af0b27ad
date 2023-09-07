@@ -36,6 +36,43 @@
       "message": "File is not formatted. Run `buildifier gbl/android_external_rust_crates/BUILD.crc32fast.bazel` to format the file, or apply the suggested fix.",
       "revId": "f735c1dd39f1210fe36ba3935e7fb0a2af0b27ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000053076731",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2746253?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "9e1ea1dc_351f624f",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/android_external_rust_crates/BUILD.crc32fast.bazel",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "    deps \u003d [\"@cfg-if\"],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1baeec80_3934382e",
+        "filename": "gbl/android_external_rust_crates/BUILD.crc32fast.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-07T18:50:48Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/android_external_rust_crates/BUILD.crc32fast.bazel` to format the file, or apply the suggested fix.",
+      "revId": "f735c1dd39f1210fe36ba3935e7fb0a2af0b27ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
