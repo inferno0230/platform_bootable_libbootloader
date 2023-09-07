@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc9aaaf4_09764812",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T16:05:21Z",
+      "side": 1,
+      "message": "I always wonder about this, this is one of the more awkward things about traits IMO - you have to decide at the trait API which functions need to be mutable, but it might be different for different implementations. It seems like the only realistic way to do this is to make every function in a trait take `\u0026mut self` and some implementations just won\u0027t use the mutability?\n\nIn this case, these params might only be discoverable at runtime - e.g. you may have to query the eMMC for block size and number of blocks - which may involve mutating internal private data such as read/write buffers. So I think it has to be mut to allow that?",
+      "parentUuid": "a4c4b5c8_290c6016",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a27d36a7_ac2ed9b0",
         "filename": "gbl/libstorage/src/lib.rs",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-07T06:13:03Z",
       "side": 1,
       "message": "Can result be just `bool`?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 1
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a1708e_d283b4c3",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-07T16:05:21Z",
+      "side": 1,
+      "message": "Ha I asked about this too, the fact that it confused both of us maybe means we should at least add one more quick comment here indicating why we need the `Result` (IIUC it\u0027s because of possible divide-by-zero if `alignment` is zero)",
+      "parentUuid": "a27d36a7_ac2ed9b0",
       "range": {
         "startLine": 123,
         "startChar": 0,
