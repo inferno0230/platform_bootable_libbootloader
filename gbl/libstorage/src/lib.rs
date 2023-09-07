@@ -26,6 +26,8 @@
 
 use core::cmp::min;
 
+pub mod gpt;
+
 /// The type of Result used in this library.
 pub type Result<T> = core::result::Result<T, StorageError>;
 
@@ -37,6 +39,8 @@ pub enum StorageError {
     ScratchTooSmall,
     BlockDeviceError,
     InvalidInput,
+    NoValidGpt,
+    NotExist,
 }
 
 impl Into<&'static str> for StorageError {
@@ -47,6 +51,8 @@ impl Into<&'static str> for StorageError {
             StorageError::ScratchTooSmall => "Not enough scratch buffer",
             StorageError::BlockDeviceError => "Block device error",
             StorageError::InvalidInput => "Invalid input",
+            StorageError::NoValidGpt => "GPT not found",
+            StorageError::NotExist => "Not exists",
         }
     }
 }
@@ -102,22 +108,26 @@ pub trait BlockDevice {
 
 /// Add two usize integers and check overflow
 fn add(lhs: usize, rhs: usize) -> Result<usize> {
-    lhs.checked_add(rhs).ok_or_else(|| StorageError::ArithmeticOverflow)
+    lhs.checked_add(rhs)
+        .ok_or_else(|| StorageError::ArithmeticOverflow)
 }
 
 /// Substract two usize integers and check overflow
 fn sub(lhs: usize, rhs: usize) -> Result<usize> {
-    lhs.checked_sub(rhs).ok_or_else(|| StorageError::ArithmeticOverflow)
+    lhs.checked_sub(rhs)
+        .ok_or_else(|| StorageError::ArithmeticOverflow)
 }
 
 /// Calculate remainders and check overflow
 fn rem(lhs: usize, rhs: usize) -> Result<usize> {
-    lhs.checked_rem(rhs).ok_or_else(|| StorageError::ArithmeticOverflow)
+    lhs.checked_rem(rhs)
+        .ok_or_else(|| StorageError::ArithmeticOverflow)
 }
 
 /// Multiply two numbers and check overflow
 fn mul(lhs: usize, rhs: usize) -> Result<usize> {
-    lhs.checked_mul(rhs).ok_or_else(|| StorageError::ArithmeticOverflow)
+    lhs.checked_mul(rhs)
+        .ok_or_else(|| StorageError::ArithmeticOverflow)
 }
 
 /// Check if `value` is aligned to (multiples of) `alignment`
@@ -214,7 +224,10 @@ fn read_aligned_buffer(
         return read_aligned_offset_and_buffer(blk_dev, offset, out, scratch);
     }
 
-    let aligned_start = min(round_up(offset, blk_dev.block_size())?, add(offset, out.len())?);
+    let aligned_start = min(
+        round_up(offset, blk_dev.block_size())?,
+        add(offset, out.len())?,
+    );
     let aligned_relative_offset = sub(aligned_start, offset)?;
     if aligned_relative_offset < out.len() {
         if is_buffer_aligned(&out[aligned_relative_offset..], blk_dev.alignment())? {
@@ -341,8 +354,13 @@ pub fn read(
     //     blk_dev.alignment()
 
     let out_addr_value = out.as_ptr() as usize;
-    let unaligned_read =
-        min(sub(round_up(out_addr_value, blk_dev.alignment())?, out_addr_value)?, out.len());
+    let unaligned_read = min(
+        sub(
+            round_up(out_addr_value, blk_dev.alignment())?,
+            out_addr_value,
+        )?,
+        out.len(),
+    );
     // Read unaligned part
     let unaligned_out = &mut buffer_alignment_scratch[..unaligned_read];
     read_aligned_buffer(blk_dev, offset, unaligned_out, block_alignment_scratch)?;
@@ -462,7 +480,10 @@ fn write_aligned_buffer(
         return write_aligned_offset_and_buffer(blk_dev, offset, data, scratch);
     }
 
-    let aligned_start = min(round_up(offset, blk_dev.block_size())?, add(offset, data.len())?);
+    let aligned_start = min(
+        round_up(offset, blk_dev.block_size())?,
+        add(offset, data.len())?,
+    );
     let aligned_relative_offset = sub(aligned_start, offset)?;
     if aligned_relative_offset < data.len() {
         if is_buffer_aligned(&data[aligned_relative_offset..], blk_dev.alignment())? {
@@ -526,11 +547,21 @@ fn write_bytes_mut(
 
     // Write unaligned part
     let data_addr_value = data.as_ptr() as usize;
-    let unaligned_write =
-        min(sub(round_up(data_addr_value, blk_dev.alignment())?, data_addr_value)?, data.len());
+    let unaligned_write = min(
+        sub(
+            round_up(data_addr_value, blk_dev.alignment())?,
+            data_addr_value,
+        )?,
+        data.len(),
+    );
     let mut unaligned_data = &mut buffer_alignment_scratch[..unaligned_write];
     unaligned_data.clone_from_slice(&data[..unaligned_write]);
-    write_aligned_buffer(blk_dev, offset, &mut unaligned_data, block_alignment_scratch)?;
+    write_aligned_buffer(
+        blk_dev,
+        offset,
+        &mut unaligned_data,
+        block_alignment_scratch,
+    )?;
     if unaligned_write == data.len() {
         return Ok(());
     }
@@ -595,6 +626,16 @@ pub trait WriteBuffer {
 
     /// Return a bytes slice for the data. Return None if not supported.
     fn as_slice(&mut self) -> Option<&[u8]>;
+
+    // Provided methods
+
+    /// Return the length of the data.
+    fn data_len(&mut self) -> Result<usize> {
+        self.as_slice()
+            .map(|v| v.len())
+            .or(self.as_mut_slice().map(|v| v.len()))
+            .ok_or(StorageError::InvalidInput)
+    }
 }
 
 impl WriteBuffer for &[u8] {
@@ -636,7 +677,11 @@ mod test {
         }
 
         pub fn new_with_data(alignment: usize, block_size: usize, data: &[u8]) -> Self {
-            Self { block_size: block_size, alignment: alignment, storage: Vec::from(data) }
+            Self {
+                block_size: block_size,
+                alignment: alignment,
+                storage: Vec::from(data),
+            }
         }
     }
 
@@ -691,7 +736,14 @@ mod test {
             block_size: usize,
             storage_size: usize,
         ) -> Self {
-            Self { rw_offset, rw_size, misalignment, alignment, block_size, storage_size }
+            Self {
+                rw_offset,
+                rw_size,
+                misalignment,
+                alignment,
+                block_size,
+                storage_size,
+            }
         }
     }
 
@@ -705,7 +757,11 @@ mod test {
     impl AlignedBuffer {
         pub fn new(alignment: usize, size: usize) -> Self {
             let buffer = vec![0u8; size + alignment];
-            Self { buffer, alignment, size }
+            Self {
+                buffer,
+                alignment,
+                size,
+            }
         }
 
         pub fn get(&mut self) -> &mut [u8] {
@@ -1084,7 +1140,13 @@ mod test {
     fn test_write_arithmetic_overflow() {
         let mut blk_dev = TestBlockDevice::new(1, 1, 512);
         let scratch = &mut vec![0u8; required_scratch_size(&mut blk_dev).unwrap()];
-        assert!(write(&mut blk_dev, usize::MAX, vec![0u8; 1].as_mut_slice(), scratch).is_err());
+        assert!(write(
+            &mut blk_dev,
+            usize::MAX,
+            vec![0u8; 1].as_mut_slice(),
+            scratch
+        )
+        .is_err());
         assert!(write(&mut blk_dev, usize::MAX, vec![0u8; 1].as_slice(), scratch).is_err());
     }
 }
