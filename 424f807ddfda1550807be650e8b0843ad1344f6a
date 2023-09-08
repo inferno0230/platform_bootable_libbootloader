@@ -280,6 +280,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5fec983_0b561127",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-08T01:20:27Z",
+      "side": 1,
+      "message": "I\u0027ve played a little with passing `self` to helper function. Here is what I got working:\n```\ntrait Tr {\n    fn f(\u0026mut self) -\u003e bool;\n    fn g(\u0026mut self) -\u003e bool {\n        h(self)\n    }\n}\n\nfn h(a: \u0026mut (impl Tr+?Sized)) -\u003e bool \n{\n    a.f()\n}\n\nstruct A {\n    state: bool,\n}\n\nimpl Tr for A {\n    fn f(\u0026mut self) -\u003e bool {\n        self.state\n    }\n}\n\nfn main() {\n   let mut a \u003d A {state: true};\n   println!(\"res \u003d {}\", a.g()); \n}\n```\nIs it something that would work in this case?",
+      "parentUuid": "de8b8ba5_edeaea37",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 45
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80ac21dd_b43f4e17",
         "filename": "gbl/libstorage/src/lib.rs",
         "patchSetId": 5
