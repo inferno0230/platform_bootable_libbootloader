@@ -302,6 +302,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "688d4e08_14168962",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-08T03:54:36Z",
+      "side": 1,
+      "message": "This is super great! Thanks! I\u0027ve moved the public APIs into the trait.",
+      "parentUuid": "c5fec983_0b561127",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 45
+      },
+      "revId": "424f807ddfda1550807be650e8b0843ad1344f6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80ac21dd_b43f4e17",
