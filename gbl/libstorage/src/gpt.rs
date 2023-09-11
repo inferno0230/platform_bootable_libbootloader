@@ -56,8 +56,8 @@ pub struct GptEntry {
 
 impl GptEntry {
     /// Return the size is in number of blocks of the partition entry
-    pub fn blocks(&self) -> Result<usize> {
-        add(sub(to_usize(self.last)?, to_usize(self.first)?)?, 1)
+    pub fn blocks(&self) -> Result<u64> {
+        add(sub(self.last, self.first)?, 1)
     }
 
     /// Check if this is a "NULL" entry. The first of such entry marks the end of partition entries
@@ -164,10 +164,12 @@ impl<'a> Gpt<'a> {
             return Err(StorageError::InvalidInput);
         }
 
-        let addr_value = buffer.as_ptr() as usize;
-        let aligned = &mut buffer[sub(round_up(addr_value, GPT_ENTRY_ALIGNMENT)?, addr_value)?..];
-        let entries_size = mul(max_entries, GPT_ENTRY_SIZE)?;
-        let (primary, secondary) = aligned.split_at_mut(GPT_HEADER_SIZE_PADDED + entries_size);
+        let addr_value = buffer.as_ptr() as u64;
+        let aligned = &mut buffer
+            [to_usize(sub(round_up(addr_value, GPT_ENTRY_ALIGNMENT as u64)?, addr_value)?)?..];
+        let entries_size = mul(max_entries as u64, GPT_ENTRY_SIZE as u64)?;
+        let split_pos = add(GPT_HEADER_SIZE_PADDED as u64, entries_size)?;
+        let (primary, secondary) = aligned.split_at_mut(to_usize(split_pos)?);
         let (primary_header, primary_entries) = primary.split_at_mut(GPT_HEADER_SIZE_PADDED);
         let (secondary_header, secondary_entries) = secondary.split_at_mut(GPT_HEADER_SIZE_PADDED);
 
@@ -178,15 +180,18 @@ impl<'a> Gpt<'a> {
             primary_header: primary_header,
             primary_entries: primary_entries,
             secondary_header: secondary_header,
-            secondary_entries: &mut secondary_entries[..entries_size],
+            secondary_entries: &mut secondary_entries[..to_usize(entries_size)?],
         })
     }
 
     /// The minimum buffer size needed for `new_from_buffer()`
     pub fn required_buffer_size(max_entries: usize) -> Result<usize> {
         // Add 7 more bytes to accommodate 8-byte alignment.
-        let entries_size = mul(max_entries, GPT_ENTRY_SIZE)?;
-        add(mul(2, add(GPT_HEADER_SIZE_PADDED, entries_size)?)?, GPT_ENTRY_ALIGNMENT - 1)
+        let entries_size = mul(max_entries as u64, GPT_ENTRY_SIZE as u64)?;
+        to_usize(add(
+            mul(2, add(GPT_HEADER_SIZE_PADDED as u64, entries_size)?)?,
+            (GPT_ENTRY_ALIGNMENT - 1) as u64,
+        )?)
     }
 
     /// Return the list of GPT entries.
@@ -293,7 +298,7 @@ impl<'a> Gpt<'a> {
         // Entries position for restoring.
         let primary_entries_blk = 2;
         let primary_entries_pos = mul(primary_entries_blk, block_size)?;
-        let secondary_entries_pos = sub(secondary_header_pos, GPT_MAX_ENTRIES_SIZE)?;
+        let secondary_entries_pos = sub(secondary_header_pos, GPT_MAX_ENTRIES_SIZE as u64)?;
         let secondary_entries_blk = div(secondary_entries_pos, block_size)?;
 
         let primary_valid = self.validate_gpt(blk_dev, scratch, HeaderType::Primary)?;
@@ -352,11 +357,11 @@ pub(crate) fn gpt_sync(
 fn check_offset(
     blk_dev: &mut (impl BlockDevice + ?Sized),
     entry: &GptEntry,
-    offset: usize,
-    len: usize,
-) -> Result<usize> {
+    offset: u64,
+    len: u64,
+) -> Result<u64> {
     match add(offset, len)? <= mul(entry.blocks()?, blk_dev.block_size())? {
-        true => Ok(add(mul(to_usize(entry.first)?, blk_dev.block_size())?, offset)?),
+        true => Ok(add(mul(entry.first, blk_dev.block_size())?, offset)?),
         false => Err(StorageError::OutOfRange),
     }
 }
@@ -366,13 +371,13 @@ pub(crate) fn read_gpt_partition(
     blk_dev: &mut (impl BlockDevice + ?Sized),
     gpt: &Gpt,
     part_name: &str,
-    offset: usize,
+    offset: u64,
     out: &mut [u8],
     scratch: &mut [u8],
 ) -> Result<()> {
     match gpt.find_partition(part_name) {
         Ok(Some(e)) => {
-            let abs_offset = check_offset(blk_dev, e, offset, out.len())?;
+            let abs_offset = check_offset(blk_dev, e, offset, out.len() as u64)?;
             blk_dev.read(abs_offset, out, scratch)
         }
         _ => Err(StorageError::NotExist),
@@ -384,7 +389,7 @@ pub(crate) fn write_gpt_partition<B>(
     blk_dev: &mut (impl BlockDevice + ?Sized),
     gpt: &Gpt,
     part_name: &str,
-    offset: usize,
+    offset: u64,
     mut data: B,
     scratch: &mut [u8],
 ) -> Result<()>
@@ -393,7 +398,7 @@ where
 {
     match gpt.find_partition(part_name) {
         Ok(Some(e)) => {
-            let abs_offset = check_offset(blk_dev, e, offset, data.data_len()?)?;
+            let abs_offset = check_offset(blk_dev, e, offset, data.data_len()? as u64)?;
             blk_dev.write(abs_offset, data, scratch)
         }
         _ => Err(StorageError::NotExist),
@@ -419,23 +424,23 @@ mod test {
     }
 
     impl BlockDevice for GptBlockDevice {
-        fn block_size(&mut self) -> usize {
+        fn block_size(&mut self) -> u64 {
             self.blk.block_size()
         }
 
-        fn num_blocks(&mut self) -> usize {
+        fn num_blocks(&mut self) -> u64 {
             self.blk.num_blocks()
         }
 
-        fn alignment(&mut self) -> usize {
+        fn alignment(&mut self) -> u64 {
             self.blk.alignment()
         }
 
-        fn read_blocks(&mut self, blk_offset: usize, out: &mut [u8]) -> bool {
+        fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> bool {
             self.blk.read_blocks(blk_offset, out)
         }
 
-        fn write_blocks(&mut self, blk_offset: usize, data: &[u8]) -> bool {
+        fn write_blocks(&mut self, blk_offset: u64, data: &[u8]) -> bool {
             self.num_writes += 1;
             self.blk.write_blocks(blk_offset, data)
         }
