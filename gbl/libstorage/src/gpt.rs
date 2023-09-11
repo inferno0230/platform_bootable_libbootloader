@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::{add, mul, round_up, sub, BlockDevice, Result, StorageError, WriteBuffer};
+use crate::{add, mul, round_up, sub, to_usize, BlockDevice, Result, StorageError, WriteBuffer};
 use core::default::Default;
 use crc32fast::Hasher;
 use zerocopy::{AsBytes, FromBytes, LayoutVerified};
@@ -52,8 +52,8 @@ pub struct GptEntry {
 
 impl GptEntry {
     /// Return the size is in number of blocks of the partition entry
-    fn blocks(&self) -> Result<usize> {
-        add(sub(self.last as usize, self.first as usize)?, 1)
+    fn blocks(&self) -> Result<u64> {
+        add(sub(self.last as u64, self.first as u64)?, 1)
     }
 
     /// Check if this is a "NULL" entry. The first of such entry marks the end of partition entries
@@ -134,12 +134,13 @@ impl Gpt {
     pub fn new_from_buffer(buffer: &mut [u8]) -> Result<&mut Gpt> {
         match buffer.len() >= Self::required_buffer_size() {
             true => {
-                let addr_value = buffer.as_ptr() as usize;
+                let addr_value = buffer.as_ptr() as u64;
                 let aligned = sub(round_up(addr_value, 8)?, addr_value)?;
-                let ret = LayoutVerified::<_, Gpt>::new_from_prefix(&mut buffer[aligned..])
-                    .unwrap()
-                    .0
-                    .into_mut();
+                let ret =
+                    LayoutVerified::<_, Gpt>::new_from_prefix(&mut buffer[to_usize(aligned)?..])
+                        .unwrap()
+                        .0
+                        .into_mut();
                 ret.valid = 0;
                 Ok(ret)
             }
@@ -275,11 +276,11 @@ pub fn gpt_sync(
 fn check_offset(
     blk_dev: &mut (impl BlockDevice + ?Sized),
     entry: &GptEntry,
-    offset: usize,
-    len: usize,
-) -> Result<usize> {
+    offset: u64,
+    len: u64,
+) -> Result<u64> {
     match add(offset, len)? <= mul(entry.blocks()?, blk_dev.block_size())? {
-        true => Ok(add(mul(entry.first as usize, blk_dev.block_size())?, offset)?),
+        true => Ok(add(mul(entry.first, blk_dev.block_size())?, offset)?),
         false => Err(StorageError::OutOfRange),
     }
 }
@@ -289,13 +290,13 @@ pub fn read_gpt(
     blk_dev: &mut (impl BlockDevice + ?Sized),
     gpt: &Gpt,
     part_name: &str,
-    offset: usize,
+    offset: u64,
     out: &mut [u8],
     scratch: &mut [u8],
 ) -> Result<()> {
     match gpt.find_partition(part_name) {
         Ok(Some(e)) => {
-            let abs_offset = check_offset(blk_dev, e, offset, out.len())?;
+            let abs_offset = check_offset(blk_dev, e, offset, out.len() as u64)?;
             blk_dev.read(abs_offset, out, scratch)
         }
         _ => Err(StorageError::NotExist),
@@ -307,7 +308,7 @@ pub fn write_gpt<B>(
     blk_dev: &mut (impl BlockDevice + ?Sized),
     gpt: &Gpt,
     part_name: &str,
-    offset: usize,
+    offset: u64,
     mut data: B,
     scratch: &mut [u8],
 ) -> Result<()>
@@ -316,7 +317,7 @@ where
 {
     match gpt.find_partition(part_name) {
         Ok(Some(e)) => {
-            let abs_offset = check_offset(blk_dev, e, offset, data.data_len()?)?;
+            let abs_offset = check_offset(blk_dev, e, offset, data.data_len()? as u64)?;
             blk_dev.write(abs_offset, data, scratch)
         }
         _ => Err(StorageError::NotExist),
@@ -355,23 +356,23 @@ mod test {
     }
 
     impl BlockDevice for GptBlockDevice {
-        fn block_size(&mut self) -> usize {
+        fn block_size(&mut self) -> u64 {
             self.blk.block_size()
         }
 
-        fn num_blocks(&mut self) -> usize {
+        fn num_blocks(&mut self) -> u64 {
             self.blk.num_blocks()
         }
 
-        fn alignment(&mut self) -> usize {
+        fn alignment(&mut self) -> u64 {
             self.blk.alignment()
         }
 
-        fn read_blocks(&mut self, blk_offset: usize, out: &mut [u8]) -> bool {
+        fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> bool {
             self.blk.read_blocks(blk_offset, out)
         }
 
-        fn write_blocks(&mut self, blk_offset: usize, data: &[u8]) -> bool {
+        fn write_blocks(&mut self, blk_offset: u64, data: &[u8]) -> bool {
             self.num_writes += 1;
             self.blk.write_blocks(blk_offset, data)
         }
