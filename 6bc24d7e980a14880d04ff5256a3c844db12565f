@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "580ddd28_300b95d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-11T20:32:32Z",
+      "side": 1,
+      "message": "+cc dovs@ as well who has worked with some GPT stuff on Gigaboot and may have insight into the API surface based on that experience",
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e6207d7_35e8060c",
