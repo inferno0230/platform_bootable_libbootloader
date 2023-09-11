@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3aead2_92f864c8",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "I was referring to our definitions in fuchsia https://cs.opensource.google/fuchsia/fuchsia/+/main:zircon/system/public/zircon/hw/gpt.h;l\u003d40 which doesn\u0027t use packed. The structure should have no padding by its definition.",
+      "parentUuid": "2e6207d7_35e8060c",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "970206ec_5ba462de",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-11T19:07:52Z",
       "side": 1,
       "message": "optional: we do enough fiddling with UTF-16 here that it may be worth providing a helper conversion function, e.g. maybe something like this which writes to and wraps a provided u8 buffer:\n\n```\nfn name_to_str\u003c\u0027a, \u0027b\u003e(\u0026\u0027a self, buffer: \u0026\u0027b mut [u8]) -\u003e Result\u003c\u0026\u0027b str\u003e {\n  let index \u003d 0;\n  for c in char::decode_utf16(self.name) {\n    match c.unwrap_or(char::REPLACEMENT_CHARACTER) {\n      \u0027\\0\u0027 \u003d\u003e break;\n      c if c.len_utf8() \u003c\u003d buffer[index..].len() \u003d\u003e {\n          index +\u003d c.encode_utf8(buffer[index..]).len()\n      }\n      _ \u003d\u003e Err(...)  // Not enough space in `buffer`.\n    }\n  }\n  // _unchecked should be OK here since we wrote each utf8 byte ourselves,\n  // but it\u0027s just an optimization, checked version would be fine also.\n  unsafe { str::from_utf8_unchecked(buffer[..index]) }\n}\n```\n\nThat way all the conversion grossness is tucked into a single place. But it\u0027s up to you, if it wouldn\u0027t be useful it may not be worth the complexity, and depending on usage it also may be less efficient since we do a full conversion each time we want to access the `\u0026str` name.",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11519e8_c375b38f",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done. Added. This is very useful.",
+      "parentUuid": "970206ec_5ba462de",
       "range": {
         "startLine": 50,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e5affc3_afc4fd93",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4047acc2_1a392225",
+      "range": {
+        "startLine": 56,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ca2abec_39115b7f",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-09-11T19:07:52Z",
       "side": 1,
       "message": "I\u0027m not sure if there\u0027s a corner case here that `from_u32()` handles better, but `decode_utf16()` (https://doc.rust-lang.org/std/primitive.char.html#method.decode_utf16) seems like it may be a slightly more natural fit here? Something like:\n\n```\nfor val in char::decode_utf16(self.name) {\n  match val.unwrap_or(char::REPLACEMENT_CHARACTER) {\n    \u0027\\0\u0027 \u003d\u003e break,\n    c \u003d\u003e write!(f, \"{c}\")\n  }\n}\n```\n\nbut if that doesn\u0027t work like I think it does or you prefer `from_u32()` it seems fine as well.",
+      "range": {
+        "startLine": 74,
+        "startChar": 34,
+        "endLine": 74,
+        "endChar": 42
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1676222_07543292",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done. Used `name_to_str()`",
+      "parentUuid": "6ca2abec_39115b7f",
       "range": {
         "startLine": 74,
         "startChar": 34,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfcba745_15aa8fab",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8d19f25_db30b691",
+      "range": {
+        "startLine": 86,
+        "startChar": 25,
+        "endLine": 86,
+        "endChar": 28
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26271e86_10ec90a7",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-09-11T19:07:52Z",
       "side": 1,
       "message": "nit: prefer to create named constants for magic values even if we only use them once for a little bit of self-documentation.",
+      "range": {
+        "startLine": 87,
+        "startChar": 38,
+        "endLine": 87,
+        "endChar": 56
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "051e5ca4_5da1005d",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26271e86_10ec90a7",
       "range": {
         "startLine": 87,
         "startChar": 38,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce0a8c57_d93f0ebe",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79acb03b_433b113a",
+      "range": {
+        "startLine": 92,
+        "startChar": 23,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc9b1c44_160301af",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-09-11T19:07:52Z",
       "side": 1,
       "message": "Is it possible to base this off of `GPT_HEADER_SIZE` instead of hardcoding our size assumptions, e.g. round up to the nearest 8-bytes (assuming that\u0027s what this does)?\n\nIf not, then we should have a unit test that verifies that the relationship between these constants is correct.",
+      "range": {
+        "startLine": 104,
+        "startChar": 38,
+        "endLine": 104,
+        "endChar": 40
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "266b3c3a_83238147",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done. Derived from GPT_HEADER_SIZE",
+      "parentUuid": "bc9b1c44_160301af",
       "range": {
         "startLine": 104,
         "startChar": 38,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29a6e800_4044ac30",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done. Checked `entries_count` while validating crc32 and compared to `max_entries` passed from users.",
+      "parentUuid": "7a00446d_cf51d7f5",
+      "range": {
+        "startLine": 105,
+        "startChar": 32,
+        "endLine": 105,
+        "endChar": 64
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "801faa88_3e7f454a",
@@ -238,6 +454,30 @@
       "writtenOn": "2023-09-11T19:07:52Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 110,
+        "startChar": 78,
+        "endLine": 110,
+        "endChar": 88
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b550b1_4749fac6",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "801faa88_3e7f454a",
       "range": {
         "startLine": 110,
         "startChar": 78,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7abb38_420dc88d",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bec32b8_7058b4c0",
+      "range": {
+        "startLine": 111,
+        "startChar": 51,
+        "endLine": 111,
+        "endChar": 60
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d625580_d224803a",
@@ -284,6 +548,30 @@
       "writtenOn": "2023-09-11T19:07:52Z",
       "side": 1,
       "message": "Why do we need to pad here?",
+      "range": {
+        "startLine": 122,
+        "startChar": 25,
+        "endLine": 122,
+        "endChar": 47
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff1274b_d807f985",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done. Logic pushed into buffer partioning. This allows GptEntry array to start at aligned address.",
+      "parentUuid": "8d625580_d224803a",
       "range": {
         "startLine": 122,
         "startChar": 25,
@@ -317,6 +605,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b9565a1_c4ff8590",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done. Switched to partition splitting.",
+      "parentUuid": "cc6888ea_8f46dd53",
+      "range": {
+        "startLine": 124,
+        "startChar": 26,
+        "endLine": 124,
+        "endChar": 42
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66c8ee5f_a4b6c333",
@@ -330,6 +642,30 @@
       "writtenOn": "2023-09-11T19:07:52Z",
       "side": 1,
       "message": "Can we add a note about the expected contents of the given `buffer` and state of the initialized `Gpt`? It looks like this is not expected to actually have valid data already in `buffer` but is just essentially an allocator and returns an uninitialized/invalid `Gpt` object, is that right?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 54
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc3d02a_964ab570",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done. Mentioned the created instance is uninitialized",
+      "parentUuid": "66c8ee5f_a4b6c333",
       "range": {
         "startLine": 132,
         "startChar": 0,
@@ -363,6 +699,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa3ac7a_d9464855",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d06de91c_c6e8b593",
+      "range": {
+        "startLine": 136,
+        "startChar": 12,
+        "endLine": 136,
+        "endChar": 16
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a27727e9_9bcf4cdf",
@@ -376,6 +736,30 @@
       "writtenOn": "2023-09-11T19:07:52Z",
       "side": 1,
       "message": "nit: can we use `core::mem::align_of\u003cGpt\u003e()` here?",
+      "range": {
+        "startLine": 138,
+        "startChar": 55,
+        "endLine": 138,
+        "endChar": 56
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc706b0_d8a47eee",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a27727e9_9bcf4cdf",
       "range": {
         "startLine": 138,
         "startChar": 55,
@@ -409,6 +793,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f61d94_6ae340cf",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a90fe4f_42473e8b",
+      "range": {
+        "startLine": 153,
+        "startChar": 38,
+        "endLine": 153,
+        "endChar": 39
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "730e5f9c_d93e7fc3",
@@ -422,6 +830,30 @@
       "writtenOn": "2023-09-11T19:07:52Z",
       "side": 1,
       "message": "Is it more efficient at all to clip to `self.num_valid_entries` here rather than later? I\u0027m assuming not, since there\u0027s no copying happening it probably doesn\u0027t make any difference how large this slice is when calling `new_slice()` and `unwrap()`.",
+      "range": {
+        "startLine": 161,
+        "startChar": 77,
+        "endLine": 161,
+        "endChar": 79
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d63f90d_c3b92559",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done. entries capped to user specified max. Should be ok since there should be no copying.",
+      "parentUuid": "730e5f9c_d93e7fc3",
       "range": {
         "startLine": 161,
         "startChar": 77,
@@ -455,6 +887,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d173f6e9_d6b8f627",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done. Changed to usize",
+      "parentUuid": "3e200ae6_89a82761",
+      "range": {
+        "startLine": 163,
+        "startChar": 33,
+        "endLine": 163,
+        "endChar": 50
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18d59f80_97e6e7d2",
@@ -468,6 +924,30 @@
       "writtenOn": "2023-09-11T19:07:52Z",
       "side": 1,
       "message": "Do we need this case? `self.entries()` should already limit the returned slice to just the valid entries right?",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 13
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a92e514c_9c3e7984",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done. Removed.",
+      "parentUuid": "18d59f80_97e6e7d2",
       "range": {
         "startLine": 173,
         "startChar": 0,
@@ -501,6 +981,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8582e447_48f3364a",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done. Switched to use `name_to_str()`.",
+      "parentUuid": "266804ed_5912cf67",
+      "range": {
+        "startLine": 178,
+        "startChar": 15,
+        "endLine": 178,
+        "endChar": 44
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01a30e40_76fed915",
@@ -514,6 +1018,30 @@
       "writtenOn": "2023-09-11T19:07:52Z",
       "side": 1,
       "message": "Doesn\u0027t this index depend on the number and size of partition entries reported by the header?",
+      "range": {
+        "startLine": 215,
+        "startChar": 54,
+        "endLine": 215,
+        "endChar": 56
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a44716e_23b9f060",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done. It actually depends on block size. The value here assumes 512 bytes block. It will be different for 4096. Now it\u0027s calculated from block size.",
+      "parentUuid": "01a30e40_76fed915",
       "range": {
         "startLine": 215,
         "startChar": 54,
@@ -547,6 +1075,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77852ae9_c3a45321",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc968ade_dda579a5",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 3
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d564466c_aff7669e",
@@ -560,6 +1112,30 @@
       "writtenOn": "2023-09-11T19:07:52Z",
       "side": 1,
       "message": "We probably also need a check here for casting `u64` to `usize`.",
+      "range": {
+        "startLine": 282,
+        "startChar": 39,
+        "endLine": 282,
+        "endChar": 47
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be56a09_fb5c813e",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d564466c_aff7669e",
       "range": {
         "startLine": 282,
         "startChar": 39,
@@ -593,6 +1169,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3f052e_368c98c4",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f442e9b0_396fd60e",
+      "range": {
+        "startLine": 287,
+        "startChar": 24,
+        "endLine": 287,
+        "endChar": 47
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a877df5_0547bd16",
@@ -606,6 +1206,30 @@
       "writtenOn": "2023-09-11T19:07:52Z",
       "side": 1,
       "message": "nit: this name is a bit misleading, it sounds like it\u0027s reading the GPT headers. WDYT about `read_partition` or `read_gpt_partition`?",
+      "range": {
+        "startLine": 288,
+        "startChar": 7,
+        "endLine": 288,
+        "endChar": 15
+      },
+      "revId": "6bc24d7e980a14880d04ff5256a3c844db12565f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0becb918_7a890359",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-11T23:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a877df5_0547bd16",
       "range": {
         "startLine": 288,
         "startChar": 7,
