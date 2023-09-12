@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be49f23a_9699d839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-09-12T23:18:57Z",
+      "side": 1,
+      "message": "Looks great, just some suggestions on comment wording.",
+      "revId": "9afa6372fa665e67a3ac2995d75e7bd2d2c85636",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd75853_ea455db3",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-09-12T23:18:57Z",
+      "side": 1,
+      "message": "Nit(wording): Return the partition entry size in blocks",
+      "revId": "9afa6372fa665e67a3ac2995d75e7bd2d2c85636",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100503a3_ab29dedc",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-09-12T23:18:57Z",
+      "side": 1,
+      "message": "Nit(wording): Return whether this is a `NULL` entry. The first null entry marks the end of the partition entries.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "9afa6372fa665e67a3ac2995d75e7bd2d2c85636",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff922e17_0796faba",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-09-12T23:18:57Z",
+      "side": 1,
+      "message": "Would this be better in the `impl GptHeader`? Something like\n```\nimpl GptHeader {\n    fn from_bytes(bytes: \u0026mut [u8]) -\u003e \u0026mut Self {\n       ...\n    }\n}\n```",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "9afa6372fa665e67a3ac2995d75e7bd2d2c85636",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19819b92_214446a4",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-09-12T23:18:57Z",
+      "side": 1,
+      "message": "What do you think about turning this into a method of `GptHeader`?",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 1
+      },
+      "revId": "9afa6372fa665e67a3ac2995d75e7bd2d2c85636",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82fd2344_ee3bcd9b",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-09-12T23:18:57Z",
+      "side": 1,
+      "message": "Nit(wording): Helper function for loading and validating GPT header and entries.",
+      "revId": "9afa6372fa665e67a3ac2995d75e7bd2d2c85636",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
