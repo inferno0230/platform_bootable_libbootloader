@@ -22,6 +22,30 @@
       },
       "revId": "ff8cc3715f2e508a37378628ae6db19c6cc819ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323696d3_53b7952e",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-12T20:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95e41493_5ddce7ca",
+      "range": {
+        "startLine": 475,
+        "startChar": 61,
+        "endLine": 475,
+        "endChar": 64
+      },
+      "revId": "ff8cc3715f2e508a37378628ae6db19c6cc819ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

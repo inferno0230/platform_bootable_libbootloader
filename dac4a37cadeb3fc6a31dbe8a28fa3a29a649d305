@@ -213,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d3ca6a_3284ff7f",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-12T20:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "defe016d_8d1847ea",
+      "range": {
+        "startLine": 91,
+        "startChar": 47,
+        "endLine": 91,
+        "endChar": 59
+      },
+      "revId": "dac4a37cadeb3fc6a31dbe8a28fa3a29a649d305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59a716e4_a52e96f8",
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "\u003e The offset of entry table is given by entries field in the gpt header. The validate_gpt() function validates GPT header first and then use the entries field to load/validate entries.\n\nAh gotcha thanks\n\n\u003e when we are restoring secondary header, because we have no valid entries value to start with, we simply always write to this position which corresponds to assuming maximum number of entries.\n\nCould we wait to calculate this information until that point, so that we can use the known entries size from the primary rather than defaulting to the max?\n\nI\u0027m worried that if a device doesn\u0027t use the max entries this might clobber some partition data, e.g. if the initial GPT only had a small number of entries and the last partition goes right up to the edge of the entries block.",
       "parentUuid": "96d98fbc_a549cfaa",
+      "range": {
+        "startLine": 291,
+        "startChar": 62,
+        "endLine": 291,
+        "endChar": 82
+      },
+      "revId": "dac4a37cadeb3fc6a31dbe8a28fa3a29a649d305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "797c49cf_b1e540a7",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-12T20:21:57Z",
+      "side": 1,
+      "message": "I revisit the GPT spec in the UEFI specification and found this requirement:\n\n\u003eA minimum of 16,384 bytes of space must be reserved for the GPT Partition Entry Array.\n\nLooks like we\u0027ll need to give that much space for the entry table part. Otherwise other library may consider the restored table invalid.",
+      "parentUuid": "5ba1a94b_ab8315ce",
       "range": {
         "startLine": 291,
         "startChar": 62,
