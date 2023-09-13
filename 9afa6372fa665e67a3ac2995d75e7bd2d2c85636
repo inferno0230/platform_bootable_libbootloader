@@ -119,6 +119,29 @@
       "message": "Nit(wording): Helper function for loading and validating GPT header and entries.",
       "revId": "9afa6372fa665e67a3ac2995d75e7bd2d2c85636",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff77fb3_07d7ca21",
+        "filename": "gbl/tools/gen_gpt_disk.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-13T06:17:58Z",
+      "side": 1,
+      "message": "typo: KB",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "9afa6372fa665e67a3ac2995d75e7bd2d2c85636",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
