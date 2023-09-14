@@ -16,6 +16,24 @@
       "message": "Oh, I forgot to add BUILD file to CL.\nI also had tests section if we want to include them:\n```\nload(\"@rules_rust//rust:defs.bzl\", \"rust_library\")\nload(\"@rules_rust//rust:defs.bzl\", \"rust_test\")\n\npackage(\n    default_visibility \u003d [\"//visibility:public\"],\n)\n\n...\n\nrust_test(\n    name \u003d \"libzbi_test\",\n    crate \u003d \":libzbi\",\n    crate_features \u003d [\"zerocopy_0_6\"],\n    deps \u003d [\n        \"@bitflags\",\n        \"@hex\",\n        \"@zerocopy\",\n    ],\n)\n```",
       "revId": "a49ad5cc73d9134a538c52025d906764d9815d82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3e8816_b64e40f3",
+        "filename": "gbl/third_party/libzbi/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-14T01:03:32Z",
+      "side": 1,
+      "message": "Done. Thanks.",
+      "parentUuid": "2efbd509_524a9c8e",
+      "revId": "a49ad5cc73d9134a538c52025d906764d9815d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
