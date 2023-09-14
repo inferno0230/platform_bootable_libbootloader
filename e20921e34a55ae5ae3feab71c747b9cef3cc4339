@@ -1,0 +1,71 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000053679315",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2751305?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "a0c0708f_4ee8a05e",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/libefi/BUILD",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "    clang_flags \u003d select({\n        \"@gbl//toolchain:gbl_rust_uefi_x86_32\": [\"-m32\"],\n        \"//conditions:default\": [\"-m64\"],\n    }),\n"
+            },
+            {
+              "path": "gbl/libefi/BUILD",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libefi/BUILD",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libefi/BUILD",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "    crate_name \u003d \"efi\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "37b2aa20_c802cff5",
+        "filename": "gbl/libefi/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-14T16:58:52Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/libefi/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "e20921e34a55ae5ae3feab71c747b9cef3cc4339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
