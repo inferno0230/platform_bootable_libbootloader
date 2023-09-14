@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f80843b_447b089b",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-14T17:14:40Z",
+      "side": 1,
+      "message": "optional: it looks like some of these variables are now usually cast to `u64`, would it simplify anything to define some/all of them as `u64` here instead?",
+      "range": {
+        "startLine": 114,
+        "startChar": 27,
+        "endLine": 114,
+        "endChar": 32
+      },
+      "revId": "578e440ce8854c9e3fa8eab713df068975f225af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a19e5d4_53e25152",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-14T17:14:40Z",
+      "side": 1,
+      "message": "optional: would it be easier to take this input as `u64`?",
+      "range": {
+        "startLine": 157,
+        "startChar": 40,
+        "endLine": 157,
+        "endChar": 45
+      },
+      "revId": "578e440ce8854c9e3fa8eab713df068975f225af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41bd9e7_6723930f",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-14T17:14:40Z",
+      "side": 1,
+      "message": "Maybe a ridiculous question but do we need to worry about potentially larger than 64-bit pointers? I know there is some research being done around adding some metadata do pointers for e.g. provenance or ACLs, but I\u0027m not sure if that uses bits in the existing pointer space or actually makes pointers larger.\n\nWe likely won\u0027t have to worry about this anytime soon, but I wonder if it might be worth just something like a quick check:\n\n```\n// If this ever fails we need to adjust all code for \u003e64 bit pointers and size.\nassert!(size_of\u003cu64\u003e() \u003e\u003d size_of\u003c*const u8\u003e());\nassert!(size_of\u003cu64\u003e() \u003e\u003d size_of\u003cusize\u003e());\n```\n\nThis could probably just be a unittest rather than a runtime check in the actual code. I really wish Rust had a static assert in the standard library without having to bring in additional crates :/",
+      "range": {
+        "startLine": 164,
+        "startChar": 41,
+        "endLine": 164,
+        "endChar": 47
+      },
+      "revId": "578e440ce8854c9e3fa8eab713df068975f225af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
