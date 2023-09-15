@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227073aa_f436cba2",
+        "filename": "gbl/libefi/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-15T15:05:05Z",
+      "side": 1,
+      "message": "Will this also test the bindgen auto-generated tests? IIUC there are some tests it automatically builds to validate struct layout/alignment/etc",
+      "range": {
+        "startLine": 96,
+        "startChar": 12,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "9d3633e0d91a1df2863b4c192fd2a82008ddeacb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
