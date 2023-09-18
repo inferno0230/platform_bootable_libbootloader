@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa7e525_3437351f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-09-18T06:30:45Z",
+      "side": 1,
+      "message": "Hey Ram,\nAccording to the guide test should meet SLOs.\nPostsubmit was [passing](https://android-build.corp.google.com/test_hub/search/?filter\u003d\u0026invfilter\u003dunhealthyInvocations\u0026invfilter\u003dstaleInvocations\u0026query\u003dbranch%3Agit_main+target%3A%28cf_x86_64_phone-trunk_food-userdebug%7Ccf_x86_64_phone-trunk_staging-userdebug%29+testsub%3Alibzbi_device_test\u0026tab\u003dtests) for at least a week now.\nIs it OK to add \u0027presubmit\u0027 now? Or is there different process to promote tests?",
+      "revId": "8f45378166c8cdd269a59d03f6c0c978633ddca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
