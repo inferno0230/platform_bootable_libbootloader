@@ -149,7 +149,10 @@ impl<B: ByteSlice + PartialEq> ZbiItem<B> {
         }
 
         let (item_payload, tail) = payload.split_at(item_payload_len);
-        let item = ZbiItem { header: hdr, payload: item_payload };
+        let item = ZbiItem {
+            header: hdr,
+            payload: item_payload,
+        };
         Ok((item, tail))
     }
 
@@ -403,8 +406,13 @@ impl<B: ByteSliceMut + PartialEq> ZbiContainer<B> {
     /// * `Ok(ZbiContainer)` - on success
     /// * Err([`ZbiError`]) - on error
     pub fn new(buffer: B) -> ZbiResult<Self> {
-        let (item, buffer) =
-            ZbiItem::new(buffer, ZbiType::Container, ZBI_CONTAINER_MAGIC, ZbiFlags::default(), 0)?;
+        let (item, buffer) = ZbiItem::new(
+            buffer,
+            ZbiType::Container,
+            ZBI_CONTAINER_MAGIC,
+            ZbiFlags::default(),
+            0,
+        )?;
 
         Self::construct(item.header, buffer)
     }
@@ -567,8 +575,13 @@ impl<B: ByteSliceMut + PartialEq> ZbiContainer<B> {
         }
 
         let length = self.get_payload_length_usize();
-        let (item, _) =
-            ZbiItem::new(&mut self.buffer[length..], type_, extra, flags, payload_length)?;
+        let (item, _) = ZbiItem::new(
+            &mut self.buffer[length..],
+            type_,
+            extra,
+            flags,
+            payload_length,
+        )?;
         let used = length
             .checked_add(core::mem::size_of::<ZbiHeader>())
             .ok_or(ZbiError::LengthOverflow)?
@@ -647,7 +660,10 @@ impl<B: ByteSlice + PartialEq + DerefMut> ZbiContainer<B> {
         &mut self,
     ) -> ZbiContainerIterator<impl ByteSliceMut + Debug + Default + PartialEq + '_> {
         let length = self.get_payload_length_usize();
-        ZbiContainerIterator { state: Ok(()), buffer: &mut self.buffer[..length] }
+        ZbiContainerIterator {
+            state: Ok(()),
+            buffer: &mut self.buffer[..length],
+        }
     }
 }
 
@@ -1218,10 +1234,14 @@ mod tests {
     }
     impl<'a> TestZbiBuilder<'a> {
         pub fn new(buffer: &'a mut [u8]) -> TestZbiBuilder<'a> {
-            TestZbiBuilder { buffer, tail_offset: 0 }
+            TestZbiBuilder {
+                buffer,
+                tail_offset: 0,
+            }
         }
         pub fn add<T: AsBytes>(mut self, t: T) -> Self {
-            t.write_to_prefix(&mut self.buffer[self.tail_offset..]).unwrap();
+            t.write_to_prefix(&mut self.buffer[self.tail_offset..])
+                .unwrap();
             self.tail_offset += size_of::<T>();
             self
         }
@@ -1332,8 +1352,9 @@ mod tests {
         assert_eq!(*item.header, expect);
         assert_eq!(item.payload.len(), expect.length.try_into().unwrap());
 
-        let u32_array =
-            Ref::<&[u8], [u32]>::new_slice_from_prefix(&buffer.0[..ZBI_HEADER_SIZE], 8).unwrap().0;
+        let u32_array = Ref::<&[u8], [u32]>::new_slice_from_prefix(&buffer.0[..ZBI_HEADER_SIZE], 8)
+            .unwrap()
+            .0;
         assert_eq!(u32_array[0], expect.type_);
         assert_eq!(u32_array[1], expect.length);
         assert_eq!(u32_array[2], expect.extra);
@@ -1379,9 +1400,13 @@ mod tests {
     #[test]
     fn zbi_test_item_parse() {
         let mut buffer = ZbiAligned::default();
-        let buffer = TestZbiBuilder::new(&mut buffer.0[..]).container_hdr(0).build();
+        let buffer = TestZbiBuilder::new(&mut buffer.0[..])
+            .container_hdr(0)
+            .build();
         let buffer_hdr_extra_expected =
-            Ref::<&[u8], [u32]>::new_slice_from_prefix(&buffer[8..12], 1).unwrap().0[0];
+            Ref::<&[u8], [u32]>::new_slice_from_prefix(&buffer[8..12], 1)
+                .unwrap()
+                .0[0];
 
         let (zbi_item, _tail) = ZbiItem::parse(buffer).unwrap();
 
@@ -1391,15 +1416,19 @@ mod tests {
     #[test]
     fn zbi_test_item_edit() {
         let mut buffer = ZbiAligned::default();
-        let buffer_build = TestZbiBuilder::new(&mut buffer.0[..]).container_hdr(0).build();
-        let buffer_hdr_type =
-            Ref::<&[u8], [u32]>::new_slice_from_prefix(&buffer_build[0..4], 1).unwrap().0[0];
+        let buffer_build = TestZbiBuilder::new(&mut buffer.0[..])
+            .container_hdr(0)
+            .build();
+        let buffer_hdr_type = Ref::<&[u8], [u32]>::new_slice_from_prefix(&buffer_build[0..4], 1)
+            .unwrap()
+            .0[0];
         assert_eq!(buffer_hdr_type, ZBI_TYPE_CONTAINER);
 
         let (mut zbi_item, _tail) = ZbiItem::parse(&mut buffer_build[..]).unwrap();
         zbi_item.header.type_ = ZBI_TYPE_KERNEL_X64;
-        let buffer_hdr_type =
-            Ref::<&[u8], [u32]>::new_slice_from_prefix(&buffer_build[0..4], 1).unwrap().0[0];
+        let buffer_hdr_type = Ref::<&[u8], [u32]>::new_slice_from_prefix(&buffer_build[0..4], 1)
+            .unwrap()
+            .0[0];
         assert_eq!(buffer_hdr_type, ZBI_TYPE_KERNEL_X64);
     }
 
@@ -1425,7 +1454,10 @@ mod tests {
     #[test]
     fn zbi_test_container_new_too_small() {
         let mut buffer = ZbiAligned::default();
-        assert_eq!(ZbiContainer::new(&mut buffer.0[..ZBI_HEADER_SIZE - 1]), Err(ZbiError::TooBig));
+        assert_eq!(
+            ZbiContainer::new(&mut buffer.0[..ZBI_HEADER_SIZE - 1]),
+            Err(ZbiError::TooBig)
+        );
     }
 
     #[test]
@@ -1453,8 +1485,11 @@ mod tests {
             ..Default::default()
         };
 
-        let ZbiContainer { header, buffer: _, payload_length } =
-            ZbiContainer::parse(&buffer.0[..]).unwrap();
+        let ZbiContainer {
+            header,
+            buffer: _,
+            payload_length,
+        } = ZbiContainer::parse(&buffer.0[..]).unwrap();
         assert_eq!(*header, expect_hdr);
         assert_eq!(payload_length, 0);
     }
@@ -1519,7 +1554,10 @@ mod tests {
             )
             .build();
 
-        assert_eq!(ZbiContainer::parse(&buffer.0[..]), Err(ZbiError::BadVersion))
+        assert_eq!(
+            ZbiContainer::parse(&buffer.0[..]),
+            Err(ZbiError::BadVersion)
+        )
     }
 
     #[test]
@@ -1608,7 +1646,10 @@ mod tests {
     fn zbi_test_container_parse_unaligned() {
         let buffer = ZbiAligned::default();
         for offset in [1, 2, 3, 4, 5, 6, 7] {
-            assert_eq!(ZbiContainer::parse(&buffer.0[offset..]), Err(ZbiError::BadAlignment));
+            assert_eq!(
+                ZbiContainer::parse(&buffer.0[offset..]),
+                Err(ZbiError::BadAlignment)
+            );
         }
     }
 
@@ -1636,7 +1677,10 @@ mod tests {
             .update_container_length()
             .build();
 
-        assert_eq!(ZbiContainer::parse(&buffer[..buffer.len() - 1]), Err(ZbiError::Truncated));
+        assert_eq!(
+            ZbiContainer::parse(&buffer[..buffer.len() - 1]),
+            Err(ZbiError::Truncated)
+        );
     }
 
     #[test]
@@ -1648,7 +1692,10 @@ mod tests {
             .update_container_length()
             .build();
 
-        assert_eq!(ZbiContainer::parse(&buffer[..buffer.len() - 1]), Err(ZbiError::Truncated));
+        assert_eq!(
+            ZbiContainer::parse(&buffer[..buffer.len() - 1]),
+            Err(ZbiError::Truncated)
+        );
     }
 
     #[test]
@@ -1689,7 +1736,10 @@ mod tests {
             .filter(|e| ZbiType::CmdLine as u32 == e.header.type_)
             .for_each(|mut e| e.header.flags &= (!ZbiFlags::VERSION).bits());
 
-        assert_eq!(ZbiContainer::parse(&buffer.0[..]), Err(ZbiError::BadVersion));
+        assert_eq!(
+            ZbiContainer::parse(&buffer.0[..]),
+            Err(ZbiError::BadVersion)
+        );
     }
 
     #[test]
@@ -1697,12 +1747,13 @@ mod tests {
         let mut buffer = get_test_creference_buffer();
         let mut container = ZbiContainer::parse(&mut buffer.0[..]).unwrap();
 
-        container.iter_mut().filter(|e| ZbiType::CmdLine as u32 == e.header.type_).for_each(
-            |mut e| {
+        container
+            .iter_mut()
+            .filter(|e| ZbiType::CmdLine as u32 == e.header.type_)
+            .for_each(|mut e| {
                 e.header.flags &= (!ZbiFlags::CRC32).bits();
                 e.header.crc32 = 0;
-            },
-        );
+            });
 
         assert_eq!(ZbiContainer::parse(&buffer.0[..]), Err(ZbiError::BadCrc));
     }
@@ -1716,7 +1767,12 @@ mod tests {
         for (e, payload) in &new_entries {
             container.get_next_payload().unwrap()[..payload.len()].copy_from_slice(payload);
             container
-                .create_entry(e.type_.try_into().unwrap(), e.extra, e.get_flags(), payload.len())
+                .create_entry(
+                    e.type_.try_into().unwrap(),
+                    e.extra,
+                    e.get_flags(),
+                    payload.len(),
+                )
                 .unwrap();
         }
 
@@ -1942,7 +1998,9 @@ mod tests {
             .build();
         let mut container_0 = ZbiContainer::parse(&mut buffer[..]).unwrap();
         let mut buffer = ZbiAligned::default();
-        let buffer = TestZbiBuilder::new(&mut buffer.0[..]).container_hdr(0).build();
+        let buffer = TestZbiBuilder::new(&mut buffer.0[..])
+            .container_hdr(0)
+            .build();
         let container_1 = ZbiContainer::parse(&mut buffer[..]).unwrap();
 
         assert_eq!(container_0.iter().count(), 1);
@@ -2083,7 +2141,12 @@ mod tests {
             let next_payload: &mut [u8] = container.get_next_payload().unwrap();
             next_payload[..payload.len()].copy_from_slice(payload);
             container
-                .create_entry(e.type_.try_into().unwrap(), e.extra, e.get_flags(), payload.len())
+                .create_entry(
+                    e.type_.try_into().unwrap(),
+                    e.extra,
+                    e.get_flags(),
+                    payload.len(),
+                )
                 .unwrap();
         }
 
@@ -2261,9 +2324,14 @@ mod tests {
     #[test]
     fn zbi_test_container_iterate_empty() {
         let mut buffer = ZbiAligned::default();
-        let _ = TestZbiBuilder::new(&mut buffer.0[..]).container_hdr(0).build();
+        let _ = TestZbiBuilder::new(&mut buffer.0[..])
+            .container_hdr(0)
+            .build();
 
-        assert_eq!(ZbiContainer::parse(&buffer.0[..]).unwrap().iter().count(), 0);
+        assert_eq!(
+            ZbiContainer::parse(&buffer.0[..]).unwrap().iter().count(),
+            0
+        );
         let mut container = ZbiContainer::parse(&mut buffer.0[..]).unwrap();
         assert_eq!(container.iter().count(), 0);
         assert_eq!(container.iter_mut().count(), 0);
@@ -2279,9 +2347,12 @@ mod tests {
         let container = ZbiContainer::parse(&mut buffer.0[..]).unwrap();
 
         assert_eq!(container.iter().count(), 4);
-        assert!(container.iter().zip(get_test_entries_creference().iter()).all(
-            |(it, (entry, payload))| { *it.header == *entry && byteslice_cmp(it.payload, payload) }
-        ));
+        assert!(container
+            .iter()
+            .zip(get_test_entries_creference().iter())
+            .all(|(it, (entry, payload))| {
+                *it.header == *entry && byteslice_cmp(it.payload, payload)
+            }));
     }
 
     #[test]
@@ -2300,7 +2371,9 @@ mod tests {
             .build();
         let mut container = ZbiContainer::parse(&mut buffer.0[..]).unwrap();
 
-        container.iter_mut().for_each(|mut item| item.payload[0] = b'D');
+        container
+            .iter_mut()
+            .for_each(|mut item| item.payload[0] = b'D');
 
         assert!(container.iter().all(|b| b.payload[0] == b'D'));
     }
@@ -2351,7 +2424,11 @@ mod tests {
     }
 
     fn get_kernel_zbi_types() -> Vec<ZbiType> {
-        vec![ZbiType::KernelRiscv64, ZbiType::KernelX64, ZbiType::KernelArm64]
+        vec![
+            ZbiType::KernelRiscv64,
+            ZbiType::KernelX64,
+            ZbiType::KernelArm64,
+        ]
     }
     fn get_metadata_zbi_types() -> Vec<ZbiType> {
         vec![
@@ -2377,7 +2454,9 @@ mod tests {
 
     #[test]
     fn zbi_test_type_is_driver_metadata() {
-        assert!(get_metadata_zbi_types().iter().all(|t| t.is_driver_metadata()));
+        assert!(get_metadata_zbi_types()
+            .iter()
+            .all(|t| t.is_driver_metadata()));
     }
 
     #[test]
@@ -2428,7 +2507,13 @@ mod tests {
         let _ = TestZbiBuilder::new(&mut buffer.0[..])
             .container_hdr(0)
             .align()
-            .item(ZbiHeader { type_: 0, ..TestZbiBuilder::get_header_default() }, &[])
+            .item(
+                ZbiHeader {
+                    type_: 0,
+                    ..TestZbiBuilder::get_header_default()
+                },
+                &[],
+            )
             .align()
             .update_container_length()
             .build();
@@ -2556,7 +2641,11 @@ mod tests {
         let headers = get_test_zbi_headers_all();
         let payloads = get_test_payloads_all();
         assert_eq!(headers.len(), payloads.len());
-        headers.iter().cloned().zip(payloads.iter().cloned()).collect()
+        headers
+            .iter()
+            .cloned()
+            .zip(payloads.iter().cloned())
+            .collect()
     }
 
     fn get_test_entries(num: usize) -> Vec<(ZbiHeader, &'static [u8])> {
@@ -2583,7 +2672,10 @@ mod tests {
         for entry in entries {
             builder = builder.item(entry.0, entry.1).align();
         }
-        let _ = builder.update_container_length().padding(0xab_u8, 10).build();
+        let _ = builder
+            .update_container_length()
+            .padding(0xab_u8, 10)
+            .build();
         buffer
     }
 
@@ -2612,7 +2704,10 @@ mod tests {
     fn test_creference_buffer_generation() {
         let ref_buffer = get_test_creference_buffer_vec();
         let buffer = get_test_creference_buffer();
-        assert_eq!(&ref_buffer[..ref_buffer.len()], &buffer.0[..ref_buffer.len()]);
+        assert_eq!(
+            &ref_buffer[..ref_buffer.len()],
+            &buffer.0[..ref_buffer.len()]
+        );
     }
 
     #[test]
@@ -2643,7 +2738,10 @@ mod tests {
     #[test]
     fn zby_test_container_align_buffer_too_short() {
         let buffer = ZbiAligned::default();
-        assert_eq!(align_buffer(&buffer.0[1..ZBI_ALIGNMENT_USIZE - 1]), Err(ZbiError::TooBig));
+        assert_eq!(
+            align_buffer(&buffer.0[1..ZBI_ALIGNMENT_USIZE - 1]),
+            Err(ZbiError::TooBig)
+        );
     }
 
     #[test]
@@ -2652,5 +2750,10 @@ mod tests {
         let buffer = align_buffer(&buffer.0[1..ZBI_ALIGNMENT_USIZE]).unwrap();
         assert_eq!(buffer.as_ptr() as usize % ZBI_ALIGNMENT_USIZE, 0);
         assert_eq!(buffer.len(), 0);
+    }
+
+    #[test]
+    fn fail_test() {
+        fail!("testing presubmit fail");
     }
 }
