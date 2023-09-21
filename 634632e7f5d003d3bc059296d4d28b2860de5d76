@@ -347,6 +347,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "872f97a5_dce524cc",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-21T23:54:38Z",
+      "side": 1,
+      "message": "Ah very cool that\u0027s perfect thanks.",
+      "parentUuid": "159a38b9_11ae5b8d",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 40
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d639f989_73aca490",
@@ -864,6 +888,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1125532_a0bc0b10",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-21T23:54:38Z",
+      "side": 1,
+      "message": "Ah ok cool I had forgotten that a single handle could provide multiple protocols that makes sense. `DeviceHandle` seems cool but if it ends up causing more problems than help we could go back to the old way, thanks.",
+      "parentUuid": "e4b40200_26d16759",
+      "range": {
+        "startLine": 208,
+        "startChar": 57,
+        "endLine": 208,
+        "endChar": 66
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29b2a704_535ad81e",
@@ -1099,6 +1147,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3df17f1_9580903b",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-21T23:54:38Z",
+      "side": 1,
+      "message": "Oh cool idea, that makes sense thanks.",
+      "parentUuid": "ba2accd9_749520ae",
+      "range": {
+        "startLine": 29,
+        "startChar": 20,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa71f9e9_85eae455",
@@ -1136,6 +1208,30 @@
       "side": 1,
       "message": "This will failed if EFI_BOOT_SERVICES.CloseProtocol() failed, which will be a lower level error we can\u0027t control..",
       "parentUuid": "fa71f9e9_85eae455",
+      "range": {
+        "startLine": 68,
+        "startChar": 90,
+        "endLine": 68,
+        "endChar": 99
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f186aba7_782c7cfa",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-21T23:54:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "30647c25_d1010339",
       "range": {
         "startLine": 68,
         "startChar": 90,
@@ -1265,6 +1361,30 @@
       "side": 1,
       "message": "The problem is during bindgen. I observe it doesn\u0027t map size_t to usize but instead to specific integer type such as\n\n64bit:\n```\npub type size_t \u003d core::ffi::c_ulong;\n```\n\n32bit:\n```\npub type size_t \u003d core::ffi::c_uint;\n```",
       "parentUuid": "f4767a44_6a9597b3",
+      "range": {
+        "startLine": 102,
+        "startChar": 40,
+        "endLine": 102,
+        "endChar": 80
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62892052_d1f8f031",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-21T23:54:38Z",
+      "side": 1,
+      "message": "Ah bummer, could we add a unittest just to check this and ensure nothing unexpected happens here? Maybe just something like:\n\n```\nassert!(size_t.try_from(usize.MAX).is_ok());\nassert!(usize.try_from(size_t.MAX).is_ok());\n```\n\n(not sure if there\u0027s a better way to do this)",
+      "parentUuid": "1f8531d8_02a0e6b1",
       "range": {
         "startLine": 102,
         "startChar": 40,

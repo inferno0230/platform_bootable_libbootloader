@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae53a2c4_bc525ed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-21T23:54:38Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "b97057e609a551d3f529cc13f94c0331986dd34f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a68af3_31918dd1",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-21T23:54:38Z",
+      "side": 1,
+      "message": "optional: might be worth a quick comment here, otherwise it would probably take a reader some digging to figure out why we do this.",
+      "range": {
+        "startLine": 97,
+        "startChar": 33,
+        "endLine": 97,
+        "endChar": 85
+      },
+      "revId": "b97057e609a551d3f529cc13f94c0331986dd34f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd71f56f_ee6e036d",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-21T23:54:38Z",
+      "side": 1,
+      "message": "nit: needs `// SAFETY:` comment",
+      "range": {
+        "startLine": 128,
+        "startChar": 46,
+        "endLine": 128,
+        "endChar": 52
+      },
+      "revId": "b97057e609a551d3f529cc13f94c0331986dd34f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a1a4da_c7f4f62c",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-21T23:54:38Z",
+      "side": 1,
+      "message": "nit: needs `// SAFETY:` comment",
+      "range": {
+        "startLine": 159,
+        "startChar": 27,
+        "endLine": 159,
+        "endChar": 33
+      },
+      "revId": "b97057e609a551d3f529cc13f94c0331986dd34f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c04f2869_22372b07",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-21T23:54:38Z",
+      "side": 1,
+      "message": "nit: no longer needed?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 44
+      },
+      "revId": "b97057e609a551d3f529cc13f94c0331986dd34f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
