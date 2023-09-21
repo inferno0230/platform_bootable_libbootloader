@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "543a7fb2_665fdecb",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22c564d1_e4833ef4",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37ea1164_8fa652c9",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "optional: might be worth also adding a note here to consider using `AllocatePages()` rather than `AllocatePool()` for large allocations, since that was actually a significant performance impact when allocating the fastboot download buffer in Gigaboot.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1261c606_dc84472d",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37ea1164_8fa652c9",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a00d4b_0662ce1c",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "694a2384_5a9c260d",
+      "range": {
+        "startLine": 15,
+        "startChar": 27,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4d086b6_df8e80ed",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "I\u0027ve been dealing with this in libavb as well, but it\u0027s a bit awkward to directly translate a C status enum to a Rust status enum because the \"success\" case sort of breaks `Result\u003c\u003e`. e.g. this object doesn\u0027t make any sense and could lead to unexpected behavior:\n\n```\nlet r \u003d Err(EfiStatus::SUCCESS);\n```\n\nBut the only solution I\u0027ve found is to create a new enum that replicates every C status except for \"success\", which also isn\u0027t super great and requires a bit more manual translation to go back and forth (https://cs.android.com/android/platform/superproject/main/+/main:external/avb/rust/src/error.rs). So up to you which way you think is more effective here.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 31
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc1ea15_a307f3c8",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done. Added a top level ErrorType with \"unknown\". EFI_STATUS_SUCCESS.into(), if ever used, will be mapped to \"unknown\" and interpreted as \"an error caused by reasons other than UEFI interface errors\". Also moved the type into a local submodule to make constructor private, so that creating error can only be made by From trait which forces the mapping.",
+      "parentUuid": "d4d086b6_df8e80ed",
       "range": {
         "startLine": 77,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2df0b67_897764f2",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done. I was using custom Display because EFI_STATUS has the highest bit set to 1. Debug print as decimal format which gives a very large number and is very hard to interpret. I now remove the highest set bit when making the error. Debug print should be Ok now.",
+      "parentUuid": "234c12f5_b5e45db2",
+      "range": {
+        "startLine": 89,
+        "startChar": 19,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "243bbb8d_b6b4ab5d",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "nit: can this be `pub(mod)` just to make sure we don\u0027t expose this to the end user?",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 7
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2911dec8_46301338",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done. Removed. This is no longer necessary. UEFI application that wants to declare a global instance can use Option\u003cEfiEntry\u003e to workaround default value initialization problem.",
+      "parentUuid": "243bbb8d_b6b4ab5d",
       "range": {
         "startLine": 107,
         "startChar": 4,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "159a38b9_11ae5b8d",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done. I think it\u0027s OK. All APIs in this library need to start with an EfiEntry. The constructor of EfiEntry is private and this is the only API that creates an EfiEntry. It\u0027s literally not possible to use any API from this library without calling this API first.",
+      "parentUuid": "3c3ba647_d3540213",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 40
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d639f989_73aca490",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "optional: I would maybe just name this `initialize()` to indicate that we\u0027re doing more here than just creating the `EfiEntry()`.",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 21
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34462f3a_2e9d9da7",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d639f989_73aca490",
       "range": {
         "startLine": 124,
         "startChar": 7,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc860f0_61263149",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done. deref_ptr is removed.",
+      "parentUuid": "e4dd1866_3a26f517",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 66
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bb6fc9b_a02ff64c",
@@ -238,6 +454,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "optional nit: may be useful to enclose these references in backticks as well.",
+      "range": {
+        "startLine": 139,
+        "startChar": 59,
+        "endLine": 139,
+        "endChar": 75
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f326bf_a945bebf",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb6fc9b_a02ff64c",
       "range": {
         "startLine": 139,
         "startChar": 59,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11e746d_36c52afc",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d17b50b_328d708f",
+      "range": {
+        "startLine": 168,
+        "startChar": 31,
+        "endLine": 168,
+        "endChar": 75
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7842925a_13a6c5fa",
@@ -284,6 +548,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "optional: this feels like it maybe should go with the `EfiResult` definition and helpers at the top of the file.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 61
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51beeac5_d0ce3280",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7842925a_13a6c5fa",
       "range": {
         "startLine": 171,
         "startChar": 0,
@@ -317,6 +605,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d57b3e_39e19183",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdf3d5fc_2a6df1bb",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 5
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "838131a8_e9fe4979",
@@ -330,6 +642,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 188,
+        "startChar": 37,
+        "endLine": 188,
+        "endChar": 49
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd6f8e23_5d24d858",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "838131a8_e9fe4979",
       "range": {
         "startLine": 188,
         "startChar": 37,
@@ -363,6 +699,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7742f62d_aee85c97",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d0c3484_be242132",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 72
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b834f8c_60884cd0",
@@ -376,6 +736,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "We might want to mark `free_pool()` and `close_protocol()` as `unsafe`. I think users might be able to trigger UB if they pass the wrong pointers in (i.e. objects that were not created with the corresponding function) or manually double-free/double-close an object.\n\nReally the library users should never be calling these directly I don\u0027t think, they should be handled by the Rust RAII lifetime management and `drop()` implementations, so we could even think about not making them public, but it\u0027s probably better to expose them just in case some use cases need more direct control.",
+      "range": {
+        "startLine": 202,
+        "startChar": 11,
+        "endLine": 202,
+        "endChar": 20
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "221893d6_ee9b8a55",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done. Made private.",
+      "parentUuid": "7b834f8c_60884cd0",
       "range": {
         "startLine": 202,
         "startChar": 11,
@@ -409,6 +793,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa00d938_d045362c",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f80ae01_ef252597",
+      "range": {
+        "startLine": 204,
+        "startChar": 20,
+        "endLine": 204,
+        "endChar": 26
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1469ebd9_4accd1e6",
@@ -422,6 +830,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "Handles might be a bit unsafe as well come to think of it, since the user has to correctly track what type each handle actually is.\n\nWould it be possible/helpful to use generics to distinguish between the `EfiHandle` types? The generic param wouldn\u0027t actually be used for anything, but provides compile-time enforcement that you aren\u0027t mixing up handles e.g.:\n\n```\nlet block_io_handle: EfiHandle\u003cBlockIoProtocol\u003e \u003d ...;\nlet simple_text_output_handle: EfiHandle\u003cSimpleTextOutputProtocol\u003e \u003d ...;\n\n// Compiler error - it can now tell you\u0027re passing the wrong handle type.\nopen_protocol\u003cBlockIoProtocol\u003e(simple_text_output_handle);\n```\n\nI played around with it a bit and this is a small proof-of-concept of what I\u0027m thinking: https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003dea953daf2f50375134bf025a6562301f",
+      "range": {
+        "startLine": 208,
+        "startChar": 57,
+        "endLine": 208,
+        "endChar": 66
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b40200_26d16759",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "I think the `handle` here represents a `device` handle. A device can support multiple protocols. It\u0027s valid to try open different protocols on the same device handle i.e.\n```\nopen_protocol\u003cBlockIoProtocol\u003e(block_device_handle);\nopen_protocol\u003cDevicePathProtocol\u003e(block_device_handle);\n```\n\nIf a handle is not a device handle or does not support the target protocol. EFI_NOT_FOUND will be returned base on UEFI spec. But to be double safe. I added a `DeviceHandle` type that wrapps EfiHandle to explicitly represent a device handle. Its constructor is private and can only be obtained via certain of our APIs i.e. locate_handle_buffer_by_protocol. This should prevent users from trying to pass an arbitrary device handle.",
+      "parentUuid": "1469ebd9_4accd1e6",
       "range": {
         "startLine": 208,
         "startChar": 57,
@@ -455,6 +887,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5abe0505_8f0d525a",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done. updated to find_first_and_open().",
+      "parentUuid": "29b2a704_535ad81e",
+      "range": {
+        "startLine": 258,
+        "startChar": 11,
+        "endLine": 258,
+        "endChar": 26
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f73b139_717a67a3",
@@ -468,6 +924,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "Probably also worth mentioning that we take ownership of the memory here so we know it will live long enough.",
+      "range": {
+        "startLine": 282,
+        "startChar": 15,
+        "endLine": 282,
+        "endChar": 92
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98adaa19_daee52ee",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f73b139_717a67a3",
       "range": {
         "startLine": 282,
         "startChar": 15,
@@ -501,6 +981,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "115b61d3_804679f7",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "This will probably require implementing a separate proc_macro library. I added to TODO to investigate later.",
+      "parentUuid": "53e5ae82_84981915",
+      "range": {
+        "startLine": 435,
+        "startChar": 11,
+        "endLine": 435,
+        "endChar": 19
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2313d994_a4d45309",
@@ -514,6 +1018,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "optional: may be worth assigning a value and then checking in the callbacks to make sure the correct value is passed through.",
+      "range": {
+        "startLine": 449,
+        "startChar": 30,
+        "endLine": 449,
+        "endChar": 54
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "530a1ab0_2975a34d",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done. Image handle is checked while checking EFI function call args.",
+      "parentUuid": "2313d994_a4d45309",
       "range": {
         "startLine": 449,
         "startChar": 30,
@@ -547,6 +1075,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2accd9_749520ae",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "If user just want to use a protocol and not composing/wrapping it, then it\u0027s invisible.\n\nThe other thing I want is to enforce a constraint that Protocol\u003c\u0027a, T\u003e and all other objects derived from EfiEntry can only live as long as the EfiEntry is valid. This will be useful later when we deal with exiting boot service, where some part of EfiEntry may no longer be considered usable. By letting EfiEntry goes out of scope properly in that case, this constraint will let the compiler check if there is any hidden reference or dangling object that\u0027s using the EfiEntry when it shouldn\u0027t.",
+      "parentUuid": "bc2d6166_01f0871b",
+      "range": {
+        "startLine": 29,
+        "startChar": 20,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa71f9e9_85eae455",
@@ -560,6 +1112,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "In what cases would this fail? Panicking during `drop()` seems pretty suboptimal, but if it indicates a critical program error then maybe it\u0027s the best we can do.",
+      "range": {
+        "startLine": 68,
+        "startChar": 90,
+        "endLine": 68,
+        "endChar": 99
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30647c25_d1010339",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "This will failed if EFI_BOOT_SERVICES.CloseProtocol() failed, which will be a lower level error we can\u0027t control..",
+      "parentUuid": "fa71f9e9_85eae455",
       "range": {
         "startLine": 68,
         "startChar": 90,
@@ -610,6 +1186,48 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67b1e36_dcbb99cf",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a195950_1111de89",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 4
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "462fa106_676cfeea",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done. We can see how many more protocols we\u0027ll be depending. Added to TODO comment for separation if it becomes too many..",
+      "parentUuid": "6a1108a6_0a793545",
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4767a44_6a9597b3",
@@ -623,6 +1241,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "Is this just https://docs.rs/stdint/latest/stdint/type.size_t.html? It looks like they should be just aliases, but the compiler doesn\u0027t let you use `buffer.len()` directly here?",
+      "range": {
+        "startLine": 102,
+        "startChar": 40,
+        "endLine": 102,
+        "endChar": 80
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8531d8_02a0e6b1",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "The problem is during bindgen. I observe it doesn\u0027t map size_t to usize but instead to specific integer type such as\n\n64bit:\n```\npub type size_t \u003d core::ffi::c_ulong;\n```\n\n32bit:\n```\npub type size_t \u003d core::ffi::c_uint;\n```",
+      "parentUuid": "f4767a44_6a9597b3",
       "range": {
         "startLine": 102,
         "startChar": 40,
@@ -656,6 +1298,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc71de8f_279ea975",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b43fc0c9_7e1bf565",
+      "range": {
+        "startLine": 162,
+        "startChar": 13,
+        "endLine": 162,
+        "endChar": 22
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba3893f1_0c40fccc",
@@ -669,6 +1335,30 @@
       "writtenOn": "2023-09-21T00:19:00Z",
       "side": 1,
       "message": "Surround in code blocks",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 44
+      },
+      "revId": "634632e7f5d003d3bc059296d4d28b2860de5d76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88df0a4a_986a6619",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-21T20:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba3893f1_0c40fccc",
       "range": {
         "startLine": 165,
         "startChar": 0,
