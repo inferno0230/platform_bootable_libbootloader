@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abcd256c_1c97246e",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-22T18:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89a68af3_31918dd1",
+      "range": {
+        "startLine": 97,
+        "startChar": 33,
+        "endLine": 97,
+        "endChar": 85
+      },
+      "revId": "b97057e609a551d3f529cc13f94c0331986dd34f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd71f56f_ee6e036d",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-21T23:54:38Z",
       "side": 1,
       "message": "nit: needs `// SAFETY:` comment",
+      "range": {
+        "startLine": 128,
+        "startChar": 46,
+        "endLine": 128,
+        "endChar": 52
+      },
+      "revId": "b97057e609a551d3f529cc13f94c0331986dd34f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ed6923_ee2827f6",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-22T18:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd71f56f_ee6e036d",
       "range": {
         "startLine": 128,
         "startChar": 46,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f089eb1_88f2fe20",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-22T18:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00a1a4da_c7f4f62c",
+      "range": {
+        "startLine": 159,
+        "startChar": 27,
+        "endLine": 159,
+        "endChar": 33
+      },
+      "revId": "b97057e609a551d3f529cc13f94c0331986dd34f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c04f2869_22372b07",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-09-21T23:54:38Z",
       "side": 1,
       "message": "nit: no longer needed?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 44
+      },
+      "revId": "b97057e609a551d3f529cc13f94c0331986dd34f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30cdb8a1_14b4a094",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-09-22T18:10:20Z",
+      "side": 1,
+      "message": "Done. Oops forgot to remove.",
+      "parentUuid": "c04f2869_22372b07",
       "range": {
         "startLine": 174,
         "startChar": 0,
