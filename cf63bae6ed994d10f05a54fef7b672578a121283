@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ce200e_06500d14",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-26T22:44:13Z",
+      "side": 1,
+      "message": "It feels a bit more idiomatic in Rust to use an enum for this kind of either-or variant:\n\n```\nenum GblEfiError {\n  Storage(StorageError),\n  Efi(EfiError),\n}\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 59
+      },
+      "revId": "cf63bae6ed994d10f05a54fef7b672578a121283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe431567_1553f5de",
+        "filename": "gbl/efi/src/riscv64.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-26T22:44:13Z",
+      "side": 1,
+      "message": "nit: can we use some variation of `panic!()` here instead? Just to be a bit more precise.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "cf63bae6ed994d10f05a54fef7b672578a121283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589e6ac8_439f68e1",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-26T22:44:13Z",
+      "side": 1,
+      "message": "IIUC UEFI does support a very limited concurrency model via a few predefined levels of task priority. When [creating an event](https://uefi.org/specs/UEFI/2.10/07_Services_Boot_Services.html#efi-boot-services-createevent) for example I think you can register a callback function to be called at a higher priority which can preempt the main application code.\n\nCould this cause a problem here? I\u0027m not sure if a mutex would help since it could theoretically deadlock if a lower-prio task held the mutex but a higher-prio wants it (unless it somehow supports priority inversion, which I don\u0027t think it does). Maybe we just make a copy of EfiEntry for panic printing? But then I\u0027m not sure if that will cause bad behavior if we try to panic after some of the EfiEntry stuff has been cleaned up during exit :/",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "cf63bae6ed994d10f05a54fef7b672578a121283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
