@@ -140,6 +140,30 @@
       },
       "revId": "cf63bae6ed994d10f05a54fef7b672578a121283",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2adad0d5_db80aab4",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-09-27T18:31:36Z",
+      "side": 1,
+      "message": "Makes sense thanks",
+      "parentUuid": "b07b5ad7_540e743e",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "cf63bae6ed994d10f05a54fef7b672578a121283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
