@@ -22,6 +22,30 @@
       },
       "revId": "d5cb24c6b33f6b0aeca00f9163d03476f941f99e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2187ac0c_756a41cc",
+        "filename": "gbl/toolchain/gbl_clang_cc_toolchain.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-02T18:53:59Z",
+      "side": 1,
+      "message": "Done. `or` works!",
+      "parentUuid": "4f5581aa_b596a89f",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 47
+      },
+      "revId": "d5cb24c6b33f6b0aeca00f9163d03476f941f99e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
