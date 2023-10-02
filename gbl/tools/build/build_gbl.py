@@ -74,6 +74,8 @@ def main() -> int:
         clang = (aosp_root / "prebuilts" / "clang" / "host" / "linux-x86" /
                  aosp_get_clang(aosp_root) / "bin" / "clang")
         bazel = aosp_root / "prebuilts" / "bazel" / "linux-x86_64" / "bazel"
+        bindgen = aosp_root / "prebuilts" / "clang-tools" / "linux-x86" / "bin" / "bindgen"
+
 
     if args.clang:
         clang = pathlib.Path(args.clang).resolve()
@@ -91,19 +93,41 @@ def main() -> int:
     os.makedirs(str(out_dir), exist_ok=True)
     # Set LLVM clang path
     os.environ["GBL_LLVM_CLANG_PATH"] = str(clang)
-    # Re-generate dependencies for external rust crates.
-    os.environ["CARGO_BAZEL_REPIN"] = "1"
+    os.environ["GBL_RUST_BINDGEN_PATH"] = str(bindgen)
 
     out_paths = []
     for arch in archs:
+        common_args = [
+            f"--platforms=@gbl//toolchain:{ARCH_TO_BAZEL_PLATFORM_CONFIG[arch]}",
+            f"--cpu={arch}",
+            "--verbose_failures",
+            "--toolchain_resolution_debug=@rules_rust//rust:toolchain_type",
+        ]
+        
+        # Build Rust sysroot
+        if arch == "riscv64":
+            subprocess.run([
+                bazel,
+                "build",
+                "@gbl//rust_sysroot",
+            ] + common_args,
+                        cwd=str(GBL_DIR),
+                        check=True)
+
+        os.environ["GBL_CUSTOM_RUST_SYSROOT"] =\
+            str((GBL_DIR / "bazel-bin" / "rust_sysroot").resolve())
+        subprocess.run([
+                bazel,
+                "query",
+                "@gbl_llvm_toolchain_info//llvm:*",
+            ],
+                        cwd=str(GBL_DIR),
+                        check=True)
         subprocess.run([
             bazel,
             "build",
             "@gbl//efi:gbl_efi",
-            f"--platforms=@gbl//toolchain:{ARCH_TO_BAZEL_PLATFORM_CONFIG[arch]}",
-            f"--cpu={arch}",
-            "--verbose_failures",
-        ],
+        ] + common_args,
                        cwd=str(GBL_DIR),
                        check=True)
         out_path = out_dir / f"gbl_{arch}.efi"

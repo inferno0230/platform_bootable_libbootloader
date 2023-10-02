@@ -188,7 +188,7 @@ toolchain(
 RUST_RISCV64_TOOLCHAIN_REPO = "rust_elf_riscv64__riscv64gc-unknown-linux-gnu__stable_tools"
 
 rust_toolchain(
-    name = "rust_riscv64_unknown_linux_gnu",
+    name = "riscv64gc-unknown-none-pie_elf",
     allocator_library = None,
     binary_ext = "",
     default_edition = "2021",
@@ -202,17 +202,51 @@ rust_toolchain(
     staticlib_ext = ".a",
     # Override. Don't add -lpthread and -ldl
     stdlib_linkflags = [],
-    target_triple = "riscv64gc-unknown-linux-gnu",
+        # The custom spec is based on builtin target "riscv64gc-unknown-none-elf" but with the
+    # following changes to enable PIE:
+    #
+    #   1. "relocation-model" key value changed from "static" to "pic.
+    #   2. Added "position-independent-executables": true.
+    #
+    # The original spec can be obtained by:
+    #
+    #   rustc +nightly -Z unstable-options --print target-spec-json \
+    #     --target riscv64gc-unknown-none-elf
+    target_json= """
+{
+  "arch": "riscv64",
+  "code-model": "medium",
+  "cpu": "generic-rv64",
+  "data-layout": "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128",
+  "eh-frame-header": false,
+  "emit-debug-gdb-scripts": false,
+  "features": "+m,+a,+f,+d,+c",
+  "is-builtin": false,
+  "linker": "rust-lld",
+  "linker-flavor": "ld.lld",
+  "llvm-abiname": "lp64d",
+  "llvm-target": "riscv64-unknown-linux",
+  "max-atomic-width": 64,
+  "os": "none",
+  "panic-strategy": "abort",
+  "relocation-model": "pic",
+  "position-independent-executables": true,
+  "supported-sanitizers": [
+    "kernel-address"
+  ],
+  "target-pointer-width": "64"
+}
+""",
 )
 
 toolchain(
-    name = "rust_riscv64_unknown_linux_gnu_toolchain",
+    name = "riscv64gc-unknown-none-pie_elf_toolchain",
     exec_compatible_with = ["@platforms//os:linux"],
     target_compatible_with = elf_riscv64_constraint_values,
     target_settings = [
         "@rules_rust//rust/toolchain/channel:stable",
         "@gbl//toolchain:gbl_rust_elf_riscv64",
     ],
-    toolchain = ":rust_riscv64_unknown_linux_gnu",
+    toolchain = ":riscv64gc-unknown-none-pie_elf",
     toolchain_type = "@rules_rust//rust:toolchain",
 )
