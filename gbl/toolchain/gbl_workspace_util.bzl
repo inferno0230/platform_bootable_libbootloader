@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
 def _gbl_llvm_toolchain_info_repo_impl(repo_ctx):
     """Implementation for gbl_llvm_toolchain_info_repo
 
@@ -60,11 +62,88 @@ def gbl_llvm_builtin_include():
     return "{}"
 """.format(gbl_llvm_bin_dir, builtin_include))
 
+    # Export needed prebuilts files.
+    llvm_root = repo_ctx.execute(["dirname", gbl_llvm_bin_dir]).stdout.strip("\n")
+    repo_ctx.symlink(llvm_root, "llvm")
+
     # Add a BUILD file to make it a package
-    repo_ctx.file("BUILD", "")
+    repo_ctx.file("BUILD", """""")
 
 gbl_llvm_toolchain_info_repo = repository_rule(
     implementation = _gbl_llvm_toolchain_info_repo_impl,
     local = True,
     environ = ["GBL_LLVM_CLANG_PATH"],
 )
+
+def _gbl_custom_rust_sysroot(repo_ctx):
+    """Implementation for gbl_custom_rust_sysroot
+
+    The repository rule checks if a custom rust sysroot is provided via environmental variable
+    `GBL_CUSTOM_RUST_SYSROOT` and if yes, set up repo with a `rust_stdlib_filegroup` targets to
+    export the sysroot libraries. The main use of this rule is to export the sysroot built from
+    scratch via //rust_sysroot:sysroot when building applications.
+    """
+    sysroot_dir = repo_ctx.os.environ.get("GBL_CUSTOM_RUST_SYSROOT")
+    if sysroot_dir:
+        repo_ctx.symlink(sysroot_dir, "sysroot")
+
+    repo_ctx.file("BUILD", """
+load("@rules_rust//rust:toolchain.bzl", "rust_stdlib_filegroup")
+
+# Export all .rlib files found in this repo
+rust_stdlib_filegroup(
+    name = "stdlib",
+    srcs = glob(
+        ["**/*.rlib"],
+        allow_empty = True,
+    ),
+    visibility = ["//visibility:public"],
+)
+""")
+
+gbl_custom_rust_sysroot = repository_rule(
+    implementation = _gbl_custom_rust_sysroot,
+    local = True,
+    environ = ["GBL_CUSTOM_RUST_SYSROOT"],
+)
+
+def _env_vars_impl(repo_ctx):
+    """Implementation for `env_vars`
+
+    The repository rule captures a given list of environment variables and exports them to the rest
+    of the build system as a dictionary.
+    """
+    dict_string = ""
+    for var in repo_ctx.attr._environ:
+        value = repo_ctx.os.environ.get(var)
+        if value:
+            dict_string += "\"{}\": \"{}\",\n".format(var, value)
+    repo_ctx.file("env.bzl", "ENV = {{\n{}}}".format(dict_string))
+    repo_ctx.file("BUILD", "")
+
+env_vars = repository_rule(
+    implementation = _env_vars_impl,
+    local = True,
+    environ = [
+        "GBL_LLVM_CLANG_PATH",
+        "GBL_CUSTOM_RUST_SYSROOT",
+        "GBL_RUST_PREBUILTS",
+    ],
+)
+
+def rust_prebuilts_dependencies(name, env):
+    prebuilt_dir = env.get("GBL_RUST_PREBUILTS")
+    if prebuilt_dir:
+        native.new_local_repository(
+            name = name,
+            path = prebuilt_dir,
+            build_file = "@gbl//toolchain:BUILD.android_rust_prebuilts.bazel",
+        )
+    else:
+        # If prebuilt not given, fetch from Android upstream rust prebuilts:
+        # https://android.googlesource.com/platform/prebuilts/rust
+        http_archive(
+            name = name,
+            url = "https://android.googlesource.com/platform/prebuilts/rust/+archive/72697c0b73f7df92389bdad2ba6a8a513f00269a/linux-x86/1.72.0.tar.gz",
+            build_file = "@gbl//toolchain:BUILD.android_rust_prebuilts.bazel",
+        )
