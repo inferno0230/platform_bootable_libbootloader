@@ -16,6 +16,24 @@
       "message": "Oops. I accidentally uploaded some new files in a previous patchset and the +2vote is outdated. Might need you to vote again. Sorry about that.",
       "revId": "dd38876cb12dcc5bedb7684ae9c56d965b7c3e79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c83d53_5cf6f840",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-03T21:40:56Z",
+      "side": 1,
+      "message": "np thanks for the heads up :)",
+      "parentUuid": "fe771c26_3d6e2820",
+      "revId": "dd38876cb12dcc5bedb7684ae9c56d965b7c3e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
