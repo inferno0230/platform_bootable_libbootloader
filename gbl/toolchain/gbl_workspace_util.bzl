@@ -16,41 +16,34 @@
 This file contains rules and logic to initialize GBL workspace.
 """
 
-def _gbl_llvm_toolchain_info_repo_impl(repo_ctx):
-    """Implementation for gbl_llvm_toolchain_info_repo
+def _gbl_llvm_prebuilts_impl(repo_ctx):
+    """Implementation for gbl_llvm_prebuilts
 
-    The repository rule gets the LLVM clang path from environment variable
-    `GBL_LLVM_CLANG_PATH` and assembles a repo to export the value of LLVM
-    tool path and builtin include directory, which are needed for toolchain
-    definition.
+    The repository rule setup a repo for hosting LLVM distribution. The prebuilts can be provided
+    manually via `GBL_LLVM_PREBUILTS` environment variable. If it doesn't exist, the rule fetches
+    from Android upstream.
     """
+    prebuilts = repo_ctx.os.environ.get("GBL_LLVM_PREBUILTS")
+    if prebuilts:
+        repo_ctx.symlink(prebuilts, "llvm")
+    else:
+        repo_ctx.download_and_extract(
+            url = "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/86f4240c564c08c7d9b93c0bf8dfe18ddfbd5721/clang-r498229b.tar.gz",
+            output = "llvm",
+        )
 
-    # Get clang path from "GBL_LLVM_BIN_DIR" environment variable. Default to
-    # host installed LLVM if it is not set.
-    clang = repo_ctx.os.environ.get("GBL_LLVM_CLANG_PATH")
-    if clang == None:
-        fail("""
+    # The following files are needed for defining bindgen toolchain, we symlink them out to the
+    # top level directory in case the the distribution repo has its own BUILD file which blocks
+    # direct access.
+    repo_ctx.symlink("llvm/lib/libc++.so", "libc++.so")
+    repo_ctx.symlink("llvm/lib/libclang.so", "libclang.so")
+    repo_ctx.symlink("llvm/bin/clang", "clang")
 
-No LLVM clang provided in `GBL_LLVM_CLANG_PATH`.
-
-Please set environment variable `GBL_LLVM_CLANG_PATH` to the path of the LLVM clang binary to use.
-
-It is recommended to use the Android upstream LLVM prebuilt. For example, if you have a local Android source checkout, you can set it to:
-
-    export GBL_LLVM_CLANG_PATH=<path to android source checkout>/prebuilts/clang/host/linux-x86/clang-r475365b/bin/clang
-
-Note: The stable version number "clang-r475365b" might be different.
-
-""")
-
-    # Resolve absolute path if the given path is a symlink.
-    clang = repo_ctx.execute(["readlink", "-f", clang]).stdout.strip("\n")
-
-    # Get the directory. This assumes that the clang lives in a standard LLVM
-    # distribution directory layout.
-    gbl_llvm_bin_dir = repo_ctx.execute(["dirname", clang]).stdout.strip("\n")
+    # Get the bin directory so that we can access other LLVM tools by path.
+    gbl_llvm_bin_dir = repo_ctx.execute(["readlink", "-f", "llvm/bin"]).stdout.strip("\n")
 
     # Get the builtin include directory, which is required by cc_toolchain config.
+    clang = repo_ctx.execute(["readlink", "-f", "clang"]).stdout.strip("\n")
     llvm_resource_dir = repo_ctx.execute([clang, "--print-resource-dir"]).stdout.strip("\n")
     builtin_include = "{}/include/".format(llvm_resource_dir)
 
@@ -65,12 +58,12 @@ def gbl_llvm_builtin_include():
 """.format(gbl_llvm_bin_dir, builtin_include))
 
     # Add a BUILD file to make it a package
-    repo_ctx.file("BUILD", "")
+    repo_ctx.file("BUILD", """exports_files(glob(["**/*"]))""")
 
-gbl_llvm_toolchain_info_repo = repository_rule(
-    implementation = _gbl_llvm_toolchain_info_repo_impl,
+gbl_llvm_prebuilts = repository_rule(
+    implementation = _gbl_llvm_prebuilts_impl,
     local = True,
-    environ = ["GBL_LLVM_CLANG_PATH"],
+    environ = ["GBL_LLVM_PREBUILTS"],
 )
 
 def _gbl_custom_rust_sysroot(repo_ctx):
