@@ -12,38 +12,541 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// TODO test different approach to Ops passing (e.g. as trait for GBL)
+// TODO state machine?
+
 //! # Generic Boot Loader (gbl) Library
 //!
 //! TODO: documentation.
+//!
+//! The intended users of this library are firmware, bootloader, and bring-up teams at OEMs and SOC Vendors
 
 // This code is intended for use in bootloaders that typically will not support
 // the Rust standard library
 #![cfg_attr(not(test), no_std)]
-
-// Adding ZBI library usage to check dependencies
+// TODO(sergiip) return warning for unused partitions
+#![allow(unused_variables, dead_code)]
+// TODO(sergiip) Adding ZBI library usage to check dependencies
 extern crate zbi;
 
-/// Placeholder code to get a build rule and tests in place.
-pub fn foo() -> u32 {
-    42
+use core::fmt::{Debug, Display, Formatter};
+
+pub mod boot_mode;
+pub mod boot_reason;
+pub mod digest;
+pub mod error;
+pub mod ops;
+
+pub use boot_mode::BootMode;
+pub use boot_reason::KnownBootReason;
+pub use error::{Error, Result};
+pub use ops::GblOps;
+
+pub use ops::DEFAULT_OPS;
+
+// TODO(sergiip) Replace placeholders with actual structures: https://r.android.com/2721974, etc
+/// TODO(sergiip) placeholder type
+pub struct Partition {}
+/// TODO(sergiip) placeholder type
+pub struct InfoStruct {}
+/// TODO(sergiip) placeholder type
+pub struct AvbDescriptor {
+    // should be in bindgen from external/avb/libavb/avb_descriptor.h (AvbChainPartitionDescriptor)
+    /// TODO placeholder for type (could be string)
+    partition_type: u32,
+    /// Address partition was loaded to
+    address: usize,
+    /// Size of the loaded partition in memory
+    size: usize,
+}
+/// TODO(sergiip) placeholder type
+pub struct AvbVerificationFlags(u32); // AvbVBMetaImageFlags from external/avb/libavb/avb_vbmeta_image.h
+
+/// Boot Image in memory
+pub struct BootImage<'a>(&'a mut [u8]);
+
+/// Vendor Boot Image in memory
+pub struct VendorBootImage<'a>(&'a mut [u8]);
+
+/// Init Boot Image in memory
+pub struct InitBootImage<'a>(&'a mut [u8]);
+
+/// Kernel Image in memory
+pub struct KernelImage<'a>(&'a mut [u8]);
+
+/// Ramdisk in memory
+pub struct Ramdisk<'a>(&'a mut [u8]);
+/// Bootconfig in memory
+pub struct Bootconfig<'a>(&'a mut [u8]);
+/// DTB in memory
+pub struct Dtb<'a>(&'a mut [u8]);
+
+/// Create Boot Image from AvbDescriptor if possible
+pub fn get_boot_image(avb_descriptor: &mut AvbDescriptor) -> Option<BootImage> {
+    // TODO check if avb descriptor is for boot image
+    // if avb_descriptor.partition_type == "boot" {
+    if true {
+        // SAFETY: Creating slice from address/size used to load partition to memory
+        Some(BootImage(unsafe {
+            core::slice::from_raw_parts_mut(avb_descriptor.address as *mut u8, avb_descriptor.size)
+        }))
+    } else {
+        None
+    }
 }
 
-/// Placeholder code to check `zbi` lib dependencies.
-pub fn bar() -> usize {
-    zbi::ZBI_ALIGNMENT_USIZE
+/// Create Vendor Boot Image from AvbDescriptor if possible
+pub fn get_vendor_boot_image(avb_descriptor: &mut AvbDescriptor) -> Option<VendorBootImage> {
+    // TODO check if avb descriptor is for vendor boot image
+    // if avb_descriptor.partition_type == "vendoor_boot" {
+    if true {
+        // SAFETY: Creating slice from address/size used to load partition to memory
+        Some(VendorBootImage(unsafe {
+            core::slice::from_raw_parts_mut(avb_descriptor.address as *mut u8, avb_descriptor.size)
+        }))
+    } else {
+        None
+    }
+}
+
+/// Create Init Boot Image from AvbDescriptor if possible
+pub fn get_init_boot_image(avb_descriptor: &mut AvbDescriptor) -> Option<InitBootImage> {
+    // TODO check if avb descriptor is for init boot image
+    // if avb_descriptor.partition_type == "init_boot" {
+    if true {
+        // SAFETY: Creating slice from address/size used to load partition to memory
+        Some(InitBootImage(unsafe {
+            core::slice::from_raw_parts_mut(avb_descriptor.address as *mut u8, avb_descriptor.size)
+        }))
+    } else {
+        None
+    }
+}
+
+/// Create Kernel Image from AvbDescriptor if possible
+pub fn get_kernel_image(avb_descriptor: &mut AvbDescriptor) -> Option<KernelImage> {
+    // TODO check if avb descriptor is for kernel
+    // if avb_descriptor.partition_type == "kernel" {
+    if true {
+        // SAFETY: Creating slice from address/size used to load partition to memory
+        Some(KernelImage(unsafe {
+            core::slice::from_raw_parts_mut(avb_descriptor.address as *mut u8, avb_descriptor.size)
+        }))
+    } else {
+        None
+    }
+}
+
+/// Create separate image types from [AvbDescriptor]
+pub fn get_images(
+    avb_descriptors: &mut [AvbDescriptor],
+) -> (Option<BootImage>, Option<InitBootImage>, Option<VendorBootImage>) {
+    let mut boot_image: Option<BootImage> = None;
+    let mut init_boot_image: Option<InitBootImage> = None;
+    let mut vendor_boot_image: Option<VendorBootImage> = None;
+    for desc in avb_descriptors {
+        match desc {
+            AvbDescriptor { partition_type: 0, address: _, size: _ } => {
+                boot_image = get_boot_image(desc)
+            }
+            AvbDescriptor { partition_type: 1, address: _, size: _ } => {
+                init_boot_image = get_init_boot_image(desc)
+            }
+            AvbDescriptor { partition_type: 2, address: _, size: _ } => {
+                vendor_boot_image = get_vendor_boot_image(desc)
+            }
+            _ => (),
+        }
+    }
+    (boot_image, init_boot_image, vendor_boot_image)
+}
+
+// TODO(sergiip) Boot slot placeholder
+#[derive(Debug, PartialEq)]
+#[repr(u32)]
+/// Boot slots used by ABR model
+pub enum BootSlot {
+    /// '_a'
+    A = 0,
+    /// '_b'
+    B = 1,
+}
+
+impl Display for BootSlot {
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
+        let str = match self {
+            BootSlot::A => "a",
+            BootSlot::B => "b",
+        };
+        write!(f, "{str}")
+    }
+}
+
+/// Buffer structure that can be converted to slice/buffer reference.
+#[derive(Debug, PartialEq, Copy, Clone)]
+pub struct Buffer {
+    /// Address
+    pub address: usize,
+    /// Size
+    pub size: usize,
+}
+impl Display for Buffer {
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
+        write!(f, "({}, {})", self.address, self.get_end().ok_or(core::fmt::Error)?)
+    }
+}
+
+impl Buffer {
+    /// Create buffer reference using address and size from [Buffer]
+    ///
+    /// # Safety
+    /// This is just a helper and is unsafe, meaning user need to make sure (address, size) pair
+    /// can be safely converted and used.
+    pub unsafe fn get_ref(&self) -> &'static mut [u8] {
+        // SAFETY: function as marked unsafe
+        unsafe { core::slice::from_raw_parts_mut(self.address as *mut u8, self.size) }
+    }
+    /// Get end address
+    pub fn get_end(&self) -> Option<usize> {
+        self.address.checked_add(self.size)
+    }
+}
+
+// Default address values
+const BOOT_IMAGE: Buffer = Buffer { address: 0x1000_0000, size: 0x1000_0000 };
+const KERNEL_IMAGE: Buffer = Buffer { address: 0x8020_0000, size: 0x0100_0000 };
+const VENDOR_BOOT_IMAGE: Buffer = Buffer { address: 0x3000_0000, size: 0x1000_0000 };
+const INIT_BOOT_IMAGE: Buffer = Buffer { address: 0x4000_0000, size: 0x1000_0000 };
+const RAMDISK: Buffer = Buffer { address: 0x8420_0000, size: 0x0100_0000 };
+const BOOTCONFIG: Buffer = Buffer { address: 0x6000_0000, size: 0x1000_0000 };
+const DTB: Buffer = Buffer { address: 0x8000_0000, size: 0x0010_0000 };
+
+#[derive(Debug)]
+/// GBL object that provides implementation of helpers for boot process.
+pub struct Gbl<'a> {
+    ops: &'a mut dyn GblOps,
+    image_verification: bool,
+}
+
+impl<'a> Gbl<'a> {
+    fn new<'b>(ops: &'b mut impl GblOps) -> Gbl<'a>
+    where
+        'b: 'a,
+    {
+        Gbl { ops, image_verification: true }
+    }
+
+    fn new_no_verification<'b>(ops: &'b mut impl GblOps) -> Gbl<'a>
+    where
+        'b: 'a,
+    {
+        Gbl { ops, image_verification: false }
+    }
+}
+
+impl<'a> Gbl<'a> {
+    /// Get Boot Mode
+    ///
+    /// # Returns
+    ///
+    /// * `Ok(())` - on success
+    /// * `Err(Error)` - on failure
+    pub fn get_boot_mode(&self) -> Result<BootMode> {
+        unimplemented!();
+    }
+
+    /// Reset Boot Mode (strictly reset generic android struct - not vendor specific)
+    ///
+    /// # Returns
+    ///
+    /// * `Ok(())` - on success
+    /// * `Err(Error)` - on failure
+    pub fn reset_boot_mode(&mut self) -> Result<()> {
+        unimplemented!();
+    }
+
+    /// Get Boot Slot
+    ///
+    /// # Returns
+    ///
+    /// * `Ok(&str)` - Slot Suffix as [BootSolt] enum
+    /// * `Err(Error)` - on failure
+    pub fn get_boot_slot(&self) -> Result<BootSlot> {
+        unimplemented!();
+    }
+
+    /// Verify + Load Image Into memory
+    ///
+    /// Load from disk, validate with AVB
+    ///
+    /// # Arguments
+    ///   * `partitions` - Partitions to verify
+    ///   * `avb_verification_flags` - AVB verification flags/options
+    ///   * `boot_slot` - Optional Boot Slot
+    ///   * `load_buffers` - Optional buffers to load image
+    ///
+    /// # Returns
+    ///
+    /// * `Ok(&[avb_descriptor])` - Array of AVB Descriptors - AVB return codes, partition name, image load address, image size, AVB Footer contents (version details, etc.)
+    /// * `Err(Error)` - on failure
+    //TODO(sergiip): avb descriptor slice to return type?
+    //TODO(sergiip): lifetime for AvbDescriptor? maybe change to array?
+    pub fn load_and_verify_image<'b>(
+        &self,
+        partitions: &'b [Partition],
+        avb_verification_flags: AvbVerificationFlags,
+        boot_slot: Option<&BootSlot>,
+        load_buffers: Option<&[&mut [u8]]>,
+    ) -> Result<&'b mut [AvbDescriptor]>
+    where
+        'a: 'b,
+    {
+        // TODO(sergiip) check that provided buffers don't overlap.
+        unimplemented!();
+    }
+
+    /// Info Load
+    ///
+    /// Unpack boot image in RAM
+    ///
+    /// # Arguments
+    ///   * `boot_image_buffer` - Buffer that contains (Optionally Verified) Boot Image
+    ///   * `boot_mode` - Boot Mode
+    ///   * `boot_slot` - [Optional] Boot Slot
+    ///
+    /// # Returns
+    ///
+    /// * `Ok(InfoStruct)` - Info Struct (Concatenated kernel commandline - includes slot, bootconfig selection, normal_mode, Concatenated bootconfig) on success
+    /// * `Err(Error)` - on failure
+    pub fn unpack_boot_image(
+        &self,
+        boot_image_buffer: &BootImage,
+        boot_mode: &BootMode,
+        boot_slot: Option<&BootSlot>,
+    ) -> Result<InfoStruct> {
+        unimplemented!();
+    }
+
+    /// Kernel Load
+    ///
+    /// Prepare kernel in RAM for booting
+    ///
+    /// # Arguments
+    ///   * `info` - Info Struct from Info Load
+    ///   * `image_buffer` - Buffer that contains (Verified) Boot Image
+    ///   * `load_buffer` - Kernel Load buffer
+    ///
+    /// # Returns
+    ///
+    /// * `Ok(())` - on success
+    /// * `Err(Error)` - on failure
+    pub fn kernel_load(
+        &self,
+        info: &InfoStruct,
+        image_buffer: BootImage,
+        load_buffer: &mut [u8],
+    ) -> Result<KernelImage> {
+        unimplemented!();
+    }
+
+    /// Ramdisk + Bootconfig Load
+    ///
+    /// Kernel Load
+    /// (Could break this into a RD and Bootconfig specific function each, TBD)
+    /// Prepare ramdisk/bootconfig in RAM for booting
+    ///
+    /// # Arguments
+    ///   * `info` - Info Struct from Info Load
+    ///   * `vendor_boot_image_buffer` - Buffer that contains (Verified) Vendor Boot Image
+    ///   * `init_boot_image_buffer` - Buffer that contains (Verified) Init Boot Image
+    ///   * `ramdisk_load_buffer` - Ramdisk Load buffer (not compressed)
+    ///   * `bootconfig_load_buffer` - Bootconfig Load buffer (not compressed). This bootconfig will have data added at the end to include bootloader specific options such as force_normal_boot and other other android specific details
+    ///
+    /// # Returns
+    ///
+    /// * `Ok(&str)` - on success returns Kernel command line
+    /// * `Err(Error)` - on failure
+    //TODO(sergiip): what is kernel cmdline result? is it just string?do we allocate it here? We
+    //need input buffer to print to since we are not no_std
+    pub fn ramdisk_bootconfig_load(
+        &self,
+        info: &InfoStruct,
+        vendor_boot_image_buffer: &mut [u8],
+        init_boot_image_buffer: &mut [u8],
+        ramdisk_load_buffer: &mut [u8],
+        bootconfig_load_buffer: &mut [u8],
+    ) -> Result<&'static str> {
+        unimplemented!();
+    }
+
+    /// DTB Update And Load
+    ///
+    /// Prepare DTB in RAM for booting
+    ///
+    /// # Arguments
+    ///   * `info` - Info Struct from Info Load
+    ///   * `vendor_boot_image_buffer` - Buffer that contains (Verified) Vendor Boot Image
+    ///
+    /// # Returns
+    ///
+    /// * `Ok()` - on success
+    /// * `Err(Error)` - on failure
+    pub fn dtb_update_and_load(
+        &self,
+        info: &InfoStruct,
+        vendor_boot_image_buffer: VendorBootImage,
+    ) -> Result<Dtb> {
+        unimplemented!();
+    }
+
+    /// Kernel Jump
+    ///
+    ///
+    /// # Arguments
+    ///   * `kernel_load_buffer` - Kernel Load buffer
+    ///   * `ramdisk_bootconfi_load_buffer` - Concatenated Ramdisk, (Bootconfig if present) Load
+    ///   buffer
+    ///   * `dtb_load_buffer` - DTB Load buffer
+    ///
+    /// # Returns
+    ///
+    /// * doesn't return on success
+    /// * `Err(Error)` - on failure
+    pub fn kernel_jump(
+        &self,
+        kernel_load_buffer: KernelImage,
+        ramdisk_load_buffer: Ramdisk,
+        dtb_load_buffer: Dtb,
+    ) -> Result<()> {
+        // TODO use nevertype when it is stable https://github.com/serde-rs/serde/issues/812
+        unimplemented!();
+    }
+
+    /// Load, verify, and boot
+    ///
+    /// Wrapper around the above functions for devices that don't need custom behavior between each step
+    ///
+    /// # Arguments
+    ///   * `partitions` - Partitions to verify
+    ///   * `avb_verification_flags` - AVB verification flags/options
+    ///
+    /// # Returns
+    ///
+    /// * doesn't return on success
+    /// * `Err(Error)` - on failure
+    pub fn load_verify_boot(
+        &mut self,
+        partitions: &[Partition],
+        avb_verification_flags: AvbVerificationFlags,
+    ) -> Result<()> {
+        // TODO use nevertype when it is stable https://github.com/serde-rs/serde/issues/812
+
+        let mut boot_mode = self.get_boot_mode()?;
+        self.reset_boot_mode()?;
+
+        // Handle fastboot mode
+        if boot_mode == BootMode::Bootloader {
+            let res = self.ops.do_fastboot();
+            match res {
+                // After `fastboot continue` we need to requery mode and continue usual process.
+                Ok(_) => {
+                    boot_mode = self.get_boot_mode()?;
+                }
+                // Fastboot is not available so we try continue
+                Err(Error::NotImplemented) => (),
+                // Fail on any other error
+                Err(e) => return Err(e),
+            }
+        }
+
+        // SAFETY: This is example of address to use for memory region
+        let boot_image_buffer = unsafe { BOOT_IMAGE.get_ref() };
+        // SAFETY: This is example of address to use for memory region
+        let vendor_boot_image_buffer = unsafe { VENDOR_BOOT_IMAGE.get_ref() };
+        // SAFETY: This is example of address to use for memory region
+        let init_boot_image_buffer = unsafe { INIT_BOOT_IMAGE.get_ref() };
+        let boot_slot = self.get_boot_slot()?;
+        let avb_descriptors = self.load_and_verify_image(
+            partitions,
+            AvbVerificationFlags(0),
+            Some(&boot_slot),
+            Some(&[boot_image_buffer, vendor_boot_image_buffer, init_boot_image_buffer]),
+        )?;
+
+        let (boot_image, init_boot_image, vendor_boot_image) = get_images(avb_descriptors);
+        // TODO add default values
+        let boot_image = boot_image.ok_or(Error::MissingImage)?;
+        let vendor_boot_image = vendor_boot_image.ok_or(Error::MissingImage)?;
+        let init_boot_image = init_boot_image.ok_or(Error::MissingImage)?;
+
+        let info_struct = self.unpack_boot_image(&boot_image, &boot_mode, Some(&boot_slot))?;
+
+        // SAFETY: This is example of address to use for memory region
+        let kernel_load_buffer = unsafe { KERNEL_IMAGE.get_ref() };
+        let kernel_image = self.kernel_load(&info_struct, boot_image, kernel_load_buffer)?;
+
+        // SAFETY: This is example of address to use for memory region
+        let ramdisk_load_buffer = unsafe { RAMDISK.get_ref() };
+        // SAFETY: This is example of address to use for memory region
+        let bootconfig_load_buffer = unsafe { BOOTCONFIG.get_ref() };
+        let cmd_line = self.ramdisk_bootconfig_load(
+            &info_struct,
+            vendor_boot_image_buffer,
+            init_boot_image_buffer,
+            ramdisk_load_buffer,
+            bootconfig_load_buffer,
+        )?;
+
+        self.dtb_update_and_load(&info_struct, vendor_boot_image)?;
+
+        // SAFETY: This is example of address to use for memory region
+        let dtb_load_buffer = unsafe { DTB.get_ref() };
+        // TODO(sergiip) need to check if we can return Dtb and Ramdisk from other functions (like ramdisk_bootconfig_load)
+        let dtb = Dtb(dtb_load_buffer);
+        let ramdisk = Ramdisk(ramdisk_load_buffer);
+        self.kernel_jump(kernel_image, ramdisk, dtb)
+    }
+}
+
+impl<'a> Default for Gbl<'a> {
+    fn default() -> Self {
+        // TODO(sergiip) if default implementation does SW digest we need to revisit safety
+        // SAFETY: `DEFAULT_OPS` just returns `NotImplemented` for all call
+        Self { ops: unsafe { &mut DEFAULT_OPS }, image_verification: true }
+    }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    extern crate itertools;
 
-    #[test]
-    fn test_foo() {
-        assert_eq!(foo(), 42);
+    use super::*;
+    use itertools::Itertools;
+
+    // Check if ranges overlap
+    // Range is in form of [lower, upper)
+    fn is_overlap(a: Buffer, b: Buffer) -> bool {
+        !((b.get_end().unwrap() <= a.address) || (a.get_end().unwrap() <= b.address))
     }
 
     #[test]
-    fn test_bar() {
-        assert_eq!(bar(), 8);
+    fn test_default_memory_regions() {
+        let memory_ranges = [
+            BOOT_IMAGE,
+            KERNEL_IMAGE,
+            VENDOR_BOOT_IMAGE,
+            INIT_BOOT_IMAGE,
+            RAMDISK,
+            BOOTCONFIG,
+            DTB,
+        ];
+
+        for (r1, r2) in memory_ranges.into_iter().tuple_combinations() {
+            let overlap = is_overlap(r1, r2);
+            if overlap {
+                println!("Following pair overlap: {r1}, {r2}");
+            }
+            assert!(!overlap);
+        }
     }
 }
