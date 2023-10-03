@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055227607",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2770907?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "9ad2100c_58aa1f5a",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/libnetwork/BUILD",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "    srcs \u003d [\"src/lib.rs\"],\n"
+            },
+            {
+              "path": "gbl/libnetwork/BUILD",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1c861e17_190628f6",
+        "filename": "gbl/libnetwork/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-03T21:28:16Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/libnetwork/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "b9b4530f5164beef8c03d09e1b8c9c342fa43635",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
