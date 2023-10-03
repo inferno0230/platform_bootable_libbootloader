@@ -18,7 +18,7 @@ package {
 
 rust_defaults {
     name: "libgbl_defaults",
-    srcs: ["src/lib.rs"],
+    srcs: [ "src/lib.rs" ],
 }
 
 // GBL Rust library.
@@ -27,7 +27,7 @@ rust_library {
     host_supported: true,
     crate_name: "gbl",
     defaults: [ "libgbl_defaults" ],
-    rustlibs: ["libzbi"],
+    rustlibs: ["libzbi", "libavb_rs"],
 }
 
 // Defining rlib here because we want to build with [no_std], but
@@ -38,23 +38,28 @@ rust_library_rlib {
     name: "libgbl_nostd",
     crate_name: "gbl",
     defaults: [ "libgbl_defaults" ],
-    rlibs: ["libzbi_nostd"],
+    rlibs: ["libzbi_nostd", "libavb_rs_nostd"],
     no_stdlibs: true,
     prefer_rlib: true,
 }
 
 // libgbl unit tests.
+rust_defaults {
+    name: "libgbl_test_defaults",
+    defaults: [ "libgbl_defaults" ],
+    rustlibs: ["libzbi", "libavb_rs", "libitertools"],
+    features: ["alloc"],
+}
+
 rust_test {
     name: "libgbl_device_test",
-    defaults: [ "libgbl_defaults" ],
-    rustlibs: ["libzbi"],
+    defaults: [ "libgbl_test_defaults" ],
     test_suites: ["general-tests"],
 }
 
 rust_test_host {
     name: "libgbl_host_test",
-    defaults: [ "libgbl_defaults" ],
-    rustlibs: ["libzbi"],
+    defaults: [ "libgbl_test_defaults" ],
 }
 
 // Test building with libgbl in a [no_std] environment.
