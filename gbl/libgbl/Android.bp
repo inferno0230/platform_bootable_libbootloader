@@ -27,7 +27,7 @@ rust_library {
     host_supported: true,
     crate_name: "gbl",
     defaults: [ "libgbl_defaults" ],
-    rustlibs: ["libzbi"],
+    rustlibs: ["libzbi", "libavb_rs"],
 }
 
 // Defining rlib here because we want to build with [no_std], but
@@ -38,7 +38,7 @@ rust_library_rlib {
     name: "libgbl_nostd",
     crate_name: "gbl",
     defaults: [ "libgbl_defaults" ],
-    rlibs: ["libzbi_nostd"],
+    rlibs: ["libzbi_nostd", "libavb_rs_nostd"],
     no_stdlibs: true,
     prefer_rlib: true,
 }
@@ -47,14 +47,14 @@ rust_library_rlib {
 rust_test {
     name: "libgbl_device_test",
     defaults: [ "libgbl_defaults" ],
-    rustlibs: ["libzbi"],
+    rustlibs: ["libzbi", "libavb_rs"],
     test_suites: ["general-tests"],
 }
 
 rust_test_host {
     name: "libgbl_host_test",
     defaults: [ "libgbl_defaults" ],
-    rustlibs: ["libzbi"],
+    rustlibs: ["libzbi", "libavb_rs"],
 }
 
 // Test building with libgbl in a [no_std] environment.
