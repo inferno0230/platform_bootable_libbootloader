@@ -12,8 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+load("@rules_rust//bindgen:bindgen.bzl", "rust_bindgen_toolchain")
 load("@rules_rust//rust:toolchain.bzl", "rust_toolchain", "rustfmt_toolchain")
-load(":gbl_clang_cc_toolchain.bzl", "gbl_clang_cc_toolchain")
+load(":gbl_toolchain.bzl", "gbl_clang_cc_toolchain", "prebuilt_binary")
 
 package(
     default_visibility = ["//visibility:public"],
@@ -361,4 +362,40 @@ toolchain(
     exec_compatible_with = ["@platforms//os:linux"],
     toolchain = ":rustfmt",
     toolchain_type = "@rules_rust//rust/rustfmt:toolchain_type",
+)
+
+# Rust bindgen toolchain
+
+sh_binary(
+    name = "clang",
+    srcs = ["@gbl_llvm_prebuilts//:clang"],
+)
+
+cc_import(
+    name = "libclang",
+    shared_library = "@gbl_llvm_prebuilts//:libclang.so",
+)
+
+cc_import(
+    name = "libc++",
+    shared_library = "@gbl_llvm_prebuilts//:libc++.so",
+)
+
+prebuilt_binary(
+    name = "bindgen_prebuilt",
+    bin = "@bindgen//:bindgen",
+)
+
+rust_bindgen_toolchain(
+    name = "bindgen_toolchain_impl",
+    bindgen = ":bindgen_prebuilt",
+    clang = ":clang",
+    libclang = ":libclang",
+    libstdcxx = ":libc++",
+)
+
+toolchain(
+    name = "bindgen_toolchain",
+    toolchain = "bindgen_toolchain_impl",
+    toolchain_type = "@rules_rust//bindgen:toolchain_type",
 )
