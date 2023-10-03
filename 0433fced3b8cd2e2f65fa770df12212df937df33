@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa4d2fc_52bbcd21",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 7
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-10-03T23:36:37Z",
+      "side": 1,
+      "message": "Hmm, that\u0027s frustrating. Thanks for clarifying.",
+      "parentUuid": "b79adf2d_d0faa4eb",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 21
+      },
+      "revId": "0433fced3b8cd2e2f65fa770df12212df937df33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cab2be4_5a142eaf",
