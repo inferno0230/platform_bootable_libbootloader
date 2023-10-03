@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b79adf2d_d0faa4eb",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 7
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-03T23:33:24Z",
+      "side": 1,
+      "message": "Cuttlefish bootloader for x86_64 only accepts 32bits EFI application, even though itself is 64 bit, which was surprising.",
+      "parentUuid": "a6818449_dab3a5b5",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 21
+      },
+      "revId": "0433fced3b8cd2e2f65fa770df12212df937df33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cab2be4_5a142eaf",
         "filename": "gbl/toolchain/BUILD",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-03T23:27:25Z",
       "side": 1,
       "message": "Nit: not `x86_64` if it\u0027s for i686.",
+      "range": {
+        "startLine": 248,
+        "startChar": 19,
+        "endLine": 248,
+        "endChar": 25
+      },
+      "revId": "0433fced3b8cd2e2f65fa770df12212df937df33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6cf4f86_6cebd29a",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-03T23:33:24Z",
+      "side": 1,
+      "message": "Oh `exec_triple` represents the host platform that are allowed to run this toolchain. We only support building on x86_64 machines. The device triple is specified in `target_triple`",
+      "parentUuid": "2cab2be4_5a142eaf",
       "range": {
         "startLine": 248,
         "startChar": 19,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b1f128_5d3efb22",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 7
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-03T23:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efddf18a_09ccc915",
+      "range": {
+        "startLine": 274,
+        "startChar": 19,
+        "endLine": 274,
+        "endChar": 26
+      },
+      "revId": "0433fced3b8cd2e2f65fa770df12212df937df33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06da4a3e_b3cce127",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-10-03T23:27:25Z",
       "side": 1,
       "message": "Nit: not `x86_64` if it\u0027s for riscv64",
+      "range": {
+        "startLine": 300,
+        "startChar": 19,
+        "endLine": 300,
+        "endChar": 25
+      },
+      "revId": "0433fced3b8cd2e2f65fa770df12212df937df33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d93c78b3_a66fae75",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-03T23:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06da4a3e_b3cce127",
       "range": {
         "startLine": 300,
         "startChar": 19,
