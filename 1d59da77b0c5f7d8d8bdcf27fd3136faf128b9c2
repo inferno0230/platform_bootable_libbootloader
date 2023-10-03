@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c8f831_1c029f31",
+        "filename": "gbl/WORKSPACE.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-03T21:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cdab667_9a0de3e8",
+      "range": {
+        "startLine": 39,
+        "startChar": 100,
+        "endLine": 39,
+        "endChar": 101
+      },
+      "revId": "1d59da77b0c5f7d8d8bdcf27fd3136faf128b9c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f28ac6f_2f04185d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-03T20:54:17Z",
       "side": 1,
       "message": "nit: should this be indented? I\u0027m not sure if there\u0027s any style expectations for BUILD files, but if possible something like this might be slightly more readable:\n\n```\n    cmd \u003d \"\"\"\n        IFS\u003d...\n        IFS\u003d...\n        for index in ...\n        \"\"\"\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 4
+      },
+      "revId": "1d59da77b0c5f7d8d8bdcf27fd3136faf128b9c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fafbfc6_fe546abb",
+        "filename": "gbl/rust_sysroot/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-03T21:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f28ac6f_2f04185d",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb59463_b36cb770",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-03T21:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc0afb43_5de29041",
+      "range": {
+        "startLine": 311,
+        "startChar": 69,
+        "endLine": 311,
+        "endChar": 72
+      },
+      "revId": "1d59da77b0c5f7d8d8bdcf27fd3136faf128b9c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d778cde2_476d88d5",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-10-03T20:54:17Z",
       "side": 1,
       "message": "nit: can we indent here as well for readability, or does that break the JSON parsing?",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 3
+      },
+      "revId": "1d59da77b0c5f7d8d8bdcf27fd3136faf128b9c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28baed3d_da8d7dca",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-03T21:38:15Z",
+      "side": 1,
+      "message": "Done. Added indent.",
+      "parentUuid": "d778cde2_476d88d5",
       "range": {
         "startLine": 318,
         "startChar": 0,
