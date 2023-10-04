@@ -32,7 +32,6 @@ ARCHS = ["x86_64", "x86_32", "aarch64", "riscv64"]
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--aosp_root", help="Path to Android root source")
-    parser.add_argument("--llvm", help="Override path to LLVM distribution")
     parser.add_argument("--bazel", help="Override path to bazel executable")
     parser.add_argument("--test", action="store_true", help="Run unittests")
     parser.add_argument(
@@ -57,6 +56,7 @@ AOSP_GET_CLANG_VERSION_SCRIPT = pathlib.Path(
 
 
 def aosp_get_clang(aosp_root: pathlib.Path) -> str:
+    return "clang-r475365b"
     return subprocess.run([AOSP_GET_CLANG_VERSION_SCRIPT],
                           check=True,
                           text=True,
@@ -70,21 +70,15 @@ def main() -> int:
     if not args.aosp_root:
         args.aosp_root = os.environ.get("ANDROID_BUILD_TOP", None)
 
-    llvm = None
     if args.aosp_root:
         aosp_root = pathlib.Path(args.aosp_root).resolve()
-        llvm = (aosp_root / "prebuilts" / "clang" / "host" / "linux-x86" /
-                aosp_get_clang(aosp_root))
+        os.environ["GBL_LLVM_PREBUILTS"] = str(
+            (aosp_root / "prebuilts" / "clang" / "host" / "linux-x86" /
+             aosp_get_clang(aosp_root)))
         bazel = aosp_root / "prebuilts" / "bazel" / "linux-x86_64" / "bazel"
-
-    if args.llvm:
-        llvm = pathlib.path(args.llvm).resolve()
 
     if args.bazel:
         bazel = pathlib.Path(args.bazel).resolve()
-
-    if llvm:
-        os.environ["GBL_LLVM_PREBUILTS"] = str(llvm)
 
     archs = args.arch if args.arch else ARCHS
 
@@ -95,7 +89,7 @@ def main() -> int:
     os.makedirs(str(out_dir), exist_ok=True)
 
     if args.test:
-        subprocess.run([bazel, "test", "@gbl//tests", "--verbose_failures",],
+        subprocess.run([bazel, "test", "@gbl//tests", "--verbose_failures"],
                        cwd=str(GBL_DIR),
                        check=True)
 
