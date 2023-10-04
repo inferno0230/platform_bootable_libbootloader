@@ -63,7 +63,7 @@ rust_bindgen(
     clang_flags = select({
         "@gbl//toolchain:gbl_rust_uefi_x86_32": ["-m32"],
         "//conditions:default": ["-m64"],
-    }) + ["-I{}".format(gbl_llvm_builtin_include())],
+    }) + ["-I{}".format(inc) for inc in gbl_llvm_builtin_include()],
     header = "defs/efi.h",
 )
 

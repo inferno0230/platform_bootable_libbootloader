@@ -55,7 +55,7 @@ uefi_aarch64_constraint_values = [
 
 elf_riscv64_constraint_values = [
     ":elf",
-    "@platforms//os:linux",
+    "@platforms//os:none",
     "@platforms//cpu:riscv64",
 ]
 
@@ -110,6 +110,27 @@ cc_toolchain_suite(
         "riscv64": ":riscv64_elf_clang_cc_toolchain",
     },
 )
+
+
+gbl_clang_cc_toolchain(
+    name = "x86_64-unknown-linux-gnu",
+    #ld_flags = ["-L{}".format(LD_LIBRARY_PATH)],
+    cc_flags = ["-m64"],
+    target_cpu = "x86_64",
+    target_system_triple = "x86_64-unknown-linux-gnu",
+)
+
+toolchain(
+    name = "x86_64-unknown-linux-gnu_toolchain",
+    exec_compatible_with = ["@platforms//os:linux"],
+    target_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+    toolchain = ":x86_64-unknown-linux-gnu",
+    toolchain_type = "@bazel_tools//tools/cpp:toolchain_type",
+)
+
 
 # The following defines specialized clang C++ toolchains for GBL. They are
 # mainly for making sure we pass the correct set of compiler and linking flags

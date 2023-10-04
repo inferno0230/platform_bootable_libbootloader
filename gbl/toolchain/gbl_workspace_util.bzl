@@ -45,7 +45,28 @@ def _gbl_llvm_prebuilts_impl(repo_ctx):
     # Get the builtin include directory, which is required by cc_toolchain config.
     clang = repo_ctx.execute(["readlink", "-f", "clang"]).stdout.strip("\n")
     llvm_resource_dir = repo_ctx.execute([clang, "--print-resource-dir"]).stdout.strip("\n")
-    builtin_include = "{}/include/".format(llvm_resource_dir)
+    cpp_include = repo_ctx.execute(["readlink", "-f", "llvm/include/c++/v1"]).stdout.strip("\n")    
+    builtin_includes = [
+        #"{}".format(cpp_include),
+        "{}/include".format(llvm_resource_dir),        
+    ]
+
+    # For the host toolchain, set up linux sysroot.
+    linux_sysroot = repo_ctx.os.environ.get("GBL_LINUX_SYSROOT")
+    if linux_sysroot:
+        repo_ctx.symlink(prebuilts, "linux_sysroot")
+    else:
+        repo_ctx.download_and_extract(
+            url = "https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8/+archive/refs/heads/main/sysroot.tar.gz",
+            output = "linux_sysroot",
+        )
+    
+    repo_ctx.symlink("sysroot/usr/lib", "lib")
+    builtin_includes +=\
+        [
+            #repo_ctx.execute(["readlink", "-f", "linux_sysroot/usr/include"]).stdout.strip("\n"),
+            #repo_ctx.execute(["readlink", "-f", "linux_sysroot/usr/include/x86_64-linux-gnu"]).stdout.strip("\n")
+        ]
 
     # Create a info.bzl file in the assembled repo to export the tool path and
     # builtin include directory.
@@ -54,8 +75,8 @@ def gbl_llvm_tool_path(tool_name):
     return "{}/" + tool_name
 
 def gbl_llvm_builtin_include():
-    return "{}"
-""".format(gbl_llvm_bin_dir, builtin_include))
+    return [{}]
+""".format(gbl_llvm_bin_dir, ",".join(["\"{}\"".format(inc) for inc in builtin_includes])))
 
     # Add a BUILD file to make it a package
     repo_ctx.file("BUILD", """exports_files(glob(["**/*"]))""")
@@ -63,7 +84,7 @@ def gbl_llvm_builtin_include():
 gbl_llvm_prebuilts = repository_rule(
     implementation = _gbl_llvm_prebuilts_impl,
     local = True,
-    environ = ["GBL_LLVM_PREBUILTS"],
+    environ = ["GBL_LLVM_PREBUILTS", "GBL_LINUX_SYSROOT"],
 )
 
 def _gbl_custom_rust_sysroot(repo_ctx):
