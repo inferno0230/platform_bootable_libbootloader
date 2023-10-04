@@ -675,5 +675,6 @@ mod test {
     fn test_efi_error() {
         let res: EfiResult<()> = Err(EFI_STATUS_NOT_FOUND.into());
         assert_eq!(res.unwrap_err().err(), ErrorTypes::EfiStatusError(14));
+        //assert!(true);
     }
 }

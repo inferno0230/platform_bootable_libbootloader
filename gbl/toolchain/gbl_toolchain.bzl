@@ -39,9 +39,21 @@ def _flag_set(flags):
 
 def _gbl_clang_cc_toolchain_config_impl(ctx):
     """Implementation for rule _gbl_clang_cc_toolchain_config()"""
+    cc_flag_sets = [
+        _flag_set([
+            "--target={}".format(ctx.attr.target_system_triple),
+            "-nostdinc",
+            "-no-canonical-prefixes",
+            "-Werror",
+            "-Wall",
+        ] + ["-I{}".format(inc) for inc in gbl_llvm_builtin_include()]),        
+    ]
+    if ctx.attr.cc_flags != []:
+        cc_flag_sets.append(_flag_set(ctx.attr.cc_flags))
+
     return cc_common.create_cc_toolchain_config_info(
         ctx = ctx,
-        cxx_builtin_include_directories = [gbl_llvm_builtin_include()],
+        cxx_builtin_include_directories = gbl_llvm_builtin_include(),
         toolchain_identifier = "{}_id".format(ctx.attr.cc_toolchain_name),
         host_system_name = "local",
         target_system_name = ctx.attr.target_system_triple,
@@ -55,24 +67,14 @@ def _gbl_clang_cc_toolchain_config_impl(ctx):
                 action_name = action_name,
                 enabled = True,
                 tools = [tool(path = gbl_llvm_tool_path("clang++"))],
-                flag_sets = [
-                    _flag_set([
-                        "--target={}".format(ctx.attr.target_system_triple),
-                        "-nostdinc",
-                        "-no-canonical-prefixes",
-                        "-I{}".format(gbl_llvm_builtin_include()),
-                        "-Werror",
-                        "-Wall",
-                    ]),
-                    _flag_set(ctx.attr.cc_flags),
-                ],
+                flag_sets = cc_flag_sets,
             )
             for action_name in ALL_CC_COMPILE_ACTION_NAMES
         ] + [
             action_config(
                 action_name = ACTION_NAMES.cpp_link_executable,
                 enabled = True,
-                tools = [tool(path = gbl_llvm_tool_path("lld"))],
+                tools = [tool(path = gbl_llvm_tool_path("clang++"))],
                 flag_sets = [] if ctx.attr.ld_flags == [] else [_flag_set(ctx.attr.ld_flags)],
             ),
         ],
@@ -112,7 +114,7 @@ def _gbl_clang_cc_toolchain_config_impl(ctx):
         ],
     )
 
-_gbl_clang_cc_toolchain_config = rule(
+gbl_clang_cc_toolchain_config = rule(
     implementation = _gbl_clang_cc_toolchain_config_impl,
     attrs = {
         "cc_toolchain_name": attr.string(),
@@ -142,7 +144,7 @@ def gbl_clang_cc_toolchain(
     cc_flags = cc_flags or []
     ld_flags = ld_flags or []
     config_name = "_{}_config".format(name)
-    _gbl_clang_cc_toolchain_config(
+    gbl_clang_cc_toolchain_config(
         name = config_name,
         cc_toolchain_name = name,
         target_cpu = target_cpu,
@@ -171,7 +173,7 @@ def gbl_clang_cc_toolchain(
 def _prebuilt_binary_impl(ctx):
     """Generate a wrapper executable type target that simply symlinks to a given executable binary.
 
-    This is for rules that only accept executable type target but not binary file directly.
+    This is for rules that can only take executable type build target but not binary file directly.
     i.e. `rust_bindgen_toolchain`
     """
     out = ctx.actions.declare_file(ctx.label.name)

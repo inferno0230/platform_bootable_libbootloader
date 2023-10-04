@@ -95,9 +95,13 @@ def main() -> int:
     os.makedirs(str(out_dir), exist_ok=True)
 
     if args.test:
-        subprocess.run([bazel, "test", "@gbl//tests"],
+        subprocess.run([bazel, "test",
+        "@gbl//tests",
+        "--verbose_failures",
+        "--toolchain_resolution_debug=.*",],
                        cwd=str(GBL_DIR),
                        check=True)
+        #return 0
 
     out_paths = []
     for arch in archs:
@@ -105,6 +109,7 @@ def main() -> int:
             f"--platforms=@gbl//toolchain:{ARCH_TO_BAZEL_PLATFORM_CONFIG[arch]}",
             f"--cpu={arch}",
             "--verbose_failures",
+            "--toolchain_resolution_debug=.*",
         ]
 
         # Build Rust sysroot
