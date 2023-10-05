@@ -46,6 +46,30 @@
       },
       "revId": "3bffaf6c9fada230f1af7270626b117aa73f97c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae437da_7ac2272e",
+        "filename": "gbl/tools/build/build_gbl.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-05T23:42:28Z",
+      "side": 1,
+      "message": "Ack thanks.\n\nYeah that makes sense re: existing build systems, that would be really nice. As long as there\u0027s some reasonable way for bootloaders with their own build systems to integrate the library if needed, but that could be as simple as a .zip with the source and it\u0027s up to them to put it all together (like how we do with the Firmware SDK now).",
+      "parentUuid": "865f358b_a353d18b",
+      "range": {
+        "startLine": 31,
+        "startChar": 62,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "3bffaf6c9fada230f1af7270626b117aa73f97c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
