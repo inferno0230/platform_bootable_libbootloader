@@ -22,6 +22,30 @@
       },
       "revId": "3bffaf6c9fada230f1af7270626b117aa73f97c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "865f358b_a353d18b",
+        "filename": "gbl/tools/build/build_gbl.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-05T23:35:40Z",
+      "side": 1,
+      "message": "Yes. Based on the current manifest:\nAOSP: https://android.googlesource.com/platform/manifest/+/refs/heads/main/default.xml#40\nU-boo: https://android.googlesource.com/kernel/manifest/+/refs/heads/u-boot-mainline/default.xml#16\n\nThis seems to be the convention path for libbootloader.\n\nBut longer term, I\u0027m thinking of moving away from custom script and integrate the build into existing build system such as u-boot-mainline, which we can run in CI/CQ.",
+      "parentUuid": "923106a5_6777e2c7",
+      "range": {
+        "startLine": 31,
+        "startChar": 62,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "3bffaf6c9fada230f1af7270626b117aa73f97c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
