@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fd501a5_1f667cec",
+        "filename": "gbl/toolchain/gbl_workspace_util.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-05T15:53:02Z",
+      "side": 1,
+      "message": "Do we restrict this to linux-only in another rule somewhere? If not it may be useful to indicate this only works on Linux e.g. maybe add `_linux_` somewhere in the name (probably not worth generalizing to other host OSes at the moment unless it\u0027s super trivial).",
+      "range": {
+        "startLine": 35,
+        "startChar": 82,
+        "endLine": 35,
+        "endChar": 91
+      },
+      "revId": "52bc4676cd563298f9d494fe3933ffa8454c91f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
