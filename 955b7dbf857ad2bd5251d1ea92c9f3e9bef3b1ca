@@ -36,6 +36,43 @@
       "message": "File is not formatted. Run `buildifier gbl/toolchain/gbl_workspace_util.bzl` to format the file, or apply the suggested fix.",
       "revId": "955b7dbf857ad2bd5251d1ea92c9f3e9bef3b1ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055433176",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2767904?revision\u003d7",
+      "fixSuggestions": [
+        {
+          "fixId": "259c2976_07b65a87",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/toolchain/gbl_workspace_util.bzl",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "\"\"\".format(\n        \"{}/include\".format(llvm_resource_dir),\n        _abs_path(repo_ctx, \"llvm-linux-x86/include/c++/v1\"),\n    )\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "2504d73b_250b2623",
+        "filename": "gbl/toolchain/gbl_workspace_util.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-05T17:18:21Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/toolchain/gbl_workspace_util.bzl` to format the file, or apply the suggested fix.",
+      "revId": "955b7dbf857ad2bd5251d1ea92c9f3e9bef3b1ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
