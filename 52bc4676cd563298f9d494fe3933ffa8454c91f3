@@ -22,6 +22,30 @@
       },
       "revId": "52bc4676cd563298f9d494fe3933ffa8454c91f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00332ba5_18f6d139",
+        "filename": "gbl/toolchain/gbl_workspace_util.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-05T17:20:28Z",
+      "side": 1,
+      "message": "Done. Added linux-x86 into the name and mentioned in comment. Android\u0027s bazel system also only supports linux-86 at the moment. We\u0027re probably fine for now.",
+      "parentUuid": "4fd501a5_1f667cec",
+      "range": {
+        "startLine": 35,
+        "startChar": 82,
+        "endLine": 35,
+        "endChar": 91
+      },
+      "revId": "52bc4676cd563298f9d494fe3933ffa8454c91f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
