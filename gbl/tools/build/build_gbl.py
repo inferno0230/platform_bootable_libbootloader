@@ -137,7 +137,6 @@ def main() -> int:
     for arch in archs:
         common_args = [
             f"--platforms=@gbl//toolchain:{ARCH_TO_BAZEL_PLATFORM_CONFIG[arch]}",
-            f"--cpu={arch}",
             "--verbose_failures",
         ]
 
