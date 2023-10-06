@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31cb279_cb0f3e0d",
+        "filename": "gbl/workspace.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-06T17:21:22Z",
+      "side": 1,
+      "message": "Filename corrected to macro2.",
+      "parentUuid": "cfee1155_d4115bd0",
+      "range": {
+        "startLine": 142,
+        "startChar": 68,
+        "endLine": 142,
+        "endChar": 74
+      },
+      "revId": "43c64f9675a68abde0cad22b3f709b6a5881311f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab6b3ba3_692edd11",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a6c8bae_4ff6280e",
+        "filename": "gbl/workspace.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-06T17:21:22Z",
+      "side": 1,
+      "message": "Done. I was surprised the build didn\u0027t complain about this.",
+      "parentUuid": "ab6b3ba3_692edd11",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 5
+      },
+      "revId": "43c64f9675a68abde0cad22b3f709b6a5881311f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96b9967f_2effd555",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-10-06T16:43:18Z",
       "side": 1,
       "message": "Can this be in alphabetical order to help keep it organized or does this one have to come last?",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 5
+      },
+      "revId": "43c64f9675a68abde0cad22b3f709b6a5881311f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9655174_40303b44",
+        "filename": "gbl/workspace.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-06T17:21:22Z",
+      "side": 1,
+      "message": "Done. Moved as the first one.",
+      "parentUuid": "96b9967f_2effd555",
       "range": {
         "startLine": 175,
         "startChar": 0,

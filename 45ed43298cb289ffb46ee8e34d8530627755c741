@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "448f9bf9_5b59dca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-06T17:21:22Z",
+      "side": 1,
+      "message": "Looks like even a file name change can cause code review vote to reset :/.  Might need you to take a look again. Thanks.",
+      "revId": "45ed43298cb289ffb46ee8e34d8530627755c741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
