@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfee1155_d4115bd0",
+        "filename": "gbl/workspace.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-06T16:44:10Z",
+      "side": 1,
+      "message": "Also is this supposed to be \"macro2\" or is \"marco2\" correct?",
+      "range": {
+        "startLine": 142,
+        "startChar": 68,
+        "endLine": 142,
+        "endChar": 74
+      },
+      "revId": "43c64f9675a68abde0cad22b3f709b6a5881311f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab6b3ba3_692edd11",
         "filename": "gbl/workspace.bzl",
         "patchSetId": 2
