@@ -25,6 +25,32 @@
       },
       "revId": "c95c1aa2d532aa551778b0c5b861447e8c8222d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055497929",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2777387?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a8616225_08bad9b1",
+        "filename": "gbl/workspace.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-06T05:17:41Z",
+      "side": 1,
+      "message": "The macro \"define_gbl_workspace\" should have a keyword argument called \"name\".\n\nIt is considered a macro because it calls a rule or another macro \"native.register_toolchains\" on line 196.\n\nBy convention, every public macro needs a \"name\" argument (even if it doesn\u0027t use it).\nThis is important for tooling and automation.\n\n  * If this function is a helper function that\u0027s not supposed to be used outside of this file,\n    please make it private (e.g. rename it to \"_define_gbl_workspace\").\n  * Otherwise, add a \"name\" argument. If possible, use that name when calling other macros/rules. http://go/buildifier-warnings#unnamed-macro",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "c95c1aa2d532aa551778b0c5b861447e8c8222d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
