@@ -16,6 +16,24 @@
       "message": "optional: do .bzl files support iterating over lists? e.g. something like:\n\n```\nfor crate in (\"bitflags\",\n              \"byteorder\",\n              ... etc ...):\n  native.new_local_repository(...)\n```",
       "revId": "040eb2e05884e75a13bd5c919dee1f6bea24ae07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47cdbd41_f22cd5a1",
+        "filename": "gbl/integration/aosp_u-boot-mainline/workspace.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-10T17:43:04Z",
+      "side": 1,
+      "message": "Done. yeah that works.",
+      "parentUuid": "ff2f2595_54f8a7ec",
+      "revId": "040eb2e05884e75a13bd5c919dee1f6bea24ae07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
