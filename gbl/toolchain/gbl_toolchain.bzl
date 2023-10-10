@@ -192,12 +192,18 @@ prebuilt_binary = rule(
 
 # A transition rule that emits the `@gbl//toolchain:rust_no_sysroot_true` setting.
 def _no_sysroot_transition_impl(_, __):
-    return {"@gbl//toolchain:rust_no_sysroot": True}
+    return {
+        "@gbl//toolchain:rust_no_sysroot": True,
+        "@rust_prebuilts//:libcompiler_builtins_enable_mem": True,
+    }
 
 _no_sysroot_transition = transition(
     implementation = _no_sysroot_transition_impl,
     inputs = [],
-    outputs = ["@gbl//toolchain:rust_no_sysroot"],
+    outputs = [
+        "@gbl//toolchain:rust_no_sysroot",
+        "@rust_prebuilts//:libcompiler_builtins_enable_mem",
+    ],
 )
 
 # A rule implementation that simply forwards dependencies from attribute `deps` and generates

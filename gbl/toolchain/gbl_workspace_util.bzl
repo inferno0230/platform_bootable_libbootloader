@@ -155,18 +155,9 @@ def _android_rust_prebuilts_impl(repo_ctx):
     # Symlink everything into the assembled repo.
     path = path.get_child(curr_ver)
     for entry in path.readdir():
-        # Ignore native BUILD file as we'll use override from `ctx.attr.build_file` instead.
-        if entry.basename == "BUILD" or entry.basename == "BUILD.bazel":
-            continue
         repo_ctx.symlink(entry.realpath, entry.basename)
-
-    # Symlink the provided build file
-    repo_ctx.symlink(repo_ctx.attr.build_file, "BUILD")
 
 android_rust_prebuilts = repository_rule(
     implementation = _android_rust_prebuilts_impl,
-    attrs = {
-        "path": attr.string(mandatory = True),
-        "build_file": attr.label(mandatory = True),
-    },
+    attrs = {"path": attr.string(mandatory = True)},
 )

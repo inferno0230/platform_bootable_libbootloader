@@ -243,11 +243,7 @@ rust_stdlib_filegroup(
 # A rule for building sysroot from source.
 build_with_no_rust_sysroot(
     name = "rust_sysroot_source_build",
-    deps = [
-        "@rust_prebuilts//:liballoc",
-        "@rust_prebuilts//:libcompiler_builtins",
-        "@rust_prebuilts//:libcore",
-    ],
+    deps = ["@rust_prebuilts//:no_std_sources"],
 )
 
 rust_stdlib_filegroup(
