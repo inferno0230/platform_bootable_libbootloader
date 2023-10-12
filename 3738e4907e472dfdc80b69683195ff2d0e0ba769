@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6dc3420_2ad8f035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-10-12T23:35:39Z",
+      "side": 1,
+      "message": "This feature was added only to satisfy crate version in android tree.\nIf it was updated I\u0027ll prepare change to remove related code as well.",
+      "revId": "3738e4907e472dfdc80b69683195ff2d0e0ba769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
