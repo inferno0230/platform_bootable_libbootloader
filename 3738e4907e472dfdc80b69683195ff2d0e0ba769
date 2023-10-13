@@ -34,6 +34,24 @@
       "parentUuid": "b6dc3420_2ad8f035",
       "revId": "3738e4907e472dfdc80b69683195ff2d0e0ba769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48bcde2d_63144525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-10-13T00:01:16Z",
+      "side": 1,
+      "message": "I\u0027m fine if we remove feature here first as part of this chain. And I\u0027ll update the rest later.\nI\u0027ll prep CL in case you want to replace this one with full feature removal.",
+      "parentUuid": "41b54ef1_d04b9843",
+      "revId": "3738e4907e472dfdc80b69683195ff2d0e0ba769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
