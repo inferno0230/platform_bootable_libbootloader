@@ -16,6 +16,132 @@
       "message": "Hey, this still WIP, but I would love to get some initial feed back.",
       "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c698cd5_4d4e4c40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-10-13T18:22:24Z",
+      "side": 1,
+      "message": "This looks really cool! First pass, will do another in a bit.",
+      "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f350129_94c8ba66",
+        "filename": "gbl/libgbl/src/boot_mode.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-10-13T18:22:24Z",
+      "side": 1,
+      "message": "Would it be reasonable to derive `Copy` as well, or will the reason+subreason+detail be too large to copy around?\n\nThis is possibly too C++ centric of me, but it seems a little silly to pass this type by reference if it can be trivially copied.",
+      "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abeb807_df85e2ee",
+        "filename": "gbl/libgbl/src/boot_reason.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-10-13T18:22:24Z",
+      "side": 1,
+      "message": "Nit: Is there any way we can reduce this boilerplate with a macro?",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2180b4b3_023e8f7a",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-10-13T18:22:24Z",
+      "side": 1,
+      "message": "Nit: what do you think about\n```\ntype MemRange \u003d (usize, usize);\n\nfn ranges_overlap(a: MemRange, b: MemRange) -\u003e bool {\n    !((b.1 \u003c\u003d a.0) || (a.1 \u003c\u003d b.0))\n}\n```",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 0
+      },
+      "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3142106_150c5b75",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-10-13T18:22:24Z",
+      "side": 1,
+      "message": "Nit: what do you think about\n```\nuse itertools::Itertools;\n\n...\n\nfor (r1, r2) in memory_ranges.into_iter().tuple_combinations() {\n   println!(\"{r1}, {r2})\");\n   assert!(!ranges_overlap(r1, r2));\n}\n```",
+      "range": {
+        "startLine": 399,
+        "startChar": 7,
+        "endLine": 404,
+        "endChar": 9
+      },
+      "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f108a93_7a8e9110",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-10-13T18:22:24Z",
+      "side": 1,
+      "message": "I think that the ring digest interface has some important points that would be good to include here. I\u0027ll defer the judgement of whether it would be better to use that instead of providing our own.\n\nA few comments and questions:\n* Finalize should consume the context. It\u0027s an interface footgun if we can update a context that we have calculated the final digest for.\n* Why are we returning results? Is that for checked arithmetic?\n* Having a top-level wrapper function that creates a context, reads in data, and returns a digest may be helpful for testing.\n* What mechanism are we going to use to do the real work for the hash functions? Is there a crate we can rely on that\u0027s `nostd`? Does it use asm intrinsics?\n\nWe should determine what sort of performance is necessary and determine a benchmarking plan.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 1
+      },
+      "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
