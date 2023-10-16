@@ -150,7 +150,6 @@ pub fn initialize(image_handle: EfiHandle, systab_ptr: *const EfiSystemTable) ->
 
 /// `SystemTable` provides methods for accessing fields in `EFI_SYSTEM_TABLE`.
 #[derive(Clone, Copy)]
-//pub struct SystemTable<'a>(&'a EfiEntry);
 pub struct SystemTable<'a> {
     efi_entry: &'a EfiEntry,
     table: &'a EfiSystemTable,
@@ -173,6 +172,20 @@ impl<'a> SystemTable<'a> {
             self.table.con_out,
             self.efi_entry,
         ))
+    }
+
+    /// Get the `EFI_SYSTEM_TABLE.ConfigurationTable` array.
+    pub fn configuration_table(&self) -> Option<&[EfiConfigurationTable]> {
+        match self.table.configuration_table.is_null() {
+            true => None,
+            // SAFETY: Non-null pointer to EFI configuration table.
+            false => unsafe {
+                Some(core::slice::from_raw_parts(
+                    self.table.configuration_table,
+                    self.table.number_of_table_entries,
+                ))
+            },
+        }
     }
 }
 

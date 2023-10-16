@@ -21,11 +21,14 @@ mod riscv64;
 use core::fmt::Write;
 use gbl_storage::{required_scratch_size, BlockDevice, Gpt, StorageError};
 
-use efi::defs::EfiSystemTable;
+use efi::defs::{EfiGuid, EfiSystemTable};
 use efi::{
     initialize, BlockIoProtocol, DeviceHandle, DevicePathProtocol, DevicePathText,
     DevicePathToTextProtocol, EfiEntry, EfiError, LoadedImageProtocol, Protocol,
 };
+
+static EFI_DTB_TABLE_GUID: EfiGuid =
+    EfiGuid::new(0xb1b621d5, 0xf19c, 0x41a5, [0x83, 0x0b, 0xd9, 0x15, 0x2c, 0x69, 0xaa, 0xe0]);
 
 // For the `vec!` macro
 #[macro_use]
@@ -137,6 +140,25 @@ fn main(
             }
         }
     }
+    let mut kernel_buffer = vec![0u8; 64 * 1024 * 1024];
+    #[cfg(target_arch = "aarch64")]
+    {
+        efi_print!(entry, "aarch64 current EL: {:?}\n", boot::arch::aarch64::current_el());
+    }
+
+    if let Some(config_tables) = entry.system_table().configuration_table() {
+        efi_print!(entry, "Has vendor configuration table\n");
+        for table in config_tables {
+            if table.vendor_guid == EFI_DTB_TABLE_GUID {
+                efi_print!(
+                    entry,
+                    "Has device tree from configuration table @ {:#x}\n",
+                    table.vendor_table as usize
+                );
+            }
+        }
+    }
+
     Ok(())
 }
 
