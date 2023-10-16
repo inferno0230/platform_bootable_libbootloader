@@ -21,6 +21,7 @@
 #![cfg_attr(not(test), no_std)]
 
 use core::mem::size_of;
+use core::slice::{from_raw_parts, from_raw_parts_mut};
 use zerocopy::{AsBytes, FromBytes, FromZeroes, Ref};
 
 /// Error code for this library.

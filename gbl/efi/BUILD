@@ -23,6 +23,7 @@ package(
 rust_binary(
     name = "main",
     srcs = [
+        "src/lib.rs",
         "src/main.rs",
         "src/riscv64.rs",
     ],
@@ -35,9 +36,13 @@ rust_binary(
         "panic=abort",
     ],
     deps = [
+        "@gbl//libboot",
+        "@gbl//libbootimg",
         "@gbl//libefi",
+        "@gbl//libfdt",
         "@gbl//libstorage",
         "@gbl//third_party/libzbi",
+        "@crc32fast",
     ] + select({
         "@gbl//toolchain:gbl_rust_elf_riscv64": ["@gbl//efi/arch/riscv64:efi_arch_deps_riscv64"],
         "//conditions:default": [],

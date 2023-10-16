@@ -81,6 +81,12 @@ cc_library(
 """,
     )
 
+    native.new_local_repository(
+        name = "mkbootimg",
+        path = "tools/mkbootimg",
+        build_file_content = """exports_files(glob(["**/*"]))""",
+    )
+
     # Following are third party rust crates dependencies.
 
     THIRD_PARTY_CRATES = [

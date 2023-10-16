@@ -51,6 +51,7 @@
 #![cfg_attr(not(test), no_std)]
 
 use core::ptr::null_mut;
+use core::slice::{from_raw_parts, from_raw_parts_mut};
 #[cfg(not(test))]
 use core::{fmt::Write, panic::PanicInfo};
 
@@ -150,7 +151,6 @@ pub fn initialize(image_handle: EfiHandle, systab_ptr: *const EfiSystemTable) ->
 
 /// `SystemTable` provides methods for accessing fields in `EFI_SYSTEM_TABLE`.
 #[derive(Clone, Copy)]
-//pub struct SystemTable<'a>(&'a EfiEntry);
 pub struct SystemTable<'a> {
     efi_entry: &'a EfiEntry,
     table: &'a EfiSystemTable,
@@ -173,6 +173,20 @@ impl<'a> SystemTable<'a> {
             self.table.con_out,
             self.efi_entry,
         ))
+    }
+
+    /// Get the `EFI_SYSTEM_TABLE.ConfigurationTable` array.
+    pub fn configuration_table(&self) -> Option<&[EfiConfigurationTable]> {
+        match self.table.configuration_table.is_null() {
+            true => None,
+            // SAFETY: Non-null pointer to EFI configuration table.
+            false => unsafe {
+                Some(from_raw_parts(
+                    self.table.configuration_table,
+                    self.table.number_of_table_entries,
+                ))
+            },
+        }
     }
 }
 
@@ -295,7 +309,7 @@ impl<'a> LocatedHandles<'a> {
         Self {
             // SAFETY: Given correct UEFI firmware, non-null pointer points to valid memory.
             // The memory is owned by the objects.
-            handles: unsafe { core::slice::from_raw_parts(handles as *mut DeviceHandle, len) },
+            handles: unsafe { from_raw_parts(handles as *mut DeviceHandle, len) },
             efi_entry: efi_entry,
         }
     }
@@ -312,6 +326,38 @@ impl Drop for LocatedHandles<'_> {
             .boot_services()
             .free_pool(self.handles.as_ptr() as *mut _)
             .unwrap();
+    }
+}
+
+/// A type that represents raw memory allcoated by allcoate_raw_memory
+pub struct RawMemory<'a> {
+    efi_entry: &'a EfiEntry,
+    pub buffer: &'a mut [u8],
+}
+
+impl Drop for RawMemory<'_> {
+    fn drop(&mut self) {
+        self.efi_entry
+            .system_table()
+            .boot_services()
+            .free_pool(self.buffer.as_ptr() as *mut _)
+            .unwrap();
+    }
+}
+
+/// Allocate uninitialized [u8] as raw memory. This API is intended for allocating large image load
+/// buffers that don't need initialization.
+pub fn allcoate_raw_memory(efi_entry: &EfiEntry, size: usize) -> Option<RawMemory> {
+    match efi_entry.system_table().boot_services().allocate_pool(EFI_MEMORY_TYPE_LOADER_DATA, size)
+    {
+        Ok(p) => {
+            Some(RawMemory {
+                efi_entry: efi_entry,
+                // SAFETY: Memory is allocated by EFI.
+                buffer: unsafe { from_raw_parts_mut(p as *mut u8, size) },
+            })
+        }
+        _ => None,
     }
 }
 
@@ -343,6 +389,7 @@ mod test {
     /// A structure to store the traces of arguments/outputs for EFI methods.
     #[derive(Default)]
     pub struct EfiCallTraces {
+        pub allocate_pool_trace: AllcoatePoolTrace,
         pub free_pool_trace: FreePoolTrace,
         pub open_protocol_trace: OpenProtocolTrace,
         pub close_protocol_trace: CloseProtocolTrace,
@@ -358,6 +405,32 @@ mod test {
     /// Export for unit-test in submodules.
     pub fn efi_call_traces() -> &'static std::thread::LocalKey<RefCell<EfiCallTraces>> {
         &EFI_CALL_TRACES
+    }
+
+    /// EFI_BOOT_SERVICE.AllocatePool() test implementation.
+    #[derive(Default)]
+    pub struct AllcoatePoolTrace {
+        // Capture memory type and allocation size
+        pub inputs: VecDeque<(EfiMemoryType, usize)>,
+        // Output allocated pointer
+        pub outputs: VecDeque<*mut core::ffi::c_void>,
+    }
+
+    unsafe extern "C" fn allocate_pool(
+        pool_type: EfiMemoryType,
+        size: usize,
+        buf: *mut *mut core::ffi::c_void,
+    ) -> EfiStatus {
+        EFI_CALL_TRACES.with(|traces| {
+            let trace = &mut traces.borrow_mut().allocate_pool_trace;
+            trace.inputs.push_back((pool_type, size));
+            let ptr = trace.outputs.pop_front().unwrap();
+            // SAFETY:
+            // A correct implementation of BootServices::allocate_pool guarantee to pass valid
+            // pointers here.
+            *unsafe { buf.as_mut() }.unwrap() = ptr;
+            EFI_STATUS_SUCCESS
+        })
     }
 
     /// EFI_BOOT_SERVICE.FreePool() test implementation.
@@ -476,6 +549,7 @@ mod test {
         let mut systab: EfiSystemTable = Default::default();
         let mut boot_services: EfiBootService = Default::default();
 
+        boot_services.allocate_pool = Some(allocate_pool);
         boot_services.free_pool = Some(free_pool);
         boot_services.open_protocol = Some(open_protocol);
         boot_services.close_protocol = Some(close_protocol);
@@ -669,6 +743,29 @@ mod test {
                 );
             });
         })
+    }
+
+    #[test]
+    fn test_allcoate_raw_memory() {
+        run_test(|image, systab| {
+            let efi_entry = initialize(image, systab);
+            let mut data = [0u8; 4];
+            // Setup outputs of allocate_pool()
+            EFI_CALL_TRACES.with(|traces| {
+                traces.borrow_mut().allocate_pool_trace.outputs =
+                    VecDeque::from([data.as_mut_ptr() as *mut _]);
+            });
+            {
+                let _ = allcoate_raw_memory(&efi_entry, data.len()).unwrap();
+            }
+            // Check that free_pool is called as allcoated memory goes out of scope.
+            efi_call_traces().with(|traces| {
+                assert_eq!(
+                    traces.borrow_mut().allocate_pool_trace.inputs,
+                    [(EFI_MEMORY_TYPE_LOADER_DATA, data.len())]
+                );
+            });
+        });
     }
 
     #[test]

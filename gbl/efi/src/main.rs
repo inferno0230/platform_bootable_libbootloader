@@ -18,87 +18,27 @@
 #[cfg(target_arch = "riscv64")]
 mod riscv64;
 
+use alloc::vec::Vec;
+use bootimg::defs::boot_img_hdr_v3;
 use core::fmt::Write;
+use core::mem::size_of;
 use gbl_storage::{required_scratch_size, BlockDevice, Gpt, StorageError};
 
-use efi::defs::EfiSystemTable;
+use efi::defs::{EfiGuid, EfiSystemTable};
 use efi::{
-    initialize, BlockIoProtocol, DeviceHandle, DevicePathProtocol, DevicePathText,
-    DevicePathToTextProtocol, EfiEntry, EfiError, LoadedImageProtocol, Protocol,
+    allcoate_raw_memory, initialize, BlockIoProtocol, DeviceHandle, DevicePathProtocol,
+    DevicePathText, DevicePathToTextProtocol, EfiEntry, EfiError, LoadedImageProtocol, Protocol,
 };
+
+#[macro_use]
+mod lib;
+use lib::{boot_as_android, get_device_path, EfiGptDevice, Result, EFI_DTB_TABLE_GUID};
 
 // For the `vec!` macro
 #[macro_use]
 extern crate alloc;
 
-// Implement a block device on top of BlockIoProtocol
-struct EfiBlockDevice<'a>(Protocol<'a, BlockIoProtocol>);
-
-impl BlockDevice for EfiBlockDevice<'_> {
-    fn block_size(&mut self) -> u64 {
-        self.0.media().unwrap().block_size as u64
-    }
-
-    fn num_blocks(&mut self) -> u64 {
-        (self.0.media().unwrap().last_block + 1) as u64
-    }
-
-    fn alignment(&mut self) -> u64 {
-        core::cmp::max(1, self.0.media().unwrap().io_align as u64)
-    }
-
-    fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> bool {
-        self.0.read_blocks(blk_offset, out).is_ok()
-    }
-
-    fn write_blocks(&mut self, blk_offset: u64, data: &[u8]) -> bool {
-        self.0.write_blocks(blk_offset, data).is_ok()
-    }
-}
-
-/// A top level error type that consolidates errors from different libraries.
-#[derive(Debug)]
-enum GblEfiError {
-    StorageError(gbl_storage::StorageError),
-    EfiError(efi::EfiError),
-}
-
-impl From<StorageError> for GblEfiError {
-    fn from(error: StorageError) -> GblEfiError {
-        GblEfiError::StorageError(error)
-    }
-}
-
-impl From<EfiError> for GblEfiError {
-    fn from(error: EfiError) -> GblEfiError {
-        GblEfiError::EfiError(error)
-    }
-}
-
-/// Helper function to get the `DevicePathText` from a `DeviceHandle`.
-fn get_device_path<'a>(
-    entry: &'a EfiEntry,
-    handle: DeviceHandle,
-) -> Result<DevicePathText<'a>, GblEfiError> {
-    let bs = entry.system_table().boot_services();
-    let path = bs.open_protocol::<DevicePathProtocol>(handle)?;
-    let path_to_text = bs.find_first_and_open::<DevicePathToTextProtocol>()?;
-    Ok(path_to_text.convert_device_path_to_text(&path, false, false)?)
-}
-
-/// Helper macro for printing message via `EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL` in
-/// `EFI_SYSTEM_TABLE.ConOut`.
-#[macro_export]
-macro_rules! efi_print {
-    ( $efi_entry:expr, $( $x:expr ),* ) => {
-        write!($efi_entry.system_table().con_out().unwrap(), $($x,)*).unwrap()
-    };
-}
-
-fn main(
-    image_handle: *mut core::ffi::c_void,
-    systab_ptr: *mut EfiSystemTable,
-) -> Result<(), GblEfiError> {
+fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -> Result<()> {
     let entry = initialize(image_handle, systab_ptr);
 
     efi_print!(entry, "\n\n****Rust EFI Application****\n\n");
@@ -116,28 +56,52 @@ fn main(
         efi_print!(entry, "-------------------\n");
         efi_print!(entry, "Block device #{}: {}\n", i, get_device_path(&entry, *handle)?);
 
-        let mut blk_dev = EfiBlockDevice(bs.open_protocol::<BlockIoProtocol>(*handle)?);
-        let mut scratch = vec![0u8; required_scratch_size(&mut blk_dev)?];
+        let mut buffer = Vec::<u8>::new();
+        let mut gpt_dev =
+            EfiGptDevice::new(bs.open_protocol::<BlockIoProtocol>(*handle)?, &mut buffer)?;
         efi_print!(
             entry,
             "block size: {}, blocks: {}, alignment: {}\n",
-            blk_dev.block_size(),
-            blk_dev.num_blocks(),
-            blk_dev.alignment()
+            gpt_dev.block_device().block_size(),
+            gpt_dev.block_device().num_blocks(),
+            gpt_dev.block_device().alignment()
         );
-        match blk_dev.sync_gpt(&mut gpt, &mut scratch) {
+        match gpt_dev.sync_gpt() {
             Ok(()) => {
                 efi_print!(entry, "GPT found!\n");
-                for e in gpt.entries()? {
+                for e in gpt_dev.gpt().entries()? {
                     efi_print!(entry, "{}\n", e);
+                }
+                match boot_as_android(&entry, &mut gpt_dev) {
+                    Err(e) => {
+                        efi_print!(entry, "boot_as_android failed. {:?}\n", e);
+                    }
+                    _ => {}
                 }
             }
             Err(e) => {
-                efi_print!(entry, "No GPT on device. {}\n", e);
+                efi_print!(entry, "No GPT on device. {:?}\n", e);
             }
-        }
+        };
     }
+    {
+        let mut kernel_buffer = allcoate_raw_memory(&entry, 64 * 1024 * 1024).unwrap();
+        efi_print!(entry, "Allocated a large kernel buffer: {}\n", kernel_buffer.buffer.len());
+    }
+    #[cfg(target_arch = "aarch64")]
+    {
+        efi_print!(entry, "aarch64 current EL: {:?}\n", boot::arch::aarch64::current_el());
+    }
+
     Ok(())
+}
+
+fn load_android_image(
+    efi_entry: &EfiEntry,
+    gpt_dev: &mut EfiGptDevice,
+    buffer: &mut [u8],
+) -> Result<()> {
+    gpt_dev.read_gpt_partition("boot_a", 0, &mut buffer[..size_of::<boot_img_hdr_v3>()])
 }
 
 #[no_mangle]
@@ -145,3 +109,6 @@ pub extern "C" fn efi_main(image_handle: *mut core::ffi::c_void, systab_ptr: *mu
     main(image_handle, systab_ptr).unwrap();
     loop {}
 }
+
+#[no_mangle]
+pub extern "C" fn __chkstk() {}
