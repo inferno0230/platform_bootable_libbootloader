@@ -35,7 +35,9 @@ rust_binary(
         "panic=abort",
     ],
     deps = [
+        "@gbl//libboot",
         "@gbl//libefi",
+        "@gbl//libfdt",
         "@gbl//libstorage",
         "@gbl//third_party/libzbi",
     ] + select({
