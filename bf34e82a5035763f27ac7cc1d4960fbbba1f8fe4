@@ -1,0 +1,464 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1debdb5_722f36ae",
+        "filename": "gbl/libgbl/src/error.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "nit: I think we generally want to omit prefixes like this in type/function names, since it leads to redundancy in user code e.g. `gbl::GblResult`, which kind of forces them to `use gbl::GblResult` to avoid.\n\nIf we just name these things `Result`, `Error`, etc, then the user has a more flexible choice between `gbl::Result` or `use gbl::Result`.",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c14583e_443af0ed",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think `crate::` is necessary here since we\u0027re already in the crate root.",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596c9a9a_b17e39af",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "What other functionality might be useful to add here? If it\u0027s just an alias for `\u0026mut [u8]` it might be clearer just to omit this type and use the slice directly in the API, but if we\u0027re also adding some other convenience functions a wrapper could be valuable still.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f42f1a_dbb58293",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "It\u0027s always been a bit confusing to me remembering which functions deal with a underscore `_a` and which just use `a`.\n\nIMO just `a` feels a bit more natural for a `Display` implementation, and `_a` if we need it should be a separate function e.g. somethign like `BootSlot::partition_suffix()`, WDYT?",
+      "range": {
+        "startLine": 72,
+        "startChar": 28,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6c7a2b_fcd4cbe0",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "I think this will probably need to be `\u0026mut` for more flexibility on the implementation, otherwise we force the user to not modify any state while implementing these callbacks which might not be feasible.",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 10
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6fcbe7d_f3ec9771",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "nit: IMO this implementation should be `impl Default for Gbl` `default()` implementation, `new()` should be the method that takes in a callback object from the user.",
+      "range": {
+        "startLine": 102,
+        "startChar": 20,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fa5473_a7f1631b",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "Let\u0027s see if we can generalize the names a bit by removing \"android\", I\u0027d like for the same API to be able to boot either Android or Fuchsia if possible, even if some steps are just no-op for Fuchsia (e.g. `dtb_update_and_load()` likely won\u0027t do anything on Fuchsia).",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 120,
+        "endChar": 32
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f2a968_21236183",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "nit: we return an enum here not a string",
+      "range": {
+        "startLine": 138,
+        "startChar": 35,
+        "endLine": 138,
+        "endChar": 55
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "238d1acc_baddda3f",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "I wonder if this should instead be an optional attribute of the `Partition` struct/enum, since it\u0027s really a description of where each loaded partition should end up in memory. We could try to correlate e.g. the 2nd item in the partitions array corresponds to the 2nd item in this array, but it\u0027s generally a lot nicer to work with a single array of more complex items than multiple correlated arrays.",
+      "range": {
+        "startLine": 152,
+        "startChar": 12,
+        "endLine": 152,
+        "endChar": 77
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b80274_15165e56",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "nit: `load_and_verify_image` feels a bit more natural.",
+      "range": {
+        "startLine": 160,
+        "startChar": 11,
+        "endLine": 160,
+        "endChar": 43
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe52e6e6_98f7fc36",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "This feels a bit dangerous to me, I wonder if we can somehow guard this functionality behind a more explicit API e.g. `info_load_unverified_ok()` and have the default implementation error out if the user hasn\u0027t properly verified the image.\n\nOr maybe it\u0027s a property of the `Gbl` struct, e.g. `allow_load_unverified(bool)` or something like that?\n\nOr maybe I\u0027m over-thinking it, we could also just leave it for now and see how easy/hard it feels to misuse in practice.",
+      "range": {
+        "startLine": 178,
+        "startChar": 46,
+        "endLine": 178,
+        "endChar": 67
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9148137_3c014b70",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "Where does this commandline live in memory? Does it modify the data in `boot_image_address`?",
+      "range": {
+        "startLine": 184,
+        "startChar": 42,
+        "endLine": 184,
+        "endChar": 73
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b80f29e2_2f464a47",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "Let\u0027s maybe just call this `unpack_boot_image()` if that\u0027s what it does, `info_load()` feels vague to me.",
+      "range": {
+        "startLine": 186,
+        "startChar": 11,
+        "endLine": 186,
+        "endChar": 28
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fdb9eaf_b6e1e3cd",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "no longer necessary since we use `MemoryRegion` now",
+      "range": {
+        "startLine": 203,
+        "startChar": 12,
+        "endLine": 203,
+        "endChar": 65
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66c0867_97865b5d",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "optional: seeing all these `MemoryRegions` passed around, I\u0027m wondering if it might be useful to encapsulate them in more specific structs once they actually contain known data.\n\ne.g. maybe `kernel_load()` takes a `MemoryRegion` in as input, but outputs a `KernelImage` struct which owns the `MemoryRegion` but also can interpret the kernel header or do other utility functions specific to the kernel image. Then in follow-up functions that require the kernel image, they can take a `KernelImage` instead of a generic `MemoryRegion` for some compile-time assurance that we\u0027re passing the correct image to each parameter.",
+      "range": {
+        "startLine": 240,
+        "startChar": 8,
+        "endLine": 240,
+        "endChar": 48
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9b9b32_77904708",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "For the time being let\u0027s maybe make this a callback function for the user to implement if they want fastboot.\n\nEventually we do want to implement at least some fastboot support in GBL, but that\u0027s going to be a larger follow-up project.",
+      "range": {
+        "startLine": 312,
+        "startChar": 25,
+        "endLine": 312,
+        "endChar": 57
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82fbc973_cfd616f0",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "nit: since this is both an address and size, maybe `boot_image_buffer` or `boot_image_memory` would be a better name?",
+      "range": {
+        "startLine": 325,
+        "startChar": 23,
+        "endLine": 325,
+        "endChar": 30
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d830420_927cb492",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "These probably all need to be passed in as arguments (and/or members of the `Partition` struct as mentioned above).",
+      "range": {
+        "startLine": 327,
+        "startChar": 53,
+        "endLine": 327,
+        "endChar": 71
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af36191c_3fd9bd04",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure but it looks like `ring` uses the boringssl primitive API, but is a separate software implementation? If so then it\u0027s OK as a default, but won\u0027t be sufficient on any actual hardware, verified boot takes too long without hardware-accelerated SHA.",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c8ebf1_5688d571",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-16T22:00:12Z",
+      "side": 1,
+      "message": "Most/all of this can probably be re-exported from libavb once we figure it out there, since that\u0027s the only thing that uses these crypto operations.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
