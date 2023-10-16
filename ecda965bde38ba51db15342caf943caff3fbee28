@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0bf1b7e_4c2254f4",
+        "filename": "gbl/libgbl/src/boot_mode.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-10-16T05:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f350129_94c8ba66",
+      "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3abeb807_df85e2ee",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-10-13T18:22:24Z",
       "side": 1,
       "message": "Nit: Is there any way we can reduce this boilerplate with a macro?",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f83ec2_babcff5f",
+        "filename": "gbl/libgbl/src/boot_reason.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-10-16T05:40:58Z",
+      "side": 1,
+      "message": "`thiserror`, but it\u0027s not available in `no_std` because `core::Error` is not stable yet IIRC.",
+      "parentUuid": "3abeb807_df85e2ee",
       "range": {
         "startLine": 51,
         "startChar": 2,
@@ -98,6 +140,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ac124c_85e628ec",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-10-16T05:40:58Z",
+      "side": 1,
+      "message": "That\u0027s much better",
+      "parentUuid": "2180b4b3_023e8f7a",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 0
+      },
+      "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3142106_150c5b75",
@@ -121,6 +187,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f9445a_4cb3eaf9",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-10-16T05:40:58Z",
+      "side": 1,
+      "message": "This is really nice.",
+      "parentUuid": "f3142106_150c5b75",
+      "range": {
+        "startLine": 399,
+        "startChar": 7,
+        "endLine": 404,
+        "endChar": 9
+      },
+      "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f108a93_7a8e9110",
@@ -134,6 +224,30 @@
       "writtenOn": "2023-10-13T18:22:24Z",
       "side": 1,
       "message": "I think that the ring digest interface has some important points that would be good to include here. I\u0027ll defer the judgement of whether it would be better to use that instead of providing our own.\n\nA few comments and questions:\n* Finalize should consume the context. It\u0027s an interface footgun if we can update a context that we have calculated the final digest for.\n* Why are we returning results? Is that for checked arithmetic?\n* Having a top-level wrapper function that creates a context, reads in data, and returns a digest may be helpful for testing.\n* What mechanism are we going to use to do the real work for the hash functions? Is there a crate we can rely on that\u0027s `nostd`? Does it use asm intrinsics?\n\nWe should determine what sort of performance is necessary and determine a benchmarking plan.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 1
+      },
+      "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8dba408_3d76fbae",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-10-16T05:40:58Z",
+      "side": 1,
+      "message": "This is very much WIP part. But I\u0027m thinking to make as close as possible to existing interface.\n\n\u003e Finalize should consume the context.\n\nAgree, I\u0027ve been thinking about it over the weekend and think finilize should consume context. Or even have separate object for each digest created, that would consume self of finalize.\n\n\n\u003e Why are we returning results? Is that for checked arithmetic?\n\nThe idea was to cover case that implementation is optional and if there is no user implementation this functions should return `NotImplemented`.\n\n\u003e Having a top-level wrapper function that creates a context, reads in data, and returns a digest may be helpful for testing.\n\nThat\u0027s a good idea for helper.\n\n\n\u003e What mechanism are we going to use to do the real work for the hash functions? Is there a crate we can rely on that\u0027s nostd? Does it use asm intrinsics?\n\nThe idea is to use \"slow SW\" implementation if nothing provided by user. I really hope to use existing crate like ring and not to worry. But need to check what functionality available in `no_std` if any.",
+      "parentUuid": "8f108a93_7a8e9110",
       "range": {
         "startLine": 30,
         "startChar": 0,
