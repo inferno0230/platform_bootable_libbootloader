@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1e011d7_f5691b54",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-10-18T23:04:07Z",
+      "side": 1,
+      "message": "At the moment it might be just related to loading/verification of partitions. It\u0027s just going to be hard to add later and shouldn\u0027t be to complicated now.",
+      "parentUuid": "b18de220_c3c1bc8b",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "ca35c4a347a944532724c28622ea02f1f5978208",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a6aff39_437f2b24",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 24
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-18T22:13:32Z",
       "side": 1,
       "message": "Possible bikeshedding: would it be reasonable to not expose the context at all and just have it be a trait implementation detail?\n\n```\nstruct MyDigest {\n  context: DigestContext,\n  ...\n}\n\nimpl Digest for MyDigest {\n  fn init(\u0026mut self, algorithm: DigestAlgorithm) -\u003e Result\u003c()\u003e {\n    ...\n  }\n  fn update(\u0026mut self, data: \u0026[u8])-\u003eResult\u003c()\u003e {\n  ...\n  }\n  fn finalize(self) -\u003e Result\u003cDigestValue\u003e {\n  ...\n  }\n}\n```\n\nor does that impede the parallelism you had in mind? Manually tracking and passing the context feels a little clunky unless we need to do it.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "ca35c4a347a944532724c28622ea02f1f5978208",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474f1cf4_b4c16d5e",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-10-18T23:04:07Z",
+      "side": 1,
+      "message": "No you are correct. I\u0027m thinking in the same direction and hide it behind struct.",
+      "parentUuid": "7a6aff39_437f2b24",
       "range": {
         "startLine": 53,
         "startChar": 0,
