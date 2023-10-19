@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056652096",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798199?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "38d70ed0_b650e5d7",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/libboot/BUILD",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b469c279_6d4cd040",
+        "filename": "gbl/libboot/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T23:04:03Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/libboot/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "2e5ab91050338be746710e7cd50748c10521ed17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056652096",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798199?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "8036be04_89c4c537",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/libstorage/BUILD",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libstorage/BUILD",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "    ],\n    deps \u003d [\n        \"@crc32fast\",\n        \"@zerocopy\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "37d8c517_6bacb56e",
+        "filename": "gbl/libstorage/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T23:04:03Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/libstorage/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "2e5ab91050338be746710e7cd50748c10521ed17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
