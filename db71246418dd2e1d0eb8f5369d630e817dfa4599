@@ -46,6 +46,53 @@
       "message": "File is not formatted. Run `buildifier gbl/libfdt/BUILD` to format the file, or apply the suggested fix.",
       "revId": "db71246418dd2e1d0eb8f5369d630e817dfa4599",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056650628",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798198?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "aab8784d_4b2e033e",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "gbl/libfdt/BUILD",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libfdt/BUILD",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "    deps \u003d [\"@zerocopy\"],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "d4d3bf86_2364b93e",
+        "filename": "gbl/libfdt/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T22:54:36Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier gbl/libfdt/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "db71246418dd2e1d0eb8f5369d630e817dfa4599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
