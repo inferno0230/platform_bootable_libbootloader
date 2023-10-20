@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b0a59a_d445e9f8",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-10-20T02:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79a62ead_c01e4e2e",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9f42f1a_dbb58293",
