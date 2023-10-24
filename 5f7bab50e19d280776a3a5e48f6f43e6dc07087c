@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cad1022_d32d30f1",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 30
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-10-24T06:29:15Z",
+      "side": 1,
+      "message": "WiP: adding take on Digest context and value traits",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "5f7bab50e19d280776a3a5e48f6f43e6dc07087c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
