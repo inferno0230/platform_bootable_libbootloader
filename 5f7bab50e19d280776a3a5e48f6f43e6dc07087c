@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05874638_024003b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-25T18:50:06Z",
+      "side": 1,
+      "message": "I think this is looking pretty good for a first run, until we have more dependencies available.",
+      "revId": "5f7bab50e19d280776a3a5e48f6f43e6dc07087c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b90994b_8e6683a6",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 30
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-25T18:50:06Z",
+      "side": 1,
+      "message": "A reasonable implementation for `fastboot continue` could be to just return and let us handle the rest of the boot flow (possibly after re-querying the boot mode in case it changed while in fastboot)",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 455,
+        "endChar": 66
+      },
+      "revId": "5f7bab50e19d280776a3a5e48f6f43e6dc07087c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cad1022_d32d30f1",
@@ -19,6 +59,29 @@
         "startChar": 0,
         "endLine": 59,
         "endChar": 0
+      },
+      "revId": "5f7bab50e19d280776a3a5e48f6f43e6dc07087c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88421adc_e982a9de",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 30
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-25T18:50:06Z",
+      "side": 1,
+      "message": "Why do we need both `Context` and `Digest` traits that provide the same interface?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 16
       },
       "revId": "5f7bab50e19d280776a3a5e48f6f43e6dc07087c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
