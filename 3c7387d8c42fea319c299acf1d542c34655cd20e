@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4898459d_25599ddb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-26T16:26:23Z",
+      "side": 1,
+      "message": "Sure let\u0027s wrap lifdt C library if that\u0027s acceptable. It\u0027s easier life for us. I had though we want to avoid C/C++ as much as possible. I\u0027ve made https://r.android.com/2805053. Let\u0027s go ahead with that instead.",
+      "parentUuid": "84926b7a_d934ef58",
+      "revId": "3c7387d8c42fea319c299acf1d542c34655cd20e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87832b7c_0c42df35",
