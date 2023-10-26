@@ -26,6 +26,11 @@ rust_library(
     ],
     crate_name = "gbl_storage",
     edition = "2021",
+    proc_macro_deps = [
+        # This should map to repo checked out from Android third party project
+        # "platform/external/rust/crates/zerocopy-derive".
+        "@zerocopy-derive",
+    ],
     deps = [
         "@crc32fast",
         "@zerocopy",
