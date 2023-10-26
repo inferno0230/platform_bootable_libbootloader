@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c37083_b13d7624",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:18:36Z",
+      "side": 1,
+      "message": "Thanks, I think this is cleaner (and lower-overhead) than our own native Rust lib for now.\n\nAt some point I would like to make libgbl pure-Rust, but we\u0027re going to be using the libavb Rust wrapper for a while so I think it\u0027s relatively low-impact to introduce a second C library here.\n\nAnd when we do go pure-Rust, I think we\u0027ll probably want to contribute to one of the upstream FDT libraries instead of creating a third solution ourselves, if possible.",
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee6f698_af7a8ec2",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:18:36Z",
+      "side": 1,
+      "message": "nit: http://go/cppref/c/string/byte/memchr says this:\n\n\u003e This function behaves as if it reads the bytes sequentially and stops as soon as a matching bytes is found: if the array pointed to by ptr is smaller than count, but the match is found within the array, the behavior is well-defined.\n\nIIUC, technically this means that the caller could just supply something way too large as `count` (e.g. ULONG_MAX) and it\u0027s still well-defined as long as the requested `ch` is found in the actual allocation block pointed to by `ptr`. Our code here does not meet that requirement, since `from_raw_parts()` requires that the entire slice lives in a single allocation block.\n\nI don\u0027t think this is likely to matter, but it could lead to some surprising behavior if anyone actually depends on that. Up to you if it\u0027s worth implementing char-by-char scanning to get the \"correct\" behavior.",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc47250_18ba18b4",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:18:36Z",
+      "side": 1,
+      "message": "Can we use `to_bytes_with_nul()` instead of adding 1 manually? e.g. something like:\n\n```\nlet cstr \u003d unsafe { core::ffi::CStr::from_ptr(ptr) };\nlet bytes \u003d cstr.to_bytes_with_nul();\nlet length \u003d bytes.len();\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 57
+      },
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa59134_d661ed5a",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:18:36Z",
+      "side": 1,
+      "message": "Since `iter()` I think returns a reference to the underlying data, we might be able to just return it directly to avoid unsafe math. Does something like this work?\n\n```\nfor c in bytes.iter().rev() {\n  if (c \u003d\u003d ch) {\n    return c as *mut _;\n  }\n}\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 5
+      },
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec673983_b0e31686",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:18:36Z",
+      "side": 1,
+      "message": "optional: I think our `memchr` guarantees that this will be a valid subtraction (e.g. `p` is always \u003e `s`) so we could just do a raw `-` here. But `checked_sub()` is fine as well if you want to be extra-sure.",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 58
+      },
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc94028_790dff8c",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:18:36Z",
+      "side": 1,
+      "message": "optional: it\u0027s slightly more idiomatic to return a raw enum or int wrapper type, and the implement the `Display` trait to turn it into a string. But this seems OK if it makes things easier.",
+      "range": {
+        "startLine": 32,
+        "startChar": 20,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbc37e3_a838231a",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:18:36Z",
+      "side": 1,
+      "message": "Just to double-check, does libfdt guarantee well-defined behavior even if the DTB is corrupted/malicious/etc?\n\nIf not, we\u0027ll either need to:\n\n1. Bubble up `unsafe` to the caller so they know `fdt` has to be valid, or\n2. Change these APIs so that they only accept some wrapper type we create that is known to hold a valid DTB\n\nBut if each of these helper functions doesn\u0027t assume anything about validity of the DTB blob, then this seems fine as-is.",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e8fa06_044d1e62",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:18:36Z",
+      "side": 1,
+      "message": "Would it make sense to just have our API use `int` as well for node offsets so we don\u0027t have any failure cases here when trying to convert?",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 59
+      },
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3d552f_e055349a",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:18:36Z",
+      "side": 1,
+      "message": "Without a size param here, I think libfdt must require this to be nul-terminated, which `\u0026str` may not be. We might need to take in a `\u0026CStr` instead to guarantee termination, or have some pre-sized buffer here that we think is big enough to copy `name` into ourselves and nul-terminate it.",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 38
+      },
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3676244f_f6b393ce",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:18:36Z",
+      "side": 1,
+      "message": "What does the `_c` suffix on some of these functions indicate?",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a555688a_69a42f7b",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:18:36Z",
+      "side": 1,
+      "message": "Same here re: nul-termination",
+      "range": {
+        "startLine": 126,
+        "startChar": 12,
+        "endLine": 126,
+        "endChar": 37
+      },
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa874d6_b2c7567f",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:18:36Z",
+      "side": 1,
+      "message": "This feels a bit surprising, what\u0027s the advantage of `None` here vs the native `FDT_ERR_NOTFOUND` return?\n\nIf we do want to special-case this one, it should be called out in the docs.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 13
+      },
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f707595_d7ca6f3e",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:18:36Z",
+      "side": 1,
+      "message": "`unsafe` functions should document what the caller needs to do to ensure proper behavior. In this case I think the two big things are\n\n1. `fdt` must point to a single allocated block of memory\n2. the memory at `fdt` must remain valid and unmodified while the returned slice exists",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 49
+      },
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
