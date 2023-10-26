@@ -16,6 +16,7 @@ test_suite(
     name = "tests",
     tests = [
         "@gbl//libefi:libefi_test",
+        "@gbl//libfdt:libfdt_test",
         "@gbl//libstorage:gbl_libstorage_test",
         "@gbl//third_party/libzbi:libzbi_test",
 
