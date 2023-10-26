@@ -112,6 +112,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "841c173b_6a03f119",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-26T19:20:43Z",
+      "side": 1,
+      "message": "Also, might be worth adding some minimal tests. We don\u0027t need to test any libfdt functionality, we can assume the provided C functions are correct, but a small number of tests to call our wrappers and make sure they pass data properly would be useful.",
+      "revId": "1da50e12fe17dd9cd62cb3bb46c231b45c3e1966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dc94028_790dff8c",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 2
