@@ -37,6 +37,7 @@ rust_binary(
     ],
     deps = [
         "@gbl//libboot",
+        "@gbl//libbootconfig",
         "@gbl//libbootimg",
         "@gbl//libefi",
         "@gbl//libfdt",
