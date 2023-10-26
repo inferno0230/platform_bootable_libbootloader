@@ -12,13 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+use alloc::vec::Vec;
 use efi::defs::EfiGuid;
 use efi::{
     BlockIoProtocol, DeviceHandle, DevicePathProtocol, DevicePathText, DevicePathToTextProtocol,
     EfiEntry, EfiError, Protocol,
 };
 use fdt::{FdtError, FdtHeader};
-use gbl_storage::{BlockDevice, StorageError};
+use gbl_storage::{required_scratch_size, BlockDevice, Gpt, StorageError};
 
 pub const EFI_DTB_TABLE_GUID: EfiGuid =
     EfiGuid::new(0xb1b621d5, 0xf19c, 0x41a5, [0x83, 0x0b, 0xd9, 0x15, 0x2c, 0x69, 0xaa, 0xe0]);
@@ -84,6 +85,72 @@ impl BlockDevice for EfiBlockDevice<'_> {
     fn write_blocks(&mut self, blk_offset: u64, data: &[u8]) -> bool {
         self.0.write_blocks(blk_offset, data).is_ok()
     }
+}
+
+/// A GPT block device type.
+/// It wraps `BlockDevice` APIs with internally maintained scratch and GPT buffers to simplify
+/// usage
+pub struct EfiGptDevice<'a> {
+    blk_dev: EfiBlockDevice<'a>,
+    scratch: Vec<u8>,
+    gpt_buffer: Vec<u8>,
+}
+
+impl<'a> EfiGptDevice<'a> {
+    /// Initilaize from a `BlockIoProtocol` EFI protocol and a given `Vec` as scratch and GPT
+    /// buffer.
+    pub fn new(protocol: Protocol<'a, BlockIoProtocol>) -> Result<Self> {
+        let mut blk_dev = EfiBlockDevice(protocol);
+        let scratch = vec![0u8; required_scratch_size(&mut blk_dev)?];
+        let mut gpt_buffer = vec![0u8; Gpt::required_buffer_size(128)?];
+        Gpt::new_from_buffer(128, &mut gpt_buffer)?;
+        Ok(Self { blk_dev, scratch, gpt_buffer })
+    }
+
+    /// Returns the raw `BlockDevice` trait.
+    pub fn block_device(&mut self) -> &mut (impl 'a + BlockDevice) {
+        &mut self.blk_dev
+    }
+
+    /// Wrapper of BlockDevice::sync_gpt()
+    pub fn sync_gpt(&mut self) -> Result<()> {
+        // SAFETY: GPT buffer is initalized in new().
+        let mut gpt = unsafe { Gpt::get_from_buffer(&mut self.gpt_buffer[..])? };
+        self.blk_dev.sync_gpt(&mut gpt, &mut self.scratch[..])?;
+        Ok(())
+    }
+
+    /// Returns the GPT.
+    pub fn gpt<'b>(&'b mut self) -> Result<Gpt<'b>> {
+        // SAFETY: GPT buffer is initalized in new().
+        Ok(unsafe { Gpt::get_from_buffer(&mut self.gpt_buffer[..])? })
+    }
+
+    /// Wrapper of BlockDevice::read_gpt_partition()
+    pub fn read_gpt_partition(
+        &mut self,
+        part_name: &str,
+        offset: u64,
+        out: &mut [u8],
+    ) -> Result<()> {
+        // SAFETY: GPT buffer is initalized in new().
+        let mut gpt = unsafe { Gpt::get_from_buffer(&mut self.gpt_buffer[..])? };
+        Ok(self.blk_dev.read_gpt_partition(
+            &mut gpt,
+            part_name,
+            offset,
+            out,
+            &mut self.scratch[..],
+        )?)
+    }
+}
+
+pub struct MultiGptDevices<'a> {
+    gpt_devices: Vec<EfiGptDevice<'a>>,
+}
+
+impl<'a> MultiGptDevices<'a> {
+    
 }
 
 /// Helper function to get the `DevicePathText` from a `DeviceHandle`.
