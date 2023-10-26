@@ -19,14 +19,11 @@
 mod riscv64;
 
 use alloc::vec::Vec;
-use core::ffi::CStr;
 use core::fmt::Write;
-use core::str::from_utf8;
 use gbl_storage::BlockDevice;
 
 use efi::defs::EfiSystemTable;
 use efi::{initialize, BlockIoProtocol, LoadedImageProtocol};
-use fdt::Fdt;
 
 // For the `vec!` macro
 #[macro_use]
@@ -34,7 +31,7 @@ extern crate alloc;
 
 #[macro_use]
 mod utils;
-use utils::{get_device_path, get_efi_fdt, EfiGptDevice, MultiGptDevices, Result};
+use utils::{boot_android_simple, get_device_path, EfiGptDevice, MultiGptDevices, Result};
 
 fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -> Result<()> {
     let entry = initialize(image_handle, systab_ptr);
@@ -72,44 +69,8 @@ fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -
             }
         };
     }
-
     let mut multi_gpt_dev = MultiGptDevices::new(gpt_devices);
-    let mut header = vec![0u8; 4096];
-    match multi_gpt_dev.read_gpt_partition("boot_a", 0, &mut header[..]) {
-        Ok(()) => {
-            efi_print!(entry, "bootimg: {:?}\n", bootimg::BootImage::parse(&header[..]).ok());
-        }
-        _ => {}
-    };
-    match multi_gpt_dev.partition_size("bootconfig")? {
-        Some(sz) => {
-            efi_print!(entry, "Has device-specific bootconfig: {} bytes\n", sz);
-        }
-        _ => {}
-    };
-
-    // Check if we have a device tree.
-    match get_efi_fdt(&entry) {
-        Some((_, bytes)) => {
-            let fdt = Fdt::new(bytes)?;
-            efi_print!(entry, "Device tree found\n");
-            let print_property = |node: &str, name: &CStr| -> Result<()> {
-                efi_print!(
-                    entry,
-                    "{}:{} = {}\n",
-                    node,
-                    name.to_str().unwrap(),
-                    from_utf8(fdt.get_property(node, name).unwrap_or("NA".as_bytes())).unwrap()
-                );
-                Ok(())
-            };
-            print_property("/", CStr::from_bytes_with_nul(b"compatible\0").unwrap())?;
-            print_property("/chosen", CStr::from_bytes_with_nul(b"u-boot,version\0").unwrap())?;
-            print_property("/chosen", CStr::from_bytes_with_nul(b"bootargs\0").unwrap())?;
-        }
-        _ => {}
-    }
-
+    boot_android_simple(&entry, &mut multi_gpt_dev)?;
     Ok(())
 }
 
