@@ -68,6 +68,23 @@ fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -
                 for e in gpt.entries()? {
                     efi_print!(entry, "{}\n", e);
                 }
+                let mut header = vec![0u8; 4096];
+                match blk_dev.read_gpt_partition(
+                    &mut gpt,
+                    "boot_a",
+                    0,
+                    &mut header[..],
+                    &mut scratch[..],
+                ) {
+                    Ok(()) => {
+                        efi_print!(
+                            entry,
+                            "bootimg: {:?}\n",
+                            bootimg::BootImage::parse(&header[..]).ok()
+                        );
+                    }
+                    _ => {}
+                };
             }
             Err(e) => {
                 efi_print!(entry, "No GPT on device. {}\n", e);
