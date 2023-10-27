@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "646a71b6_8b9797a0",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-27T23:51:00Z",
+      "side": 1,
+      "message": "I wish there was a cleaner built-in way to handle mutable/immutable variants of the same struct :/ Seems a shame to have to make a copy just to read data from the devicetree, but this is fine for now, let\u0027s not worry about an immutable implementation until we need it.",
+      "range": {
+        "startLine": 144,
+        "startChar": 11,
+        "endLine": 144,
+        "endChar": 14
+      },
+      "revId": "107107292599541bfeb81f73df9b640880aa8f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1033618_4d49fc18",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-27T23:51:00Z",
+      "side": 1,
+      "message": "nit: `self.0` is already a slice, do we need this slice notation here?",
+      "range": {
+        "startLine": 162,
+        "startChar": 45,
+        "endLine": 162,
+        "endChar": 49
+      },
+      "revId": "107107292599541bfeb81f73df9b640880aa8f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c135430c_6705e316",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-27T23:51:00Z",
+      "side": 1,
+      "message": "optional: since tests use `std`, we could have this create a `CString::new()` instead which wouldn\u0027t force the caller to manually add the trailing `\\0`. But if you think it\u0027s helpful to call out the need for `\\0` that\u0027s totally reasonable to leave it as-is also.",
+      "range": {
+        "startLine": 243,
+        "startChar": 7,
+        "endLine": 243,
+        "endChar": 14
+      },
+      "revId": "107107292599541bfeb81f73df9b640880aa8f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
