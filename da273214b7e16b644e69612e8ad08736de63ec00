@@ -22,6 +22,30 @@
       },
       "revId": "da273214b7e16b644e69612e8ad08736de63ec00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "291267a1_6c2cf5cd",
+        "filename": "gbl/libbootimg/BUILD",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-30T20:36:47Z",
+      "side": 1,
+      "message": "IMO, since bazel seems to have no problem with rust_bindgen() to re-generate directly from upstream `bootimg.h`, we can consider moving the library here. I\u0027ll start adding the GBL bazel build to presubmit soon http://cl/577907043. After that, it should achieve the same goal of  keeping things up to date with bootimg.h.",
+      "parentUuid": "f9c72e60_64e6fc86",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 74
+      },
+      "revId": "da273214b7e16b644e69612e8ad08736de63ec00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
