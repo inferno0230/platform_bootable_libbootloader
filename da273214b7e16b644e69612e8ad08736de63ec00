@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c72e60_64e6fc86",
+        "filename": "gbl/libbootimg/BUILD",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-30T20:19:55Z",
+      "side": 1,
+      "message": "Bummer to duplicate this stuff, seems a bit brittle and prone to get out of sync, but I\u0027m not sure there\u0027s anything better we can do at the moment. I don\u0027t think putting a `BUILD` file in `mkbootimg` just for our one-off project makes sense (if even possible).\n\nIs there an approach in the future that might get us away from this to a single source-of-truth, or are we kind of stuck with duplicating since we have a separate build system?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 74
+      },
+      "revId": "da273214b7e16b644e69612e8ad08736de63ec00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
