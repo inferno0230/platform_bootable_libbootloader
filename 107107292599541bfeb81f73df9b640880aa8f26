@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a29eb3_f0a05284",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-30T16:49:23Z",
+      "side": 1,
+      "message": "I split the implementation based on implementation of trait AsMut\u003c[u8]\u003e and AsRef\u003c[u8]\u003e. Should be enough to cover the immutable use case for now.",
+      "parentUuid": "646a71b6_8b9797a0",
+      "range": {
+        "startLine": 144,
+        "startChar": 11,
+        "endLine": 144,
+        "endChar": 14
+      },
+      "revId": "107107292599541bfeb81f73df9b640880aa8f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1033618_4d49fc18",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7589d491_69120c38",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-30T16:49:23Z",
+      "side": 1,
+      "message": "Done. Obsolete.",
+      "parentUuid": "b1033618_4d49fc18",
+      "range": {
+        "startLine": 162,
+        "startChar": 45,
+        "endLine": 162,
+        "endChar": 49
+      },
+      "revId": "107107292599541bfeb81f73df9b640880aa8f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c135430c_6705e316",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-27T23:51:00Z",
       "side": 1,
       "message": "optional: since tests use `std`, we could have this create a `CString::new()` instead which wouldn\u0027t force the caller to manually add the trailing `\\0`. But if you think it\u0027s helpful to call out the need for `\\0` that\u0027s totally reasonable to leave it as-is also.",
+      "range": {
+        "startLine": 243,
+        "startChar": 7,
+        "endLine": 243,
+        "endChar": 14
+      },
+      "revId": "107107292599541bfeb81f73df9b640880aa8f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40756fa0_d65b6ff3",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-10-30T16:49:23Z",
+      "side": 1,
+      "message": "Done. Switched to CStr.",
+      "parentUuid": "c135430c_6705e316",
       "range": {
         "startLine": 243,
         "startChar": 7,
