@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9756fc1e_46e1b451",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-30T17:00:22Z",
+      "side": 1,
+      "message": "Ah very cool, that is pretty clean actually, thanks!",
+      "parentUuid": "72a29eb3_f0a05284",
+      "range": {
+        "startLine": 144,
+        "startChar": 11,
+        "endLine": 144,
+        "endChar": 14
+      },
+      "revId": "107107292599541bfeb81f73df9b640880aa8f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1033618_4d49fc18",
