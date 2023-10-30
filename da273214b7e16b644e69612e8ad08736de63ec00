@@ -46,6 +46,30 @@
       },
       "revId": "da273214b7e16b644e69612e8ad08736de63ec00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ddd223_4f4c1c5b",
+        "filename": "gbl/libbootimg/BUILD",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-10-30T20:44:23Z",
+      "side": 1,
+      "message": "Ack, makes sense thanks, I guess the downside there being that the Rust version isn\u0027t co-located with the source of truth, making it a bit harder to discover/use if anyone else wants to (and potentially then leading to them duplicating/forking their own version elsewhere).\n\nBut maybe that\u0027s thinking too far ahead, and in any case this seems fine for now and we can discuss options for unifying implementations in the future :)",
+      "parentUuid": "291267a1_6c2cf5cd",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 74
+      },
+      "revId": "da273214b7e16b644e69612e8ad08736de63ec00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
