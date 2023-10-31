@@ -19,6 +19,11 @@ package {
 rust_defaults {
     name: "libgbl_defaults",
     srcs: ["src/lib.rs"],
+    features: [
+        "zerocopy/derive",
+        "zerocopy/zerocopy-derive",
+        "zerocopy/byteorder",
+    ],
 }
 
 // GBL Rust library.
@@ -27,7 +32,7 @@ rust_library {
     host_supported: true,
     crate_name: "gbl",
     defaults: [ "libgbl_defaults" ],
-    rustlibs: ["libzbi"],
+    rustlibs: ["libzbi", "libzerocopy", "libcrc32fast"],
 }
 
 // Defining rlib here because we want to build with [no_std], but
@@ -38,7 +43,7 @@ rust_library_rlib {
     name: "libgbl_nostd",
     crate_name: "gbl",
     defaults: [ "libgbl_defaults" ],
-    rlibs: ["libzbi_nostd"],
+    rlibs: ["libzbi_nostd", "libzerocopy_nostd", "libcrc32fast"],
     no_stdlibs: true,
     prefer_rlib: true,
 }
@@ -53,8 +58,8 @@ rust_test {
 
 rust_test_host {
     name: "libgbl_host_test",
-    defaults: [ "libgbl_defaults" ],
-    rustlibs: ["libzbi"],
+    srcs: ["tests/slot_tests.rs"],
+    rustlibs: ["libzbi", "libcrc32fast", "libzerocopy"],
 }
 
 // Test building with libgbl in a [no_std] environment.
