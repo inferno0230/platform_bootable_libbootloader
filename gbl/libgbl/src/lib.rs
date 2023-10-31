@@ -543,3 +543,6 @@ mod tests {
         }
     }
 }
+
+/// The boot slot interface and associated structs.
+pub mod slots;
