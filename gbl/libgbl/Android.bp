@@ -19,7 +19,11 @@ package {
 rust_defaults {
     name: "libgbl_defaults",
     srcs: ["src/lib.rs"],
-    features: ["sw_digest"],
+    rustlibs: [
+        "libbitflags",
+        "libstatic_assertions",
+        "sw_digest",
+    ],
 }
 
 // GBL Rust library.
@@ -34,6 +38,9 @@ rust_library {
         "libring",
         "libspin",
         "liblazy_static",
+        "libzbi",
+        "libzerocopy",
+        "libcrc32fast",
     ],
 }
 
@@ -50,7 +57,9 @@ rust_library_rlib {
         "libavb_rs_nostd",
         "libring_nostd",
         "libspin_nostd",
-        "liblazy_static_nostd",
+        "libzbi_nostd",
+        "libzerocopy_nostd",
+        "libcrc32fast"
     ],
     no_stdlibs: true,
     prefer_rlib: true,
@@ -80,8 +89,9 @@ rust_test {
 }
 
 rust_test_host {
-    name: "libgbl_host_test",
-    defaults: ["libgbl_test_defaults"],
+    name: "libgbl_slot_test",
+    srcs: ["src/fuchsia.rs"],
+    rustlibs: ["libzbi", "libcrc32fast", "libzerocopy"],
 }
 
 // Test building with libgbl in a [no_std] environment.

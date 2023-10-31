@@ -42,6 +42,7 @@ pub mod boot_reason;
 pub mod digest;
 pub mod error;
 pub mod ops;
+pub mod slots;
 #[cfg(feature = "sw_digest")]
 pub mod sw_digest;
 
