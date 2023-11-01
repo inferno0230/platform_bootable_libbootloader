@@ -25,7 +25,6 @@ rust_binary(
     srcs = [
         "src/main.rs",
         "src/riscv64.rs",
-        "src/utils.rs",
     ],
     linker_script = select({
         "@gbl//toolchain:gbl_rust_elf_riscv64": "@gbl//efi/arch/riscv64:riscv64_efi.lds",
@@ -37,7 +36,6 @@ rust_binary(
     ],
     deps = [
         "@gbl//libefi",
-        "@gbl//libfdt",
         "@gbl//libstorage",
         "@gbl//third_party/libzbi",
     ] + select({
