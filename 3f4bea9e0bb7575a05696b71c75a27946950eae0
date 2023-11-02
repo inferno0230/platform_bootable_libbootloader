@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "196209f2_b914a559",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-02T23:07:30Z",
+      "side": 1,
+      "message": "At this point the bootconfig is untrusted data read from disk that has not been verified or validated in any way, we should probably error out gracefully if it doesn\u0027t look like we expect here rather than panicking.",
+      "range": {
+        "startLine": 85,
+        "startChar": 64,
+        "endLine": 85,
+        "endChar": 90
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3009d2da_fe771326",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-02T23:07:30Z",
+      "side": 1,
+      "message": "nit: this function name is too generic, e.g. it might be a bit surprising to someone that something just named `mul()` implicitly converts to `usize`.\n\nI would either rename to `usize_mul()`, or leave the type generic:\n\n```\nfn mul\u003cT\u003e(lhs: impl TryInto\u003cT\u003e, rhs: impl TryInto\u003cT\u003e) -\u003e Result\u003cT\u003e {\n  ...\n}\n\n// Now the compiler will force us to explicitly say what type to multiply as.\nlet y \u003d mul((5u8, 200i32);  // nope - too generic, need to specify which T\nlet x \u003d mul::usize(5u8, 200i32);  // much more descriptive\n```\n\nI played around a bit and came up with https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003d622dd6730fb0da0c51a3402c1d7cce07 which is a proof-of-concept for the generic T approach, but if we\u0027re always using `usize` here it\u0027s probably more complicated than we need :)",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 6
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6a8f7e_0ce0c38b",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-02T23:07:30Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 122,
+        "endChar": 18
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ccb645_fc97354d",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-02T23:07:30Z",
+      "side": 1,
+      "message": "nit: I would make this a constant since we use it multiple times, and for a bit more self-documentation",
+      "range": {
+        "startLine": 126,
+        "startChar": 65,
+        "endLine": 126,
+        "endChar": 68
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2352c96_a09f328c",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-02T23:07:30Z",
+      "side": 1,
+      "message": "Could this just be `\u0026\u0027a mut EfiBlockDevice`? Seems better to return the exact type to the caller since we know it, and the compiler can generalize to `BlockDevice` itself if it needs to.",
+      "range": {
+        "startLine": 132,
+        "startChar": 38,
+        "endLine": 132,
+        "endChar": 66
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511022c8_840cbd03",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-02T23:07:30Z",
+      "side": 1,
+      "message": "Since we do this in every function, would it make sense to do it once in `new()` and just store the parsed `Gpt` object?",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 139,
+        "endChar": 80
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8086c4d_65e3f750",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-02T23:07:30Z",
+      "side": 1,
+      "message": "I think an iterator interface would be really powerful here, if we could just provide an iter over all the GPT devices/partitions the caller can then compose/filter the results however they need, instead of us providing different methods for getting the size, read, write, etc.\n\nIf it\u0027s too complicated for this CL we can punt on it, but I don\u0027t think we should add too many more separate functions that repeat this looping behavior before at least giving it a shot.",
+      "range": {
+        "startLine": 182,
+        "startChar": 11,
+        "endLine": 182,
+        "endChar": 25
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a282ced5_e4c63b8f",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-02T23:07:30Z",
+      "side": 1,
+      "message": "I think this will also be untrusted data (since GPTs typically aren\u0027t verified afaik) so we should propagate errors up on unexpected behavior rather than panicking.",
+      "range": {
+        "startLine": 137,
+        "startChar": 50,
+        "endLine": 137,
+        "endChar": 58
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77fa073_52f7947a",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-02T23:07:30Z",
+      "side": 1,
+      "message": "I\u0027m having a hard time understanding what the relationship is between `new_from_buffer()`, `get_from_buffer()`, and `from_buffer()`. Could we flesh out the docs a bit and/or be more specific with the naming?",
+      "range": {
+        "startLine": 168,
+        "startChar": 11,
+        "endLine": 168,
+        "endChar": 26
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4ad18f_0ad2bef5",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-02T23:07:30Z",
+      "side": 1,
+      "message": "nit: I think the preferred style is to put safety requirements in function docs in a separate `# Safety` section, e.g.\n\n```\n/// Get an instance from an already initialized buffer.\n///\n/// # Safety\n/// Caller must ensure that buffer contains a valid initialized GPT via\n/// new_from_buffer.\n```",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 92
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de430f48_98fc60d0",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-02T23:07:30Z",
+      "side": 1,
+      "message": "Does this function actually need to be `unsafe`? Neither of these calls appears to be `unsafe` themselves, if it\u0027s possible for a caller to trigger undefined behavior in either of these they should be marked `unsafe` as well, otherwise we can probably remove it from this API.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 46
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37055f4a_a9b0869b",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-02T23:07:30Z",
+      "side": 1,
+      "message": "Could we use `Option\u003c\u003e` here instead of a magic value? We\u0027ll never have this many entries in the GPT, but it expresses your intent in code a bit better and provides better compile-time checking.",
+      "range": {
+        "startLine": 250,
+        "startChar": 12,
+        "endLine": 250,
+        "endChar": 20
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
