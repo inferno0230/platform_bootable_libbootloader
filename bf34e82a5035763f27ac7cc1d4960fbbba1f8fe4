@@ -822,6 +822,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47bc590_ff18363a",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-03T07:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af36191c_3fd9bd04",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68c8ebf1_5688d571",
@@ -835,6 +859,30 @@
       "writtenOn": "2023-10-16T22:00:12Z",
       "side": 1,
       "message": "Most/all of this can probably be re-exported from libavb once we figure it out there, since that\u0027s the only thing that uses these crypto operations.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d7ffeb_c91bc3ae",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-03T07:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68c8ebf1_5688d571",
       "range": {
         "startLine": 33,
         "startChar": 0,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874934bb_22b9ca05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-03T07:29:15Z",
+      "side": 1,
+      "message": "Hey Ram,\nThis is first take of GBL API. There is still few TODOs, but I think most parts are there now.\nCould you take a look and let us know what do you think? If it looks like good first iteration. The plan is change it as we start using it and adding missing implementations.",
+      "revId": "810781827714879c1ebdb18e6dccbef11e5e726a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
