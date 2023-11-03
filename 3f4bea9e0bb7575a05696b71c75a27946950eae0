@@ -635,6 +635,30 @@
       },
       "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6c732e_cbd0f3df",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-03T20:31:11Z",
+      "side": 1,
+      "message": "Ah I see. Switch to use `Option\u003cNonZeroU64\u003e` for `num_valid_entries`. `u64::MAX` is no longer used.",
+      "parentUuid": "b70e9051_fb96633f",
+      "range": {
+        "startLine": 250,
+        "startChar": 12,
+        "endLine": 250,
+        "endChar": 20
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
