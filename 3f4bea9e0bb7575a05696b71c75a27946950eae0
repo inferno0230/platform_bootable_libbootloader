@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab18afac_2783b581",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-03T19:47:46Z",
+      "side": 1,
+      "message": "Gotcha thanks, I didn\u0027t realize that `std::num` and `num` are not the same thing.",
+      "parentUuid": "596c7760_9148f55d",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 6
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd6a8f7e_0ce0c38b",
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "Done. I added a new helper wrapper type `GptBuffer` with a `gpt()` method for this.\n\nI can\u0027t store Gpt as a member because it contains a bunch of reference and essentially creates a self-referencing field, which are very difficult to do right in rust. Even with `Pin` that are intended for this, the code looks very hacky to me.",
       "parentUuid": "511022c8_840cbd03",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 139,
+        "endChar": 80
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f47be0_88e2ccd2",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-03T19:47:46Z",
+      "side": 1,
+      "message": "Ack thanks",
+      "parentUuid": "d6cc0f86_890db43a",
       "range": {
         "startLine": 139,
         "startChar": 22,
@@ -555,6 +603,30 @@
       "side": 1,
       "message": "Done. Use `Option\u003cNonZeroU64\u003e`, which can work with zerocopy. It nows explicitly disallow passing `max_entries\u003d0`",
       "parentUuid": "37055f4a_a9b0869b",
+      "range": {
+        "startLine": 250,
+        "startChar": 12,
+        "endLine": 250,
+        "endChar": 20
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b70e9051_fb96633f",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-03T19:47:46Z",
+      "side": 1,
+      "message": "Sorry if I\u0027m misunderstanding the code here, but I was thinking mostly of `num_valid_entries` rather than `max_entries`. IIUC we\u0027re currently using `num_valid_entries \u003d\u003d u64::max` to indicate an invalid (uninitialized) GPT, but it would be easy for some future code to accidentally do something like:\n\n```\nfor i in ..self.info.num_valid_entries {\n   ...\n}\n```\n\nwithout remembering to check for `u64::MAX` first, which I expect would cause a runtime panic somewhere.\n\nIf we make `num_valid_entries` an `Option\u003cu64\u003e` instead, it\u0027s impossible to forget this \"magic value\" check - the compiler forces you to make sure it\u0027s `Some(u64)` first.",
+      "parentUuid": "4245d190_093afd16",
       "range": {
         "startLine": 250,
         "startChar": 12,
