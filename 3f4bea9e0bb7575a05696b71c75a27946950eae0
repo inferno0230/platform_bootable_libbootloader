@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8714335d_5bb9329b",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-03T01:52:29Z",
+      "side": 1,
+      "message": "Done. These are intended to be temporary example code for testing library linkage in UEFI toolchain. They will eventually and gradually be replaced with GBL boot flow that does verification properly. I added a comment above to clarify this.\n\nOn cuttlefish, the `bootconfig` partition has its owned vbmeta partition for verification.",
+      "parentUuid": "196209f2_b914a559",
+      "range": {
+        "startLine": 85,
+        "startChar": 64,
+        "endLine": 85,
+        "endChar": 90
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3009d2da_fe771326",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-02T23:07:30Z",
       "side": 1,
       "message": "nit: this function name is too generic, e.g. it might be a bit surprising to someone that something just named `mul()` implicitly converts to `usize`.\n\nI would either rename to `usize_mul()`, or leave the type generic:\n\n```\nfn mul\u003cT\u003e(lhs: impl TryInto\u003cT\u003e, rhs: impl TryInto\u003cT\u003e) -\u003e Result\u003cT\u003e {\n  ...\n}\n\n// Now the compiler will force us to explicitly say what type to multiply as.\nlet y \u003d mul((5u8, 200i32);  // nope - too generic, need to specify which T\nlet x \u003d mul::usize(5u8, 200i32);  // much more descriptive\n```\n\nI played around a bit and came up with https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003d622dd6730fb0da0c51a3402c1d7cce07 which is a proof-of-concept for the generic T approach, but if we\u0027re always using `usize` here it\u0027s probably more complicated than we need :)",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 6
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "596c7760_9148f55d",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-03T01:52:29Z",
+      "side": 1,
+      "message": "Done. That\u0027s good idea. But I can only use `usize_mul()` for now because `CheckedMul` is in the third_pary `num` crate which has not been included in the build.",
+      "parentUuid": "3009d2da_fe771326",
       "range": {
         "startLine": 83,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f623882b_b597fae3",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-03T01:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd6a8f7e_0ce0c38b",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 122,
+        "endChar": 18
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6ccb645_fc97354d",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-02T23:07:30Z",
       "side": 1,
       "message": "nit: I would make this a constant since we use it multiple times, and for a bit more self-documentation",
+      "range": {
+        "startLine": 126,
+        "startChar": 65,
+        "endLine": 126,
+        "endChar": 68
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24a2cc3_d51928b0",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-03T01:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6ccb645_fc97354d",
       "range": {
         "startLine": 126,
         "startChar": 65,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "273b16e2_ab0425fc",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-03T01:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2352c96_a09f328c",
+      "range": {
+        "startLine": 132,
+        "startChar": 38,
+        "endLine": 132,
+        "endChar": 66
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "511022c8_840cbd03",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-11-02T23:07:30Z",
       "side": 1,
       "message": "Since we do this in every function, would it make sense to do it once in `new()` and just store the parsed `Gpt` object?",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 139,
+        "endChar": 80
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6cc0f86_890db43a",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-03T01:52:29Z",
+      "side": 1,
+      "message": "Done. I added a new helper wrapper type `GptBuffer` with a `gpt()` method for this.\n\nI can\u0027t store Gpt as a member because it contains a bunch of reference and essentially creates a self-referencing field, which are very difficult to do right in rust. Even with `Pin` that are intended for this, the code looks very hacky to me.",
+      "parentUuid": "511022c8_840cbd03",
       "range": {
         "startLine": 139,
         "startChar": 22,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b33372f_cd6575a0",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-03T01:52:29Z",
+      "side": 1,
+      "message": "Done. I refactor the loop into a `find_partition` helper method.\n\nThe class is introduced in order to save callers from looping themselves when they just want to read/write a specific partition that they are sure is unique and somewhere in one of the devices. Some form of such helper functionality will be needed otherwise there\u0027ll be a lot of loop at the caller level. For uncovered use cases, since it\u0027s the caller that provides the Vec\u003c\u003e, I think it is easier that they simply loop with the device array directly and not bother with `MultiGptDevices` re-wrapping an interator.",
+      "parentUuid": "c8086c4d_65e3f750",
+      "range": {
+        "startLine": 182,
+        "startChar": 11,
+        "endLine": 182,
+        "endChar": 25
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a282ced5_e4c63b8f",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-11-02T23:07:30Z",
       "side": 1,
       "message": "I think this will also be untrusted data (since GPTs typically aren\u0027t verified afaik) so we should propagate errors up on unexpected behavior rather than panicking.",
+      "range": {
+        "startLine": 137,
+        "startChar": 50,
+        "endLine": 137,
+        "endChar": 58
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f925e982_c7067761",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-03T01:52:29Z",
+      "side": 1,
+      "message": "Done. This method is only called after `new_form_buffer` has checked input buffer. It\u0027s not supposed to fail regardless of the input if implementation is correct. Thus I intentionally panic here.",
+      "parentUuid": "a282ced5_e4c63b8f",
       "range": {
         "startLine": 137,
         "startChar": 50,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "483e4696_0b24831f",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-03T01:52:29Z",
+      "side": 1,
+      "message": "Refactored. There are now only `new_from_buffer()` and `get_existing_from_buffer()` with added explanation.",
+      "parentUuid": "d77fa073_52f7947a",
+      "range": {
+        "startLine": 168,
+        "startChar": 11,
+        "endLine": 168,
+        "endChar": 26
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d4ad18f_0ad2bef5",
@@ -221,6 +437,30 @@
       "writtenOn": "2023-11-02T23:07:30Z",
       "side": 1,
       "message": "nit: I think the preferred style is to put safety requirements in function docs in a separate `# Safety` section, e.g.\n\n```\n/// Get an instance from an already initialized buffer.\n///\n/// # Safety\n/// Caller must ensure that buffer contains a valid initialized GPT via\n/// new_from_buffer.\n```",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 92
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0473e7_2ea8576e",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-03T01:52:29Z",
+      "side": 1,
+      "message": "Done. Obsolete.",
+      "parentUuid": "6d4ad18f_0ad2bef5",
       "range": {
         "startLine": 182,
         "startChar": 8,
@@ -254,6 +494,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd135e4_3aa966fe",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-03T01:52:29Z",
+      "side": 1,
+      "message": "Done. Removed. Yeah in that sense, it \u0027s not necessary. The worst consequence is that gpt read/write parameters will be incorrect and fail later. Rust itself will not run into any undefined behavior.",
+      "parentUuid": "de430f48_98fc60d0",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 46
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37055f4a_a9b0869b",
@@ -267,6 +531,30 @@
       "writtenOn": "2023-11-02T23:07:30Z",
       "side": 1,
       "message": "Could we use `Option\u003c\u003e` here instead of a magic value? We\u0027ll never have this many entries in the GPT, but it expresses your intent in code a bit better and provides better compile-time checking.",
+      "range": {
+        "startLine": 250,
+        "startChar": 12,
+        "endLine": 250,
+        "endChar": 20
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4245d190_093afd16",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-03T01:52:29Z",
+      "side": 1,
+      "message": "Done. Use `Option\u003cNonZeroU64\u003e`, which can work with zerocopy. It nows explicitly disallow passing `max_entries\u003d0`",
+      "parentUuid": "37055f4a_a9b0869b",
       "range": {
         "startLine": 250,
         "startChar": 12,
