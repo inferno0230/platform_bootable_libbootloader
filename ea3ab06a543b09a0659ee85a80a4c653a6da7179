@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5716ea61_378147a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2023-11-03T12:04:33Z",
+      "side": 1,
+      "message": "Removing myself as there is no longer any unsafe code being added.",
+      "revId": "ea3ab06a543b09a0659ee85a80a4c653a6da7179",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
