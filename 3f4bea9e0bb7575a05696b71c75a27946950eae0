@@ -659,6 +659,30 @@
       },
       "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5abea9b5_038b1a23",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-03T21:07:05Z",
+      "side": 1,
+      "message": "Perfect looks great thanks!",
+      "parentUuid": "1c6c732e_cbd0f3df",
+      "range": {
+        "startLine": 250,
+        "startChar": 12,
+        "endLine": 250,
+        "endChar": 20
+      },
+      "revId": "3f4bea9e0bb7575a05696b71c75a27946950eae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
