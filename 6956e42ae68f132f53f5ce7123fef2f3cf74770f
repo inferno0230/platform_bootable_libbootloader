@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d958b8_d85e12ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-06T17:48:38Z",
+      "side": 1,
+      "message": "Hello, friendly ping for review bump.",
+      "revId": "6956e42ae68f132f53f5ce7123fef2f3cf74770f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
