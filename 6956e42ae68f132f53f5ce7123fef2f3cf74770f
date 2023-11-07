@@ -16,6 +16,24 @@
       "message": "Hello, friendly ping for review bump.",
       "revId": "6956e42ae68f132f53f5ce7123fef2f3cf74770f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "734f51cc_1c28f3ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-07T16:48:10Z",
+      "side": 1,
+      "message": "LGTM, @dovs@google.com if you have a chance to double-check that would be good since you\u0027re more familiar with the bootimg lib, but if you\u0027re swamped I\u0027ll go ahead and bump to +2 later today :)",
+      "parentUuid": "e1d958b8_d85e12ef",
+      "revId": "6956e42ae68f132f53f5ce7123fef2f3cf74770f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
