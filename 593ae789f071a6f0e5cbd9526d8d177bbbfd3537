@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be05834_13ff80e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-11-07T18:55:27Z",
+      "side": 1,
+      "message": "Some minor comments, looks great!",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a115e851_9412e9d9",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-11-07T18:55:27Z",
+      "side": 1,
+      "message": "Cleanup?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 45
+      },
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20e1b2e_f5fca466",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-11-07T18:55:27Z",
+      "side": 1,
+      "message": "Minor cleanup:\n\n```\nfor desc in avb_descriptors {\n    match desc.partition_type {\n        0 \u003d\u003e { boot_image \u003d get_boot_image(desc) }\n        1 \u003d\u003e { init_boot_image \u003d get_init_boot_image(desc) }\n        2 \u003d\u003e { vendor_boot_image \u003d get_vendor_boot_image(desc) }\n        _ \u003d\u003e (),\n    }\n}\n```",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 1
+      },
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3165e4b4_d4f2cabf",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-11-07T18:55:27Z",
+      "side": 1,
+      "message": "This is going to change, so hold off on implementing anything that uses boot slots.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 1
+      },
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
