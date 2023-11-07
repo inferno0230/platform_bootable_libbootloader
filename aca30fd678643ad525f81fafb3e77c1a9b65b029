@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28e8d66_f0baa50c",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T18:19:27Z",
+      "side": 1,
+      "message": "Done. Added documentation when this should be called.",
+      "parentUuid": "a9215a31_489e0485",
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7804d1bd_3131e882",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea6c039_ba6723f4",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T18:19:27Z",
+      "side": 1,
+      "message": "Done. Added documentation when this should be called.",
+      "parentUuid": "7804d1bd_3131e882",
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "253f9fba_4bf467d1",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-11-07T07:15:40Z",
       "side": 1,
       "message": "Unsafe Rust review: this function should be marked `unsafe`, as it is unsound to `init_efi_global_alloc` from arbitrary contexts. It should include a comment on where it is safe to call, or else should be rewritten to relax this requirement.",
+      "range": {
+        "startLine": 145,
+        "startChar": 83,
+        "endLine": 152,
+        "endChar": 78
+      },
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a1b79d_f19d591b",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T18:19:27Z",
+      "side": 1,
+      "message": "Done. Made unsafe and added documentation how this API should be called.",
+      "parentUuid": "253f9fba_4bf467d1",
       "range": {
         "startLine": 145,
         "startChar": 83,
@@ -81,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36be0fea_3b679fad",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T18:19:27Z",
+      "side": 1,
+      "message": "Done. Added SAFETY comment explaning why it is safe to call at this place.",
+      "parentUuid": "1fe237b2_a9e3074f",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 1
+      },
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5be0f84_c8bfd359",
@@ -94,6 +178,24 @@
       "writtenOn": "2023-11-07T07:15:40Z",
       "side": 1,
       "message": "Unsafe Rust review: this function should include a documentation comment specifying what requirements are necessary in order for calls to this function to be sound.",
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80ddd5c_635b55aa",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T18:19:27Z",
+      "side": 1,
+      "message": "Done. Added documentation for all mocks.",
+      "parentUuid": "f5be0f84_c8bfd359",
       "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -121,6 +223,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0368bd69_2986177c",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T18:19:27Z",
+      "side": 1,
+      "message": "Done. Removed `unsafe` and added safety doc at the function level.",
+      "parentUuid": "9179b445_723dc282",
+      "range": {
+        "startLine": 626,
+        "startChar": 12,
+        "endLine": 626,
+        "endChar": 46
+      },
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98f03d44_53a603bd",
@@ -134,6 +260,24 @@
       "writtenOn": "2023-11-07T07:15:40Z",
       "side": 1,
       "message": "Unsafe Rust review: this function should include a documentation comment specifying what requirements are necessary in order for calls to this function to be sound.",
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c009600c_cc2f9267",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T18:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98f03d44_53a603bd",
       "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
