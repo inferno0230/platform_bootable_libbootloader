@@ -117,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff57149_36dc93e8",
+        "filename": "gbl/libgbl/src/boot_reason.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-07T06:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22f83ec2_babcff5f",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2180b4b3_023e8f7a",
@@ -248,6 +272,30 @@
       "side": 1,
       "message": "This is very much WIP part. But I\u0027m thinking to make as close as possible to existing interface.\n\n\u003e Finalize should consume the context.\n\nAgree, I\u0027ve been thinking about it over the weekend and think finilize should consume context. Or even have separate object for each digest created, that would consume self of finalize.\n\n\n\u003e Why are we returning results? Is that for checked arithmetic?\n\nThe idea was to cover case that implementation is optional and if there is no user implementation this functions should return `NotImplemented`.\n\n\u003e Having a top-level wrapper function that creates a context, reads in data, and returns a digest may be helpful for testing.\n\nThat\u0027s a good idea for helper.\n\n\n\u003e What mechanism are we going to use to do the real work for the hash functions? Is there a crate we can rely on that\u0027s nostd? Does it use asm intrinsics?\n\nThe idea is to use \"slow SW\" implementation if nothing provided by user. I really hope to use existing crate like ring and not to worry. But need to check what functionality available in `no_std` if any.",
       "parentUuid": "8f108a93_7a8e9110",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 1
+      },
+      "revId": "ecda965bde38ba51db15342caf943caff3fbee28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df135aa_ddad55fa",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-07T06:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8dba408_3d76fbae",
       "range": {
         "startLine": 30,
         "startChar": 0,

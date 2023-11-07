@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2d6279_c0b97f01",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-07T06:18:22Z",
+      "side": 1,
+      "message": "This not an issue with current implementation that provides context object. Which would inherently be able to handle different hashing in different threads.",
+      "parentUuid": "112586db_01361e30",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "ca35c4a347a944532724c28622ea02f1f5978208",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a6aff39_437f2b24",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "No you are correct. I\u0027m thinking in the same direction and hide it behind struct.",
       "parentUuid": "7a6aff39_437f2b24",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "ca35c4a347a944532724c28622ea02f1f5978208",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70bdea4b_bd2b5023",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-07T06:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "474f1cf4_b4c16d5e",
       "range": {
         "startLine": 53,
         "startChar": 0,
