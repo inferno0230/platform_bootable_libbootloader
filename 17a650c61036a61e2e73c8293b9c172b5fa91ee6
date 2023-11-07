@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419f74ad_1cb62279",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-07T22:12:08Z",
+      "side": 1,
+      "message": "nit: s/Initialize/Initializes and standard `# Safety` rustdoc style e.g.\n\n```\n/// Initializes the global allocator.\n///\n/// # Safety\n/// This function ...\n```\n\n(same below)",
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc34a5b_d0840bb9",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-07T22:12:08Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85366b58_79b11c39",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-07T22:12:08Z",
+      "side": 1,
+      "message": "same re: s/Create/Creates and `# Safety`",
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2215982e_24b09b07",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-07T22:12:08Z",
+      "side": 1,
+      "message": "nit: do all these need to be explicitly cast? IIRC Rust will implicitly cast from reference to pointer (of the same type) so you only need this if you\u0027re changing types.",
+      "range": {
+        "startLine": 333,
+        "startChar": 30,
+        "endLine": 333,
+        "endChar": 40
+      },
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b08410f_5c9dfdc2",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-07T22:12:08Z",
+      "side": 1,
+      "message": "optional: would this be a slightly simpler API to take in a `\u0026EfiMemoryMap` instead? That way the caller doesn\u0027t have to know or care what a `map_key` is.\n\nBut if that adds a lot more lifetime complexity then this current API seems fine as well.",
+      "range": {
+        "startLine": 349,
+        "startChar": 33,
+        "endLine": 349,
+        "endChar": 47
+      },
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dabbc0b_4750456e",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-07T22:12:08Z",
+      "side": 1,
+      "message": "`get_memory_map()` above seems like the preferred way to get this object, are we making this constructor public as well just in case the user wants to do something non-standard and create their own?\n\nIf we do leave this public it should ideally have some Rustdoc, even if it\u0027s just a oneliner. (same for below functions).",
+      "range": {
+        "startLine": 389,
+        "startChar": 4,
+        "endLine": 389,
+        "endChar": 7
+      },
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058e5c52_7e42c8b1",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-07T22:12:08Z",
+      "side": 1,
+      "message": "optional: would it be useful to also check that `desc.map_key() \u003d\u003d 12345` to make sure that data is getting hooked up properly?",
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
