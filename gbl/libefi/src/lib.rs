@@ -55,6 +55,8 @@ use core::slice::from_raw_parts;
 #[cfg(not(test))]
 use core::{fmt::Write, panic::PanicInfo};
 
+use zerocopy::Ref;
+
 #[rustfmt::skip]
 pub mod defs;
 use defs::*;
@@ -121,7 +123,6 @@ fn map_efi_err(code: EfiStatus) -> EfiResult<()> {
 
 /// `EfiEntry` stores the EFI system table pointer and image handle passed from the entry point.
 /// It's the root data structure that derives all other wrapper APIs and structures.
-#[derive(Clone, Copy)]
 pub struct EfiEntry {
     image_handle: EfiHandle,
     systab_ptr: *const EfiSystemTable,
@@ -140,13 +141,41 @@ impl EfiEntry {
     }
 }
 
-/// Create an `EfiEntry` and initialize EFI global allocator. Calling this function should be the
-/// first thing an EFI application does.
-pub fn initialize(image_handle: EfiHandle, systab_ptr: *const EfiSystemTable) -> EfiEntry {
+/// Create an `EfiEntry` and initialize EFI global allocator.
+///
+/// The API modifies internal global state. It should only be called once upon EFI entry to obtain
+/// an instance of `EfiEntry` for accessing other APIs. Calling it again when EFI APIs are already
+/// being used can introduce a risk of race.
+#[cfg(not(test))]
+pub unsafe fn initialize(
+    image_handle: EfiHandle,
+    systab_ptr: *const EfiSystemTable,
+) -> EfiResult<EfiEntry> {
     let efi_entry = EfiEntry { image_handle, systab_ptr };
+    // Create another one for internal global allocator.
+    allocation::init_efi_global_alloc(EfiEntry { image_handle, systab_ptr })?;
+    Ok(efi_entry)
+}
+
+/// Exit boot service and returns the memory map in the given buffer.
+///
+/// The API takes ownership of the given `entry` and causes it to go out of scope.
+/// This enforces strict compile time check that any reference/borrow in effect will cause compile
+/// errors.
+///
+/// Existing heap allocated memories will maintain their states. All system memory including them
+/// will be under onwership of the subsequent OS or OS loader code.
+pub fn exit_boot_services(entry: EfiEntry, mmap_buffer: &mut [u8]) -> EfiResult<EfiMemoryMap> {
+    let res = entry.system_table().boot_services().get_memory_map(mmap_buffer)?;
+    entry.system_table().boot_services().exit_boot_services(res.map_key())?;
+    // SAFETY:
+    // At this point, UEFI has successfully exited boot services and no event/notification can be
+    // triggered.
     #[cfg(not(test))]
-    allocation::init_efi_global_alloc(efi_entry);
-    efi_entry
+    unsafe {
+        allocation::exit_efi_global_alloc();
+    }
+    Ok(res)
 }
 
 /// `SystemTable` provides methods for accessing fields in `EFI_SYSTEM_TABLE`.
@@ -199,7 +228,8 @@ pub struct BootServices<'a> {
 
 impl<'a> BootServices<'a> {
     /// Wrapper of `EFI_BOOT_SERVICES.AllocatePool()`
-    pub fn allocate_pool(
+    #[allow(dead_code)]
+    fn allocate_pool(
         &self,
         pool_type: EfiMemoryType,
         size: usize,
@@ -289,6 +319,107 @@ impl<'a> BootServices<'a> {
             .ok_or::<EfiError>(EFI_STATUS_NOT_FOUND.into())?;
         self.open_protocol::<T>(handle)
     }
+
+    /// Wrapper of `EFI_BOOT_SERVICE.GetMemoryMap()`.
+    pub fn get_memory_map<'b>(&self, mmap_buffer: &'b mut [u8]) -> EfiResult<EfiMemoryMap<'b>> {
+        let mut mmap_size = mmap_buffer.len();
+        let mut map_key: usize = 0;
+        let mut descriptor_size: usize = 0;
+        let mut descriptor_version: u32 = 0;
+        // SAFETY: EFI_BOOT_SERVICES method call.
+        unsafe {
+            efi_call!(
+                self.boot_services.get_memory_map,
+                &mut mmap_size as *mut _,
+                mmap_buffer.as_mut_ptr() as *mut _,
+                &mut map_key as *mut _,
+                &mut descriptor_size as *mut _,
+                &mut descriptor_version as *mut _
+            )
+        }?;
+        Ok(EfiMemoryMap::new(
+            &mut mmap_buffer[..mmap_size],
+            map_key,
+            descriptor_size,
+            descriptor_version,
+        ))
+    }
+
+    /// Wrapper of `EFI_BOOT_SERVICE.ExitBootServices()`.
+    fn exit_boot_services(&self, map_key: usize) -> EfiResult<()> {
+        // SAFETY: EFI_BOOT_SERVICES method call.
+        unsafe {
+            efi_call!(
+                self.boot_services.exit_boot_services,
+                self.efi_entry.image_handle().0,
+                map_key
+            )
+        }
+    }
+}
+
+/// A type for accessing memory map.
+pub struct EfiMemoryMap<'a> {
+    buffer: &'a mut [u8],
+    map_key: usize,
+    descriptor_size: usize,
+    descriptor_version: u32,
+}
+
+/// Iterator for traversing `EfiMemoryDescriptor` items in `EfiMemoryMap::buffer`
+pub struct EfiMemoryMapIter<'a: 'b, 'b> {
+    memory_map: &'b EfiMemoryMap<'a>,
+    offset: usize,
+}
+
+impl<'a, 'b> Iterator for EfiMemoryMapIter<'a, 'b> {
+    type Item = &'b EfiMemoryDescriptor;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        if self.offset >= self.memory_map.buffer.len() {
+            return None;
+        }
+        let bytes = &self.memory_map.buffer[self.offset..][..self.memory_map.descriptor_size];
+        self.offset += self.memory_map.descriptor_size;
+        Some(Ref::<_, EfiMemoryDescriptor>::new_from_prefix(bytes).unwrap().0.into_ref())
+    }
+}
+
+impl<'a> EfiMemoryMap<'a> {
+    pub fn new(
+        buffer: &'a mut [u8],
+        map_key: usize,
+        descriptor_size: usize,
+        descriptor_version: u32,
+    ) -> Self {
+        Self { buffer, map_key, descriptor_size, descriptor_version }
+    }
+
+    /// Returns the buffer
+    pub fn buffer(&self) -> &[u8] {
+        self.buffer
+    }
+
+    pub fn map_key(&self) -> usize {
+        self.map_key
+    }
+
+    pub fn descriptor_version(&self) -> u32 {
+        self.descriptor_version
+    }
+
+    pub fn len(&self) -> usize {
+        self.buffer.len() / self.descriptor_size
+    }
+}
+
+impl<'a: 'b, 'b> IntoIterator for &'b EfiMemoryMap<'a> {
+    type Item = &'b EfiMemoryDescriptor;
+    type IntoIter = EfiMemoryMapIter<'a, 'b>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        EfiMemoryMapIter { memory_map: self, offset: 0 }
+    }
 }
 
 /// A type representing a UEFI handle to a UEFI device.
@@ -353,6 +484,8 @@ mod test {
     use super::*;
     use std::cell::RefCell;
     use std::collections::VecDeque;
+    use std::mem::size_of;
+    use std::slice::from_raw_parts_mut;
 
     /// A structure to store the traces of arguments/outputs for EFI methods.
     #[derive(Default)]
@@ -361,6 +494,8 @@ mod test {
         pub open_protocol_trace: OpenProtocolTrace,
         pub close_protocol_trace: CloseProtocolTrace,
         pub locate_handle_buffer_trace: LocateHandleBufferTrace,
+        pub get_memory_map_trace: GetMemoryMapTrace,
+        pub exit_boot_services_trace: ExitBootServicespTrace,
     }
 
     // Declare a global instance of EfiCallTraces.
@@ -381,6 +516,10 @@ mod test {
         pub inputs: VecDeque<*mut core::ffi::c_void>,
     }
 
+    /// Mock of the `EFI_BOOT_SERVICE.FreePool` C API in test environment.
+    ///
+    /// The function should not be called directly. It is called internally in the
+    /// `BootServices::free_pool()` wrapper where all parameters to pass are safely handled.
     unsafe extern "C" fn free_pool(buf: *mut core::ffi::c_void) -> EfiStatus {
         EFI_CALL_TRACES.with(|traces| {
             traces.borrow_mut().free_pool_trace.inputs.push_back(buf);
@@ -397,6 +536,10 @@ mod test {
         pub outputs: VecDeque<(EfiHandle, EfiStatus)>,
     }
 
+    /// Mock of the `EFI_BOOT_SERVICE.OpenProtocol` C API in test environment.
+    ///
+    /// The function should not be called directly. It is called internally in the
+    /// `BootServices::open_protocol()` wrapper where all parameters to pass are safely handled.
     unsafe extern "C" fn open_protocol(
         handle: EfiHandle,
         protocol_guid: *const EfiGuid,
@@ -427,6 +570,10 @@ mod test {
         pub inputs: VecDeque<(DeviceHandle, EfiGuid, EfiHandle)>,
     }
 
+    /// Mock of the `EFI_BOOT_SERVICE.CloseProtocol` C API in test environment.
+    ///
+    /// The function should not be called directly. It is called internally in the
+    /// `BootServices::close_protocol()` wrapper where all parameters to pass are safely handled.
     unsafe extern "C" fn close_protocol(
         handle: EfiHandle,
         protocol_guid: *const EfiGuid,
@@ -452,6 +599,11 @@ mod test {
         pub outputs: VecDeque<(usize, *mut DeviceHandle)>,
     }
 
+    /// Mock of the `EFI_BOOT_SERVICE.LocateHandleBuffer` C API in test environment.
+    ///
+    /// The function should not be called directly. It is called internally in the
+    /// `BootServices::find_first_and_open()/locate_handle_buffer_by_protocol()` wrapper where
+    /// all parameters to pass are safely handled.
     unsafe extern "C" fn locate_handle_buffer(
         search_type: EfiLocateHandleSearchType,
         protocol: *const EfiGuid,
@@ -478,6 +630,56 @@ mod test {
         })
     }
 
+    /// EFI_BOOT_SERVICE.GetMemoryMap
+    #[derive(Default)]
+    pub struct GetMemoryMapTrace {
+        // Capture `memory_map_size` and `memory_map` argument
+        pub inputs: VecDeque<(usize, *mut EfiMemoryDescriptor)>,
+        // Output value `map_key`, `memory_map_size`
+        pub outputs: VecDeque<(usize, usize)>,
+    }
+
+    /// Mock of the `EFI_BOOT_SERVICE.GetMemoryMap` C API in test environment.
+    ///
+    /// The function should not be called directly. It is called internally in the
+    /// `BootServices::get_memory_map()` wrapper where all parameters to pass are safely
+    /// handled.
+    unsafe extern "C" fn get_memory_map(
+        memory_map_size: *mut usize,
+        memory_map: *mut EfiMemoryDescriptor,
+        map_key: *mut usize,
+        desc_size: *mut usize,
+        _: *mut u32,
+    ) -> EfiStatus {
+        EFI_CALL_TRACES.with(|traces| {
+            let trace = &mut traces.borrow_mut().get_memory_map_trace;
+            trace.inputs.push_back((unsafe { *memory_map_size }, memory_map));
+            (*map_key, *memory_map_size) = trace.outputs.pop_front().unwrap();
+            *desc_size = size_of::<EfiMemoryDescriptor>();
+            EFI_STATUS_SUCCESS
+        })
+    }
+
+    /// EFI_BOOT_SERVICE.ExitBootServices
+    #[derive(Default)]
+    pub struct ExitBootServicespTrace {
+        // Capture `image_handle`, `map_key`
+        pub inputs: VecDeque<(EfiHandle, usize)>,
+    }
+
+    /// Mock of the `EFI_BOOT_SERVICE.ExitBootServices` C API in test environment.
+    ///
+    /// The function should not be called directly. It is called internally in the
+    /// `BootServices::exit_boot_services()` wrapper where all parameters to pass are safely
+    /// handled.
+    unsafe extern "C" fn exit_boot_services(image_handle: EfiHandle, map_key: usize) -> EfiStatus {
+        EFI_CALL_TRACES.with(|traces| {
+            let trace = &mut traces.borrow_mut().exit_boot_services_trace;
+            trace.inputs.push_back((image_handle, map_key));
+            EFI_STATUS_SUCCESS
+        })
+    }
+
     /// A test wrapper that sets up a system table, image handle and runs a test function like it
     /// is an EFI application.
     /// TODO(300168989): Investigate using procedural macro to generate test that auto calls this.
@@ -494,6 +696,8 @@ mod test {
         boot_services.open_protocol = Some(open_protocol);
         boot_services.close_protocol = Some(close_protocol);
         boot_services.locate_handle_buffer = Some(locate_handle_buffer);
+        boot_services.get_memory_map = Some(get_memory_map);
+        boot_services.exit_boot_services = Some(exit_boot_services);
         systab.boot_services = &mut boot_services as *mut _;
         let image_handle: usize = 1234; // Don't care.
 
@@ -512,8 +716,8 @@ mod test {
 
     #[test]
     fn test_open_close_protocol() {
-        run_test(|image, systab| {
-            let efi_entry = initialize(image, systab);
+        run_test(|image_handle, systab_ptr| {
+            let efi_entry = EfiEntry { image_handle, systab_ptr };
 
             // Set up open_protocol trace
             let mut block_io: EfiBlockIoProtocol = Default::default();
@@ -540,7 +744,7 @@ mod test {
                         [(
                             DeviceHandle(as_efi_handle(&mut device_handle)),
                             BlockIoProtocol::GUID,
-                            image
+                            image_handle
                         ),]
                     );
 
@@ -559,7 +763,7 @@ mod test {
                     [(
                         DeviceHandle(as_efi_handle(&mut device_handle)),
                         BlockIoProtocol::GUID,
-                        image
+                        image_handle
                     ),]
                 )
             });
@@ -569,8 +773,8 @@ mod test {
     #[test]
     fn test_null_efi_method() {
         // Test that wrapper call fails if efi method is None.
-        run_test(|image, systab| {
-            let efi_entry = initialize(image, systab);
+        run_test(|image_handle, systab_ptr| {
+            let efi_entry = EfiEntry { image_handle, systab_ptr };
 
             // Set up open_protocol trace
             let mut block_io: EfiBlockIoProtocol = Default::default();
@@ -582,7 +786,7 @@ mod test {
             // Set the method to None.
             // SAFETY:
             // run_test() guarantees `boot_services` pointer points to valid object.
-            unsafe { (*(*systab).boot_services).open_protocol = None };
+            unsafe { (*(*systab_ptr).boot_services).open_protocol = None };
 
             let mut device_handle: usize = 0; // Don't care
             assert!(efi_entry
@@ -596,8 +800,8 @@ mod test {
     #[test]
     fn test_error_efi_method() {
         // Test that wrapper call fails if efi method returns error.
-        run_test(|image, systab| {
-            let efi_entry = initialize(image, systab);
+        run_test(|image_handle, systab_ptr| {
+            let efi_entry = EfiEntry { image_handle, systab_ptr };
 
             // Set up open_protocol trace
             let mut block_io: EfiBlockIoProtocol = Default::default();
@@ -617,8 +821,8 @@ mod test {
 
     #[test]
     fn test_locate_handle_buffer_by_protocol() {
-        run_test(|image, systab| {
-            let efi_entry = initialize(image, systab);
+        run_test(|image_handle, systab_ptr| {
+            let efi_entry = EfiEntry { image_handle, systab_ptr };
 
             // Set up locate_handle_buffer_trace trace
             let mut located_handles: [DeviceHandle; 3] =
@@ -651,8 +855,8 @@ mod test {
 
     #[test]
     fn test_find_first_and_open() {
-        run_test(|image, systab| {
-            let efi_entry = initialize(image, systab);
+        run_test(|image_handle, systab_ptr| {
+            let efi_entry = EfiEntry { image_handle, systab_ptr };
 
             // Set up locate_handle_buffer_trace trace
             let mut located_handles: [DeviceHandle; 3] =
@@ -679,9 +883,72 @@ mod test {
             EFI_CALL_TRACES.with(|traces| {
                 assert_eq!(
                     traces.borrow_mut().open_protocol_trace.inputs,
-                    [(DeviceHandle(1 as *mut _), BlockIoProtocol::GUID, image),]
+                    [(DeviceHandle(1 as *mut _), BlockIoProtocol::GUID, image_handle),]
                 );
             });
+        })
+    }
+
+    #[test]
+    fn test_exit_boot_services() {
+        run_test(|image_handle, systab_ptr| {
+            let efi_entry = EfiEntry { image_handle, systab_ptr };
+            // Create a buffer large enough to hold two EfiMemoryDescriptor.
+            let mut descriptors: [EfiMemoryDescriptor; 2] = [
+                EfiMemoryDescriptor {
+                    memory_type: EFI_MEMORY_TYPE_LOADER_DATA,
+                    padding: 0,
+                    physical_start: 0,
+                    virtual_start: 0,
+                    number_of_pages: 0,
+                    attributes: 0,
+                },
+                EfiMemoryDescriptor {
+                    memory_type: EFI_MEMORY_TYPE_LOADER_CODE,
+                    padding: 0,
+                    physical_start: 0,
+                    virtual_start: 0,
+                    number_of_pages: 0,
+                    attributes: 0,
+                },
+            ];
+            let map_key: usize = 12345;
+            // Set up get_memory_map trace
+            EFI_CALL_TRACES.with(|traces| {
+                // Output only the one EfiMemoryDescriptor
+                traces.borrow_mut().get_memory_map_trace.outputs =
+                    VecDeque::from([(map_key, 1 * size_of::<EfiMemoryDescriptor>())]);
+            });
+
+            // SAFETY: Buffer is guaranteed valid.
+            let buffer = unsafe {
+                from_raw_parts_mut(
+                    descriptors.as_mut_ptr() as *mut u8,
+                    descriptors.len() * size_of::<EfiMemoryDescriptor>(),
+                )
+            };
+
+            // Test `exit_boot_services`
+            let desc = super::exit_boot_services(efi_entry, buffer).unwrap();
+
+            // Validate that UEFI APIs are correctly called.
+            EFI_CALL_TRACES.with(|traces| {
+                assert_eq!(
+                    traces.borrow_mut().get_memory_map_trace.inputs,
+                    [(
+                        descriptors.len() * size_of::<EfiMemoryDescriptor>(),
+                        descriptors.as_mut_ptr()
+                    )]
+                );
+
+                assert_eq!(
+                    traces.borrow_mut().exit_boot_services_trace.inputs,
+                    [(image_handle, map_key)],
+                );
+            });
+
+            // Validate that the returned `EfiMemoryMap` contains only 1 EfiMemoryDescriptor.
+            assert_eq!(desc.into_iter().map(|v| *v).collect::<Vec<_>>(), descriptors[..1].to_vec());
         })
     }
 
