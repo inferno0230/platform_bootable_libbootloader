@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9550e73_5416e10d",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T22:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "419f74ad_1cb62279",
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dc34a5b_d0840bb9",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-11-07T22:12:08Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2246802d_e3970a60",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T22:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dc34a5b_d0840bb9",
       "range": {
         "startLine": 43,
         "startChar": 9,
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c671f4_2af47d6d",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T22:44:17Z",
+      "side": 1,
+      "message": "Done. Corrected this and others in this file.",
+      "parentUuid": "85366b58_79b11c39",
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2215982e_24b09b07",
@@ -88,6 +148,30 @@
       "writtenOn": "2023-11-07T22:12:08Z",
       "side": 1,
       "message": "nit: do all these need to be explicitly cast? IIRC Rust will implicitly cast from reference to pointer (of the same type) so you only need this if you\u0027re changing types.",
+      "range": {
+        "startLine": 333,
+        "startChar": 30,
+        "endLine": 333,
+        "endChar": 40
+      },
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc2e0a2_42ea8f61",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T22:44:17Z",
+      "side": 1,
+      "message": "Done. Ah I see. Removed",
+      "parentUuid": "2215982e_24b09b07",
       "range": {
         "startLine": 333,
         "startChar": 30,
@@ -121,6 +205,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41d6934_deb053ab",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T22:44:17Z",
+      "side": 1,
+      "message": "Done. Switched to \u0027\u0026EfiMemoryMap\u0027.",
+      "parentUuid": "5b08410f_5c9dfdc2",
+      "range": {
+        "startLine": 349,
+        "startChar": 33,
+        "endLine": 349,
+        "endChar": 47
+      },
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dabbc0b_4750456e",
@@ -144,6 +252,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89496b45_9f705f9b",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T22:44:17Z",
+      "side": 1,
+      "message": "Done. Removed `pub`. Should be internal only. Added a online doc.",
+      "parentUuid": "3dabbc0b_4750456e",
+      "range": {
+        "startLine": 389,
+        "startChar": 4,
+        "endLine": 389,
+        "endChar": 7
+      },
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "058e5c52_7e42c8b1",
@@ -157,6 +289,24 @@
       "writtenOn": "2023-11-07T22:12:08Z",
       "side": 1,
       "message": "optional: would it be useful to also check that `desc.map_key() \u003d\u003d 12345` to make sure that data is getting hooked up properly?",
+      "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e91e66_7e5aac68",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-07T22:44:17Z",
+      "side": 1,
+      "message": "Done. Added check.",
+      "parentUuid": "058e5c52_7e42c8b1",
       "revId": "17a650c61036a61e2e73c8293b9c172b5fa91ee6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
