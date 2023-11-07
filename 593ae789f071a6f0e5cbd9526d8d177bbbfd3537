@@ -43,6 +43,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23ae06a0_8f02b898",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-07T19:02:13Z",
+      "side": 1,
+      "message": "If you\u0027re using bindgen for struct AvbDescriptor as suggested in the comment, you don\u0027t have the invariant that address/size are valid to construct a slice from, since the fields on AvbDescriptor will be `pub` so you have no invariants on them.",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3890b08b_8f68df02",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-07T19:02:13Z",
+      "side": 1,
+      "message": "As above - this is only legal if you can enforce an invariant on AvbDescriptor that you can\u0027t if the fields are pub.",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d3cf69_66d69ce2",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-07T19:02:13Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a19758_f0341011",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-07T19:02:13Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d20e1b2e_f5fca466",
         "filename": "gbl/libgbl/src/lib.rs",
         "patchSetId": 38
@@ -83,6 +151,159 @@
         "endLine": 181,
         "endChar": 1
       },
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a2c4ce_2cb55f29",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-07T19:02:13Z",
+      "side": 1,
+      "message": "Why does this type exist at all? Is it just for the `Display` implementation? It seems like this should either be:\n\n* Deleted entirely, just use slices everywhere, this approach allows you to specify mut/lifetime specifiers in a way that is more specific.\n* `type Buffer \u003d \u0026\u0027static mut [u8];` if you\u0027re going to use this type extremely frequently.\n* `struct Buffer(\u0026\u0027static mut [u8])` if the `Display` method is critical.",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80744c3_a452a4ac",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-07T19:02:13Z",
+      "side": 1,
+      "message": "This is insufficient requirements on this - even if the address + size are legitimate, if I do:\n```\nlet x \u003d some_buffer.get_ref();\nlet y \u003d some_buffer.get_ref();\nx[1] \u003d 1;\ny[1] \u003d 1;\n```\nI will incur UB. Switching to one of the earlier models I mentioned (where you have a slice inside rather than two addresses) will avoid this.",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b946e123_5bfe9eee",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-07T19:02:13Z",
+      "side": 1,
+      "message": "If we need a wrapper Buffer type (still not convinced we do), why not have this be asserted by the user during construction rather than when getting the slice?",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c8f1f0_07519ac0",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-07T19:02:13Z",
+      "side": 1,
+      "message": "I\u0027m advocating for getting rid of this *entirely*, but if you\u0027re implementing such a method in the future, consider instead implementing one of:\n* `AsRef`\n* `AsMut`\n* `Deref`\n* `DerefMut`\nOne of these traits likely encapsulates what you really mean, and they would avoid the UB situation I put in the previous comment (since both of the `-\u003e \u0026mut` methods take `\u0026mut` arguments, so I wouldn\u0027t be able to construct both x and y).",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc1e283_4007fd4d",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-07T19:02:13Z",
+      "side": 1,
+      "message": "Note that `from_raw_parts_mut` is `const`, so you can still construct all these static buffers, without the helper type, e.g.\n```\nconst unsafe fn static_buffer(address: usize, size: usize) -\u003e \u0026\u0027static mut [u8] {\n  core::slice::from_raw_parts_mut(address as *mut u8, size as *mut u8)\n}\nconst KERNEL_IMAGE \u003d static_buffer(0x8020_000, 0x0100_0000);\n//...\n```",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b0e0fe_64c63e11",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-07T19:02:13Z",
+      "side": 1,
+      "message": "Ideally all these get_ref calls would have their safety asserted at const construction, not here interleaved with real code.",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863d8ab2_ac097828",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-07T19:02:13Z",
+      "side": 1,
+      "message": "This can be used to produce UB if you ever add any element to GblDefaultOps. If I do\n\n```\nlet x \u003d Gbl::default();\nlet y \u003d Gbl::default();\nx.load_verify_boot();\ny.load_verify_boot();\n```\nthen even though you never mutate anything inside DEFAULT_OPS, you have still constructed and used two mutable references to the same location.\n\nI\u0027ve provided one suggestion as how to avoid that at the declaration site of DEFAULT_OPS. If you don\u0027t like that one, other options include:\n1. Extend this SAFETY comment to explain that the important thing isn\u0027t the behavior of DEFAULT_OPS, but rather that it is a zero-sized-type\n2. Add a static assert on the size of default ops with a comment explaining why it\u0027s load bearing",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1109ada1_8c57d493",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-07T19:02:13Z",
+      "side": 1,
+      "message": "Rather than having a `static mut` which is difficult to use correctly (the safety of what you\u0027ve written already depends  on DefaultGblOps being a ZST), perhaps you could do:\n\n```\nimpl DefaultGblOps {\n  pub fn new() -\u003e \u0026\u0027static mut Self {\n    let ptr: NonNull\u003cSelf\u003e \u003d NonNull::dangling();\n    static_assertions::static_assert!(core::mem::size_of\u003cSelf\u003e() \u003d\u003d 0);\n    // SAFETY Self is a ZST, asserted above, and ptr is appropriately aligned and nonzero by NonNull::dangling()\n    unsafe { ptr.as_mut() }\n  }\n}\n```",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b50bf64_56abc55f",
+        "filename": "gbl/libgbl/tests/nostd.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-07T19:02:13Z",
+      "side": 1,
+      "message": "SAFETY: comment valid",
       "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
