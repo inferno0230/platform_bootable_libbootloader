@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9215a31_489e0485",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2064605
+      },
+      "writtenOn": "2023-11-07T07:15:40Z",
+      "side": 1,
+      "message": "Unsafe Rust review: this function should be marked `unsafe`, as it is unsound to call this from arbitrary contexts. It should include documentation on where it is safe to call.",
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7804d1bd_3131e882",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2064605
+      },
+      "writtenOn": "2023-11-07T07:15:40Z",
+      "side": 1,
+      "message": "Unsafe Rust review: this function should be marked `unsafe`, as it is unsound to call this from arbitrary contexts. It should include documentation on where it is safe to call.",
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253f9fba_4bf467d1",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 2064605
+      },
+      "writtenOn": "2023-11-07T07:15:40Z",
+      "side": 1,
+      "message": "Unsafe Rust review: this function should be marked `unsafe`, as it is unsound to `init_efi_global_alloc` from arbitrary contexts. It should include a comment on where it is safe to call, or else should be rewritten to relax this requirement.",
+      "range": {
+        "startLine": 145,
+        "startChar": 83,
+        "endLine": 152,
+        "endChar": 78
+      },
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe237b2_a9e3074f",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 2064605
+      },
+      "writtenOn": "2023-11-07T07:15:40Z",
+      "side": 1,
+      "message": "Unsafe Rust review: is it guaranteed that `get_memory_map`/`exit_boot_services` functions will only return `Ok` when it is sound to call `exit_efi_global_alloc`? If not, this function should be marked `unsafe` or should be modified to ensure that it is always sound to invoke.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 1
+      },
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5be0f84_c8bfd359",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 2064605
+      },
+      "writtenOn": "2023-11-07T07:15:40Z",
+      "side": 1,
+      "message": "Unsafe Rust review: this function should include a documentation comment specifying what requirements are necessary in order for calls to this function to be sound.",
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9179b445_723dc282",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 2064605
+      },
+      "writtenOn": "2023-11-07T07:15:40Z",
+      "side": 1,
+      "message": "Unsafe Rust review: soundness of functions should be independent of knowledge of their usage. Here, the requirements needed should be met by the `SAFETY` comment on the function above.",
+      "range": {
+        "startLine": 626,
+        "startChar": 12,
+        "endLine": 626,
+        "endChar": 46
+      },
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f03d44_53a603bd",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 2064605
+      },
+      "writtenOn": "2023-11-07T07:15:40Z",
+      "side": 1,
+      "message": "Unsafe Rust review: this function should include a documentation comment specifying what requirements are necessary in order for calls to this function to be sound.",
+      "revId": "aca30fd678643ad525f81fafb3e77c1a9b65b029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
