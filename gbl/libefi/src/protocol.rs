@@ -322,7 +322,7 @@ mod test {
     #[test]
     fn test_dont_close_protocol_without_device_handle() {
         run_test(|image, systab| {
-            let efi_entry = initialize(image, systab);
+            let efi_entry = initialize(image, systab).unwrap();
             {
                 Protocol::<BlockIoProtocol>::new(DeviceHandle(null_mut()), 2 as *mut _, &efi_entry);
             }
@@ -335,7 +335,7 @@ mod test {
     #[test]
     fn test_device_path_text_drop() {
         run_test(|image, systab| {
-            let efi_entry = initialize(image, systab);
+            let efi_entry = initialize(image, systab).unwrap();
             let mut data: [u16; 4] = [1, 2, 3, 0];
             {
                 let path = DevicePathText::new(data.as_mut_ptr(), &efi_entry);
@@ -353,7 +353,7 @@ mod test {
     #[test]
     fn test_device_path_text_null() {
         run_test(|image, systab| {
-            let efi_entry = initialize(image, systab);
+            let efi_entry = initialize(image, systab).unwrap();
             {
                 assert_eq!(DevicePathText::new(null_mut(), &efi_entry).text(), None);
             }
