@@ -350,6 +350,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ff650e8_feae2da7",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-08T20:29:30Z",
+      "side": 1,
+      "message": "@qwandor@google.com\nDo you have ideas on how they ought to do this? My next idea on how to avoid the UB starts to get a little icky (dynamically track the borrowing of slices in static buffers). I\u0027m guessing you\u0027ve had to solve something like this before.",
+      "parentUuid": "fdfdeb9c_27d33603",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59b0e0fe_64c63e11",
         "filename": "gbl/libgbl/src/lib.rs",
         "patchSetId": 38
@@ -448,6 +466,24 @@
       "side": 1,
       "message": "Sorry, don\u0027t understand what you mean, could you explain?",
       "parentUuid": "9b50bf64_56abc55f",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ae0070_48876e54",
+        "filename": "gbl/libgbl/tests/nostd.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-08T20:29:30Z",
+      "side": 1,
+      "message": "This was me going through all of your unsafe blocks and checking them one by one. There was an unsafe block, so I read the comment and validated it. This means \"everything is fine\"",
+      "parentUuid": "39beccf2_38823e48",
       "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
