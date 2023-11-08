@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674020f7_deaa9332",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "It would be helpful to link to the documentation you\u0027re using for each arch implementation.",
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b71455c5_dde6eed6",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "nit: `# Safety` documentation (we might want to enable the [linter](https://rust-lang.github.io/rust-clippy/master/#/missing_safety_doc) for this at some point, it\u0027ll be easier if we try to adhere to it now as well)",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60178187_35ddbd73",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "Should we also try to handle any of the other requirements at https://www.kernel.org/doc/html/v5.11/arm64/booting.html (assuming that\u0027s the correct documentation)?\n\nSome things may not be relevant, but maybe worth doing at least simple things like setting x1/x2/x3 to 0?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 9
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b33718_99dbaf64",
+        "filename": "gbl/libboot/src/riscv64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "Same re: documentation link",
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "582afa02_435e5ac8",
+        "filename": "gbl/libboot/src/riscv64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 19,
+        "startChar": 45,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04daeab7_a9785a1c",
+        "filename": "gbl/libboot/src/riscv64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "Why do we transmute to a function pointer here but use assembly to jump in the other archs?",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 72
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464ca442_a9553acc",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "It looks to me like the documentation you link \"suggests\" this layout, but there\u0027s no guarantee the particular device is actually using it.\n\nCould we maybe expose some API surface so that users can provide these memory regions explicitly, and we could optionally provide this suggested map as a pre-defined map if it would be useful? e.g.\n\n```\npub struct MemoryMap {\n  real_mode_kernel: \u0026mut [u8],\n  real_mode_stack: \u0026mut [u8],\n  commandline: \u0026mut [u8],\n  ...etc...\n};\n\nimpl MemoryMap {\n  unsafe fn suggested_map() -\u003e Self {\n    Self {\n      real_mode_kernel: slice::from_raw_parts_mut(0x9_0000 as *mut u8, 0x8000),\n      ...etc...\n    };\n  };\n};\n```\n\nFor example on EFI I imagine we may want to inspect the memory map after locking it in with `ExitBootServices()` and then locate appropriate available locations based on that to make absolutely sure we aren\u0027t clobbering anyone else\u0027s memory.",
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c56311e_b8c4a0d7",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 74,
+        "startChar": 41,
+        "endLine": 74,
+        "endChar": 48
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6fde058_364b0687",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 83,
+        "startChar": 38,
+        "endLine": 83,
+        "endChar": 47
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3018a21_8a3399ca",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be used at all, is it just an optional check for user convenience? Would it be useful to call this automatically in the `from_bytes_*()` functions to make sure the buffer was valid?",
+      "range": {
+        "startLine": 148,
+        "startChar": 11,
+        "endLine": 148,
+        "endChar": 16
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac3ea607_e4b239ea",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "nit: not sure if it matters but normally Rustdoc is `Safety` while in-code documentation of unsafe blocks is `SAFETY`",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 12
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba406e81_891ad3fc",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 221,
+        "startChar": 71,
+        "endLine": 221,
+        "endChar": 78
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d50e01_f55e8df1",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "Does this come from https://www.kernel.org/doc/html/v5.11/x86/boot.html#bit-boot-protocol, and if so this means the bootloader must be executing in 32-bit mode right?\n\nIIRC we always are since our toolchains only support 32-bit UEFI, but if that\u0027s the case it should be documented somewhere.",
+      "range": {
+        "startLine": 262,
+        "startChar": 70,
+        "endLine": 262,
+        "endChar": 73
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8970fd4_efa24d16",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-08T21:28:31Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 263,
+        "startChar": 43,
+        "endLine": 263,
+        "endChar": 51
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
