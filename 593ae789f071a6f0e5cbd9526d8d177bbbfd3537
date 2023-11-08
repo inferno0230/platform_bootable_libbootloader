@@ -246,6 +246,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "801b5057_bd2ee38c",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-08T05:16:05Z",
+      "side": 1,
+      "message": "We started with using `\u0026[u8]` but it looked like a pain to create from Address + size. Which is expected usecase.\nSo `Buffer` is more for convenience. I run into few unstable features/usages for `from_raw_parts_mut` and setting constants. (see in other comment)",
+      "parentUuid": "b5a2c4ce_2cb55f29",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d80744c3_a452a4ac",
         "filename": "gbl/libgbl/src/lib.rs",
         "patchSetId": 38
@@ -308,6 +326,24 @@
       "writtenOn": "2023-11-07T19:02:13Z",
       "side": 1,
       "message": "Note that `from_raw_parts_mut` is `const`, so you can still construct all these static buffers, without the helper type, e.g.\n```\nconst unsafe fn static_buffer(address: usize, size: usize) -\u003e \u0026\u0027static mut [u8] {\n  core::slice::from_raw_parts_mut(address as *mut u8, size as *mut u8)\n}\nconst KERNEL_IMAGE \u003d static_buffer(0x8020_000, 0x0100_0000);\n//...\n```",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfdeb9c_27d33603",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-08T05:16:05Z",
+      "side": 1,
+      "message": "There are 2 issues with this approach:\n1.\n```\nerror[E0658]: mutable references are not allowed in constant functions                                                                            \n   --\u003e bootable/libbootloader/gbl/libgbl/src/lib.rs:183:63                                                                                        \n    |                                                                                                                                             \n183 | const unsafe fn static_buffer(address: usize, size: usize) -\u003e \u0026\u0027static mut [u8] {                                                           \n    |                                                               ^^^^^^^^^^^^^^^^^                                                             \n    |                                                                                                                                             \n    \u003d note: see issue #57349 \u003chttps://github.com/rust-lang/rust/issues/57349\u003e for more information                                                \n    \u003d help: add `#![feature(const_mut_refs)]` to the crate attributes to enable                       \n```\n2.\n```\nerror: `core::slice::from_raw_parts_mut` is not yet stable as a const fn                                                                          \n   --\u003e bootable/libbootloader/gbl/libgbl/src/lib.rs:184:5                                                                                         \n    |                                                                                                                                             \n184 |     core::slice::from_raw_parts_mut(address as *mut u8, size)                                                                               \n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                               \n    |                                                                                                                                             \n    \u003d help: add `#![feature(const_slice_from_raw_parts_mut)]` to the crate attributes to enable \n```",
+      "parentUuid": "fdc1e283_4007fd4d",
       "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -394,6 +430,24 @@
       "writtenOn": "2023-11-07T19:02:13Z",
       "side": 1,
       "message": "SAFETY: comment valid",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39beccf2_38823e48",
+        "filename": "gbl/libgbl/tests/nostd.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-08T05:16:05Z",
+      "side": 1,
+      "message": "Sorry, don\u0027t understand what you mean, could you explain?",
+      "parentUuid": "9b50bf64_56abc55f",
       "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
