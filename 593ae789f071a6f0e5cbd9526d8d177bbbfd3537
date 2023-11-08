@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8341aa_a037926b",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-08T00:46:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a115e851_9412e9d9",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 45
+      },
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23ae06a0_8f02b898",
@@ -132,6 +156,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a0f748_6eff2ac8",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-08T00:46:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d20e1b2e_f5fca466",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 1
+      },
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3165e4b4_d4f2cabf",
@@ -145,6 +193,30 @@
       "writtenOn": "2023-11-07T18:55:27Z",
       "side": 1,
       "message": "This is going to change, so hold off on implementing anything that uses boot slots.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 1
+      },
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe35d98_0c3347b8",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-08T00:46:52Z",
+      "side": 1,
+      "message": "Sure. Just added `Display` to print some messages.",
+      "parentUuid": "3165e4b4_d4f2cabf",
       "range": {
         "startLine": 161,
         "startChar": 0,
