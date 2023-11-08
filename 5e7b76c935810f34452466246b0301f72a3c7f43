@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3defe396_87bd05cc",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-11-08T18:49:46Z",
+      "side": 1,
+      "message": "Just ran into this with a some test fragments: why is the offset i64 instead of u64?",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 2
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
