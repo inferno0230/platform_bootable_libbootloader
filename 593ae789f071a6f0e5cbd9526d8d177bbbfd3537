@@ -368,6 +368,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a1b5f38_f70ba0bd",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-08T23:26:51Z",
+      "side": 1,
+      "message": "Do you think `lazy_static` (https://docs.rs/lazy_static/latest/lazy_static/) or `once_cell` (https://docs.rs/once_cell/latest/once_cell/) would work in this case?",
+      "parentUuid": "7ff650e8_feae2da7",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59b0e0fe_64c63e11",
         "filename": "gbl/libgbl/src/lib.rs",
         "patchSetId": 38

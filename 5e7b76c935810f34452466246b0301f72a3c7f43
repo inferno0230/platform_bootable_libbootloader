@@ -22,6 +22,30 @@
       },
       "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6db450f_99c56d8c",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-08T23:26:51Z",
+      "side": 1,
+      "message": "I just copied from AVB trait method:\n[external/avb/rust/src/ops.rs](https://cs.android.com/android/platform/superproject/+/master:external/avb/rust/src/ops.rs;drc\u003dcec85ed988fe8114caf4ee6b4d8fd8bb307b694d;l\u003d52)\n\nIt\u0027s also the same for C API:\n[external/avb/libavb/avb_ops.h](https://cs.android.com/android/platform/superproject/+/master:external/avb/libavb/avb_ops.h;drc\u003d36d41d922380ce2423b32c69e1ff6c00c3134e6e;l\u003d129)",
+      "parentUuid": "3defe396_87bd05cc",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 2
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
