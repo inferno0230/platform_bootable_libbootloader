@@ -313,6 +313,31 @@ impl<'a> Protocol<'a, LoadedImageProtocol> {
     }
 }
 
+/// RISCV_EFI_BOOT_PROTOCOL
+pub struct RiscvBootProtocol;
+
+impl ProtocolInfo for RiscvBootProtocol {
+    type InterfaceType = EfiRiscvBootProtocol;
+
+    const GUID: EfiGuid =
+        EfiGuid::new(0xccd15fec, 0x6f73, 0x4eec, [0x83, 0x95, 0x3e, 0x69, 0xe4, 0xb9, 0x40, 0xbf]);
+}
+
+impl<'a> Protocol<'a, RiscvBootProtocol> {
+    pub fn get_boot_hartid(&self) -> EfiResult<usize> {
+        let mut boot_hart_id: usize = 0;
+        // SAFETY: EFI protocol method call.
+        unsafe {
+            efi_call!(self.interface()?.get_boot_hartid, self.interface, &mut boot_hart_id)?;
+        }
+        Ok(boot_hart_id)
+    }
+
+    pub fn revision(&self) -> EfiResult<u64> {
+        Ok(self.interface()?.revision)
+    }
+}
+
 #[cfg(test)]
 mod test {
     use super::*;
