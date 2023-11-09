@@ -261,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "951eb34b_0639a24e",
+        "filename": "gbl/libboot/src/riscv64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-09T17:31:27Z",
+      "side": 1,
+      "message": "Gotcha thanks. We have to be careful about using u-boot as a reference due to licensing, so writing our own code is better anyway. Here in the comment I would maybe just say something like \"no official documentation exists yet but this is equivalent to a C function call taking the hart ID and FDT address as parameters\" to better explain what we\u0027re doing and not create any confusion about u-boot source.",
+      "parentUuid": "cdc43564_af3a1e64",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 72
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "464ca442_a9553acc",
         "filename": "gbl/libboot/src/x86.rs",
         "patchSetId": 2
@@ -290,6 +314,24 @@
       "side": 1,
       "message": "I added a new parameter `low_mem_addr` in `boot_linux_bzimage()` for user to specify the low memory address touched by the bootloader section. The API now automatically allocates cmdline section based on this and the size of cmdline. It works on Cuttlefish and we can revisit these settings if we run into new platforms that don\u0027t.\n\nI think the memory layouts is mandatory for x86 platforms. It needs to be either traditional layout or modern layout suggested for 2.02+. For booting android it pretty much has to be modern layout with bzimage because 1. Android is unlikely to be \u003c512k and 2. kernel command line from boot/vendor_boot headers can be as much as ~4k, which only works with 2.06+.\n\nEFI memory map will be populated into e820 memory map in the callback `mmap_cb`. IIUC, it\u0027s independent to boot layout and is for telling OS what memory can be used for dynamic allocation. I think what typically happens is that once booted, the kernel find another address from the map to relocates itself/ramdisk and then use the rest for dynamic allocation.",
       "parentUuid": "464ca442_a9553acc",
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60571d05_5b9e6626",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-09T17:31:27Z",
+      "side": 1,
+      "message": "Ack, thanks for the explanation.",
+      "parentUuid": "bfa7c88f_f8c90850",
       "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

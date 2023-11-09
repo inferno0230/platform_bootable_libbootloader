@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89842289_0f281d64",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-09T17:31:27Z",
+      "side": 1,
+      "message": "nit: `cmdline` for consistency?",
+      "range": {
+        "startLine": 197,
+        "startChar": 8,
+        "endLine": 197,
+        "endChar": 16
+      },
+      "revId": "21f24d5607bc389b04e45a8af5f91a213a83394c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
