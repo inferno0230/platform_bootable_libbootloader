@@ -16,6 +16,24 @@
       "message": "As it stands, someone could, while calling entirely safe functions (`Protocol::new(dh, ptr::dangling(), efi_entry).get_boot_hartid()`) trigger dereference of a dangling pointer.\n\nI think this funciton ought to be safe, but you need to:\n1. Make `Protocol::new` unsafe.\n2. Document in `Protocol::new`\u0027s safety doc that the pointer passed as `interface` must be valid and live at least as long as \u0027a or be NULL.\n3. Expand this safety doc to note that you\u0027re using the internal invariant on `self.interface`, established by new, that it\u0027s either valid or null, and note that neither self.interface nor \u0026mut boot_hart_id may be retained by get_boot_hartid - they\u0027re input parameter and output parameter only respectively. If you want to be pedantic you can also note that \u0026mut boot_hart_id is initialized and live over this duration.",
       "revId": "2bfc5a5703a6954c26580445bb23680d2543744d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e24f411f_fafc805d",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T22:27:50Z",
+      "side": 1,
+      "message": "Done. Fix as suggested and updated SAFETY comment for all efi calls in this file.",
+      "parentUuid": "75c1ce09_f8f2c07e",
+      "revId": "2bfc5a5703a6954c26580445bb23680d2543744d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
