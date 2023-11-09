@@ -16,7 +16,8 @@ use crate::defs::{EFI_MEMORY_TYPE_LOADER_DATA, EFI_STATUS_ALREADY_STARTED};
 use crate::{EfiEntry, EfiResult};
 
 use core::alloc::{GlobalAlloc, Layout};
-use core::ptr::null_mut;
+use core::ops::{Deref, DerefMut};
+use core::ptr::{null_mut, NonNull};
 
 /// Implement a global allocator using `EFI_BOOT_SERVICES.AllocatePool()/FreePool()`
 pub enum EfiAllocator {
@@ -112,4 +113,60 @@ unsafe impl GlobalAlloc for EfiAllocator {
             _ => {}
         }
     }
+}
+
+const EFI_ALLOC_ALIGNMENT: usize = 8;
+
+/// A type that represents uninitialized buffer allcoated by `allocate_uninit_buffer`
+pub struct UninitBuffer {
+    layout: Layout,
+    buffer: NonNull<u8>,
+}
+
+impl Drop for UninitBuffer {
+    fn drop(&mut self) {
+        // SAFETY:
+        // Explicit call to global allocator which just wraps ``EFI_BOOT_SERVICES.FreePool()`.
+        // An `UninitBuffer` can only be created by `allocate_uninit_buffer()`, which can only
+        // succeed after `internal_efi_entry()` is called.
+        // After `exit_efi_global_alloc()` is called, `dealloc()` is a no-op and memory is
+        // is considered leaked and under ownership of the next stage OS/OS loader, which is
+        // intended behavior.
+        unsafe { EFI_GLOBAL_ALLOCATOR.dealloc(self.buffer.as_ptr(), self.layout) }
+    }
+}
+
+impl Deref for UninitBuffer {
+    type Target = [u8];
+
+    fn deref(&self) -> &Self::Target {
+        // SAFETY:
+        // Data type is `u8`. It is guaranteed to be valid to read for
+        // `self.layout.size()` * size_of::<u8>()` as established by `allocate_uninit_buffer();`
+        unsafe { NonNull::slice_from_raw_parts(self.buffer, self.layout.size()).as_ref() }
+    }
+}
+
+impl DerefMut for UninitBuffer {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        // SAFETY:
+        // Data type is `u8`. It is guaranteed to be valid to read and write for
+        // `self.layout.size()` * size_of::<u8>()` as established by allocate_uninit_buffer();
+        unsafe { NonNull::slice_from_raw_parts(self.buffer, self.layout.size()).as_mut() }
+    }
+}
+
+/// Allocate uninitialized [u8] buffer.
+///
+/// The typical use case of this API is allocating kernel load buffer, where size is large and
+/// initialization is expensive but initial content doesn't matter.
+pub fn allocate_uninit_buffer(size: usize) -> Option<UninitBuffer> {
+    let layout = Layout::from_size_align(size, EFI_ALLOC_ALIGNMENT).ok()?;
+    // SAFETY:
+    // Explicit call to global allocator which just wraps ``EFI_BOOT_SERVICES.FreePool()`.
+    // `alloc()` internally checks whether an EfiEntry is registered, which can only be after
+    // `internal_efi_entry()` is called and before `exit_efi_global_alloc()`.
+    // On success, the pointer guarantees to point to a memory with the requested size.
+    let buffer = NonNull::new(unsafe { EFI_GLOBAL_ALLOCATOR.alloc(layout) })?;
+    Some(UninitBuffer { layout, buffer })
 }

@@ -63,6 +63,8 @@ use defs::*;
 
 #[cfg(not(test))]
 mod allocation;
+#[cfg(not(test))]
+pub use allocation::{allocate_uninit_buffer, UninitBuffer};
 
 mod protocol;
 // Protocol type and implementation to export.
