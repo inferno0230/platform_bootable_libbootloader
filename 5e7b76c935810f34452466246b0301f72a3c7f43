@@ -254,6 +254,30 @@
       },
       "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6925af6b_199d6178",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-11-09T19:21:23Z",
+      "side": 1,
+      "message": "Good to know, thanks for the background.",
+      "parentUuid": "924c09cb_7253e849",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 2
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
