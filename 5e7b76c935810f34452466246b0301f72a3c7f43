@@ -3,6 +3,190 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97b85d85_120ebf55",
+        "filename": "gbl/libgbl/src/boot_mode.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-09T18:58:24Z",
+      "side": 1,
+      "message": "nit: new files should use 2023 (same for other files in this CL)",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3609f47_a1d1cd2a",
+        "filename": "gbl/libgbl/src/boot_mode.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-09T18:58:24Z",
+      "side": 1,
+      "message": "nit: prefer linking TODOs to a bug rather than username (http://go/todo-style)",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6525b909_d3ecad73",
+        "filename": "gbl/libgbl/src/boot_reason.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-09T18:58:24Z",
+      "side": 1,
+      "message": "nit: line length.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85f0392_27921963",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-09T18:58:24Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 32,
+        "startChar": 73,
+        "endLine": 32,
+        "endChar": 82
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0099e8_dcb74f81",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-09T18:58:24Z",
+      "side": 1,
+      "message": "Does `new()` need to be part of the trait API surface? I\u0027m not sure it\u0027s possible for our code to actually call `new()` on a trait like this (since by definition we don\u0027t know the actual type to call `new()` on), and we might as well leave it up to the user what their constructor looks like.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 50
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6329f27_ef69cfdb",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-09T18:58:24Z",
+      "side": 1,
+      "message": "optional: `concat!` might make this a bit easier to work with so `rustfmt` can apply proper indentation etc.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 41
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650c0568_c944e0cf",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-09T18:58:24Z",
+      "side": 1,
+      "message": "nit: line length.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 107
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1de287f_13c08b2d",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-09T18:58:24Z",
+      "side": 1,
+      "message": "I don\u0027t think the descriptors contain image contents, just the partition names and hashes. The image contents instead come from the [`PartitionData`](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_slot_verify.h;l\u003d144;drc\u003dc0debbfd55f08a755b006550779c23e707d30b6d) struct which will (hopefully soon) have [`libavb_rs` wrappers](https://r.android.com/c/platform/external/avb/+/2816277/7/rust/src/verify.rs#74) that will expose slices directly so you don\u0027t have to do any unsafe code here. (same for other images types below)",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3defe396_87bd05cc",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 40
@@ -38,6 +222,30 @@
       "side": 1,
       "message": "I just copied from AVB trait method:\n[external/avb/rust/src/ops.rs](https://cs.android.com/android/platform/superproject/+/master:external/avb/rust/src/ops.rs;drc\u003dcec85ed988fe8114caf4ee6b4d8fd8bb307b694d;l\u003d52)\n\nIt\u0027s also the same for C API:\n[external/avb/libavb/avb_ops.h](https://cs.android.com/android/platform/superproject/+/master:external/avb/libavb/avb_ops.h;drc\u003d36d41d922380ce2423b32c69e1ff6c00c3134e6e;l\u003d129)",
       "parentUuid": "3defe396_87bd05cc",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 2
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "924c09cb_7253e849",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-09T18:58:24Z",
+      "side": 1,
+      "message": "The implementation must support negative offsets to mean \"read from the back\" (https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_ops.h;l\u003d112;drc\u003d36d41d922380ce2423b32c69e1ff6c00c3134e6e).\n\nIMO if we were designing libavb from scratch I would argue it should do these calculations internally using `get_size_of_partition()` so that the user doesn\u0027t have to deal with negative offset math, but for the Rust wrappers we opted to mirror the C functionality as much as possible so we kept existing behavior.",
+      "parentUuid": "a6db450f_99c56d8c",
       "range": {
         "startLine": 74,
         "startChar": 1,
