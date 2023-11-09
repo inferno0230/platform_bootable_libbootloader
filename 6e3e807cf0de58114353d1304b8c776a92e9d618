@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f019d9c6_76deedbf",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "674020f7_deaa9332",
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b71455c5_dde6eed6",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-11-08T21:28:31Z",
       "side": 1,
       "message": "nit: `# Safety` documentation (we might want to enable the [linter](https://rust-lang.github.io/rust-clippy/master/#/missing_safety_doc) for this at some point, it\u0027ll be easier if we try to adhere to it now as well)",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da92577_889d014d",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b71455c5_dde6eed6",
       "range": {
         "startLine": 48,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "847e673a_84b9ee56",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "Done. Set x1/2/3 to 0. Added comment that this may need to be revisited if things doesn\u0027t work on new platforms",
+      "parentUuid": "60178187_35ddbd73",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 9
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44b33718_99dbaf64",
@@ -81,6 +147,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cfb58dd_cfe56650",
+        "filename": "gbl/libboot/src/riscv64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "Done. I can\u0027t seem to find any official doc for boot protocol. I added a comment in the API stating that we are referring to u-boot implementation.",
+      "parentUuid": "44b33718_99dbaf64",
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "582afa02_435e5ac8",
@@ -94,6 +178,30 @@
       "writtenOn": "2023-11-08T21:28:31Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 19,
+        "startChar": 45,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c080112_f54c08af",
+        "filename": "gbl/libboot/src/riscv64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "582afa02_435e5ac8",
       "range": {
         "startLine": 19,
         "startChar": 45,
@@ -127,6 +235,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc43564_af3a1e64",
+        "filename": "gbl/libboot/src/riscv64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "Done. Switched to use inline assembly for consistency. Didn\u0027t get it to work due to register clobber.\n\nU-boot implementation uses cast function call. I think it\u0027s less error prone because compiler handles register allocation.",
+      "parentUuid": "04daeab7_a9785a1c",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 72
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "464ca442_a9553acc",
@@ -146,6 +278,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bfa7c88f_f8c90850",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "I added a new parameter `low_mem_addr` in `boot_linux_bzimage()` for user to specify the low memory address touched by the bootloader section. The API now automatically allocates cmdline section based on this and the size of cmdline. It works on Cuttlefish and we can revisit these settings if we run into new platforms that don\u0027t.\n\nI think the memory layouts is mandatory for x86 platforms. It needs to be either traditional layout or modern layout suggested for 2.02+. For booting android it pretty much has to be modern layout with bzimage because 1. Android is unlikely to be \u003c512k and 2. kernel command line from boot/vendor_boot headers can be as much as ~4k, which only works with 2.06+.\n\nEFI memory map will be populated into e820 memory map in the callback `mmap_cb`. IIUC, it\u0027s independent to boot layout and is for telling OS what memory can be used for dynamic allocation. I think what typically happens is that once booted, the kernel find another address from the map to relocates itself/ramdisk and then use the rest for dynamic allocation.",
+      "parentUuid": "464ca442_a9553acc",
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c56311e_b8c4a0d7",
         "filename": "gbl/libboot/src/x86.rs",
         "patchSetId": 2
@@ -157,6 +307,30 @@
       "writtenOn": "2023-11-08T21:28:31Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 74,
+        "startChar": 41,
+        "endLine": 74,
+        "endChar": 48
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f8e2e5_e403fa9c",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c56311e_b8c4a0d7",
       "range": {
         "startLine": 74,
         "startChar": 41,
@@ -190,6 +364,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c76a6934_f103f4c4",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6fde058_364b0687",
+      "range": {
+        "startLine": 83,
+        "startChar": 38,
+        "endLine": 83,
+        "endChar": 47
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3018a21_8a3399ca",
@@ -203,6 +401,30 @@
       "writtenOn": "2023-11-08T21:28:31Z",
       "side": 1,
       "message": "This doesn\u0027t seem to be used at all, is it just an optional check for user convenience? Would it be useful to call this automatically in the `from_bytes_*()` functions to make sure the buffer was valid?",
+      "range": {
+        "startLine": 148,
+        "startChar": 11,
+        "endLine": 148,
+        "endChar": 16
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718629ca_95f7e202",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "Done. Added as the first check in `boot_linux_bzimage`",
+      "parentUuid": "b3018a21_8a3399ca",
       "range": {
         "startLine": 148,
         "startChar": 11,
@@ -236,6 +458,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "412419ff_cf3ce11a",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac3ea607_e4b239ea",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 12
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba406e81_891ad3fc",
@@ -249,6 +495,30 @@
       "writtenOn": "2023-11-08T21:28:31Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 221,
+        "startChar": 71,
+        "endLine": 221,
+        "endChar": 78
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1234d3_d794cc6b",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba406e81_891ad3fc",
       "range": {
         "startLine": 221,
         "startChar": 71,
@@ -282,6 +552,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e43185f_a6e9de89",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "Done. I see that makes sense. Added different assembly for 32/64 bit platforms.",
+      "parentUuid": "59d50e01_f55e8df1",
+      "range": {
+        "startLine": 262,
+        "startChar": 70,
+        "endLine": 262,
+        "endChar": 73
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8970fd4_efa24d16",
@@ -295,6 +589,30 @@
       "writtenOn": "2023-11-08T21:28:31Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 263,
+        "startChar": 43,
+        "endLine": 263,
+        "endChar": 51
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a692f72b_28524d09",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T01:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8970fd4_efa24d16",
       "range": {
         "startLine": 263,
         "startChar": 43,
