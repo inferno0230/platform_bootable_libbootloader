@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd336b12_a03a94fb",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2023-11-09T17:42:17Z",
+      "side": 1,
+      "message": "Assuming this can never return, it should have return type `!`.",
+      "revId": "21f24d5607bc389b04e45a8af5f91a213a83394c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b0f9e8_4d68efec",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2023-11-09T17:42:17Z",
+      "side": 1,
+      "message": "Don\u0027t you at least need to flush caches, disable the MMU and cache, and mask interrupts?",
+      "revId": "21f24d5607bc389b04e45a8af5f91a213a83394c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f30b4720_69307c7b",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2023-11-09T17:42:17Z",
+      "side": 1,
+      "message": "You also need to be sure that LOAD_ADDR_HIGH..LOAD_ADDR_HIGH+data.len() has no aliases. At least you should check that `data.len()` is smaller than however much memory you\u0027ve reserved for it.",
+      "revId": "21f24d5607bc389b04e45a8af5f91a213a83394c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89842289_0f281d64",
         "filename": "gbl/libboot/src/x86.rs",
         "patchSetId": 6
