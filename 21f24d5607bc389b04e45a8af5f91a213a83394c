@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75951b3a_fe29f55a",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T20:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd336b12_a03a94fb",
+      "revId": "21f24d5607bc389b04e45a8af5f91a213a83394c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96b0f9e8_4d68efec",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-09T17:42:17Z",
       "side": 1,
       "message": "Don\u0027t you at least need to flush caches, disable the MMU and cache, and mask interrupts?",
+      "revId": "21f24d5607bc389b04e45a8af5f91a213a83394c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d231220_a81aefd0",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T20:17:28Z",
+      "side": 1,
+      "message": "Thanks for calling that out. I added a todo here and will start investigating this part and handle in follow up CLs.\n\nThis can unblock cuttlefish workflow for now, which somehow works (probably by luck).",
+      "parentUuid": "96b0f9e8_4d68efec",
       "revId": "21f24d5607bc389b04e45a8af5f91a213a83394c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08e9180_2daaa7c6",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T20:17:28Z",
+      "side": 1,
+      "message": "Done. I see. That makes sense. I moved this code into `boot_linux_bzimage` and added a safety requirement that caller/system owner must ensure the address has enough memory for relocating the kernel they pass.",
+      "parentUuid": "f30b4720_69307c7b",
+      "revId": "21f24d5607bc389b04e45a8af5f91a213a83394c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89842289_0f281d64",
@@ -65,6 +119,30 @@
       "writtenOn": "2023-11-09T17:31:27Z",
       "side": 1,
       "message": "nit: `cmdline` for consistency?",
+      "range": {
+        "startLine": 197,
+        "startChar": 8,
+        "endLine": 197,
+        "endChar": 16
+      },
+      "revId": "21f24d5607bc389b04e45a8af5f91a213a83394c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911bbca1_8d0c4697",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T20:17:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89842289_0f281d64",
       "range": {
         "startLine": 197,
         "startChar": 8,

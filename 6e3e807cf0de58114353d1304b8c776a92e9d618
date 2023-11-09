@@ -283,6 +283,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac8deb03_f005866d",
+        "filename": "gbl/libboot/src/riscv64.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-09T20:17:28Z",
+      "side": 1,
+      "message": "Done. The comment is updated.",
+      "parentUuid": "951eb34b_0639a24e",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 72
+      },
+      "revId": "6e3e807cf0de58114353d1304b8c776a92e9d618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "464ca442_a9553acc",
