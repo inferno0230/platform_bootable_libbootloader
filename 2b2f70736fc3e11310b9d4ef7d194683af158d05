@@ -236,6 +236,30 @@
       },
       "revId": "2b2f70736fc3e11310b9d4ef7d194683af158d05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6900882_fd521734",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 2064605
+      },
+      "writtenOn": "2023-11-10T22:59:45Z",
+      "side": 1,
+      "message": "To clarify, this isn\u0027t a Rust-specific problem-- similar usage in C++ also results in undefined behavior due to accesses to `undef`/`poison` values at the LLVM level.",
+      "parentUuid": "8daa6dfd_66c94b0c",
+      "range": {
+        "startLine": 159,
+        "startChar": 58,
+        "endLine": 159,
+        "endChar": 93
+      },
+      "revId": "2b2f70736fc3e11310b9d4ef7d194683af158d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
