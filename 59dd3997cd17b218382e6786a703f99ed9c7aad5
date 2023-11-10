@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f110f71e_edb80bf2",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-10T17:42:13Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 208,
+        "startChar": 42,
+        "endLine": 208,
+        "endChar": 102
+      },
+      "revId": "59dd3997cd17b218382e6786a703f99ed9c7aad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
