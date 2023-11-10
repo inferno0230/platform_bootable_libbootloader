@@ -140,6 +140,30 @@
       },
       "revId": "2b2f70736fc3e11310b9d4ef7d194683af158d05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9b5108_ee6742ce",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 2064605
+      },
+      "writtenOn": "2023-11-10T19:36:37Z",
+      "side": 1,
+      "message": "No, that isn\u0027t correct, unfortunately. LLVM doesn\u0027t permit reading from uninitialized or poison values of any type, even for u8 values.",
+      "parentUuid": "9967b5a0_5409d819",
+      "range": {
+        "startLine": 159,
+        "startChar": 58,
+        "endLine": 159,
+        "endChar": 93
+      },
+      "revId": "2b2f70736fc3e11310b9d4ef7d194683af158d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
