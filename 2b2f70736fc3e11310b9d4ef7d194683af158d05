@@ -260,6 +260,30 @@
       },
       "revId": "2b2f70736fc3e11310b9d4ef7d194683af158d05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3af1adfe_8dc67b9c",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-10T23:35:59Z",
+      "side": 1,
+      "message": "Thanks for the clarification. IIUC, I don\u0027t think the intended usage is problematic since we\u0027ll never read but only write the buffer. The main problem is I didn\u0027t know you can not use \u0026mut for initialization, which unfortunately is how a lot of the early reader API/trait are designed. Those will need to be reworked to take `\u0026mut [MaybeUninit\u003cu8\u003e]` instead first to have this optimization.",
+      "parentUuid": "c6900882_fd521734",
+      "range": {
+        "startLine": 159,
+        "startChar": 58,
+        "endLine": 159,
+        "endChar": 93
+      },
+      "revId": "2b2f70736fc3e11310b9d4ef7d194683af158d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
