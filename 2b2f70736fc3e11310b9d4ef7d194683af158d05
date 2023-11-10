@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9082d776_93529db2",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-10T19:26:53Z",
+      "side": 1,
+      "message": "Done. Switched to use `NonNull\u003cu8\u003e`",
+      "parentUuid": "bd594b27_c1099f2f",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 86
+      },
+      "revId": "2b2f70736fc3e11310b9d4ef7d194683af158d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3076245a_6879b100",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b07c8b46_33f80a3e",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-10T19:26:53Z",
+      "side": 1,
+      "message": "Done. Added additional safety comment. The global allocator will check whether and EfiEntry has been initialized internally to make sure pre-requisite are met.",
+      "parentUuid": "3076245a_6879b100",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 43
+      },
+      "revId": "2b2f70736fc3e11310b9d4ef7d194683af158d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc26eafb_d3fdebfc",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-10T18:46:16Z",
       "side": 1,
       "message": "Unsafe Rust review: it is unsound to create references to uninitialized memory.\n\nThis is documented in the requirements of `from_raw_parts_mut` here: https://doc.rust-lang.org/std/slice/fn.from_raw_parts_mut.html\n\n\u003e data must point to len consecutive properly initialized values of type T.\n\nConsider using a `std::ptr::NonNull` instead.",
+      "range": {
+        "startLine": 159,
+        "startChar": 58,
+        "endLine": 159,
+        "endChar": 93
+      },
+      "revId": "2b2f70736fc3e11310b9d4ef7d194683af158d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9967b5a0_5409d819",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-10T19:26:53Z",
+      "side": 1,
+      "message": "Switched to use NonNull. In Deref/DerefMut, it is converted to slice via `NonNull::slice_from_raw_parts`. Is it safe to reason that becuase in this case we restrict to only `u8` type, where any byte content can be considered valid initialized value for it?",
+      "parentUuid": "cc26eafb_d3fdebfc",
       "range": {
         "startLine": 159,
         "startChar": 58,
