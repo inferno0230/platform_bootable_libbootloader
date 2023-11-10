@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd594b27_c1099f2f",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 2064605
+      },
+      "writtenOn": "2023-11-10T18:46:16Z",
+      "side": 1,
+      "message": "Unsafe Rust review: there continues to be a mutable reference to `buffer` after the call to `dealloc` here has invalidated the underlying memory. This is unsound. Consider replacing `buffer` with a `std::ptr::NonNull` to avoid this issue.",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 86
+      },
+      "revId": "2b2f70736fc3e11310b9d4ef7d194683af158d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3076245a_6879b100",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 2064605
+      },
+      "writtenOn": "2023-11-10T18:46:16Z",
+      "side": 1,
+      "message": "Unsafe Rust review: how is it known that this is being invoked after init_efi_global_alloc but before exit_efi_global_alloc?",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 43
+      },
+      "revId": "2b2f70736fc3e11310b9d4ef7d194683af158d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc26eafb_d3fdebfc",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 2064605
+      },
+      "writtenOn": "2023-11-10T18:46:16Z",
+      "side": 1,
+      "message": "Unsafe Rust review: it is unsound to create references to uninitialized memory.\n\nThis is documented in the requirements of `from_raw_parts_mut` here: https://doc.rust-lang.org/std/slice/fn.from_raw_parts_mut.html\n\n\u003e data must point to len consecutive properly initialized values of type T.\n\nConsider using a `std::ptr::NonNull` instead.",
+      "range": {
+        "startLine": 159,
+        "startChar": 58,
+        "endLine": 159,
+        "endChar": 93
+      },
+      "revId": "2b2f70736fc3e11310b9d4ef7d194683af158d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
