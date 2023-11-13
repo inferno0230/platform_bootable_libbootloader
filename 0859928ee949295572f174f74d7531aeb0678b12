@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b19c793_c570a2f7",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-13T21:36:43Z",
+      "side": 1,
+      "message": "Done. Split into `android_load.rs`. But might need the code review vote again, cause it\u0027s a new file touched",
+      "parentUuid": "25de26e4_e0d3f6f9",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1ee00b9_a7a29705",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-13T20:11:42Z",
       "side": 1,
       "message": "nit: it looks like `load` is already a `\u0026mut [u8]`, can we just pass `load` directly here?",
+      "range": {
+        "startLine": 120,
+        "startChar": 32,
+        "endLine": 120,
+        "endChar": 45
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "412e4e33_cfafd260",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-13T21:36:43Z",
+      "side": 1,
+      "message": "Done. Changed to `load`",
+      "parentUuid": "f1ee00b9_a7a29705",
       "range": {
         "startLine": 120,
         "startChar": 32,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "463857e9_b67aa52b",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-13T21:36:43Z",
+      "side": 1,
+      "message": "Done. added `kernel_hdr_size` and `init_boot_hdr_size`",
+      "parentUuid": "a5b96b0f_dfb9ef8e",
+      "range": {
+        "startLine": 122,
+        "startChar": 45,
+        "endLine": 122,
+        "endChar": 61
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fd4e194_6f30197e",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-11-13T20:11:42Z",
       "side": 1,
       "message": "nit: if you\u0027re just matching a single case `if let` is a little bit cleaner (one less level of indentation):\n\n```\nif let VendorImageHeader::V4(ref hdr) \u003d vendor_boot_header {\n  ...\n}\n```",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 28
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7662b480_708c3da2",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-13T21:36:43Z",
+      "side": 1,
+      "message": "Done. Fixed as suggested.",
+      "parentUuid": "9fd4e194_6f30197e",
       "range": {
         "startLine": 153,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fbdf5e_25785480",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-13T21:36:43Z",
+      "side": 1,
+      "message": "Done. Switched to loop.",
+      "parentUuid": "d9d00de4_51a2d8ca",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 100
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dff6f38_0043b30f",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-11-13T20:11:42Z",
       "side": 1,
       "message": "optional: might be worth adding a quick comment here that for a proof-of-concept we just load as much as possible from disk, but in a real implementation we\u0027d probably want to do it page-by-page or something since this could potentially incur a lot of unnecessary disk access.",
+      "range": {
+        "startLine": 179,
+        "startChar": 16,
+        "endLine": 179,
+        "endChar": 61
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de75d1a6_049d5632",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-13T21:36:43Z",
+      "side": 1,
+      "message": "Done. Added comment.",
+      "parentUuid": "9dff6f38_0043b30f",
       "range": {
         "startLine": 179,
         "startChar": 16,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a825755_b80f647d",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-13T21:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33fec334_eb156d84",
+      "range": {
+        "startLine": 224,
+        "startChar": 7,
+        "endLine": 224,
+        "endChar": 19
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f13f210_eba4a556",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-11-13T20:11:42Z",
       "side": 1,
       "message": "Why does x64 have `unreachable!()` but not the other archs?",
+      "range": {
+        "startLine": 307,
+        "startChar": 8,
+        "endLine": 307,
+        "endChar": 23
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dabe269_e37d7250",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-13T21:36:43Z",
+      "side": 1,
+      "message": "The other two cases are trivial assembly and declared as non-return function i.e. `pub unsafe fn jump_linux(kernel: \u0026[u8], boot_hart_id: usize, fdt: \u0026[u8]) -\u003e !`. The x86 case needs to return error. Thus need to add this to tell compiler, it shouldn\u0027t return when success. Rust has an experimental feature `Result\u003c!, E\u003e` for this behavior. Once it\u0027s stable we can use that instead and don\u0027t need this line.",
+      "parentUuid": "3f13f210_eba4a556",
       "range": {
         "startLine": 307,
         "startChar": 8,
