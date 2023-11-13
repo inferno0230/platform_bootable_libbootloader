@@ -392,6 +392,30 @@
       },
       "revId": "0859928ee949295572f174f74d7531aeb0678b12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31604f5_22ad263e",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-13T22:37:40Z",
+      "side": 1,
+      "message": "Ah interesting thanks.",
+      "parentUuid": "8dabe269_e37d7250",
+      "range": {
+        "startLine": 307,
+        "startChar": 8,
+        "endLine": 307,
+        "endChar": 23
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
