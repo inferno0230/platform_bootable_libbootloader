@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0f56f4_8bb19e26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-13T20:11:42Z",
+      "side": 1,
+      "message": "Pretty cool!\n\n+Dmitrii FYI, Ram mentioned you might be looking into something similar to this (basic EFI proof-of-concept app that will boot Android w/o libavb), this might be helpful if so.",
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25de26e4_e0d3f6f9",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-13T20:11:42Z",
+      "side": 1,
+      "message": "optional: may be worth splitting this out into its own file, it seems modular and distinct enough from the rest of the `main()` functionality that there\u0027s not too much overlap. But since it\u0027s only temporary it\u0027s also OK to leave here if that\u0027s easier.",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ee00b9_a7a29705",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-13T20:11:42Z",
+      "side": 1,
+      "message": "nit: it looks like `load` is already a `\u0026mut [u8]`, can we just pass `load` directly here?",
+      "range": {
+        "startLine": 120,
+        "startChar": 32,
+        "endLine": 120,
+        "endChar": 45
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b96b0f_dfb9ef8e",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-13T20:11:42Z",
+      "side": 1,
+      "message": "optional: I would maybe assign a `kernel_hdr_size` variable above when we\u0027re parsing the header. Even if we just unconditionally assign `PAGE_SIZE`, it helps contain all the header logic in one place so we don\u0027t have to remember here why we\u0027re using this constant.",
+      "range": {
+        "startLine": 122,
+        "startChar": 45,
+        "endLine": 122,
+        "endChar": 61
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd4e194_6f30197e",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-13T20:11:42Z",
+      "side": 1,
+      "message": "nit: if you\u0027re just matching a single case `if let` is a little bit cleaner (one less level of indentation):\n\n```\nif let VendorImageHeader::V4(ref hdr) \u003d vendor_boot_header {\n  ...\n}\n```",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 28
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d00de4_51a2d8ca",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-13T20:11:42Z",
+      "side": 1,
+      "message": "optional: might be slightly cleaner to do a loop:\n\n```\nlet mut bootconfig_offset: usize \u003d vendor_hdr_size;\nfor image_size in [hdr._base.vendor_ramdisk_size,\n                   hdr._base.dtb_size,\n                   hdr.vendor_ramdisk_table_size] {\n  bootconfig_offset \u003d usize_add(bootconfig_offset,\n                                usize_roundup(image_size, hdr._base.page_size)?)?;\n}\n```",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 100
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dff6f38_0043b30f",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-13T20:11:42Z",
+      "side": 1,
+      "message": "optional: might be worth adding a quick comment here that for a proof-of-concept we just load as much as possible from disk, but in a real implementation we\u0027d probably want to do it page-by-page or something since this could potentially incur a lot of unnecessary disk access.",
+      "range": {
+        "startLine": 179,
+        "startChar": 16,
+        "endLine": 179,
+        "endChar": 61
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33fec334_eb156d84",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-13T20:11:42Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 224,
+        "startChar": 7,
+        "endLine": 224,
+        "endChar": 19
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f13f210_eba4a556",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-13T20:11:42Z",
+      "side": 1,
+      "message": "Why does x64 have `unreachable!()` but not the other archs?",
+      "range": {
+        "startLine": 307,
+        "startChar": 8,
+        "endLine": 307,
+        "endChar": 23
+      },
+      "revId": "0859928ee949295572f174f74d7531aeb0678b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
