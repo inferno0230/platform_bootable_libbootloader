@@ -59,5 +59,10 @@ rust_library(
     deps = [
         ":x86_bootparam_defs",
         "@zerocopy",
-    ],
+    ] + select({
+        "@gbl//toolchain:gbl_rust_uefi_aarch64": [
+            "@gbl//third_party/arm_trusted_firmware:cache_helper_staticlib",
+        ],
+        "//conditions:default": [],
+    }),
 )
