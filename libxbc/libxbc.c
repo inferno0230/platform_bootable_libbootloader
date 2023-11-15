@@ -116,3 +116,6 @@ int32_t addBootConfigTrailer(uint64_t bootconfig_start_addr,
 
     return BOOTCONFIG_TRAILER_SIZE;
 }
+
+
+TEST COMMIT - DOES NOT COMPILE
