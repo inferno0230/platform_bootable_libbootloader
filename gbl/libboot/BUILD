@@ -59,5 +59,10 @@ rust_library(
     deps = [
         ":x86_bootparam_defs",
         "@zerocopy",
-    ],
+    ] + select({
+        "@gbl//toolchain:gbl_rust_uefi_aarch64": [
+            "@gbl//third_party/fuchsia/zircon/kernel/lib/arch/arm64:cache_staticlib",
+        ],
+        "//conditions:default": [],
+    }),
 )
