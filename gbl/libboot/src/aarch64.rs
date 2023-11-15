@@ -46,6 +46,16 @@ pub fn current_el() -> ExceptionLevel {
     }
 }
 
+extern "C" {
+    /// Flushes data cache and disable data/instruction cache and MMU.
+    ///
+    /// The API comes from third party assembler library:
+    /// third_party/fuchsia/zircon/kernel/lib/arch/arm64
+    #[allow(non_camel_case_types)]
+    #[allow(non_snake_case)]
+    fn DisableLocalCachesAndMmu();
+}
+
 /// Boots a Linux kernel in mode EL2 or lower with the given FDT blob.
 ///
 /// # Safety
@@ -53,9 +63,7 @@ pub fn current_el() -> ExceptionLevel {
 /// Caller must ensure that `kernel` contains a valid Linux kernel.
 pub unsafe fn jump_linux_el2_or_lower(kernel: &[u8], fdt: &[u8]) -> ! {
     assert_ne!(current_el(), ExceptionLevel::EL3);
-    // TODO(b/305093905): Perform other initialization including disabling MMU, flushing cache and
-    // masking interrupt.
-
+    DisableLocalCachesAndMmu();
     asm!(
         "mov x1, 0",
         "mov x2, 0",
