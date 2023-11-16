@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35082811_92daa731",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-16T00:39:26Z",
+      "side": 1,
+      "message": "I think this looks good, but I want to double-check with Fuchsia licensing that they\u0027re OK re-licensing under Android. I felt comfortable doing it with our code we wrote but this stuff looks very complicated and I\u0027m not sure if there are other considerations.",
+      "revId": "a42292367d6a93a462f15eaa2885eed8cedb16bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
