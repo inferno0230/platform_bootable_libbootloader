@@ -16,6 +16,24 @@
       "message": "I think this looks good, but I want to double-check with Fuchsia licensing that they\u0027re OK re-licensing under Android. I felt comfortable doing it with our code we wrote but this stuff looks very complicated and I\u0027m not sure if there are other considerations.",
       "revId": "a42292367d6a93a462f15eaa2885eed8cedb16bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c5702f_85304516",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-17T00:44:14Z",
+      "side": 1,
+      "message": "I see. If we are not certain about this then let\u0027s not bother. If we ask, I suspect the most likely outcome is we are gonna be asked to keep the license and import formally from \"android/platform/external\" instead, which is probably the right thing but will be tons of issue for us.\n\nI found a similar implementation from https://android.googlesource.com/platform/external/arm-trusted-firmware/+/refs/heads/main/lib/aarch64/cache_helpers.S. I\u0027ll use that instead.",
+      "parentUuid": "35082811_92daa731",
+      "revId": "a42292367d6a93a462f15eaa2885eed8cedb16bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
