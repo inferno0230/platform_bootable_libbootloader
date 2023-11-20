@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "783d0575_d532d874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-11-20T19:29:02Z",
+      "side": 1,
+      "message": "This is the boot slot API, default implementation, and unit tests for default implementation.\n\nThere are some gaps and open questions, most of which should be covered by a `TODO` comment. To summarize, the gaps include:\n* Should the AbrData and AbrSlotData have a defined byte order, or is it reasonable to just use the host byte order?\n* How does the cursor write to the partition managed by a GblOps implementation?\n** The end-to-end lifecycle of `slots::fuchsia::SlotBlock`, including reading from disk and writing back to disk.\n* For the default implementation, most mutation API methods should be gated behind an AVB check to determine if the system is unlocked.\n\nThis is not merge ready by any means. It is very much a work in progress.",
+      "revId": "a0b7ed6caafb9876ff7fa469bb1a02a6f8285d5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
