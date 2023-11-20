@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "488c46fc_3345409e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2023-11-20T20:24:41Z",
+      "side": 1,
+      "message": "In case anyone with the bootloader team wants to know what\u0027s used for chkstk now, it\u0027s this:\nhttps://github.com/rust-lang/compiler-builtins/commit/9406c0dbd699d91c1967be7b81c6a370cfcd6064",
+      "revId": "b7cf1dd8f4bd09dbca52da35b568e6d307b41f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
