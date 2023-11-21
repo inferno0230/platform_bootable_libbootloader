@@ -34,6 +34,24 @@
       "parentUuid": "35082811_92daa731",
       "revId": "a42292367d6a93a462f15eaa2885eed8cedb16bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b464ee_9de5f506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-11-21T19:40:44Z",
+      "side": 1,
+      "message": "As discussed offline, moved the code out of `third_party` since it written by us.",
+      "parentUuid": "f7c5702f_85304516",
+      "revId": "a42292367d6a93a462f15eaa2885eed8cedb16bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
