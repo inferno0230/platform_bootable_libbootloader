@@ -1,0 +1,682 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29961125_dce266f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "Looks like a great start!",
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648d6def_9998efc9",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "nit: can these be alphabetical for readability or does order matter? (same for library dependencies below)",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5011a5c4_0b23f824",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "WDYT about making this code its own separate library? It seems like a nice self-contained bit of code and isolating it will help with readability and testability.\n\nIf that\u0027s infeasible, then maybe a separate set of modules, I think in Rust you can group sub-modules like:\n\n```\nsrc/\n  lib.rs\n  foo.rs\n  bar/\n    lib.rs\n    baz.rs\n```",
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119814a2_7327f873",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "nit: I\u0027ve been told that all documentation should be `///` Rustdoc (even internal to a module) because even if it\u0027s not published some IDEs can parse and make the docs available to devs which is useful.\n\nImplementation notes should still be `//`, but any API documentation should be `///`.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3298dc9e_e1f2565d",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "optional: we may want to implement `Default` ourselves to give the default number of attempts (7 in Fuchsia).\n\n(edit: nevermind I see we have a separate function below so the `Manager` can decide its own default value)",
+      "range": {
+        "startLine": 31,
+        "startChar": 44,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3bd199a_48496e5b",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "I think all these classes that derive `PartialEq` can derive `Eq` as well. IIUC the difference is just that `Eq` means `a \u003d\u003d a` for all objects of that type (not necessarily true for e.g. floats where NaN !\u003d NaN, but should be for our stuff here I think)",
+      "range": {
+        "startLine": 31,
+        "startChar": 33,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca69e51b_ce70698b",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "optional: it may be helpful for users if we provided `From\u003c\u0026ffi::CStr\u003e` (and possibly also `From\u003c\u0026str\u003e` as well as the reverse direction) which automatically can detect and ignore any leading underscore; this is because libavb deals with strings like `_a`, `_r`, etc and having a built-in utility to easily convert to and from a Suffix could be useful.\n\nThough I guess in that case maybe it would be `TryFrom` instead of `From` since a mal-formed string would result in failure. It may also be better to just punt on this until we know we need it.",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e642160_e3a5b395",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "nit: we don\u0027t mark the previous slot unbootable until the new slot is marked successful (otherwise we wouldn\u0027t be able to fall back if the new slot fails)",
+      "range": {
+        "startLine": 80,
+        "startChar": 23,
+        "endLine": 81,
+        "endChar": 74
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0580b5c3_817eb8f8",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "Just had a thought, if the `u8` conversions are meant to help serialization, it may be useful to implement [`serde`](https://serde.rs/) instead (or in addition) for all our types.\n\nIt is a third-party crate so adds another dependency, but I believe it\u0027s a pretty common one and does have nostd support.\n\nAlso fine to punt on this until we have a use case to be sure it will actually be useful.",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb69e00_da059fb1",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "nit: it might be a little more intuitive if we match the definition order (e.g. `Unknown` is 0, count up from there). It may not ever matter, but that way the in-memory enum value matches the `u8` representation, and the `Default` value is 0.",
+      "range": {
+        "startLine": 116,
+        "startChar": 45,
+        "endLine": 116,
+        "endChar": 48
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3efc2b47_12e7a8bf",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "optional: I\u0027m worried this text might get out-of-sync e.g. if we add more `UnbootableReason` enums but forget to add it here it could create confusion. If we leave it out I think it should be pretty self-explanatory for a reader to look at the `UnbootableReason` definition to find the possible cases.",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 59
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b9b7cd_3faa2b08",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "I think the default `Bootability` should `Retriable` with some default number of tries. If we e.g. encounter some bad A/B metadata and need to reset to the default it should be able to attempt both slots to try to find a good one.",
+      "range": {
+        "startLine": 141,
+        "startChar": 12,
+        "endLine": 141,
+        "endChar": 48
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b36958ca_a543a95a",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "super nit: function docs should use present tense rather than imperative (e.g. `Gets` not `Get`). https://developers.google.com/style/api-reference-comments#methods is a good general-purpose reference that I like to use.\n\n(Same for the rest of the functions.)",
+      "range": {
+        "startLine": 172,
+        "startChar": 11,
+        "endLine": 172,
+        "endChar": 14
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a16d93_0c12c76a",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "nit: since we never actually use this `Error` value, would it make more sense to return `Option\u003cSlot\u003e` here instead?",
+      "range": {
+        "startLine": 195,
+        "startChar": 59,
+        "endLine": 195,
+        "endChar": 78
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40e3bac_1d3ca7d2",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "nit: technically I think this could eventually wrap and `next()` would start returning the valid slots again. Maybe just to be precise we only increment this if `slot` is valid?",
+      "range": {
+        "startLine": 226,
+        "startChar": 12,
+        "endLine": 226,
+        "endChar": 28
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac0cc95_0b0f8292",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "nit: in API docs it\u0027s generally best to avoid describing the specific users of the API since it may change and the API docs are unlikely to stay in sync.",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 88
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ef8b88_15cab12d",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "Similar re: unused `Error`; this API sort of implies we do something useful with the `Error` case but we just ignore it since there\u0027s nothing we can do during `drop()`. It would probably be more useful to make this a no-fail function to force the implementer to decide what to do on failure (e.g. may choose to panic or store a flag somewhere to indicate failure)",
+      "range": {
+        "startLine": 314,
+        "startChar": 36,
+        "endLine": 314,
+        "endChar": 53
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c24d25_5a92058d",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "optional: if possible, this would probably make sense as a separate file as well for better modularity.",
+      "range": {
+        "startLine": 330,
+        "startChar": 4,
+        "endLine": 330,
+        "endChar": 15
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620d733f_2a596013",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "Minor version should probably bump to 3 since we\u0027re adding support for arbitrary one-shot slots, I think we\u0027re still backwards-compatible though so should be OK without bumping the major version",
+      "range": {
+        "startLine": 386,
+        "startChar": 38,
+        "endLine": 386,
+        "endChar": 39
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff294ed_a1c3a90d",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "Not sure if this was the original reason, but IIUC technically some architectures (such as RISC-V) allow you to change endianness via a control register. Would any reasonable implementation actually use different endianness for bootloaders and userspace? Hopefully not, that sounds like a nightmare.\n\nAnother reason could be for testing/debugging, it may sometimes be useful to write an exact A/B/R metadata state to disk to set up a specific state for tests, or dump A/B/R metadata from disk for analysis. Host tooling could probably work around endianness issues here, but it\u0027s somewhat easier if the devices all have the same data format.\n\nThat said, if it\u0027s difficult to work with endianness in Rust, it\u0027s probably not a hard requirement.",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 51
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2face5_8f3377d5",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "Minor version changes should be compatible so we don\u0027t need to check this. I think it\u0027s also backwards-compatible across major versions so we could allow loading as long as `abr_data.version_major \u003c\u003d ABR_VERSION_MAJOR`.",
+      "range": {
+        "startLine": 456,
+        "startChar": 20,
+        "endLine": 456,
+        "endChar": 66
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d3993c_f4d97f7a",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "optional: we might want to skip this check and just ignore `unbootable_reason` if the slot isn\u0027t actually unbootable. This would allow us to potentially extend this field in the future if we wanted to add reasons for other states in the same slot (e.g. successful reason, active reason) without breaking backwards-compatibility.",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 17
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d589e045_1824f250",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "optional: `match` statement maybe slightly more readable here?\n\n```\nlet bootability \u003d match abr_slot {\n  s if s.successful \u003d\u003e Bootability::Successful,\n  s if s.tries \u003e 0 \u003d\u003e Bootability::Retriable(s.tries.into()),\n  s \u003d\u003e Bootability::Unbootable(s.unbootable_reason.into())\n};\n```\n\nBut if the compiler doesn\u0027t like this or you think the if/else is cleaner it\u0027s totally fine as-is.",
+      "range": {
+        "startLine": 498,
+        "startChar": 34,
+        "endLine": 504,
+        "endChar": 18
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde5d088_c51f7e87",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "optional: it might be generally useful to provide a `Slot` function `is_bootable()` for use cases like this",
+      "range": {
+        "startLine": 513,
+        "startChar": 35,
+        "endLine": 513,
+        "endChar": 90
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e30b8fc_ffbb29d0",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like we actually care about which slot is active here, just that there is at least one bootable slot; could this just be `next()` instead?",
+      "range": {
+        "startLine": 514,
+        "startChar": 20,
+        "endLine": 514,
+        "endChar": 53
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf316ed_a6729612",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "This one won\u0027t be gated because we do need to mark slots unbootable even in the normal (locked) flow - when partition validation fails, when the other slot is marked successful in OTA, etc.",
+      "range": {
+        "startLine": 532,
+        "startChar": 16,
+        "endLine": 532,
+        "endChar": 60
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2672d693_d3d58162",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "optional: is there some easy way we could tuck the state behind a private API that would automatically flip to `Dirty` when we change it, e.g. maybe some `get_mut()` hiding the slot data so that any time we get a mutable reference it automatically flips?\n\nIf there\u0027s no clean and easy way to do this though manually triggering it is fine.",
+      "range": {
+        "startLine": 539,
+        "startChar": 16,
+        "endLine": 539,
+        "endChar": 55
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e6c36f_2aca2ba9",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "Same here, the updater has to flip the active slot even in locked state when it downloads a new OTA.\n\nI think the lock/unlock determination might have to be an upper-level decision as well similar to the boot flow stuff we were discussing on the doc, it seems like all of these APIs would feasibly be used in normal operation so need to work when locked.",
+      "range": {
+        "startLine": 563,
+        "startChar": 16,
+        "endLine": 563,
+        "endChar": 60
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a7f234_f37b6c3a",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "optional: instead of first finding the index and then comparing against it, could we just compare against `slot_suffix`? e.g.\n\n```\nfor slot in self.abr_data.slot_data.iter_mut() {\n  if slot.suffix \u003d\u003d slot_suffix {\n     ...\n  } else {\n     ...\n  }\n}\n```",
+      "range": {
+        "startLine": 565,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 81
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72613f77_e7eb9c77",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-22T00:55:48Z",
+      "side": 1,
+      "message": "optional: I think a standard if-else might be cleaner here than always re-assigning, e.g.:\n\n```\nif i \u003d\u003d idx {\n  *slot \u003d AbrSlotData {\n      ...\n  };\n} else {\n  slot.priority \u003d DEFAULT_PRIORITY - 1;\n}\n```",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 22
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
