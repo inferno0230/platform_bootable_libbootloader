@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "873ddf13_e2da4d61",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T23:38:12Z",
+      "side": 1,
+      "message": "BTW there is a tool to format Android.bp files:\nhttps://source.android.com/docs/setup/build#formatter\n`bpfmt -w .`\n\nWe also might consider switching to `cango_embargo` that generates `Android.bp` from Cargo files: go/android-rust-importing-crates#auto-generate-the-androidbp-file",
+      "parentUuid": "a6f894b2_f427b377",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5011a5c4_0b23f824",
         "filename": "gbl/libgbl/src/lib.rs",
         "patchSetId": 2
@@ -259,6 +283,29 @@
         "startChar": 9,
         "endLine": 66,
         "endChar": 19
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4509ccbb_993b7d30",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T23:38:12Z",
+      "side": 1,
+      "message": "I think android requires documentation for all public struct/enum and their elements.\nRunning `mm` would fail with errors if there is no documentation for them.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 16
       },
       "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
