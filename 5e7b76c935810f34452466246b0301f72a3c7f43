@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c87f864_ecc5b9a8",
+        "filename": "gbl/libgbl/src/boot_mode.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b85d85_120ebf55",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3609f47_a1d1cd2a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-09T18:58:24Z",
       "side": 1,
       "message": "nit: prefer linking TODOs to a bug rather than username (http://go/todo-style)",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b6ce2f_c6056e00",
+        "filename": "gbl/libgbl/src/boot_mode.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3609f47_a1d1cd2a",
       "range": {
         "startLine": 17,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "113dc1d5_02e6c5d8",
+        "filename": "gbl/libgbl/src/boot_reason.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6525b909_d3ecad73",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c85f0392_27921963",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-09T18:58:24Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 32,
+        "startChar": 73,
+        "endLine": 32,
+        "endChar": 82
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46d5661_ad09499b",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c85f0392_27921963",
       "range": {
         "startLine": 32,
         "startChar": 73,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75497473_fbaba67a",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "I think it is needed. When we use `Context` trait as requirement for Gbl generic.\nThis allows us create `new()` context without knowing what was the implementation.\n```\nimpl\u003c\u0027a, D, C\u003e Gbl\u003c\u0027a, D, C\u003e\nwhere\n    D: Digest,\n    C: Context\u003cD\u003e,\n{\n...\n  fn function(\u0026mut self) {\n    let ctx \u003d C::new(\u0026ring::digest::SHA256);\n    ctx.update(data);\n    ctx.finalize();\n  }\n}\n```",
+      "parentUuid": "bf0099e8_dcb74f81",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 50
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6329f27_ef69cfdb",
         "filename": "gbl/libgbl/src/digest.rs",
         "patchSetId": 40
@@ -129,6 +249,30 @@
       "writtenOn": "2023-11-09T18:58:24Z",
       "side": 1,
       "message": "optional: `concat!` might make this a bit easier to work with so `rustfmt` can apply proper indentation etc.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 41
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "276d4f03_a6a61e08",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6329f27_ef69cfdb",
       "range": {
         "startLine": 120,
         "startChar": 0,
@@ -152,6 +296,30 @@
       "writtenOn": "2023-11-09T18:58:24Z",
       "side": 1,
       "message": "nit: line length.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 107
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d8c5b7_ae1af907",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "650c0568_c944e0cf",
       "range": {
         "startLine": 21,
         "startChar": 0,

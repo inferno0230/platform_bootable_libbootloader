@@ -262,6 +262,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c9b282_c4670f33",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "Removed Buffer.\nUsing `\u0026[u8]` + `lazy_static!`",
+      "parentUuid": "801b5057_bd2ee38c",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d80744c3_a452a4ac",
@@ -296,6 +314,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "197def7f_e6fefa6c",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "`Buffer` was removed.",
+      "parentUuid": "b946e123_5bfe9eee",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "968e0ed8_5ca1e34a",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "Replaced `Buffer` with `lazy_static` and `\u0026[u8]`",
+      "parentUuid": "d80744c3_a452a4ac",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67c8f1f0_07519ac0",
@@ -309,6 +363,24 @@
       "writtenOn": "2023-11-07T19:02:13Z",
       "side": 1,
       "message": "I\u0027m advocating for getting rid of this *entirely*, but if you\u0027re implementing such a method in the future, consider instead implementing one of:\n* `AsRef`\n* `AsMut`\n* `Deref`\n* `DerefMut`\nOne of these traits likely encapsulates what you really mean, and they would avoid the UB situation I put in the previous comment (since both of the `-\u003e \u0026mut` methods take `\u0026mut` arguments, so I wouldn\u0027t be able to construct both x and y).",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994d459a_95db6276",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "67c8f1f0_07519ac0",
       "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -404,6 +476,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20a0f728_a8fdb7ec",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "I did version with `lazy_static`:\n```\nunsafe fn mutex_buffer(address: usize, size: usize) -\u003e Mutex\u003c\u0026\u0027static mut [u8]\u003e {\n  // SAFETY: user should make sure that multiple function user doesn\u0027t use overlaping ranges.\n  // And (addr, size) pair is safe to convert to slice.\n  Mutex::new(unsafe { core::slice::from_raw_parts_mut(address as *mut u8, size) })\n}\n  \nlazy_static! {\n  // SAFETY: `test_default_memory_regions()\u0027 tests that slices don\u0027t overlap\n  static ref BOOT_IMAGE: Mutex\u003c\u0026\u0027static mut[u8]\u003e \u003d unsafe { mutex_buffer(0x1000_0000, 0x1000_0000) };\n\n...\n}\n```\nThis should address UB mentioned. I\u0027m thinking to add dynamic tracking for overlapping. But this would be different CL.\n\nPTAL.",
+      "parentUuid": "02b200d3_d0804a4e",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59b0e0fe_64c63e11",
         "filename": "gbl/libgbl/src/lib.rs",
         "patchSetId": 38
@@ -415,6 +505,24 @@
       "writtenOn": "2023-11-07T19:02:13Z",
       "side": 1,
       "message": "Ideally all these get_ref calls would have their safety asserted at const construction, not here interleaved with real code.",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e433f65_b52944c4",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59b0e0fe_64c63e11",
       "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -432,6 +540,24 @@
       "writtenOn": "2023-11-07T19:02:13Z",
       "side": 1,
       "message": "This can be used to produce UB if you ever add any element to GblDefaultOps. If I do\n\n```\nlet x \u003d Gbl::default();\nlet y \u003d Gbl::default();\nx.load_verify_boot();\ny.load_verify_boot();\n```\nthen even though you never mutate anything inside DEFAULT_OPS, you have still constructed and used two mutable references to the same location.\n\nI\u0027ve provided one suggestion as how to avoid that at the declaration site of DEFAULT_OPS. If you don\u0027t like that one, other options include:\n1. Extend this SAFETY comment to explain that the important thing isn\u0027t the behavior of DEFAULT_OPS, but rather that it is a zero-sized-type\n2. Add a static assert on the size of default ops with a comment explaining why it\u0027s load bearing",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f77d957_721267b4",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-22T05:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "863d8ab2_ac097828",
       "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
