@@ -82,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09120c47_74f09682",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-24T06:25:22Z",
+      "side": 1,
+      "message": "Refactored to use Partition struct with slices.",
+      "parentUuid": "23ae06a0_8f02b898",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3890b08b_8f68df02",
@@ -95,6 +113,24 @@
       "writtenOn": "2023-11-07T19:02:13Z",
       "side": 1,
       "message": "As above - this is only legal if you can enforce an invariant on AvbDescriptor that you can\u0027t if the fields are pub.",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fb3be3_4348fa96",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-24T06:25:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3890b08b_8f68df02",
       "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -116,6 +152,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "244ec2cd_888c1e8e",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-24T06:25:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d3cf69_66d69ce2",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55a19758_f0341011",
@@ -129,6 +183,24 @@
       "writtenOn": "2023-11-07T19:02:13Z",
       "side": 1,
       "message": "Ditto",
+      "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f98587_b6347fad",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 38
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-24T06:25:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a19758_f0341011",
       "revId": "593ae789f071a6f0e5cbd9526d8d177bbbfd3537",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

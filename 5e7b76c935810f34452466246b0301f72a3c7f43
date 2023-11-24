@@ -353,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df55c369_d5083347",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-24T06:25:22Z",
+      "side": 1,
+      "message": "Refactored to use `AvbDescriptor` and `Partition` to retrieve images. Assume buffer is owned by `Partition` struct.",
+      "parentUuid": "e1de287f_13c08b2d",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3defe396_87bd05cc",
