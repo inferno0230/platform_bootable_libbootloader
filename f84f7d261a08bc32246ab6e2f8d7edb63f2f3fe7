@@ -157,6 +157,30 @@
       },
       "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28264efb_4bf14706",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 46
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-27T22:51:20Z",
+      "side": 1,
+      "message": "We also return `\u0026\u0027static mut`. This is to ensure it is singleton.",
+      "parentUuid": "2b53c4db_ee7a3355",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
