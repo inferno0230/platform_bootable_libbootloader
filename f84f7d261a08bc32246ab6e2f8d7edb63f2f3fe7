@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa58bebb_e2e6dc90",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 46
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-27T22:48:42Z",
+      "side": 1,
+      "message": "I thought there is some information about partitions that we need to find which partition is which.\nHappy to remove if you don\u0027t think it\u0027s required.",
+      "parentUuid": "4ab92a56_9d8c72c0",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 19
+      },
+      "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45d536c2_02ae2fd7",
         "filename": "gbl/libgbl/src/lib.rs",
         "patchSetId": 46
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16f9f4b6_e35c1ef1",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 46
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-27T22:48:42Z",
+      "side": 1,
+      "message": "Correct. This is just an example to check it is possible.\nI didn\u0027t find nice way to remove arbitrary item from slice, so I assume we\u0027ll need swap with first element and remove it after.",
+      "parentUuid": "45d536c2_02ae2fd7",
+      "range": {
+        "startLine": 99,
+        "startChar": 40,
+        "endLine": 99,
+        "endChar": 86
+      },
+      "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e08820c_eddae29e",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 46
@@ -77,6 +125,30 @@
       "writtenOn": "2023-11-27T19:10:29Z",
       "side": 1,
       "message": "Why do we return a static ref instead of just a new `Self {}` here?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b53c4db_ee7a3355",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 46
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-27T22:48:42Z",
+      "side": 1,
+      "message": "This is because `DefaultGblOps` is ZST, and we need to allocate 0 bytes. And allocator API doesn\u0027t support zero-size allocations.\nhttps://doc.rust-lang.org/nomicon/vec/vec-zsts.html#allocating-zero-sized-types",
+      "parentUuid": "5e08820c_eddae29e",
       "range": {
         "startLine": 124,
         "startChar": 0,
