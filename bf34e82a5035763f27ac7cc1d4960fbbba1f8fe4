@@ -426,6 +426,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c75e3d08_b63faecb",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-27T06:24:44Z",
+      "side": 1,
+      "message": "I think `Partition` shouldn\u0027t be aware of address in RAM. Maybe it is worth having composition of `Partition` and `RAM address`.\nI\u0027ve added this change in patch, PTAL if this makes sense.",
+      "parentUuid": "238d1acc_baddda3f",
+      "range": {
+        "startLine": 152,
+        "startChar": 12,
+        "endLine": 152,
+        "endChar": 77
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01b80274_15165e56",
         "filename": "gbl/libgbl/src/lib.rs",
         "patchSetId": 19
@@ -813,6 +837,30 @@
       "writtenOn": "2023-10-16T22:00:12Z",
       "side": 1,
       "message": "These probably all need to be passed in as arguments (and/or members of the `Partition` struct as mentioned above).",
+      "range": {
+        "startLine": 327,
+        "startChar": 53,
+        "endLine": 327,
+        "endChar": 71
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb3e64e_1093b479",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-11-27T06:24:44Z",
+      "side": 1,
+      "message": "Agree. This bit was already removed. Will track possible `Partition` change in previous commenent.",
+      "parentUuid": "1d830420_927cb492",
       "range": {
         "startLine": 327,
         "startChar": 53,
