@@ -448,6 +448,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b89860_c1d95ab9",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-27T19:10:29Z",
+      "side": 1,
+      "message": "LGTM thanks",
+      "parentUuid": "c75e3d08_b63faecb",
+      "range": {
+        "startLine": 152,
+        "startChar": 12,
+        "endLine": 152,
+        "endChar": 77
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01b80274_15165e56",
@@ -555,6 +579,30 @@
       "writtenOn": "2023-10-16T22:00:12Z",
       "side": 1,
       "message": "Where does this commandline live in memory? Does it modify the data in `boot_image_address`?",
+      "range": {
+        "startLine": 184,
+        "startChar": 42,
+        "endLine": 184,
+        "endChar": 73
+      },
+      "revId": "bf34e82a5035763f27ac7cc1d4960fbbba1f8fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83a08da_2ff84cb7",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-27T19:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9148137_3c014b70",
       "range": {
         "startLine": 184,
         "startChar": 42,

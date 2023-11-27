@@ -236,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a8ab3b_57efd379",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 40
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-27T19:10:29Z",
+      "side": 1,
+      "message": "Ah right that makes sense thanks, I forgot that we could call this using generics.",
+      "parentUuid": "75497473_fbaba67a",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 50
+      },
+      "revId": "5e7b76c935810f34452466246b0301f72a3c7f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6329f27_ef69cfdb",

@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611a0e71_4d6ce3a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-27T19:10:29Z",
+      "side": 1,
+      "message": "Seems like a solid starting point thanks!",
+      "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab92a56_9d8c72c0",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 46
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-27T19:10:29Z",
+      "side": 1,
+      "message": "What purpose will this parameter serve?",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 19
+      },
+      "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d536c2_02ae2fd7",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 46
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-27T19:10:29Z",
+      "side": 1,
+      "message": "Is the idea here that eventually this will search through the partition map for the correct entry rather than just popping off the first?",
+      "range": {
+        "startLine": 99,
+        "startChar": 40,
+        "endLine": 99,
+        "endChar": 86
+      },
+      "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e08820c_eddae29e",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 46
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-27T19:10:29Z",
+      "side": 1,
+      "message": "Why do we return a static ref instead of just a new `Self {}` here?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
