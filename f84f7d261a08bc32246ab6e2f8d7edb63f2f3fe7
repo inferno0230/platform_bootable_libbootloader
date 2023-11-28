@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9db6af_1e5dab81",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 46
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-28T21:46:12Z",
+      "side": 1,
+      "message": "We can leave it for now, I think we\u0027ll probably need to take the `avb::VerificationResult` object instead eventually but let\u0027s wait until we get libavb hooked up to make any more changes here.",
+      "parentUuid": "fa58bebb_e2e6dc90",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 19
+      },
+      "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45d536c2_02ae2fd7",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Correct. This is just an example to check it is possible.\nI didn\u0027t find nice way to remove arbitrary item from slice, so I assume we\u0027ll need swap with first element and remove it after.",
       "parentUuid": "45d536c2_02ae2fd7",
+      "range": {
+        "startLine": 99,
+        "startChar": 40,
+        "endLine": 99,
+        "endChar": 86
+      },
+      "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be15d129_52a0ecf3",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 46
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-28T21:46:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "16f9f4b6_e35c1ef1",
       "range": {
         "startLine": 99,
         "startChar": 40,
@@ -173,6 +221,30 @@
       "side": 1,
       "message": "We also return `\u0026\u0027static mut`. This is to ensure it is singleton.",
       "parentUuid": "2b53c4db_ee7a3355",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da1e4220_e4f65d50",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 46
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2023-11-28T21:46:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "28264efb_4bf14706",
       "range": {
         "startLine": 124,
         "startChar": 0,
