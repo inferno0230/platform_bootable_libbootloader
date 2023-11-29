@@ -253,6 +253,30 @@
       },
       "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b41d777_fc1b4766",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 46
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2023-11-29T12:21:57Z",
+      "side": 1,
+      "message": "Maybe it would be clearer just to have a static mut variable and return a reference to that? You\u0027d still need an unsafe block, but it might be easier to understand.",
+      "parentUuid": "da1e4220_e4f65d50",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "f84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
