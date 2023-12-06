@@ -16,6 +16,24 @@
       "message": "Though I appreciate this change (it is more robust), it doesn\u0027t seem to actually do anything unless the WORKSPACE file actually provides a different rules_rust / rules_license 😊",
       "revId": "caaae39e6790dc07319f5027c5312cebcd840e0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aff69b9_b5996061",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1990655
+      },
+      "writtenOn": "2023-12-06T02:38:56Z",
+      "side": 1,
+      "message": "Right. This change clears the errors that would occur when aosp/2854393 is merged onto the branch.",
+      "parentUuid": "3d05f9cd_5852f0b6",
+      "revId": "caaae39e6790dc07319f5027c5312cebcd840e0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
