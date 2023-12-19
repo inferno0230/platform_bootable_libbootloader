@@ -129,11 +129,11 @@ pub fn load_android_simple<'a>(
     let mut bootconfig_builder = BootConfigBuilder::new(&mut load[ramdisk_load_curr..])?;
     // Add slot index
     bootconfig_builder.add("androidboot.slot_suffix=_a\n")?;
-    // By default, boot mode is recovery. The following needs to be added for normal boot.
-    // However, normal boot requires additional bootconfig generated during AVB, which is under
-    // development.
-    //
-    // bootconfig_builder.add("androidboot.force_normal_boot=1\n")?;
+
+    // Boot into Android
+    bootconfig_builder.add("androidboot.force_normal_boot=1\n")?;
+    // To ignore AVB failure
+    bootconfig_builder.add("androidboot.verifiedbootstate=orange\n")?;
 
     // V4 image has vendor bootconfig.
     if let VendorImageHeader::V4(ref hdr) = vendor_boot_header {
