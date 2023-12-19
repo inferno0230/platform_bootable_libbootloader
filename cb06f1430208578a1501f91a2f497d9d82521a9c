@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938bf5e7_57166119",
+        "filename": "gbl/efi/src/android_load.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2023-12-19T18:06:26Z",
+      "side": 1,
+      "message": "nit: Can update this comment.",
+      "range": {
+        "startLine": 37,
+        "startChar": 29,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "cb06f1430208578a1501f91a2f497d9d82521a9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
