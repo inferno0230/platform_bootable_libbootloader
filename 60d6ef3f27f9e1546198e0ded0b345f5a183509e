@@ -124,6 +124,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fce31e7_477c6305",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e146d3c7_129af725",
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "119814a2_7327f873",
@@ -161,6 +179,30 @@
       "side": 1,
       "message": "Will fix.",
       "parentUuid": "119814a2_7327f873",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ae1299_c6062719",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8806d13c_1c8571a6",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -231,6 +273,30 @@
       "side": 1,
       "message": "Will do. The derives became muscle memory after a while.",
       "parentUuid": "e3bd199a_48496e5b",
+      "range": {
+        "startLine": 31,
+        "startChar": 33,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c783d72_66ec83b5",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78a49dcc_b1de1844",
       "range": {
         "startLine": 31,
         "startChar": 33,
@@ -452,6 +518,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76618f1_f0bb2153",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e63167e7_b0637772",
+      "range": {
+        "startLine": 116,
+        "startChar": 45,
+        "endLine": 116,
+        "endChar": 48
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3efc2b47_12e7a8bf",
@@ -489,6 +579,30 @@
       "side": 1,
       "message": "Will yank the text.",
       "parentUuid": "3efc2b47_12e7a8bf",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 59
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e84f7b69_297d5729",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcd25eef_58f0039a",
       "range": {
         "startLine": 126,
         "startChar": 0,
@@ -546,6 +660,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac82f3c7_c9182a98",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a0520df_f14ed4ae",
+      "range": {
+        "startLine": 141,
+        "startChar": 12,
+        "endLine": 141,
+        "endChar": 48
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b36958ca_a543a95a",
@@ -583,6 +721,30 @@
       "side": 1,
       "message": "Will do.\n\nOutrageous language nerd nit: the imperative and indicative are **moods**, not tenses \u003d)",
       "parentUuid": "b36958ca_a543a95a",
+      "range": {
+        "startLine": 172,
+        "startChar": 11,
+        "endLine": 172,
+        "endChar": 14
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5510300e_e631d28f",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6786b5df_b4317e8f",
       "range": {
         "startLine": 172,
         "startChar": 11,
@@ -687,6 +849,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a786e609_5a52d422",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "688641f4_af3c0199",
+      "range": {
+        "startLine": 226,
+        "startChar": 12,
+        "endLine": 226,
+        "endChar": 28
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ac0cc95_0b0f8292",
@@ -724,6 +910,30 @@
       "side": 1,
       "message": "Will remove.",
       "parentUuid": "6ac0cc95_0b0f8292",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 88
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326a64d1_a5a3cbb9",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fbffc17_83dad4ab",
       "range": {
         "startLine": 270,
         "startChar": 0,
@@ -828,6 +1038,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e926c0_eeeddb3d",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ee1d4f7_a2f26113",
+      "range": {
+        "startLine": 330,
+        "startChar": 4,
+        "endLine": 330,
+        "endChar": 15
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "620d733f_2a596013",
@@ -865,6 +1099,30 @@
       "side": 1,
       "message": "You\u0027re right, will do.",
       "parentUuid": "620d733f_2a596013",
+      "range": {
+        "startLine": 386,
+        "startChar": 38,
+        "endLine": 386,
+        "endChar": 39
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0335bfe1_f8e1a375",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "016998e1_4932cc28",
       "range": {
         "startLine": 386,
         "startChar": 38,
@@ -935,6 +1193,30 @@
       "writtenOn": "2023-11-22T00:55:48Z",
       "side": 1,
       "message": "Minor version changes should be compatible so we don\u0027t need to check this. I think it\u0027s also backwards-compatible across major versions so we could allow loading as long as `abr_data.version_major \u003c\u003d ABR_VERSION_MAJOR`.",
+      "range": {
+        "startLine": 456,
+        "startChar": 20,
+        "endLine": 456,
+        "endChar": 66
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0671cfd6_0b90e57c",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd2face5_8f3377d5",
       "range": {
         "startLine": 456,
         "startChar": 20,
@@ -1062,6 +1344,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2caf4162_c705bf12",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83b98405_298ce993",
+      "range": {
+        "startLine": 513,
+        "startChar": 35,
+        "endLine": 513,
+        "endChar": 90
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e30b8fc_ffbb29d0",
@@ -1146,6 +1452,30 @@
       "side": 1,
       "message": "You\u0027re right, will change.",
       "parentUuid": "edf316ed_a6729612",
+      "range": {
+        "startLine": 532,
+        "startChar": 16,
+        "endLine": 532,
+        "endChar": 60
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea516597_c4dd45f5",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf518d24_361eb501",
       "range": {
         "startLine": 532,
         "startChar": 16,
@@ -1334,6 +1664,30 @@
       "side": 1,
       "message": "Agreed, this started as a two-element assignment and just ballooned a little. Regular assignment is better.",
       "parentUuid": "72613f77_e7eb9c77",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 22
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0aa27f_f5869059",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-26T16:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9368b58d_e1f62fdf",
       "range": {
         "startLine": 576,
         "startChar": 0,
