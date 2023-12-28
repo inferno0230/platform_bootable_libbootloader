@@ -377,6 +377,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77902d5b_19288219",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-28T17:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4509ccbb_993b7d30",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 16
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e642160_e3a5b395",
@@ -414,6 +438,30 @@
       "side": 1,
       "message": "Ali raised the same point; I\u0027m not sure where I formed the impression that this is how update works.",
       "parentUuid": "1e642160_e3a5b395",
+      "range": {
+        "startLine": 80,
+        "startChar": 23,
+        "endLine": 81,
+        "endChar": 74
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d3891f_6ea7ff96",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-28T17:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3add2fb_41416c3f",
       "range": {
         "startLine": 80,
         "startChar": 23,
@@ -981,6 +1029,30 @@
       "side": 1,
       "message": "With this method, I wanted to both provide a handle for the cursor and a manual save method for other users. I definitely prefer making the implementation handle failures because it means we don\u0027t code policy in the cursor (e.g. drop errors or panic or something else). Will change it and add a comment that any failures are the implementor\u0027s responsibility to handle.",
       "parentUuid": "d6ef8b88_15cab12d",
+      "range": {
+        "startLine": 314,
+        "startChar": 36,
+        "endLine": 314,
+        "endChar": 53
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd4dc61_a078d97e",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-28T17:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d6a8754_f012c538",
       "range": {
         "startLine": 314,
         "startChar": 36,
