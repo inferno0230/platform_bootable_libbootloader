@@ -1180,6 +1180,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "007d3c85_b4e7328b",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-28T00:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2286464e_b2ea9616",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 51
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd2face5_8f3377d5",
@@ -1250,6 +1274,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ea52be_433ea7c3",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-28T00:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4d3993c_f4d97f7a",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 17
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d589e045_1824f250",
@@ -1287,6 +1335,30 @@
       "side": 1,
       "message": "I\u0027ll try something using `match`.",
       "parentUuid": "d589e045_1824f250",
+      "range": {
+        "startLine": 498,
+        "startChar": 34,
+        "endLine": 504,
+        "endChar": 18
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a36bed_1ff8e693",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-28T00:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de031e99_e001181f",
       "range": {
         "startLine": 498,
         "startChar": 34,
@@ -1523,6 +1595,30 @@
       "side": 1,
       "message": "That\u0027s quite clever, will try. I am definitely leery of having the manually tracked cache status.",
       "parentUuid": "2672d693_d3d58162",
+      "range": {
+        "startLine": 539,
+        "startChar": 16,
+        "endLine": 539,
+        "endChar": 55
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58130c64_f6b7c75c",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2023-12-28T00:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "329683fa_4043ea1e",
       "range": {
         "startLine": 539,
         "startChar": 16,
