@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23afceeb_151b0ddc",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-12-29T00:23:37Z",
+      "side": 1,
+      "message": "Might be worth using `bitflags`: https://docs.rs/bitflags/latest/bitflags/\nWe already have it in [libzbi](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/third_party/libzbi/src/lib.rs;drc\u003df84f7d261a08bc32246ab6e2f8d7edb63f2f3fe7;l\u003d987)\n\nAnd add implementation to work with IDX bits, since `bitflags` multibit has limitations.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "b900177369bd3ef4b68008fb0ab8d45e9579b745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb71edc6_e0781460",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2023-12-29T00:23:37Z",
+      "side": 1,
+      "message": "nit: can simplify to\n```\nconst ABR_MAGIC: \u0026[u8; 4] \u003d b\"\\0AB0\";\n```",
+      "revId": "b900177369bd3ef4b68008fb0ab8d45e9579b745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
