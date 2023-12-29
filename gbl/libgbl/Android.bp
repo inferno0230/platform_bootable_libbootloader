@@ -19,6 +19,7 @@ package {
 rust_defaults {
     name: "libgbl_defaults",
     srcs: ["src/lib.rs"],
+    features: ["sw_digest"],
 }
 
 // GBL Rust library.
@@ -69,7 +70,7 @@ rust_defaults {
         "liblazy_static",
         "libstatic_assertions",
     ],
-    features: ["alloc"],
+    features: ["alloc", "sw_digest"],
 }
 
 rust_test {

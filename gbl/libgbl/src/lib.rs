@@ -26,7 +26,6 @@
 #![allow(unused_variables, dead_code)]
 // TODO: b/312608163 - Adding ZBI library usage to check dependencies
 extern crate lazy_static;
-extern crate ring;
 extern crate spin;
 extern crate zbi;
 
@@ -42,7 +41,9 @@ pub mod ops;
 
 pub use boot_mode::BootMode;
 pub use boot_reason::KnownBootReason;
-pub use digest::{Context, Digest, SwContext, SwDigest};
+pub use digest::{Context, Digest};
+#[cfg(feature = "sw_digest")]
+pub use digest::{SwContext, SwDigest};
 pub use error::{Error, Result};
 pub use ops::{DefaultGblOps, GblOps};
 
@@ -498,6 +499,7 @@ where
     }
 }
 
+#[cfg(feature = "sw_digest")]
 impl<'a> Default for Gbl<'a, SwDigest, SwContext> {
     fn default() -> Self {
         Self { ops: DefaultGblOps::new(), image_verification: true }
