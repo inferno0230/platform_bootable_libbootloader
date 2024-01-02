@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d488dbc2_6567635b",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-02T22:21:39Z",
+      "side": 1,
+      "message": "Came up with something that works. I\u0027m not sure if moving the gross logic into the `TryFrom` implementations is a net positive or not, but I\u0027m leaning towards keeping the change. Let me know what you think.",
+      "parentUuid": "af0bc3a2_16b5fa0f",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "b900177369bd3ef4b68008fb0ab8d45e9579b745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb71edc6_e0781460",
