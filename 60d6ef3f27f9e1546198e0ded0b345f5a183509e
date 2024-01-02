@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "700ad721_4a8f57d7",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-02T19:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "873ddf13_e2da4d61",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5011a5c4_0b23f824",

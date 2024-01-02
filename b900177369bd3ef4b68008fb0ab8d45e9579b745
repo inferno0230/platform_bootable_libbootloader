@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af0bc3a2_16b5fa0f",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-02T19:21:01Z",
+      "side": 1,
+      "message": "That\u0027s exactly the kind of thing I was looking for, thanks!\nI\u0027m not entirely sure how to integrate it with the oneshot to regular slot logic. That may need to be removed entirely. The rest is just a one-hot encoding, which looks very straightforward with bitflags.",
+      "parentUuid": "23afceeb_151b0ddc",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "b900177369bd3ef4b68008fb0ab8d45e9579b745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb71edc6_e0781460",
         "filename": "gbl/libgbl/src/fuchsia.rs",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2023-12-29T00:23:37Z",
       "side": 1,
       "message": "nit: can simplify to\n```\nconst ABR_MAGIC: \u0026[u8; 4] \u003d b\"\\0AB0\";\n```",
+      "revId": "b900177369bd3ef4b68008fb0ab8d45e9579b745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0608853_7b1a5ed6",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-02T19:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb71edc6_e0781460",
       "revId": "b900177369bd3ef4b68008fb0ab8d45e9579b745",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
