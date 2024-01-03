@@ -16,6 +16,24 @@
       "message": "To clarify: is the primary intended use case for sw_digest unit tests, or a fallback in case there is no hardware implementation?",
       "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac241f9_ffe6c981",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-03T03:34:43Z",
+      "side": 1,
+      "message": "Primary use case is SW fallback/implementation.\nThe idea for `sw_feature` is to give ability not to depend on `ring` crate (SW implementation). If users have own implementation to use (presumably HW).",
+      "parentUuid": "a1aa4978_ab5ce714",
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
