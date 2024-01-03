@@ -18,7 +18,7 @@ u-boot-mainline branch.
 """
 
 load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe")
-load("@gbl//toolchain:gbl_workspace_util.bzl", "android_rust_prebuilts", "gbl_llvm_prebuilts")
+load("//bootable/libbootloader/gbl/toolchain:gbl_workspace_util.bzl", "android_rust_prebuilts", "gbl_llvm_prebuilts")
 load("@kernel_toolchain_info//:dict.bzl", "CLANG_VERSION")
 
 def define_gbl_workspace(name = None):
@@ -70,7 +70,7 @@ cc_library(
     android_rust_prebuilts(
         name = "rust_prebuilts",
         path = "prebuilts/rust/",
-        build_file = "@gbl//toolchain:BUILD.android_rust_prebuilts.bazel",
+        build_file = "//bootable/libbootloader/gbl/toolchain:BUILD.android_rust_prebuilts.bazel",
     )
 
     native.new_local_repository(

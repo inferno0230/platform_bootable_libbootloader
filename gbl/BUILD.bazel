@@ -1,0 +1,11 @@
+load("@bazel_tools//tools/python:toolchain.bzl", "py_runtime_pair")
+load("@kernel_toolchain_info//:dict.bzl", "CLANG_VERSION")
+load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
+load("//build/kernel/kleaf:kernel.bzl", "kernel_build")
+
+copy_to_dist_dir(
+    name = "gbl_efi_dist",
+    data = ["//bootable/libbootloader/gbl/efi:all_platforms"],
+    dist_dir = "out/u-boot/gbl_efi/",
+    flat = True,
+)
