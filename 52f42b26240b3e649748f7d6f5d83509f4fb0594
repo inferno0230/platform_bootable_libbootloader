@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35968d4a_10a33596",
+        "filename": "gbl/bazel.WORKSPACE",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-03T22:57:31Z",
+      "side": 1,
+      "message": "I think we still need the following `local_repository` rule so that `@gbl` can be correctly resolved. It\u0027s referenced a lot in the library BUILD files.\n```\nlocal_repository(\n    name \u003d \"gbl\",\n    path \u003d \"bootable/libbootloader/gbl\",\n)\n```",
+      "revId": "52f42b26240b3e649748f7d6f5d83509f4fb0594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
