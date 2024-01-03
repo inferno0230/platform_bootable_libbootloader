@@ -17,7 +17,7 @@ This file contains rules and logic for setting up GBL workspace dependencies in 
 u-boot-mainline branch.
 """
 
-load("@gbl//toolchain:gbl_workspace_util.bzl", "android_rust_prebuilts", "gbl_llvm_prebuilts")
+load("//bootable/libbootloader/gbl/toolchain:gbl_workspace_util.bzl", "android_rust_prebuilts", "gbl_llvm_prebuilts")
 load("@kernel_toolchain_info//:dict.bzl", "CLANG_VERSION")
 
 def define_gbl_workspace(name = None):
@@ -60,7 +60,7 @@ def define_gbl_workspace(name = None):
     android_rust_prebuilts(
         name = "rust_prebuilts",
         path = "prebuilts/rust/",
-        build_file = "@gbl//toolchain:BUILD.android_rust_prebuilts.bazel",
+        build_file = "//bootable/libbootloader/gbl/toolchain:BUILD.android_rust_prebuilts.bazel",
     )
 
     native.new_local_repository(
