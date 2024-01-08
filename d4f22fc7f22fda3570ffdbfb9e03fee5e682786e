@@ -22,6 +22,30 @@
       },
       "revId": "d4f22fc7f22fda3570ffdbfb9e03fee5e682786e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47469a76_fc6e0f2f",
+        "filename": "gbl/MODULE.bazel",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-01-08T17:23:24Z",
+      "side": 1,
+      "message": "Let\u0027s leave it in for now and migrate at a later date based on guidance from the kleaf team?",
+      "parentUuid": "8aef1e8a_f4eb4645",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 79
+      },
+      "revId": "d4f22fc7f22fda3570ffdbfb9e03fee5e682786e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
