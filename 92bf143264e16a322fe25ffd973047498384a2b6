@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fad412f7_ed6e508b",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-08T16:54:40Z",
+      "side": 1,
+      "message": "nit: do `features` append from defaults like dependencies do, so that we could get away with only specifying `alloc` here? Or does it clobber the default `features` instead?",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a7e624_1ccadc2b",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-08T16:54:40Z",
+      "side": 1,
+      "message": "Let\u0027s start some documentation of the supported features here to make it easier for future readers.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1aa4978_ab5ce714",
         "filename": "gbl/libgbl/src/digest.rs",
         "patchSetId": 1
@@ -50,6 +96,75 @@
       "side": 1,
       "message": "Gotcha, thanks.",
       "parentUuid": "6ac241f9_ffe6c981",
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306a7f84_e1c0bb3a",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-08T16:54:40Z",
+      "side": 1,
+      "message": "optional: would it help readability to group all the `sw_digest` support into a sub-module to reduce the number of `cfg` declarations and group similar code? e.g.\n\n```\n#[cfg(feature \u003d \"sw_digest\")]\nmod sw_digest {\n  ...\n}\n```\n\nJust an idea though, if it causes more problems than it solves it\u0027s fine to leave it as-is.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7edc44dd_0f43bc32",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-08T16:54:40Z",
+      "side": 1,
+      "message": "optional nit: do we need to carry around the `Algorithm` object here? It doesn\u0027t look like it\u0027s used anywhere except in `new()`, would it be easier to just drop it and if the user needs to track which algorithm they\u0027re using they can do it themselves?",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3c5b62_cc54e5ed",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-08T16:54:40Z",
+      "side": 1,
+      "message": "optional nit: since `Algorithm` is just a small enum now, would it make sense to also derive `Copy` to just get implicit copy support here?",
+      "range": {
+        "startLine": 86,
+        "startChar": 32,
+        "endLine": 86,
+        "endChar": 40
+      },
       "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
