@@ -14,6 +14,7 @@
 
 //! Error types used in libgbl.
 
+use avb::{DescriptorError, SlotVerifyError};
 use core::fmt::{Debug, Display, Formatter};
 
 /// Helper type GBL functions will return.
@@ -28,17 +29,65 @@ pub enum Error {
     MissingImage,
     /// Functionality is not implemented
     NotImplemented,
+    /// Internal error
+    Internal,
+    /// AvbOps were already borrowed. This would happen on second `load_and_verify_image()` call
+    /// unless `reuse()` is called before.
+    AvbOpsBusy,
+    /// Failed to get descriptor from AvbMeta
+    BadAvbDescriptor(DescriptorError),
+    /// Avb slot verification failed.
+    /// SlotVerifyError is used without verify data.
+    AvbSlotVerifyError(SlotVerifyError<'static>),
 }
 
 // Unfortunately thiserror is not available in `no_std` world.
 // Thus `Display` implementation is required.
 impl Display for Error {
     fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        let str = match self {
-            Error::Error => "Generic error",
-            Error::MissingImage => "Missing image required to boot system",
-            Error::NotImplemented => "Functionality is not implemented",
-        };
-        write!(f, "{str}")
+        match self {
+            Error::Error => write!(f, "Generic error"),
+            Error::MissingImage => write!(f, "Missing image required to boot system"),
+            Error::NotImplemented => write!(f, "Functionality is not implemented"),
+            Error::Internal => write!(f, "Internal error"),
+            Error::AvbOpsBusy => write!(f, "AvbOps were already borrowed"),
+            Error::BadAvbDescriptor(error) => {
+                write!(f, "Failed to get descriptor from AvbMeta: {:?}", error)
+            }
+            Error::AvbSlotVerifyError(error) => {
+                write!(f, "Avb slot verification failed: {}", error)
+            }
+        }
+    }
+}
+
+impl From<DescriptorError> for Error {
+    fn from(value: DescriptorError) -> Self {
+        Error::BadAvbDescriptor(value)
+    }
+}
+
+impl<'a> From<SlotVerifyError<'a>> for Error {
+    fn from(value: SlotVerifyError<'a>) -> Self {
+        Error::AvbSlotVerifyError(value.without_verify_data())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::*;
+    use avb::{DescriptorError, SlotVerifyError};
+
+    #[test]
+    fn test_error_output_formats() {
+        assert_eq!("Generic error", format!("{}", Error::Error));
+        assert_eq!(
+            "Avb slot verification failed: I/O error",
+            format!("{}", Error::AvbSlotVerifyError(SlotVerifyError::Io))
+        );
+        assert_eq!(
+            "Failed to get descriptor from AvbMeta: InvalidValue",
+            format!("{}", Error::BadAvbDescriptor(DescriptorError::InvalidValue))
+        );
     }
 }
