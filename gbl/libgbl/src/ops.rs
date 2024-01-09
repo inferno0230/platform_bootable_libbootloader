@@ -38,23 +38,29 @@ missing:
 - key management => atx extension in callback =>  atx_ops: ptr::null_mut(), // support optional ATX.
 */
 /// Trait that defines callbacks that can be provided to Gbl.
-pub trait GblOps<D: Digest, C: Context<D>>: Ops + Debug {
+pub trait GblOps: Ops + Debug {
+    type Digest: Digest;
+    type Context: Context;
+
     /// Create digest object to use for hash computations.
     ///
     /// Context interface allows to update value adding more data to process.
     /// # Arguments
     ///
     /// * algorithm - algorithm to use for hash computation.
-    fn new_digest(&self, algorithm: Algorithm) -> C {
+    fn new_digest(&self, algorithm: Algorithm) -> Self::Context {
         Context::new(algorithm)
     }
+
     /// Calculate digest of provided data with requested algorithm. Single use unlike [new_digest]
     /// flow.
-    fn digest(&self, algorithm: Algorithm, data: &[u8]) -> D {
+    // fn digest(&self, algorithm: Algorithm, data: &[u8]) -> Self::Digest {
+    fn digest(&self, algorithm: Algorithm, data: &[u8]) -> <Self::Context as Context>::Digest {
         let mut ctx = self.new_digest(algorithm);
         ctx.update(data);
         ctx.finish()
     }
+
     /// Callback for when fastboot mode is requested.
     // Nevertype could be used here when it is stable https://github.com/serde-rs/serde/issues/812
     fn do_fastboot(&self) -> Result<()> {
@@ -63,7 +69,10 @@ pub trait GblOps<D: Digest, C: Context<D>>: Ops + Debug {
 
     /// TODO: b/312607649 - placeholder interface for Gbl specific callbacks that uses alloc.
     #[cfg(feature = "alloc")]
-    fn gbl_alloc_extra_action(&mut self, s: &str) -> Result<()>;
+    fn gbl_alloc_extra_action(&mut self, s: &str) -> Result<()> {
+        let _c_string = CString::new(s);
+        Err(Error::Error)
+    }
 }
 
 /// Default [GblOps] implementation that returns errors and does nothing.
@@ -104,18 +113,6 @@ impl Ops for DefaultGblOps {
         public_key_metadata: Option<&[u8]>,
     ) -> AvbResult<PublicKeyForPartitionInfo> {
         Err(IoError::NotImplemented)
-    }
-}
-
-impl<D, C> GblOps<D, C> for DefaultGblOps
-where
-    D: Digest,
-    C: Context<D>,
-{
-    #[cfg(feature = "alloc")]
-    fn gbl_alloc_extra_action(&mut self, s: &str) -> Result<()> {
-        let _c_string = CString::new(s);
-        Err(Error::Error)
     }
 }
 
