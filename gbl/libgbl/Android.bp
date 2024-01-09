@@ -22,7 +22,6 @@ rust_defaults {
     rustlibs: [
         "libbitflags",
         "libstatic_assertions",
-        // "sw_digest",
     ],
 }
 
@@ -80,7 +79,7 @@ rust_defaults {
         "libstatic_assertions",
         "liblazy_static",
     ],
-    features: ["alloc"],
+    features: ["alloc", "sw_digest"],
 }
 
 rust_test {
@@ -90,13 +89,8 @@ rust_test {
 }
 
 rust_test_host {
-    name: "libgbl_slot_test",
-    srcs: ["src/fuchsia.rs"],
-    rustlibs: [
-        "libzbi",
-        "libcrc32fast",
-        "libzerocopy",
-    ],
+    name: "libgbl_host_test",
+    defaults: ["libgbl_test_defaults"],
 }
 
 // Test building with libgbl in a [no_std] environment.
