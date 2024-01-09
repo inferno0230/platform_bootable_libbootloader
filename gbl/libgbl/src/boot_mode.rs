@@ -148,7 +148,7 @@
 {"reboot,periodic,.*", 231},
 */
 
-#[derive(Debug, PartialEq, Clone)]
+#[derive(Debug, PartialEq, Copy, Clone)]
 /// Boot mode
 ///
 /// This is subset of compliant tems from map: system/core/bootstat/bootstat.cpp kBootReasonMap
