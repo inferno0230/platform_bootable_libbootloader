@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "927a6b19_39388900",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-09T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "406ddc8f_39c794cd",
+      "range": {
+        "startLine": 50,
+        "startChar": 32,
+        "endLine": 50,
+        "endChar": 96
+      },
+      "revId": "7fa0c9fdd6db317b7d1e0795bef1a720adeaeaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71ab018b_9ee4342f",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0844ae66_1e4bf0a5",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-09T22:59:28Z",
+      "side": 1,
+      "message": "Done. Removed",
+      "parentUuid": "71ab018b_9ee4342f",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "7fa0c9fdd6db317b7d1e0795bef1a720adeaeaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e639bd0d_90d1ca0e",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-01-09T17:29:17Z",
       "side": 1,
       "message": "optional: since it\u0027s usually far more efficient to read entire pages, it might be faster to just re-read the header from byte 0 so we don\u0027t have to do any partial page reads and buffer copying.",
+      "range": {
+        "startLine": 127,
+        "startChar": 12,
+        "endLine": 127,
+        "endChar": 41
+      },
+      "revId": "7fa0c9fdd6db317b7d1e0795bef1a720adeaeaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9bf5049_f82d12fa",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-09T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e639bd0d_90d1ca0e",
       "range": {
         "startLine": 127,
         "startChar": 12,
