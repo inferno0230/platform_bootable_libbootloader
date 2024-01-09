@@ -16,6 +16,98 @@
       "message": "Unsafe Rust LGTM.",
       "revId": "7fa0c9fdd6db317b7d1e0795bef1a720adeaeaf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406ddc8f_39c794cd",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T17:29:17Z",
+      "side": 1,
+      "message": "optional nit: I usually find it helps readability a bit to perform size math in the order items appear, so here (2 * header + length) rather than (length + 2 * header).",
+      "range": {
+        "startLine": 50,
+        "startChar": 32,
+        "endLine": 50,
+        "endChar": 96
+      },
+      "revId": "7fa0c9fdd6db317b7d1e0795bef1a720adeaeaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ab018b_9ee4342f",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T17:29:17Z",
+      "side": 1,
+      "message": "Does this need to be `mut`?",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "7fa0c9fdd6db317b7d1e0795bef1a720adeaeaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e639bd0d_90d1ca0e",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T17:29:17Z",
+      "side": 1,
+      "message": "optional: since it\u0027s usually far more efficient to read entire pages, it might be faster to just re-read the header from byte 0 so we don\u0027t have to do any partial page reads and buffer copying.",
+      "range": {
+        "startLine": 127,
+        "startChar": 12,
+        "endLine": 127,
+        "endChar": 41
+      },
+      "revId": "7fa0c9fdd6db317b7d1e0795bef1a720adeaeaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d133aa_b121da94",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T17:29:17Z",
+      "side": 1,
+      "message": "Where does this blob come from, do we derive it from the ZBI memory map (https://third-party-mirror.googlesource.com/u-boot/+/refs/heads/vim3/board/khadas/kvim3/zircon.c#49) or is it hardcoded elsewhere?",
+      "range": {
+        "startLine": 197,
+        "startChar": 11,
+        "endLine": 197,
+        "endChar": 41
+      },
+      "revId": "7fa0c9fdd6db317b7d1e0795bef1a720adeaeaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
