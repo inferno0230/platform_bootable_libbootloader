@@ -14,25 +14,32 @@
 
 //! Error types used in libgbl.
 
+use avb::{DescriptorError, SlotVerifyError};
 use core::fmt::{Debug, Display, Formatter};
 
 /// Helper type GBL functions will return.
-pub type Result<T> = core::result::Result<T, Error>;
+pub type Result<'a, T> = core::result::Result<T, Error<'a>>;
 
 #[derive(Debug, PartialEq)]
 /// Error values that can be returned by function in this library
-pub enum Error {
+pub enum Error<'a> {
     /// Generic error
     Error,
     /// Missing all images required to boot system
     MissingImage,
     /// Functionality is not implemented
     NotImplemented,
+    /// Internal error
+    Internal,
+    /// Failed to get descriptor from AvbMeta
+    BadAvbDescriptor(DescriptorError),
+    /// Avb slot verification failed
+    AvbSlotVerifyError(SlotVerifyError<'a>),
 }
 
 // Unfortunately thiserror is not available in `no_std` world.
 // Thus `Display` implementation is required.
-impl Display for Error {
+impl<'a> Display for Error<'a> {
     fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
         let str = match self {
             Error::Error => "Generic error",

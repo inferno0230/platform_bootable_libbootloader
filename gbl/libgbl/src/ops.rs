@@ -16,6 +16,7 @@
 //!
 #[cfg(feature = "alloc")]
 extern crate alloc;
+extern crate lazy_static;
 #[cfg(test)]
 extern crate static_assertions;
 
@@ -24,7 +25,9 @@ use crate::error::{Error, Result};
 #[cfg(feature = "alloc")]
 use alloc::ffi::CString;
 use avb::{IoError, Ops, PublicKeyForPartitionInfo};
-use core::{ffi::CStr, fmt::Debug, ptr::NonNull};
+use core::{ffi::CStr, fmt::Debug};
+use lazy_static::lazy_static;
+use spin::Mutex;
 
 /// TODO: b/312607649 - Placeholder. Use result type from `avb` when it is stable and public
 pub type AvbResult<T> = core::result::Result<T, IoError>;
@@ -38,7 +41,10 @@ missing:
 - key management => atx extension in callback =>  atx_ops: ptr::null_mut(), // support optional ATX.
 */
 /// Trait that defines callbacks that can be provided to Gbl.
-pub trait GblOps<D: Digest, C: Context<D>>: Ops + Debug {
+pub trait GblOps<D: Digest, C: Context<D>>: Debug {
+    /// Get AVB Ops implementation
+    fn avb_ops(&mut self) -> &mut dyn Ops;
+
     /// Create digest object to use for hash computations.
     ///
     /// Context interface allows to update value adding more data to process.
@@ -48,6 +54,7 @@ pub trait GblOps<D: Digest, C: Context<D>>: Ops + Debug {
     fn new_digest(&self, algorithm: Algorithm) -> C {
         Context::new(algorithm)
     }
+
     /// Calculate digest of provided data with requested algorithm. Single use unlike [new_digest]
     /// flow.
     fn digest(&self, algorithm: Algorithm, data: &[u8]) -> D {
@@ -55,6 +62,7 @@ pub trait GblOps<D: Digest, C: Context<D>>: Ops + Debug {
         ctx.update(data);
         ctx.finish()
     }
+
     /// Callback for when fastboot mode is requested.
     // Nevertype could be used here when it is stable https://github.com/serde-rs/serde/issues/812
     fn do_fastboot(&self) -> Result<()> {
@@ -68,8 +76,29 @@ pub trait GblOps<D: Digest, C: Context<D>>: Ops + Debug {
 
 /// Default [GblOps] implementation that returns errors and does nothing.
 #[derive(Debug)]
-pub struct DefaultGblOps {}
-impl Ops for DefaultGblOps {
+pub struct DefaultGblOps {
+    avb_ops: DefaultAvbOps,
+}
+
+impl<D, C> GblOps<D, C> for DefaultGblOps
+where
+    D: Digest,
+    C: Context<D>,
+{
+    fn avb_ops(&mut self) -> &mut dyn Ops {
+        &mut self.avb_ops
+    }
+
+    #[cfg(feature = "alloc")]
+    fn gbl_alloc_extra_action(&mut self, s: &str) -> Result<()> {
+        let _c_string = CString::new(s);
+        Err(Error::Error)
+    }
+}
+
+#[derive(Debug)]
+pub struct DefaultAvbOps {}
+impl Ops for DefaultAvbOps {
     fn validate_vbmeta_public_key(&mut self, _: &[u8], _: Option<&[u8]>) -> AvbResult<bool> {
         Err(IoError::NotImplemented)
     }
@@ -107,26 +136,7 @@ impl Ops for DefaultGblOps {
     }
 }
 
-impl<D, C> GblOps<D, C> for DefaultGblOps
-where
-    D: Digest,
-    C: Context<D>,
-{
-    #[cfg(feature = "alloc")]
-    fn gbl_alloc_extra_action(&mut self, s: &str) -> Result<()> {
-        let _c_string = CString::new(s);
-        Err(Error::Error)
-    }
-}
-
-#[cfg(test)]
-static_assertions::const_assert_eq!(core::mem::size_of::<DefaultGblOps>(), 0);
-impl DefaultGblOps {
-    /// Create new DefaultGblOps object
-    pub fn new() -> &'static mut Self {
-        let mut ptr: NonNull<Self> = NonNull::dangling();
-        // SAFETY: Self is a ZST, asserted above, and ptr is appropriately aligned and nonzero by
-        // NonNull::dangling()
-        unsafe { ptr.as_mut() }
-    }
+lazy_static! {
+    pub static ref DEFAULT_GBL_OPS: Mutex<DefaultGblOps> =
+        Mutex::new(DefaultGblOps { avb_ops: DefaultAvbOps {} });
 }
