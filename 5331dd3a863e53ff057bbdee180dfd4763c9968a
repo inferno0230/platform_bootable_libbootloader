@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c40333e2_828b5967",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "This was pure cargo cult to fix errors that I was running into. I\u0027ll try removing them and see if that causes failures.",
+      "parentUuid": "929693e6_317fc9bd",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "811a89c9_294c8938",
         "filename": "gbl/libgbl/src/fuchsia.rs",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-09T00:26:39Z",
       "side": 1,
       "message": "optional: personally, I prefer to `use` each item explicitly, even if it\u0027s a bit wordy, because I often want to search for a class definition. With `*` here, if I search the file for e.g. `BootTarget`, there\u0027s no indication of where it\u0027s defined.\n\nBut I don\u0027t think there\u0027s any official style guidance either way to this effect, so if you think `*` is better here we can keep it.\n\n(side note: should this just be `use` rather than `pub use`? Or are we intentionally re-exporting the `slots` API under this module namespace?)",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81179fd3_dd95f9e1",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "Other language style guides do recommend explicitly adding every import from a module, so I\u0027ll go with that for consistency and remove the `::*`.\nI was deliberately re-exporting the `slots` API in an effort simplify other `use` statements, but on second thought it blurs the lines of ownership too much. Will remove the `pub`.",
+      "parentUuid": "811a89c9_294c8938",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84fdf553_b88088a0",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "There is a `big_endian`, will change. My network background just wanted to wave the flag a little.",
+      "parentUuid": "5ad29122_4236c770",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 39
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5265555_013ac987",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-01-09T00:26:39Z",
       "side": 1,
       "message": "optional: for small data-only enums `Copy` and `Clone` may be useful as well",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b747aed6_d148a055",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5265555_013ac987",
       "range": {
         "startLine": 27,
         "startChar": 2,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d1bf1fe_dbbe7dfc",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "\u003e\u003e Apparently order can matter with `derive()`\n\nNot just confusing but alarming. Didn\u0027t we as an industry learn our lesson with order-dependent `#include`?",
+      "parentUuid": "78254a47_608524cc",
+      "range": {
+        "startLine": 65,
+        "startChar": 41,
+        "endLine": 65,
+        "endChar": 74
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "052b7a89_b3b603b5",
         "filename": "gbl/libgbl/src/fuchsia.rs",
         "patchSetId": 6
@@ -129,6 +249,30 @@
       "writtenOn": "2024-01-09T00:26:39Z",
       "side": 1,
       "message": "Some documentation might help here, but this is essentially just the serialized representation of `OneShot` for Fuchsia, right?\n\nAlternatively, would it be possible to either\n\n1. define functions to serialize/deserialize `OneShot` directly to avoid this intermediate representation, or\n\n2. define this as an enum rather than bitflags, since it only makes sense to have a single one-shot mode at a time\n\n?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 32
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469066bd_3f346391",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "The different semantics for recovery between Android and Fuchsia complicate the representation, both in `slots` and here. I agree, I\u0027m not particularly happy with the flags as they are. I\u0027ll put some more thought into that and see if I can come up with anything better.",
+      "parentUuid": "052b7a89_b3b603b5",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -254,6 +398,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f53ac6_ab9ee5fe",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "I was definitely getting a little carried away trying to make the Fuchsia implementation generic. The quick match is better. If other implementations want more slots they are welcome to do that themselves.",
+      "parentUuid": "6bdf19a1_f52296f1",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 10
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf3e4343_3bbfdbc9",
@@ -279,6 +447,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50a85ab0_b2d611e0",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "The `update_metadata` param was something I was deliberately trying to avoid.\nThe name is a little misleading, for exactly the reason you bring up. A more accurate name would be `decrement_tries`, or `mark_boot_attempt` as you suggest. I do think that making this operation explicit is better ergonomically specifically because it makes a clearer distinction between querying and actually attempting to boot a slot.\n\nI\u0027ve got an idea for making the `mark_boot_attempt` required *at least* once, and with a little tweaking I think it can be required *exactly* once. It\u0027s a little hard to describe in prose, so here\u0027s a quick and dirty implementation.\n\n```\npub struct BootToken(());\n\npub trait Manager {\n  ...\n  pub fn mark_boot_attempt(\u0026mut self, slot_suffix: Suffix) -\u003e Result\u003cBootToken, Error\u003e\n  ...\n}\n\n```\n\nAnd then change the signature of `kernel_jump` to add a `BootToken` parameter.\nWe can make the call be required *exactly* once if we do internal bookkeeping in the manager.\n\nI\u0027d want to double check that we can make `Manager` implementations able to construct `BootToken` objects without making them constructable by anyone else, but it may work. WDYT?",
+      "parentUuid": "cf3e4343_3bbfdbc9",
+      "range": {
+        "startLine": 294,
+        "startChar": 7,
+        "endLine": 294,
+        "endChar": 22
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15825ad4_b171116e",
         "filename": "gbl/libgbl/src/slots.rs",
         "patchSetId": 6
@@ -290,6 +482,30 @@
       "writtenOn": "2024-01-09T00:26:39Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "319aaeff_9d6488ee",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15825ad4_b171116e",
       "range": {
         "startLine": 72,
         "startChar": 8,
@@ -325,6 +541,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd0b5874_dcb8dc6d",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "Going with a more thorough rewrite:\n\nDescribes whether a slot has successfully booted and, if not,\nwhy it is not a valid boot target OR the number of attempts it has left.",
+      "parentUuid": "c6d9643e_1ab9916c",
+      "range": {
+        "startLine": 109,
+        "startChar": 23,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72725e8e_4c2b79cf",
         "filename": "gbl/libgbl/src/slots.rs",
         "patchSetId": 6
@@ -336,6 +576,30 @@
       "writtenOn": "2024-01-09T00:26:39Z",
       "side": 1,
       "message": "This feels a bit misleading - since `Slot` attributes are public, it seems natural for e.g. a test to want to create their own `Slot` and do something like:\n\n```\nlet slot \u003d get_slot(...);\nassert_eq!(slot,\n           Slot{\n               suffix: \u0027a\u0027,\n               priority: 8,\n               bootability: Bootability::Successful\n           }\n);\n```\n\nWhereas currently this implementation would actually always return equal as long as the suffix matches. I think we might want to check all the fields here if possible.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 5
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6016ed70_a06b2f8c",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "This was a deliberate choice due to the conversion between OneShot and OneShotFlags. If I\u0027m rewriting how the flags work I can remove this.",
+      "parentUuid": "72725e8e_4c2b79cf",
       "range": {
         "startLine": 156,
         "startChar": 0,
@@ -371,6 +635,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c72cacf_3dde78dc",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "To flip it around, `IllegalOperation` implies that the error is purely a function of the parameters. `PermissionDenied` indicates that there may be additional state, e.g. lock/unlock. What about `OperationProhibited`? That may bridge the semantic gap.",
+      "parentUuid": "dbfa12ed_f1f35aca",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 20
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da72ff33_946cf8cb",
         "filename": "gbl/libgbl/src/slots.rs",
         "patchSetId": 6
@@ -382,6 +670,24 @@
       "writtenOn": "2024-01-09T00:26:39Z",
       "side": 1,
       "message": "Do we need an API to mark a slot successful, or is that handled elsewhere?",
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ade419_f6b5b8d5",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "Isn\u0027t that handled post boot? We can\u0027t mark a slot successful until it has actually, successfully booted, and that is determined after the bootloader has jumped into the kernel.",
+      "parentUuid": "da72ff33_946cf8cb",
       "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -411,6 +717,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba9c146d_69bae9fb",
+        "filename": "gbl/libgbl/tests/slot_tests.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "The module semantics do not nest well with `Android.bp`. This was a hacky attempt keep the tests in a separate file. If you think it\u0027s okay to move the unit tests back into the same file as the implementation then I\u0027ll remove this.",
+      "parentUuid": "801644dc_6584a5b3",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "548f8212_e9883771",
         "filename": "gbl/libgbl/tests/slot_tests.rs",
         "patchSetId": 6
@@ -422,6 +752,30 @@
       "writtenOn": "2024-01-09T00:26:39Z",
       "side": 1,
       "message": "nit: for tests, it\u0027s often best to avoid non-trivial loops when possible even if it means a bit of repetition. For example here maybe something like:\n\n```\nassert_eq!(\n    sb.slots_iter().collect(),\n    vec![\n        Slot{\n            suffix: \u0027a\u0027,\n            priority: DEFAULT_PRIORITY.into(),\n            bootability: Bootability::Retriable(sb.get_max_retries())\n        },\n        Slot{\n            suffix: \u0027b\u0027,\n            priority: DEFAULT_PRIORITY.into(),\n            bootability: Bootability::Retriable(sb.get_max_retries())\n        }\n    ]\n);\n```\n\nThat way the reader doesn\u0027t have to do any mental logic, it\u0027s all spelled out explicitly.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e15b24_f3f1fda4",
+        "filename": "gbl/libgbl/tests/slot_tests.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "That\u0027s better, will change.",
+      "parentUuid": "548f8212_e9883771",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -457,6 +811,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c94e109_3ec07b8b",
+        "filename": "gbl/libgbl/tests/slot_tests.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "It should be easy enough. The `max_by_key` call returns the last max if there\u0027s more than one, so we can just reverse the iterator direction.",
+      "parentUuid": "60ba0237_2c0fa12e",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9f52b2b_8bd06772",
         "filename": "gbl/libgbl/tests/slot_tests.rs",
         "patchSetId": 6
@@ -468,6 +846,30 @@
       "writtenOn": "2024-01-09T00:26:39Z",
       "side": 1,
       "message": "optional: IMO a macro is slightly overkill here for what we\u0027re doing, a helper function or loop would be nearly as effective but much more readable:\n\n```\n#[test]\nfn test_unbootable_reason() {\n  for reason in [UnbootableReason::NoMoreTries,\n                 UnbootableReason::SystemUpdate,\n                 ...\n                ] {\n    // do the test\n  }\n}\n```\n\nit\u0027s true this does glob all the cases into a single `[test]` which isn\u0027t quite as useful if it does start failing, but for a simple case like this it\u0027s probably better to err on the side of readability (alternatively we could just test a single case, but if you think it\u0027s important to test all of them that\u0027s fine too).\n\nUp to you though, if you prefer the macro approach we can keep it.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 11
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61181494_714b39c2",
+        "filename": "gbl/libgbl/tests/slot_tests.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-09T21:08:00Z",
+      "side": 1,
+      "message": "From a purely cursory perspective, it seems like this sort of `macro_rules!` usage is more idiomatic than a table driven test. Having one test per reason is nice to have but not nice enough on its own. IMO, the macro isn\u0027t **that** bad, and it prevents control flow within the test itself. I\u0027m leaning towards keeping the macro and using this pattern to do additional table driven tests.\n\nI\u0027d like to keep testing all the unbootable reasons because it tests the serialization/deserialization of the reason with the underlying structure. That\u0027s spread out enough that I think it\u0027s important to test exhaustively.",
+      "parentUuid": "e9f52b2b_8bd06772",
       "range": {
         "startLine": 147,
         "startChar": 0,
