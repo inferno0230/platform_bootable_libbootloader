@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "987cc6e3_a95a3acf",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-09T05:28:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fad412f7_ed6e508b",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9a7e624_1ccadc2b",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-08T16:54:40Z",
       "side": 1,
       "message": "Let\u0027s start some documentation of the supported features here to make it easier for future readers.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77590fa9_986eb526",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-09T05:28:28Z",
+      "side": 1,
+      "message": "Added `alloc`, `sw_digest` feature description to `lib.rs`.\nAnd `sw_digest` to `sw_digest.rs`",
+      "parentUuid": "f9a7e624_1ccadc2b",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -125,6 +173,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a37b0ea_4b34de51",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-09T05:28:28Z",
+      "side": 1,
+      "message": "I moved `sw_digest` to separate file `sw_digest.rs`. But there are still 3 cases in `libs.rs`.",
+      "parentUuid": "306a7f84_e1c0bb3a",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7edc44dd_0f43bc32",
         "filename": "gbl/libgbl/src/digest.rs",
         "patchSetId": 1
@@ -148,6 +220,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9353801e_b46670eb",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-09T05:28:28Z",
+      "side": 1,
+      "message": "We do return it in `fn algorithm() -\u003e \u0026Algorithm`\nMight not be used, but this is what `ring` has for digest. I think it might be useful to know hash algorithm we are doing.",
+      "parentUuid": "7edc44dd_0f43bc32",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d3c5b62_cc54e5ed",
         "filename": "gbl/libgbl/src/digest.rs",
         "patchSetId": 1
@@ -159,6 +255,30 @@
       "writtenOn": "2024-01-08T16:54:40Z",
       "side": 1,
       "message": "optional nit: since `Algorithm` is just a small enum now, would it make sense to also derive `Copy` to just get implicit copy support here?",
+      "range": {
+        "startLine": 86,
+        "startChar": 32,
+        "endLine": 86,
+        "endChar": 40
+      },
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6819371f_3f0fa0ae",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-09T05:28:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d3c5b62_cc54e5ed",
       "range": {
         "startLine": 86,
         "startChar": 32,
