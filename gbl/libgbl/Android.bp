@@ -22,7 +22,6 @@ rust_defaults {
     rustlibs: [
         "libbitflags",
         "libstatic_assertions",
-        // "sw_digest",
     ],
 }
 
@@ -66,6 +65,18 @@ rust_library_rlib {
     prefer_rlib: true,
 }
 
+// Test binaries
+filegroup {
+    name: "test_images",
+    srcs: [
+	"testdata/fuchsia.vbmeta",
+	"testdata/fuchsia.zbi",
+	"testdata/test_image.img",
+	"testdata/test_vbmeta.img",
+	"testdata/testkey_rsa4096_pub.bin",
+    ],
+}
+
 // libgbl unit tests.
 rust_defaults {
     name: "libgbl_test_defaults",
@@ -73,6 +84,7 @@ rust_defaults {
     rustlibs: [
         "libzbi",
         "libavb_rs",
+        "libavb_test_rs_testops",
         "libitertools",
         "libring",
         "libhex",
@@ -80,7 +92,13 @@ rust_defaults {
         "libstatic_assertions",
         "liblazy_static",
     ],
-    features: ["alloc"],
+    features: [
+        "alloc",
+        "sw_digest",
+    ],
+    data: [
+        ":test_images",
+    ],
 }
 
 rust_test {
@@ -90,13 +108,8 @@ rust_test {
 }
 
 rust_test_host {
-    name: "libgbl_slot_test",
-    srcs: ["src/fuchsia.rs"],
-    rustlibs: [
-        "libzbi",
-        "libcrc32fast",
-        "libzerocopy",
-    ],
+    name: "libgbl_host_test",
+    defaults: ["libgbl_test_defaults"],
 }
 
 // Test building with libgbl in a [no_std] environment.
