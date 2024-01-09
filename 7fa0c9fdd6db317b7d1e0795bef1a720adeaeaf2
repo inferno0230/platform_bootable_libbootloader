@@ -108,6 +108,30 @@
       },
       "revId": "7fa0c9fdd6db317b7d1e0795bef1a720adeaeaf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a34b6d1_e662e082",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T17:40:49Z",
+      "side": 1,
+      "message": "Nevermind I remember now, we do inject those ZBI items at runtime into the FDT blob: https://third-party-mirror.googlesource.com/u-boot/+/refs/heads/vim3/common/cmd_bootefi.c#313. Thanks!",
+      "parentUuid": "b0d133aa_b121da94",
+      "range": {
+        "startLine": 197,
+        "startChar": 11,
+        "endLine": 197,
+        "endChar": 41
+      },
+      "revId": "7fa0c9fdd6db317b7d1e0795bef1a720adeaeaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
