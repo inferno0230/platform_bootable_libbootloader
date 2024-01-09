@@ -29,10 +29,13 @@
 // TODO: b/312610985 - return warning for unused partitions
 #![allow(unused_variables, dead_code)]
 // TODO: b/312608163 - Adding ZBI library usage to check dependencies
+extern crate avb;
+extern crate core;
 extern crate lazy_static;
 extern crate spin;
 extern crate zbi;
 
+use core::ffi::CStr;
 use core::fmt::{Debug, Display, Formatter};
 use lazy_static::lazy_static;
 use spin::Mutex;
@@ -50,6 +53,7 @@ pub mod slots;
 #[cfg(feature = "sw_digest")]
 pub mod sw_digest;
 
+pub use avb::Descriptor;
 pub use boot_mode::BootMode;
 pub use boot_reason::KnownBootReason;
 pub use digest::{Context, Digest};
@@ -64,10 +68,10 @@ pub struct Partition {}
 /// TODO: b/312607649 - placeholder type
 pub struct InfoStruct {}
 /// TODO: b/312607649 - placeholder type
-pub struct AvbDescriptor {}
-/// TODO: b/312607649 - placeholder type
 pub struct AvbVerificationFlags(u32); // AvbVBMetaImageFlags from
                                       // external/avb/libavb/avb_vbmeta_image.h
+/// Data structure holding verified slot data.
+pub struct VerifiedData<'a>(avb::SlotVerifyData<'a>);
 
 /// Structure representing partition and optional address it is required to be loaded.
 /// If no address is provided GBL will use default one.
@@ -104,8 +108,8 @@ pub struct Dtb<'a>(&'a mut [u8]);
 
 /// Create Boot Image from corresponding partition for `partitions_ram_map` and `avb_descriptors`
 /// lists
-pub fn get_boot_image<'a: 'b, 'b: 'c, 'c>(
-    avb_descriptors: &[AvbDescriptor],
+pub fn get_boot_image<'a: 'b, 'b: 'c, 'c, 'd>(
+    avb_descriptors: &mut VerifiedData<'d>,
     partitions_ram_map: &'a mut [PartitionRamMap<'b, 'c>],
 ) -> (Option<BootImage<'c>>, &'a mut [PartitionRamMap<'b, 'c>]) {
     match partitions_ram_map.len() {
@@ -119,8 +123,8 @@ pub fn get_boot_image<'a: 'b, 'b: 'c, 'c>(
 
 /// Create Vendor Boot Image from corresponding partition for `partitions_ram_map` and
 /// `avb_descriptors` lists
-pub fn get_vendor_boot_image<'a: 'b, 'b: 'c, 'c>(
-    avb_descriptors: &[AvbDescriptor],
+pub fn get_vendor_boot_image<'a: 'b, 'b: 'c, 'c, 'd>(
+    avb_descriptors: &mut VerifiedData<'d>,
     partitions_ram_map: &'a mut [PartitionRamMap<'b, 'c>],
 ) -> (Option<VendorBootImage<'c>>, &'a mut [PartitionRamMap<'b, 'c>]) {
     match partitions_ram_map.len() {
@@ -133,8 +137,8 @@ pub fn get_vendor_boot_image<'a: 'b, 'b: 'c, 'c>(
 }
 
 /// Create Init Boot Image from corresponding partition for `partitions` and `avb_descriptors` lists
-pub fn get_init_boot_image<'a: 'b, 'b: 'c, 'c>(
-    avb_descriptors: &[AvbDescriptor],
+pub fn get_init_boot_image<'a: 'b, 'b: 'c, 'c, 'd>(
+    avb_descriptors: &mut VerifiedData<'d>,
     partitions_ram_map: &'a mut [PartitionRamMap<'b, 'c>],
 ) -> (Option<InitBootImage<'c>>, &'a mut [PartitionRamMap<'b, 'c>]) {
     match partitions_ram_map.len() {
@@ -146,9 +150,9 @@ pub fn get_init_boot_image<'a: 'b, 'b: 'c, 'c>(
     }
 }
 
-/// Create separate image types from [AvbDescriptor]
-pub fn get_images<'a: 'b, 'b: 'c, 'c>(
-    avb_descriptors: &mut [AvbDescriptor],
+/// Create separate image types from [avb::Descriptor]
+pub fn get_images<'a: 'b, 'b: 'c, 'c, 'd>(
+    avb_descriptors: &mut VerifiedData<'d>,
     partitions_ram_map: &'a mut [PartitionRamMap<'b, 'c>],
 ) -> (
     Option<BootImage<'c>>,
@@ -227,42 +231,37 @@ lazy_static! {
 
 #[derive(Debug)]
 /// GBL object that provides implementation of helpers for boot process.
-pub struct Gbl<'a, D, C> {
-    ops: &'a mut dyn GblOps<D, C>,
+pub struct Gbl<'a, G> {
+    ops: &'a mut G,
     image_verification: bool,
     boot_token: Option<slots::BootToken>,
 }
 
-impl<'a, D, C> Gbl<'a, D, C>
+impl<'a, G> Gbl<'a, G>
 where
-    D: Digest,
-    C: Context<D>,
+    G: GblOps,
 {
-    fn new<'b>(ops: &'b mut impl GblOps<D, C>) -> Gbl<'a, D, C>
+    /// Create new GBL object that verifies images.
+    pub fn new<'b>(ops: &'b mut G) -> Self
     where
         'b: 'a,
     {
         Gbl { ops, image_verification: true, boot_token: Some(slots::BootToken(())) }
     }
 
-    fn new_no_verification<'b>(ops: &'b mut impl GblOps<D, C>) -> Gbl<'a, D, C>
+    /// Create new GBL object that skips image verification.
+    pub fn new_no_verification<'b>(ops: &'b mut G) -> Self
     where
         'b: 'a,
     {
         Gbl { ops, image_verification: false, boot_token: Some(slots::BootToken(())) }
     }
-}
 
-impl<'a, D, C> Gbl<'a, D, C>
-where
-    D: Digest,
-    C: Context<D>,
-{
     /// Get Boot Mode
     ///
     /// # Returns
     ///
-    /// * `Ok(())` - on success
+    /// * `Ok(BootMode)` - on success
     /// * `Err(Error)` - on failure
     pub fn get_boot_mode(&self) -> Result<BootMode> {
         unimplemented!();
@@ -293,6 +292,8 @@ where
     /// Load from disk, validate with AVB
     ///
     /// # Arguments
+    ///   * `avb_ops` - implementation for `avb::Ops` that would be borrowed in result to prevent
+    ///   changes to partitions until it is out of scope.
     ///   * `partitions_ram_map` - Partitions to verify with optional address to load image to.
     ///   * `avb_verification_flags` - AVB verification flags/options
     ///   * `boot_slot` - Optional Boot Slot
@@ -302,12 +303,14 @@ where
     /// * `Ok(&[avb_descriptor])` - Array of AVB Descriptors - AVB return codes, partition name,
     /// image load address, image size, AVB Footer contents (version details, etc.)
     /// * `Err(Error)` - on failure
+    // pub fn load_and_verify_image<'b>(
     pub fn load_and_verify_image<'b>(
-        &self,
+        &mut self,
+        avb_ops: &'b mut impl avb::Ops,
         partitions_ram_map: &mut [PartitionRamMap],
         avb_verification_flags: AvbVerificationFlags,
         boot_slot: Option<&BootSlot>,
-    ) -> Result<&'b mut [AvbDescriptor]>
+    ) -> Result<VerifiedData<'b>>
     where
         'a: 'b,
     {
@@ -316,7 +319,14 @@ where
         let default_boot_image_buffer = BOOT_IMAGE.lock();
         let default_vendor_boot_image_buffer = VENDOR_BOOT_IMAGE.lock();
         let default_init_boot_image_buffer = INIT_BOOT_IMAGE.lock();
-        unimplemented!("partition loading and verification");
+
+        Ok(VerifiedData(avb::slot_verify(
+            avb_ops,
+            &[CStr::from_bytes_with_nul(b"\0").map_err(|_| Error::Internal)?][..], // requested partitions
+            Some(CStr::from_bytes_with_nul(b"\0").map_err(|_| Error::Internal)?),  // ab_suffix
+            avb::SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE, // TODO(sergiip) check what is required
+            avb::HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_EIO, // TODO(sergiip) check what is required
+        )?))
     }
 
     /// Info Load
@@ -453,6 +463,7 @@ where
     // Nevertype could be used here when it is stable https://github.com/serde-rs/serde/issues/812
     pub fn load_verify_boot<'b: 'c, 'c, 'd: 'b>(
         &mut self,
+        avb_ops: &'b mut impl avb::Ops,
         partitions_ram_map: &'d mut [PartitionRamMap<'b, 'c>],
         avb_verification_flags: AvbVerificationFlags,
     ) -> Result<()> {
@@ -475,14 +486,15 @@ where
         }
 
         let boot_slot = self.get_boot_slot()?;
-        let avb_descriptors = self.load_and_verify_image(
+        let mut verify_data = self.load_and_verify_image(
+            avb_ops,
             partitions_ram_map,
             AvbVerificationFlags(0),
             Some(&boot_slot),
         )?;
 
         let (boot_image, init_boot_image, vendor_boot_image, _) =
-            get_images(avb_descriptors, partitions_ram_map);
+            get_images(&mut verify_data, partitions_ram_map);
         let boot_image = boot_image.ok_or(Error::MissingImage)?;
         let vendor_boot_image = vendor_boot_image.ok_or(Error::MissingImage)?;
         let init_boot_image = init_boot_image.ok_or(Error::MissingImage)?;
@@ -512,7 +524,7 @@ where
 }
 
 #[cfg(feature = "sw_digest")]
-impl<'a> Default for Gbl<'a, SwDigest, SwContext> {
+impl<'a> Default for Gbl<'a, DefaultGblOps> {
     fn default() -> Self {
         Self { ops: DefaultGblOps::new(), image_verification: true }
     }
