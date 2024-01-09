@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3eba32_a246eda8",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T16:34:31Z",
+      "side": 1,
+      "message": "Ah yep you\u0027re right lib.rs is a better place for feature docs, thanks!",
+      "parentUuid": "77590fa9_986eb526",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1aa4978_ab5ce714",
@@ -195,6 +219,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a6693d8_92696d47",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T16:34:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7a37b0ea_4b34de51",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7edc44dd_0f43bc32",
@@ -232,6 +280,30 @@
       "side": 1,
       "message": "We do return it in `fn algorithm() -\u003e \u0026Algorithm`\nMight not be used, but this is what `ring` has for digest. I think it might be useful to know hash algorithm we are doing.",
       "parentUuid": "7edc44dd_0f43bc32",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "92bf143264e16a322fe25ffd973047498384a2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45574ccc_4c67cd52",
+        "filename": "gbl/libgbl/src/digest.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T16:34:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9353801e_b46670eb",
       "range": {
         "startLine": 75,
         "startChar": 4,
