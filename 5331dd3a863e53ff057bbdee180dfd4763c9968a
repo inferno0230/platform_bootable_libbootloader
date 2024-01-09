@@ -1,0 +1,481 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929693e6_317fc9bd",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "Does this actually control the feature flags in the included `zerocopy` lib?\n\nThat would be great if it does, I was just under the impression that Soong doesn\u0027t really support this and the library target itself has to just hardcode the set of flags it wants to build with (which IMO was one of the major weaknesses of Soong vs cargo for Rust libs).\n\ne.g. the `libzerocopy` target [defines these features](https://cs.android.com/android/platform/superproject/main/+/main:external/rust/crates/zerocopy/Android.bp;l\u003d21) itself in its build rule:\n\n```\n    features: [\n        \"byteorder\",\n        \"derive\",\n        \"simd\",\n        \"zerocopy-derive\",\n    ],\n```\n\nso are we actually overriding this feature selection in the library compilation here?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811a89c9_294c8938",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "optional: personally, I prefer to `use` each item explicitly, even if it\u0027s a bit wordy, because I often want to search for a class definition. With `*` here, if I search the file for e.g. `BootTarget`, there\u0027s no indication of where it\u0027s defined.\n\nBut I don\u0027t think there\u0027s any official style guidance either way to this effect, so if you think `*` is better here we can keep it.\n\n(side note: should this just be `use` rather than `pub use`? Or are we intentionally re-exporting the `slots` API under this module namespace?)",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad29122_4236c770",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "nit: is there a big_endian we could use here instead? Even though they\u0027re the same, IMO it\u0027s a bit more precise to use big-endian terminology here.",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 39
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5265555_013ac987",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "optional: for small data-only enums `Copy` and `Clone` may be useful as well",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78254a47_608524cc",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "nit: the order should be consistent with above. Apparently order can matter with `derive()` which is a bit confusing, I\u0027m not sure if it does matter for these relatively trivial traits but I usually use the ordering given by `bindgen`, since I assume it\u0027s generally going to follow best-practices:\n\n```\n#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 41,
+        "endLine": 65,
+        "endChar": 74
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052b7a89_b3b603b5",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "Some documentation might help here, but this is essentially just the serialized representation of `OneShot` for Fuchsia, right?\n\nAlternatively, would it be possible to either\n\n1. define functions to serialize/deserialize `OneShot` directly to avoid this intermediate representation, or\n\n2. define this as an enum rather than bitflags, since it only makes sense to have a single one-shot mode at a time\n\n?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 32
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42778c79_de941a7b",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "optional: I find this double-layer conversion somewhat confusing (where we handle `Option`/`NONE` in one conversion and the other cases in another). If that\u0027s how it has to be it\u0027s fine, but I wonder if this doesn\u0027t quite match the semantics of `TryFrom` and we should just use a constructor or something instead to do it all in one pass:\n\n```\nimpl OneShotFlags {\n  fn to_one_shot(\u0026self) -\u003e Option\u003cOneShot\u003e { ... }\n  fn from_one_shot(one_shot: \u0026Option\u003cOneShot\u003e) -\u003e Self { ... }\n}\n```",
+      "range": {
+        "startLine": 101,
+        "startChar": 31,
+        "endLine": 101,
+        "endChar": 46
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce641075_2dc22ddd",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "nit: IMO it\u0027s best to just pull these to the top of the file, it doesn\u0027t hurt anything and we\u0027re less like to duplicate inclusions later",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 30
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1592c711_03fd15ab",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "If we make this size a constant could we avoid the unaligned reference stuff? e.g. something like:\n\n```\nconst ABR_DATA_SIZE_WITHOUT_CRC32: usize \u003d size_of::\u003cAbrData\u003e() - size_of::\u003cu32\u003e();\n\nhasher.update(\u0026self.as_bytes()[..ABR_DATA_SIZE_WITHOUT_CRC32];\n```",
+      "range": {
+        "startLine": 174,
+        "startChar": 42,
+        "endLine": 174,
+        "endChar": 81
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb75365_72c2fee5",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "nit: putting all `use` statements at the top of the module seems to be more idiomatic in Rust",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 38
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bdf19a1_f52296f1",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "optional: since it\u0027s very unlikely we\u0027ll ever support anything other than A/B slots, it may be simpler and more readable just to do something like:\n\n```\nlet suffix \u003d match number {\n  0 \u003d\u003e \u0027a\u0027,\n  1 \u003d\u003e \u0027b\u0027,\n  _ \u003d\u003e return Error::Other\n};\n```\n\nbut if you prefer to keep it generic that\u0027s fine too (same for other A/B decisions in this implementation)",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 10
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3e4343_3bbfdbc9",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "The semantics of this name are a bit awkward - it\u0027s often impossible to mark that a slot has been tried, only that we are about to try a slot, e.g. if we jump into the kernel and it crashes immediately, there\u0027s no opportunity to mark it as \"tried\".\n\nThe current approach we use is to instead automatically mark the slot as tried when it is fetched from the metadata - i.e. getting the next slot to boot automatically makes the assumption that the caller will attempt to boot it (though there\u0027s also an [`update_metadata`](http://cs/h/turquoise-internal/turquoise/+/main:src/firmware/lib/abr/include/lib/abr/abr.h?l\u003d90) param that can be used to query only without modifying state). I\u0027m not super in love with this current approach though, it has plenty of awkwardness and drawbacks itself - in particular, the result can actually change when you\u0027re just querying vs actually updating which is super un-intuitive.\n\nMaybe a better approach would be the existing `get_boot_target()` function to fetch the next slot to boot, and then this becomes something like `mark_boot_attempt()` that must be called exactly once before starting the boot flow to update the metadata?",
+      "range": {
+        "startLine": 294,
+        "startChar": 7,
+        "endLine": 294,
+        "endChar": 22
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15825ad4_b171116e",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d9643e_1ab9916c",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "nit: maybe something like boot \"state\" or \"status\" might be more accurate? \"history\" sounds like a timeline of various states.",
+      "range": {
+        "startLine": 109,
+        "startChar": 23,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72725e8e_4c2b79cf",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "This feels a bit misleading - since `Slot` attributes are public, it seems natural for e.g. a test to want to create their own `Slot` and do something like:\n\n```\nlet slot \u003d get_slot(...);\nassert_eq!(slot,\n           Slot{\n               suffix: \u0027a\u0027,\n               priority: 8,\n               bootability: Bootability::Successful\n           }\n);\n```\n\nWhereas currently this implementation would actually always return equal as long as the suffix matches. I think we might want to check all the fields here if possible.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 5
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbfa12ed_f1f35aca",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "optional nit: I might name this something like `IllegalOperation` - `PermissionDenied` sort of implies that the current caller can\u0027t do it, but maybe some higher-privileged caller could, which isn\u0027t the case at least for the usages I noticed.",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 20
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da72ff33_946cf8cb",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "Do we need an API to mark a slot successful, or is that handled elsewhere?",
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801644dc_6584a5b3",
+        "filename": "gbl/libgbl/tests/slot_tests.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "optional: explicitly specifying a path to load the module feels a bit awkward, should these just be unittests inside the `fuchsia` module instead so they can more naturally reach into the internal structs as needed?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "548f8212_e9883771",
+        "filename": "gbl/libgbl/tests/slot_tests.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "nit: for tests, it\u0027s often best to avoid non-trivial loops when possible even if it means a bit of repetition. For example here maybe something like:\n\n```\nassert_eq!(\n    sb.slots_iter().collect(),\n    vec![\n        Slot{\n            suffix: \u0027a\u0027,\n            priority: DEFAULT_PRIORITY.into(),\n            bootability: Bootability::Retriable(sb.get_max_retries())\n        },\n        Slot{\n            suffix: \u0027b\u0027,\n            priority: DEFAULT_PRIORITY.into(),\n            bootability: Bootability::Retriable(sb.get_max_retries())\n        }\n    ]\n);\n```\n\nThat way the reader doesn\u0027t have to do any mental logic, it\u0027s all spelled out explicitly.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ba0237_2c0fa12e",
+        "filename": "gbl/libgbl/tests/slot_tests.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "Currently we default to A being the first active slot, could we keep that behavior here for consistency?",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f52b2b_8bd06772",
+        "filename": "gbl/libgbl/tests/slot_tests.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "optional: IMO a macro is slightly overkill here for what we\u0027re doing, a helper function or loop would be nearly as effective but much more readable:\n\n```\n#[test]\nfn test_unbootable_reason() {\n  for reason in [UnbootableReason::NoMoreTries,\n                 UnbootableReason::SystemUpdate,\n                 ...\n                ] {\n    // do the test\n  }\n}\n```\n\nit\u0027s true this does glob all the cases into a single `[test]` which isn\u0027t quite as useful if it does start failing, but for a simple case like this it\u0027s probably better to err on the side of readability (alternatively we could just test a single case, but if you think it\u0027s important to test all of them that\u0027s fine too).\n\nUp to you though, if you prefer the macro approach we can keep it.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 11
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

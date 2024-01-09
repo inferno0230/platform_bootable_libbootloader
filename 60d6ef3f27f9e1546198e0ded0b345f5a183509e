@@ -378,6 +378,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11bc4fb7_428dd760",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d1643b8_d6d8ae53",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4509ccbb_993b7d30",
@@ -864,6 +888,30 @@
       "side": 1,
       "message": "Semantically, this method is similar to the `get` method on arrays, so there\u0027s an argument to be made for keeping this return as a `Result`. I agree that it\u0027s a little silly to wrap up an Err just for the caller to throw away the contents; will try an `Option` and see what that feels like.",
       "parentUuid": "b6a16d93_0c12c76a",
+      "range": {
+        "startLine": 195,
+        "startChar": 59,
+        "endLine": 195,
+        "endChar": 78
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846dbe30_d7ee79eb",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac2a8f37_d1f572b9",
       "range": {
         "startLine": 195,
         "startChar": 59,
@@ -1583,6 +1631,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c76a38_74da8fa1",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb24a609_062af59f",
+      "range": {
+        "startLine": 514,
+        "startChar": 20,
+        "endLine": 514,
+        "endChar": 53
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edf316ed_a6729612",
@@ -1772,6 +1844,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc59a44e_dbdff78a",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df2a2661_f09623e7",
+      "range": {
+        "startLine": 563,
+        "startChar": 16,
+        "endLine": 563,
+        "endChar": 60
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41a7f234_f37b6c3a",
@@ -1809,6 +1905,30 @@
       "side": 1,
       "message": "There\u0027s a couple catches there.\n* We need to make sure the suffix is valid before mutating any data structures.\n* The abr structures define the suffix positionally, not as an attribute.\n\nSomething like this could work:\n```\nif !self.is_valid_suffix(slot_suffix) {\n    return Err(Error::NoSuchSlot(slot_suffix));\n}\n\nfor (slot, abr_slot) in zip(self.slots_iter(), self.abr_data.slot_data.iter_mut()) {\n    if slot.suffix \u003d\u003d slot_suffix {\n        *abr_slot \u003d ...\n    } else {\n        abr_slot.priority \u003d DEFAULT_PRIORITY - 1;\n    }\n}\n```",
       "parentUuid": "41a7f234_f37b6c3a",
+      "range": {
+        "startLine": 565,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 81
+      },
+      "revId": "60d6ef3f27f9e1546198e0ded0b345f5a183509e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42431490_4cf7f41f",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-09T00:26:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6bd7bc1_16220d3c",
       "range": {
         "startLine": 565,
         "startChar": 0,
