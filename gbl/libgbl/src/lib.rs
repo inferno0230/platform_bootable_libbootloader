@@ -29,10 +29,13 @@
 // TODO: b/312610985 - return warning for unused partitions
 #![allow(unused_variables, dead_code)]
 // TODO: b/312608163 - Adding ZBI library usage to check dependencies
+extern crate avb;
+extern crate core;
 extern crate lazy_static;
 extern crate spin;
 extern crate zbi;
 
+use core::ffi::CStr;
 use core::fmt::{Debug, Display, Formatter};
 use lazy_static::lazy_static;
 use spin::Mutex;
@@ -45,12 +48,12 @@ pub mod ops;
 #[cfg(feature = "sw_digest")]
 pub mod sw_digest;
 
+pub use avb::Descriptor;
 pub use boot_mode::BootMode;
 pub use boot_reason::KnownBootReason;
 pub use digest::{Context, Digest};
 pub use error::{Error, Result};
-pub use ops::{DefaultGblOps, GblOps};
-#[cfg(feature = "sw_digest")]
+pub use ops::{DefaultGblOps, GblOps, DEFAULT_GBL_OPS};
 pub use sw_digest::{SwContext, SwDigest};
 
 // TODO: b/312607649 - Replace placeholders with actual structures: https://r.android.com/2721974, etc
@@ -58,8 +61,6 @@ pub use sw_digest::{SwContext, SwDigest};
 pub struct Partition {}
 /// TODO: b/312607649 - placeholder type
 pub struct InfoStruct {}
-/// TODO: b/312607649 - placeholder type
-pub struct AvbDescriptor {}
 /// TODO: b/312607649 - placeholder type
 pub struct AvbVerificationFlags(u32); // AvbVBMetaImageFlags from
                                       // external/avb/libavb/avb_vbmeta_image.h
@@ -100,7 +101,7 @@ pub struct Dtb<'a>(&'a mut [u8]);
 /// Create Boot Image from corresponding partition for `partitions_ram_map` and `avb_descriptors`
 /// lists
 pub fn get_boot_image<'a: 'b, 'b: 'c, 'c>(
-    avb_descriptors: &[AvbDescriptor],
+    avb_descriptors: &[avb::Descriptor],
     partitions_ram_map: &'a mut [PartitionRamMap<'b, 'c>],
 ) -> (Option<BootImage<'c>>, &'a mut [PartitionRamMap<'b, 'c>]) {
     match partitions_ram_map.len() {
@@ -115,7 +116,7 @@ pub fn get_boot_image<'a: 'b, 'b: 'c, 'c>(
 /// Create Vendor Boot Image from corresponding partition for `partitions_ram_map` and
 /// `avb_descriptors` lists
 pub fn get_vendor_boot_image<'a: 'b, 'b: 'c, 'c>(
-    avb_descriptors: &[AvbDescriptor],
+    avb_descriptors: &[avb::Descriptor],
     partitions_ram_map: &'a mut [PartitionRamMap<'b, 'c>],
 ) -> (Option<VendorBootImage<'c>>, &'a mut [PartitionRamMap<'b, 'c>]) {
     match partitions_ram_map.len() {
@@ -129,7 +130,7 @@ pub fn get_vendor_boot_image<'a: 'b, 'b: 'c, 'c>(
 
 /// Create Init Boot Image from corresponding partition for `partitions` and `avb_descriptors` lists
 pub fn get_init_boot_image<'a: 'b, 'b: 'c, 'c>(
-    avb_descriptors: &[AvbDescriptor],
+    avb_descriptors: &[avb::Descriptor],
     partitions_ram_map: &'a mut [PartitionRamMap<'b, 'c>],
 ) -> (Option<InitBootImage<'c>>, &'a mut [PartitionRamMap<'b, 'c>]) {
     match partitions_ram_map.len() {
@@ -141,9 +142,9 @@ pub fn get_init_boot_image<'a: 'b, 'b: 'c, 'c>(
     }
 }
 
-/// Create separate image types from [AvbDescriptor]
+/// Create separate image types from [avb::Descriptor]
 pub fn get_images<'a: 'b, 'b: 'c, 'c>(
-    avb_descriptors: &mut [AvbDescriptor],
+    avb_descriptors: &mut [avb::Descriptor],
     partitions_ram_map: &'a mut [PartitionRamMap<'b, 'c>],
 ) -> (
     Option<BootImage<'c>>,
@@ -301,7 +302,7 @@ where
         partitions_ram_map: &mut [PartitionRamMap],
         avb_verification_flags: AvbVerificationFlags,
         boot_slot: Option<&BootSlot>,
-    ) -> Result<&'b mut [AvbDescriptor]>
+    ) -> Result<&'b mut [avb::Descriptor]>
     where
         'a: 'b,
     {
@@ -310,7 +311,25 @@ where
         let default_boot_image_buffer = BOOT_IMAGE.lock();
         let default_vendor_boot_image_buffer = VENDOR_BOOT_IMAGE.lock();
         let default_init_boot_image_buffer = INIT_BOOT_IMAGE.lock();
-        unimplemented!("partition loading and verification");
+
+        // TODO(sergiip) validate this logic
+
+        // TODO add error mappings
+        // TODO continue here
+        let slot_verify_data = avb::slot_verify(
+            self.ops.avb_ops(),
+            &[CStr::from_bytes_with_nul(b"\0").map_err(|_| Error::Internal)?][..], // requested partitions
+            Some(CStr::from_bytes_with_nul(b"\0").map_err(|_| Error::Internal)?),  // ab_suffix
+            avb::SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE, // TODO(sergiip) check what is required
+            avb::HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_EIO, // TODO(sergiip) check what is required
+        )
+        .map_err(|e| Error::AvbSlotVerifyError(e))?;
+
+        // TODO(sergiip) each vbmeta has &[vbmetadata] ? need to check what do we need to return
+        // here
+        Ok(&mut slot_verify_data.vbmeta_data()[0]
+            .descriptors()
+            .map_err(|e| Error::BadAvbDescriptor(e))?[..])
     }
 
     /// Info Load
@@ -508,7 +527,7 @@ where
 #[cfg(feature = "sw_digest")]
 impl<'a> Default for Gbl<'a, SwDigest, SwContext> {
     fn default() -> Self {
-        Self { ops: DefaultGblOps::new(), image_verification: true }
+        Self { ops: &mut DEFAULT_GBL_OPS.lock().unwrap(), image_verification: true }
     }
 }
 
