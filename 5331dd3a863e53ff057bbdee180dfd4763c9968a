@@ -284,6 +284,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e35f208_195d2875",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-10T22:21:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d1bf1fe_dbbe7dfc",
+      "range": {
+        "startLine": 65,
+        "startChar": 41,
+        "endLine": 65,
+        "endChar": 74
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "052b7a89_b3b603b5",
