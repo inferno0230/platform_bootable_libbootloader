@@ -683,6 +683,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d1b9ade_f47f1735",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-10T00:08:53Z",
+      "side": 1,
+      "message": "Ack `OperationProhibited` sgtm thanks!",
+      "parentUuid": "9c72cacf_3dde78dc",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 20
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da72ff33_946cf8cb",
         "filename": "gbl/libgbl/src/slots.rs",
         "patchSetId": 6
@@ -712,6 +736,24 @@
       "side": 1,
       "message": "Isn\u0027t that handled post boot? We can\u0027t mark a slot successful until it has actually, successfully booted, and that is determined after the bootloader has jumped into the kernel.",
       "parentUuid": "da72ff33_946cf8cb",
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f0f77b_2e4c4307",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-10T00:08:53Z",
+      "side": 1,
+      "message": "Ah good point, I guess I was thinking ahead that eventually I would like to use this in the OS as well and remove the C libabr entirely 😊 But yeah let\u0027s punt on that for now since we don\u0027t need it for libgbl.",
+      "parentUuid": "46ade419_f6b5b8d5",
       "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -753,6 +795,30 @@
       "side": 1,
       "message": "The module semantics do not nest well with `Android.bp`. This was a hacky attempt keep the tests in a separate file. If you think it\u0027s okay to move the unit tests back into the same file as the implementation then I\u0027ll remove this.",
       "parentUuid": "801644dc_6584a5b3",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83a98fd_5d48064e",
+        "filename": "gbl/libgbl/tests/slot_tests.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-10T00:08:53Z",
+      "side": 1,
+      "message": "I personally like the Rust mechanism of keeping unittests in the same file, especially if the tests require access to internal-only APIs like this.\n\nIntegration tests like this which live in separate `test/` directories are still useful, but IMO should generally stick to only the public API and end-to-end tests of the library.",
+      "parentUuid": "ba9c146d_69bae9fb",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -894,6 +960,30 @@
       "side": 1,
       "message": "From a purely cursory perspective, it seems like this sort of `macro_rules!` usage is more idiomatic than a table driven test. Having one test per reason is nice to have but not nice enough on its own. IMO, the macro isn\u0027t **that** bad, and it prevents control flow within the test itself. I\u0027m leaning towards keeping the macro and using this pattern to do additional table driven tests.\n\nI\u0027d like to keep testing all the unbootable reasons because it tests the serialization/deserialization of the reason with the underlying structure. That\u0027s spread out enough that I think it\u0027s important to test exhaustively.",
       "parentUuid": "e9f52b2b_8bd06772",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 11
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "962be919_96799618",
+        "filename": "gbl/libgbl/tests/slot_tests.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-10T00:08:53Z",
+      "side": 1,
+      "message": "Ack works for me, you could be right that `macro_rules!` is more common for this in Rust than I had realized. Thanks for the details",
+      "parentUuid": "61181494_714b39c2",
       "range": {
         "startLine": 147,
         "startChar": 0,
