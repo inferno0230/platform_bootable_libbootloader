@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a1a6ff0_1ff380c3",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-10T01:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81179fd3_dd95f9e1",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ad29122_4236c770",
@@ -329,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cace766_fc5e22e6",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-10T01:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce641075_2dc22ddd",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 30
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1592c711_03fd15ab",
@@ -352,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa532cf_344800e2",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-10T01:32:10Z",
+      "side": 1,
+      "message": "My initial feeling was that it\u0027s better to use field names and type names to do offset calculations. It\u0027s not likely to change in this instance, but it makes it easier and less error prone for size updates to percolate without manual adjustment. I\u0027ll change to the proposed because the current is a little awkward.",
+      "parentUuid": "1592c711_03fd15ab",
+      "range": {
+        "startLine": 174,
+        "startChar": 42,
+        "endLine": 174,
+        "endChar": 81
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbb75365_72c2fee5",
@@ -365,6 +437,30 @@
       "writtenOn": "2024-01-09T00:26:39Z",
       "side": 1,
       "message": "nit: putting all `use` statements at the top of the module seems to be more idiomatic in Rust",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 38
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68486f4e_5113f90b",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-10T01:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbb75365_72c2fee5",
       "range": {
         "startLine": 237,
         "startChar": 0,
@@ -587,6 +683,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "414267e8_3e1eced1",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-10T01:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd0b5874_dcb8dc6d",
+      "range": {
+        "startLine": 109,
+        "startChar": 23,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72725e8e_4c2b79cf",
@@ -695,6 +815,30 @@
       "side": 1,
       "message": "Ack `OperationProhibited` sgtm thanks!",
       "parentUuid": "9c72cacf_3dde78dc",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 20
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4122b41e_e6f4f27d",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-10T01:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d1b9ade_f47f1735",
       "range": {
         "startLine": 215,
         "startChar": 4,
@@ -819,6 +963,30 @@
       "side": 1,
       "message": "I personally like the Rust mechanism of keeping unittests in the same file, especially if the tests require access to internal-only APIs like this.\n\nIntegration tests like this which live in separate `test/` directories are still useful, but IMO should generally stick to only the public API and end-to-end tests of the library.",
       "parentUuid": "ba9c146d_69bae9fb",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b827b0_ed44c694",
+        "filename": "gbl/libgbl/tests/slot_tests.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-10T01:32:10Z",
+      "side": 1,
+      "message": "Moved to the implementation file.",
+      "parentUuid": "d83a98fd_5d48064e",
       "range": {
         "startLine": 16,
         "startChar": 0,
