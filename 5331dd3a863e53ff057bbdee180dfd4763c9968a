@@ -357,6 +357,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2eac4df2_52ce4c02",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-10T23:38:43Z",
+      "side": 1,
+      "message": "Using an enum raises problems with `zerocopy::FromBytes`. All 256 values must be represented in the enum, and there\u0027s no way to mark \"remainder\" or \"throwaway\" or \"rest\".\nUsing `OneShot` directly raises its own problems because it can define states that make no sense for the fuchsia representation, specifically invalid slots or recovery to a regular slot.\nThe double layer is annoying but lets us match impedance by making any state unrepresentable in the target type \"no oneshot\".\nSticking with the current setup for the abr structure. Adding more documentation and rewriting conversion with OneShot.",
+      "parentUuid": "469066bd_3f346391",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 32
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42778c79_de941a7b",
         "filename": "gbl/libgbl/src/fuchsia.rs",
         "patchSetId": 6
@@ -368,6 +392,30 @@
       "writtenOn": "2024-01-09T00:26:39Z",
       "side": 1,
       "message": "optional: I find this double-layer conversion somewhat confusing (where we handle `Option`/`NONE` in one conversion and the other cases in another). If that\u0027s how it has to be it\u0027s fine, but I wonder if this doesn\u0027t quite match the semantics of `TryFrom` and we should just use a constructor or something instead to do it all in one pass:\n\n```\nimpl OneShotFlags {\n  fn to_one_shot(\u0026self) -\u003e Option\u003cOneShot\u003e { ... }\n  fn from_one_shot(one_shot: \u0026Option\u003cOneShot\u003e) -\u003e Self { ... }\n}\n```",
+      "range": {
+        "startLine": 101,
+        "startChar": 31,
+        "endLine": 101,
+        "endChar": 46
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4bd367d_e705dfbc",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-10T23:38:43Z",
+      "side": 1,
+      "message": "I\u0027ve done a rework that uses `From\u003cOption\u003cOneShot\u003e\u003e for OneShotFlags` and `From\u003cOneShotFlags\u003e for Option\u003cOneShot\u003e`. Invalid states turn into `None` or OneShotFlags::NONE`.",
+      "parentUuid": "42778c79_de941a7b",
       "range": {
         "startLine": 101,
         "startChar": 31,
@@ -792,6 +840,30 @@
       "side": 1,
       "message": "This was a deliberate choice due to the conversion between OneShot and OneShotFlags. If I\u0027m rewriting how the flags work I can remove this.",
       "parentUuid": "72725e8e_4c2b79cf",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 5
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f58629d_603d5439",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-10T23:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6016ed70_a06b2f8c",
       "range": {
         "startLine": 156,
         "startChar": 0,
