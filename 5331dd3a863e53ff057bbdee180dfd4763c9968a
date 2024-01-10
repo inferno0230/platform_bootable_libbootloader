@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7127af6_7b1a9227",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-10T02:19:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c40333e2_828b5967",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "811a89c9_294c8938",
@@ -1081,6 +1105,30 @@
       "side": 1,
       "message": "It should be easy enough. The `max_by_key` call returns the last max if there\u0027s more than one, so we can just reverse the iterator direction.",
       "parentUuid": "60ba0237_2c0fa12e",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "5331dd3a863e53ff057bbdee180dfd4763c9968a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47b0e6e_11e81326",
+        "filename": "gbl/libgbl/tests/slot_tests.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-10T02:19:06Z",
+      "side": 1,
+      "message": "Went with a slightly different hack.",
+      "parentUuid": "7c94e109_3ec07b8b",
       "range": {
         "startLine": 41,
         "startChar": 21,
