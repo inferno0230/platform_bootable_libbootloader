@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96bc52e9_15de08c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-11T00:03:09Z",
+      "side": 1,
+      "message": "PoC boot token implementation for mark_boot_attempt. I think that this may not work as expected because there isn\u0027t a good way to say \"only code that implements Manager can construct a token.\" I\u0027ll keep working on it, and even if it gets watered down it\u0027s still potentially helpful.",
+      "revId": "eb5d40200bf73894fe318848980ec3f1a2213ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
