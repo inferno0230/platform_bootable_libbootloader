@@ -33,6 +33,24 @@
       "message": "LGTM thanks!",
       "revId": "eb5d40200bf73894fe318848980ec3f1a2213ec8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f08c9f5_60e6c5f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-11T18:47:46Z",
+      "side": 1,
+      "message": "Oops sorry I was only looking at PS7, I had thought the boot token would be a later CL. Let me take a quick look at PS8 as long as it\u0027s here.",
+      "parentUuid": "4f0bf4d1_fc9a0b91",
+      "revId": "eb5d40200bf73894fe318848980ec3f1a2213ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
