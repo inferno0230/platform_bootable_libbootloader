@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb354a7e_6bf0ea7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-11T19:48:48Z",
+      "side": 1,
+      "message": "I\u0027m leaning towards making the token part of this PR so that the history is easy to follow. P8 also changes the semantics of `mark_boot_attempt` so that it can be called at most once, and changing that after the fact seems inconsistent.\nI want to do another, documentation specific pass in addition to playing around with the boot token. If the token seems to work in general but needs tweaking I\u0027ll merge as is and then fix in a subsequent PR. If it doesn\u0027t behave how I expected at all I\u0027ll try iterating some more.",
+      "parentUuid": "2d8de41c_62c8fa6b",
+      "revId": "eb5d40200bf73894fe318848980ec3f1a2213ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bfeecc3_f7212e37",
         "filename": "gbl/libgbl/src/fuchsia.rs",
         "patchSetId": 8
