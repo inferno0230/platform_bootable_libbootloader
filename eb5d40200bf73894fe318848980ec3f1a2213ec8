@@ -69,6 +69,52 @@
       "parentUuid": "3f08c9f5_60e6c5f3",
       "revId": "eb5d40200bf73894fe318848980ec3f1a2213ec8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bfeecc3_f7212e37",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-11T19:14:41Z",
+      "side": 1,
+      "message": "optional: rather than a separate bool, could we just keep the token here directly and then move it out when it gets activated?\n\ne.g something like:\n\n```\nstruct SlotBlock {\n  boot_token: Option\u003cBootToken\u003e  // defaults to Some(BootToken)\n}\n\nfn mark_boot_attempt() {\n  if self.boot_token.is_none() {\n    return Err(Error::OperationProhibited);\n  }\n  \n  ...\n  \n  return Ok(self.boot_token.take());\n}\n```",
+      "range": {
+        "startLine": 173,
+        "startChar": 30,
+        "endLine": 173,
+        "endChar": 34
+      },
+      "revId": "eb5d40200bf73894fe318848980ec3f1a2213ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935e508f_afa69454",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-11T19:14:41Z",
+      "side": 1,
+      "message": "optional: do you think it\u0027s worth trying to enforce write-back somewhere in the API? e.g. right now IIUC it\u0027s up to the caller to either wrap everything that could modify the metadata in `Cursor`, or manually call `write_back()`.\n\nI imagine we could instead somehow structure this such that write operations immediately flush to disk, unless there is an active `Cursor` in which case they flush at drop. This would make the default behavior correct but possibly inefficient (multiple writes, but at least we know it always gets to disk), and then if the user wants potentially incorrect but more efficient behavior they can use `Cursor` (one write, but you have to make sure `Cursor` gets dropped before you jump to the kernel).\n\nWe could also just file a bug to take a look at this later if you think it\u0027s worth investigating but want to punt for now.",
+      "range": {
+        "startLine": 353,
+        "startChar": 11,
+        "endLine": 353,
+        "endChar": 17
+      },
+      "revId": "eb5d40200bf73894fe318848980ec3f1a2213ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
