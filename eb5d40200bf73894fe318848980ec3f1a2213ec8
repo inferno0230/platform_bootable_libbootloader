@@ -107,6 +107,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbef80d_a2eb7056",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-16T21:35:45Z",
+      "side": 1,
+      "message": "Made some changes necessary for custom `Manager` implementations.",
+      "parentUuid": "cb354a7e_6bf0ea7f",
+      "revId": "eb5d40200bf73894fe318848980ec3f1a2213ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bfeecc3_f7212e37",
@@ -130,6 +148,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3266e48d_13bd7f45",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-16T21:35:45Z",
+      "side": 1,
+      "message": "This cleans up `mark_boot_attempt` a lot.",
+      "parentUuid": "9bfeecc3_f7212e37",
+      "range": {
+        "startLine": 173,
+        "startChar": 30,
+        "endLine": 173,
+        "endChar": 34
+      },
+      "revId": "eb5d40200bf73894fe318848980ec3f1a2213ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "935e508f_afa69454",
@@ -143,6 +185,30 @@
       "writtenOn": "2024-01-11T19:14:41Z",
       "side": 1,
       "message": "optional: do you think it\u0027s worth trying to enforce write-back somewhere in the API? e.g. right now IIUC it\u0027s up to the caller to either wrap everything that could modify the metadata in `Cursor`, or manually call `write_back()`.\n\nI imagine we could instead somehow structure this such that write operations immediately flush to disk, unless there is an active `Cursor` in which case they flush at drop. This would make the default behavior correct but possibly inefficient (multiple writes, but at least we know it always gets to disk), and then if the user wants potentially incorrect but more efficient behavior they can use `Cursor` (one write, but you have to make sure `Cursor` gets dropped before you jump to the kernel).\n\nWe could also just file a bug to take a look at this later if you think it\u0027s worth investigating but want to punt for now.",
+      "range": {
+        "startLine": 353,
+        "startChar": 11,
+        "endLine": 353,
+        "endChar": 17
+      },
+      "revId": "eb5d40200bf73894fe318848980ec3f1a2213ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6bc2fd6_51863370",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-16T21:35:45Z",
+      "side": 1,
+      "message": "The intention is for the Gbl to return a cursor object: the higher level user never sees an unwrapped manager. I _think_ this is safe, currently writing some tests to verify this.\n\nThis will become more clear in a followup PR where I modify the `Gbl` struct and `GblOps` trait to use the slots structs and traits.",
+      "parentUuid": "935e508f_afa69454",
       "range": {
         "startLine": 353,
         "startChar": 11,
