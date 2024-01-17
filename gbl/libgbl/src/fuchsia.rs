@@ -175,19 +175,16 @@ pub(crate) struct SlotBlock {
 }
 
 impl SlotBlock {
-    pub fn get_mut_data(&mut self) -> &mut AbrData {
+    fn get_mut_data(&mut self) -> &mut AbrData {
         self.cache_status = CacheStatus::Dirty;
         &mut self.abr_data
     }
 
-    pub fn get_data(&self) -> &AbrData {
+    fn get_data(&self) -> &AbrData {
         &self.abr_data
     }
 
-    pub fn deserialize<B: ByteSlice>(
-        buffer: B,
-        boot_token: BootToken,
-    ) -> Result<Self, AbrSlotError> {
+    fn deserialize<B: ByteSlice>(buffer: B, boot_token: BootToken) -> Result<Self, AbrSlotError> {
         let abr_data =
             Ref::<B, AbrData>::new_from_prefix(buffer).ok_or(AbrSlotError::BufferTooSmall)?.0;
 
@@ -209,7 +206,7 @@ impl SlotBlock {
         })
     }
 
-    pub fn new(boot_token: BootToken) -> Self {
+    pub(crate) fn new(boot_token: BootToken) -> Self {
         Self { boot_token: Some(boot_token), ..Default::default() }
     }
 }
@@ -293,25 +290,34 @@ impl Manager for SlotBlock {
         Ok(())
     }
 
-    fn mark_boot_attempt(&mut self, slot_suffix: Suffix) -> Result<BootToken, Error> {
-        let (idx, slot) = self.get_index_and_slot_with_suffix(slot_suffix)?;
-        let token = self.boot_token.take().ok_or(Error::OperationProhibited)?;
+    fn mark_boot_attempt(&mut self, boot_target: BootTarget) -> Result<BootToken, Error> {
+        let target_slot = match boot_target {
+            BootTarget::NormalBoot(slot) => slot,
+            BootTarget::Recovery(Some(_)) => Err(Error::OperationProhibited)?,
+            BootTarget::Recovery(None) => {
+                // Even though boot to recovery does not cause a metadata update,
+                // we still need to gate access to the boot token.
+                return self.boot_token.take().ok_or(Error::OperationProhibited);
+            }
+        };
+
+        let (idx, slot) = self.get_index_and_slot_with_suffix(target_slot.suffix)?;
 
         match slot.bootability {
-            Bootability::Unbootable(_) => {
-                self.boot_token = Some(token);
-                Err(Error::OperationProhibited)
-            }
-
+            Bootability::Unbootable(_) => Err(Error::OperationProhibited),
             Bootability::Retriable(_) => {
                 let abr_slot = &mut self.get_mut_data().slot_data[idx];
                 abr_slot.tries -= 1;
                 if abr_slot.tries == 0 {
                     abr_slot.unbootable_reason = UnbootableReason::NoMoreTries.into();
                 }
+                let token = self.boot_token.take().ok_or(Error::OperationProhibited)?;
                 Ok(token)
             }
-            Bootability::Successful => Ok(token),
+            Bootability::Successful => {
+                let token = self.boot_token.take().ok_or(Error::OperationProhibited)?;
+                Ok(token)
+            }
         }
     }
 
@@ -367,6 +373,8 @@ impl Manager for SlotBlock {
         let data = self.get_mut_data();
         data.version_minor = ABR_VERSION_MINOR;
         data.crc32 = data.calculate_crc32().into();
+
+        // TODO(dovs): write data back to partition
     }
 }
 
@@ -467,31 +475,34 @@ mod test {
     #[test]
     fn test_slot_mark_boot_attempt() {
         let mut sb: SlotBlock = Default::default();
-        let suffix: Suffix = 'a'.into();
-        assert_eq!(sb.mark_boot_attempt(suffix), Ok(BootToken(())));
+        let slot = Slot { suffix: 'a'.into(), ..Default::default() };
+        assert_eq!(sb.mark_boot_attempt(BootTarget::NormalBoot(slot)), Ok(BootToken(())));
         assert_eq!(
             sb.slots_iter().next().unwrap(),
             Slot {
-                suffix,
+                suffix: slot.suffix,
                 priority: DEFAULT_PRIORITY.into(),
                 bootability: Bootability::Retriable((DEFAULT_RETRIES - 1).into())
             }
         );
 
         // Make sure we can call exactly once
-        assert_eq!(sb.mark_boot_attempt(suffix), Err(Error::OperationProhibited));
+        assert_eq!(
+            sb.mark_boot_attempt(BootTarget::NormalBoot(slot)),
+            Err(Error::OperationProhibited)
+        );
     }
 
     #[test]
     fn test_slot_mark_boot_attempt_no_more_tries() {
         let mut sb: SlotBlock = Default::default();
         sb.get_mut_data().slot_data[0].tries = 1;
-        let suffix: Suffix = 'a'.into();
-        assert_eq!(sb.mark_boot_attempt(suffix), Ok(BootToken(())));
+        let slot = Slot { suffix: 'a'.into(), ..Default::default() };
+        assert_eq!(sb.mark_boot_attempt(BootTarget::NormalBoot(slot)), Ok(BootToken(())));
         assert_eq!(
             sb.slots_iter().next().unwrap(),
             Slot {
-                suffix,
+                suffix: slot.suffix,
                 priority: DEFAULT_PRIORITY.into(),
                 bootability: Bootability::Unbootable(UnbootableReason::NoMoreTries)
             }
@@ -502,28 +513,54 @@ mod test {
     fn test_slot_mark_boot_attempt_successful() {
         let mut sb: SlotBlock = Default::default();
         sb.get_mut_data().slot_data[0].successful = 1;
-        let slot = Slot {
+        let target = BootTarget::NormalBoot(Slot {
             suffix: 'a'.into(),
             priority: DEFAULT_PRIORITY.into(),
             bootability: Bootability::Successful,
-        };
-        assert_eq!(sb.mark_boot_attempt(slot.suffix), Ok(BootToken(())));
-        assert_eq!(sb.get_boot_target(), BootTarget::NormalBoot(slot));
+        });
+        assert_eq!(sb.mark_boot_attempt(target), Ok(BootToken(())));
+        assert_eq!(sb.get_boot_target(), target);
     }
 
     #[test]
     fn test_slot_mark_tried_no_such_slot() {
         let mut sb: SlotBlock = Default::default();
-        let suffix: Suffix = '$'.into();
-        assert_eq!(sb.mark_boot_attempt(suffix), Err(Error::NoSuchSlot(suffix)));
+        let slot = Slot { suffix: '$'.into(), ..Default::default() };
+        assert_eq!(
+            sb.mark_boot_attempt(BootTarget::NormalBoot(slot)),
+            Err(Error::NoSuchSlot(slot.suffix))
+        );
+    }
+
+    #[test]
+    fn test_slot_mark_tried_recovery() {
+        let mut sb: SlotBlock = Default::default();
+        let recovery_tgt = BootTarget::Recovery(None);
+        assert_eq!(sb.mark_boot_attempt(recovery_tgt), Ok(BootToken(())));
+
+        // Make sure a second attempt fails due to the moved boot token
+        assert_eq!(sb.mark_boot_attempt(recovery_tgt), Err(Error::OperationProhibited));
+    }
+
+    #[test]
+    fn test_mark_slot_tried_slotted_recovery() {
+        let mut sb: SlotBlock = Default::default();
+        let slot: Slot = Default::default();
+        assert_eq!(
+            sb.mark_boot_attempt(BootTarget::Recovery(Some(slot))),
+            Err(Error::OperationProhibited)
+        );
     }
 
     #[test]
     fn test_slot_mark_tried_unbootable() {
         let mut sb: SlotBlock = Default::default();
-        let suffix: Suffix = 'b'.into();
-        assert_eq!(sb.set_slot_unbootable(suffix, UnbootableReason::UserRequested), Ok(()));
-        assert_eq!(sb.mark_boot_attempt(suffix), Err(Error::OperationProhibited));
+        let slot = Slot { suffix: 'b'.into(), ..Default::default() };
+        assert_eq!(sb.set_slot_unbootable(slot.suffix, UnbootableReason::UserRequested), Ok(()));
+        assert_eq!(
+            sb.mark_boot_attempt(BootTarget::NormalBoot(slot)),
+            Err(Error::OperationProhibited)
+        );
     }
 
     macro_rules! set_unbootable_tests {
