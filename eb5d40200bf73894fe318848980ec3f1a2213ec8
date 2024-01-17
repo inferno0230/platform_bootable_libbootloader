@@ -217,6 +217,30 @@
       },
       "revId": "eb5d40200bf73894fe318848980ec3f1a2213ec8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3f5937_f011e264",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-17T18:31:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c6bc2fd6_51863370",
+      "range": {
+        "startLine": 353,
+        "startChar": 11,
+        "endLine": 353,
+        "endChar": 17
+      },
+      "revId": "eb5d40200bf73894fe318848980ec3f1a2213ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

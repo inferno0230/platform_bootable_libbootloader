@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77dd9c9f_a47ada32",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-17T18:31:46Z",
+      "side": 1,
+      "message": "nit: can we keep these alphabetical or does order matter? (same below)",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "f3f738f9d2f5969e68bd8c9eca61675e4c1ec049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "507b5a61_f496bca3",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-17T18:31:46Z",
+      "side": 1,
+      "message": "Do we need `BootToken` as a param here or could we just create a fresh `BootToken` when deserializing? The current API seems to imply we can only deserialize after having already called `mark_boot_attempt()` to get a token which seems odd.",
+      "range": {
+        "startLine": 189,
+        "startChar": 8,
+        "endLine": 189,
+        "endChar": 29
+      },
+      "revId": "f3f738f9d2f5969e68bd8c9eca61675e4c1ec049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7f09f7_eea896d3",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-17T18:31:46Z",
+      "side": 1,
+      "message": "optional: even though it will incur a bit of code duplication, it might be slightly safer to only `take()` when we return success, that way we don\u0027t have to remember to restore the token manually if anything else fails below. I *think* as long as `BootToken` doesn\u0027t implement `Clone` or `Copy` (which it shouldn\u0027t for proper operation), the compiler should prevent us from forgetting to `take()` on return",
+      "range": {
+        "startLine": 298,
+        "startChar": 36,
+        "endLine": 298,
+        "endChar": 40
+      },
+      "revId": "f3f738f9d2f5969e68bd8c9eca61675e4c1ec049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
