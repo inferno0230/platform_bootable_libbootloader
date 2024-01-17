@@ -33,14 +33,13 @@ rust_library {
     crate_name: "gbl",
     defaults: ["libgbl_defaults"],
     rustlibs: [
-        "libzbi",
         "libavb_rs",
+        "libcrc32fast",
+        "liblazy_static",
         "libring",
         "libspin",
         "libzbi",
         "libzerocopy",
-        "libcrc32fast",
-        "liblazy_static",
     ],
 }
 
@@ -53,14 +52,13 @@ rust_library_rlib {
     crate_name: "gbl",
     defaults: ["libgbl_defaults"],
     rlibs: [
-        "libzbi_nostd",
         "libavb_rs_nostd",
+        "libcrc32fast",
+        "liblazy_static_nostd",
         "libring_nostd",
         "libspin_nostd",
         "libzbi_nostd",
         "libzerocopy_nostd",
-        "libcrc32fast",
-        "liblazy_static_nostd",
     ],
     no_stdlibs: true,
     prefer_rlib: true,
@@ -71,14 +69,14 @@ rust_defaults {
     name: "libgbl_test_defaults",
     defaults: ["libgbl_defaults"],
     rustlibs: [
-        "libzbi",
         "libavb_rs",
-        "libitertools",
-        "libring",
         "libhex",
+        "libitertools",
+        "liblazy_static",
+        "libring",
         "libspin",
         "libstatic_assertions",
-        "liblazy_static",
+        "libzbi",
     ],
     features: ["alloc"],
 }
@@ -93,8 +91,8 @@ rust_test_host {
     name: "libgbl_slot_test",
     srcs: ["src/fuchsia.rs"],
     rustlibs: [
-        "libzbi",
         "libcrc32fast",
+        "libzbi",
         "libzerocopy",
     ],
 }
@@ -108,8 +106,8 @@ rust_binary {
     name: "libgbl_test_nostd",
     srcs: ["tests/nostd.rs"],
     rustlibs: [
-        "libgbl_nostd",
         "libbuddy_system_allocator",
+        "libgbl_nostd",
         "liblazy_static_nostd",
     ],
     // panic=abort to satisfy the eh_personality compile requirement.
