@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "381808d5_5f258158",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-17T21:43:01Z",
+      "side": 1,
+      "message": "It looks like this may have been submitted before the last patchset got uploaded - no worries let\u0027s just try to remember to catch this on the next one :)",
+      "parentUuid": "fb965795_ef1ec914",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "f3f738f9d2f5969e68bd8c9eca61675e4c1ec049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "507b5a61_f496bca3",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "This is part of the interface I\u0027m actively working on, particularly the visibility. I\u0027m intending `deserialize` to only be called by the `GblOps` as an implementation detail for returning a context with a slot manager.\n\nUnder that scheme, custody of the boot token goes like this:\n* Gbl is constructed with `Some(BootToken)`.\n* User calls gbl.gbl_ops.load_slot_interface, which takes the boot token\n** Under the hood, `load_slot_interface` makes a buffer and reads from `durable_boot` before calling `deserialize`\n** The call to `deserialize` consumes the token and injects it into the new slot block that gets returned\n* The slot block maintains custody of the boot token until the first successful call to `mark_boot_attempt`, when the token is returned.\n* The user must capture the token and pass it to `kernel_jump`\n\nThis leaves a few warts in usability:\n* The gbl struct needs to wrap the call to `load_slot_interface` so it can pass the token to the gbl_ops call without making the field visible to the user. This is necessary to prevent the user from just taking the token themselves and skipping all the slot operations before jumping into the kernel.\n* Making the token an injected parameter puts additional work onto out-of-crate slot manager implementations and tests.\n* The user could, if they really wanted to, make multiple gbl structs, each of which starts off with a boot token. They can then make multiple slot managers and call `mark_boot_attempt` multiple times, which completely defeats the purpose of the boot token.\n\nThis last bullet is deliberately adversarial, and I don\u0027t think there\u0027s a good way around it without having some global, mutable state. For the other two bullets, I think the tradeoff is worthwhile, but I need to do some more experimentation to smooth out the interfaces. The visibility, plumbing of the boot token, and integration with the rest of the gbl and gbl ops I am leaving to the followup in order to contain the scope of changes.",
       "parentUuid": "507b5a61_f496bca3",
+      "range": {
+        "startLine": 189,
+        "startChar": 8,
+        "endLine": 189,
+        "endChar": 29
+      },
+      "revId": "f3f738f9d2f5969e68bd8c9eca61675e4c1ec049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de4c7415_a2b18e26",
+        "filename": "gbl/libgbl/src/fuchsia.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-17T21:43:01Z",
+      "side": 1,
+      "message": "Ack that makes sense thanks for the details.",
+      "parentUuid": "15ea7068_8cc8cb2f",
       "range": {
         "startLine": 189,
         "startChar": 8,
