@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5960105b_efbd71ef",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-17T21:50:32Z",
+      "side": 1,
+      "message": "Looks like debug leftovers.",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "f3f738f9d2f5969e68bd8c9eca61675e4c1ec049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77dd9c9f_a47ada32",
         "filename": "gbl/libgbl/Android.bp",
         "patchSetId": 11
@@ -209,6 +232,29 @@
         "startChar": 36,
         "endLine": 298,
         "endChar": 40
+      },
+      "revId": "f3f738f9d2f5969e68bd8c9eca61675e4c1ec049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87fd449a_383b7dfd",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-17T21:50:32Z",
+      "side": 1,
+      "message": "This is second time I noticed this constant, probably worth to give it a name.",
+      "range": {
+        "startLine": 318,
+        "startChar": 8,
+        "endLine": 318,
+        "endChar": 11
       },
       "revId": "f3f738f9d2f5969e68bd8c9eca61675e4c1ec049",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
