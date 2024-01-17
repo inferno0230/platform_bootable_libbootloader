@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "414498ff_830ea89a",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-17T21:48:51Z",
+      "side": 1,
+      "message": "That is completely my bad; I didn\u0027t expect the merge to be so fast, so I didn\u0027t have time to stop it once I realized there were missing changes.",
+      "parentUuid": "381808d5_5f258158",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "f3f738f9d2f5969e68bd8c9eca61675e4c1ec049",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "507b5a61_f496bca3",
