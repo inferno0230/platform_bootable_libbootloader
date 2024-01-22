@@ -22,6 +22,30 @@
       },
       "revId": "90f0b860a7e3ce244b4a0995b790cda9205bd1e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934f0e45_48a469a3",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-22T20:54:02Z",
+      "side": 1,
+      "message": "Thinking more, `from_raw_parts_mut` is actually not needed. I can track the initial aligned part and offset from there to one byte before where the actual array start. This should achieve the same.",
+      "parentUuid": "52fa6698_8a667723",
+      "range": {
+        "startLine": 1046,
+        "startChar": 21,
+        "endLine": 1046,
+        "endChar": 55
+      },
+      "revId": "90f0b860a7e3ce244b4a0995b790cda9205bd1e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
