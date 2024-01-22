@@ -12,11 +12,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-load("@rules_rust//rust:defs.bzl", "rust_library")
+package(
+    default_visibility = ["//visibility:public"],
+)
 
-rust_library(
-    name = "byteorder",
-    srcs = glob(["**/*.rs"]),
-    edition = "2021",
-    visibility = ["//visibility:public"],
+exports_files(glob(["**/*"]))
+
+cc_library(
+    name = "gbl_deps",
+    hdrs = ["deps/include/inttypes.h"],
+    includes = ["./deps/include"],
 )
