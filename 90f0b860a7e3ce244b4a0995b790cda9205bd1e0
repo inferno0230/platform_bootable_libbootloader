@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52fa6698_8a667723",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-22T19:30:58Z",
+      "side": 1,
+      "message": "nit: technically this does violate the safety requirements of `from_raw_parts_mut()` (https://doc.rust-lang.org/beta/std/slice/fn.from_raw_parts_mut.html) since this pointer address is not part of the single allocated object. Rust does some optimizations and fancy stuff under the hood such that this can result in UB even if you never actually try to access the invalid data.\n\nIt\u0027s *probably* going to work fine for a unit test, but could we do +1 instead here (and then -1 for the size param) just to keep it in defined behavior?",
+      "range": {
+        "startLine": 1046,
+        "startChar": 21,
+        "endLine": 1046,
+        "endChar": 55
+      },
+      "revId": "90f0b860a7e3ce244b4a0995b790cda9205bd1e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
