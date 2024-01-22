@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b886d83c_1638d19d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3269840
+      },
+      "writtenOn": "2024-01-22T19:03:12Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/+/master:prebuilts/android-emulator/linux-x86_64/lib/emulated_bluetooth_device.proto",
+      "revId": "16b68385393447514a7570c905b9cec3b6b95093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
