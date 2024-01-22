@@ -197,7 +197,9 @@ pub fn fuchsia_boot_demo(efi_entry: EfiEntry) -> Result<()> {
         // an raw zbi blob in device tree. Long term we want to support adding from EFI memory maps
         // if none is provided.
         let (_, remains) = zbi_get_unused_buffer(relocated)?;
-        let _ = efi::exit_boot_services(efi_entry, remains).unwrap();
+        // Buffer for memory descriptor must be 8-byte aligned.
+        let efi_mmap_buf = aligned_subslice(remains, 8)?;
+        let _ = efi::exit_boot_services(efi_entry, efi_mmap_buf).unwrap();
         // SAFETY: For demo, we assume images are provided valid.
         unsafe { boot::aarch64::jump_zircon_el2_or_lower(kernel_entry, original) };
     }
