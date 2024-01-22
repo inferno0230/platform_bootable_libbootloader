@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3709030e_fc1ae770",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-22T18:17:10Z",
+      "side": 1,
+      "message": "optional: would it be cleaner to just align `mmap_buffer` internally here so the callers don\u0027t have to worry about it?",
+      "revId": "d9bdeade362e67ef52842d45568da0080e27e1c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
