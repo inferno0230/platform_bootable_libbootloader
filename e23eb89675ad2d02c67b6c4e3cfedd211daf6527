@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7515c7_a1cfac03",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-22T18:45:56Z",
+      "side": 1,
+      "message": "Personal preference: could these expressions be lifted out of the call to `avb::slot_verify`? I think it\u0027s a little easier to read if `?` operators are either on their own or in a chain of calls for a single object. It makes it more clear where errors come from on a cursory read.\n\n```\nlet requested_partitions \u003d \u0026[CStr::from_bytes_with_nul(b\"\\0\").map_err(|_| Error::Internal)?][..];\nlet avb_suffix \u003d Some(CStr::from_bytes_with_nul(b\"\\0\").map_err(|_| Error::Internal)?);\nlet verified_data \u003d VerifiedData(acb::slot_verify(\n    avb_ops,\n    requested_partitions,\n    avb_suffix,\n    avb::SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE,\n    avb::HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_EIO,\n)?;\nOk(verified_data)\n```",
+      "range": {
+        "startLine": 326,
+        "startChar": 12,
+        "endLine": 327,
+        "endChar": 95
+      },
+      "revId": "e23eb89675ad2d02c67b6c4e3cfedd211daf6527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416c62bd_1785a4af",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-22T18:45:56Z",
+      "side": 1,
+      "message": "I\u0027ve got some WIP changes to `load_verify_boot` that I\u0027d like to land before there are additional changes.",
+      "range": {
+        "startLine": 465,
+        "startChar": 1,
+        "endLine": 471,
+        "endChar": 1
+      },
+      "revId": "e23eb89675ad2d02c67b6c4e3cfedd211daf6527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe70b47_7097c9e7",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-22T18:45:56Z",
+      "side": 1,
+      "message": "We will also need to write to partitions as part of updating slot metadata and flashing from fastboot. Do we want that functionality to live in a different trait?",
+      "range": {
+        "startLine": 584,
+        "startChar": 8,
+        "endLine": 586,
+        "endChar": 9
+      },
+      "revId": "e23eb89675ad2d02c67b6c4e3cfedd211daf6527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
