@@ -20,14 +20,74 @@ use bootconfig::{BootConfigBuilder, BootConfigError};
 use bootimg::{BootImage, VendorImageHeader};
 use efi::{exit_boot_services, EfiEntry};
 use fdt::Fdt;
+use libavb_rust::Ops;
 
+use crate::error::{EfiAppError, GblEfiError, Result};
 use crate::utils::{
     aligned_subslice, cstr_bytes_to_str, find_gpt_devices, get_efi_fdt, usize_add, usize_roundup,
-    EfiAppError, GblEfiError, Result,
+    MultiGptDevices,
 };
+
+use crate::avb::GblEfiAvbOps;
+use libavb_rust::{slot_verify, HashtreeErrorMode, SlotVerifyFlags};
 
 // Linux kernel requires 2MB alignment.
 const KERNEL_ALIGNMENT: usize = 2 * 1024 * 1024;
+
+const FDT_ALIGNMENT: usize = 8;
+
+/// A helper macro for creating a null-terminated string literal as CStr.
+macro_rules! cstr_literal {
+    ( $( $x:expr ),* $(,)?) => {
+       CStr::from_bytes_until_nul(core::concat!($($x),*, "\0").as_bytes()).unwrap()
+    };
+}
+
+/// Helper function for performing libavb verification.
+fn avb_verify_slot<'a, 'b, 'c>(
+    gpt_dev: &'b mut MultiGptDevices<'a>,
+    kernel: &'b [u8],
+    vendor_boot: &'b [u8],
+    init_boot: &'b [u8],
+    bootconfig_builder: &'b mut BootConfigBuilder<'c>,
+) -> Result<()> {
+    let preloaded = [("boot", kernel), ("vendor_boot", vendor_boot), ("init_boot", init_boot)];
+    let mut avb_ops = GblEfiAvbOps::new(gpt_dev, Some(&preloaded));
+    // Put into a sub-scope to force the returned `SlotVerifyData` to go out of scope earlier so
+    // that `avb_ops` can be used again. Alternatively, we can add a `SlotVerifyData::avb_ops()`
+    // getter method.
+    {
+        let res = slot_verify(
+            &mut avb_ops,
+            &[cstr_literal!("boot"), cstr_literal!("vendor_boot"), cstr_literal!("init_boot")],
+            Some(cstr_literal!("_a")),
+            SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE,
+            HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_RESTART_AND_INVALIDATE,
+        )
+        .map_err(|e| Into::<GblEfiError>::into(e.without_verify_data()))?;
+
+        // Append avb generated bootconfig.
+        for cmdline_arg in res.cmdline().to_str().unwrap().split(' ') {
+            bootconfig_builder.add_with(|out| {
+                let size = cmdline_arg.as_bytes().len();
+                out[..size].clone_from_slice(cmdline_arg.as_bytes());
+                out[size] = b'\n';
+                Ok(size + 1)
+            })?;
+        }
+    }
+    // Append "androidboot.verifiedbootstate="
+    write!(
+        bootconfig_builder,
+        "androidboot.verifiedbootstate={}\n",
+        match avb_ops.read_is_device_unlocked()? {
+            true => "orange",
+            _ => "green",
+        }
+    )
+    .map_err(|_| EfiAppError::BufferTooSmall)?;
+    Ok(())
+}
 
 /// Loads Android images from disk and fixes up bootconfig, commandline, and FDT.
 ///
@@ -101,14 +161,28 @@ pub fn load_android_simple<'a>(
     efi_print!(efi_entry, "init_boot image size: {}\n", generic_ramdisk_size);
 
     // Load and prepare various images.
+    let images_buffer = aligned_subslice(load, KERNEL_ALIGNMENT)?;
+    let load = &mut images_buffer[..];
 
     // Load kernel
-    let load = aligned_subslice(load, KERNEL_ALIGNMENT)?;
-    let (kernel_load_buffer, load) = load.split_at_mut(kernel_size);
-    gpt_devices.read_gpt_partition("boot_a", kernel_hdr_size as u64, kernel_load_buffer)?;
+    // Kernel may need to reserve additional memory after it. Thus we to put it after all other
+    // images to make sure the reserved memory doesn't overlap. We first load it to the tail of the
+    // buffer then move it forward as much as possible after all other images are loaded and
+    // finalized.
+    let kernel_load_offset = (|| {
+        let off = load.len().checked_sub(kernel_size)?;
+        // Round down to align the address to `KERNEL_ALIGNMENT`.
+        off.checked_sub(load[off..].as_ptr() as usize % KERNEL_ALIGNMENT)
+    })()
+    .ok_or_else(|| EfiAppError::BufferTooSmall)?;
+    let (load, kernel_tail_buffer) = load.split_at_mut(kernel_load_offset);
+    gpt_devices.read_gpt_partition(
+        "boot_a",
+        kernel_hdr_size as u64,
+        &mut kernel_tail_buffer[..kernel_size],
+    )?;
 
     // Load vendor ramdisk
-    let load = aligned_subslice(load, KERNEL_ALIGNMENT)?;
     let mut ramdisk_load_curr = 0;
     gpt_devices.read_gpt_partition(
         "vendor_boot_a",
@@ -125,15 +199,25 @@ pub fn load_android_simple<'a>(
     )?;
     ramdisk_load_curr = usize_add(ramdisk_load_curr, generic_ramdisk_size)?;
 
-    // Use the remaining buffer for bootconfig
-    let mut bootconfig_builder = BootConfigBuilder::new(&mut load[ramdisk_load_curr..])?;
+    // Prepare partition data for avb verification
+    let (vendor_boot_load_buffer, remains) = load.split_at_mut(vendor_ramdisk_size);
+    let (init_boot_load_buffer, remains) = remains.split_at_mut(generic_ramdisk_size);
+    // Prepare a BootConfigBuilder to add avb generated bootconfig.
+    let mut bootconfig_builder = BootConfigBuilder::new(remains)?;
+    // Perform avb verification.
+    avb_verify_slot(
+        &mut gpt_devices,
+        kernel_tail_buffer,
+        vendor_boot_load_buffer,
+        init_boot_load_buffer,
+        &mut bootconfig_builder,
+    )?;
+
     // Add slot index
     bootconfig_builder.add("androidboot.slot_suffix=_a\n")?;
 
     // Boot into Android
     bootconfig_builder.add("androidboot.force_normal_boot=1\n")?;
-    // To ignore AVB failure
-    bootconfig_builder.add("androidboot.verifiedbootstate=orange\n")?;
 
     // V4 image has vendor bootconfig.
     if let VendorImageHeader::V4(ref hdr) = vendor_boot_header {
@@ -189,7 +273,7 @@ pub fn load_android_simple<'a>(
     // Use the remaining load buffer for updating FDT.
     let (ramdisk_load_buffer, load) = load.split_at_mut(ramdisk_load_curr);
     // libfdt requires FDT buffer to be 8-byte aligned.
-    let load = aligned_subslice(load, 8)?;
+    let load = aligned_subslice(load, FDT_ALIGNMENT)?;
     let mut fdt = Fdt::new_from_init(&mut load[..], fdt_bytes)?;
 
     // Add ramdisk range to FDT
@@ -231,9 +315,23 @@ pub fn load_android_simple<'a>(
     // Finalize FDT to actual used size.
     fdt.shrink_to_fit()?;
 
+    // Move the kernel forward as much as possible to preserve more space after it. Recalculate
+    // all images subslices.
+    let kernel_tail_buffer_size = kernel_tail_buffer.len();
+    let ramdisk_load_buffer_size = ramdisk_load_buffer.len();
     let fdt_len = fdt.header_ref()?.actual_size();
-    let (fdt_load_buffer, remains) = load.split_at_mut(fdt_len);
-    Ok((kernel_load_buffer, ramdisk_load_buffer, fdt_load_buffer, remains))
+    // Split out the ramdisk.
+    let (ramdisk, remains) = images_buffer.split_at_mut(ramdisk_load_buffer_size);
+    // Split out the fdt.
+    let (fdt, kernel) = aligned_subslice(remains, FDT_ALIGNMENT)?.split_at_mut(fdt_len);
+    // Move the kernel from the tail to front as much as possible.
+    let kernel = aligned_subslice(kernel, KERNEL_ALIGNMENT)?;
+    let kernel_start = kernel.len().checked_sub(kernel_tail_buffer_size).unwrap();
+    kernel.copy_within(kernel_start..kernel_start.checked_add(kernel_size).unwrap(), 0);
+    // Split out the remaining buffer.
+    let (kernel, remains) = kernel.split_at_mut(kernel_size);
+
+    return Ok((kernel, ramdisk, fdt, remains));
 }
 
 // The following implements a demo for booting Android from disk. It can be run from
