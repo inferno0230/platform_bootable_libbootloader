@@ -169,6 +169,10 @@ pub unsafe fn initialize(
 /// Existing heap allocated memories will maintain their states. All system memory including them
 /// will be under onwership of the subsequent OS or OS loader code.
 pub fn exit_boot_services(entry: EfiEntry, mmap_buffer: &mut [u8]) -> EfiResult<EfiMemoryMap> {
+    if (mmap_buffer.as_ptr() as usize) % core::mem::align_of::<EfiMemoryDescriptor>() != 0 {
+        return Err(EFI_STATUS_INVALID_PARAMETER.into());
+    }
+
     let res = entry.system_table().boot_services().get_memory_map(mmap_buffer)?;
     entry.system_table().boot_services().exit_boot_services(&res)?;
     // SAFETY:
@@ -979,6 +983,51 @@ mod test {
             // Validate that the returned `EfiMemoryMap` has the correct map_key.
             assert_eq!(desc.map_key(), map_key);
         })
+    }
+
+    #[test]
+    fn test_exit_boot_services_unaligned_buffer() {
+        run_test(|image_handle, systab_ptr| {
+            let efi_entry = EfiEntry { image_handle, systab_ptr };
+            // Create a buffer for 2 EfiMemoryDescriptor.
+            let mut descriptors: [EfiMemoryDescriptor; 2] = [
+                EfiMemoryDescriptor {
+                    memory_type: EFI_MEMORY_TYPE_LOADER_DATA,
+                    padding: 0,
+                    physical_start: 0,
+                    virtual_start: 0,
+                    number_of_pages: 0,
+                    attributes: 0,
+                },
+                EfiMemoryDescriptor {
+                    memory_type: EFI_MEMORY_TYPE_LOADER_CODE,
+                    padding: 0,
+                    physical_start: 0,
+                    virtual_start: 0,
+                    number_of_pages: 0,
+                    attributes: 0,
+                },
+            ];
+            let map_key: usize = 12345;
+            // Set up get_memory_map trace.
+            EFI_CALL_TRACES.with(|traces| {
+                // Output only the first EfiMemoryDescriptor.
+                traces.borrow_mut().get_memory_map_trace.outputs =
+                    VecDeque::from([(map_key, 1 * size_of::<EfiMemoryDescriptor>())]);
+            });
+
+            // SAFETY: Buffer is guaranteed valid.
+            let buffer = unsafe {
+                from_raw_parts_mut(
+                    // Make the buffer unaligned by offsetting 1 byte.
+                    (descriptors.as_mut_ptr() as *mut u8).add(1),
+                    (descriptors.len() - 1) * size_of::<EfiMemoryDescriptor>(),
+                )
+            };
+
+            // Should fail due to unaligned output buffer.
+            assert!(super::exit_boot_services(efi_entry, buffer).is_err())
+        });
     }
 
     #[test]

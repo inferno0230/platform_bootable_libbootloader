@@ -275,7 +275,9 @@ pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
     #[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
     {
         let fdt = fdt::Fdt::new(&fdt[..])?;
-        let efi_mmap = exit_boot_services(entry, remains)?;
+        let efi_mmap_buf = aligned_subslice(remains, 8)?;
+        // Buffer for memory descriptor must be 8-byte aligned.
+        let efi_mmap = exit_boot_services(entry, efi_mmap_buf)?;
         // SAFETY: We currently target at Cuttlefish emulator where images are provided valid.
         unsafe {
             boot::x86::boot_linux_bzimage(
