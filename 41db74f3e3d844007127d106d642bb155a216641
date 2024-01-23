@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a05df0_4f2e5e45",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-23T00:33:19Z",
+      "side": 1,
+      "message": "Ack, good catch.",
+      "parentUuid": "7a205d8c_ab993e1e",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "41db74f3e3d844007127d106d642bb155a216641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd7e42ec_eb11fc8f",
@@ -37,6 +61,54 @@
       "writtenOn": "2024-01-23T00:27:46Z",
       "side": 1,
       "message": "duplicate?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "41db74f3e3d844007127d106d642bb155a216641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e223fc6_3e1c3d89",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-23T00:33:19Z",
+      "side": 1,
+      "message": "Ack, good catch.",
+      "parentUuid": "cd7e42ec_eb11fc8f",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "41db74f3e3d844007127d106d642bb155a216641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3561e13d_56e168d1",
+        "filename": "gbl/libgbl/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-23T00:33:19Z",
+      "side": 1,
+      "message": "Ack, good catch.",
+      "parentUuid": "cd7e42ec_eb11fc8f",
       "range": {
         "startLine": 61,
         "startChar": 0,
