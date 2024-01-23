@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d54de9_40113625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-01-23T18:45:06Z",
+      "side": 1,
+      "message": "This is a mostly WIP patch, intending to land changes to `load_verify_boot` before https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/2902067",
+      "revId": "41db74f3e3d844007127d106d642bb155a216641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a205d8c_ab993e1e",
