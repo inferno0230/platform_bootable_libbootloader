@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c259bbce_15d12d70",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-25T21:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19095bd1_79261832",
+      "range": {
+        "startLine": 212,
+        "startChar": 24,
+        "endLine": 212,
+        "endChar": 48
+      },
+      "revId": "aba2d1b9abd05df406b2f4cc3056130e562eb4dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f60200c3_cc0211e3",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-25T19:23:08Z",
       "side": 1,
       "message": "nit: \"backward\" might make more sense here since we\u0027re shifting it to lower memory?",
+      "range": {
+        "startLine": 249,
+        "startChar": 23,
+        "endLine": 249,
+        "endChar": 30
+      },
+      "revId": "aba2d1b9abd05df406b2f4cc3056130e562eb4dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a967461b_50f7b4c1",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-25T21:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f60200c3_cc0211e3",
       "range": {
         "startLine": 249,
         "startChar": 23,
