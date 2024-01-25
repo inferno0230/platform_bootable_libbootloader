@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3883638_dc6915f5",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-25T19:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87d363e9_f3e6066c",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 63
+      },
+      "revId": "bc3c422749c8a6bf390cba5507cf83ba9dcacef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "738c8ebe_64151e02",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-25T18:10:28Z",
       "side": 1,
       "message": "Could we just load the kernel last to the correct buffer location, or do the other loaded images depend on data in the kernel?",
+      "range": {
+        "startLine": 111,
+        "startChar": 71,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "bc3c422749c8a6bf390cba5507cf83ba9dcacef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc21aca_c6392d48",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-25T19:11:46Z",
+      "side": 1,
+      "message": "Yes. Bootconfig is part of ramdisk and its size won\u0027t be known until we do avb verification and added the generated commandline to it. Thus we have to load the kernel first.",
+      "parentUuid": "738c8ebe_64151e02",
       "range": {
         "startLine": 111,
         "startChar": 71,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4983cea6_d79296ca",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-25T19:11:46Z",
+      "side": 1,
+      "message": "Done. It was a trivial hack for me to avoid writing `.ok_or_else(|| EfiAppError::BufferTooSmall)?` twice. But it\u0027s probably clearer not to do this.",
+      "parentUuid": "9033076e_3f1cb5de",
+      "range": {
+        "startLine": 114,
+        "startChar": 29,
+        "endLine": 114,
+        "endChar": 32
+      },
+      "revId": "bc3c422749c8a6bf390cba5507cf83ba9dcacef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57632b40_b4d23bd5",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-01-25T18:10:28Z",
       "side": 1,
       "message": "nit: not new to this patch and it looks like in practice this will always be fine, but might as well do `try_from()` or `try_into()` here to be 100% sure we never lose information when converting (same below)",
+      "range": {
+        "startLine": 123,
+        "startChar": 24,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "revId": "bc3c422749c8a6bf390cba5507cf83ba9dcacef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a5a2b6_686bda6e",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-25T19:11:46Z",
+      "side": 1,
+      "message": "Done. Fixed this and a few others in this file.",
+      "parentUuid": "57632b40_b4d23bd5",
       "range": {
         "startLine": 123,
         "startChar": 24,
