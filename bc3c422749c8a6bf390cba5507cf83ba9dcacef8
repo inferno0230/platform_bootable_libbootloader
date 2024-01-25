@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac020b3_67086ca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-25T17:21:21Z",
+      "side": 1,
+      "message": "This fixes a issue that causes mainline riscv64 kernel to fail. The boot image is ~33mb, but it reserved upto 46mb in memory.",
+      "revId": "bc3c422749c8a6bf390cba5507cf83ba9dcacef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
