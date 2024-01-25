@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24def68c_1d1f2b64",
+        "filename": "gbl/libgbl/src/error.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-25T07:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae933b4_8ded6936",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "e23eb89675ad2d02c67b6c4e3cfedd211daf6527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f226ac6_6954b1aa",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-23T00:39:54Z",
       "side": 1,
       "message": "nit: this adds a dependency on the exact output string of libavb, which can be brittle and cause confusion if someone tries to change it later. Can we remove this dependency, e.g. maybe by telling the formatter to use whatever the library gives us?\n\n```\nassert_eq!(\n    format!(\"Avb slot verification failed: {}\", SlotVerifyError::Io),\n    format!(\"{}\", Error::AvbSlotVerifyError(SlotVerifyError::Io))\n);\n```",
+      "range": {
+        "startLine": 85,
+        "startChar": 13,
+        "endLine": 85,
+        "endChar": 52
+      },
+      "revId": "e23eb89675ad2d02c67b6c4e3cfedd211daf6527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fef2629_19cd5e8a",
+        "filename": "gbl/libgbl/src/error.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-25T07:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f226ac6_6954b1aa",
       "range": {
         "startLine": 85,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51969f01_5c0d856e",
+        "filename": "gbl/libgbl/src/error.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-25T07:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff651b51_35a55d62",
+      "range": {
+        "startLine": 89,
+        "startChar": 52,
+        "endLine": 89,
+        "endChar": 64
+      },
+      "revId": "e23eb89675ad2d02c67b6c4e3cfedd211daf6527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e6fbe7e_95a6df45",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-01-23T00:39:54Z",
       "side": 1,
       "message": "nit: slight terminology mismatch here, if you want to pass the full verification data I would call this param `verified_data`, but if you just want to pass descriptors then the caller should extract them ahead of time and just pass `\u0026[Descriptor]` (same below)",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 42
+      },
+      "revId": "e23eb89675ad2d02c67b6c4e3cfedd211daf6527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9e9a73_3ccf608b",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-25T07:30:36Z",
+      "side": 1,
+      "message": "You are right. I\u0027ll rename variable to be `verified_data` for now. If it changes we\u0027ll rename it.",
+      "parentUuid": "9e6fbe7e_95a6df45",
       "range": {
         "startLine": 113,
         "startChar": 4,
@@ -140,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77da48a_0fd7cd61",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-25T07:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d95904_1da2480c",
+      "range": {
+        "startLine": 326,
+        "startChar": 12,
+        "endLine": 327,
+        "endChar": 95
+      },
+      "revId": "e23eb89675ad2d02c67b6c4e3cfedd211daf6527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "416c62bd_1785a4af",
@@ -176,6 +296,24 @@
       "writtenOn": "2024-01-23T00:39:54Z",
       "side": 1,
       "message": "optional nit: IIUC it\u0027s a bit more Rust idiomatic to group all `use` statements at the top of the module scope.",
+      "revId": "e23eb89675ad2d02c67b6c4e3cfedd211daf6527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10fb2e80_66a31bc6",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-25T07:30:36Z",
+      "side": 1,
+      "message": "Yes, this was temp use I thought to remove or move up.",
+      "parentUuid": "b5711b06_ce2568bd",
       "revId": "e23eb89675ad2d02c67b6c4e3cfedd211daf6527",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -240,6 +378,30 @@
       "writtenOn": "2024-01-23T00:39:54Z",
       "side": 1,
       "message": "What\u0027s the purpose of the `as Context` here?",
+      "range": {
+        "startLine": 57,
+        "startChar": 73,
+        "endLine": 57,
+        "endChar": 84
+      },
+      "revId": "e23eb89675ad2d02c67b6c4e3cfedd211daf6527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac8fb7d_a3f1d7a1",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-01-25T07:30:36Z",
+      "side": 1,
+      "message": "That is to make compiler happy. Looks like it can\u0027t deduct correct type from `Self::Context::Digest`",
+      "parentUuid": "305aa70a_f7a02117",
       "range": {
         "startLine": 57,
         "startChar": 73,
