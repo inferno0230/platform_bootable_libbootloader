@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de486994_8d3e60f4",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-25T19:23:08Z",
+      "side": 1,
+      "message": "Oh I didn\u0027t realize you were still returning the same order sorry, I suppose we don\u0027t necessarily have to return them in memory-order, but it might be a little more intuitive. If you prefer the old order though it\u0027s fine as well.",
+      "parentUuid": "a3883638_dc6915f5",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 63
+      },
+      "revId": "bc3c422749c8a6bf390cba5507cf83ba9dcacef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "738c8ebe_64151e02",
@@ -112,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b148b26b_1480980c",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-25T19:23:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7bc21aca_c6392d48",
+      "range": {
+        "startLine": 111,
+        "startChar": 71,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "bc3c422749c8a6bf390cba5507cf83ba9dcacef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9033076e_3f1cb5de",
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "Done. It was a trivial hack for me to avoid writing `.ok_or_else(|| EfiAppError::BufferTooSmall)?` twice. But it\u0027s probably clearer not to do this.",
       "parentUuid": "9033076e_3f1cb5de",
+      "range": {
+        "startLine": 114,
+        "startChar": 29,
+        "endLine": 114,
+        "endChar": 32
+      },
+      "revId": "bc3c422749c8a6bf390cba5507cf83ba9dcacef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7598bc25_20acaae8",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-25T19:23:08Z",
+      "side": 1,
+      "message": "Ah gotcha, yeah it\u0027s annoying we have to do this but I think in this case more readable just to do it twice. I wish `checked_*()` returned a `Result` instead of `Option` to make `?` chaining easier :/",
+      "parentUuid": "4983cea6_d79296ca",
       "range": {
         "startLine": 114,
         "startChar": 29,
