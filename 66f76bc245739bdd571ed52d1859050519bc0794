@@ -242,6 +242,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3590e7e_f715c588",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-26T18:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c66f82c4_dda89c6f",
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3345db69_ff2d653e",
@@ -259,6 +277,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2753c1a_ee7118b6",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-26T18:47:16Z",
+      "side": 1,
+      "message": "Done. Ah thanks. I didn\u0027t realize I cast it to mut unnecessarily.",
+      "parentUuid": "3345db69_ff2d653e",
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff90c60b_f0f242af",
@@ -272,6 +308,24 @@
       "writtenOn": "2024-01-26T09:17:59Z",
       "side": 1,
       "message": "You want to abort the program if `c \u003e 256` or `c \u003c 0`?",
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07540c49_5f18731c",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-26T18:47:16Z",
+      "side": 1,
+      "message": "Done. It shouldn\u0027t. Changed to a normal cast.",
+      "parentUuid": "ff90c60b_f0f242af",
       "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -312,6 +366,24 @@
       "writtenOn": "2024-01-26T09:17:59Z",
       "side": 1,
       "message": "Missing safety comment.",
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2ded16_8026ec9b",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-01-26T18:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0df46c4_f961f76a",
       "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
