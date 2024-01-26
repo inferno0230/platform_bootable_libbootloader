@@ -20,6 +20,213 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3f2c3ca_35d03d0d",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-26T18:43:58Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/main/+/main:external/avb/README.md;l\u003d1059?q\u003dAVB_HASHTREE_ERROR_MODE_RESTART_AND_INVALIDATE\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain seems to indicate that this mode is deprecated but I don\u0027t fully understand the dm-verity flow so I\u0027m not sure - should we be using a different mode or is this actually the standard for Android?",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 73
+      },
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69684e6f_f5203ba0",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-26T18:43:58Z",
+      "side": 1,
+      "message": "Can we we use `write!()` here like below? Seems a little more readable, and I like that it errors out if we run out of buffer space rather than panicking.",
+      "range": {
+        "startLine": 72,
+        "startChar": 27,
+        "endLine": 72,
+        "endChar": 35
+      },
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d8d92e_cc0c7a3d",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-26T18:43:58Z",
+      "side": 1,
+      "message": "optional: we do this conversion a lot, I don\u0027t think there\u0027s a way to auto-convert unfortunately since we don\u0027t own either type, but might be worth declaring a small helper at least so this gets a little shorter:\n\n```\nlet part_str \u003d cstr_to_str(partition)?;\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 33,
+        "endLine": 48,
+        "endChar": 79
+      },
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08d6a83_57d3f73e",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-26T18:43:58Z",
+      "side": 1,
+      "message": "optional: maybe `Oom` here instead, since the partition exists but is too large to represent as a `u64`? It\u0027s not exactly OOM but kind of related.",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 54,
+        "endChar": 49
+      },
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b9002e7_4f4ac32f",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-26T18:43:58Z",
+      "side": 1,
+      "message": "Should this be `checked_sub()` just to be safe?",
+      "range": {
+        "startLine": 56,
+        "startChar": 36,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ddf96ce_edbb8dc7",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-26T18:43:58Z",
+      "side": 1,
+      "message": "Isn\u0027t the result of the subtraction already a `u64`?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 57
+      },
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a4727c_9c04fb48",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-26T18:43:58Z",
+      "side": 1,
+      "message": "nit: can we shorten this to `ok_or(IoError::NotImplemented)`? (same below)",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd33ff7_a75630e9",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-26T18:43:58Z",
+      "side": 1,
+      "message": "unlocked? Since we\u0027re returning `true`",
+      "range": {
+        "startLine": 101,
+        "startChar": 35,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed12444_7d041591",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-26T18:43:58Z",
+      "side": 1,
+      "message": "I\u0027m a bit surprised the compiler allows this for the function signatures declared in https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_sysdeps.h - won\u0027t there be a bunch of junk left on the stack that the caller pushed as arguments and we never clean up?\n\nI\u0027m hoping to come back to this at some point and provide a real Rust API rather than requiring users to implement these C functions :/",
+      "range": {
+        "startLine": 154,
+        "startChar": 18,
+        "endLine": 154,
+        "endChar": 28
+      },
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c66f82c4_dda89c6f",
         "filename": "gbl/efi/src/avb.rs",
         "patchSetId": 2
@@ -65,6 +272,29 @@
       "writtenOn": "2024-01-26T09:17:59Z",
       "side": 1,
       "message": "You want to abort the program if `c \u003e 256` or `c \u003c 0`?",
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e85148a_1eeeaf9e",
+        "filename": "gbl/libbootconfig/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-26T18:43:58Z",
+      "side": 1,
+      "message": "Can we check this length first so that we error instead of panicking if we run out of buffer?",
+      "range": {
+        "startLine": 146,
+        "startChar": 18,
+        "endLine": 146,
+        "endChar": 25
+      },
       "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
