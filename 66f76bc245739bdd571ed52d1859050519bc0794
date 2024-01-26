@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fedad6f3_c2662b8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-01-26T09:17:59Z",
+      "side": 1,
+      "message": "Unsafe Rust review: A few nits, but mostly looks good.",
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66f82c4_dda89c6f",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-01-26T09:17:59Z",
+      "side": 1,
+      "message": "Usually you would just do `unsafe { \u0026mut *dividend }`, but I guess it\u0027s nice if you want the null check.",
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3345db69_ff2d653e",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-01-26T09:17:59Z",
+      "side": 1,
+      "message": "It\u0027s generally recommended that you use the `cast` method rather than use `as` casts, since the `cast` method cannot be used to cast from const to mut.",
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff90c60b_f0f242af",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-01-26T09:17:59Z",
+      "side": 1,
+      "message": "You want to abort the program if `c \u003e 256` or `c \u003c 0`?",
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0df46c4_f961f76a",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-01-26T09:17:59Z",
+      "side": 1,
+      "message": "Missing safety comment.",
+      "revId": "66f76bc245739bdd571ed52d1859050519bc0794",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
