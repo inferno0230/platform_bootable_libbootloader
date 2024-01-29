@@ -33,8 +33,6 @@ typedef enum { EFI_NATIVE_INTERFACE } EFI_INTERFACE_TYPE;
 
 typedef EFI_INTERFACE_TYPE EfiInterfaceType;
 
-typedef size_t EfiTpl;
-
 typedef enum EFI_ALLOCATOR_TYPE {
   ALLOCATE_ANY_PAGES,
   ALLOCATE_MAX_ADDRESS,
@@ -50,6 +48,15 @@ typedef enum EFI_OPEN_PROTOCOL_ATTRIBUTE : uint32_t {
   BY_DRIVER = 0x00000010,
   EXCLUSIVE = 0x00000020,
 } EfiOpenProtocolAttributes;
+
+struct EfiOpenProtocolAttributesField {
+  uint8_t by_handle_protocol: 1;
+  uint8_t get_protocol: 1;
+  uint8_t test_protocol: 1;
+  uint8_t by_child_controller: 1;  
+  uint8_t by_driver: 1;
+  uint8_t exclusive: 1;
+};
 
 typedef struct {
   uint32_t memory_type;
@@ -133,7 +140,7 @@ typedef struct {
   EfiStatus (*calculate_crc32)(void* data, size_t len, uint32_t* crc32);
   void (*copy_mem)(void* dest, const void* src, size_t len);
   void (*set_mem)(void* buf, size_t len, uint8_t val);
-  EfiStatus (*create_event_ex)(uint32_t type, EfiTpl notify_tpl, EfiEventNotify notify_fn,
+  EfiStatus (*create_event_ex)(EfiEventType type, EfiTpl notify_tpl, EfiEventNotify notify_fn,
                                const void* notify_ctx, const EfiGuid* event_group, EfiEvent* event);
 } EfiBootService;
 

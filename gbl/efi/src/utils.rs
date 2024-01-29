@@ -19,7 +19,7 @@ use crate::error::{EfiAppError, Result};
 use efi::defs::EfiGuid;
 use efi::{
     BlockIoProtocol, DeviceHandle, DevicePathProtocol, DevicePathText, DevicePathToTextProtocol,
-    EfiEntry, LoadedImageProtocol, Protocol,
+    EfiEntry, LoadedImageProtocol, Protocol, SimpleNetworkProtocol,
 };
 use fdt::FdtHeader;
 use gbl_storage::{required_scratch_size, BlockDevice, Gpt, GptEntry};
@@ -32,7 +32,10 @@ pub const EFI_DTB_TABLE_GUID: EfiGuid =
 #[macro_export]
 macro_rules! efi_print {
     ( $efi_entry:expr, $( $x:expr ),* ) => {
-        write!($efi_entry.system_table().con_out().unwrap(), $($x,)*).unwrap()
+        {
+            use core::fmt::Write;
+            write!($efi_entry.system_table().con_out().unwrap(), $($x,)*).unwrap()
+        }
     };
 }
 
@@ -299,4 +302,26 @@ pub fn cstr_bytes_to_str(data: &[u8]) -> Result<&str> {
         .map_err(|_| EfiAppError::InvalidString)?
         .to_str()
         .map_err(|_| EfiAppError::InvalidString)?)
+}
+
+/// Find the first available network device.
+pub fn find_net_device(efi_entry: &EfiEntry) -> Result<(DeviceHandle, DevicePathText)> {
+    // Find the device whose path is the "smallest" lexicographically, this ensures that it's not
+    // any child network device of some other node. e1000 tends to add a child network device for
+    // ipv4 and ipv6 configuration information.
+    efi_entry
+        .system_table()
+        .boot_services()
+        .locate_handle_buffer_by_protocol::<SimpleNetworkProtocol>()?
+        .handles()
+        .iter()
+        .map(|handle| (*handle, get_device_path(efi_entry, *handle)))
+        // Ignore devices that fail to get device path.
+        .filter(|(_, path)| path.is_ok())
+        .map(|(handle, path)| (handle, path.unwrap()))
+        // Ignore devices that have NULL path.
+        .filter(|(_, path)| path.text().is_some())
+        // Finds the minimum path lexicographically.
+        .min_by(|lhs, rhs| Ord::cmp(lhs.1.text().unwrap(), rhs.1.text().unwrap()))
+        .ok_or(EfiAppError::NotFound.into())
 }
