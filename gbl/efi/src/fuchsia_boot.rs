@@ -14,7 +14,6 @@
 
 use crate::error::{EfiAppError, Result};
 use crate::utils::{aligned_subslice, find_gpt_devices, get_efi_fdt, usize_add};
-use core::fmt::Write;
 use core::mem::size_of;
 use efi::EfiEntry;
 use fdt::Fdt;

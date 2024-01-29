@@ -19,10 +19,11 @@ test_suite(
         "@gbl//libbootimg:libbootimg_test",
         "@gbl//libefi:libefi_test",
         "@gbl//libfdt:libfdt_test",
+        "@gbl//libnet:libnet_test",
         "@gbl//libstorage:gbl_libstorage_test",
         "@gbl//third_party/libzbi:libzbi_test",
 
         # Doc test doesn't work yet.
-        # "@gbl//libstorage:gbl_libstorage_doc_test",
+        #"@gbl//libstorage:gbl_libstorage_doc_test",
     ],
 )
