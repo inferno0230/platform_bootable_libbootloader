@@ -23,7 +23,6 @@
 // For the `vec!` macro
 #[macro_use]
 extern crate alloc;
-use core::fmt::Write;
 
 use efi::defs::EfiSystemTable;
 use efi::initialize;
@@ -39,7 +38,10 @@ mod riscv64;
 mod android_boot;
 mod avb;
 mod error;
+mod fastboot;
 mod fuchsia_boot;
+mod net;
+mod net_smoltcp;
 
 fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -> Result<()> {
     // SAFETY: Called only once here upon EFI app entry.
@@ -47,6 +49,12 @@ fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -
 
     efi_print!(entry, "\n\n****Rust EFI Application****\n\n");
     efi_print!(entry, "Image path: {}\n", loaded_image_path(&entry)?);
+
+    // Custom net stack
+    // net::fastboot_tcp(&entry).unwrap();
+
+    // smoltcp net stack
+    net_smoltcp::fastboot_tcp(&entry).unwrap();
 
     // For simplicity, we pick bootflow based on GPT layout.
     if fuchsia_boot::is_fuchsia_gpt(&entry).is_ok() {

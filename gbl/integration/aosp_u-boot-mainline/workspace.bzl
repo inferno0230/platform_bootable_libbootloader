@@ -20,6 +20,7 @@ u-boot-mainline branch.
 load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe")
 load("@gbl//toolchain:gbl_workspace_util.bzl", "android_rust_prebuilts", "gbl_llvm_prebuilts")
 load("@kernel_toolchain_info//:dict.bzl", "CLANG_VERSION")
+load("@bazel_tools//tools/build_defs/repo:git.bzl", "git_repository")
 
 def define_gbl_workspace(name = None):
     """Set up worksapce dependencies for GBL
@@ -143,6 +144,20 @@ cc_library(
             path = "external/rust/crates/{}".format(crate),
             build_file = "//external/rust/crates/{}:BUILD".format(crate),
         )
+
+    git_repository(
+        name = "smoltcp",
+        commit = "ce42011",
+        remote = "https://github.com/smoltcp-rs/smoltcp.git",
+        build_file = "@gbl//android_external_rust_crates:BUILD.smoltcp.bazel",
+    )
+
+    git_repository(
+        name = "managed",
+        commit = "9215cf6",
+        remote = "https://android.googlesource.com/platform/external/rust/crates/managed",
+        build_file = "@gbl//android_external_rust_crates:BUILD.managed.bazel",
+    )
 
     # Set up a repo to export LLVM tool/library/header/sysroot paths
     gbl_llvm_prebuilts(name = "gbl_llvm_prebuilts")

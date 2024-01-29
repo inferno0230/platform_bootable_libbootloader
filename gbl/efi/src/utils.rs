@@ -19,7 +19,7 @@ use crate::error::{EfiAppError, Result};
 use efi::defs::EfiGuid;
 use efi::{
     BlockIoProtocol, DeviceHandle, DevicePathProtocol, DevicePathText, DevicePathToTextProtocol,
-    EfiEntry, LoadedImageProtocol, Protocol,
+    EfiEntry, LoadedImageProtocol, Protocol, SimpleNetworkProtocol,
 };
 use fdt::FdtHeader;
 use gbl_storage::{required_scratch_size, BlockDevice, Gpt, GptEntry};
@@ -32,7 +32,10 @@ pub const EFI_DTB_TABLE_GUID: EfiGuid =
 #[macro_export]
 macro_rules! efi_print {
     ( $efi_entry:expr, $( $x:expr ),* ) => {
-        write!($efi_entry.system_table().con_out().unwrap(), $($x,)*).unwrap()
+        {
+            use core::fmt::Write;
+            write!($efi_entry.system_table().con_out().unwrap(), $($x,)*).unwrap()
+        }
     };
 }
 
@@ -299,4 +302,32 @@ pub fn cstr_bytes_to_str(data: &[u8]) -> Result<&str> {
         .map_err(|_| EfiAppError::InvalidString)?
         .to_str()
         .map_err(|_| EfiAppError::InvalidString)?)
+}
+
+// Find the first available network device.
+pub fn find_net_device(efi_entry: &EfiEntry) -> Result<DeviceHandle> {
+    let bs = efi_entry.system_table().boot_services();
+    let snp_handles = bs.locate_handle_buffer_by_protocol::<SimpleNetworkProtocol>().unwrap();
+    let handles_and_paths: Vec<(DeviceHandle, DevicePathText)> = snp_handles
+        .handles()
+        .iter()
+        .map(|handle| (*handle, get_device_path(efi_entry, *handle)))
+        // Ignore devices that fail to get device path.
+        .filter(|(_, path)| path.is_ok() && path.as_ref().unwrap().text().is_some())
+        .map(|(handle, path)| (handle, path.unwrap()))
+        .collect();
+    // Ignore devices that are child of another devices. e1000 tends to add a path for ipv4 and
+    // ipv6 configuration information.
+    for (i, (handle, path)) in handles_and_paths.iter().enumerate() {
+        let others = handles_and_paths.get(i + 1..);
+        if others.map_or(false, |other_paths| {
+            other_paths
+                .iter()
+                .any(|(_, other)| path.text().unwrap().starts_with(other.text().unwrap()))
+        }) {
+            continue;
+        }
+        return Ok(*handle);
+    }
+    Err(EfiAppError::NotFound.into())
 }
