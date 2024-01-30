@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0950eda1_ef92e02d",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-30T17:56:31Z",
+      "side": 1,
+      "message": "Do we still need this struct?",
+      "range": {
+        "startLine": 640,
+        "startChar": 4,
+        "endLine": 640,
+        "endChar": 24
+      },
+      "revId": "22f64dd68e73efc164cbae07b846610c55d0e631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
