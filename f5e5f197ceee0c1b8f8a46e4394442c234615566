@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b88ea94_5318b3ee",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-30T21:10:13Z",
+      "side": 1,
+      "message": "nit: update docs to match new param (same for other modified functions)",
+      "range": {
+        "startLine": 248,
+        "startChar": 13,
+        "endLine": 248,
+        "endChar": 44
+      },
+      "revId": "f5e5f197ceee0c1b8f8a46e4394442c234615566",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2356ae64_385c1303",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-30T21:10:13Z",
+      "side": 1,
+      "message": "optional: we use these `slots` types often enough that it might be worth `use`\u0027ing them, but being more explicit is fine as well if you prefer it.",
+      "range": {
+        "startLine": 259,
+        "startChar": 28,
+        "endLine": 259,
+        "endChar": 45
+      },
+      "revId": "f5e5f197ceee0c1b8f8a46e4394442c234615566",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8c146f3_91ea92da",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-30T21:10:13Z",
+      "side": 1,
+      "message": "Should this be `pub`, if this is the supported way for a user to get a `Cursor`?",
+      "range": {
+        "startLine": 272,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 6
+      },
+      "revId": "f5e5f197ceee0c1b8f8a46e4394442c234615566",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdce81ea_27606cc9",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-30T21:10:13Z",
+      "side": 1,
+      "message": "Is this line necessary?",
+      "range": {
+        "startLine": 446,
+        "startChar": 8,
+        "endLine": 446,
+        "endChar": 37
+      },
+      "revId": "f5e5f197ceee0c1b8f8a46e4394442c234615566",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e9c3b5_031321c7",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-30T21:10:13Z",
+      "side": 1,
+      "message": "optional: this feels like a catchall case for the non-continue case, would it be simpler to just make this the `_` match clause?",
+      "range": {
+        "startLine": 459,
+        "startChar": 12,
+        "endLine": 459,
+        "endChar": 89
+      },
+      "revId": "f5e5f197ceee0c1b8f8a46e4394442c234615566",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60cdc088_2783ce2e",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-01-30T21:10:13Z",
+      "side": 1,
+      "message": "At some point we probably want to handle failure here internally, i.e. mark the current slot unbootable (since it failed verification) and then fetch the next slot to try.\n\nIt can be punted to a later CL, but maybe add a TODO here as a reminder?",
+      "range": {
+        "startLine": 467,
+        "startChar": 9,
+        "endLine": 467,
+        "endChar": 10
+      },
+      "revId": "f5e5f197ceee0c1b8f8a46e4394442c234615566",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
