@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b857bd1_466695ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-01T19:50:47Z",
+      "side": 1,
+      "message": "LGTM, just two questions for a followup PR I\u0027m working on.",
+      "revId": "21c37323b6683ea5c3d3789d55bca54f27f92826",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4b8b8a_db4fc1af",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 22
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-01T19:50:47Z",
+      "side": 1,
+      "message": "This should come from the `boot_target`, correct?",
+      "range": {
+        "startLine": 276,
+        "startChar": 25,
+        "endLine": 276,
+        "endChar": 57
+      },
+      "revId": "21c37323b6683ea5c3d3789d55bca54f27f92826",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "777d0767_4b61e906",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 22
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-01T19:50:47Z",
+      "side": 1,
+      "message": "Where should we set a slot to be unbootable if verified boot fails? Inside `load_and_verify_image`, or right here after the call and checking for `Err`? Right here seems better, since we know that the `boot_target` is not `None`.",
+      "range": {
+        "startLine": 494,
+        "startChar": 8,
+        "endLine": 499,
+        "endChar": 11
+      },
+      "revId": "21c37323b6683ea5c3d3789d55bca54f27f92826",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
