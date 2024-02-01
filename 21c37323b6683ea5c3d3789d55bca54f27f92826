@@ -62,6 +62,30 @@
       },
       "revId": "21c37323b6683ea5c3d3789d55bca54f27f92826",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a16866_77baf3bd",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 22
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-01T20:01:00Z",
+      "side": 1,
+      "message": "On second thought, it should happen inside `load_and_verify_image`. That logic has better visibility into whether the failure is e.g. an I/O error or a verification failure.",
+      "parentUuid": "777d0767_4b61e906",
+      "range": {
+        "startLine": 494,
+        "startChar": 8,
+        "endLine": 499,
+        "endChar": 11
+      },
+      "revId": "21c37323b6683ea5c3d3789d55bca54f27f92826",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
