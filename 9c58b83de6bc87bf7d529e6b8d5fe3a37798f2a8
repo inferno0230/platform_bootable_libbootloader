@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d678575c_aa655e6e",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-02T18:50:05Z",
+      "side": 1,
+      "message": "My initial reasoning for using the closure is that it simplifies the type variant unwrapping if all the error handling happens in a chain of monads. I think that the ahead-of-time issue is fixed by using `or_else` instead. Because then the error doesn\u0027t need to be re-returned, the lambda can be simplified and defined inline. I\u0027ll try that and see if it improves readability.",
+      "parentUuid": "ed8969c4_8b8bef4d",
+      "range": {
+        "startLine": 282,
+        "startChar": 12,
+        "endLine": 282,
+        "endChar": 37
+      },
+      "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9996b3dd_4a56cca8",
         "filename": "gbl/libgbl/src/lib.rs",
         "patchSetId": 1
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfc0385b_ec4414d9",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-02T18:50:05Z",
+      "side": 1,
+      "message": "If we want to leave it up to the caller, then we need to re-return the slot cursor on failure. That seems like it potentially complicates the control flow: the current boot target needs to be reevaluated, and that percolates backwards to loading and verifying the correct slot. That already happens on restart. I would lean towards just rebooting in order to keep logic simpler and recover by reinitializing to a known state, but that\u0027s moving a certain amount of policy into the GBL that could be better handled by callers. It\u0027s a tricky judgement call.",
+      "parentUuid": "9996b3dd_4a56cca8",
+      "range": {
+        "startLine": 476,
+        "startChar": 41,
+        "endLine": 476,
+        "endChar": 50
+      },
+      "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "273296a1_702c4c91",
         "filename": "gbl/libgbl/src/lib.rs",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-02T01:48:37Z",
       "side": 1,
       "message": "How does this interact with oneshot flags? I think the right behavior in oneshot mode is to just unconditionally clear the flag but not count it towards a boot attempt? Or maybe we do count it as an attempt, but we definitely want to clear any oneshot here or else one-shotting to an invalid slot would bootloop forever.",
+      "range": {
+        "startLine": 531,
+        "startChar": 40,
+        "endLine": 531,
+        "endChar": 57
+      },
+      "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0de65c_762cc3c0",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-02T18:50:05Z",
+      "side": 1,
+      "message": "As the trait stands, that question is left to the implementation; the design doc and the trait leave this underspecified. This is my bad, sorry.\nThere are a two solutions that jump out:\n1) Change OneShot semantics so that regular slots are not valid targets.\n2) Reuse the `BootToken` trick to force a call to `clear_oneshot_status` before calling `mark_boot_attempt`.\n\n  a) A caveat here is that the oneshot status may be reset between the clear and the call to `mark_boot_attempt`. In the current implementation, that only happens if the device goes through fastboot mode first and the user resets the oneshot. If the new oneshot target is a slot, then on reboot everything is fine because the device doesn\u0027t go through fastboot mode again and the caveat is avoided. If the oneshot target _is_ fastboot mode, then this simplifies to the initial case.\n  \n2 is more complicated, especially for external implementations. 1 simplifies the trait semantics and removes a potential footgun that was previously only mentioned in documentation. Unless there\u0027s a good reason to have regular slots be valid targets, I think it\u0027s better to change how oneshot semantics work.\n\nThat being said, I think that regardless of the fix, the above change is sufficiently complicated and invasive that it should be its own PR.",
+      "parentUuid": "273296a1_702c4c91",
       "range": {
         "startLine": 531,
         "startChar": 40,
@@ -107,6 +179,30 @@
       "side": 1,
       "message": "Forgot `?` at the end:\n```\n        let mut verify_data \u003d self.load_and_verify_image(\n            avb_ops,\n            partitions_ram_map,\n            AvbVerificationFlags(0),\n            Some(boot_target),\n            \u0026mut slot_cursor,\n        ).or_else(|e| {\n                // Note: the call to mark_boot_attempt will fail if any of the following occur:\n                // * the target was made Unbootable by the call to load_and_verify_image\n                // * the target was already Unbootable before the call to load_and_verify_image\n                // * there is an I/O error in reading the slot partition\n                // * the target is the recovery slot\n                // * any policy, I/O, or other errors in mark_boot_attempt\n                //\n                // We don\u0027t really care about any of these.\n                // The call here is a best effort attempt to decrement tries remaining.\n                let _ \u003d slot_cursor.ctx.mark_boot_attempt(boot_target);\n                return Err(e);\n            }\n        )?;\n```",
       "parentUuid": "405976ca_b620873e",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 10
+      },
+      "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d749fd1_b1d45861",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-02T18:50:05Z",
+      "side": 1,
+      "message": "That\u0027s exactly the method I was looking for, thanks!\nThe initial attempt used `map_err`, but `or_else` should run into the same problem: capturing the slot cursor in a lambda creates multiple mutable references. This was the attempt to be clever I mentioned during standup. I\u0027ll try `or_else`, but I think I\u0027m going to run into the same problem.",
+      "parentUuid": "e043fdf2_7005871a",
       "range": {
         "startLine": 513,
         "startChar": 0,
