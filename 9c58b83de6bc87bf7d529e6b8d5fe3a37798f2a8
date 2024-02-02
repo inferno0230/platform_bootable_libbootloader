@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "131c6e20_71d5d560",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-02T23:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b8c1c42_46861b22",
+      "range": {
+        "startLine": 301,
+        "startChar": 21,
+        "endLine": 301,
+        "endChar": 46
+      },
+      "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9996b3dd_4a56cca8",
@@ -204,6 +228,30 @@
       "side": 1,
       "message": "\u003e re-created the entire GBL class and start over, is that right?\n\nIt\u0027s even more strict than that: the GBL no longer owns or creates a token. The token is a mutable static behind a lock, and the GBL takes it and injects it when required. This simplified a problem I was having with multiple mutable references, but it also makes tracking token custody much more important. If the token is ever lost before the kernel jump, the device **MUST** be rebooted.\n\nI think that the token is turning out to be a useful tool, partly because it\u0027s forcing more upfront design, but I can also imagine it becoming too limiting if the required boot semantics ever change.\n\nI\u0027ll add comments indicating the necessity to reboot on failure.",
       "parentUuid": "279863bc_20902354",
+      "range": {
+        "startLine": 476,
+        "startChar": 41,
+        "endLine": 476,
+        "endChar": 50
+      },
+      "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3042a1d2_f8993175",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-02T23:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17393a8a_a8c914a7",
       "range": {
         "startLine": 476,
         "startChar": 41,
