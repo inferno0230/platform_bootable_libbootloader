@@ -259,6 +259,30 @@
       },
       "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb721385_f9546645",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-02T19:09:53Z",
+      "side": 1,
+      "message": "And for some reason, when the lambda is defined inline instead of ahead-of-time, the borrow checker has no problems.",
+      "parentUuid": "6368862f_4b0ee5b6",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 10
+      },
+      "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
