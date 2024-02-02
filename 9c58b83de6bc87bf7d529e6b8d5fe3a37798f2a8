@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "276ff521_ce77bc97",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-02T19:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d678575c_aa655e6e",
+      "range": {
+        "startLine": 282,
+        "startChar": 12,
+        "endLine": 282,
+        "endChar": 37
+      },
+      "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9996b3dd_4a56cca8",
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "That\u0027s exactly the method I was looking for, thanks!\nThe initial attempt used `map_err`, but `or_else` should run into the same problem: capturing the slot cursor in a lambda creates multiple mutable references. This was the attempt to be clever I mentioned during standup. I\u0027ll try `or_else`, but I think I\u0027m going to run into the same problem.",
       "parentUuid": "e043fdf2_7005871a",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 10
+      },
+      "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6368862f_4b0ee5b6",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-02T19:03:20Z",
+      "side": 1,
+      "message": "Turns out that `or_else` with this pattern fails lint, and `map_err` is preferred.",
+      "parentUuid": "0d749fd1_b1d45861",
       "range": {
         "startLine": 513,
         "startChar": 0,
