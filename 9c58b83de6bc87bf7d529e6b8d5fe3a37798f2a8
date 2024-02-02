@@ -22,6 +22,30 @@
       },
       "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e043fdf2_7005871a",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-02-02T01:39:00Z",
+      "side": 1,
+      "message": "Forgot `?` at the end:\n```\n        let mut verify_data \u003d self.load_and_verify_image(\n            avb_ops,\n            partitions_ram_map,\n            AvbVerificationFlags(0),\n            Some(boot_target),\n            \u0026mut slot_cursor,\n        ).or_else(|e| {\n                // Note: the call to mark_boot_attempt will fail if any of the following occur:\n                // * the target was made Unbootable by the call to load_and_verify_image\n                // * the target was already Unbootable before the call to load_and_verify_image\n                // * there is an I/O error in reading the slot partition\n                // * the target is the recovery slot\n                // * any policy, I/O, or other errors in mark_boot_attempt\n                //\n                // We don\u0027t really care about any of these.\n                // The call here is a best effort attempt to decrement tries remaining.\n                let _ \u003d slot_cursor.ctx.mark_boot_attempt(boot_target);\n                return Err(e);\n            }\n        )?;\n```",
+      "parentUuid": "405976ca_b620873e",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 10
+      },
+      "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
