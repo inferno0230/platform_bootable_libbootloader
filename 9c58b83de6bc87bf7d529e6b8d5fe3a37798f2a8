@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b8c1c42_46861b22",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-02T19:36:13Z",
+      "side": 1,
+      "message": "On further consideration, I agree: moving all the metadata updates into `load_verify_boot` is better because it gives users who want to chain calls together more flexiblity.\nThe big thing I was trying to do between these two spots was differentiate between a (hopefully) transient I/O error and a permanent verification error. I\u0027ll make another pass and try to come up with something better.",
+      "parentUuid": "f8386d7c_f6cbc24f",
+      "range": {
+        "startLine": 301,
+        "startChar": 21,
+        "endLine": 301,
+        "endChar": 46
+      },
+      "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9996b3dd_4a56cca8",
         "filename": "gbl/libgbl/src/lib.rs",
         "patchSetId": 1
