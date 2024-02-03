@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5aa8205_4abf0989",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-03T00:28:00Z",
+      "side": 1,
+      "message": "optional: since we aren\u0027t actually mapping the error (just returning it directly in all cases) but just want to take action depending on the error, it might be slightly more readable just to split into separate clauses:\n\n```\nlet mut verify_result \u003d self.load_and_verify_image(...);\n\nif let Error::AvbSlotVerifyError(avb_error) \u003d result {\n  ...\n};\n  \nlet _ \u003d slot_cursor.ctx.mark_boot_attempt(boot_target);\n\nlet mut verify_data \u003d verify_result?;\n```\n\nIf you don\u0027t like declaring a second `verify_result` variable at the outer scope you can do it all in the `let` definition also:\n\n```\nlet mut verify_data \u003d {\n  let result \u003d self.load_and_verify_image(...);\n  \n  ... error handling ...\n  \n  result?\n};\n```",
+      "range": {
+        "startLine": 513,
+        "startChar": 13,
+        "endLine": 513,
+        "endChar": 20
+      },
+      "revId": "79c4c1867cfe0fe6c026b209042312c7347513c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3c67aa_49f57dbe",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-03T00:28:00Z",
+      "side": 1,
+      "message": "optional: it may be useful to declare a helper function here, something like:\n\n```\nfn should_mark_unbootable\u003cT\u003e(result: \u0026Result\u003cT, Error\u003e) -\u003e bool;\n```\n\nthen in this logic it\u0027s easier to switch between unbootable vs mark boot attempt:\n\n```\nif verify_result.is_err() {\n  match should_mark_unbootable(verify_result) {\n    true \u003d\u003e ... mark unbootable ...,\n    false \u003d\u003e ... mark boot attempt ...,\n  }\n}\n```\n\nAs a slight bonus, this might make it easier in the future if we want to allow it to be a product-level decision which errors are unbootable or not, by just pushing `should_mark_unbootable()` into the user callbacks. (For example: on Nelson, due to transient DDR initialization bugs, we actually had to make a Verification error only mark the slot as tried, not unbootable, since it might actually fail on one run and succeed on the next with the exact same disk contents 😐)",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 27
+      },
+      "revId": "79c4c1867cfe0fe6c026b209042312c7347513c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
