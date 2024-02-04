@@ -474,6 +474,30 @@
       },
       "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ef82390_3ed3ad93",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-02-04T23:00:49Z",
+      "side": 1,
+      "message": "I would guess both should be fine if `Err` doesn\u0027t have any references to `slot_cursor`. Very interesting.\nI would guess the not-inline lambda captures (or checker works) differently.",
+      "parentUuid": "eb721385_f9546645",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 10
+      },
+      "revId": "9c58b83de6bc87bf7d529e6b8d5fe3a37798f2a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
