@@ -215,6 +215,8 @@ static BOOT_TOKEN: Mutex<Option<BootToken>> = Mutex::new(Some(BootToken(())));
 
 #[derive(Debug)]
 /// GBL object that provides implementation of helpers for boot process.
+///
+/// To create this object use [GblBuilder].
 pub struct Gbl<'a, G> {
     ops: &'a mut G,
     image_verification: bool,
@@ -224,22 +226,6 @@ impl<'a, G> Gbl<'a, G>
 where
     G: GblOps,
 {
-    /// Create new GBL object that verifies images.
-    pub fn new<'b>(ops: &'b mut G) -> Self
-    where
-        'b: 'a,
-    {
-        Gbl { ops, image_verification: true }
-    }
-
-    /// Create new GBL object that skips image verification.
-    pub fn new_no_verification<'b>(ops: &'b mut G) -> Self
-    where
-        'b: 'a,
-    {
-        Gbl { ops, image_verification: false }
-    }
-
     /// Verify + Load Image Into memory
     ///
     /// Load from disk, validate with AVB
@@ -535,6 +521,36 @@ impl<'a> Default for Gbl<'a, DefaultGblOps> {
     }
 }
 
+/// Builder for GBL object
+#[derive(Debug)]
+pub struct GblBuilder<'a, G> {
+    ops: &'a mut G,
+    image_verification: Option<bool>,
+}
+
+// TODO(sergii) check if possible to have ops set to DefaultGblOps if not set, rather then forcing
+// to set on `new()`
+impl<'a, G> GblBuilder<'a, G>
+where
+    G: GblOps,
+{
+    /// Start Gbl object creation, with default GblOps implementation
+    pub fn new(ops: &'a mut G) -> Self {
+        GblBuilder { ops, image_verification: None }
+    }
+
+    /// Disable image verification
+    pub fn no_image_verification(mut self) -> Self {
+        self.image_verification = Some(false);
+        self
+    }
+
+    /// Finish Gbl object construction and return it as the result
+    pub fn build(self) -> Gbl<'a, G> {
+        Gbl { ops: self.ops, image_verification: self.image_verification.unwrap_or(true) }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     extern crate avb_test;
@@ -625,7 +641,7 @@ mod tests {
     #[cfg(feature = "sw_digest")]
     #[test]
     fn test_load_and_verify_image_avb_io_error() {
-        let mut gbl = Gbl::new(DefaultGblOps::new());
+        let mut gbl = GblBuilder::new(DefaultGblOps::new()).build();
         let mut avb_ops = AvbOpsUnimplemented {};
         let mut partitions_ram_map: [PartitionRamMap; 0] = [];
         let avb_verification_flags = AvbVerificationFlags(0);
@@ -647,7 +663,7 @@ mod tests {
     #[cfg(feature = "sw_digest")]
     #[test]
     fn test_load_and_verify_image_stub() {
-        let mut gbl = Gbl::new(DefaultGblOps::new());
+        let mut gbl = GblBuilder::new(DefaultGblOps::new()).build();
         let mut avb_ops = TestOps::default();
         avb_ops.add_partition(TEST_PARTITION_NAME, fs::read(TEST_IMAGE_PATH).unwrap());
         avb_ops.add_partition("vbmeta", fs::read(TEST_VBMETA_PATH).unwrap());
