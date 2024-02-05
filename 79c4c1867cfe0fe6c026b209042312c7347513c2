@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50370df2_debb5f3c",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-05T19:08:11Z",
+      "side": 1,
+      "message": "Keeping the lambda/monad for the time being. The logic is easier to follow after integrating other comments.",
+      "parentUuid": "9ec7d79e_f5a8e79c",
+      "range": {
+        "startLine": 513,
+        "startChar": 13,
+        "endLine": 513,
+        "endChar": 20
+      },
+      "revId": "79c4c1867cfe0fe6c026b209042312c7347513c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f3c67aa_49f57dbe",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Ack. That\u0027s quite the unexpected situation I hadn\u0027t anticipated. Okay, I\u0027ll lift that logic into `is_retriable_boot_error`, and we can punt on making that a customizable method.",
       "parentUuid": "3f3c67aa_49f57dbe",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 27
+      },
+      "revId": "79c4c1867cfe0fe6c026b209042312c7347513c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddcb1b57_a328f937",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-05T19:08:11Z",
+      "side": 1,
+      "message": "The result still isn\u0027t great. A clean, ergonomic solution would involve `if let` chains:\n```\nif let BootTarget::NormalBoot(slot) \u003d boot_target \u0026\u0026 Self::is_unbootable_error(\u0026error) {\n  // mark unbootable\n} else {\n  // decrement tries\n}\n```\n\nBut a mild refactor plus lifting the conditional into a helper function improves the situation.",
+      "parentUuid": "4a62910f_b9575aa2",
       "range": {
         "startLine": 516,
         "startChar": 0,
