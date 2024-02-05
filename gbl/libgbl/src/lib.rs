@@ -35,6 +35,7 @@ extern crate lazy_static;
 extern crate spin;
 extern crate zbi;
 
+use avb::{HashtreeErrorMode, SlotVerifyData, SlotVerifyError, SlotVerifyFlags, SlotVerifyResult};
 use core::ffi::CStr;
 use core::fmt::Debug;
 use lazy_static::lazy_static;
@@ -74,7 +75,7 @@ pub struct AvbVerificationFlags(u32); // AvbVBMetaImageFlags from
                                       // external/avb/libavb/avb_vbmeta_image.h
 /// Data structure holding verified slot data.
 #[derive(Debug)]
-pub struct VerifiedData<'a>(avb::SlotVerifyData<'a>);
+pub struct VerifiedData<'a>(SlotVerifyData<'a>);
 
 /// Structure representing partition and optional address it is required to be loaded.
 /// If no address is provided GBL will use default one.
@@ -213,33 +214,28 @@ lazy_static! {
 
 static BOOT_TOKEN: Mutex<Option<BootToken>> = Mutex::new(Some(BootToken(())));
 
+type AvbSlotVerify = for<'b> fn(
+    ops: &'b mut dyn avb::Ops,
+    requested_partitions: &[&CStr],
+    ab_suffix: Option<&CStr>,
+    flags: SlotVerifyFlags,
+    hashtree_error_mode: HashtreeErrorMode,
+) -> SlotVerifyResult<'b, SlotVerifyData<'b>>;
+
 #[derive(Debug)]
 /// GBL object that provides implementation of helpers for boot process.
+///
+/// To create this object use [GblBuilder].
 pub struct Gbl<'a, G> {
     ops: &'a mut G,
     image_verification: bool,
+    slot_verify: AvbSlotVerify,
 }
 
 impl<'a, G> Gbl<'a, G>
 where
     G: GblOps,
 {
-    /// Create new GBL object that verifies images.
-    pub fn new<'b>(ops: &'b mut G) -> Self
-    where
-        'b: 'a,
-    {
-        Gbl { ops, image_verification: true }
-    }
-
-    /// Create new GBL object that skips image verification.
-    pub fn new_no_verification<'b>(ops: &'b mut G) -> Self
-    where
-        'b: 'a,
-    {
-        Gbl { ops, image_verification: false }
-    }
-
     /// Verify + Load Image Into memory
     ///
     /// Load from disk, validate with AVB
@@ -274,12 +270,12 @@ where
 
         let requested_partitions = [CStr::from_bytes_with_nul(b"\0")?];
         let avb_suffix = CStr::from_bytes_with_nul(b"\0")?;
-        let verified_data = VerifiedData(avb::slot_verify(
+        let verified_data = VerifiedData((self.slot_verify)(
             avb_ops,
             &requested_partitions,
             Some(avb_suffix),
-            avb::SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE,
-            avb::HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_EIO,
+            SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE,
+            HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_EIO,
         )?);
 
         Ok(verified_data)
@@ -531,7 +527,48 @@ where
 #[cfg(feature = "sw_digest")]
 impl<'a> Default for Gbl<'a, DefaultGblOps> {
     fn default() -> Self {
-        Self { ops: DefaultGblOps::new(), image_verification: true }
+        GblBuilder::new(DefaultGblOps::new()).build()
+    }
+}
+
+/// Builder for GBL object
+#[derive(Debug)]
+pub struct GblBuilder<'a, G> {
+    ops: &'a mut G,
+    image_verification: Option<bool>,
+    slot_verify: Option<AvbSlotVerify>,
+}
+
+// TODO(sergii) check if possible to have ops set to DefaultGblOps if not set, rather then forcing
+// to set on `new()`
+impl<'a, G> GblBuilder<'a, G>
+where
+    G: GblOps,
+{
+    /// Start Gbl object creation, with default GblOps implementation
+    pub fn new(ops: &'a mut G) -> Self {
+        GblBuilder { ops, image_verification: None, slot_verify: None }
+    }
+
+    /// Disable image verification
+    pub fn no_image_verification(mut self) -> Self {
+        self.image_verification = Some(false);
+        self
+    }
+
+    // Override [avb::slot_verify] for testing only
+    fn slot_verify(mut self, slot_verify: AvbSlotVerify) -> Self {
+        self.slot_verify.replace(slot_verify);
+        self
+    }
+
+    /// Finish Gbl object construction and return it as the result
+    pub fn build(self) -> Gbl<'a, G> {
+        Gbl {
+            ops: self.ops,
+            image_verification: self.image_verification.unwrap_or(true),
+            slot_verify: self.slot_verify.unwrap_or(avb::slot_verify),
+        }
     }
 }
 
@@ -625,7 +662,7 @@ mod tests {
     #[cfg(feature = "sw_digest")]
     #[test]
     fn test_load_and_verify_image_avb_io_error() {
-        let mut gbl = Gbl::new(DefaultGblOps::new());
+        let mut gbl = GblBuilder::new(DefaultGblOps::new()).build();
         let mut avb_ops = AvbOpsUnimplemented {};
         let mut partitions_ram_map: [PartitionRamMap; 0] = [];
         let avb_verification_flags = AvbVerificationFlags(0);
@@ -635,7 +672,7 @@ mod tests {
             avb_verification_flags,
             None,
         );
-        assert_eq!(res.unwrap_err(), Error::AvbSlotVerifyError(avb::SlotVerifyError::Io));
+        assert_eq!(res.unwrap_err(), Error::AvbSlotVerifyError(SlotVerifyError::Io));
     }
 
     const TEST_PARTITION_NAME: &str = "test_part";
@@ -647,7 +684,7 @@ mod tests {
     #[cfg(feature = "sw_digest")]
     #[test]
     fn test_load_and_verify_image_stub() {
-        let mut gbl = Gbl::new(DefaultGblOps::new());
+        let mut gbl = GblBuilder::new(DefaultGblOps::new()).build();
         let mut avb_ops = TestOps::default();
         avb_ops.add_partition(TEST_PARTITION_NAME, fs::read(TEST_IMAGE_PATH).unwrap());
         avb_ops.add_partition("vbmeta", fs::read(TEST_VBMETA_PATH).unwrap());
@@ -664,5 +701,25 @@ mod tests {
             None,
         );
         assert!(res.is_ok());
+    }
+
+    #[cfg(feature = "sw_digest")]
+    #[test]
+    fn test_load_and_verify_image_avb_error() {
+        const TEST_ERROR: SlotVerifyError<'static> = SlotVerifyError::Verification(None);
+        let expected_error = SlotVerifyError::Verification(None);
+        let mut gbl = GblBuilder::new(DefaultGblOps::new())
+            .slot_verify(|_, _, _, _, _| Err(TEST_ERROR))
+            .build();
+        let mut avb_ops = AvbOpsUnimplemented {};
+        let mut partitions_ram_map: [PartitionRamMap; 0] = [];
+        let avb_verification_flags = AvbVerificationFlags(0);
+        let res = gbl.load_and_verify_image(
+            &mut avb_ops,
+            &mut partitions_ram_map,
+            avb_verification_flags,
+            None,
+        );
+        assert_eq!(res.unwrap_err(), Error::AvbSlotVerifyError(TEST_ERROR));
     }
 }
