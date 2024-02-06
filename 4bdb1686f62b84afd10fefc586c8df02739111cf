@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077c865a_dd160eb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-06T22:47:45Z",
+      "side": 1,
+      "message": "Still reading through, but might not get further today so adding what I have so far for initial thoughts",
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8b5b20_86adb0d6",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-06T22:47:45Z",
+      "side": 1,
+      "message": "An [associated type]((https://doc.rust-lang.org/book/ch19-03-advanced-traits.html#specifying-placeholder-types-in-trait-definitions-with-associated-types)) might be more appropriate than a generic here.\n\nIIUC, the difference is that for `Transport\u003cE\u003e` you might want an implementation to provide multiple different `E` types, e.g.:\n\n```\nimpl Transport\u003cFoo\u003e for MyTransport { ... }\nimpl Transport\u003cBar\u003e for MyTransport { ... }\n```\n\nwhich is not something we anticipate here (each transport almost certainly just has a single error type it wants to define).\n\nAssociated types instead indicate that each implementation will have a single type:\n\n```\nimpl Transport for MyTransport {\n  type Error \u003d MyError;\n}\n```\n\nEdit: leaving the above for the record, but looking below this seems to be because we need to specify that `Transport` and `FastbootImplementation` share the same `E`, which is possible but more wordy with associated types.\n\nSince the main purpose of `E` here is to provide custom error messages in `FAIL` packets, WDYT about just providing our own error class like this instead:\n\n```\nenum Error {\n  // List some common things we might expect to see\n  BufferTooSmall,\n  ArithmeticOverflow,\n  ...\n  \n  // Hardcoded string error\n  Other(\u0026str),\n  \n  // (optional) dynamic string error. A little more work to\n  // write to the buffer, but its owned by the enum so can\n  // return dynamically-generated strings.\n  OtherDynamic([u8;59])\n}\n```\n\nthen we don\u0027t need a generic error class at all",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a2c2a2_71fffcf2",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-06T22:47:45Z",
+      "side": 1,
+      "message": "Probably not worth worrying about now, but a cool future optimization might be to somehow allow zero-copy packet handling if the underlying transport supports it. Won\u0027t matter much for most of the protocol, but for image transfers it might be a significant overhead to copy everything from the USB/TCP/etc buffer into this intermediate. Might be pretty tricky with ownership though.",
+      "range": {
+        "startLine": 82,
+        "startChar": 33,
+        "endLine": 82,
+        "endChar": 47
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58483f1e_9fa9c2f6",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-06T22:47:45Z",
+      "side": 1,
+      "message": "nit: `version` as well probably? (fastboot protocol version)",
+      "range": {
+        "startLine": 96,
+        "startChar": 17,
+        "endLine": 96,
+        "endChar": 36
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c7a61e_29b06af8",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-06T22:47:45Z",
+      "side": 1,
+      "message": "This is a fair bit of work for the implementation and seems to require at least some amount of code duplication between `get_var()` and `get_var_all()`; would it be any simpler to provide some variable registration API instead?\n\nI\u0027m not quite sure exactly what it might look like but ideally the caller would just be able to provide the list of variables in a single place and the fastboot lib would handle `getvar all` internally:\n\n```\nfastboot.register_variables([\n  // Const variables can be trivial.\n  Variable::Const(\"product\", \"My Product\"),\n  \n  // Generic func variables could accept arbitrary args.\n  Variable::Func(\"partition-size\", Self::get_partition_size })\n  \n  // Optional: we could also provide a variant that only allows pre-defined args.\n  Variable::FuncWithKnownArgs(\"slot-successful\", \u0026[\"a\", \"b\"], Self::get_slot_successful),\n]);\n```",
+      "range": {
+        "startLine": 107,
+        "startChar": 7,
+        "endLine": 107,
+        "endChar": 18
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b1f2c0_1e02365f",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-06T22:47:45Z",
+      "side": 1,
+      "message": "nit: this is a bit generic, I might say \"ProtocolState\" or something? (and does this need to be `pub`? seems like an implementation detail)",
+      "range": {
+        "startLine": 115,
+        "startChar": 9,
+        "endLine": 115,
+        "endChar": 22
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3960606_88f124de",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-06T22:47:45Z",
+      "side": 1,
+      "message": "If Rust allows it, I think this should be specified in the `Transport` definition instead, e.g.\n\n```\ntrait Transport\u003cE: Display\u003e {}\n```\n\nor\n\n```\ntrait Transport {\n  type Error: Display;\n}\n```",
+      "range": {
+        "startLine": 144,
+        "startChar": 60,
+        "endLine": 146,
+        "endChar": 21
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d38ca0_4b5af6f6",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-06T22:47:45Z",
+      "side": 1,
+      "message": "nit: is it possible to clean this up a bit by defining things in terms of just `E`?\n\n```\npub fn run\u003cE\u003e(\u0026mut self, transport: \u0026mut impl Transport\u003cE\u003e, fb_impl: \u0026mut impl FastbootImplementation\u003cE\u003e) {}\n```\n\nIMO readability gets significantly worse with each additional generic param, best to keep them minimal if possible.",
+      "range": {
+        "startLine": 153,
+        "startChar": 14,
+        "endLine": 153,
+        "endChar": 23
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a7be48_d003d5b0",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-06T22:47:45Z",
+      "side": 1,
+      "message": "Can we handle this error rather than unwrapping so we don\u0027t panic if a buggy fastboot client sends us non-UTF8 data?",
+      "range": {
+        "startLine": 168,
+        "startChar": 72,
+        "endLine": 168,
+        "endChar": 80
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f54c0f8_20d6757a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-06T22:47:45Z",
+      "side": 1,
+      "message": "optional: it feels like this might be cleaner to just put the table here directly, since it\u0027s only used here and has to pretty tightly couple with this logic.\n\nIf you\u0027re worried about function length, splitting Command/Download into separate helpers might be a more readable breakdown.",
+      "range": {
+        "startLine": 169,
+        "startChar": 32,
+        "endLine": 169,
+        "endChar": 64
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194ea09b_e22f5706",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-06T22:47:45Z",
+      "side": 1,
+      "message": "Rust iterators are generally a bit more idiomatic than a `found` variable, e.g. something like:\n\n```\nmatch table.iter().filter(|(name, _)| { cmd.starts_with(name)... }).next() {\n  Some((_, func)) \u003d\u003e func(...);\n  None \u003d\u003e // FAILUnknown Command\n}\n```",
+      "range": {
+        "startLine": 170,
+        "startChar": 20,
+        "endLine": 170,
+        "endChar": 42
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d0f4ce0_8b54d1eb",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-06T22:47:45Z",
+      "side": 1,
+      "message": "optional: I wonder if there\u0027s a way to use slices more naturally here to avoid having to do offset math so much. Would something like this work?\n\n```\nlet (buffer, _) \u003d self.download_buffer.split_at_mut(self.downloaded_size);\nmatch transport.receive_packet(\u0026mut buffer) {\n  Ok(size) if size \u003e buffer.len() \u003d\u003e { ... size error ... }\n  Ok(size) \u003d\u003e { ... process ... }\n  Err(_) \u003d\u003e { ... error ... }\n}\n```\n\nOr maybe also have `receive_packet()` just return the `\u0026mut [u8]` that actually got filled with data rather than a `usize`, if that helps anything? Basically the fewer arithmetic operations we have the better here IMO.",
+      "range": {
+        "startLine": 188,
+        "startChar": 66,
+        "endLine": 188,
+        "endChar": 88
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
