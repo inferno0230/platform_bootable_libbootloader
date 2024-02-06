@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb2fb82_3d407b1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-06T23:32:03Z",
+      "side": 1,
+      "message": "Thanks for the advise. It\u0027s very helpful. I\u0027ve updated the test mock functions in this file. Unnecessary unsafes are removed and Safety document is updated to focus on caller responsibility.",
+      "parentUuid": "484e6b69_b00e845d",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3373cf55_e0055328",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-06T22:21:21Z",
       "side": 1,
       "message": "Overall, I think your as_ref/as_mut/map combos are a bit hard to read here. How do you feel about\n\n```\nlet (tpl, c_callback, cookie) \u003d match cb {\n  Some(ref event_notify) \u003d\u003e (v.tpl, Some(efi_event_cb), *event_notify as *mut _ as _),\n  None \u003d\u003e (0, None, null_mut())\n};\n\nefi_call!(self.boot_services.create_event, event_type, tpl, c_callback, cookie, \u0026mut efi_event)?;\n```\n\nYou could adjust it a bit if you want, but I think this is a lot more readable than doing three projections. It took me a moment to figure out why you wrote `*v as *mut`, until I realised the `as_mut` had implicitly taken a reference.",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13954ac_531142ad",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-06T23:32:03Z",
+      "side": 1,
+      "message": "Done. Fixed as suggested. I was tyring to do this but keep getting errors saying `expected Option\u003cunsafe extern \"C\" fn(..., ...)\u003e, found Option\u003cunsafe extern \"C\" fn(..., ...) {efi_event_cb}\u003e`\n\nuntil I just realized I need to specify type explicitly to disambiguate it.",
+      "parentUuid": "3373cf55_e0055328",
       "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -81,6 +117,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff7e787_948b62e5",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-06T23:32:03Z",
+      "side": 1,
+      "message": "Done. NA",
+      "parentUuid": "b56c0ad9_81a51168",
+      "range": {
+        "startLine": 418,
+        "startChar": 19,
+        "endLine": 418,
+        "endChar": 25
+      },
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b770733_cddab1f7",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-06T23:32:03Z",
+      "side": 1,
+      "message": "Done. NA",
+      "parentUuid": "f1b3419e_a94f21c2",
+      "range": {
+        "startLine": 418,
+        "startChar": 28,
+        "endLine": 418,
+        "endChar": 34
+      },
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96f98208_f3f29db2",
@@ -94,6 +178,24 @@
       "writtenOn": "2024-02-06T22:21:21Z",
       "side": 1,
       "message": "*here* would be a good place for map :P\n\n`cb.map(|v| v.cb)`",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2519e5_cbf9bac7",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-06T23:32:03Z",
+      "side": 1,
+      "message": "Done. Was trying to do this too but keep getting\n```\nmove occurs because `v.cb` has type `\u0026mut dyn EventNotifyImpl`, which does not implement the `Copy` trait\n```\nuntil I just realized I need to specify the mapped type and life time explicitly in this case.",
+      "parentUuid": "96f98208_f3f29db2",
       "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -115,6 +217,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d203061_442ce47f",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-06T23:32:03Z",
+      "side": 1,
+      "message": "Ah I see. Thanks for the advise. That makes sense. I\u0027ve updated the Safety document for functions in this file to focus on requirements for the caller.",
+      "parentUuid": "6a703c64_833dac98",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49e53299_bc1c5b9b",
@@ -128,6 +248,24 @@
       "writtenOn": "2024-02-06T22:21:21Z",
       "side": 1,
       "message": "If it is the caller\u0027s responsibility to ensure `event` is a valid, non-aliasing pointer to an `EfiEvent`, which it looks like it is (you write out to it with no checks, so the only remaining question is whether the caller would intentionally alias), using `\u0026mut EfiEvent` can be cleaner here.\n\nThis would also enable the function to no longer be unsafe.",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd270c7_18a03322",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-06T23:32:03Z",
+      "side": 1,
+      "message": "The signature of `bootservices.create_event(...)` uses `*mut EfiEvent`. It\u0027s generated by bindgen from .h file directly. Therefore I may have to keep it the same. I updated the safety comment and mention that caller should ensure it points to valid memory.",
+      "parentUuid": "49e53299_bc1c5b9b",
       "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -149,6 +287,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4772a51_5218b7d9",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-06T23:32:03Z",
+      "side": 1,
+      "message": "Done. Removed.",
+      "parentUuid": "f3438515_2a1388b4",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7888252c_67170635",
@@ -162,6 +318,24 @@
       "writtenOn": "2024-02-06T22:21:21Z",
       "side": 1,
       "message": "This doesn\u0027t need to be unsafe at all",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "225de8c9_32c67a82",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-06T23:32:03Z",
+      "side": 1,
+      "message": "Done. Removed",
+      "parentUuid": "7888252c_67170635",
       "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
