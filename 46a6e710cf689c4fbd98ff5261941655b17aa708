@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484e6b69_b00e845d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-02-06T22:21:21Z",
+      "side": 1,
+      "message": "I added some style nits, but the main thing here from an unsafe perspective is that you have three functions marked as `unsafe` which don\u0027t need appear to need it, and if they *do* need it, you need to actually document what invariants the caller must preserve to call them, not just say that you only have one call site and you did it right.",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3373cf55_e0055328",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-02-06T22:21:21Z",
+      "side": 1,
+      "message": "Overall, I think your as_ref/as_mut/map combos are a bit hard to read here. How do you feel about\n\n```\nlet (tpl, c_callback, cookie) \u003d match cb {\n  Some(ref event_notify) \u003d\u003e (v.tpl, Some(efi_event_cb), *event_notify as *mut _ as _),\n  None \u003d\u003e (0, None, null_mut())\n};\n\nefi_call!(self.boot_services.create_event, event_type, tpl, c_callback, cookie, \u0026mut efi_event)?;\n```\n\nYou could adjust it a bit if you want, but I think this is a lot more readable than doing three projections. It took me a moment to figure out why you wrote `*v as *mut`, until I realised the `as_mut` had implicitly taken a reference.",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b3419e_a94f21c2",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-02-06T22:21:21Z",
+      "side": 1,
+      "message": "Why `map_or`? Could this not be:\n`cb.as_ref().and(Some(efi_event_cb))`\nI\u0027d think that\u0027d be a bit clearer.",
+      "range": {
+        "startLine": 418,
+        "startChar": 28,
+        "endLine": 418,
+        "endChar": 34
+      },
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56c0ad9_81a51168",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-02-06T22:21:21Z",
+      "side": 1,
+      "message": "Couldn\u0027t this just be `as_ref`?",
+      "range": {
+        "startLine": 418,
+        "startChar": 19,
+        "endLine": 418,
+        "endChar": 25
+      },
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f98208_f3f29db2",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-02-06T22:21:21Z",
+      "side": 1,
+      "message": "*here* would be a good place for map :P\n\n`cb.map(|v| v.cb)`",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a703c64_833dac98",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-02-06T22:21:21Z",
+      "side": 1,
+      "message": "tl;dr: When you declare an unsafe function, you need to document what the caller must do to safely call it. It may be easier in this case to make these functions not unsafe.\n\nIn general, this is not an appropriate safety comment. Any time you mark something `unsafe`, you need to document what rules must be followed for it to be safe, not just say that it\u0027s internal. Even if `BootServices::create_event` is intended to be the only caller, someone will need to update `BootServices::create_event` some day, and when they do they need to know what it means to \"safely handle\" the argument.\n\nHowever, I think we can avoid this in the three cases here by just making these functions not unsafe - create_event is the only one that needs it right now, and you can fix that by changing the type signature.",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e53299_bc1c5b9b",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-02-06T22:21:21Z",
+      "side": 1,
+      "message": "If it is the caller\u0027s responsibility to ensure `event` is a valid, non-aliasing pointer to an `EfiEvent`, which it looks like it is (you write out to it with no checks, so the only remaining question is whether the caller would intentionally alias), using `\u0026mut EfiEvent` can be cleaner here.\n\nThis would also enable the function to no longer be unsafe.",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3438515_2a1388b4",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-02-06T22:21:21Z",
+      "side": 1,
+      "message": "This does not need to be unsafe unless `trace.inputs` has validity constraints on it, and I don\u0027t see those documented anywhere.",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7888252c_67170635",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-02-06T22:21:21Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be unsafe at all",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
