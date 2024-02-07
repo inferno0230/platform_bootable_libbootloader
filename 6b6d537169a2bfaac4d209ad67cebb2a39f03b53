@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51119354_9a884de7",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-02-07T23:40:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4b41fc8_bd3334e9",
+      "revId": "6b6d537169a2bfaac4d209ad67cebb2a39f03b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44f476ce_8100b20a",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d248af0_969d1dbc",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-02-07T23:40:24Z",
+      "side": 1,
+      "message": "I really wanted to do this, but then `\u003cG\u003e` can only be `DefaultGblOps`. And I can\u0027t even return `DefaultGblOps` as default on `build()`. Because compiler can\u0027t decide between `G` and `DefaultGblOps`. It would be 2 different types made from generic.\nI think specialization would make this work, but it\u0027s not available in rust at the moment.\n\nThis is why I can\u0027t use `ops(self, ops: G) -\u003e Self`, Compiler needs to know what `G` is, when we call `GblBuilder::new()`. I think it should be smart enough to deduct `G` from next `ops()` call, but I see why it is not working :)\n\nI had `ops` field as optional initially. But since we set in on `new()` call, it makes no sense to make it optional since it is always set once. Maybe only to make everything look the same.",
+      "parentUuid": "44f476ce_8100b20a",
+      "revId": "6b6d537169a2bfaac4d209ad67cebb2a39f03b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c60f687f_471cbb00",
         "filename": "gbl/libgbl/src/lib.rs",
         "patchSetId": 5
@@ -65,6 +101,30 @@
       "writtenOn": "2024-02-07T21:42:59Z",
       "side": 1,
       "message": "Does this actually do anything? I can\u0027t see any logic that checks the resulting value.",
+      "range": {
+        "startLine": 603,
+        "startChar": 11,
+        "endLine": 603,
+        "endChar": 32
+      },
+      "revId": "6b6d537169a2bfaac4d209ad67cebb2a39f03b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7a9bcf_6783183e",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-02-07T23:40:24Z",
+      "side": 1,
+      "message": "`image_verification` doesn\u0027t do anything. My plan is based on this flag to change flags we pass to `avb::slot_verify`. So that it works without verification, or ignores signature check.",
+      "parentUuid": "c60f687f_471cbb00",
       "range": {
         "startLine": 603,
         "startChar": 11,
@@ -98,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a1b38c_80ed025c",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-02-07T23:40:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68a95be0_a6fb44cf",
+      "range": {
+        "startLine": 608,
+        "startChar": 35,
+        "endLine": 608,
+        "endChar": 51
+      },
+      "revId": "6b6d537169a2bfaac4d209ad67cebb2a39f03b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57da31a3_78f83f11",
@@ -111,6 +195,30 @@
       "writtenOn": "2024-02-07T21:42:59Z",
       "side": 1,
       "message": "optional: could we just assign these defaults in the constructor instead for simplicity? Then we don\u0027t need an `Option` at all.",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 70
+      },
+      "revId": "6b6d537169a2bfaac4d209ad67cebb2a39f03b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef60f508_314813e6",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-02-07T23:40:24Z",
+      "side": 1,
+      "message": "Yes. This would look nicer.\nI copied builder pattern with options thinking we might have heavy objects constructed. But we don\u0027t at the moment and now I don\u0027t think we will.",
+      "parentUuid": "57da31a3_78f83f11",
       "range": {
         "startLine": 618,
         "startChar": 0,
