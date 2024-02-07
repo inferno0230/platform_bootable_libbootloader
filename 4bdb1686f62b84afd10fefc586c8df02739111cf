@@ -269,6 +269,121 @@
       },
       "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f81ae3_8350e13a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-07T18:13:04Z",
+      "side": 1,
+      "message": "optional: maybe cleaner to use iterators here instead? Then we don\u0027t need the slightly awkward generic param:\n\n```\nlet args \u003d extract_cmd_args(command);\n\nlet var_name \u003d args.next().unwrap_or(..error..);\nif var_name \u003d\u003d \"all\" {\n  ...\n}\n```\n\nbut if that makes the user getvar callback too awkward then we can keep it as-is, maybe just a quick comment above explaining why we use `MAX_PACKET_SIZE / 2` as an upper bound (or define it as a separate constant for self-documentation).",
+      "range": {
+        "startLine": 230,
+        "startChar": 27,
+        "endLine": 230,
+        "endChar": 43
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a96c1b_de0c3ab1",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-07T18:13:04Z",
+      "side": 1,
+      "message": "Could a buggy/malicious fastboot client trigger a panic here by sending just `getvar:`?",
+      "range": {
+        "startLine": 232,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 27
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323c1c1b_e370ffce",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-07T18:13:04Z",
+      "side": 1,
+      "message": "optional: if we expect to do this often, it may be useful to add a helper, maybe something like:\n\n```\nstruct Response {\n  buffer: [u8; MAX_PACKET_SIZE]\n}\n\nimpl Response {\n  fn okay() -\u003e Self {\n    ... create and return OKAY prefix ...\n  }\n  \n  fn fail() -\u003e Self {\n    ... FAIL prefix ...\n  }\n  \n  fn message_mut(\u0026mut self) -\u003e \u0026mut [u8] {\n    \u0026self.buffer[4..]\n  }\n}\n```\n\nbut if that seems more complicated than helpful feel free to ignore.",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 64
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6b6c30_d18f3a16",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-07T18:13:04Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 249,
+        "startChar": 21,
+        "endLine": 249,
+        "endChar": 31
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94de9391_9dff7da2",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-07T18:13:04Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 298,
+        "startChar": 19,
+        "endLine": 298,
+        "endChar": 27
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
