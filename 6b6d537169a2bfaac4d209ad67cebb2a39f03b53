@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7631229d_78873cd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-07T18:14:14Z",
+      "side": 1,
+      "message": "Do you expect many more fields in the Gbl struct? We are probably going to need a disk/partition reader/writer and a fastboot transport, and we may need to split trait objects to prevent multiple mutable references.\n\nIf you think that many more fields and builder options are likely, we could try requesting builder_macro: https://docs.rs/builder_macro/latest/builder_macro/",
+      "revId": "6b6d537169a2bfaac4d209ad67cebb2a39f03b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b41fc8_bd3334e9",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-07T18:14:14Z",
+      "side": 1,
+      "message": "Nit: since this is a function type, what do you think about making it a verb phrase, i.e. `AvbVerifySlot`?",
+      "revId": "6b6d537169a2bfaac4d209ad67cebb2a39f03b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f476ce_8100b20a",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-07T18:14:14Z",
+      "side": 1,
+      "message": "What do you think about making `ops` optional as well, with a default of `DefaultGblOps`?",
+      "revId": "6b6d537169a2bfaac4d209ad67cebb2a39f03b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
