@@ -16,6 +16,24 @@
       "message": "Unless this was a security requirement, I think we might just want to allow these operations unconditionally.\n\nIt becomes a lot harder to flash devices when you always need to unlock, since it adds a bit more logic \u0026 procedure to the flash steps, and also requires distributing unlock credentials which we may want to avoid, since that then makes all other unlock-gated operations more accessible.\n\nVerified boot will protect us against booting invalid kernels, so I don\u0027t think it\u0027s much of a risk if we allow locked devices to switch slots or reboot into the bootloader/recovery.",
       "revId": "22ca7b92f60d885ce560dd0fa1cdc21f00ed1d6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "528b7515_3a036679",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-07T23:54:49Z",
+      "side": 1,
+      "message": "On further thought you are completely right. Verified boot handles booting an unsigned kernel and also prevents a rollback attack, which were the two threats I had in mind. Abandoning the change.",
+      "parentUuid": "074af0ce_b62cd263",
+      "revId": "22ca7b92f60d885ce560dd0fa1cdc21f00ed1d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
