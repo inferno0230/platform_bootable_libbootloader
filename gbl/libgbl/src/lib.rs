@@ -453,9 +453,6 @@ where
         avb_verification_flags: AvbVerificationFlags,
         slot_cursor: Cursor,
     ) -> Result<()> {
-        // TODO(dovs):
-        // * Change the receiver of ops.load_slot_interface to be &mut self
-        // * Add partition write capabilites to slot manager
         let mut dtb_load_buffer = DTB.lock();
         let dtb = Dtb(&mut dtb_load_buffer);
         let mut ramdisk_load_buffer = RAMDISK.lock();

@@ -331,7 +331,11 @@ pub trait Manager: private::SlotGet {
     /// Can return Err if the designated slot does not exist,
     /// if the bootloader does not have permission to set slots active,
     /// or for other, backend policy reasons.
-    fn set_active_slot(&mut self, slot_suffix: Suffix) -> Result<(), Error>;
+    fn set_active_slot(
+        &mut self,
+        slot_suffix: Suffix,
+        avb_ops: &mut dyn avb::Ops,
+    ) -> Result<(), Error>;
 
     /// Attempts to mark a slot as unbootable.
     fn set_slot_unbootable(
@@ -362,7 +366,7 @@ pub trait Manager: private::SlotGet {
     /// Returns Err if the system does not support oneshot boot,
     /// if the designated slot does not exist,
     /// or for other, backend reasons.
-    fn set_oneshot_status(&mut self, _: OneShot) -> Result<(), Error> {
+    fn set_oneshot_status(&mut self, _: OneShot, avb_ops: &mut dyn avb::Ops) -> Result<(), Error> {
         Err(Error::OperationProhibited)
     }
 

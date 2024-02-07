@@ -318,7 +318,15 @@ impl Manager for SlotBlock {
         }
     }
 
-    fn set_active_slot(&mut self, slot_suffix: Suffix) -> Result<(), Error> {
+    fn set_active_slot(
+        &mut self,
+        slot_suffix: Suffix,
+        avb_ops: &mut dyn avb::Ops,
+    ) -> Result<(), Error> {
+        if !avb_ops.read_is_device_unlocked().unwrap_or(false) {
+            return Err(Error::OperationProhibited);
+        }
+
         let (idx, _) = self.get_index_and_slot_with_suffix(slot_suffix)?;
 
         let abr_data = &mut self.get_mut_data();
@@ -336,8 +344,14 @@ impl Manager for SlotBlock {
         self.get_data().oneshot_flag.into()
     }
 
-    fn set_oneshot_status(&mut self, oneshot: OneShot) -> Result<(), Error> {
-        // TODO(dovs): gate behind avb unlock status
+    fn set_oneshot_status(
+        &mut self,
+        oneshot: OneShot,
+        avb_ops: &mut dyn avb::Ops,
+    ) -> Result<(), Error> {
+        if !avb_ops.read_is_device_unlocked().unwrap_or(false) {
+            return Err(Error::OperationProhibited);
+        }
 
         if Some(oneshot) == self.get_oneshot_status() {
             return Ok(());
@@ -386,6 +400,62 @@ impl SlotBlock {
 #[cfg(test)]
 mod test {
     use super::*;
+    use core::ffi::CStr;
+
+    struct TestAvbOps {
+        is_unlocked: avb::IoResult<bool>,
+    }
+
+    impl avb::Ops for TestAvbOps {
+        fn read_from_partition(&mut self, _: &CStr, _: i64, _: &mut [u8]) -> avb::IoResult<usize> {
+            Err(avb::IoError::NotImplemented)
+        }
+
+        fn validate_vbmeta_public_key(
+            &mut self,
+            _: &[u8],
+            _: Option<&[u8]>,
+        ) -> avb::IoResult<bool> {
+            Err(avb::IoError::NotImplemented)
+        }
+
+        fn read_rollback_index(&mut self, _: usize) -> avb::IoResult<u64> {
+            Err(avb::IoError::NotImplemented)
+        }
+
+        fn write_rollback_index(&mut self, _: usize, _: u64) -> avb::IoResult<()> {
+            Err(avb::IoError::NotImplemented)
+        }
+
+        fn read_is_device_unlocked(&mut self) -> avb::IoResult<bool> {
+            self.is_unlocked.clone()
+        }
+
+        fn get_size_of_partition(&mut self, _: &CStr) -> avb::IoResult<u64> {
+            Err(avb::IoError::NotImplemented)
+        }
+
+        fn read_persistent_value(&mut self, _: &CStr, _: &mut [u8]) -> avb::IoResult<usize> {
+            Err(avb::IoError::NotImplemented)
+        }
+
+        fn write_persistent_value(&mut self, _: &CStr, _: &[u8]) -> avb::IoResult<()> {
+            Err(avb::IoError::NotImplemented)
+        }
+
+        fn erase_persistent_value(&mut self, _: &CStr) -> avb::IoResult<()> {
+            Err(avb::IoError::NotImplemented)
+        }
+
+        fn validate_public_key_for_partition(
+            &mut self,
+            _: &CStr,
+            _: &[u8],
+            _: Option<&[u8]>,
+        ) -> avb::IoResult<avb::PublicKeyForPartitionInfo> {
+            Err(avb::IoError::NotImplemented)
+        }
+    }
 
     #[test]
     fn test_slot_block_defaults() {
@@ -602,28 +672,54 @@ mod test {
 
     #[test]
     fn test_set_active_slot() {
+        let mut avb_ops = TestAvbOps { is_unlocked: Ok(true) };
         let mut sb: SlotBlock = Default::default();
         let v: Vec<Slot> = sb.slots_iter().collect();
 
         assert_eq!(sb.get_boot_target(), BootTarget::NormalBoot(v[0]));
         for slot in v.iter() {
-            assert_eq!(sb.set_active_slot(slot.suffix), Ok(()));
+            assert_eq!(sb.set_active_slot(slot.suffix, &mut avb_ops), Ok(()));
             assert_eq!(sb.get_boot_target(), BootTarget::NormalBoot(*slot));
         }
     }
 
     #[test]
+    fn test_set_active_slot_io_error() {
+        let mut avb_ops = TestAvbOps { is_unlocked: Err(avb::IoError::Io) };
+        let mut sb: SlotBlock = Default::default();
+        let v: Vec<Slot> = sb.slots_iter().collect();
+
+        assert_eq!(sb.get_boot_target(), BootTarget::NormalBoot(v[0]));
+        assert_eq!(sb.set_active_slot(v[1].suffix, &mut avb_ops), Err(Error::OperationProhibited));
+    }
+
+    #[test]
+    fn test_set_active_slot_locked() {
+        let mut avb_ops = TestAvbOps { is_unlocked: Ok(false) };
+        let mut sb: SlotBlock = Default::default();
+        let v: Vec<Slot> = sb.slots_iter().collect();
+
+        assert_eq!(sb.get_boot_target(), BootTarget::NormalBoot(v[0]));
+        assert_eq!(sb.set_active_slot(v[1].suffix, &mut avb_ops), Err(Error::OperationProhibited));
+    }
+
+    #[test]
     fn test_set_active_slot_no_such_slot() {
+        let mut avb_ops = TestAvbOps { is_unlocked: Ok(true) };
         let mut sb: SlotBlock = Default::default();
         let bad_suffix: Suffix = '$'.into();
-        assert_eq!(sb.set_active_slot(bad_suffix), Err(Error::NoSuchSlot(bad_suffix)));
+        assert_eq!(
+            sb.set_active_slot(bad_suffix, &mut avb_ops),
+            Err(Error::NoSuchSlot(bad_suffix))
+        );
     }
 
     #[test]
     fn test_get_slot_last_set_active() {
+        let mut avb_ops = TestAvbOps { is_unlocked: Ok(true) };
         let mut sb: SlotBlock = Default::default();
         let v: Vec<Slot> = sb.slots_iter().collect();
-        assert_eq!(sb.set_active_slot(v[0].suffix), Ok(()));
+        assert_eq!(sb.set_active_slot(v[0].suffix, &mut avb_ops), Ok(()));
         assert_eq!(sb.get_slot_last_set_active(), v[0]);
         for slot in v {
             assert_eq!(sb.set_slot_unbootable(slot.suffix, NoMoreTries), Ok(()));
@@ -637,8 +733,9 @@ mod test {
                     $(
                         #[test]
                         fn $name(){
+                            let mut avb_ops = TestAvbOps { is_unlocked: Ok(true) };
                             let mut sb: SlotBlock = Default::default();
-                            assert_eq!(sb.set_oneshot_status($value), Ok(()));
+                            assert_eq!(sb.set_oneshot_status($value, &mut avb_ops), Ok(()));
                             assert_eq!(sb.get_oneshot_status(), Some($value));
 
                             assert_eq!(sb.get_boot_target(),
@@ -661,18 +758,20 @@ mod test {
 
     #[test]
     fn test_clear_oneshot_status() {
+        let mut avb_ops = TestAvbOps { is_unlocked: Ok(true) };
         let mut sb: SlotBlock = Default::default();
-        assert_eq!(sb.set_oneshot_status(OneShot::Bootloader), Ok(()));
+        assert_eq!(sb.set_oneshot_status(OneShot::Bootloader, &mut avb_ops), Ok(()));
         sb.clear_oneshot_status();
         assert_eq!(sb.get_oneshot_status(), None);
     }
 
     #[test]
     fn test_set_oneshot_mistaken_recovery_slotted() {
+        let mut avb_ops = TestAvbOps { is_unlocked: Ok(true) };
         let mut sb: SlotBlock = Default::default();
         let slot = sb.slots_iter().next().unwrap();
         assert_eq!(
-            sb.set_oneshot_status(OneShot::Continue(RecoveryTarget::Slotted(slot))),
+            sb.set_oneshot_status(OneShot::Continue(RecoveryTarget::Slotted(slot)), &mut avb_ops),
             Err(Error::OperationProhibited)
         );
     }
