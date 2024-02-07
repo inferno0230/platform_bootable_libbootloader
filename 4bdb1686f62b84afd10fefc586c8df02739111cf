@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd36177b_a62c66cc",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "I added two explicit error types `TransportError` and `CommandError`, for return by `Transport` and `FastbootImplementation` trait respectively. TransportError will be propagated by the API and contains a static string type for user error. `CommandError` is consumed internally and sent as fastboot error message. It won\u0027t abort the API. `CommandError` can be converted from any type that implement `Display`.",
+      "parentUuid": "3b8b5b20_86adb0d6",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45a2c2a2_71fffcf2",
         "filename": "gbl/libfastboot/src/lib.rs",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-06T22:47:45Z",
       "side": 1,
       "message": "Probably not worth worrying about now, but a cool future optimization might be to somehow allow zero-copy packet handling if the underlying transport supports it. Won\u0027t matter much for most of the protocol, but for image transfers it might be a significant overhead to copy everything from the USB/TCP/etc buffer into this intermediate. Might be pretty tricky with ownership though.",
+      "range": {
+        "startLine": 82,
+        "startChar": 33,
+        "endLine": 82,
+        "endChar": 47
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a834cdc_343d036f",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "This will be useful if we want to support `[MaybeUninit\u003cu8\u003e]` as the input download buffer, as we can\u0027t provide a `\u0026mut [u8]` without first initializing it. I added a comment to it. \n\nPerformance wise it\u0027s probably ok for us, because the download content has to be copied to the internal download buffer for flash to work due the two command being sequential.",
+      "parentUuid": "45a2c2a2_71fffcf2",
       "range": {
         "startLine": 82,
         "startChar": 33,
@@ -77,6 +125,30 @@
       "writtenOn": "2024-02-06T22:47:45Z",
       "side": 1,
       "message": "nit: `version` as well probably? (fastboot protocol version)",
+      "range": {
+        "startLine": 96,
+        "startChar": 17,
+        "endLine": 96,
+        "endChar": 36
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "111b6ae6_17a82381",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58483f1e_9fa9c2f6",
       "range": {
         "startLine": 96,
         "startChar": 17,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3019375c_54cd46ef",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "It turns out very difficult. There are a few challenges. Some variable can be dynamic, and depend on run-time user information. The actual supported variables/configuration by `fastboot getvar` might be different than what user may want to put in `fastboot getvar all`, i.e. VIM3. Some variable may take arbitrary arguments, but user still needs to provide a finite set of interest in order for it to work. We may be able to come up with rust data structures that meet all these requirements. But as in the example you gave, my worry is that soon it is going to be very sophisticated and extremely difficult and confusing to translate into EFI C interfaces.\n\nMy original thinking is to push both the get_var logic and variable iteration logic to the user to keep interface simple and straightforward. User may need to handle their own logic reuse between them. But they have full control on what algorithm/data structure they want to use for their cases.\n\nIn the latest patch, I remove the `get_var_all` method and replace it with a `all_var_configs: \u0026[(\u0026str, \u0026[\u0026[\u0026str]])]` argument passed to `Fastboot:run`. It is for the user to specify list of variable to include and list of configurations for each variable. It\u0027s less duplication. But constructing this argument may be a little awkward.",
+      "parentUuid": "d2c7a61e_29b06af8",
+      "range": {
+        "startLine": 107,
+        "startChar": 7,
+        "endLine": 107,
+        "endChar": 18
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85b1f2c0_1e02365f",
         "filename": "gbl/libfastboot/src/lib.rs",
         "patchSetId": 2
@@ -123,6 +219,30 @@
       "writtenOn": "2024-02-06T22:47:45Z",
       "side": 1,
       "message": "nit: this is a bit generic, I might say \"ProtocolState\" or something? (and does this need to be `pub`? seems like an implementation detail)",
+      "range": {
+        "startLine": 115,
+        "startChar": 9,
+        "endLine": 115,
+        "endChar": 22
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5f1ea3_64e46eea",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "Done. Renamed. Made private.",
+      "parentUuid": "85b1f2c0_1e02365f",
       "range": {
         "startLine": 115,
         "startChar": 9,
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed50ab9e_26dbd50d",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "Done. NA",
+      "parentUuid": "d3960606_88f124de",
+      "range": {
+        "startLine": 144,
+        "startChar": 60,
+        "endLine": 146,
+        "endChar": 21
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18d38ca0_4b5af6f6",
@@ -169,6 +313,30 @@
       "writtenOn": "2024-02-06T22:47:45Z",
       "side": 1,
       "message": "nit: is it possible to clean this up a bit by defining things in terms of just `E`?\n\n```\npub fn run\u003cE\u003e(\u0026mut self, transport: \u0026mut impl Transport\u003cE\u003e, fb_impl: \u0026mut impl FastbootImplementation\u003cE\u003e) {}\n```\n\nIMO readability gets significantly worse with each additional generic param, best to keep them minimal if possible.",
+      "range": {
+        "startLine": 153,
+        "startChar": 14,
+        "endLine": 153,
+        "endChar": 23
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52158df_4c9a75c7",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18d38ca0_4b5af6f6",
       "range": {
         "startLine": 153,
         "startChar": 14,
@@ -202,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3548473f_d6628049",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "Done. A fastboot error is returned in this case",
+      "parentUuid": "85a7be48_d003d5b0",
+      "range": {
+        "startLine": 168,
+        "startChar": 72,
+        "endLine": 168,
+        "endChar": 80
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f54c0f8_20d6757a",
@@ -215,6 +407,30 @@
       "writtenOn": "2024-02-06T22:47:45Z",
       "side": 1,
       "message": "optional: it feels like this might be cleaner to just put the table here directly, since it\u0027s only used here and has to pretty tightly couple with this logic.\n\nIf you\u0027re worried about function length, splitting Command/Download into separate helpers might be a more readable breakdown.",
+      "range": {
+        "startLine": 169,
+        "startChar": 32,
+        "endLine": 169,
+        "endChar": 64
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1fae30_44afd563",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "Done. Removed. Table is put here directly.",
+      "parentUuid": "3f54c0f8_20d6757a",
       "range": {
         "startLine": 169,
         "startChar": 32,
@@ -248,6 +464,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64155c09_336eb205",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "194ea09b_e22f5706",
+      "range": {
+        "startLine": 170,
+        "startChar": 20,
+        "endLine": 170,
+        "endChar": 42
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d0f4ce0_8b54d1eb",
@@ -261,6 +501,30 @@
       "writtenOn": "2024-02-06T22:47:45Z",
       "side": 1,
       "message": "optional: I wonder if there\u0027s a way to use slices more naturally here to avoid having to do offset math so much. Would something like this work?\n\n```\nlet (buffer, _) \u003d self.download_buffer.split_at_mut(self.downloaded_size);\nmatch transport.receive_packet(\u0026mut buffer) {\n  Ok(size) if size \u003e buffer.len() \u003d\u003e { ... size error ... }\n  Ok(size) \u003d\u003e { ... process ... }\n  Err(_) \u003d\u003e { ... error ... }\n}\n```\n\nOr maybe also have `receive_packet()` just return the `\u0026mut [u8]` that actually got filled with data rather than a `usize`, if that helps anything? Basically the fewer arithmetic operations we have the better here IMO.",
+      "range": {
+        "startLine": 188,
+        "startChar": 66,
+        "endLine": 188,
+        "endChar": 88
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2108e0e_dec58197",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d0f4ce0_8b54d1eb",
       "range": {
         "startLine": 188,
         "startChar": 66,
@@ -294,6 +558,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f826de_52a39e09",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "Done. An array is probably easier for access. I added document explaining how the value is chosen.",
+      "parentUuid": "94f81ae3_8350e13a",
+      "range": {
+        "startLine": 230,
+        "startChar": 27,
+        "endLine": 230,
+        "endChar": 43
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86a96c1b_de0c3ab1",
@@ -307,6 +595,30 @@
       "writtenOn": "2024-02-07T18:13:04Z",
       "side": 1,
       "message": "Could a buggy/malicious fastboot client trigger a panic here by sending just `getvar:`?",
+      "range": {
+        "startLine": 232,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 27
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16397e87_6824d5c8",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "Done. `getvar:` is fine because split will add an additional empty string after \":\". \"getvar\" can be problematic however. I added a check to fail in this case.",
+      "parentUuid": "86a96c1b_de0c3ab1",
       "range": {
         "startLine": 232,
         "startChar": 8,
@@ -340,6 +652,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ce4a82_df600a58",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "Done. These are refactored now and there is a `get_var_str` that is reused.",
+      "parentUuid": "323c1c1b_e370ffce",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 64
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec6b6c30_d18f3a16",
@@ -363,6 +699,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fdc6ec7_007b446f",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec6b6c30_d18f3a16",
+      "range": {
+        "startLine": 249,
+        "startChar": 21,
+        "endLine": 249,
+        "endChar": 31
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94de9391_9dff7da2",
@@ -376,6 +736,30 @@
       "writtenOn": "2024-02-07T18:13:04Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 298,
+        "startChar": 19,
+        "endLine": 298,
+        "endChar": 27
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3065858_37ccd51a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-07T20:08:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94de9391_9dff7da2",
       "range": {
         "startLine": 298,
         "startChar": 19,
