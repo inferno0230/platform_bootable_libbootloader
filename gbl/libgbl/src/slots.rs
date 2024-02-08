@@ -224,6 +224,18 @@ impl BootTarget {
 #[doc(hidden)]
 pub mod private {
     use super::*;
+
+    #[doc(hidden)]
+    /// Zero sized gate type to prevent non-crate code from calling get_slot_by_number.
+    /// Third party structs can still implement SlotGet, but external code cannot construct
+    /// a Gate in safe code.
+    ///
+    /// This is a little roundabout, but it is intended to indicate that get_slot_by_number
+    /// is an implementation detail for making a generic iterator for Manager.
+    /// Manager and its iterator, SlotIterator, are the intended public API types and
+    /// define the public API methods.
+    pub struct Gate(pub(crate) ());
+
     #[doc(hidden)]
     pub trait SlotGet {
         /// Given an index, returns the Slot that corresponds to that index,
@@ -234,7 +246,7 @@ pub mod private {
         ///
         /// This method is a helper, implementation detail for SlotIterator.
         /// It is not intended to be called by other parts of GBL or other users.
-        fn get_slot_by_number(&self, number: usize) -> Result<Slot, Error>;
+        fn get_slot_by_number(&self, number: usize, _: Gate) -> Result<Slot, Error>;
     }
 }
 
@@ -266,7 +278,7 @@ impl<'a> Iterator for SlotIterator<'a> {
     type Item = Slot;
 
     fn next(&mut self) -> Option<Self::Item> {
-        let maybe_slot = self.slot_getter.get_slot_by_number(self.count).ok();
+        let maybe_slot = self.slot_getter.get_slot_by_number(self.count, private::Gate(())).ok();
         if maybe_slot.is_some() {
             self.count += 1;
         }
