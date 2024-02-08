@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b263568_9e30d1ed",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-08T00:03:58Z",
+      "side": 1,
+      "message": "Rats, that makes sense. Oh well.",
+      "parentUuid": "9d248af0_969d1dbc",
+      "revId": "6b6d537169a2bfaac4d209ad67cebb2a39f03b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c60f687f_471cbb00",
