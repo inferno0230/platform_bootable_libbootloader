@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f22c40_90bb6b70",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "Ack that sounds like a good approach thanks",
+      "parentUuid": "fd36177b_a62c66cc",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45a2c2a2_71fffcf2",
@@ -220,6 +244,30 @@
       "side": 1,
       "message": "I added back the `get_var_all()` for now. Tried a few cases, passing array can be inefficient and space consuming for enumerating parameterized combinations of more than one arguments. Haven\u0027t thought of other approaches. I added a comment to mention the issue and that this may need further investigation.",
       "parentUuid": "3019375c_54cd46ef",
+      "range": {
+        "startLine": 107,
+        "startChar": 7,
+        "endLine": 107,
+        "endChar": 18
+      },
+      "revId": "4bdb1686f62b84afd10fefc586c8df02739111cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39aa59e9_c654f9a2",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "Ack thanks for investigating!",
+      "parentUuid": "76a6d593_5ecf2dc0",
       "range": {
         "startLine": 107,
         "startChar": 7,

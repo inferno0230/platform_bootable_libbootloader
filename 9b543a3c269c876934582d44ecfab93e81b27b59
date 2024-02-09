@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9604bc2_49623f22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "Looks good thanks, just a few last small nits/suggestions",
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "051ba4e3_e691ad6a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "`fastboot` seems to have increased its supported buffer sizes:\n\n* device-\u003ehost 256: https://r.android.com/1226715 (2020)\n* host-\u003edevice 4096: https://r.android.com/2214970 (2022)\n\nShould we update accordingly here? 4096 seems like it might be overkill but 256 or even 128 could be useful for longer error messages or variable contents and should be OK to put on the stack.\n\nReceiving larger packets should be backwards-compatible, but I\u0027m not sure if sending larger packets will break older clients, but since the change landed in 2020 I think it\u0027s safe to assume users will have picked it up by now.\n\nFor `ffx`, I can\u0027t find one central place where it defines any max buffer sizes but the UDP implementation seems to use [1500](https://cs.opensource.google/fuchsia/fuchsia/+/main:src/developer/ffx/lib/fastboot/transport/interface/src/udp.rs;l\u003d309;drc\u003d226ccd6e9df1cb67f695a0783aec179b37beb186) so I\u0027m hoping it will also support larger packets if we send them?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 34
+      },
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11dd310_7210b4fb",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 103,
+        "startChar": 71,
+        "endLine": 103,
+        "endChar": 79
+      },
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b90403a_de0ca581",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "I think this might panic if `val` is too long rather than truncating like the above docs indicate, https://doc.rust-lang.org/std/fmt/trait.Write.html#tymethod.write_str says that the function only succeeds if the entire string was written.",
+      "range": {
+        "startLine": 118,
+        "startChar": 32,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7238031_995ed302",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "optional: this is a bit confusing, in particular \"configuration\" isn\u0027t really a well-defined term here so users might not know what that means. A small example implementation might help.",
+      "range": {
+        "startLine": 141,
+        "startChar": 51,
+        "endLine": 143,
+        "endChar": 58
+      },
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f1d221_28a0e48a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "nit: \"a fastboot\" sounds odd, something like \"State of the fastboot protocol\" maybe? Or if you\u0027re talking about the struct specifically use code ticks and/or links e.g. \"State of a `Fastboot`\", \"State of a [`Fastboot`]\"",
+      "range": {
+        "startLine": 154,
+        "startChar": 13,
+        "endLine": 154,
+        "endChar": 23
+      },
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef4d7a7_b8c7b218",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "Leftover from testing?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 15
+      },
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620c3b34_e9dcad14",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "optional: even though this is just a one-liner, a helper might be useful to:\n\n1. make the response message slightly more readable/searchable\n2. prevent things like e.g. accidental typo of `FIAL` instead of `FAIL`\n\nthe helper could also potentially allocate the buffer itself which might be slightly more efficient since we only create it if we\u0027re sure we need it.",
+      "range": {
+        "startLine": 218,
+        "startChar": 28,
+        "endLine": 218,
+        "endChar": 90
+      },
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af767039_452e02aa",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "optional: would it be helpful to instead split the command out here? Might be a little cleaner at the call site here e.g.\n\n```\nmatch split_cmd(cmd) {\n  (\"getvar\", args) \u003d\u003e self.get_var(args, ...)?,\n  (\"download\", args) \u003d\u003e self.download(args, ...)?\n  ...\n}\n```",
+      "range": {
+        "startLine": 224,
+        "startChar": 26,
+        "endLine": 224,
+        "endChar": 38
+      },
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c081cc_2029bacf",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 309,
+        "startChar": 19,
+        "endLine": 309,
+        "endChar": 27
+      },
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a77245_4716dfef",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "All these `into()` are a bit annoying, do we expect a normal user would have to do this all the time as well or is this just a result of the way we set up our fakes for testing?",
+      "range": {
+        "startLine": 549,
+        "startChar": 25,
+        "endLine": 549,
+        "endChar": 32
+      },
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99101911_8c7a70c8",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "nit: is this leftover from debugging or useful for the test? (same below)",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 9
+      },
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3f5d8e_36d1156e",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-09T18:43:49Z",
+      "side": 1,
+      "message": "optional: just to try to keep tests focused and testing just one thing at a time, I might split this into a helper function and call it from two tests:\n\n```\n#[test]\nfn test_download_zero_download_size() {\n  test_download_size(1024, 0, \"FAILZero download size\");\n}\n\n#[test]\nfn test_download_too_big_download_size() {\n  test_download_size(1024, 1025, \"FAILDownload size is too big\");\n}\n```\n\nyou be able to simplify some of the other download tests with this helper as well.",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 674,
+        "endChar": 49
+      },
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
