@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af229b27_bb35074a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-12T19:39:24Z",
+      "side": 1,
+      "message": "optional: I *think* you should be able to just put the raw string in directly? e.g. something like\n\n```\n([\"getvar\"], _) \u003d\u003e ...\n```\n\nbut if the types don\u0027t work for some reason using `if` is fine also",
+      "range": {
+        "startLine": 256,
+        "startChar": 24,
+        "endLine": 256,
+        "endChar": 50
+      },
+      "revId": "25f6c550a9ca21842d6874432e5036dcf6839de6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c60c748_0a0e402a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-12T19:39:24Z",
+      "side": 1,
+      "message": "optional: since presumably these commands are just going to have to call `extract_cmd_args` again, would it make anything cleaner to just parse all the args once here and then pass a slice? e.g. something like:\n\n```\nlet (cmd_parts, cmd_parts_count) \u003d extract_cmd_args::\u003cMAX_ARGS\u003e(cmd);\nlet cmd_args \u003d \u0026cmd_parts[1..cmd_parts_count];\nmatch cmd_parts[0] {\n  \"getvar\" \u003d\u003e self.get_var(cmd_args, transport, fb_impl)?,\n  ...etc...\n}\n```",
+      "range": {
+        "startLine": 257,
+        "startChar": 70,
+        "endLine": 257,
+        "endChar": 73
+      },
+      "revId": "25f6c550a9ca21842d6874432e5036dcf6839de6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c18084d4_441fa36b",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-12T19:39:24Z",
+      "side": 1,
+      "message": "Do we still need this, or does the `fastboot_okay!()` macro handle the OKAY prefix?",
+      "range": {
+        "startLine": 316,
+        "startChar": 8,
+        "endLine": 316,
+        "endChar": 60
+      },
+      "revId": "25f6c550a9ca21842d6874432e5036dcf6839de6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

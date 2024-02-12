@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe41ff16_7eeac590",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-12T19:39:24Z",
+      "side": 1,
+      "message": "Gotcha, that makes sense thanks.",
+      "parentUuid": "e4876baa_bf0ad7c0",
+      "range": {
+        "startLine": 118,
+        "startChar": 32,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "9b543a3c269c876934582d44ecfab93e81b27b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7238031_995ed302",
