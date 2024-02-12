@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c7d0d7c_339300be",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-12T21:50:12Z",
+      "side": 1,
+      "message": "NA. Switched to use Split.",
+      "parentUuid": "af229b27_bb35074a",
+      "range": {
+        "startLine": 256,
+        "startChar": 24,
+        "endLine": 256,
+        "endChar": 50
+      },
+      "revId": "25f6c550a9ca21842d6874432e5036dcf6839de6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c60c748_0a0e402a",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3358d83_c870f6b4",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-12T21:50:12Z",
+      "side": 1,
+      "message": "Done. After changing `MAX_COMMAND_SIZE` to 4096. It becomes too expensive to create `[\u0026str; MAX_ARGS]`  multiple times on stack. I switch everything to use `Split` now. We\u0027ll ask user to handle `Split` themselves in `get_var()`.",
+      "parentUuid": "6c60c748_0a0e402a",
+      "range": {
+        "startLine": 257,
+        "startChar": 70,
+        "endLine": 257,
+        "endChar": 73
+      },
+      "revId": "25f6c550a9ca21842d6874432e5036dcf6839de6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c18084d4_441fa36b",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-12T19:39:24Z",
       "side": 1,
       "message": "Do we still need this, or does the `fastboot_okay!()` macro handle the OKAY prefix?",
+      "range": {
+        "startLine": 316,
+        "startChar": 8,
+        "endLine": 316,
+        "endChar": 60
+      },
+      "revId": "25f6c550a9ca21842d6874432e5036dcf6839de6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e64d691_eb3a5e7b",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-12T21:50:12Z",
+      "side": 1,
+      "message": "Done. Removed.",
+      "parentUuid": "c18084d4_441fa36b",
       "range": {
         "startLine": 316,
         "startChar": 8,
