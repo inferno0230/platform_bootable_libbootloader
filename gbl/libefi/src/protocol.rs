@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+use core::ffi::c_void;
 use core::fmt::{Display, Write};
 use core::ptr::null_mut;
 
@@ -367,6 +368,141 @@ impl<'a> Protocol<'a, RiscvBootProtocol> {
 
     pub fn revision(&self) -> EfiResult<u64> {
         Ok(self.interface()?.revision)
+    }
+}
+
+/// EFI_SIMPLE_NETWORK_PROTOCOL
+pub struct SimpleNetworkProtocol;
+
+impl ProtocolInfo for SimpleNetworkProtocol {
+    type InterfaceType = EfiSimpleNetworkProtocol;
+
+    const GUID: EfiGuid =
+        EfiGuid::new(0xa19832b9, 0xac25, 0x11d3, [0x9a, 0x2d, 0x00, 0x90, 0x27, 0x3f, 0xc1, 0x4d]);
+}
+
+impl<'a> Protocol<'a, SimpleNetworkProtocol> {
+    /// Wrapper of `EFI_SIMPLE_NETWORK.Start()`
+    pub fn start(&self) -> EfiResult<()> {
+        // SAFETY:
+        // `self.interface()?` guarantees to return a valid object pointer as established by
+        // `Protocol::new()`.
+        // `self.interface` outlives the call and will not be retained.
+        unsafe { efi_call!(self.interface()?.start, self.interface) }
+    }
+
+    /// Wrapper of `EFI_SIMPLE_NETWORK.Stop()`
+    pub fn stop(&self) -> EfiResult<()> {
+        // SAFETY: See safety reasoning of `start()`.
+        unsafe { efi_call!(self.interface()?.stop, self.interface) }
+    }
+
+    /// Wrapper of `EFI_SIMPLE_NETWORK.Initialize()`
+    pub fn initialize(&self, extra_rx_buf_size: usize, extra_tx_buf_size: usize) -> EfiResult<()> {
+        // SAFETY: See safety reasoning of `start()`.
+        unsafe {
+            efi_call!(
+                self.interface()?.initialize,
+                self.interface,
+                extra_rx_buf_size,
+                extra_tx_buf_size
+            )
+        }
+    }
+
+    /// Wrapper of `EFI_SIMPLE_NETWORK.Reset()`
+    pub fn reset(&self, extended_verification: bool) -> EfiResult<()> {
+        // SAFETY: See safety reasoning of `start()`.
+        unsafe { efi_call!(self.interface()?.reset, self.interface, extended_verification) }
+    }
+
+    /// Wrapper of `EFI_SIMPLE_NETWORK.Shutdown()`
+    pub fn shutdown(&self) -> EfiResult<()> {
+        // SAFETY: See safety reasoning of `start()`.
+        unsafe { efi_call!(self.interface()?.shutdown, self.interface) }
+    }
+
+    /// Wrapper of `EFI_SIMPLE_NETWORK.GetStatus()`
+    pub fn get_status(&self) -> EfiResult<(u32, *mut c_void)> {
+        let mut interrupt_status: u32 = 0;
+        let mut recycled_buffer: *mut c_void = null_mut();
+        // SAFETY:
+        // See safety reasoning of `start()`.
+        // Pointers to `interrupt_status`, `recycled_buffer` are valid during the call and for
+        // writing output values only.
+        unsafe {
+            efi_call!(
+                self.interface()?.get_status,
+                self.interface,
+                &mut interrupt_status,
+                &mut recycled_buffer
+            )?;
+        }
+        Ok((interrupt_status, recycled_buffer))
+    }
+
+    /// Wrapper of `EFI_SIMPLE_NETWORK.Transmit()`
+    pub fn transmit(
+        &self,
+        header_size: usize,
+        buf: &mut [u8],
+        mut src: EfiMacAddr,
+        mut dest: EfiMacAddr,
+        mut protocol: u16,
+    ) -> EfiResult<()> {
+        // SAFETY:
+        // See safety reasoning of `start()`.
+        // All pointers passed are valid, outlive the call and are not retained by the call.
+        unsafe {
+            efi_call!(
+                self.interface()?.transmit,
+                self.interface,
+                header_size,
+                buf.len(),
+                buf.as_mut_ptr() as *mut _,
+                &mut src,
+                &mut dest,
+                &mut protocol
+            )
+        }
+    }
+
+    /// Wrapper of `EFI_SIMPLE_NETWORK.Receive()`.
+    ///
+    /// Returns
+    ///
+    /// frame size, header size, source MAC addr, destination MAC addr and ethernet protocol code.
+    pub fn receive(
+        &self,
+        buf: &mut [u8],
+    ) -> EfiResult<(usize, usize, EfiMacAddr, EfiMacAddr, u16)> {
+        let mut header_size: usize = 0;
+        let mut recv_size: usize = buf.len();
+        let mut src: EfiMacAddr = Default::default();
+        let mut dest: EfiMacAddr = Default::default();
+        let mut protocol: u16 = 0;
+        // SAFETY:
+        // See safety reasoning of `start()`.
+        // All pointers passed are valid, outlive the call and are not retained by the call.
+        unsafe {
+            efi_call!(
+                self.interface()?.receive,
+                self.interface,
+                &mut header_size,
+                &mut recv_size,
+                buf.as_mut_ptr() as *mut _,
+                &mut src,
+                &mut dest,
+                &mut protocol
+            )?;
+        }
+        Ok((recv_size, header_size, src, dest, protocol))
+    }
+
+    /// Returns `EFI_SIMPLE_NETWORK.Mode` structure
+    pub fn mode(&self) -> EfiResult<&EfiSimpleNetworkMode> {
+        // SAFETY: Non-null pointer from UEFI interface points to valid object.
+        unsafe { self.interface()?.mode.as_ref() }.ok_or(EFI_STATUS_NOT_FOUND.into())
     }
 }
 
