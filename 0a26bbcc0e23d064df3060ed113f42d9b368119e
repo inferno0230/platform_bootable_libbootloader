@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58505a2e_4e7e62ea",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-13T23:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3325a7f_a8bcfed1",
+      "range": {
+        "startLine": 410,
+        "startChar": 23,
+        "endLine": 410,
+        "endChar": 42
+      },
+      "revId": "0a26bbcc0e23d064df3060ed113f42d9b368119e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d2f0de6_9c54e32d",
@@ -114,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96dc60cf_e70fa208",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-13T23:22:50Z",
+      "side": 1,
+      "message": "Looked a little more. I don\u0027t think life time will be a big problem in our case. Both `PhantomData\u003c\u0026\u0027e _\u003e` vs `PhantomData\u003c\u0026\u0027e mut _\u003e` will make sure `cb: Option\u003c\u0026\u0027e mut EventNotify\u003e` outlives the returned `Event\u003c\u0027_, \u0027e\u003e` with the `\u0027e` annotation. Because it is a `\u0026\u0027e mut EventNotify`, it is enforcing that it is the mutable borrow that outlives event, which further ensures that during the life time of `Event`, there will be no other mutable/immutable borrow possible.\n\nWhat `PhantomData\u003c\u0026\u0027e/\u0026\u0027e mut\u003e` is not able to accomplish, is enforcing that the source of life time `\u0027e` should come from the same type of mutable/immutable borrow, which is not so intuitive. Because PhantomData has no connection to any external variable. Specifically, `PhantomData\u003c\u0026\u0027e/\u0026\u0027e mut\u003e` is not going to prevent us from making the following mistake:\n```\n#![allow(unused)]\nuse std::marker::PhantomData;\n\npub struct Event\u003c\u0027e\u003e {\n    _phantom: PhantomData\u003c\u0026\u0027e mut dyn FnMut()\u003e,\n}\n\nfn create_event\u003c\u0027e\u003e(cb: \u0026\u0027e dyn FnMut()) -\u003e Event\u003c\u0027e\u003e {\n    Event { _phantom: PhantomData }\n}\n\nfn main() {\n    let mut cb \u003d ||{};\n    let event \u003d create_event(\u0026cb);\n    println!(\"{:?}\", \u0026cb as *const _ as usize);\n}\n\nimpl Drop for Event\u003c\u0027_\u003e {\n    fn drop(\u0026mut self) {}\n}\n```\nHere the type for `PhantomData` is changed to be a mutable borrow of the exact same type of `cb`. But a mistake is made that changes the signature of `fn create_event()` to accept an immutable borrow `cb: \u0026\u0027e dyn FnMut()`, which is not what we want. However, the compiler will still happily compile this example, despite the fact that the type for `PhantomData\u003c\u003e` is a mutable borrow `\u0026\u0027e mut dyn FnMut()` yet in `create_event()` the life time \u0027e comes from a mismatched immutable borrow `\u0026\u0027e dyn FnMut()`. In other word, the type in PhantomData\u003c\u003e alone does not give us additional protection against type mistmatch that we may have expected.\n\nIt\u0027ll be harder to make such mistake if `Event` instead holds a real mutable borrow to `cb` instead of PhantomData i.e.\n```\npub struct Event\u003c\u0027e\u003e {\n    _cb: \u0026\u0027e mut dyn FnMut(),\n}\n\nfn create_event\u003c\u0027e\u003e(cb: \u0026\u0027e dyn FnMut()) -\u003e Event\u003c\u0027e\u003e {\n    Event { _cb: cb }\n}\n```\nas the error will happen right away when we try to assign `cb` to `Event::_cb`. In this sense, using a real type and assignment is always going to enforce a stricter type/life time constraint than PhantomData.\n\nI don\u0027t think we are likely going to make obvious mistake like this. But I think it\u0027s still important to have a clear understanding what `PhantomData\u003c\u0026mut _\u003e` can and cannot protect us from, so that we don\u0027t rely on false sense of security.",
+      "parentUuid": "9dfa560b_c3b40e81",
+      "range": {
+        "startLine": 510,
+        "startChar": 26,
+        "endLine": 510,
+        "endChar": 32
+      },
+      "revId": "0a26bbcc0e23d064df3060ed113f42d9b368119e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4ee085d_e7b8314a",
         "filename": "gbl/libefi/src/lib.rs",
         "patchSetId": 5
@@ -125,6 +173,30 @@
       "writtenOn": "2024-02-13T20:29:06Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 519,
+        "startChar": 10,
+        "endLine": 519,
+        "endChar": 21
+      },
+      "revId": "0a26bbcc0e23d064df3060ed113f42d9b368119e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "555fd868_3fb962dd",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-13T23:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4ee085d_e7b8314a",
       "range": {
         "startLine": 519,
         "startChar": 10,
