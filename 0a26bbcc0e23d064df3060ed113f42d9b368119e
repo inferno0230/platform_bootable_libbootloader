@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2f0de6_9c54e32d",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-13T18:13:04Z",
+      "side": 1,
+      "message": "I think we probably still want to use `\u0026\u0027e mut EventNotify` as the type here if possible. IIUC `mut` tells the compiler we need exclusive ownership (as opposed to non-mut which can be shared), and using the real `EventNotify` type will allow the compiler to double-check that we\u0027re matching the input type correctly. e.g. if later on we add some other lifetime so it becomes `EventNotify\u003c\u0027a\u003e`, the compiler won\u0027t notice the change with `()` and we might not take that new lifetime into account properly here. But if we use `EventNotify` the compiler will force us to update the phantom type accordingly.",
+      "range": {
+        "startLine": 510,
+        "startChar": 26,
+        "endLine": 510,
+        "endChar": 32
+      },
+      "revId": "0a26bbcc0e23d064df3060ed113f42d9b368119e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
