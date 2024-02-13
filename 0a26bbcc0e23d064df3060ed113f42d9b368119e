@@ -22,6 +22,30 @@
       },
       "revId": "0a26bbcc0e23d064df3060ed113f42d9b368119e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c80ebb0_098bbd5d",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-13T18:51:25Z",
+      "side": 1,
+      "message": "IIUC `PhantomData` doesn\u0027t bind to any type/variable during construction, it simply takes a typeless placeholder i.e. ` _phantom: PhantomData`. Therefore I don\u0027t think it can enforce any type constraint by itself. Here is an example https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003d5c69ef38e20ed55b6be615d03c6802c0\n\nCurrently the correctness of the code is ensured by function `create_event(...)` requiring a mutable borrow ` mut cb: Option\u003c\u0026\u0027e mut EventNotify\u003e,` and returning a `Event\u003c\u0027_, \u0027e\u003e` with the same life time \u0027e, which tells the compiler the mutable borrow will be held at least as long as `Event`. It\u0027s a little susceptible to code change. If we want additional guarantee at the `Event` level, then we need the original solution by making it an explicit `_cb: Option\u003c\u0026\u0027evt_cb mut dyn ...\u003e,` and assign it with the input arg to force the type and lifetime to match. WDYT",
+      "parentUuid": "9d2f0de6_9c54e32d",
+      "range": {
+        "startLine": 510,
+        "startChar": 26,
+        "endLine": 510,
+        "endChar": 32
+      },
+      "revId": "0a26bbcc0e23d064df3060ed113f42d9b368119e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
