@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348347f2_33b4fe4b",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-13T00:34:10Z",
+      "side": 1,
+      "message": "https://uefi.org/specs/UEFI/2.10/07_Services_Boot_Services.html#efi-boot-services-stall looks like this is microseconds, not milliseconds.",
+      "range": {
+        "startLine": 389,
+        "startChar": 24,
+        "endLine": 389,
+        "endChar": 29
+      },
+      "revId": "a973a3408ce4a60f78decb4a2bc2c6b17df49614",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "970894b2_5b869b89",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-13T00:34:10Z",
+      "side": 1,
+      "message": "optional: it seems more idiomatic in Rust to have single-letter lifetimes, maybe `e` for Event or `c` for Callback here instead?",
+      "range": {
+        "startLine": 399,
+        "startChar": 32,
+        "endLine": 399,
+        "endChar": 38
+      },
+      "revId": "a973a3408ce4a60f78decb4a2bc2c6b17df49614",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58821305_1de915c4",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-13T00:34:10Z",
+      "side": 1,
+      "message": "Could this type be `EFI_EVENT_TYPE` for a bit more guidance and compile-time enforcement on the possible values to pass? (possibly along with the `--bitfield-enum` bindgen flag)",
+      "range": {
+        "startLine": 403,
+        "startChar": 20,
+        "endLine": 403,
+        "endChar": 23
+      },
+      "revId": "a973a3408ce4a60f78decb4a2bc2c6b17df49614",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d1f716_3349a235",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-13T00:34:10Z",
+      "side": 1,
+      "message": "Would it be more flexible to take a `FnOnce` or `FnMut` instead (if possible)? This is a bit more standard and also IIUC allows the caller to decide ownership and borrowing based on the captured variables rather than us requiring the `\u0027evt_cb` lifetime here.\n\nIf that makes things a lot harder though this seems OK too, just requires the user to make a new struct implementing `EventNotifyImpl` for every different callback they want which might be a bit of a pain.",
+      "range": {
+        "startLine": 479,
+        "startChar": 8,
+        "endLine": 479,
+        "endChar": 40
+      },
+      "revId": "a973a3408ce4a60f78decb4a2bc2c6b17df49614",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f345f48d_e68c145c",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-13T00:34:10Z",
+      "side": 1,
+      "message": "optional: I think this could probably be a `PhantomData` type if we want to save a few bytes in the structure. Doesn\u0027t matter too much either way though.",
+      "range": {
+        "startLine": 493,
+        "startChar": 9,
+        "endLine": 493,
+        "endChar": 50
+      },
+      "revId": "a973a3408ce4a60f78decb4a2bc2c6b17df49614",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f019e5_11d1eb8f",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-13T00:34:10Z",
+      "side": 1,
+      "message": "Doesn\u0027t have to be done in this CL, but before we get too much further we should turn on some stricter lints such as `unsafe_op_in_unsafe_func` which would require explicit annotation of this `unsafe` call even inside an `unsafe` function.\n\nThe Android default lints seem like a reasonable starting place: https://cs.android.com/android/platform/superproject/main/+/main:build/soong/rust/config/lints.go;l\u003d44;drc\u003d0ccbdeff847ae5390ba6632a67f6b5d2ab8632c1",
+      "range": {
+        "startLine": 510,
+        "startChar": 49,
+        "endLine": 510,
+        "endChar": 57
+      },
+      "revId": "a973a3408ce4a60f78decb4a2bc2c6b17df49614",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7068c4d_7c1d7a35",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-13T00:34:10Z",
+      "side": 1,
+      "message": "nit: `event_cb.cb.cb` is a bit hard to read, could we provide more specific names e.g. maybe something like `event_notify.cb_impl.event_callback()?`",
+      "range": {
+        "startLine": 511,
+        "startChar": 10,
+        "endLine": 511,
+        "endChar": 18
+      },
+      "revId": "a973a3408ce4a60f78decb4a2bc2c6b17df49614",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
