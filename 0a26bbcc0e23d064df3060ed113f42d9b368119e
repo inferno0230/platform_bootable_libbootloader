@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "656c8965_ca771870",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-14T01:39:43Z",
+      "side": 1,
+      "message": "Done. I might have mistaken this for others. Changed to `\u0026\u0027n mut EvnetNotify\u003c\u0027e\u003e`, and `Event` to `Event\u003c\u0027a, \u0027n\u003e`. There\u0027s a shortening of \u0027e -\u003e \u0027n when creating Event\u003c\u0027a, \u0027n\u003e for the FnMut borrow. It saves one life time parameters and should be equivalent.",
+      "parentUuid": "4f15c831_c8c07f86",
+      "range": {
+        "startLine": 410,
+        "startChar": 23,
+        "endLine": 410,
+        "endChar": 42
+      },
+      "revId": "0a26bbcc0e23d064df3060ed113f42d9b368119e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d2f0de6_9c54e32d",
