@@ -18,6 +18,7 @@ test_suite(
         "@gbl//libbootconfig:libbootconfig_test",
         "@gbl//libbootimg:libbootimg_test",
         "@gbl//libefi:libefi_test",
+        "@gbl//libfastboot:libfastboot_test",
         "@gbl//libfdt:libfdt_test",
         "@gbl//libstorage:gbl_libstorage_test",
         "@gbl//third_party/libzbi:libzbi_test",
