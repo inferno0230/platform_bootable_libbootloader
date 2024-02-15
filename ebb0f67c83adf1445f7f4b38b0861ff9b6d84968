@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c6c4a1_17a1ab4c",
+        "filename": "gbl/libefi/defs/protocols/simple_network_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "optional: it may be helpful for future readers to add a comment link to https://uefi.org/specs/UEFI/2.10/24_Network_Protocols_SNP_PXE_BIS.html#simple-network-protocol here.",
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d179265d_2ffde2af",
+        "filename": "gbl/libefi/defs/protocols/simple_network_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "nit: I would lean toward using the exact spec names for consistency (but switching CAPS_WITH_UNDER to CamelCase), so `EfiMacAddress` here. Same for other types below.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf490fe0_9e860c35",
+        "filename": "gbl/libefi/defs/protocols/simple_network_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "nit: the spec also has a raw `uint32_t addr[4]` field in this union, we might as well do the same for consistency",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c93e3a_9a74f594",
+        "filename": "gbl/libefi/defs/protocols/simple_network_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "Now I\u0027m going to break my own consistency advice lol. I think we may want to *omit* this enum value, since `MAX_*` enum values are really only useful in C when you\u0027re creating a look-up table and do not translate well to Rust (and actually make things harder when e.g. `match`ing an enum since now the compiler forces you to handle a case that\u0027s not really a state but just a placeholder)\n\nBut if we actually do need it somewhere in the implementation it\u0027s fine to leave.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 11
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5847f6e7_0381748c",
+        "filename": "gbl/libefi/defs/protocols/simple_network_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "optional: similarly here, if it helps the Rust code we could break away from the spec a bit and make this an enum so we can use bindgen\u0027s `--bitfield-enum` to turn it into a more idiomatic Rust bitfield declaration.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 61
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b63d110e_64aa4c70",
+        "filename": "gbl/libefi/defs/protocols/simple_network_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "Should these be lower-case to match surrounding style, or are they intentionally upper to signify something?",
+      "range": {
+        "startLine": 116,
+        "startChar": 11,
+        "endLine": 116,
+        "endChar": 19
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef96487_c7c959aa",
+        "filename": "gbl/libefi/defs/protocols/simple_network_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "nit: same re: buf-\u003ebuffer for more consistent naming with the spec",
+      "range": {
+        "startLine": 119,
+        "startChar": 81,
+        "endLine": 119,
+        "endChar": 84
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99cd99ff_54050d8b",
+        "filename": "gbl/libefi/defs/protocols/simple_network_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "nit: update to match header",
+      "range": {
+        "startLine": 145,
+        "startChar": 11,
+        "endLine": 145,
+        "endChar": 71
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c31f2c_5fdef6ca",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "Even though it\u0027s fairly obvious in this case, I think it\u0027s worth documenting any time the function signature differs from the UEFI C spec.",
+      "range": {
+        "startLine": 426,
+        "startChar": 42,
+        "endLine": 426,
+        "endChar": 60
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6f0c79_eace6a4c",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "It looks like all params except the buffer are unused in certain cases, should they be `Option\u003c\u003e` types instead to reflect this?",
+      "range": {
+        "startLine": 447,
+        "startChar": 8,
+        "endLine": 447,
+        "endChar": 19
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a8805b_1a714c24",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "If I\u0027m reading correctly, we actually need to take ownership of this buffer here since the EFI implementation doesn\u0027t copy data but holds onto this pointer (\"The contents of the Buffer must not be modified until the packet has actually been transmitted\").\n\nThis is going to be a bit awkward unfortunately, I think we may need some additional layer of buffer management where we pass ownership of buffers into this interface and then return them back again in `get_status()`?",
+      "range": {
+        "startLine": 448,
+        "startChar": 13,
+        "endLine": 448,
+        "endChar": 22
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b21b3738_048d7766",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "optional: for this many values it\u0027s usually worth defining a simple data-only struct so they can be named, otherwise it\u0027s too easy to get the indexing wrong and get buggy code.\n\nPersonal preference, I would say 3 values is the most I would normally want to pack into a returned tuple, and if there\u0027s two entries of similar type I would always define a struct (since the compiler might not save you from accidentally using the wrong field in that case).",
+      "range": {
+        "startLine": 474,
+        "startChar": 8,
+        "endLine": 474,
+        "endChar": 97
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa8c34c4_f4e8fb41",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "In the `EFI_BUFFER_TOO_SMALL` case we will probably need to somehow return the required buffer size to the caller (`recv_size` will have been updated in this case).\n\nWe could attach an `Option\u003cusize\u003e` data to the `EFI_BUFFER_TOO_SMALL` enum; that way APIs that do not provide the required size can give `None` and those that do can return the size? This is a fairly common thing UEFI does so it would be nice to have a general solution we can apply elsewhere too.\n\nIf that\u0027s too awkward then maybe the return type here could be `Result\u003c..., (EfiError, usize)\u003e` instead? That\u0027s pretty awkward as well though and makes it hard for the caller to bubble up with `?`",
+      "range": {
+        "startLine": 497,
+        "startChar": 13,
+        "endLine": 497,
+        "endChar": 14
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd54f83_2a074fda",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-15T19:39:07Z",
+      "side": 1,
+      "message": "Since this is just a pointer to the UEFI-owned state, I think it could be modified while the caller still holds this ref which breaks Rust aliasing rules, e.g.\n\n```\nnetwork.start();\nlet mode \u003d network.mode();  // mode.state \u003d\u003d EfiSimpleNetworkStarted\nnetwork.stop();  // mode.state changed to EfiSimpleNetworkStopped\n```\n\nI don\u0027t *think* any of this data can update asynchronously, so we could potentially just make a copy, though it\u0027s not a tiny structure.\n\nAlternatively, what if we have this API take `\u0026mut self` instead - would that tell the borrow checker that the returned `\u0026EfiSimpleNetworkMode` is holding onto a mutable borrow and prevent the user from calling any other functions on `self` until the mode gets dropped? It might do the trick if it works like that.",
+      "range": {
+        "startLine": 503,
+        "startChar": 36,
+        "endLine": 503,
+        "endChar": 57
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
