@@ -42,6 +42,8 @@ mod error;
 mod fuchsia_boot;
 
 fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -> Result<()> {
+
+    asdfasfdasdfasdfasd
     // SAFETY: Called only once here upon EFI app entry.
     let entry = unsafe { initialize(image_handle, systab_ptr)? };
 
