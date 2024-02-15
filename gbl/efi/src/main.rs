@@ -46,7 +46,7 @@ fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -
     let entry = unsafe { initialize(image_handle, systab_ptr)? };
 
     efi_print!(entry, "\n\n****Rust EFI Application****\n\n");
-    efi_print!(entry, "Image path: {}\n", loaded_image_path(&entry)?);
+    // efi_print!(entry, "Image path: {}\n", loaded_image_path(&entry)?);
 
     // For simplicity, we pick bootflow based on GPT layout.
     if fuchsia_boot::is_fuchsia_gpt(&entry).is_ok() {
