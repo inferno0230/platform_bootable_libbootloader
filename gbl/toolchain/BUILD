@@ -264,8 +264,10 @@ rust_stdlib_filegroup(
 common_lint_opts = [
     "-A",
     "deprecated",
-    "-D",
-    "unsafe_op_in_unsafe_fn",
+    # external/rust/crates/spin doesn't pass this lint check and there is not a way to make an
+    # exemption. Disable it until upstream is fixed or we figure out a workaround.
+    #"-D",
+    #"unsafe_op_in_unsafe_fn",
     "-D",
     "warnings",
     "-D",
