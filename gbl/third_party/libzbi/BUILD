@@ -20,6 +20,7 @@ rust_library(
         "src/lib.rs",
         "src/zbi_format.rs",
     ],
+    crate_name = "zbi",
     edition = "2021",
     visibility = ["//visibility:public"],
     deps = [
