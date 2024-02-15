@@ -121,6 +121,24 @@ cc_library(
         build_file = "@gbl//android_external_rust_crates:BUILD.uuid.bazel",
     )
 
+    native.new_local_repository(
+        name = "cstr",
+        path = "packages/modules/Virtualization/libs/cstr",
+        build_file = "@gbl//android_external_rust_crates:BUILD.cstr.bazel",
+    )
+
+    native.new_local_repository(
+        name = "spin",
+        path = "external/rust/crates/spin",
+        build_file = "@gbl//android_external_rust_crates:BUILD.spin.bazel",
+    )
+
+    native.new_local_repository(
+        name = "static_assertions",
+        path = "external/rust/crates/static_assertions",
+        build_file = "@gbl//android_external_rust_crates:BUILD.static_assertions.bazel",
+    )
+
     # Following are third party rust crates dependencies.
 
     THIRD_PARTY_CRATES = [
