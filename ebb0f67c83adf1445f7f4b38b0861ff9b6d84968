@@ -506,6 +506,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e89123_014ed00a",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-16T01:00:26Z",
+      "side": 1,
+      "message": "Ugh yeah `get_status()` is super crappy, there definitely should have been some sort of identifier to classify buffers so you can\u0027t steal somebody else\u0027s.\n\nPassing responsibility onto the caller seems OK for now but if we end up having more than one usage we should try to unify best-practice handling of these buffers either here or into a utility library since it\u0027s easy to get it wrong.",
+      "parentUuid": "f959dbfd_a68abed6",
+      "range": {
+        "startLine": 448,
+        "startChar": 13,
+        "endLine": 448,
+        "endChar": 22
+      },
+      "revId": "ebb0f67c83adf1445f7f4b38b0861ff9b6d84968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b21b3738_048d7766",

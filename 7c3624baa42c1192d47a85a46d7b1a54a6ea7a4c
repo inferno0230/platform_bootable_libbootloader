@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39d28fe_fecb5d2b",
+        "filename": "gbl/libefi/defs/protocols/simple_network_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-16T01:00:26Z",
+      "side": 1,
+      "message": "nit: `wait_for_packet`",
+      "range": {
+        "startLine": 127,
+        "startChar": 11,
+        "endLine": 127,
+        "endChar": 24
+      },
+      "revId": "7c3624baa42c1192d47a85a46d7b1a54a6ea7a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f630e93_b31c1d57",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-16T01:00:26Z",
+      "side": 1,
+      "message": "nit: rustdoc for functions typically uses `# Safety` to start a new header (e.g. https://std-dev-guide.rust-lang.org/policy/safety-comments.html#inside-unsafe-elements)",
+      "range": {
+        "startLine": 448,
+        "startChar": 8,
+        "endLine": 448,
+        "endChar": 14
+      },
+      "revId": "7c3624baa42c1192d47a85a46d7b1a54a6ea7a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15aacbb5_872388fb",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-16T01:00:26Z",
+      "side": 1,
+      "message": "nit: it doesn\u0027t really matter but this doesn\u0027t need to be indented.",
+      "range": {
+        "startLine": 450,
+        "startChar": 8,
+        "endLine": 450,
+        "endChar": 10
+      },
+      "revId": "7c3624baa42c1192d47a85a46d7b1a54a6ea7a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "befd0824_0c7c2a4f",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-16T01:00:26Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 452,
+        "startChar": 91,
+        "endLine": 452,
+        "endChar": 95
+      },
+      "revId": "7c3624baa42c1192d47a85a46d7b1a54a6ea7a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d482406_899761c7",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-16T01:00:26Z",
+      "side": 1,
+      "message": "nit: let\u0027s keep these args in the same order as the C API as well for consistency.",
+      "range": {
+        "startLine": 483,
+        "startChar": 8,
+        "endLine": 483,
+        "endChar": 23
+      },
+      "revId": "7c3624baa42c1192d47a85a46d7b1a54a6ea7a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe37e0a_79f818d1",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-16T01:00:26Z",
+      "side": 1,
+      "message": "optional: since we do this a few times here and above, a small helper might be useful for readability. I think this should work:\n\n```\npub fn to_pointer\u003cT\u003e(option: Option\u003c\u0026mut T\u003e) -\u003e *mut T {\n    option.map(|t| t as *mut _).unwrap_or(null_mut())\n}\n```",
+      "range": {
+        "startLine": 497,
+        "startChar": 16,
+        "endLine": 497,
+        "endChar": 74
+      },
+      "revId": "7c3624baa42c1192d47a85a46d7b1a54a6ea7a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
