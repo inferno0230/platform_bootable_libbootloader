@@ -49,6 +49,7 @@ rust_binary(
         "@gbl//libfdt",
         "@gbl//libstorage",
         "@gbl//third_party/libzbi",
+        "@smoltcp",
         "@uuid",
         "@zerocopy",
     ] + select({
