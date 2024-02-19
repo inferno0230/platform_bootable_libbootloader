@@ -102,6 +102,23 @@
       "message": "https://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2954295/comments/484e6b69_b00e845d",
       "revId": "779036fdf1ad187f0dca1629f1c2c50b3f029f63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27cf16a7_0612adde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3308347
+      },
+      "writtenOn": "2024-02-19T04:41:50Z",
+      "side": 1,
+      "message": "2954295: Add support for EFI event | https://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2954295",
+      "revId": "779036fdf1ad187f0dca1629f1c2c50b3f029f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
