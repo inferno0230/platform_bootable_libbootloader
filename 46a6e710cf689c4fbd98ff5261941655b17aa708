@@ -125,6 +125,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "608aded6_7596a525",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 3308347
+      },
+      "writtenOn": "2024-02-19T16:09:29Z",
+      "side": 1,
+      "message": "\u003e \u003e Done. Fixed as suggested. I was tyring to do this but keep getting errors saying `expected Option\u003cunsafe extern \"C\" fn(..., ...)\u003e, found Option\u003cunsafe extern \"C\" fn(..., ...) {efi_event_cb}\u003e`\n\u003e \u003e \n\u003e \u003e until I just realized I need to specify type explicitly to disambiguate it.\n\u003e \n\u003e https://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2954295/comment/3373cf55_e0055328/\n\ngbl/efi/src/android_boot.rs",
+      "parentUuid": "9560e4a9_eed08dee",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1b3419e_a94f21c2",
@@ -219,6 +237,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f6989d_0f53b24f",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 3308347
+      },
+      "writtenOn": "2024-02-19T16:09:29Z",
+      "side": 1,
+      "message": "\u003e Done. NA\n\nhttps://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2954295/comment/b56c0ad9_81a51168/",
+      "parentUuid": "8ff7e787_948b62e5",
+      "range": {
+        "startLine": 418,
+        "startChar": 19,
+        "endLine": 418,
+        "endChar": 25
+      },
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5affd2ee_9b4a363e",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 3308347
+      },
+      "writtenOn": "2024-02-19T16:09:29Z",
+      "side": 1,
+      "message": "\u003e Done. NAhttps://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2954295/comment/f1b3419e_a94f21c2/",
+      "parentUuid": "7b770733_cddab1f7",
+      "range": {
+        "startLine": 418,
+        "startChar": 28,
+        "endLine": 418,
+        "endChar": 34
+      },
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96f98208_f3f29db2",
@@ -250,6 +316,24 @@
       "side": 1,
       "message": "Done. Was trying to do this too but keep getting\n```\nmove occurs because `v.cb` has type `\u0026mut dyn EventNotifyImpl`, which does not implement the `Copy` trait\n```\nuntil I just realized I need to specify the mapped type and life time explicitly in this case.",
       "parentUuid": "96f98208_f3f29db2",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb5198d_253c20b9",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 3308347
+      },
+      "writtenOn": "2024-02-19T16:09:29Z",
+      "side": 1,
+      "message": "\u003e Done. Was trying to do this too but keep getting\n\u003e ```\n\u003e move occurs because `v.cb` has type `\u0026mut dyn EventNotifyImpl`, which does not implement the `Copy` trait\n\u003e ```\n\u003e until I just realized I need to specify the mapped type and life time explicitly in this case.",
+      "parentUuid": "9c2519e5_cbf9bac7",
       "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
