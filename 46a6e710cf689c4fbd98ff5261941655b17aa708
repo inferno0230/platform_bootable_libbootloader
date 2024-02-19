@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "421bb77b_b9166319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3308347
+      },
+      "writtenOn": "2024-02-19T04:39:50Z",
+      "side": 1,
+      "message": "\u003e \u003e Thanks for the advise. It\u0027s very helpful. I\u0027ve updated the test mock functions in this file. Unnecessary unsafes are removed and Safety document is updated to focus on caller responsibility.\n\u003e \n\u003e https://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2954295/comments/484e6b69_b00e845d\nhttps://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2954295/comments/484e6b69_b00e845d",
+      "parentUuid": "bae1fbba_be89018c",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3373cf55_e0055328",
