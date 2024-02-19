@@ -16,6 +16,24 @@
       "message": "2955991: fix changing img file from source tree during test | https://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2955991",
       "revId": "779036fdf1ad187f0dca1629f1c2c50b3f029f63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e911a3_d47f9dee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3308347
+      },
+      "writtenOn": "2024-02-19T04:26:13Z",
+      "side": 1,
+      "message": "\u003e 2955991: fix changing img file from source tree during test | https://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2955991\n\nhttps://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2954295/comments/96cfdf77_18af203d",
+      "parentUuid": "96cfdf77_18af203d",
+      "revId": "779036fdf1ad187f0dca1629f1c2c50b3f029f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
