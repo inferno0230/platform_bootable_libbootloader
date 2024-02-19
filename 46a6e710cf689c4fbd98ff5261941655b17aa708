@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae1fbba_be89018c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3308347
+      },
+      "writtenOn": "2024-02-19T04:30:39Z",
+      "side": 1,
+      "message": "\u003e Thanks for the advise. It\u0027s very helpful. I\u0027ve updated the test mock functions in this file. Unnecessary unsafes are removed and Safety document is updated to focus on caller responsibility.\n\nhttps://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2954295/comments/484e6b69_b00e845d",
+      "parentUuid": "bbb2fb82_3d407b1e",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3373cf55_e0055328",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Done. Fixed as suggested. I was tyring to do this but keep getting errors saying `expected Option\u003cunsafe extern \"C\" fn(..., ...)\u003e, found Option\u003cunsafe extern \"C\" fn(..., ...) {efi_event_cb}\u003e`\n\nuntil I just realized I need to specify type explicitly to disambiguate it.",
       "parentUuid": "3373cf55_e0055328",
+      "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9560e4a9_eed08dee",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 3308347
+      },
+      "writtenOn": "2024-02-19T04:30:39Z",
+      "side": 1,
+      "message": "\u003e Done. Fixed as suggested. I was tyring to do this but keep getting errors saying `expected Option\u003cunsafe extern \"C\" fn(..., ...)\u003e, found Option\u003cunsafe extern \"C\" fn(..., ...) {efi_event_cb}\u003e`\n\u003e \n\u003e until I just realized I need to specify type explicitly to disambiguate it.\n\nhttps://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2954295/comment/3373cf55_e0055328/",
+      "parentUuid": "b13954ac_531142ad",
       "revId": "46a6e710cf689c4fbd98ff5261941655b17aa708",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
