@@ -113,6 +113,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "757f8346_6f6f3c23",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 3308347
+      },
+      "writtenOn": "2024-02-19T04:24:32Z",
+      "side": 1,
+      "message": "\u003e Done. I might have mistaken this for others. Changed to `\u0026\u0027n mut EvnetNotify\u003c\u0027e\u003e`, and `Event` to `Event\u003c\u0027a, \u0027n\u003e`. There\u0027s a shortening of \u0027e -\u003e \u0027n when creating Event\u003c\u0027a, \u0027n\u003e for the FnMut borrow. It saves one life time parameters and should be equivalent.\n\nhttps://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2954295/comment/a3325a7f_a8bcfed1/",
+      "parentUuid": "656c8965_ca771870",
+      "range": {
+        "startLine": 410,
+        "startChar": 23,
+        "endLine": 410,
+        "endChar": 42
+      },
+      "revId": "0a26bbcc0e23d064df3060ed113f42d9b368119e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d2f0de6_9c54e32d",
@@ -222,6 +246,30 @@
       "side": 1,
       "message": "Ack, thank you for digging into that and the examples, very helpful!",
       "parentUuid": "96dc60cf_e70fa208",
+      "range": {
+        "startLine": 510,
+        "startChar": 26,
+        "endLine": 510,
+        "endChar": 32
+      },
+      "revId": "0a26bbcc0e23d064df3060ed113f42d9b368119e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c81e61f1_1f02c224",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 3308347
+      },
+      "writtenOn": "2024-02-19T04:24:32Z",
+      "side": 1,
+      "message": "\u003e Ack, thank you for digging into that and the examples, very helpful!\n\nhttps://android-review.googlesource.com/c/platform/bootable/libbootloader/+/2954295/comment/9d2f0de6_9c54e32d/",
+      "parentUuid": "4f426a38_12f58ea8",
       "range": {
         "startLine": 510,
         "startChar": 26,
