@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac95fd1_eb2e6ed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-20T23:13:32Z",
+      "side": 1,
+      "message": "This is part of the problem that causes us to need https://r.android.com/2966186.\n\nAfter this is fixed, b/325494729 is completed and \"--sysroot dev/null\" is removed from all `extra_rustc_flags` settings, the disabled option in https://r.android.com/2966186 can be enabled again.",
+      "revId": "f5ae2919e6d8b3201417a4b656a76c61fcce6d7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
