@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb9c6f6_d60f776c",
+        "filename": "gbl/libgbl/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-20T21:04:25Z",
+      "side": 1,
+      "message": "@dovs@google.com I added this to test that all dependencies are met. You can use this as a reference and continue the investigation of script generation approach.",
+      "revId": "84a59767ce87ff4f7e65f1238e49fc00e268d283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
