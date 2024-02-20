@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c15f2011_4de662e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-20T22:07:56Z",
+      "side": 1,
+      "message": "LGTM, one doc nit.",
+      "revId": "84a59767ce87ff4f7e65f1238e49fc00e268d283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ccb9c6f6_d60f776c",
         "filename": "gbl/libgbl/BUILD",
         "patchSetId": 5
@@ -31,6 +48,47 @@
       "writtenOn": "2024-02-20T21:04:25Z",
       "side": 1,
       "message": "@dovs@google.com I added this to test that all dependencies are met. You can use this as a reference and continue the investigation of script generation approach.",
+      "revId": "84a59767ce87ff4f7e65f1238e49fc00e268d283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af3207a_4aabed9a",
+        "filename": "gbl/libgbl/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-20T22:07:56Z",
+      "side": 1,
+      "message": "The script generation is proving to be less useful and more difficult than I originally expected. I\u0027d forgotten that Bazel allows globs, and that solves the boilerplate problem of listing all the sources. The other problem I was trying to solve with the script was listing deps, and that requires enough manual intervention that the result is about as much effort as porting the build file manually.",
+      "parentUuid": "ccb9c6f6_d60f776c",
+      "revId": "84a59767ce87ff4f7e65f1238e49fc00e268d283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d9fcc23_46dce48e",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-20T22:07:56Z",
+      "side": 1,
+      "message": "Nit: these should get added to the `# Arguments` section.",
+      "range": {
+        "startLine": 403,
+        "startChar": 1,
+        "endLine": 406,
+        "endChar": 0
+      },
       "revId": "84a59767ce87ff4f7e65f1238e49fc00e268d283",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
