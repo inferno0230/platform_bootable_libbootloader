@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec21511_9898b2a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-02-20T23:35:58Z",
+      "side": 1,
+      "message": "The plan was to have default address values to make usage easier.\nDoes it mean that for EFI we can\u0027t have hard coded values?\nMaybe we can use something like accept `Option\u003c\u0026mut [u8]\u003e` for buffers. And if they are not provided (not in EFI case), use default values.\n\nOr is it fine to always require users to give us buffers to use? I wonder if this will make it more likely to make a mistake with buffers on user side.\nE.g. if it is u-boot hard coded numbers. I guess since we accept buffers, we can\u0027t stop users to do something unsafe either way.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "84a59767ce87ff4f7e65f1238e49fc00e268d283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "64d2d0cb_e71af4c2",
@@ -88,6 +111,29 @@
         "startChar": 1,
         "endLine": 406,
         "endChar": 0
+      },
+      "revId": "84a59767ce87ff4f7e65f1238e49fc00e268d283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4396cb9_8247d92f",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-02-20T23:35:58Z",
+      "side": 1,
+      "message": "is it not needed anymore?",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 30
       },
       "revId": "84a59767ce87ff4f7e65f1238e49fc00e268d283",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
