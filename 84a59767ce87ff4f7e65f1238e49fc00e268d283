@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "72364b4a_2985ad6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-20T23:47:22Z",
+      "side": 1,
+      "message": "\u003e Does it mean that for EFI we can\u0027t have hard coded values?\n\nIn GB++ we used to have a static buffer for the kernel load buffer and some others. I don\u0027t think that no default values is a EFI limitation, but it could be that we can\u0027t specify addresses.",
+      "parentUuid": "0ec21511_9898b2a3",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "84a59767ce87ff4f7e65f1238e49fc00e268d283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "64d2d0cb_e71af4c2",
