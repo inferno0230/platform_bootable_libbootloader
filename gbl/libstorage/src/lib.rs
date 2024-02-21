@@ -87,27 +87,41 @@ pub type Result<T> = core::result::Result<T, StorageError>;
 /// Error code for this library.
 #[derive(Debug, Copy, Clone)]
 pub enum StorageError {
+    /// An arithmetic operation has overflowed
     ArithmeticOverflow,
+    /// A buffer endpoint is out of range
     OutOfRange,
+    /// The provided scratch buffer is too small
     ScratchTooSmall,
+    /// The provided buffer was too small to contain the desired structure
+    BufferTooSmall,
+    /// Generic block device error
     BlockDeviceError,
+    /// Generic invalid input
     InvalidInput,
+    /// Both primary and secondary GPT headers are corrupted
     NoValidGpt,
+    /// The specified partition could not be found
     NotExist,
+    /// Converting this u64 to usize has lost bits
     U64toUSizeOverflow,
+    /// Converting this usize to u64 has lost bits
+    USizeToU64Overflow,
 }
 
-impl Into<&'static str> for StorageError {
-    fn into(self) -> &'static str {
-        match self {
+impl From<StorageError> for &'static str {
+    fn from(val: StorageError) -> Self {
+        match val {
             StorageError::ArithmeticOverflow => "Arithmetic overflow",
             StorageError::OutOfRange => "Out of range",
             StorageError::ScratchTooSmall => "Not enough scratch buffer",
+            StorageError::BufferTooSmall => "Input buffer was too small for read",
             StorageError::BlockDeviceError => "Block device error",
             StorageError::InvalidInput => "Invalid input",
             StorageError::NoValidGpt => "GPT not found",
             StorageError::NotExist => "Not exists",
             StorageError::U64toUSizeOverflow => "u64 to usize fails",
+            StorageError::USizeToU64Overflow => "usize to u64 fails",
         }
     }
 }
@@ -290,59 +304,96 @@ pub trait BlockDevice {
     }
 }
 
-/// Add two u64 integers and check overflow
-fn add(lhs: u64, rhs: u64) -> Result<u64> {
-    lhs.checked_add(rhs).ok_or_else(|| StorageError::ArithmeticOverflow)
+/// A helper trait to generalize checked arithmetic on numeric primitives.
+trait SafeNum:
+    num_traits::ops::checked::CheckedAdd
+    + num_traits::ops::checked::CheckedSub
+    + num_traits::ops::checked::CheckedMul
+    + num_traits::ops::checked::CheckedDiv
+    + num_traits::ops::checked::CheckedRem
+    + Eq
+    + PartialEq
+    + Copy
+    + Clone
+    + Default
+    + From<u8>
+{
 }
 
-/// Substract two u64 integers and check overflow
-fn sub(lhs: u64, rhs: u64) -> Result<u64> {
-    lhs.checked_sub(rhs).ok_or_else(|| StorageError::ArithmeticOverflow)
+/// Lets us consider any type a SafeNum if it fulfills the requirements.
+impl<T> SafeNum for T where
+    T: num_traits::ops::checked::CheckedAdd
+        + num_traits::ops::checked::CheckedSub
+        + num_traits::ops::checked::CheckedMul
+        + num_traits::ops::checked::CheckedDiv
+        + num_traits::ops::checked::CheckedRem
+        + Eq
+        + PartialEq
+        + Copy
+        + Clone
+        + Default
+        + From<u8>
+{
+}
+
+/// Add two integers and check overflow
+fn add<T: SafeNum>(lhs: T, rhs: T) -> Result<T> {
+    lhs.checked_add(&rhs).ok_or(StorageError::ArithmeticOverflow)
+}
+
+/// Substract two integers and check overflow
+fn sub<T: SafeNum>(lhs: T, rhs: T) -> Result<T> {
+    lhs.checked_sub(&rhs).ok_or(StorageError::ArithmeticOverflow)
 }
 
 /// Calculate remainders and check overflow
-fn rem(lhs: u64, rhs: u64) -> Result<u64> {
-    lhs.checked_rem(rhs).ok_or_else(|| StorageError::ArithmeticOverflow)
+fn rem<T: SafeNum>(lhs: T, rhs: T) -> Result<T> {
+    lhs.checked_rem(&rhs).ok_or(StorageError::ArithmeticOverflow)
 }
 
-/// Multiply two numbers and check overflow
-fn mul(lhs: u64, rhs: u64) -> Result<u64> {
-    lhs.checked_mul(rhs).ok_or_else(|| StorageError::ArithmeticOverflow)
+/// Multiply two integers and check overflow
+fn mul<T: SafeNum>(lhs: T, rhs: T) -> Result<T> {
+    lhs.checked_mul(&rhs).ok_or(StorageError::ArithmeticOverflow)
 }
 
-/// Divide two numbers and check overflow
-fn div(lhs: u64, rhs: u64) -> Result<u64> {
-    lhs.checked_div(rhs).ok_or_else(|| StorageError::ArithmeticOverflow)
+/// Divide two integers and check overflow
+fn div<T: SafeNum>(lhs: T, rhs: T) -> Result<T> {
+    lhs.checked_div(&rhs).ok_or(StorageError::ArithmeticOverflow)
 }
 
 /// Check if `value` is aligned to (multiples of) `alignment`
 /// It can fail if the remainider calculation fails overflow check.
-fn is_aligned(value: u64, alignment: u64) -> Result<bool> {
-    Ok(rem(value, alignment)? == 0)
+fn is_aligned<T: SafeNum>(value: T, alignment: T) -> Result<bool> {
+    Ok(rem(value, alignment)? == Default::default())
 }
 
 /// Check if `buffer` address is aligned to `alignment`
 /// It can fail if the remainider calculation fails overflow check.
-fn is_buffer_aligned(buffer: &[u8], alignment: u64) -> Result<bool> {
-    is_aligned(buffer.as_ptr() as u64, alignment)
+fn is_buffer_aligned(buffer: &[u8], alignment: usize) -> Result<bool> {
+    is_aligned(buffer.as_ptr() as usize, alignment)
 }
 
 /// Round down `size` according to `alignment`.
 /// It can fail if any arithmetic operation fails overflow check
-fn round_down(size: u64, alignment: u64) -> Result<u64> {
+fn round_down<T: SafeNum>(size: T, alignment: T) -> Result<T> {
     sub(size, rem(size, alignment)?)
 }
 
 /// Round up `size` according to `alignment`.
 /// It can fail if any arithmetic operation fails overflow check
-fn round_up(size: u64, alignment: u64) -> Result<u64> {
+fn round_up<T: SafeNum>(size: T, alignment: T) -> Result<T> {
     // equivalent to round_down(size + alignment - 1, alignment)
-    round_down(add(size, sub(alignment, 1)?)?, alignment)
+    round_down(add(size, sub(alignment, 1u8.into())?)?, alignment)
 }
 
 /// Check and convert u64 into usize
 fn to_usize(val: u64) -> Result<usize> {
     val.try_into().map_err(|_| StorageError::U64toUSizeOverflow)
+}
+
+/// Check and convert usize into u64
+fn to_u64(val: usize) -> Result<u64> {
+    val.try_into().map_err(|_| StorageError::USizeToU64Overflow)
 }
 
 /// Check read/write range and calculate offset in number of blocks.
@@ -353,13 +404,14 @@ fn check_range(
 ) -> Result<u64> {
     // The following should be invariants if implementation is correct.
     debug_assert!(is_aligned(offset, blk_dev.block_size())?);
-    debug_assert!(is_aligned(buffer.len() as u64, blk_dev.block_size())?);
-    debug_assert!(is_buffer_aligned(buffer, blk_dev.alignment())?);
-    let blk_offset = offset / blk_dev.block_size();
-    let blk_count = buffer.len() as u64 / blk_dev.block_size();
-    match add(blk_offset, blk_count)? <= blk_dev.num_blocks() {
-        true => Ok(blk_offset),
-        false => Err(StorageError::OutOfRange),
+    debug_assert!(is_aligned(buffer.len(), to_usize(blk_dev.block_size())?)?);
+    debug_assert!(is_buffer_aligned(buffer, to_usize(blk_dev.alignment())?)?);
+    let blk_offset = to_usize(offset / blk_dev.block_size())?;
+    let blk_count = buffer.len() / to_usize(blk_dev.block_size())?;
+    if add(blk_offset, blk_count)? <= to_usize(blk_dev.num_blocks())? {
+        Ok(to_u64(blk_offset)?)
+    } else {
+        Err(StorageError::OutOfRange)
     }
 }
 
@@ -386,18 +438,22 @@ fn read_aligned_offset_and_buffer(
     scratch: &mut [u8],
 ) -> Result<()> {
     debug_assert!(is_aligned(offset, blk_dev.block_size())?);
-    debug_assert!(is_buffer_aligned(out, blk_dev.alignment())?);
+    debug_assert!(is_buffer_aligned(out, to_usize(blk_dev.alignment())?)?);
+    let block_size = to_usize(blk_dev.block_size())?;
 
-    let aligned_read = round_down(out.len() as u64, blk_dev.block_size())?;
+    let aligned_read = round_down(out.len(), block_size)?;
     if aligned_read > 0 {
-        read_aligned_all(blk_dev, offset, &mut out[..to_usize(aligned_read)?])?;
+        read_aligned_all(blk_dev, offset, &mut out[..aligned_read])?;
     }
-    let unaligned = &mut out[to_usize(aligned_read)?..];
-    if unaligned.len() == 0 {
+    let unaligned = &mut out[aligned_read..];
+    if unaligned.is_empty() {
         return Ok(());
     }
     // Read unalinged part.
-    let block_scratch = &mut scratch[..to_usize(blk_dev.block_size())?];
+    let block_scratch = &mut scratch[..block_size];
+    let aligned_read: u64 =
+        aligned_read.try_into().map_err(|_| StorageError::ArithmeticOverflow)?;
+
     read_aligned_all(blk_dev, add(offset, aligned_read)?, block_scratch)?;
     unaligned.clone_from_slice(&block_scratch[..unaligned.len()]);
     Ok(())
@@ -416,35 +472,38 @@ fn read_aligned_buffer(
     out: &mut [u8],
     scratch: &mut [u8],
 ) -> Result<()> {
-    debug_assert!(is_buffer_aligned(out, blk_dev.alignment())?);
+    debug_assert!(is_buffer_aligned(out, to_usize(blk_dev.alignment())?)?);
 
     if is_aligned(offset, blk_dev.block_size())? {
         return read_aligned_offset_and_buffer(blk_dev, offset, out, scratch);
     }
 
     let aligned_start =
-        min(round_up(offset, blk_dev.block_size())?, add(offset, out.len() as u64)?);
-    let aligned_relative_offset = sub(aligned_start, offset)?;
-    if aligned_relative_offset < out.len() as u64 {
-        if is_buffer_aligned(&out[to_usize(aligned_relative_offset)?..], blk_dev.alignment())? {
+        min(to_usize(round_up(offset, blk_dev.block_size())?)?, add(to_usize(offset)?, out.len())?);
+    let aligned_relative_offset = sub(to_u64(aligned_start)?, offset)?;
+    if aligned_relative_offset < to_u64(out.len())? {
+        if is_buffer_aligned(
+            &out[to_usize(aligned_relative_offset)?..],
+            to_usize(blk_dev.alignment())?,
+        )? {
             // If new output address is aligned, read directly.
             read_aligned_offset_and_buffer(
                 blk_dev,
-                aligned_start,
+                to_u64(aligned_start)?,
                 &mut out[to_usize(aligned_relative_offset)?..],
                 scratch,
             )?;
         } else {
             // Otherwise read into `out` (assumed aligned) and memmove to the correct
             // position
-            let read_len = sub(out.len() as u64, aligned_relative_offset)?;
+            let read_len = sub(out.len(), to_usize(aligned_relative_offset)?)?;
             read_aligned_offset_and_buffer(
                 blk_dev,
-                aligned_start,
-                &mut out[..to_usize(read_len)?],
+                to_u64(aligned_start)?,
+                &mut out[..read_len],
                 scratch,
             )?;
-            out.copy_within(..to_usize(read_len)?, to_usize(aligned_relative_offset)?);
+            out.copy_within(..read_len, to_usize(aligned_relative_offset)?);
         }
     }
 
@@ -494,7 +553,7 @@ fn read(
 ) -> Result<()> {
     let (buffer_alignment_scratch, block_alignment_scratch) = split_scratch(blk_dev, scratch)?;
 
-    if is_buffer_aligned(out, blk_dev.alignment())? {
+    if is_buffer_aligned(out, to_usize(blk_dev.alignment())?)? {
         return read_aligned_buffer(blk_dev, offset, out, block_alignment_scratch);
     }
 
@@ -551,14 +610,14 @@ fn write_aligned_offset_and_buffer(
     scratch: &mut [u8],
 ) -> Result<()> {
     debug_assert!(is_aligned(offset, blk_dev.block_size())?);
-    debug_assert!(is_buffer_aligned(data, blk_dev.alignment())?);
+    debug_assert!(is_buffer_aligned(data, to_usize(blk_dev.alignment())?)?);
 
     let aligned_write = round_down(data.len() as u64, blk_dev.block_size())?;
     if aligned_write > 0 {
         write_aligned_all(blk_dev, offset, &data[..to_usize(aligned_write)?])?;
     }
     let unaligned = &data[to_usize(aligned_write)?..];
-    if unaligned.len() == 0 {
+    if unaligned.is_empty() {
         return Ok(());
     }
 
@@ -576,38 +635,39 @@ fn write_aligned_offset_and_buffer(
 /// case.
 fn write_bytes(
     blk_dev: &mut (impl BlockDevice + ?Sized),
-    mut offset: u64,
+    offset: u64,
     data: &[u8],
     scratch: &mut [u8],
 ) -> Result<()> {
     let (_, scratch) = split_scratch(blk_dev, scratch)?;
-    let block_size = blk_dev.block_size();
-    let block_scratch = &mut scratch[..to_usize(block_size)?];
+    let block_size = to_usize(blk_dev.block_size())?;
+    let block_scratch = &mut scratch[..block_size];
     let mut data_offset = 0;
-    while data_offset < data.len() as u64 {
-        if is_aligned(offset, blk_dev.block_size())?
-            && is_buffer_aligned(&data[to_usize(data_offset)?..], blk_dev.alignment())?
+    let mut offset: usize = to_usize(offset)?;
+    while data_offset < data.len() {
+        if is_aligned(offset, to_usize(blk_dev.block_size())?)?
+            && is_buffer_aligned(&data[data_offset..], to_usize(blk_dev.alignment())?)?
         {
             return write_aligned_offset_and_buffer(
                 blk_dev,
-                offset,
-                &data[to_usize(data_offset)?..],
+                to_u64(offset)?,
+                &data[data_offset..],
                 scratch,
             );
         }
 
         let block_offset = round_down(offset, block_size)?;
-        let copy_offset = offset - block_offset;
-        let copy_size = min(data[to_usize(data_offset)?..].len() as u64, block_size - copy_offset);
+        let copy_offset = sub(offset, block_offset)?;
+        let copy_size = min(data[data_offset..].len(), sub(block_size, copy_offset)?);
         if copy_size < block_size {
             // Partial block copy. Perform read-modify-write
-            read_aligned_all(blk_dev, block_offset, block_scratch)?;
+            read_aligned_all(blk_dev, to_u64(block_offset)?, block_scratch)?;
         }
-        block_scratch[to_usize(copy_offset)?..to_usize(copy_offset + copy_size)?]
-            .clone_from_slice(&data[to_usize(data_offset)?..to_usize(data_offset + copy_size)?]);
-        write_aligned_all(blk_dev, block_offset, block_scratch)?;
-        data_offset += copy_size;
-        offset += copy_size;
+        block_scratch[copy_offset..add(copy_offset, copy_size)?]
+            .clone_from_slice(&data[data_offset..add(data_offset, copy_size)?]);
+        write_aligned_all(blk_dev, to_u64(block_offset)?, block_scratch)?;
+        data_offset = add(data_offset, copy_size)?;
+        offset = add(offset, copy_size)?;
     }
 
     Ok(())
@@ -634,7 +694,7 @@ fn write_aligned_buffer(
     data: &mut [u8],
     scratch: &mut [u8],
 ) -> Result<()> {
-    debug_assert!(is_buffer_aligned(data, blk_dev.alignment())?);
+    debug_assert!(is_buffer_aligned(data, to_usize(blk_dev.alignment())?)?);
 
     if is_aligned(offset, blk_dev.block_size())? {
         return write_aligned_offset_and_buffer(blk_dev, offset, data, scratch);
@@ -644,7 +704,10 @@ fn write_aligned_buffer(
         min(round_up(offset, blk_dev.block_size())?, add(offset, data.len() as u64)?);
     let aligned_relative_offset = sub(aligned_start, offset)?;
     if aligned_relative_offset < data.len() as u64 {
-        if is_buffer_aligned(&data[to_usize(aligned_relative_offset)?..], blk_dev.alignment())? {
+        if is_buffer_aligned(
+            &data[to_usize(aligned_relative_offset)?..],
+            to_usize(blk_dev.alignment())?,
+        )? {
             // If new address is aligned, write directly.
             write_aligned_offset_and_buffer(
                 blk_dev,
@@ -688,7 +751,7 @@ fn write_bytes_mut(
     scratch: &mut [u8],
 ) -> Result<()> {
     let (buffer_alignment_scratch, block_alignment_scratch) = split_scratch(blk_dev, scratch)?;
-    if is_buffer_aligned(data, blk_dev.alignment())? {
+    if is_buffer_aligned(data, to_usize(blk_dev.alignment())?)? {
         return write_aligned_buffer(blk_dev, offset, data, block_alignment_scratch);
     }
 
@@ -709,9 +772,9 @@ fn write_bytes_mut(
         sub(round_up(data_addr_value, blk_dev.alignment())?, data_addr_value)?,
         data.len() as u64,
     );
-    let mut unaligned_data = &mut buffer_alignment_scratch[..to_usize(unaligned_write)?];
+    let unaligned_data = &mut buffer_alignment_scratch[..to_usize(unaligned_write)?];
     unaligned_data.clone_from_slice(&data[..to_usize(unaligned_write)?]);
-    write_aligned_buffer(blk_dev, offset, &mut unaligned_data, block_alignment_scratch)?;
+    write_aligned_buffer(blk_dev, offset, unaligned_data, block_alignment_scratch)?;
     if unaligned_write == data.len() as u64 {
         return Ok(());
     }
@@ -790,7 +853,6 @@ impl WriteBuffer for &mut [u8] {
 mod test {
     use super::*;
     use core::mem::size_of;
-    use Vec;
 
     pub struct TestBlockDevice {
         pub block_size: u64,
@@ -802,11 +864,11 @@ mod test {
         pub fn new(alignment: u64, block_size: u64, storage_size: u64) -> Self {
             // Initialize default storage content.
             let storage: Vec<u8> = (0..storage_size).map(|x| x as u8).collect();
-            return Self::new_with_data(alignment, block_size, &storage);
+            Self::new_with_data(alignment, block_size, &storage)
         }
 
         pub fn new_with_data(alignment: u64, block_size: u64, data: &[u8]) -> Self {
-            Self { block_size: block_size, alignment: alignment, storage: Vec::from(data) }
+            Self { block_size, alignment, storage: Vec::from(data) }
         }
     }
 
@@ -824,7 +886,7 @@ mod test {
         }
 
         fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> bool {
-            assert!(is_buffer_aligned(out, self.alignment()).unwrap());
+            assert!(is_buffer_aligned(out, self.alignment() as usize).unwrap());
             assert!(is_aligned(out.len() as u64, self.block_size()).unwrap());
             let start = blk_offset * self.block_size();
             let end = start + out.len() as u64;
@@ -833,11 +895,11 @@ mod test {
         }
 
         fn write_blocks(&mut self, blk_offset: u64, data: &[u8]) -> bool {
-            assert!(is_buffer_aligned(data, self.alignment()).unwrap());
+            assert!(is_buffer_aligned(data, self.alignment() as usize).unwrap());
             assert!(is_aligned(data.len() as u64, self.block_size()).unwrap());
             let start = blk_offset * self.block_size();
             let end = start + data.len() as u64;
-            self.storage[to_usize(start).unwrap()..to_usize(end).unwrap()].clone_from_slice(&data);
+            self.storage[to_usize(start).unwrap()..to_usize(end).unwrap()].clone_from_slice(data);
             true
         }
     }
@@ -1239,15 +1301,15 @@ mod test {
     fn test_read_overflow() {
         let mut blk_dev = TestBlockDevice::new(1, 1, 512);
         let scratch = &mut vec![0u8; required_scratch_size(&mut blk_dev).unwrap()];
-        assert!(blk_dev.read(512, &mut vec![0u8; 1], scratch).is_err());
-        assert!(blk_dev.read(0, &mut vec![0u8; 513], scratch).is_err());
+        assert!(blk_dev.read(512, &mut [0u8; 1], scratch).is_err());
+        assert!(blk_dev.read(0, &mut [0u8; 513], scratch).is_err());
     }
 
     #[test]
     fn test_read_arithmetic_overflow() {
         let mut blk_dev = TestBlockDevice::new(1, 1, 512);
         let scratch = &mut vec![0u8; required_scratch_size(&mut blk_dev).unwrap()];
-        assert!(blk_dev.read(u64::MAX, &mut vec![0u8; 1], scratch).is_err());
+        assert!(blk_dev.read(u64::MAX, &mut [0u8; 1], scratch).is_err());
     }
 
     #[test]

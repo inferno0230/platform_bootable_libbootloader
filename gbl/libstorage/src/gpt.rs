@@ -16,7 +16,7 @@ use crate::{
     add, div, mul, round_up, sub, to_usize, BlockDevice, Result, StorageError, WriteBuffer,
 };
 use core::default::Default;
-use core::mem::{align_of, size_of};
+use core::mem::{align_of, size_of, size_of_val};
 use core::num::NonZeroU64;
 use crc32fast::Hasher;
 use zerocopy::{AsBytes, FromBytes, FromZeroes, Ref};
@@ -44,11 +44,6 @@ struct GptHeader {
 }
 
 impl GptHeader {
-    /// Cast a bytes slice into a GptHeader structure.
-    fn from_bytes(bytes: &mut [u8]) -> &mut GptHeader {
-        Ref::<_, GptHeader>::new_from_prefix(bytes).unwrap().0.into_mut()
-    }
-
     /// Update the header crc32 value.
     fn update_crc(&mut self) {
         self.crc32 = 0;
@@ -60,11 +55,17 @@ impl GptHeader {
 #[repr(C)]
 #[derive(Debug, Copy, Clone, AsBytes, FromBytes, FromZeroes)]
 pub struct GptEntry {
+    /// Partition type GUID
     pub part_type: [u8; GPT_GUID_LEN],
+    /// Unique partition GUID
     pub guid: [u8; GPT_GUID_LEN],
+    /// FIrst LBA
     pub first: u64,
+    /// Last LBA (inclusive)
     pub last: u64,
+    /// Attribute flags
     pub flags: u64,
+    /// Partition name (UTF-16)
     pub name: [u16; GPT_NAME_LEN],
 }
 
@@ -139,7 +140,7 @@ impl GptInfo {
     }
 
     fn num_valid_entries(&self) -> Result<u64> {
-        Ok(self.num_valid_entries.ok_or_else(|| StorageError::InvalidInput)?.get())
+        Ok(self.num_valid_entries.ok_or(StorageError::InvalidInput)?.get())
     }
 }
 
@@ -147,13 +148,13 @@ impl GptInfo {
 pub struct Gpt<'a> {
     info: &'a mut GptInfo,
     /// Raw bytes of primary GPT header.
-    primary_header: &'a mut [u8],
+    primary_header: Ref<&'a mut [u8], GptHeader>,
     /// Raw bytes of primary GPT entries.
-    primary_entries: &'a mut [u8],
+    primary_entries: Ref<&'a mut [u8], [GptEntry]>,
     /// Raw bytes of secondary GPT header.
-    secondary_header: &'a mut [u8],
+    secondary_header: Ref<&'a mut [u8], GptHeader>,
     /// Raw bytes of secondary GPT entries.
-    secondary_entries: &'a mut [u8],
+    secondary_entries: Ref<&'a mut [u8], [GptEntry]>,
 }
 
 impl<'a> Gpt<'a> {
@@ -176,8 +177,7 @@ impl<'a> Gpt<'a> {
         {
             return Err(StorageError::InvalidInput);
         }
-        *GptInfo::from_bytes(buffer) =
-            GptInfo { num_valid_entries: None, max_entries: max_entries };
+        *GptInfo::from_bytes(buffer) = GptInfo { num_valid_entries: None, max_entries };
         Self::get_existing_from_buffer(buffer)
     }
 
@@ -187,24 +187,39 @@ impl<'a> Gpt<'a> {
     /// primary/secondary header/entries slices. It assumes that the buffer contains a valid
     /// GptInfo struct.
     pub fn get_existing_from_buffer(buffer: &'a mut [u8]) -> Result<Gpt<'a>> {
-        let addr_value = buffer.as_ptr() as u64;
+        let addr_value = buffer.as_ptr() as usize;
         let aligned =
-            &mut buffer[to_usize(sub(round_up(addr_value, GPT_ENTRY_ALIGNMENT)?, addr_value)?)?..];
-        let (info, remain) = Ref::<_, GptInfo>::new_from_prefix(aligned).unwrap();
+            &mut buffer[sub(round_up(addr_value, align_of::<GptEntry>())?, addr_value)?..];
+
+        let (info, remain) =
+            Ref::<_, GptInfo>::new_from_prefix(aligned).ok_or(StorageError::BufferTooSmall)?;
+
+        let max_entries = usize::try_from(info.max_entries).or(Err(StorageError::OutOfRange))?;
         let entries_size = mul(info.max_entries, GPT_ENTRY_SIZE)?;
         let split_pos = add(GPT_HEADER_SIZE_PADDED, entries_size)?;
+
         let (primary, secondary) = remain.split_at_mut(to_usize(split_pos)?);
-        let (primary_header, primary_entries) =
-            primary.split_at_mut(to_usize(GPT_HEADER_SIZE_PADDED)?);
-        let (secondary_header, secondary_entries) =
-            secondary.split_at_mut(to_usize(GPT_HEADER_SIZE_PADDED)?);
+
+        let (phdr, pentries) = primary.split_at_mut(to_usize(GPT_HEADER_SIZE_PADDED)?);
+        let primary_header =
+            Ref::<_, GptHeader>::new_from_prefix(phdr).ok_or(StorageError::BufferTooSmall)?.0;
+        let primary_entries = Ref::<_, [GptEntry]>::new_slice_from_prefix(pentries, max_entries)
+            .ok_or(StorageError::BufferTooSmall)?
+            .0;
+
+        let (shdr, sentries) = secondary.split_at_mut(to_usize(GPT_HEADER_SIZE_PADDED)?);
+        let secondary_header =
+            Ref::<_, GptHeader>::new_from_suffix(shdr).ok_or(StorageError::BufferTooSmall)?.1;
+        let secondary_entries = Ref::<_, [GptEntry]>::new_slice_from_prefix(sentries, max_entries)
+            .ok_or(StorageError::BufferTooSmall)?
+            .0;
 
         Ok(Self {
             info: info.into_mut(),
-            primary_header: primary_header,
-            primary_entries: primary_entries,
-            secondary_header: secondary_header,
-            secondary_entries: &mut secondary_entries[..to_usize(entries_size)?],
+            primary_header,
+            primary_entries,
+            secondary_header,
+            secondary_entries,
         })
     }
 
@@ -224,8 +239,7 @@ impl<'a> Gpt<'a> {
     /// If the object does not contain a valid GPT, the method returns Error.
     pub fn entries(&self) -> Result<&[GptEntry]> {
         self.check_valid()?;
-        Ok(&Ref::<_, [GptEntry]>::new_slice(&self.primary_entries[..]).unwrap().into_slice()
-            [..to_usize(self.info.num_valid_entries()?)?])
+        Ok(&self.primary_entries[..to_usize(self.info.num_valid_entries()?)?])
     }
 
     /// Search for a partition entry.
@@ -257,7 +271,7 @@ impl<'a> Gpt<'a> {
         scratch: &mut [u8],
         header_type: HeaderType,
     ) -> Result<bool> {
-        let (header_start, header_bytes, entries) = match header_type {
+        let (header_start, header, entries) = match header_type {
             HeaderType::Primary => {
                 (blk_dev.block_size(), &mut self.primary_header, &mut self.primary_entries)
             }
@@ -267,18 +281,17 @@ impl<'a> Gpt<'a> {
                 &mut self.secondary_entries,
             ),
         };
-        blk_dev.read(header_start, header_bytes, scratch)?;
-        let header = Ref::<_, GptHeader>::new_from_prefix(&header_bytes[..]).unwrap().0.into_ref();
+        blk_dev.read(header_start, header.bytes_mut(), scratch)?;
 
         if header.magic != GPT_MAGIC {
             return Ok(false);
         }
 
-        let entries_size = mul(header.entries_count as u64, GPT_ENTRY_SIZE)?;
-        let entries_offset = mul(header.entries as u64, blk_dev.block_size())?;
-        if header.entries_count as u64 > self.info.max_entries
+        let entries_size = mul(u64::from(header.entries_count), GPT_ENTRY_SIZE)?;
+        let entries_offset = mul(header.entries, blk_dev.block_size())?;
+        if u64::from(header.entries_count) > self.info.max_entries
             || add(entries_size, entries_offset)?
-                > mul(sub(blk_dev.num_blocks(), 1)?, blk_dev.block_size())?
+                > mul(sub(blk_dev.num_blocks(), 1u64)?, blk_dev.block_size())?
         {
             return Ok(false);
         }
@@ -292,10 +305,9 @@ impl<'a> Gpt<'a> {
         }
 
         // Load the entries
-        let out = &mut entries[..to_usize(entries_size)?];
-        blk_dev.read(entries_offset, out, scratch)?;
+        blk_dev.read(entries_offset, entries.as_bytes_mut(), scratch)?;
         // Validate entries crc32.
-        Ok(header.entries_crc == crc32(out))
+        Ok(header.entries_crc == crc32(entries.as_bytes()))
     }
 
     /// Load and sync GPT from a block device.
@@ -323,41 +335,39 @@ impl<'a> Gpt<'a> {
         let primary_valid = self.validate_gpt(blk_dev, scratch, HeaderType::Primary)?;
         let secondary_valid = self.validate_gpt(blk_dev, scratch, HeaderType::Secondary)?;
 
-        let primary_header = GptHeader::from_bytes(&mut self.primary_header[..]);
-        let secondary_header = GptHeader::from_bytes(&mut self.secondary_header[..]);
         if !primary_valid {
             if !secondary_valid {
                 return Err(StorageError::NoValidGpt);
             }
             // Restore to primary
-            primary_header.as_bytes_mut().clone_from_slice(secondary_header.as_bytes());
-            self.primary_entries.clone_from_slice(&self.secondary_entries);
-            primary_header.current = primary_header_blk;
-            primary_header.backup = secondary_header_blk;
-            primary_header.entries = primary_entries_blk;
-            primary_header.update_crc();
-            blk_dev.write(primary_header_pos, primary_header.as_bytes_mut(), scratch)?;
-            blk_dev.write(primary_entries_pos, &mut self.primary_entries[..], scratch)?
+            self.primary_header.as_bytes_mut().copy_from_slice(self.secondary_header.as_bytes());
+            self.primary_entries.as_bytes_mut().copy_from_slice(self.secondary_entries.as_bytes());
+            self.primary_header.current = primary_header_blk;
+            self.primary_header.backup = secondary_header_blk;
+            self.primary_header.entries = primary_entries_blk;
+            self.primary_header.update_crc();
+            blk_dev.write(primary_header_pos, self.primary_header.as_bytes(), scratch)?;
+            blk_dev.write(primary_entries_pos, self.primary_entries.as_bytes(), scratch)?
         } else if !secondary_valid {
             // Restore to secondary
-            secondary_header.as_bytes_mut().clone_from_slice(primary_header.as_bytes());
-            self.secondary_entries.clone_from_slice(&self.primary_entries);
-            secondary_header.current = secondary_header_blk;
-            secondary_header.backup = primary_header_blk;
-            secondary_header.entries = secondary_entries_blk;
-            secondary_header.update_crc();
-            blk_dev.write(secondary_header_pos, secondary_header.as_bytes_mut(), scratch)?;
-            blk_dev.write(secondary_entries_pos, &mut self.secondary_entries[..], scratch)?;
+            self.secondary_header.as_bytes_mut().copy_from_slice(self.primary_header.as_bytes());
+            self.secondary_entries.as_bytes_mut().copy_from_slice(self.primary_entries.as_bytes());
+            self.secondary_header.current = secondary_header_blk;
+            self.secondary_header.backup = primary_header_blk;
+            self.secondary_header.entries = secondary_entries_blk;
+            self.secondary_header.update_crc();
+            blk_dev.write(secondary_header_pos, self.secondary_header.as_bytes(), scratch)?;
+            blk_dev.write(secondary_entries_pos, self.secondary_entries.as_bytes(), scratch)?;
         }
 
         // Calculate actual number of GPT entries by finding the first invalid entry.
-        let entries =
-            Ref::<_, [GptEntry]>::new_slice(&self.primary_entries[..]).unwrap().into_slice();
-        self.info.num_valid_entries =
-            NonZeroU64::new(match entries.iter().position(|e| e.is_null()) {
-                Some(idx) => idx as u64,
-                _ => self.info.max_entries,
-            });
+        self.info.num_valid_entries = NonZeroU64::new(
+            self.primary_entries
+                .iter()
+                .position(|e| e.is_null())
+                .map(|idx| idx as u64)
+                .unwrap_or(self.info.max_entries),
+        );
         Ok(())
     }
 }
@@ -556,11 +566,10 @@ mod test {
         let mut gpt = Gpt::new_from_buffer(128, &mut buffer[..]).unwrap();
         dev.sync_gpt(&mut gpt, &mut scratch).unwrap();
 
-        let primary_header = &mut gpt.primary_header[..to_usize(GPT_HEADER_SIZE).unwrap()];
-        let gpt_header = GptHeader::from_bytes(primary_header);
-        gpt_header.magic = 0x123456;
-        gpt_header.update_crc();
-        dev.blk.storage[512..512 + primary_header.len()].clone_from_slice(&primary_header);
+        gpt.primary_header.magic = 0x123456;
+        gpt.primary_header.update_crc();
+        dev.blk.storage[512..512 + size_of_val(&(*gpt.primary_header))]
+            .clone_from_slice(gpt.primary_header.as_bytes());
 
         dev.sync_gpt(&mut gpt, &mut scratch).unwrap();
 
@@ -586,15 +595,15 @@ mod test {
         let mut gpt = Gpt::new_from_buffer(128, &mut buffer[..]).unwrap();
         dev.sync_gpt(&mut gpt, &mut scratch).unwrap();
 
-        let primary_header = &mut gpt.primary_header[..to_usize(GPT_HEADER_SIZE).unwrap()];
-        let gpt_header = GptHeader::from_bytes(primary_header);
-        gpt_header.entries_count = 2;
+        let entries_count = 2u32;
+        gpt.primary_header.entries_count = entries_count;
         // Update entries crc32
-        gpt_header.entries_crc =
-            crc32(&gpt.primary_entries[..to_usize(2 * GPT_ENTRY_SIZE).unwrap()]);
-        gpt_header.update_crc();
+        gpt.primary_header.entries_crc =
+            crc32(gpt.primary_entries[..entries_count as usize].as_bytes());
+        gpt.primary_header.update_crc();
         // Update to primary.
-        dev.blk.storage[512..512 + primary_header.len()].clone_from_slice(primary_header);
+        dev.blk.storage[512..512 + size_of_val(&(*gpt.primary_header))]
+            .clone_from_slice(gpt.primary_header.as_bytes());
 
         // Reload.
         gpt = Gpt::new_from_buffer(2, &mut buffer[..]).unwrap();
