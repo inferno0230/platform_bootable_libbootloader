@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "542b7f04_8a538776",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-21T00:19:38Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is right. It sounds very risky to hardcode address internally. Because memory mapping is highly product/board specific. The address we hardcode might correspond to currently running code/data, mmio, secure world OS etc. Writing to these places may surprise our callers and cause security risk.\n\nI think we need to require users to provide the right buffer at the very minimum according to their product configuration/memory mapping and we should not guess what their memory layout is like.",
+      "parentUuid": "0ec21511_9898b2a3",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "84a59767ce87ff4f7e65f1238e49fc00e268d283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "64d2d0cb_e71af4c2",
@@ -130,6 +154,30 @@
       "writtenOn": "2024-02-20T22:07:56Z",
       "side": 1,
       "message": "Nit: these should get added to the `# Arguments` section.",
+      "range": {
+        "startLine": 403,
+        "startChar": 1,
+        "endLine": 406,
+        "endChar": 0
+      },
+      "revId": "84a59767ce87ff4f7e65f1238e49fc00e268d283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4315aa5_67d7802e",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-21T00:19:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d9fcc23_46dce48e",
       "range": {
         "startLine": 403,
         "startChar": 1,
