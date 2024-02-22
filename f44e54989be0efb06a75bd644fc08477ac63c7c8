@@ -16,6 +16,24 @@
       "message": "That\u0027s a neat trick.\nAre we asking for `trait SlotGet` to be implemented by user? If not maybe we can just make it private.",
       "revId": "f44e54989be0efb06a75bd644fc08477ac63c7c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8c8af4_7f0c3292",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-22T23:40:49Z",
+      "side": 1,
+      "message": "If the user wants to define something that implements `Manager`, they will have to implement `SlotGet` as well. I don\u0027t think there\u0027s a better way of making them define a method that they can\u0027t use.",
+      "parentUuid": "baa74f61_ab7a37f1",
+      "revId": "f44e54989be0efb06a75bd644fc08477ac63c7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
