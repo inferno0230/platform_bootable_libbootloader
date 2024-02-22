@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa74f61_ab7a37f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-02-22T22:46:13Z",
+      "side": 1,
+      "message": "That\u0027s a neat trick.\nAre we asking for `trait SlotGet` to be implemented by user? If not maybe we can just make it private.",
+      "revId": "f44e54989be0efb06a75bd644fc08477ac63c7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
