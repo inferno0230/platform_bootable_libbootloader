@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0240e2ce_59b06281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-22T22:29:13Z",
+      "side": 1,
+      "message": "The GBL bazel pre-submit hasn\u0027t gone online yet. Make sure to test locally the bazel build can pass.\n```\nrepo init -u https://android.googlesource.com/kernel/manifest -b uefi-gbl-mainline\ntools/bazel run //bootable/libbootloader:gbl_efi_dist --extra_toolchains\u003d@gbl//toolchain:all --verbose_failures\ntools/bazel test @gbl//tests --extra_toolchains\u003d@gbl//toolchain:all --verbose_failures\n```",
+      "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d3c11b_dfca1561",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-22T22:29:13Z",
+      "side": 1,
+      "message": "We don\u0027t have this crate added to bazel build. So this won\u0027t compile.",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 14
+      },
+      "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
