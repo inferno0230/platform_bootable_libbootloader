@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5917d934_18f7ed9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-22T23:56:47Z",
+      "side": 1,
+      "message": "Is there additional environment I need to set up in order to run those commands? The `repo init` does not seem to do anything, and when invoking the bazel commands I get the following:\n```\nFAILED: ninja: unknown target \u0027bp2build\u0027, did you mean \u0027obj-build\u0027?\n15:54:43 ninja failed with: exit status 1\n```",
+      "parentUuid": "0240e2ce_59b06281",
+      "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3d3c11b_dfca1561",
         "filename": "gbl/libstorage/src/lib.rs",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2024-02-22T22:29:13Z",
       "side": 1,
       "message": "We don\u0027t have this crate added to bazel build. So this won\u0027t compile.",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 14
+      },
+      "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab9e037_b05076ab",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-22T23:56:47Z",
+      "side": 1,
+      "message": "Is adding it to bazel build as simple as making a BUILD file in the `external/rust/crates/num-traits` directory, or do we need to do something to add it to a manifest?",
+      "parentUuid": "a3d3c11b_dfca1561",
       "range": {
         "startLine": 309,
         "startChar": 4,
