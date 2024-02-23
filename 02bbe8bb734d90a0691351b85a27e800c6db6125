@@ -123,6 +123,30 @@
       },
       "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5bdfc95_e19ebad1",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-23T21:02:19Z",
+      "side": 1,
+      "message": "It\u0027s convenient to make sizes, offsets, and similar usize because it\u0027s the type used by the standard library, but the one place where usize is *required* is slice indices. I\u0027ll revert the changes that use usize for the storage device, and make some judgement calls on reversion/keeping usize for pointer and slice arithmetic.",
+      "parentUuid": "7d36a978_33215e9f",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 14
+      },
+      "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
