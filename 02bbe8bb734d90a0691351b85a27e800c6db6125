@@ -147,6 +147,30 @@
       },
       "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe75818_7b19ac59",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-23T21:32:58Z",
+      "side": 1,
+      "message": "I don\u0027t see how it\u0027s more convenient from the API level. For interal implementation, it\u0027s not solving any new or existing problems, but adding a lot more generics, back and forth `to_usize/to_u64` conversions multiple times, and additional crate dependencies. I find it hard to check every conversion site and reason about safety. It\u0027s much easier to reason by following just a single rule of keeping all arithmetic `u64` explicitly and only allow converting to `usize`  strictly within `[]` when indexing into slice.",
+      "parentUuid": "c5bdfc95_e19ebad1",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 14
+      },
+      "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
