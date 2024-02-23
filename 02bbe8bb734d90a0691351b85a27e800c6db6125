@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "586ab1c3_56b8f860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-23T06:10:06Z",
+      "side": 1,
+      "message": "I see. You need to `repo init` in a different directory and `repo sync` to checkout. The full command will be something like\n```\nmkdir ~/aosp_uefi-gbl-mainline \u0026\u0026 cd ~/aosp_uefi-gbl-mainline\nrepo init -u https://android.googlesource.com/kernel/manifest -b uefi-gbl-mainline \u0026\u0026 repo sync -j32\ntools/bazel run //bootable/libbootloader:gbl_efi_dist --extra_toolchains\u003d@gbl//toolchain:all --verbose_failures\ntools/bazel test @gbl//tests --extra_toolchains\u003d@gbl//toolchain:all --verbose_failures\n```",
+      "parentUuid": "5917d934_18f7ed9f",
+      "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3d3c11b_dfca1561",
         "filename": "gbl/libstorage/src/lib.rs",
         "patchSetId": 1
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Is adding it to bazel build as simple as making a BUILD file in the `external/rust/crates/num-traits` directory, or do we need to do something to add it to a manifest?",
       "parentUuid": "a3d3c11b_dfca1561",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 14
+      },
+      "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d36a978_33215e9f",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-23T06:10:06Z",
+      "side": 1,
+      "message": "It just came to my mind that this library is designed on purpose to use `u64` for all storage size/offset and not using `usize`. https://r.android.com/2746984.  This is becuase for 32bit applications `usize` is 32bit. But storage nowadays will almost always be greater than 4GB. We\u0027ll almost always hit overflow problem if we use `usize` for internal arithmetic (i.e. Cuttlefish u-boot only takes 32bit uefi applications, but disk size is \u003e\u003e4GB). Let\u0027s just keep all of them `u64` to be safe.\n\nIn case it\u0027s needed later for other stuff, to bring in a new crate you need to 1. find the crate in [android upstream](https://android.googlesource.com/platform/external/rust/crates/) and add the crate repo to branch manifest i.e. https://r.android.com/2964884, then 2. add build logic for these crate i.e. https://r.android.com/c/platform/bootable/libbootloader/+/2962952/7/gbl/integration/aosp_u-boot-mainline/workspace.bzl",
+      "parentUuid": "0ab9e037_b05076ab",
       "range": {
         "startLine": 309,
         "startChar": 4,
