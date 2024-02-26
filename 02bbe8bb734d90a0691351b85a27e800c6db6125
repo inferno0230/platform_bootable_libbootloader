@@ -171,6 +171,30 @@
       },
       "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0942b70c_7c8753d7",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-26T20:00:16Z",
+      "side": 1,
+      "message": "Hmm yeah either way it is frustrating how many conversions and nested function calls are required here, it does tend to muddy the math and make it hard to follow.\n\nI would lean towards keeping things `u64` by default as well, because that will tend towards only trying to convert `u64` -\u003e `usize` when needed (e.g. slicing), as opposed to converting most things to `usize` by default and then doing math on it and possibly converting back to `u64`.\n\nBut if there are helper functions or something that only works with `usize`, e.g. some slice manipulation, then it might be cleaner to just take in `usize` params to not have to do so much conversion?\n\nWhat if we do `u64` by default, and then some slice helper like:\n\n```\nfn slice\u003cT, N: TryInto\u003cusize\u003e\u003e(data: \u0026[T], range: Range\u003cN\u003e) -\u003e Result\u003c\u0026[T]\u003e {\n  ... attempt to convert index types and return the slice ...\n}\n\n// Call site now looks like:\nlet s \u003d slice(bytes, offset..len)?;\n\n// Rather than:\nlet s \u003d bytes[offset.try_into()?..len.try_into()?];\n```\n\nNot a huge difference but if we run into this often enough maybe makes things less painful?",
+      "parentUuid": "1fe75818_7b19ac59",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 14
+      },
+      "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
