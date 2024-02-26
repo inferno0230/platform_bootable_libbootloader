@@ -34,6 +34,69 @@
       "parentUuid": "baa74f61_ab7a37f1",
       "revId": "f44e54989be0efb06a75bd644fc08477ac63c7c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a82fb3c_798c9367",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-26T19:08:40Z",
+      "side": 1,
+      "message": "This feels a bit more confusing than I\u0027d like, is it harmful to just expose this API? e.g. could users break the system or cause undefined behavior or something by calling this?\n\nI don\u0027t think it\u0027s super uncommon to expose trait APIs that the user isn\u0027t really intended to call (e.g. the entire libavb [Ops](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/rust/src/ops.rs;l\u003d36) trait), and since they\u0027re writing the implementation anyway it\u0027s not like we\u0027re really stopping them from calling their own code as they could always expose it through a different function.",
+      "range": {
+        "startLine": 249,
+        "startChar": 52,
+        "endLine": 249,
+        "endChar": 59
+      },
+      "revId": "f44e54989be0efb06a75bd644fc08477ac63c7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ec8732_37a55043",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-26T19:08:40Z",
+      "side": 1,
+      "message": "IMO this approach is a bit less readable and more error-prone (e.g. hardcoding ASCII values), what\u0027s the advantage here?",
+      "revId": "f44e54989be0efb06a75bd644fc08477ac63c7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6008bf7_0f945967",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-02-26T19:08:40Z",
+      "side": 1,
+      "message": "Slot metadata typically is not validated on disk so should always be considered untrusted - it doesn\u0027t seem like this is an attack vector here since this argument is controlled by our program logic not the on-disk metadata, and the worst you can do is trick it into giving the wrong slot suffix in an error message? Although maybe if someone could trick this into giving a non-printable control character or something like that it might cause unexpected issues.\n\nTo be safe it might be worthwhile to properly check for overflow and maybe default to something like `?` if the resulting value `is_ascii_lowercase()` is false?",
+      "range": {
+        "startLine": 229,
+        "startChar": 45,
+        "endLine": 229,
+        "endChar": 64
+      },
+      "revId": "f44e54989be0efb06a75bd644fc08477ac63c7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
