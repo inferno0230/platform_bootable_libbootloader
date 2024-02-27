@@ -136,6 +136,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caadcd93_367054c3",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-27T22:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be8f4a31_5c3f5250",
+      "revId": "f44e54989be0efb06a75bd644fc08477ac63c7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6008bf7_0f945967",
@@ -173,6 +191,30 @@
       "side": 1,
       "message": "I\u0027m also not entirely happy with the construction of this error. I\u0027ll take another pass at it to properly handle a large number.",
       "parentUuid": "e6008bf7_0f945967",
+      "range": {
+        "startLine": 229,
+        "startChar": 45,
+        "endLine": 229,
+        "endChar": 64
+      },
+      "revId": "f44e54989be0efb06a75bd644fc08477ac63c7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "863a9650_08cee241",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-27T22:45:30Z",
+      "side": 1,
+      "message": "Came up with something safer.",
+      "parentUuid": "a5aff409_dcf35bf6",
       "range": {
         "startLine": 229,
         "startChar": 45,
