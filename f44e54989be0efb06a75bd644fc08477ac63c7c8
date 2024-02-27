@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "905e312a_abe84d69",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-27T18:17:15Z",
+      "side": 1,
+      "message": "The intention here was to make the intended, user facing API more explicit and well documented, i.e. third party code should use the slots iterator and call iterator methods on it instead of using `get_slot_by_number`.\nOn more consideration, this may be overly restrictive without providing good guardrails. As you point out, if users make a type that implements this trait it\u0027s not really possible to prevent them from writing a function with the same semantics as `get_slot_by_number` without the gate. The gate is just a gentleman\u0027s agreement",
+      "parentUuid": "9a82fb3c_798c9367",
+      "range": {
+        "startLine": 249,
+        "startChar": 52,
+        "endLine": 249,
+        "endChar": 59
+      },
+      "revId": "f44e54989be0efb06a75bd644fc08477ac63c7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22ec8732_37a55043",
         "filename": "gbl/libgbl/src/slots/fuchsia.rs",
         "patchSetId": 1
@@ -78,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe050482_b2854a94",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-27T18:17:15Z",
+      "side": 1,
+      "message": "I was hoping to generalize this code so it could be reused with less modification by systems with different numbers of slots. This is a bit of a premature generalization, but any logic that hard codes the expected number of slots or their corresponding suffixes is a code smell IMHO.\nIt turns out the hardcoded ascii values can be replaced with a char range directly: \n```\nlet lower_ascii \u003d \u0027a\u0027..\u003d\u0027z\u0027;\n```",
+      "parentUuid": "22ec8732_37a55043",
+      "revId": "f44e54989be0efb06a75bd644fc08477ac63c7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6008bf7_0f945967",
         "filename": "gbl/libgbl/src/slots/fuchsia.rs",
         "patchSetId": 1
@@ -89,6 +131,30 @@
       "writtenOn": "2024-02-26T19:08:40Z",
       "side": 1,
       "message": "Slot metadata typically is not validated on disk so should always be considered untrusted - it doesn\u0027t seem like this is an attack vector here since this argument is controlled by our program logic not the on-disk metadata, and the worst you can do is trick it into giving the wrong slot suffix in an error message? Although maybe if someone could trick this into giving a non-printable control character or something like that it might cause unexpected issues.\n\nTo be safe it might be worthwhile to properly check for overflow and maybe default to something like `?` if the resulting value `is_ascii_lowercase()` is false?",
+      "range": {
+        "startLine": 229,
+        "startChar": 45,
+        "endLine": 229,
+        "endChar": 64
+      },
+      "revId": "f44e54989be0efb06a75bd644fc08477ac63c7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5aff409_dcf35bf6",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-27T18:17:15Z",
+      "side": 1,
+      "message": "I\u0027m also not entirely happy with the construction of this error. I\u0027ll take another pass at it to properly handle a large number.",
+      "parentUuid": "e6008bf7_0f945967",
       "range": {
         "startLine": 229,
         "startChar": 45,
