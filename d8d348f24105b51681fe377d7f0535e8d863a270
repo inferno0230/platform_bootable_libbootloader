@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd31dde_acb4c803",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-27T18:09:54Z",
+      "side": 1,
+      "message": "This becomes an internal helper now. The input buffer is supposed to have the right size and alignment prepared by the public API. If it fail, it\u0027s an implementation bug.",
+      "parentUuid": "e9be7688_d606be96",
+      "range": {
+        "startLine": 188,
+        "startChar": 71,
+        "endLine": 188,
+        "endChar": 81
+      },
+      "revId": "d8d348f24105b51681fe377d7f0535e8d863a270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1e534f5_594d364f",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc13a53_8f5ad6a1",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-27T18:09:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1e534f5_594d364f",
+      "range": {
+        "startLine": 198,
+        "startChar": 66,
+        "endLine": 198,
+        "endChar": 72
+      },
+      "revId": "d8d348f24105b51681fe377d7f0535e8d863a270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab443da0_632988ca",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-27T00:58:36Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 212,
+        "startChar": 10,
+        "endLine": 212,
+        "endChar": 20
+      },
+      "revId": "d8d348f24105b51681fe377d7f0535e8d863a270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a031689f_a1190028",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-27T18:09:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab443da0_632988ca",
       "range": {
         "startLine": 212,
         "startChar": 10,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27308cd1_19aa66bb",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-27T18:09:54Z",
+      "side": 1,
+      "message": "I added the suggested `BlockDevice\u003c\u0027a, \u0027b\u003e`, but keep the trait and renamed as `AsBlockDevice`.\n\nThe trait allows user to define custom object that owns and binds the `BlockIo` object and scratch buffer, so that there is no borrow no pin and the object can be freely moved and returned etc.\n\nA big pain point with objects like `BlockDevice\u003c\u0027a, \u0027b\u003e` that contains a mixture of state and borrows is that callers are usually forced to separately maintain the object itself and the objects it borrow. Additionally, the borrowed objects typically have to be pinned on stack. This makes code organization and resource management pretty awkward when you have multiple instances and the API objects need to be kept for a prolonged period of time. For integration, it is usually desired to be able to define a single object that can own and bind toghether the needed resource so that they don\u0027t need to be exposed lying around, which is difficult for object built on borrows.\n\nI updated the example to demonstrate the use pattern for these two.",
+      "parentUuid": "afcb99e6_30413a0c",
+      "range": {
+        "startLine": 214,
+        "startChar": 10,
+        "endLine": 215,
+        "endChar": 32
+      },
+      "revId": "d8d348f24105b51681fe377d7f0535e8d863a270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15e2b537_6a6652b2",
         "filename": "gbl/libstorage/src/lib.rs",
         "patchSetId": 5
@@ -106,6 +202,30 @@
       "writtenOn": "2024-02-27T00:58:36Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 218,
+        "startChar": 49,
+        "endLine": 218,
+        "endChar": 55
+      },
+      "revId": "d8d348f24105b51681fe377d7f0535e8d863a270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb6e06e_a9b69906",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-02-27T18:09:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15e2b537_6a6652b2",
       "range": {
         "startLine": 218,
         "startChar": 49,
