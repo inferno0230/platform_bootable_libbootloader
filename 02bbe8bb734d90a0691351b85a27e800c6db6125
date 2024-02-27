@@ -219,6 +219,30 @@
       },
       "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb704ffd_6fab4e88",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-27T00:18:37Z",
+      "side": 1,
+      "message": "I\u0027ll do a pass to move to a primarily u64 based PR.\nThe remaining areas that require usize are:\n* Slice indices\n* Initial definitions based on `size_of` and `offset_of`\n* Anything that does arithmetic on a pointer address\n\nI don\u0027t think there\u0027s anything to be done about the slice indices, and we need to be careful with pointer arithmetic because of 128bit RISC-V, but size and offset calculations should be straightforward.",
+      "parentUuid": "1fe75818_7b19ac59",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 14
+      },
+      "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
