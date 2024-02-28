@@ -32,6 +32,7 @@
 extern crate avb;
 extern crate core;
 extern crate cstr;
+extern crate gbl_storage;
 extern crate spin;
 extern crate zbi;
 
@@ -249,9 +250,14 @@ where
     ///
     /// * `Ok(Cursor)` - Cursor object that manages a Manager
     /// * `Err(Error)` - on failure
-    pub fn load_slot_interface(&mut self) -> Result<Cursor> {
+    pub fn load_slot_interface(
+        &mut self,
+        block_device: &mut dyn gbl_storage::AsBlockDevice,
+    ) -> Result<Cursor> {
         let boot_token = BOOT_TOKEN.lock().take().ok_or(Error::OperationProhibited)?;
-        self.ops.load_slot_interface(boot_token).map_err(|_| Error::OperationProhibited)
+        self.ops
+            .load_slot_interface(block_device, boot_token)
+            .map_err(|_| Error::OperationProhibited)
     }
 
     /// Info Load
@@ -578,14 +584,12 @@ where
 #[cfg(test)]
 mod tests {
     extern crate avb_test;
+    use std::fs;
 
     use super::*;
     use avb::IoError;
     use avb::IoResult as AvbIoResult;
     use avb::PublicKeyForPartitionInfo;
-    use avb_test::TestOps;
-    use slots::fuchsia::SlotBlock;
-    use std::fs;
 
     struct AvbOpsUnimplemented {}
     impl avb::Ops for AvbOpsUnimplemented {
@@ -637,7 +641,8 @@ mod tests {
         let mut avb_ops = AvbOpsUnimplemented {};
         let mut partitions_ram_map: [PartitionRamMap; 0] = [];
         let avb_verification_flags = AvbVerificationFlags(0);
-        let mut slot_cursor = Cursor { ctx: &mut SlotBlock::default() };
+        let mut disk = gbl_storage::test::TestBlockDevice::new(32, 512, 128, [u8; 4096]);
+        let mut slot_cursor = Cursor { ctx: &mut SlotBlock::default(), block_dev: &mut disk };
         let res = gbl.load_and_verify_image(
             &mut avb_ops,
             &mut partitions_ram_map,
@@ -659,7 +664,8 @@ mod tests {
     fn test_load_and_verify_image_stub() {
         let mut gbl = GblBuilder::new(DefaultGblOps::new()).build();
         let mut avb_ops = TestOps::default();
-        let mut slot_cursor = Cursor { ctx: &mut SlotBlock::default() };
+        let mut disk = gbl_storage::test::TestBlockDevice::new(32, 512, 128, [u8; 4096]);
+        let mut slot_cursor = Cursor { ctx: &mut SlotBlock::default(), block_dev: &mut disk };
 
         avb_ops.add_partition(TEST_PARTITION_NAME, fs::read(TEST_IMAGE_PATH).unwrap());
         avb_ops.add_partition("vbmeta", fs::read(TEST_VBMETA_PATH).unwrap());
@@ -690,7 +696,8 @@ mod tests {
         let mut avb_ops = AvbOpsUnimplemented {};
         let mut partitions_ram_map: [PartitionRamMap; 0] = [];
         let avb_verification_flags = AvbVerificationFlags(0);
-        let mut slot_cursor = Cursor { ctx: &mut SlotBlock::default() };
+        let mut disk = gbl_storage::test::TestBlockDevice::new(32, 512, 128, [u8; 4096]);
+        let mut slot_cursor = Cursor { ctx: &mut SlotBlock::default(), block_dev: &mut disk };
         let res = gbl.load_and_verify_image(
             &mut avb_ops,
             &mut partitions_ram_map,
