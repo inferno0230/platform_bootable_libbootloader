@@ -386,18 +386,21 @@ pub trait Manager: private::SlotGet {
     /// This is useful for partition based slot setups,
     /// where we do not write back every interaction in order to coalesce writes
     /// and preserve disk lifetime.
-    fn write_back(&mut self) {}
+    fn write_back(&mut self, block_dev: &mut dyn gbl_storage::BlockDeviceWrite) {}
 }
 
 /// RAII helper object for coalescing changes.
 pub struct Cursor<'a> {
     /// The backing manager for slot metadata.
     pub ctx: &'a mut dyn Manager,
+    /// The backing disk. Used for partition-backed metadata implementations
+    /// and for fastboot.
+    pub block_dev: &'a mut dyn gbl_storage::BlockDeviceWrite,
 }
 
 impl<'a> Drop for Cursor<'a> {
     fn drop(&mut self) {
-        self.ctx.write_back();
+        self.ctx.write_back(self.block_dev);
     }
 }
 
