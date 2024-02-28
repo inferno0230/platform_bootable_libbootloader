@@ -74,7 +74,11 @@ pub trait GblOps: Debug {
     }
 
     /// Load and initialize a slot manager and return a cursor over the manager on success.
-    fn load_slot_interface(&mut self, boot_token: slots::BootToken) -> Result<slots::Cursor> {
+    fn load_slot_interface(
+        &mut self,
+        block_device: &mut dyn gbl_storage::BlockDeviceWrite,
+        boot_token: slots::BootToken,
+    ) -> Result<slots::Cursor> {
         Err(Error::OperationProhibited)
     }
 }
