@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f98ca196_21fb5829",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-28T22:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "905e312a_abe84d69",
+      "range": {
+        "startLine": 249,
+        "startChar": 52,
+        "endLine": 249,
+        "endChar": 59
+      },
+      "revId": "f44e54989be0efb06a75bd644fc08477ac63c7c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22ec8732_37a55043",
