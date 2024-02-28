@@ -54,6 +54,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f08652_b134a788",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-02-28T18:13:14Z",
+      "side": 1,
+      "message": "Abandoning the change for two reasons\n1) The user API for libstorage is more ergonomic\n2) libgbl builds with Bazel now, so building libstorage via Soong/Android build is no longer necessary\n\nI may do a subsequent lint pass, but it is no longer as important.",
+      "revId": "02bbe8bb734d90a0691351b85a27e800c6db6125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3d3c11b_dfca1561",
