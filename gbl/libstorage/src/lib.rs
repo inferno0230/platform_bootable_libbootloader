@@ -22,7 +22,9 @@
 //! # Examples
 //!
 //! ```rust
-//! use gbl_storage::{AsBlockDevice, BlockIo, BlockDevice, required_scratch_size};
+//! use gbl_storage::{
+//!     AsBlockDevice, BlockDeviceInterface, BlockIo, BlockDevice, required_scratch_size,
+//! };
 //!
 //! /// Mocks a block device using a buffer.
 //! pub struct RamBlockIo {
@@ -110,6 +112,7 @@ use core::cmp::min;
 mod gpt;
 pub use gpt::Gpt;
 pub use gpt::GptEntry;
+pub use gpt::{MultiGptDevices, MultiGptDevicesInterface};
 
 /// The type of Result used in this library.
 pub type Result<T> = core::result::Result<T, StorageError>;
@@ -226,7 +229,9 @@ pub trait AsBlockDevice {
     ///   have full control of GPT generation in your entire system where you can always ensure a
     ///   smaller bound on it, it is recommended to always return 128.
     fn get(&mut self) -> (&mut dyn BlockIo, &mut [u8], u64);
+}
 
+pub trait BlockDeviceInterface: AsBlockDevice {
     /// Read data from the block device.
     ///
     /// # Args
@@ -346,6 +351,14 @@ pub trait AsBlockDevice {
         self.get().0
     }
 }
+
+impl<T: ?Sized + AsBlockDevice> AsBlockDevice for &mut T {
+    fn get(&mut self) -> (&mut dyn BlockIo, &mut [u8], u64) {
+        (*self).get()
+    }
+}
+
+impl<T: ?Sized + AsBlockDevice> BlockDeviceInterface for T {}
 
 /// `BlockDevice` borrows a `BlockIo`, scratch buffer and implements `AsBlockDevice`.
 pub struct BlockDevice<'a, 'b> {
@@ -888,6 +901,16 @@ impl WriteBuffer for &mut [u8] {
 
     fn as_slice(&mut self) -> Option<&[u8]> {
         None
+    }
+}
+
+impl<T: WriteBuffer> WriteBuffer for &mut T {
+    fn as_mut_slice(&mut self) -> Option<&mut [u8]> {
+        (*self).as_mut_slice()
+    }
+
+    fn as_slice(&mut self) -> Option<&[u8]> {
+        (*self).as_slice()
     }
 }
 
