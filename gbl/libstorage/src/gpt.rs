@@ -13,8 +13,8 @@
 // limitations under the License.
 
 use crate::{
-    add, aligned_subslice, div, mul, read, sub, to_usize, write, BlockIo, Result, StorageError,
-    WriteBuffer,
+    add, aligned_subslice, div, mul, read, sub, to_usize, write, AsBlockDevice, BlockIo, Result,
+    StorageError, WriteBuffer,
 };
 use core::default::Default;
 use core::mem::{align_of, size_of};
@@ -424,6 +424,77 @@ fn crc32(data: &[u8]) -> u32 {
     hasher.finalize()
 }
 
+pub trait MultiGptDevices: Sized {
+    type Item: AsBlockDevice;
+
+    /// Calls closure `f` for each `Self::Item` until there is no more or1 `f` returns true.
+    fn for_each_until<F>(self, f: F)
+    where
+        F: FnMut(Self::Item) -> bool;
+
+    /// Calls AsBlockDevice::sync_gpt() for all block devices.
+    fn sync_gpt(self) -> Result<()> {
+        let mut res: Result<()> = Ok(());
+        self.for_each_until(|mut v| {
+            res = v.sync_gpt().map(|_| ());
+            res.is_err()
+        });
+        res
+    }
+
+    /// Finds a partition on the first match. Returns the partition entry struct and the block
+    /// device.
+    fn find_partition(self, part: &str) -> Result<(Self::Item, GptEntry)> {
+        let mut res: Result<(Self::Item, GptEntry)> = Err(StorageError::NotExist);
+        self.for_each_until(|mut v| {
+            res = (|| match v.gpt()?.find_partition(part)?.map(|v| *v) {
+                Some(p) => Ok((v, p)),
+                _ => Err(StorageError::NotExist),
+            })();
+            res.is_ok()
+        });
+        res
+    }
+
+    /// Returns the size of a partition on the first match.
+    fn partition_size(self, part: &str) -> Result<u64> {
+        let (mut block, part) = self.find_partition(part)?;
+        Ok(mul(block.block_io().block_size(), part.blocks()?)?)
+    }
+
+    /// Traverse all gpt devices and read the given partition on the first match.
+    fn read_gpt_partition(self, part_name: &str, offset: u64, out: &mut [u8]) -> Result<()> {
+        let (mut dev, _) = self.find_partition(part_name)?;
+        Ok(dev.read_gpt_partition(part_name, offset, out)?)
+    }
+
+    /// Traverse all gpt devices and write to the given partition on the first match.
+    fn write_gpt_partition<B>(self, part_name: &str, offset: u64, data: B) -> Result<()>
+    where
+        B: WriteBuffer,
+    {
+        let (mut dev, _) = self.find_partition(part_name)?;
+        Ok(dev.write_gpt_partition(part_name, offset, data)?)
+    }
+}
+
+// Implement `MultiGptDevices` for any iterable type whose `Item` implements `AsBlockDevice`.
+impl<B: AsBlockDevice, T: IntoIterator<Item = B>> MultiGptDevices for T {
+    type Item = B;
+
+    /// Calls closure `f` for each GPT device. Aborts if `f` returns true.
+    fn for_each_until<F>(self, mut f: F)
+    where
+        F: FnMut(Self::Item) -> bool,
+    {
+        for dev in self {
+            if f(dev) {
+                return;
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod test {
     use super::*;
@@ -436,7 +507,7 @@ mod test {
 
     #[test]
     fn test_new_from_buffer() {
-        let disk = include_bytes!("../test/gpt_test.bin").to_vec();
+        let disk = include_bytes!("../test/gpt_test_1.bin").to_vec();
         let mut dev = gpt_block_device(128, &disk);
         let gpt = dev.sync_gpt().unwrap();
 
@@ -448,7 +519,7 @@ mod test {
 
     #[test]
     fn test_gpt_buffer_too_small() {
-        let disk = include_bytes!("../test/gpt_test.bin").to_vec();
+        let disk = include_bytes!("../test/gpt_test_1.bin").to_vec();
         let mut dev = gpt_block_device(128, &disk);
         dev.scratch = vec![0u8; dev.scratch.len() - 1];
         assert!(dev.sync_gpt().is_err());
@@ -456,14 +527,14 @@ mod test {
 
     #[test]
     fn test_gpt_too_many_entries() {
-        let disk = include_bytes!("../test/gpt_test.bin").to_vec();
+        let disk = include_bytes!("../test/gpt_test_1.bin").to_vec();
         let mut dev = gpt_block_device(129, &disk);
         assert!(dev.sync_gpt().is_err());
     }
 
     #[test]
     fn test_load_gpt_primary() {
-        let disk = include_bytes!("../test/gpt_test.bin").to_vec();
+        let disk = include_bytes!("../test/gpt_test_1.bin").to_vec();
         let mut dev = gpt_block_device(128, &disk);
 
         // Corrupt secondary.
@@ -481,7 +552,7 @@ mod test {
 
     #[test]
     fn test_load_gpt_secondary() {
-        let disk = include_bytes!("../test/gpt_test.bin").to_vec();
+        let disk = include_bytes!("../test/gpt_test_1.bin").to_vec();
         let mut dev = gpt_block_device(128, &disk);
 
         // Corrupt primary.
@@ -498,7 +569,7 @@ mod test {
 
     #[test]
     fn test_good_gpt_no_repair_write() {
-        let disk = include_bytes!("../test/gpt_test.bin").to_vec();
+        let disk = include_bytes!("../test/gpt_test_1.bin").to_vec();
         let mut dev = gpt_block_device(128, &disk);
         let _ = dev.sync_gpt().unwrap();
 
@@ -507,7 +578,7 @@ mod test {
 
     #[test]
     fn test_load_gpt_incorrect_magic() {
-        let disk = include_bytes!("../test/gpt_test.bin").to_vec();
+        let disk = include_bytes!("../test/gpt_test_1.bin").to_vec();
         let mut dev = gpt_block_device(128, &disk);
         let gpt = dev.sync_gpt().unwrap();
 
@@ -526,14 +597,14 @@ mod test {
 
     #[test]
     fn test_load_gpt_exceeds_max_entries() {
-        let disk = include_bytes!("../test/gpt_test.bin").to_vec();
+        let disk = include_bytes!("../test/gpt_test_1.bin").to_vec();
         assert!(gpt_block_device(127, &disk).sync_gpt().is_err());
     }
 
     #[test]
     fn test_load_gpt_non_max_entries() {
         // Create a header with non-max entries_count
-        let disk = include_bytes!("../test/gpt_test.bin").to_vec();
+        let disk = include_bytes!("../test/gpt_test_1.bin").to_vec();
         let mut dev = gpt_block_device(128, &disk);
         let gpt = dev.sync_gpt().unwrap();
 
@@ -560,7 +631,7 @@ mod test {
     #[test]
     fn test_uninitialized_gpt() {
         // Load a good GPT first.
-        let disk = include_bytes!("../test/gpt_test.bin").to_vec();
+        let disk = include_bytes!("../test/gpt_test_1.bin").to_vec();
         let mut dev = gpt_block_device(128, &disk);
         let _ = dev.sync_gpt().unwrap();
         dev.io.storage[..64 * 1024].fill(0);
@@ -572,7 +643,7 @@ mod test {
 
     #[test]
     fn test_gpt_read() {
-        let mut dev = gpt_block_device(128, include_bytes!("../test/gpt_test.bin"));
+        let mut dev = gpt_block_device(128, include_bytes!("../test/gpt_test_1.bin"));
         let _ = dev.sync_gpt().unwrap();
 
         let expect_boot_a = include_bytes!("../test/boot_a.bin");
@@ -598,7 +669,7 @@ mod test {
 
     #[test]
     fn test_gpt_write() {
-        let mut dev = gpt_block_device(128, include_bytes!("../test/gpt_test.bin"));
+        let mut dev = gpt_block_device(128, include_bytes!("../test/gpt_test_1.bin"));
         let _ = dev.sync_gpt().unwrap();
 
         let mut expect_boot_a = include_bytes!("../test/boot_a.bin").to_vec();
@@ -648,7 +719,7 @@ mod test {
 
     #[test]
     fn test_gpt_rw_overflow() {
-        let mut dev = gpt_block_device(128, include_bytes!("../test/gpt_test.bin"));
+        let mut dev = gpt_block_device(128, include_bytes!("../test/gpt_test_1.bin"));
         let _ = dev.sync_gpt().unwrap();
 
         let mut boot_a = [0u8; include_bytes!("../test/boot_a.bin").len()];
@@ -661,5 +732,76 @@ mod test {
         assert!(dev.read_gpt_partition("boot_b", 1, &mut boot_b).is_err());
         assert!(dev.write_gpt_partition("boot_b", 1, &mut boot_b[..]).is_err());
         assert!(dev.write_gpt_partition("boot_b", 1, &boot_b[..]).is_err());
+    }
+
+    #[test]
+    fn test_multi_gpt_read() {
+        let devs = &mut vec![
+            gpt_block_device(128, include_bytes!("../test/gpt_test_1.bin")),
+            gpt_block_device(128, include_bytes!("../test/gpt_test_2.bin")),
+        ];
+
+        devs.sync_gpt().unwrap();
+        assert_eq!(devs.partition_size("boot_a").unwrap(), 8 * 1024);
+        assert_eq!(devs.partition_size("boot_b").unwrap(), 12 * 1024);
+        assert_eq!(devs.partition_size("vendor_boot_a").unwrap(), 4 * 1024);
+        assert_eq!(devs.partition_size("vendor_boot_b").unwrap(), 6 * 1024);
+
+        let expect_boot_a = include_bytes!("../test/boot_a.bin");
+        let expect_boot_b = include_bytes!("../test/boot_b.bin");
+        let mut actual_boot_a = vec![0u8; expect_boot_a.len()];
+        let mut actual_boot_b = vec![0u8; expect_boot_b.len()];
+
+        devs.read_gpt_partition("boot_a", 0, &mut actual_boot_a).unwrap();
+        assert_eq!(expect_boot_a.to_vec(), actual_boot_a);
+        devs.read_gpt_partition("boot_b", 0, &mut actual_boot_b).unwrap();
+        assert_eq!(expect_boot_b.to_vec(), actual_boot_b);
+
+        let expect_vendor_boot_a = include_bytes!("../test/vendor_boot_a.bin");
+        let expect_vendor_boot_b = include_bytes!("../test/vendor_boot_b.bin");
+        let mut actual_vendor_boot_a = vec![0u8; expect_vendor_boot_a.len()];
+        let mut actual_vendor_boot_b = vec![0u8; expect_vendor_boot_b.len()];
+
+        devs.read_gpt_partition("vendor_boot_a", 0, &mut actual_vendor_boot_a).unwrap();
+        assert_eq!(expect_vendor_boot_a.to_vec(), actual_vendor_boot_a);
+        devs.read_gpt_partition("vendor_boot_b", 0, &mut actual_vendor_boot_b).unwrap();
+        assert_eq!(expect_vendor_boot_b.to_vec(), actual_vendor_boot_b);
+    }
+
+    #[test]
+    fn test_multi_gpt_write() {
+        let devs = &mut vec![
+            gpt_block_device(128, include_bytes!("../test/gpt_test_1.bin")),
+            gpt_block_device(128, include_bytes!("../test/gpt_test_2.bin")),
+        ];
+        devs.sync_gpt().unwrap();
+
+        let mut expect_boot_a = include_bytes!("../test/boot_a.bin").to_vec();
+        expect_boot_a.reverse();
+        let mut expect_boot_b = include_bytes!("../test/boot_b.bin").to_vec();
+        expect_boot_b.reverse();
+        let mut actual_boot_a = vec![0u8; expect_boot_a.len()];
+        let mut actual_boot_b = vec![0u8; expect_boot_b.len()];
+
+        devs.write_gpt_partition("boot_a", 0, &mut expect_boot_a[..]).unwrap();
+        devs.read_gpt_partition("boot_a", 0, &mut actual_boot_a).unwrap();
+        assert_eq!(expect_boot_a.to_vec(), actual_boot_a);
+        devs.write_gpt_partition("boot_b", 0, &mut expect_boot_b[..]).unwrap();
+        devs.read_gpt_partition("boot_b", 0, &mut actual_boot_b).unwrap();
+        assert_eq!(expect_boot_b.to_vec(), actual_boot_b);
+
+        let mut expect_vendor_boot_a = include_bytes!("../test/vendor_boot_a.bin").to_vec();
+        expect_vendor_boot_a.reverse();
+        let mut expect_vendor_boot_b = include_bytes!("../test/vendor_boot_b.bin").to_vec();
+        expect_vendor_boot_b.reverse();
+        let mut actual_vendor_boot_a = vec![0u8; expect_vendor_boot_a.len()];
+        let mut actual_vendor_boot_b = vec![0u8; expect_vendor_boot_b.len()];
+
+        devs.write_gpt_partition("boot_a", 0, &mut expect_vendor_boot_a[..]).unwrap();
+        devs.read_gpt_partition("boot_a", 0, &mut actual_vendor_boot_a).unwrap();
+        assert_eq!(expect_vendor_boot_a.to_vec(), actual_vendor_boot_a);
+        devs.write_gpt_partition("boot_b", 0, &mut expect_vendor_boot_b[..]).unwrap();
+        devs.read_gpt_partition("boot_b", 0, &mut actual_vendor_boot_b).unwrap();
+        assert_eq!(expect_vendor_boot_b.to_vec(), actual_vendor_boot_b);
     }
 }

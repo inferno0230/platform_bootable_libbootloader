@@ -110,6 +110,7 @@ use core::cmp::min;
 mod gpt;
 pub use gpt::Gpt;
 pub use gpt::GptEntry;
+pub use gpt::MultiGptDevices;
 
 /// The type of Result used in this library.
 pub type Result<T> = core::result::Result<T, StorageError>;
@@ -344,6 +345,12 @@ pub trait AsBlockDevice {
     /// Returns the `BlockIo` implementation.
     fn block_io(&mut self) -> &mut dyn BlockIo {
         self.get().0
+    }
+}
+
+impl<T: AsBlockDevice> AsBlockDevice for &mut T {
+    fn get(&mut self) -> (&mut dyn BlockIo, &mut [u8], u64) {
+        (*self).get()
     }
 }
 
