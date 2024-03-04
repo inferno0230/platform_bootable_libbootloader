@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5594ba82_fb0025e0",
+        "filename": "gbl/smoltcp/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-04T21:56:55Z",
+      "side": 1,
+      "message": "nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "3f9a66d9a430e25766f294ca2084788ce25d988f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
