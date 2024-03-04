@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f833e2_88bebe27",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-04T19:28:28Z",
+      "side": 1,
+      "message": "nit: might as well do `Eq` here as well since these objects have reflexive equality (`a \u003d\u003d a`)",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "1a489053ecaf1c64346a429ad381cb868f48d0e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0383e33_6e85107d",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-04T19:28:28Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 81,
+        "startChar": 14,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "1a489053ecaf1c64346a429ad381cb868f48d0e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09eed199_323f5b4a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-04T19:28:28Z",
+      "side": 1,
+      "message": "I think that Rust currently only allows a single `impl\u003cT\u003e ... for T` declaration per trait (\"overlap rules\" at https://github.com/Ixrec/rust-orphan-rules?tab\u003dreadme-ov-file#what-are-the-orphan-rules), which IIUC means that this would later on prevent us from doing something like `impl\u003cT: UdpStream\u003e Transport for T`.\n\nBut if we could somehow avoid this is might make things more flexible later on - maybe something like a concrete type that implements `Transport` and just takes in a `\u0026mut dyn TcpStream` instead?\n\nIf that adds a lot of complexity though leaving it as-is seems fine, we might not ever even need another `impl Transport for T` if we only ever support USB and TCP.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 36
+      },
+      "revId": "1a489053ecaf1c64346a429ad381cb868f48d0e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1448832_4ca74231",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-04T19:28:28Z",
+      "side": 1,
+      "message": "All conversions should probably be checked. As unlikely as it seems that this code will ever run in a 128-bit environment, if it ever is the case we will definitely forget to come back and update this, so we might as well just always check conversions now.",
+      "range": {
+        "startLine": 136,
+        "startChar": 44,
+        "endLine": 136,
+        "endChar": 50
+      },
+      "revId": "1a489053ecaf1c64346a429ad381cb868f48d0e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2b424b_1fe67a85",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-04T19:28:28Z",
+      "side": 1,
+      "message": "nit: is `mut` necessary here?",
+      "range": {
+        "startLine": 136,
+        "startChar": 26,
+        "endLine": 136,
+        "endChar": 29
+      },
+      "revId": "1a489053ecaf1c64346a429ad381cb868f48d0e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e19830_4d9219d0",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-04T19:28:28Z",
+      "side": 1,
+      "message": "optional: personal preference here, but in this case when you have to use an `if` condition inside the match, I find the standard if/else a little more readable, or else pull the check outside of the match arm:\n\n```\nif handshake \u003d\u003d *TCP_HANDSHAKE_MESSAGE {\n  ...\n} else {\n  ...\n}\n\n// or this\nmatch handshake \u003d\u003d *TCP_HANDSHAKE_MESSAGE {\n  true \u003d\u003e ...,\n  false \u003d\u003e ...,\n}\n```",
+      "range": {
+        "startLine": 359,
+        "startChar": 12,
+        "endLine": 359,
+        "endChar": 44
+      },
+      "revId": "1a489053ecaf1c64346a429ad381cb868f48d0e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
