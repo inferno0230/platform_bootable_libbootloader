@@ -22,6 +22,30 @@
       },
       "revId": "3f9a66d9a430e25766f294ca2084788ce25d988f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7973938_0b9d2d7a",
+        "filename": "gbl/smoltcp/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-04T22:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5594ba82_fb0025e0",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "3f9a66d9a430e25766f294ca2084788ce25d988f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
