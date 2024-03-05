@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11bf634_d604a2ca",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-05T23:23:32Z",
+      "side": 1,
+      "message": "It seems like the \"first match\" mechanism could lead to confusion where e.g. all the partitions we\u0027re looking for exist but not on the same block device, but there\u0027s no way to know that from these functions.\n\nWould it be useful to somehow provide a disk identifier so that callers can relatively easily make sure all the partitions they\u0027re looking at are on the same disk? Maybe an `Option` where `None` means any disk, and `Some(id)` means a specific disk?\n\n```\n// None -\u003e any GPT disk.\nlet disk_id, zircon_a \u003d gpts.find_partition(\"zircon_a\", None)?;\n\n// Now only matches the exact given disk.\nlet _, zircon_b \u003d gpts.find_partition(\"zircon_b\", disk_id)?;\n```\n\nOr maybe that\u0027s just a more confusing way of just returning a GPT object directly and letting them call `find_partition()` on it. Maybe something like this would be more specific to our use cases?\n\n```\nlet gpt \u003d gpts.find_gpt_with_partitions(\u0026[\"zircon_a\", \"zircon_b\", ...])?;\nlet zircon_a \u003d gpt.find_partition(\"zircon_a\")?\nlet zircon_b \u003d gpt.find_partition(\"zircon_b\")?;\n```\n\nMostly I\u0027m just worried that always working with multiple GPTs at a time rather than identifying the specific one to use will lead to bugs and confusion later on.",
+      "range": {
+        "startLine": 453,
+        "startChar": 69,
+        "endLine": 453,
+        "endChar": 80
+      },
+      "revId": "5cd90dadd34f44739d8b91d0cdc3a29f9788a686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ee694c_674ec587",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-05T23:23:32Z",
+      "side": 1,
+      "message": "Is it possible to return `iter_mut()` here directly? It seems like we\u0027re re-inventing some of the iterator APIs e.g. `iter.all()`, `iter.filter().count()`, etc when using them directly would be a bit simpler.",
+      "range": {
+        "startLine": 499,
+        "startChar": 7,
+        "endLine": 499,
+        "endChar": 21
+      },
+      "revId": "5cd90dadd34f44739d8b91d0cdc3a29f9788a686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
