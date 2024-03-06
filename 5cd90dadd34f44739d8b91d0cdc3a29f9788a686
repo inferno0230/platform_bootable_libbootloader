@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9447d133_bd41c13a",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-06T00:54:15Z",
+      "side": 1,
+      "message": "This change is mainly because of uses cases like the QC board which distributes a single set of bootable partitions over a number of different GPT devices (http://gpaste/6547851682775040). It can be seen that even some a/b partitions are put on different GPT devices. Thus it might be possible that some vendor just prefer to scatter bootable partitions across multiple GPT devices instead of one.\n\nThe intended use of this API is to accomodate users likes these and allow them to provide multiple GPT devices that form a single bootable collection of partitions (or partitions are assumed unique). It should not be used for grouping multiple GPT devices that contains multiple collection of bootable partitions, which will be extremely error prone and confusing. For example in the case of NUC with USB disk boot, the intended use of this API is to just include the removable device and not the disk. The first match behavior is based on this assumption. I added a comment for this trait calling out the intended use case.",
+      "parentUuid": "a11bf634_d604a2ca",
+      "range": {
+        "startLine": 453,
+        "startChar": 69,
+        "endLine": 453,
+        "endChar": 80
+      },
+      "revId": "5cd90dadd34f44739d8b91d0cdc3a29f9788a686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51ee694c_674ec587",
         "filename": "gbl/libstorage/src/gpt.rs",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-05T23:23:32Z",
       "side": 1,
       "message": "Is it possible to return `iter_mut()` here directly? It seems like we\u0027re re-inventing some of the iterator APIs e.g. `iter.all()`, `iter.filter().count()`, etc when using them directly would be a bit simpler.",
+      "range": {
+        "startLine": 499,
+        "startChar": 7,
+        "endLine": 499,
+        "endChar": 21
+      },
+      "revId": "5cd90dadd34f44739d8b91d0cdc3a29f9788a686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e677a99a_e1186d4f",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-06T00:54:15Z",
+      "side": 1,
+      "message": "I\u0027m trying to make `MultiGptDevices` an object safe trait, so that other libraries can simply take a `\u0026mut dyn MultiGptDevices` as an abstracted dependency. If this returns Iterator, it seems it\u0027s always going to either  introduce additional generic parameters that needs to be propagated, or everything has to turn into dyn borrows like `fn iter_mut(\u0026mut self) -\u003e \u0026mut dyn Iterator\u003cItem \u003d \u0026mut dyn AsBlockDevice\u003e;` which is quite restrictive and difficult to implement when the type does not maintain a storage for each `AsBlockDevice` element but instead needs to create-use-drop on the fly. For example, the user only provides a `struct {\u0026mut [BlockIo], big_buffer: \u0026mut [u8]}` separately and it needs to chop the scratch buffer and assemble and iterate on the fly.",
+      "parentUuid": "51ee694c_674ec587",
       "range": {
         "startLine": 499,
         "startChar": 7,
