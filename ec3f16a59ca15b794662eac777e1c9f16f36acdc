@@ -16,6 +16,24 @@
       "message": "Just to double check, with `--config\u003dbzlmod`, the original bazel.WORKSPACE should not longer be relevant. Is that correct?",
       "revId": "ec3f16a59ca15b794662eac777e1c9f16f36acdc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f79c4a9e_e2b115e5",
+        "filename": "gbl/bazel.WORKSPACE.bzlmod",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-03-06T23:29:39Z",
+      "side": 1,
+      "message": "yes. I\u0027ll delete it in the next PS",
+      "parentUuid": "c200004f_e88e5dc3",
+      "revId": "ec3f16a59ca15b794662eac777e1c9f16f36acdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
