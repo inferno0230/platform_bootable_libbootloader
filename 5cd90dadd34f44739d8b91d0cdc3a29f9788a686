@@ -141,6 +141,30 @@
       },
       "revId": "5cd90dadd34f44739d8b91d0cdc3a29f9788a686",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65967e5_e1fa7d1c",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-06T19:47:13Z",
+      "side": 1,
+      "message": "The create-use-drop is a problem for the approach where the trait is defined like\n```\ntrait MultiGptDevices {\n    fn iter_mut(\u0026mut self) -\u003e \u0026mut dyn Iterator\u003cItem \u003d \u0026mut dyn AsBlockDevice\u003e;\n}\n```\nI mention this because this alternative would still allow `MultiGptDevices` to be an object safe trait without generics, which is the design goal. But because the iterator and the item is a borrow, there has be to be an actual storage in the type. It won\u0027t work for type like `struct {\u0026mut [BlockIo], big_buffer: \u0026mut [u8]} ` that requires to assemble a temporary AsBlockDevice on the fly and does not maintain an actual storage of I:Iterator or T:AsBlockDevice inside it. `for_each_until` can solve it because everything is done within a function call and closure, which allows the type to just provide a short-live, temporarily constructed T:AsBlockDevice that does not need to be returned to outside.\n\nThe other approach is returnning a concrete iterator object as you mentioned. But the less desired thing is that it will always introduce additional generic parameter and makes it less convenient for integration. For exmaple, IIUC the trait will be like\n```\ntrait MultiGptDevices\u003cB: AsBlockDevice, MultiBlockIter:Iterator\u003cItem\u003dB\u003e\u003e {\n    fn iter_mut(\u0026mut self) -\u003e MultiBlockIter;\n}\n```\nwhere both `MultiBlockIter` and `Item\u003dB` are user defined types. This meets all the use cases too but the only thing is that users need to propagate two additional type parameters for all their type/functions that uses them. For example, in the case of GBL it might become:\n```\npub struct Gbl\u003c\u0027a, G, B: AsBlockDevice, I:Iterator\u003cItem\u003dB\u003e\u003e {\n...\ndevs: \u0026\u0027a mut dyn MultiGptDevices\u003cB, I\u003e,\n}\n```\nwhich can be awkward and inconvenient if we need to do this in multiple places, whereas currently, it\u0027s possible to just \n\n```\npub struct Gbl\u003c\u0027a, G\u003e {\n...\ndevs: \u0026\u0027a mut dyn MultiGptDevices,\n}\n```\n\nBasically, I was merely choosing `for_each_until` over iterator mainly in order to save additional generic parameters.",
+      "parentUuid": "00f20439_04e9ac74",
+      "range": {
+        "startLine": 499,
+        "startChar": 7,
+        "endLine": 499,
+        "endChar": 21
+      },
+      "revId": "5cd90dadd34f44739d8b91d0cdc3a29f9788a686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
