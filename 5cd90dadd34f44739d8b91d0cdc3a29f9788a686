@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e672cd_8d7cb35c",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-06T18:58:45Z",
+      "side": 1,
+      "message": "I see, that\u0027s unfortunate that they scatter the partitions over multiple GPTs like that, it\u0027s going to be difficult to figure out a good default behavior for the general EFI app when we\u0027re going to need to handle both this case and the case of multiple bootable disks.\n\nBut I agree that this class makes sense for the situation you describe, thanks for the info and comments.",
+      "parentUuid": "9447d133_bd41c13a",
+      "range": {
+        "startLine": 453,
+        "startChar": 69,
+        "endLine": 453,
+        "endChar": 80
+      },
+      "revId": "5cd90dadd34f44739d8b91d0cdc3a29f9788a686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51ee694c_674ec587",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I\u0027m trying to make `MultiGptDevices` an object safe trait, so that other libraries can simply take a `\u0026mut dyn MultiGptDevices` as an abstracted dependency. If this returns Iterator, it seems it\u0027s always going to either  introduce additional generic parameters that needs to be propagated, or everything has to turn into dyn borrows like `fn iter_mut(\u0026mut self) -\u003e \u0026mut dyn Iterator\u003cItem \u003d \u0026mut dyn AsBlockDevice\u003e;` which is quite restrictive and difficult to implement when the type does not maintain a storage for each `AsBlockDevice` element but instead needs to create-use-drop on the fly. For example, the user only provides a `struct {\u0026mut [BlockIo], big_buffer: \u0026mut [u8]}` separately and it needs to chop the scratch buffer and assemble and iterate on the fly.",
       "parentUuid": "51ee694c_674ec587",
+      "range": {
+        "startLine": 499,
+        "startChar": 7,
+        "endLine": 499,
+        "endChar": 21
+      },
+      "revId": "5cd90dadd34f44739d8b91d0cdc3a29f9788a686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f20439_04e9ac74",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-06T18:58:45Z",
+      "side": 1,
+      "message": "\u003e which is quite restrictive and difficult to implement when the type does not maintain a storage for each AsBlockDevice element but instead needs to create-use-drop on the fly.\n\nWouldn\u0027t we have to do this create-use-drop logic either way? In an iterator approach it would just be in the iterator struct instead of the callback servicing API:\n\n```\nstruct MultiBlockIter {\n}\n\nimpl MultiBlockIter {\n  fn new() {\n    // one-time initialization logic here\n  }\n}\n\nimpl Iterator for MultiBlockIter {\n  fn next() {\n    // per-device logic here\n  }\n}\n```\n\nvs:\n\n```\nimpl MultiGptDevices for MultiBlock {\n    fn for_each_until(\u0026mut self, f: \u0026mut dyn FnMut(\u0026mut dyn AsBlockDevice) -\u003e bool) {\n        // one-time initialization logic here\n        for ele in self.iter_mut() {\n            // per-device logic here\n            if f(ele) {\n                return;\n            }\n        }\n    }\n}\n```",
+      "parentUuid": "e677a99a_e1186d4f",
       "range": {
         "startLine": 499,
         "startChar": 7,
