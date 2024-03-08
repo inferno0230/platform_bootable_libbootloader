@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f97132_a07c82d4",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-08T22:35:19Z",
+      "side": 1,
+      "message": "Went with merging `BlockDeviceWrite` back into `AsBlockDevice` and then using the `AsBlockDevice` name.",
+      "parentUuid": "b3d87f04_8564332d",
+      "range": {
+        "startLine": 398,
+        "startChar": 5,
+        "endLine": 398,
+        "endChar": 61
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ab179ab_a8c64f42",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-08T21:24:16Z",
       "side": 1,
       "message": "This may worth a panic, because it means the underlying storage may not be in an consistent state. It can be risky to proceed.",
+      "range": {
+        "startLine": 395,
+        "startChar": 16,
+        "endLine": 400,
+        "endChar": 10
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be60fde5_42e3bfcc",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-08T22:35:19Z",
+      "side": 1,
+      "message": "I agree, failure to write back is not a recoverable error, and the boot attempt should be aborted.",
+      "parentUuid": "9ab179ab_a8c64f42",
       "range": {
         "startLine": 395,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43682183_0e1263f5",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-08T22:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd6d71e9_8f7e7ade",
+      "range": {
+        "startLine": 699,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 27
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f07c8b87_2f51cc7d",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-03-08T21:24:16Z",
       "side": 1,
       "message": "We can remove them if not needed.",
+      "range": {
+        "startLine": 702,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 29
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60838932_4133fe42",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-08T22:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f07c8b87_2f51cc7d",
       "range": {
         "startLine": 702,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4913d8b7_8165fb65",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-08T22:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af5bbc8d_6300517c",
+      "range": {
+        "startLine": 739,
+        "startChar": 8,
+        "endLine": 739,
+        "endChar": 29
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a58a2cbc_3d9b92c2",
@@ -129,6 +249,24 @@
       "writtenOn": "2024-03-08T21:24:16Z",
       "side": 1,
       "message": "Document how this bin is generated, with a script if possible.",
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "778b7099_6bcc837a",
+        "filename": "gbl/libgbl/testdata/writeback_test_disk.bin",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-08T22:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a58a2cbc_3d9b92c2",
       "revId": "c96f5256be2653f423740611263fa75581e81d32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56406588_b503e378",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-08T22:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3101a2f2_6deb2fe3",
+      "range": {
+        "startLine": 512,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 49
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eb35f92_0f0b829c",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-03-08T21:24:16Z",
       "side": 1,
       "message": "Let\u0027s merge these methods into `AsBlockDevice` if we are doing this",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 43
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb5ac63_93eb1611",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-08T22:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eb35f92_0f0b829c",
       "range": {
         "startLine": 304,
         "startChar": 0,
