@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d87f04_8564332d",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-08T21:24:16Z",
+      "side": 1,
+      "message": "I think you can use `\u0026\u0027a mut dyn gbl_storage::AsBlockDevice` if you don\u0027t want to make those changes in `libstorage`. `BlockDeviceWrite` is automatically implemented for all types that implement `AsBlockDevice`. But those chagnes are ok too.",
+      "range": {
+        "startLine": 398,
+        "startChar": 5,
+        "endLine": 398,
+        "endChar": 61
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab179ab_a8c64f42",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-08T21:24:16Z",
+      "side": 1,
+      "message": "This may worth a panic, because it means the underlying storage may not be in an consistent state. It can be risky to proceed.",
+      "range": {
+        "startLine": 395,
+        "startChar": 16,
+        "endLine": 400,
+        "endChar": 10
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6d71e9_8f7e7ade",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-08T21:24:16Z",
+      "side": 1,
+      "message": "If we will never change these let\u0027s replace them with a constant 512.",
+      "range": {
+        "startLine": 699,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 27
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07c8b87_2f51cc7d",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-08T21:24:16Z",
+      "side": 1,
+      "message": "We can remove them if not needed.",
+      "range": {
+        "startLine": 702,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 29
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5bbc8d_6300517c",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-08T21:24:16Z",
+      "side": 1,
+      "message": "use constant for this if not need to change.",
+      "range": {
+        "startLine": 739,
+        "startChar": 8,
+        "endLine": 739,
+        "endChar": 29
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a58a2cbc_3d9b92c2",
+        "filename": "gbl/libgbl/testdata/writeback_test_disk.bin",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-08T21:24:16Z",
+      "side": 1,
+      "message": "Document how this bin is generated, with a script if possible.",
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3101a2f2_6deb2fe3",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-08T21:24:16Z",
+      "side": 1,
+      "message": "Move these method into `MultiGptDevices` if we are doing this.",
+      "range": {
+        "startLine": 512,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 49
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb35f92_0f0b829c",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-08T21:24:16Z",
+      "side": 1,
+      "message": "Let\u0027s merge these methods into `AsBlockDevice` if we are doing this",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 43
+      },
+      "revId": "c96f5256be2653f423740611263fa75581e81d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
