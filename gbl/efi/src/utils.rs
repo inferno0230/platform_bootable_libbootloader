@@ -16,10 +16,10 @@ use alloc::vec::Vec;
 use core::ffi::CStr;
 
 use crate::error::{EfiAppError, Result};
-use efi::defs::EfiGuid;
+use efi::defs::{EfiGuid, EFI_TIMER_DELAY_TIMER_RELATIVE};
 use efi::{
     BlockIoProtocol, DeviceHandle, DevicePathProtocol, DevicePathText, DevicePathToTextProtocol,
-    EfiEntry, LoadedImageProtocol, Protocol,
+    EfiEntry, EventType, LoadedImageProtocol, Protocol, SimpleTextInputProtocol,
 };
 use fdt::FdtHeader;
 use gbl_storage::{required_scratch_size, AsBlockDevice, BlockIo};
@@ -181,4 +181,62 @@ pub fn cstr_bytes_to_str(data: &[u8]) -> Result<&str> {
         .map_err(|_| EfiAppError::InvalidString)?
         .to_str()
         .map_err(|_| EfiAppError::InvalidString)?)
+}
+
+/// Converts 1 ms to number of 100 nanso seconds
+fn ms_to_100ns(ms: u64) -> Result<u64> {
+    Ok(ms.checked_mul(1000 * 10).ok_or(EfiAppError::ArithmeticOverflow)?)
+}
+
+/// Repetitively runs a clousure until it signal abort or timeout.
+///
+/// * The closure is given a `&mut bool` to control whether timeout should be reset after this call.
+///   This can be used to prolong time limit for the operation.
+/// * If `f` returns `Some(R)`, a `Ok(Some(R))` is returned immediately.
+/// * If `f` has been repetitively called and returnning None for `timeout_ms`, and the input `&mut
+///   bool` is never set to true, `Ok(None)` is returned. This it the time out case.
+/// * If `f` returns `None` and the input `&mut bool` is set to true, the timeout is reset.
+pub fn with_timeout<F, R>(efi_entry: &EfiEntry, timeout_ms: u64, mut f: F) -> Result<Option<R>>
+where
+    F: FnMut(&mut bool) -> Option<R>,
+{
+    let bs = efi_entry.system_table().boot_services();
+    let timer = bs.create_event(EventType::Timer, None)?;
+    bs.set_timer(&timer, EFI_TIMER_DELAY_TIMER_RELATIVE, ms_to_100ns(timeout_ms)?)?;
+    while !bs.check_event(&timer)? {
+        let mut reset_timeout = false;
+        match f(&mut reset_timeout) {
+            Some(v) => {
+                return Ok(Some(v));
+            }
+            _ if reset_timeout => {
+                bs.set_timer(&timer, EFI_TIMER_DELAY_TIMER_RELATIVE, ms_to_100ns(timeout_ms)?)?;
+            }
+            _ => {}
+        }
+    }
+    Ok(None)
+}
+
+/// Waits for a key stroke value from simple text input.
+///
+/// Returns Ok(true) if the expected key stroke is read, Ok(false) if timeout, Errors otherwise.
+pub fn wait_key_stroke(efi_entry: &EfiEntry, expected: char, timeout_ms: u64) -> Result<bool> {
+    let input = efi_entry
+        .system_table()
+        .boot_services()
+        .find_first_and_open::<SimpleTextInputProtocol>()?;
+    with_timeout(efi_entry, timeout_ms, |_| -> Option<Result<bool>> {
+        match (|| match input.read_key_stroke()? {
+            Some(key) => match char::decode_utf16([key.unicode_char]).next().unwrap() {
+                Ok(ch) if ch == expected => Ok(true),
+                _ => Ok(false),
+            },
+            _ => Ok(false),
+        })() {
+            Ok(false) => None, // No key stroke or key stroke is not the expected one.
+            v => Some(v),      // Got the key stroke or error.
+        }
+    })?
+    .unwrap_or(Ok(false))
 }
