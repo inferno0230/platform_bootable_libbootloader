@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "870b95da_2295139d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-11T18:27:47Z",
+      "side": 1,
+      "message": "`AsBlockDevice` can already be used as a trait object, since the write* methods that have generics were separated out into a different `BlockDeviceWrite\u003cB\u003e` trait. If we use `\u0026mut dyn AsBlockDevice` throughout there is no need to make these changes.\n\nI think it\u0027s just a tradeoff. One downside of existing code is that we need to expose two additional traits `BlockDeviceWrite\u003cB\u003e` and `WriteBuffer` in the public API. Though most of the time user shouldn\u0027t need to be concerned with it. Using separate `write/write_mut` can avoid them but at the cost of API duplication. It\u0027s more like a matter of design preference to me and I can\u0027t tell which one is definitely better.",
+      "parentUuid": "87b726b7_0dc44ca1",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "014565b8_ecb058b9",
         "filename": "gbl/libgbl/src/slots/fuchsia.rs",
         "patchSetId": 6
