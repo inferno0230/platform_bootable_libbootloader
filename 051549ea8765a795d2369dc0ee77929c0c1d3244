@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4231e39_973fae72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-11T19:18:01Z",
+      "side": 1,
+      "message": "I think I can remove the dynamic dispatch and reintroduce the templates. Dynamic dispatch solved a problem I was having during development, but \n\nYou are both right: the immutable/mutable method pattern seems to be common, and ultimately the choice here is a design preference. Dynamic dispatch doesn\u0027t ultimately solve any of the problems we\u0027re encountering. Now that the the changes in libstorage have slowed down, I think that it\u0027s better to keep the `write/write_mut` variants but re-add the templates to Cursor and similar. That both feels more idiomatic and keeps the design simple and consistend.",
+      "parentUuid": "87b726b7_0dc44ca1",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "014565b8_ecb058b9",
@@ -61,6 +85,30 @@
       "writtenOn": "2024-03-11T15:56:46Z",
       "side": 1,
       "message": "optional nit: usually we prefer TODO(b/1234) over TODO(username); it allows a reader an easy way to find additional context if they want without needing to ping someone (same below).",
+      "range": {
+        "startLine": 202,
+        "startChar": 29,
+        "endLine": 202,
+        "endChar": 33
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1703802e_60986863",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-11T19:18:01Z",
+      "side": 1,
+      "message": "Filed `b/329116902` to track logging as a feature.",
+      "parentUuid": "014565b8_ecb058b9",
       "range": {
         "startLine": 202,
         "startChar": 29,
@@ -94,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7d0053_a089ec4b",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-11T19:18:01Z",
+      "side": 1,
+      "message": "That\u0027s a good question, I\u0027ll try it.",
+      "parentUuid": "c7b8eb3c_fcddf25c",
+      "range": {
+        "startLine": 233,
+        "startChar": 8,
+        "endLine": 233,
+        "endChar": 26
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d39fd26_79227e8c",
@@ -107,6 +179,30 @@
       "writtenOn": "2024-03-11T15:56:46Z",
       "side": 1,
       "message": "It may be useful to expose these test helpers as a separate library e.g. `libstorage_test` or something if possible, since I imagine several of our other libs will end up wanting this functionality.",
+      "range": {
+        "startLine": 694,
+        "startChar": 8,
+        "endLine": 694,
+        "endChar": 35
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df0c640_9374f81a",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-11T19:18:01Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure what\u0027s happening with the module permissions; in another part of the change it\u0027s possible to use `gbl_storage::test::TestBlockIo` directly libgbl\u0027s unit tests. I\u0027ll file a cleanup bug to make general purpose test libraries.",
+      "parentUuid": "1d39fd26_79227e8c",
       "range": {
         "startLine": 694,
         "startChar": 8,
@@ -140,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2e4ad8_465367c0",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-11T19:18:01Z",
+      "side": 1,
+      "message": "I think that there\u0027s two different scenarios that I was previously combining incorrectly.\n1) A slot block is read from partition, and the primary slot has successfully booted. Marking a boot attempt is a no-op, so the cache status stays clean. Writing back to disk should be a no-op as well because the metadata was not modified.\n2) Reading/deserializing from disk fails, and we create a default valued slot block. On exit, this metadata *should* be written back because it contains new information. This case is already caught however: the boot attempt is marked, which dirties the cache, which causes a real write back. That\u0027s more of a safety by happenstance than safety by design, however. The proper solution is to handle the default deserialization by creating the cache as dirty to begin with.\n\nI\u0027ll add a test that verifies deserialization failure + default construction generates a dirty cache.",
+      "parentUuid": "504edbc0_fb6f957e",
+      "range": {
+        "startLine": 765,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 38
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f879fd8_d940420e",
@@ -153,6 +273,30 @@
       "writtenOn": "2024-03-11T15:56:46Z",
       "side": 1,
       "message": "optional: we may want some additional check that slot B is actually active in this data, or at least that the data changes. It looks like in this test if the `Cursor` operations were buggy and a no-op, the test would still pass.",
+      "range": {
+        "startLine": 803,
+        "startChar": 32,
+        "endLine": 803,
+        "endChar": 54
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418da833_64db0830",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-11T19:18:01Z",
+      "side": 1,
+      "message": "I don\u0027t think that the test will still pass in that case: the raw bytes of the default valued slot block\u0027s abr struct are non-zero, and previous unit tests verify both the default active slot and that setting the active works as expected. I can add some additional checks just to be safe.",
+      "parentUuid": "3f879fd8_d940420e",
       "range": {
         "startLine": 803,
         "startChar": 32,
