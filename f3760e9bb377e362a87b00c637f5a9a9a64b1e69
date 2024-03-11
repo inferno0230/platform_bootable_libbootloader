@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e054e3db_f6e6ebc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-11T23:21:33Z",
+      "side": 1,
+      "message": "It looks like an Android.bp file is necessary for libstorage after all. The presubmit check is using soong to run the libgbl unit tests, and so we need to make the dependency available within soong.\n\nIs there any way we can indicate the dependency is available via Bazel? Maintaining the two build system definitions for artifacts is turning into a real pain.",
+      "revId": "f3760e9bb377e362a87b00c637f5a9a9a64b1e69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
