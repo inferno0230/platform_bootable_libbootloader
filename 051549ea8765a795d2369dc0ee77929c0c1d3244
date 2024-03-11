@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b726b7_0dc44ca1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-11T15:56:46Z",
+      "side": 1,
+      "message": "Is the main advantage that the API is cleaner without generics, or is there something difficult about propagating the template types through these APIs?\n\nSeparate write/write_mut functions seems fairly idiomatic in Rust so it\u0027s fine if that\u0027s the best approach, I just always am slightly annoyed by code and API duplication required with these split functions.",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014565b8_ecb058b9",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-11T15:56:46Z",
+      "side": 1,
+      "message": "optional nit: usually we prefer TODO(b/1234) over TODO(username); it allows a reader an easy way to find additional context if they want without needing to ping someone (same below).",
+      "range": {
+        "startLine": 202,
+        "startChar": 29,
+        "endLine": 202,
+        "endChar": 33
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b8eb3c_fcddf25c",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-11T15:56:46Z",
+      "side": 1,
+      "message": "Is it possible to move this `impl` block into `mod test` below to guarantee this (or alternatively mark it as `#[cfg(test)]`)?\n\nSince the default `partition` name now isn\u0027t valid for use it would be nice to prevent real code from accidentally trying to use this API.",
+      "range": {
+        "startLine": 233,
+        "startChar": 8,
+        "endLine": 233,
+        "endChar": 26
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d39fd26_79227e8c",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-11T15:56:46Z",
+      "side": 1,
+      "message": "It may be useful to expose these test helpers as a separate library e.g. `libstorage_test` or something if possible, since I imagine several of our other libs will end up wanting this functionality.",
+      "range": {
+        "startLine": 694,
+        "startChar": 8,
+        "endLine": 694,
+        "endChar": 35
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504edbc0_fb6f957e",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-11T15:56:46Z",
+      "side": 1,
+      "message": "This seems like it might be a bit confusing, if I\u0027m reading this correctly if you create a default `SlotBlock` and try to write it to disk (e.g. to reset the slot metadata) it will be a no-op? Should the cache start dirty if it wasn\u0027t created by reading from disk?",
+      "range": {
+        "startLine": 765,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 38
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f879fd8_d940420e",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-11T15:56:46Z",
+      "side": 1,
+      "message": "optional: we may want some additional check that slot B is actually active in this data, or at least that the data changes. It looks like in this test if the `Cursor` operations were buggy and a no-op, the test would still pass.",
+      "range": {
+        "startLine": 803,
+        "startChar": 32,
+        "endLine": 803,
+        "endChar": 54
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
