@@ -329,6 +329,30 @@
       },
       "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af75262b_5046d2ac",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-11T19:25:08Z",
+      "side": 1,
+      "message": "Ah gotcha OK I may have been misreading, in that case this is probably sufficient as-is thanks.",
+      "parentUuid": "418da833_64db0830",
+      "range": {
+        "startLine": 803,
+        "startChar": 32,
+        "endLine": 803,
+        "endChar": 54
+      },
+      "revId": "051549ea8765a795d2369dc0ee77929c0c1d3244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
