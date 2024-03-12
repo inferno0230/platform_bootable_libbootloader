@@ -16,6 +16,47 @@
       "message": "It looks like an Android.bp file is necessary for libstorage after all. The presubmit check is using soong to run the libgbl unit tests, and so we need to make the dependency available within soong.\n\nIs there any way we can indicate the dependency is available via Bazel? Maintaining the two build system definitions for artifacts is turning into a real pain.",
       "revId": "f3760e9bb377e362a87b00c637f5a9a9a64b1e69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20021238_8f940edc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-12T17:16:00Z",
+      "side": 1,
+      "message": "I think maybe we should start considering migrating to bazel. Let\u0027s discuss about this.",
+      "parentUuid": "e054e3db_f6e6ebc9",
+      "revId": "f3760e9bb377e362a87b00c637f5a9a9a64b1e69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64631b6_87a68072",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-12T17:16:00Z",
+      "side": 1,
+      "message": "I probably have missed the point. Why couldn\u0027t we use `\u0026mut dyn AsBlockDevice`?",
+      "range": {
+        "startLine": 254,
+        "startChar": 7,
+        "endLine": 254,
+        "endChar": 24
+      },
+      "revId": "f3760e9bb377e362a87b00c637f5a9a9a64b1e69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
