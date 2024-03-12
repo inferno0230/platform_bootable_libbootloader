@@ -57,6 +57,30 @@
       },
       "revId": "f3760e9bb377e362a87b00c637f5a9a9a64b1e69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c65b94_b81e7aa3",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-12T19:22:17Z",
+      "side": 1,
+      "message": "David asked whether the interface was cleaner with `\u0026mut dyn` as opposed to generics. After some more reading, it seems that generics are the more idiomatic pattern. It\u0027s also a better match for the existing code in gbl.\n\nThe big problem I\u0027ve been working on and need to do some further experimentation with is block device ownership. Contrary to my initial thoughts, I think it\u0027s reasonable for the slot cursor to own the block device and pass references via calls. I\u0027m going to do a followup review to this one that changes the ownership model a little. It\u0027s going to be a little noisy, but I think the result will be easier to use.",
+      "parentUuid": "f64631b6_87a68072",
+      "range": {
+        "startLine": 254,
+        "startChar": 7,
+        "endLine": 254,
+        "endChar": 24
+      },
+      "revId": "f3760e9bb377e362a87b00c637f5a9a9a64b1e69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
