@@ -486,15 +486,17 @@ impl<'a> Protocol<'a, SimpleNetworkProtocol> {
     ///
     /// # Safety
     ///
-    /// Caller must ensure that `buf` remains valid until either 1) the buffer address re-appears
-    /// in `recycled_buffer` from `Self::get_status()`, or 2) Self::Shutdown() is called and
-    /// returns either Ok(()) or EFI_STATUS_NOT_STARTED. Otherwise, the driver may still have
-    /// modifiable access to the buffer and causes undefined behavior if the buffer goes out of
-    /// scope earlier.
+    /// * `buf` needs to be a valid buffer for at least `buf_len` length.
+    /// * There should not be any existing references to memory pointed by `buf`.
+    /// * Because `buf` is internally retained by the network. `buf` should remain valid and not
+    ///   dereferenced until either 1) the buffer address re-appears in `recycled_buffer` from
+    ///   `Self::get_status()` or 2) Self::Shutdown() is called and returns either Ok(()) or
+    ///   EFI_STATUS_NOT_STARTED.
     pub unsafe fn transmit(
         &self,
         header_size: usize,
-        buf: &mut [u8],
+        buf_len: usize,
+        buf: *mut u8,
         mut src: EfiMacAddress,
         mut dest: EfiMacAddress,
         mut protocol: u16,
@@ -507,8 +509,8 @@ impl<'a> Protocol<'a, SimpleNetworkProtocol> {
                 self.interface()?.transmit,
                 self.interface,
                 header_size,
-                buf.len(),
-                buf.as_mut_ptr() as *mut _,
+                buf_len,
+                buf as *mut _,
                 &mut src,
                 &mut dest,
                 &mut protocol
