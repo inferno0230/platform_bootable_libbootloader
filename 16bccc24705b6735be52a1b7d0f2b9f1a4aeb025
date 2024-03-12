@@ -24,6 +24,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6024bcaf_b17c9519",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-12T18:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "500dced8_d5f4e2ff",
+      "range": {
+        "startLine": 196,
+        "startChar": 46,
+        "endLine": 196,
+        "endChar": 56
+      },
+      "revId": "16bccc24705b6735be52a1b7d0f2b9f1a4aeb025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784cfeb7_cb2640e0",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-12T18:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "500dced8_d5f4e2ff",
+      "range": {
+        "startLine": 196,
+        "startChar": 46,
+        "endLine": 196,
+        "endChar": 56
+      },
+      "revId": "16bccc24705b6735be52a1b7d0f2b9f1a4aeb025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "622959bd_f523f9c4",
@@ -47,6 +95,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7eeb04_bf3b4752",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-12T18:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "622959bd_f523f9c4",
+      "range": {
+        "startLine": 197,
+        "startChar": 63,
+        "endLine": 197,
+        "endChar": 65
+      },
+      "revId": "16bccc24705b6735be52a1b7d0f2b9f1a4aeb025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed9ffd2_029eae61",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-12T18:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "622959bd_f523f9c4",
+      "range": {
+        "startLine": 197,
+        "startChar": 63,
+        "endLine": 197,
+        "endChar": 65
+      },
+      "revId": "16bccc24705b6735be52a1b7d0f2b9f1a4aeb025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e61da733_ca2e528e",
@@ -60,6 +156,30 @@
       "writtenOn": "2024-03-11T23:37:28Z",
       "side": 1,
       "message": "Would this be a slightly more fool-proof API?\n\n```\nF: FnMut() -\u003e Result\u003cR, bool\u003e\n```\n\nThis way:\n\n1. it\u0027s obvious we don\u0027t have to worry about the `bool` param on success\n2. we are forced to explicitly handle the `bool` param on failure",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 36
+      },
+      "revId": "16bccc24705b6735be52a1b7d0f2b9f1a4aeb025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e160f40_0540f9c2",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-12T18:46:49Z",
+      "side": 1,
+      "message": "Done. Good idea.",
+      "parentUuid": "e61da733_ca2e528e",
       "range": {
         "startLine": 201,
         "startChar": 4,
