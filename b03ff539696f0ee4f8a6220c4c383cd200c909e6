@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03cba967_b2418a7f",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-12T23:48:49Z",
+      "side": 1,
+      "message": "optional: I just recently found out Rust can use `_` to delineate numbers e.g. `50_000` here, for anything more than 4 digits I think it\u0027s quite helpful for readability.\n\nSide note, 50 seconds is kind of oddly specific. If you did some rough calculations to come up with this number it would be useful to comment them here, otherwise maybe stick to a \"rounder\" number like 30 or 60 seconds so it doesn\u0027t seem like there\u0027s something special about this value.",
+      "range": {
+        "startLine": 27,
+        "startChar": 32,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "579e40f5_16727289",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-12T23:48:49Z",
+      "side": 1,
+      "message": "Seems like timeout is a common enough error condition that it would be worth adding as a `TransportError` variant.",
+      "range": {
+        "startLine": 39,
+        "startChar": 66,
+        "endLine": 39,
+        "endChar": 76
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4091c546_fbb3ff26",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-12T23:48:49Z",
+      "side": 1,
+      "message": "optional: this is a pretty massive closure, I would extract this into a separate helper function if possible.",
+      "range": {
+        "startLine": 78,
+        "startChar": 38,
+        "endLine": 78,
+        "endChar": 62
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee3ca6e_9c2b969b",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-12T23:48:49Z",
+      "side": 1,
+      "message": "optional nit: when printing a list of items line-by-line like this I find it visually helpful to indent the items to make it clear where the list begins and ends:\n\n```\nIP addresses:\n  1.2.3.4\n  10.20.30.40\nConnection from 127.0.0.1\n```",
+      "range": {
+        "startLine": 82,
+        "startChar": 36,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0651c9_c1cbf1fe",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-12T23:48:49Z",
+      "side": 1,
+      "message": "This is a bit awkward that we have to manually track `transport_error` - why can\u0027t we just use the `run_tcp_session()` return value? It seems to indicate that the `run_tcp_session()` API is insufficient and might need some adjustment.",
+      "range": {
+        "startLine": 104,
+        "startChar": 20,
+        "endLine": 104,
+        "endChar": 96
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a81b35b_cddd7486",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-12T23:48:49Z",
+      "side": 1,
+      "message": "It might also be helpful to comment on the source of this - e.g. is this part of the UEFI protocol spec, or have we just experienced historically that drivers run into problems if we don\u0027t close the connection every so often?\n\nIf it\u0027s to account for driver bugs, we might want to eventually gate this behind something like an EFI commandline option, but it\u0027s fine to leave it unconditional for now (I imagine we\u0027ll unfortunately have to build a decent set of these quirks eventually)",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 69
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dda3402_99f1c718",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-12T23:48:49Z",
+      "side": 1,
+      "message": "Huh for some reason I had thought that UEFI provided some sort of simple uptime API, but I\u0027m not finding anything, how odd.\n\nWe may want to extract this functionality to a helper library or module as I can imagine we\u0027ll want a simple timer in other places as well, but leaving it here for now seems fine.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf12792_23c5579c",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-12T23:48:49Z",
+      "side": 1,
+      "message": "optional: when you only have one match arm, IMO usually `if let` is a bit cleaner:\n\n```\nif let Err(e) \u003d self.protocol.shutdown() {\n  if e.err() !\u003d ErrorTypes::EfiStatusError(EFI_STATUS_NOT_STARTED) {\n    ...\n  }\n}\n```",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 38
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22471229_b98adcf5",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-12T23:48:49Z",
+      "side": 1,
+      "message": "This feels like maybe we should just log a warning to the console instead, if there\u0027s a bug in the TCP teardown logic we don\u0027t necessarily want to force-kill the entire bootloader.\n\nEdit: I see now, we might still have packets in the TX queue if shutdown fails. Let\u0027s add that as a comment here indicating that we need to panic since otherwise we may violate memory safety, otherwise I could easily see someone changing this later without realizing the significance.\n\nOr maybe even better, should we just [`leak()`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.leak) the Vec and then we can warn and continue?",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 58
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6913f006_bc867e6b",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-12T23:48:49Z",
+      "side": 1,
+      "message": "optional: [`as_ptr_range()`](https://doc.rust-lang.org/std/primitive.slice.html#method.as_ptr_range) seems like a good candidate here, maybe something like:\n\n```\nself.tx_frames.as_ptr_range().contains(\u0026(ptr as *const _));\n```\n\n?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 74
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d3ffa59_006b5124",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-12T23:48:49Z",
+      "side": 1,
+      "message": "I think we\u0027re glossing over this too much, we are intentionally breaking rust mutable aliasing rules here which is a bit scary.\n\nIt may be that this is just what we have to do since the EFI simplenetwork API is terribly-designed and not guaranteed to ever give us our buffer back even when it\u0027s done with it, but we should be very explicit about the risk we\u0027re accepting here (or maybe in the SAFETY comment below since that\u0027s where we could potentially be giving EFI two mutable pointers to the same memory).\n\nAlso, it seems too easy to just cycle through these buffers quickly if `consume()` is called a lot while there\u0027s network congestion or something preventing TX - sometimes won\u0027t the packet just not be ready yet? e.g. what if `extra_tx_frames` is `0` so we only have one TX packet - won\u0027t this just immediately clobber that one packet preventing the network stack from making any progress? Or does smoltcp internally have some concept of making sure it doesn\u0027t over-subscribe our TX buffers?",
+      "range": {
+        "startLine": 163,
+        "startChar": 31,
+        "endLine": 164,
+        "endChar": 64
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "459991e4_0cbfdaa6",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-12T23:48:49Z",
+      "side": 1,
+      "message": "optional: it may be slightly more readable to combine this into a single `filter_map()` call. Or maybe not, I haven\u0027t tried it, so whatever seems better to you is fine.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 52
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbee30f6_f223e58c",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-12T23:48:49Z",
+      "side": 1,
+      "message": "In the current implementation we don\u0027t really have any way to know if it\u0027s not enough. Can we maybe keep some stats and/or log to console when we think a TX buffer is lost and we have to force-recycle it, so that we have some way to know if we\u0027re running into problems?",
+      "range": {
+        "startLine": 386,
+        "startChar": 53,
+        "endLine": 386,
+        "endChar": 81
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
