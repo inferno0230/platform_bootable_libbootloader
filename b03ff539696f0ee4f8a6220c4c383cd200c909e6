@@ -233,6 +233,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cae2503_5aeffb85",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-03-13T14:53:41Z",
+      "side": 1,
+      "message": "What lifetime is `send_buffer` inferred to have here, and how do you know that `ptr` is valid and unaliased for that long?",
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d3ffa59_006b5124",
         "filename": "gbl/efi/src/net.rs",
         "patchSetId": 3
@@ -250,6 +267,23 @@
         "endLine": 164,
         "endChar": 64
       },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6f1c6d_878e8228",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-03-13T14:53:41Z",
+      "side": 1,
+      "message": "Does `transmit` ever retain the buffer after it returns?",
       "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
