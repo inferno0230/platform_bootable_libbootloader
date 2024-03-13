@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e58b88e_4e72cd67",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "Done. It\u0027s a typo. Should be 5 seconds.",
+      "parentUuid": "03cba967_b2418a7f",
+      "range": {
+        "startLine": 27,
+        "startChar": 32,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "579e40f5_16727289",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-12T23:48:49Z",
       "side": 1,
       "message": "Seems like timeout is a common enough error condition that it would be worth adding as a `TransportError` variant.",
+      "range": {
+        "startLine": 39,
+        "startChar": 66,
+        "endLine": 39,
+        "endChar": 76
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc4fdf4_71eb3927",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "There might be some other errors such as disconnection. The error returned here is simply for abortion. Detailed error is maintained separately. Other issues are discussed in the other comment.",
+      "parentUuid": "579e40f5_16727289",
       "range": {
         "startLine": 39,
         "startChar": 66,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b60658c_f698eb91",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4091c546_fbb3ff26",
+      "range": {
+        "startLine": 78,
+        "startChar": 38,
+        "endLine": 78,
+        "endChar": 62
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ee3ca6e_9c2b969b",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-03-12T23:48:49Z",
       "side": 1,
       "message": "optional nit: when printing a list of items line-by-line like this I find it visually helpful to indent the items to make it clear where the list begins and ends:\n\n```\nIP addresses:\n  1.2.3.4\n  10.20.30.40\nConnection from 127.0.0.1\n```",
+      "range": {
+        "startLine": 82,
+        "startChar": 36,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f574bb06_50f60fb0",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ee3ca6e_9c2b969b",
       "range": {
         "startLine": 82,
         "startChar": 36,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c7ae818_69e21550",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "`TransportError::Others(\u0026\u0027static str)` only accepts static str. But `GblEfiError` has several sub error types that don\u0027t support conversion to static str, some of them are from external crates. We might choose to stash a fixed size buffer to construct a string. But it\u0027s awkward because there\u0027ll be a lot of buffer copy on stack and since we don\u0027t control all code, whatever size we picked is not future-proof and callers need to maintain conversion rules between multiple error types back and forth to use and integrate the APIs.\n\nThis is a general problem when a library heavily depends on user backends that can errors in many ways, but still chooses to define its own error type and forces users to use it to describe their own backend code. There\u0027ll certainly be an issue of insufficient coverage.\n\nThis is a reason that `Transport` was originally designed with a generic error:\n```\npub trait Transport\u003cE\u003e {\n  fn receive_packet(\u0026mut self, out: \u0026mut [u8]) -\u003e Result\u003cusize, E\u003e;\n}\n\nimpl Fastboot{\npub fn run\u003cE\u003e(\n        \u0026mut self,\n        transport: \u0026mut impl Transport,\n        fb_impl: \u0026mut impl FastbootImplementation,\n    ) -\u003e Result\u003c(), E\u003e \n}\n```\nIt is particularly useful for this situation, as it allows caller to propagate their own error transparently from backend up to API.\n\nA compromise is the current solution, where if callers don\u0027t like the library error types, they simply pick one for the purpose of abort but separately maintains their actual error for maximum expressiveness. This also avoids error type conversion.\n\nI think #1 is ultimately the most convenient for caller, but not straightforward to understand the rationale. #2 is slightly more work for the caller but easier to understand and still better than maintaining additional conversion between error types.",
+      "parentUuid": "0b0651c9_c1cbf1fe",
+      "range": {
+        "startLine": 104,
+        "startChar": 20,
+        "endLine": 104,
+        "endChar": 96
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a81b35b_cddd7486",
         "filename": "gbl/efi/src/fastboot.rs",
         "patchSetId": 3
@@ -129,6 +249,30 @@
       "writtenOn": "2024-03-12T23:48:49Z",
       "side": 1,
       "message": "It might also be helpful to comment on the source of this - e.g. is this part of the UEFI protocol spec, or have we just experienced historically that drivers run into problems if we don\u0027t close the connection every so often?\n\nIf it\u0027s to account for driver bugs, we might want to eventually gate this behind something like an EFI commandline option, but it\u0027s fine to leave it unconditional for now (I imagine we\u0027ll unfortunately have to build a decent set of these quirks eventually)",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 69
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371aa5e2_201800e7",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "Done. Added additional explanation. TCP handshake is 3 steps: Syn(client) -\u003e Syn|Ack(host) -\u003e Ack(client). It\u0027s possible that the client sends a Syn but never sends the final ack, leaving the host waiting for the final Ack that\u0027ll never come. I heard this is the technique used by some early malwares to perform fast TCP port scanning.",
+      "parentUuid": "4a81b35b_cddd7486",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -185,6 +329,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a156f61e_5e6e3e5e",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccf12792_23c5579c",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 38
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22471229_b98adcf5",
@@ -198,6 +366,30 @@
       "writtenOn": "2024-03-12T23:48:49Z",
       "side": 1,
       "message": "This feels like maybe we should just log a warning to the console instead, if there\u0027s a bug in the TCP teardown logic we don\u0027t necessarily want to force-kill the entire bootloader.\n\nEdit: I see now, we might still have packets in the TX queue if shutdown fails. Let\u0027s add that as a comment here indicating that we need to panic since otherwise we may violate memory safety, otherwise I could easily see someone changing this later without realizing the significance.\n\nOr maybe even better, should we just [`leak()`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.leak) the Vec and then we can warn and continue?",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 58
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd2b92e_c76994a1",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "I think we still need to panic. After handing off to kernel, all memories are under ownership of the kernel, it can still be dangerous that the network can modify them.",
+      "parentUuid": "22471229_b98adcf5",
       "range": {
         "startLine": 109,
         "startChar": 16,
@@ -231,6 +423,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae4eb93_e202f640",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6913f006_bc867e6b",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 74
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cae2503_5aeffb85",
@@ -244,6 +460,24 @@
       "writtenOn": "2024-03-13T14:53:41Z",
       "side": 1,
       "message": "What lifetime is `send_buffer` inferred to have here, and how do you know that `ptr` is valid and unaliased for that long?",
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ce8772_a266d80e",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "According to UEFI spec, the buffer returned by `get_status()` is no longer used by the network.\n\nThe buffer is only passed to `transmit()`, which can at most retain it until the network get shut down in `EfiNetworkDevice::drop()`. Thus the reference will not outlive the actual buffer in `EfiNetworkDevice::tx_frames`.\n\nI added these in the safety comments.",
+      "parentUuid": "0cae2503_5aeffb85",
       "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -273,6 +507,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52a50d59_6502933f",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "This part is reworked and stricter. The buffer passed to transmit() now either comes from `get_status()`, or as a new one from `self.tx_frames` that has never been used since the last call to `reset_simple_network()`, which internally performs shutdown and restart.\n\nIf no buffer can be obtained for a certain timeout, `reset_simple_network()` is called.\n\nThe previously clobbering issue will ultimately be recovered by TCP mechanism of re-transmission with exponential back off. Specifically, clobbered frame will get re-transmited with longer and longer wait timeout and eventually it should be sent without clobber.",
+      "parentUuid": "2d3ffa59_006b5124",
+      "range": {
+        "startLine": 163,
+        "startChar": 31,
+        "endLine": 164,
+        "endChar": 64
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f6f1c6d_878e8228",
         "filename": "gbl/efi/src/net.rs",
         "patchSetId": 3
@@ -284,6 +542,24 @@
       "writtenOn": "2024-03-13T14:53:41Z",
       "side": 1,
       "message": "Does `transmit` ever retain the buffer after it returns?",
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3cbdc79_aa2d731c",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "Yes, by UEFI spec `transmit()` requires that the buffer passed not be modified until it gets returned in `get_status()`. But if `shutdown()` is called, all pending buffers are considered released.\n\nThis parts of code is revised to be stricter. The buffer passed to transmit() now either comes from `get_status()`, or as a new one from `self.tx_frames` that has never been used since the last call to `reset_simple_network()`, which internally performs shutdown and restart.\n\nIf no buffer can be obtained for a certain timeout, `reset_simple_network()` is called.",
+      "parentUuid": "9f6f1c6d_878e8228",
       "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -311,6 +587,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1091adf0_14f27a9e",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "459991e4_0cbfdaa6",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 52
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbee30f6_f223e58c",
@@ -324,6 +624,30 @@
       "writtenOn": "2024-03-12T23:48:49Z",
       "side": 1,
       "message": "In the current implementation we don\u0027t really have any way to know if it\u0027s not enough. Can we maybe keep some stats and/or log to console when we think a TX buffer is lost and we have to force-recycle it, so that we have some way to know if we\u0027re running into problems?",
+      "range": {
+        "startLine": 386,
+        "startChar": 53,
+        "endLine": 386,
+        "endChar": 81
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21632b6_d3892afd",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-13T22:12:39Z",
+      "side": 1,
+      "message": "This should be less of a problem as we don\u0027t intentionally clobber now. This will mainly affect performance. If necessary, we can make it configuration via FDT etc.",
+      "parentUuid": "bbee30f6_f223e58c",
       "range": {
         "startLine": 386,
         "startChar": 53,
