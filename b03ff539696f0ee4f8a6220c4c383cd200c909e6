@@ -530,6 +530,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1496351d_335e12ab",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-03-14T12:13:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "00ce8772_a266d80e",
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d3ffa59_006b5124",
@@ -632,6 +650,24 @@
       "side": 1,
       "message": "Yes, by UEFI spec `transmit()` requires that the buffer passed not be modified until it gets returned in `get_status()`. But if `shutdown()` is called, all pending buffers are considered released.\n\nThis parts of code is revised to be stricter. The buffer passed to transmit() now either comes from `get_status()`, or as a new one from `self.tx_frames` that has never been used since the last call to `reset_simple_network()`, which internally performs shutdown and restart.\n\nIf no buffer can be obtained for a certain timeout, `reset_simple_network()` is called.",
       "parentUuid": "9f6f1c6d_878e8228",
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f221143_11f35e00",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-03-14T12:13:53Z",
+      "side": 1,
+      "message": "Thanks for expanding the safety comment. I think this is still not quite correct, assuming that the network continues to use the buffer after `transmit` returns, because the lifetime of `\u0026mut send_buffer[..len]` is only the length of the call. `self.tx_frames` continues to hold a reference to it so you are violating Rust\u0027s aliasing rules. Some other safe code could use the reference from `self.tx_frames` to modify it concurrently. If a reference exists the Rust memory model allows the compiler to dereference it at any point, e.g. for some optimisation.\n\nTo avoid this, you could either:\n1. Change the type of `tx_frames` to something like `Vec\u003cOption\u003cBox\u003c[u8; ETHERNET_FRAME_SIZE]\u003e\u003e\u003e`. Take the frame buffers out of the vector when you give them to the network, and put them back when they are recycled.\n2. Change the type of `tx_frames` to something like `Vec\u003c*mut [u8; ETHERNET_FRAME_SIZE]\u003e` so the maybe-used buffers are behind a pointer, and safe code can\u0027t access them.",
+      "parentUuid": "d3cbdc79_aa2d731c",
       "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
