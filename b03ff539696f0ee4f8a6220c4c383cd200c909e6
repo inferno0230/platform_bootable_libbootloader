@@ -236,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8451e4_94d18696",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-14T00:10:36Z",
+      "side": 1,
+      "message": "Gotcha thanks. This seems good for now then and we can re-visit #1 later if we think it would be better.",
+      "parentUuid": "9c7ae818_69e21550",
+      "range": {
+        "startLine": 104,
+        "startChar": 20,
+        "endLine": 104,
+        "endChar": 96
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a81b35b_cddd7486",
@@ -400,6 +424,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a9a4ca_fec437ec",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-14T00:10:36Z",
+      "side": 1,
+      "message": "SimpleNetworkProtocol is only a boot service, not a runtime service, so it will never continue past `ExitBootServices()` right? I think any memory we give it will always be released by the time we get to the kernel.\n\nBut panicking is safer if there\u0027s any doubt so it\u0027s fine to leave as-is.",
+      "parentUuid": "1cd2b92e_c76994a1",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 58
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6913f006_bc867e6b",
@@ -519,6 +567,30 @@
       "side": 1,
       "message": "This part is reworked and stricter. The buffer passed to transmit() now either comes from `get_status()`, or as a new one from `self.tx_frames` that has never been used since the last call to `reset_simple_network()`, which internally performs shutdown and restart.\n\nIf no buffer can be obtained for a certain timeout, `reset_simple_network()` is called.\n\nThe previously clobbering issue will ultimately be recovered by TCP mechanism of re-transmission with exponential back off. Specifically, clobbered frame will get re-transmited with longer and longer wait timeout and eventually it should be sent without clobber.",
       "parentUuid": "2d3ffa59_006b5124",
+      "range": {
+        "startLine": 163,
+        "startChar": 31,
+        "endLine": 164,
+        "endChar": 64
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b735ec83_8ec28c2e",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-14T00:10:36Z",
+      "side": 1,
+      "message": "Yeah this seems much safer thanks.\n\nI think we could still potentially get into trouble here if smoltcp tries to send too many packets back-to-back. For instance, if we allocate 7 extra TX buffers but the configured TCP window size is 8, I would assume that smoltcp would attempt to TX 8 packets right away without waiting for any ACKs. If the network card can\u0027t get the packets out on the wire fast enough, we will clobber ourselves and end up in an infinite loop of resetting the network then immediately running out of TX packets.\n\nBut maybe that\u0027s a corner case we don\u0027t need to worry about quite yet, and it\u0027s still obeying Rust safety rules which is great. I would still recommend we log something when we do run out of packets though, so that if someone does start seeing weird network issues due to this it will be easier to track down the cause.",
+      "parentUuid": "52a50d59_6502933f",
       "range": {
         "startLine": 163,
         "startChar": 31,
