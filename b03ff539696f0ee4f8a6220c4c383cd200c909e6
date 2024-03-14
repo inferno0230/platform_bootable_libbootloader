@@ -619,6 +619,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f4247a_87502f7a",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-14T19:32:46Z",
+      "side": 1,
+      "message": "Yeah current time out is 5 seconds. if the network card can\u0027t get any packet sent out within that time, there is nothing we can do. I added a log in this situation.",
+      "parentUuid": "b735ec83_8ec28c2e",
+      "range": {
+        "startLine": 163,
+        "startChar": 31,
+        "endLine": 164,
+        "endChar": 64
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f6f1c6d_878e8228",
@@ -668,6 +692,24 @@
       "side": 1,
       "message": "Thanks for expanding the safety comment. I think this is still not quite correct, assuming that the network continues to use the buffer after `transmit` returns, because the lifetime of `\u0026mut send_buffer[..len]` is only the length of the call. `self.tx_frames` continues to hold a reference to it so you are violating Rust\u0027s aliasing rules. Some other safe code could use the reference from `self.tx_frames` to modify it concurrently. If a reference exists the Rust memory model allows the compiler to dereference it at any point, e.g. for some optimisation.\n\nTo avoid this, you could either:\n1. Change the type of `tx_frames` to something like `Vec\u003cOption\u003cBox\u003c[u8; ETHERNET_FRAME_SIZE]\u003e\u003e\u003e`. Take the frame buffers out of the vector when you give them to the network, and put them back when they are recycled.\n2. Change the type of `tx_frames` to something like `Vec\u003c*mut [u8; ETHERNET_FRAME_SIZE]\u003e` so the maybe-used buffers are behind a pointer, and safe code can\u0027t access them.",
       "parentUuid": "d3cbdc79_aa2d731c",
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d2955e_f184c97f",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-14T19:32:46Z",
+      "side": 1,
+      "message": "I see. Makes sense. I went with #2 and updated the SAFETY comment. Each pointer in  `Vec\u003c*mut [u8; ETHERNET_FRAME_SIZE]\u003e` is created with `Box::into_raw(Box::new())`, and deallocated with `let _ \u003d Box::from_raw()`",
+      "parentUuid": "1f221143_11f35e00",
       "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
