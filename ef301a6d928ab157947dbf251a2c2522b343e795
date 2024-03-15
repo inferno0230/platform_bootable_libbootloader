@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5caedd6_a2c0e902",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-15T18:40:30Z",
+      "side": 1,
+      "message": "optional nit: when linking to a specific line I usually like to provide the exact commit as well, since line numbers are likely to change in the future. e.g. https://cs.android.com/android/platform/superproject/main/+/main:bootable/recovery/bootloader_message/include/bootloader_message/bootloader_message.h;l\u003d67;drc\u003d5a4a41ee2e4b04964c95c517d315ff3c1bef5de8\n\nLinking to an entire file is usually safe enough without an exact commit, it\u0027s always possible the file names change but that\u0027s usually easier to trace using git history than exact line numbers.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 158
+      },
+      "revId": "ef301a6d928ab157947dbf251a2c2522b343e795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
