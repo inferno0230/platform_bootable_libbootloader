@@ -42,6 +42,7 @@ rust_binary(
     deps = [
         "@avb",
         "@avb//:avb_crypto_ops_sha_impl_staticlib",
+        "@gbl//libbcb",
         "@gbl//libboot",
         "@gbl//libbootconfig",
         "@gbl//libbootimg",

@@ -13,6 +13,7 @@
 // limitations under the License.
 
 use avb::{IoError, SlotVerifyError};
+use bcb::BcbError;
 use boot::BootError;
 use bootconfig::BootConfigError;
 use bootimg::ImageError;
@@ -117,6 +118,7 @@ composite_enum! {
         SlotVerifyError(SlotVerifyError<'static>),
         StorageError(StorageError),
         ZbiError(ZbiError),
+        BcbError(BcbError),
     }
 }
 
