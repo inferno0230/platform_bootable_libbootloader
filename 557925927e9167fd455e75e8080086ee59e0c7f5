@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8a108d_7f35e339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-15T02:55:03Z",
+      "side": 1,
+      "message": "@dovs@google.com who is looking into A/B metadata. The bootmode handling can be relevant.",
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb71f24_af088655",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-15T02:55:03Z",
+      "side": 1,
+      "message": "We have a `efi_println` now. It internally uses \"\\r\\n\" and thus ensures that the output linebreak is proper.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 13
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c1dd6d_5db85d13",
+        "filename": "gbl/efi/src/error.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-15T02:55:03Z",
+      "side": 1,
+      "message": "nit: let\u0027s keep alphabetical order.",
+      "range": {
+        "startLine": 121,
+        "startChar": 16,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c2c39e_194ec1f8",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-15T02:55:03Z",
+      "side": 1,
+      "message": "Let\u0027s add a link to the source of truth and document. I think it is from https://android.googlesource.com/platform/bootable/recovery/+/main/bootloader_message/include/bootloader_message/bootloader_message.h?",
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2f1b45_619242a6",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-15T02:55:03Z",
+      "side": 1,
+      "message": "Add a brief document for public types and methods. i.e.\n\n```\n/// Error type for this library\n#[derive(Debug)]\npub enum BcbError {\n```",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed95b3f_c39624ae",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-15T02:55:03Z",
+      "side": 1,
+      "message": "Optional: We can also consider using `bindgen` to automatically generate rust bindings from C header. Here\u0027s an example that generates bindings for bootimg.h https://android.googlesource.com/platform/bootable/libbootloader/+/refs/heads/main/gbl/libbootimg/BUILD#49. This way we can pick up any upstream changes. But we can do this in a separate branch since the bootable/recovery repo is not added to manifest yet.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892ca65a_08fe16ef",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-15T02:55:03Z",
+      "side": 1,
+      "message": "Add a brief document\n```\n/// Parses BootloaderMessage from buffer.\npub fn from_bytes_ref(buffer: \u0026[u8]) -\u003e Result\u003c\u0026BootloaderMessage\u003e {\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 72
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f76be0bb_37ec9aac",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-15T02:55:03Z",
+      "side": 1,
+      "message": "Add doc.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 56
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfbfe58d_3a2adb2e",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-15T02:55:03Z",
+      "side": 1,
+      "message": "can also be `.ok_or(BcbError::InvalidInput(\"Cannot read BCB command\"))?`",
+      "range": {
+        "startLine": 70,
+        "startChar": 13,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ea4e3b_38778ac2",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-15T02:55:03Z",
+      "side": 1,
+      "message": "`core::ffi::CStr::from_bytes_until_null` is suitable for this. https://doc.rust-lang.org/std/ffi/struct.CStr.html#method.from_bytes_until_nul",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 79
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
