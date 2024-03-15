@@ -19,6 +19,7 @@ use bootimg::ImageError;
 use efi::EfiError;
 use fdt::FdtError;
 use gbl_storage::StorageError;
+use misc::BcbError;
 use zbi::ZbiError;
 
 /// Error types for EFI application.
@@ -108,6 +109,7 @@ composite_enum! {
     #[derive(Debug)]
     pub enum GblEfiError {
         AvbIoError(IoError),
+        BcbError(BcbError),
         BootConfigError(BootConfigError),
         BootError(BootError),
         EfiAppError(EfiAppError),
