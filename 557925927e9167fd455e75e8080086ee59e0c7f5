@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe90ede_d72be649",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-03-15T16:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eb71f24_af088655",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 13
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5c1dd6d_5db85d13",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-15T02:55:03Z",
       "side": 1,
       "message": "nit: let\u0027s keep alphabetical order.",
+      "range": {
+        "startLine": 121,
+        "startChar": 16,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ce3251_220e6cef",
+        "filename": "gbl/efi/src/error.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-03-15T16:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5c1dd6d_5db85d13",
       "range": {
         "startLine": 121,
         "startChar": 16,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1b68d0_32bf6541",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-03-15T16:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96c2c39e_194ec1f8",
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa2f1b45_619242a6",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-03-15T02:55:03Z",
       "side": 1,
       "message": "Add a brief document for public types and methods. i.e.\n\n```\n/// Error type for this library\n#[derive(Debug)]\npub enum BcbError {\n```",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "594917e0_0e7ea327",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-03-15T16:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa2f1b45_619242a6",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0099a3_e96d7e64",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-03-15T16:22:53Z",
+      "side": 1,
+      "message": "I think it\u0027s a good idea. Added TODO and will take care of that. Also, renamed it to libmisc since we can cover other misc structures here as well. Thank you",
+      "parentUuid": "3ed95b3f_c39624ae",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "892ca65a_08fe16ef",
@@ -150,6 +264,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b109f607_6e7a85af",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-03-15T16:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "892ca65a_08fe16ef",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 72
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f76be0bb_37ec9aac",
@@ -163,6 +301,30 @@
       "writtenOn": "2024-03-15T02:55:03Z",
       "side": 1,
       "message": "Add doc.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 56
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b9b789_4ac7cce5",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-03-15T16:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f76be0bb_37ec9aac",
       "range": {
         "startLine": 65,
         "startChar": 0,
@@ -214,6 +376,54 @@
         "startChar": 8,
         "endLine": 70,
         "endChar": 79
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a635e7_09fdac76",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-03-15T16:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7ea4e3b_38778ac2",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 79
+      },
+      "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ab34e5_8a87e3a2",
+        "filename": "gbl/libbcb/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-03-15T16:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfbfe58d_3a2adb2e",
+      "range": {
+        "startLine": 70,
+        "startChar": 13,
+        "endLine": 70,
+        "endChar": 23
       },
       "revId": "557925927e9167fd455e75e8080086ee59e0c7f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
