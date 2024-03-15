@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4127475_cfb126b1",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-15T18:39:42Z",
+      "side": 1,
+      "message": "I think rust requires that all submodules be declared a the root source in order to be use them. Thus even though it\u0027s just used inside fastboot.rs, but I\u0027m still required to import it here.",
+      "parentUuid": "fdd87d15_a6c29232",
+      "revId": "37f4f087515aab5a999dac16f1a065fe4f675844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa4c327d_ad0fea87",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-15T14:40:02Z",
       "side": 1,
       "message": "Optional: These two parameters could instead be a `*mut [u8]`.",
+      "revId": "37f4f087515aab5a999dac16f1a065fe4f675844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce0e1813_88341e64",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-15T18:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa4c327d_ad0fea87",
       "revId": "37f4f087515aab5a999dac16f1a065fe4f675844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
