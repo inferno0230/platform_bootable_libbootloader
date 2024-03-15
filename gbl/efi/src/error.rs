@@ -21,6 +21,7 @@ use fastboot::TransportError;
 use fdt::FdtError;
 use gbl_storage::StorageError;
 use smoltcp::socket::tcp::{ListenError, RecvError, SendError};
+use misc::BcbError;
 use zbi::ZbiError;
 
 /// Error types for EFI application.
@@ -112,6 +113,7 @@ composite_enum! {
     #[derive(Debug)]
     pub enum GblEfiError {
         AvbIoError(IoError),
+        BcbError(BcbError),
         BootConfigError(BootConfigError),
         BootError(BootError),
         EfiAppError(EfiAppError),
