@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4c327d_ad0fea87",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-03-15T14:40:02Z",
+      "side": 1,
+      "message": "Optional: These two parameters could instead be a `*mut [u8]`.",
+      "revId": "37f4f087515aab5a999dac16f1a065fe4f675844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
