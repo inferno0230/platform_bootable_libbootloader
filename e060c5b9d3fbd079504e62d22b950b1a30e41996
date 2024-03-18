@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae4e1cc_eea151bb",
+        "filename": "gbl/libgbl/src/slots/partition.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-18T23:40:45Z",
+      "side": 1,
+      "message": "optional: since this is a bit of a delicate API, I might name it `take_boot_token()` or something that doesn\u0027t sound like a normal accessor",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "e060c5b9d3fbd079504e62d22b950b1a30e41996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78be5516_dfaa48c3",
+        "filename": "gbl/libgbl/src/slots/partition.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-18T23:40:45Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 103,
+        "startChar": 100,
+        "endLine": 103,
+        "endChar": 101
+      },
+      "revId": "e060c5b9d3fbd079504e62d22b950b1a30e41996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
