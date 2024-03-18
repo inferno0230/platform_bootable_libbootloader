@@ -19,20 +19,20 @@
 use core::cmp::{min, Ord};
 use core::ffi::CStr;
 
-use crate::utils::EfiGptDevice;
+use crate::utils::EfiMultiBlockDevices;
 use avb::{IoError, IoResult, Ops, PublicKeyForPartitionInfo};
 use efi::{efi_free, efi_malloc};
-use gbl_storage::MultiGptDevices;
+use gbl_storage::AsMultiBlockDevices;
 use uuid::Uuid;
 
 pub struct GblEfiAvbOps<'a, 'b> {
-    gpt_dev: &'b mut [EfiGptDevice<'a>],
+    gpt_dev: &'b mut EfiMultiBlockDevices<'a>,
     preloaded_partitions: Option<&'b [(&'b str, &'b [u8])]>,
 }
 
 impl<'a, 'b> GblEfiAvbOps<'a, 'b> {
     pub fn new(
-        gpt_dev: &'b mut [EfiGptDevice<'a>],
+        gpt_dev: &'b mut EfiMultiBlockDevices<'a>,
         preloaded_partitions: Option<&'b [(&'b str, &'b [u8])]>,
     ) -> Self {
         Self { gpt_dev, preloaded_partitions }
@@ -54,7 +54,7 @@ impl Ops for GblEfiAvbOps<'_, '_> {
         let part_str = cstr_to_str(partition, IoError::NoSuchPartition)?;
         let partition_size: u64 = self
             .gpt_dev
-            .partition_size(part_str)
+            .partition_size(None, part_str)
             .map_err(|_| IoError::NoSuchPartition)?
             .try_into()
             .map_err(|_| IoError::Oom)?;
@@ -64,7 +64,9 @@ impl Ops for GblEfiAvbOps<'_, '_> {
             }
             _ => offset.try_into().map_err(|_| IoError::InvalidValueSize)?,
         };
-        self.gpt_dev.read_gpt_partition(part_str, read_off, buffer).map_err(|_| IoError::Io)?;
+        self.gpt_dev
+            .read_gpt_partition(None, part_str, read_off, buffer)
+            .map_err(|_| IoError::Io)?;
         Ok(buffer.len())
     }
 
@@ -111,7 +113,7 @@ impl Ops for GblEfiAvbOps<'_, '_> {
     fn get_unique_guid_for_partition(&mut self, partition: &CStr) -> IoResult<Uuid> {
         let part_str = cstr_to_str(partition, IoError::NoSuchPartition)?;
         let (_, gpt_entry) =
-            self.gpt_dev.find_partition(part_str).map_err(|_| IoError::NoSuchPartition)?;
+            self.gpt_dev.find_partition(None, part_str).map_err(|_| IoError::NoSuchPartition)?;
         Ok(Uuid::from_bytes(gpt_entry.guid))
     }
 
@@ -122,7 +124,7 @@ impl Ops for GblEfiAvbOps<'_, '_> {
                 let part_str = cstr_to_str(partition, IoError::NoSuchPartition)?;
                 Ok(self
                     .gpt_dev
-                    .partition_size(part_str)
+                    .partition_size(None, part_str)
                     .map_err(|_| IoError::NoSuchPartition)?
                     .try_into()
                     .map_err(|_| IoError::NoSuchPartition)?)
