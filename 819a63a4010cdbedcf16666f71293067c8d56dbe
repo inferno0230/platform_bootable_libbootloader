@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5cf246e_61256556",
+        "filename": "gbl/libstorage/src/multi_blocks.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-18T21:46:49Z",
+      "side": 1,
+      "message": "optional: the ID parameter is a little bit awkward, especially since the common case seems to be always passing `None` here.\n\nIs there some clean way we could just expose a non-id API here, and then separately allow filtering by device ID? That way the default call would be the common case of \"find the unique partition\" but callers can also explicitly specify an ID only if needed.\n\nMaybe something like this where we expose a variation of `with_id()` that filters the multi-block device down to a single block?\n\n```\n// Finds a unique partition \"foo\" among all blocks.\nmulti_block.find_partition(\"foo\");\n\n// Find a partition \"foo\" on a specific block device.\nmulti_block.filter_device(2).find_partition(\"foo\");\n```",
+      "range": {
+        "startLine": 73,
+        "startChar": 33,
+        "endLine": 73,
+        "endChar": 48
+      },
+      "revId": "819a63a4010cdbedcf16666f71293067c8d56dbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
