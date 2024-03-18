@@ -112,7 +112,9 @@ use core::cmp::min;
 mod gpt;
 pub use gpt::Gpt;
 pub use gpt::GptEntry;
-pub use gpt::MultiGptDevices;
+
+mod multi_blocks;
+pub use multi_blocks::{with_id, AsMultiBlockDevices};
 
 /// The type of Result used in this library.
 pub type Result<T> = core::result::Result<T, StorageError>;
@@ -123,10 +125,12 @@ pub enum StorageError {
     ArithmeticOverflow,
     OutOfRange,
     ScratchTooSmall,
+    BlockDeviceNotFound,
     BlockIoError,
     InvalidInput,
     NoValidGpt,
     NotExist,
+    PartitionNotUnique,
     U64toUSizeOverflow,
 }
 
@@ -136,10 +140,12 @@ impl Into<&'static str> for StorageError {
             StorageError::ArithmeticOverflow => "Arithmetic overflow",
             StorageError::OutOfRange => "Out of range",
             StorageError::ScratchTooSmall => "Not enough scratch buffer",
+            StorageError::BlockDeviceNotFound => "Block device not found",
             StorageError::BlockIoError => "Block IO error",
             StorageError::InvalidInput => "Invalid input",
             StorageError::NoValidGpt => "GPT not found",
             StorageError::NotExist => "The specified partition could not be found",
+            StorageError::PartitionNotUnique => "Partition is found on multiple block devices",
             StorageError::U64toUSizeOverflow => "u64 to usize fails",
         }
     }
