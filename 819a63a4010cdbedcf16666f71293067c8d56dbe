@@ -22,6 +22,30 @@
       },
       "revId": "819a63a4010cdbedcf16666f71293067c8d56dbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "586dc58e_42f4d0c4",
+        "filename": "gbl/libstorage/src/multi_blocks.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-19T17:00:53Z",
+      "side": 1,
+      "message": "Good idea. I\u0027ve refactored the API and added a `AsMultiBlockDevices::get()` method for this usage.",
+      "parentUuid": "d5cf246e_61256556",
+      "range": {
+        "startLine": 73,
+        "startChar": 33,
+        "endLine": 73,
+        "endChar": 48
+      },
+      "revId": "819a63a4010cdbedcf16666f71293067c8d56dbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
