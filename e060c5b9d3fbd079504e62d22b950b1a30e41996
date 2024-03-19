@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "622934e1_a0b00005",
+        "filename": "gbl/libgbl/src/slots/partition.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-19T17:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ae4e1cc_eea151bb",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "e060c5b9d3fbd079504e62d22b950b1a30e41996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78be5516_dfaa48c3",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-18T23:40:45Z",
       "side": 1,
       "message": "nit: line length",
+      "range": {
+        "startLine": 103,
+        "startChar": 100,
+        "endLine": 103,
+        "endChar": 101
+      },
+      "revId": "e060c5b9d3fbd079504e62d22b950b1a30e41996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90b57a4_7c5347fc",
+        "filename": "gbl/libgbl/src/slots/partition.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-19T17:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78be5516_dfaa48c3",
       "range": {
         "startLine": 103,
         "startChar": 100,
