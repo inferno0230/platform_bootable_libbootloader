@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce7e653_bea3e456",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-20T22:31:47Z",
+      "side": 1,
+      "message": "optional: I generally try to avoid `use *`, it makes it harder for readers to figure out where a type came from (e.g. here I couldn\u0027t figure out where `Partition` came from at first until I noticed this)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "3be3d307c6c8d60c3ae1f7b1576799f908736beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51a0fb3_661ed0dc",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-20T22:31:47Z",
+      "side": 1,
+      "message": "I think the host fastboot expects `partition-size` as a single variable rather than `size` being an argument to `partition` (e.g. https://cs.android.com/android/platform/superproject/main/+/main:system/core/fastboot/fastboot.cpp;l\u003d1173)",
+      "range": {
+        "startLine": 67,
+        "startChar": 21,
+        "endLine": 67,
+        "endChar": 35
+      },
+      "revId": "3be3d307c6c8d60c3ae1f7b1576799f908736beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
