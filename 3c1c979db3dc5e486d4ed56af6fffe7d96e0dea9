@@ -46,6 +46,30 @@
       },
       "revId": "3c1c979db3dc5e486d4ed56af6fffe7d96e0dea9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8f74ea4_a64d6f51",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-21T17:03:56Z",
+      "side": 1,
+      "message": "Huh that\u0027s interesting, I believe you but wanted to play around with this and couldn\u0027t seem to replicate it (https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003d86fab35185828c0d12a3e2927b4a1058):\n\n```\nconst FOO: \u0026str \u003d \"foo\";\n\nfn match_str(s: \u0026str) {\n    match s {\n        FOO \u003d\u003e println!(\"{} matched FOO \u003d {}\", s, FOO),\n        _ \u003d\u003e println!(\"{} did not match FOO \u003d {}\", s, FOO),\n    };\n}\n\nfn main() {\n    match_str(\"foo\");\n    match_str(\"bar\");\n}\n```\n\nCan you tell what I\u0027m doing differently? If it\u0027s not obvious no worries I\u0027ll play with it a little more myself.",
+      "parentUuid": "35e2339b_cb0cc653",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 23
+      },
+      "revId": "3c1c979db3dc5e486d4ed56af6fffe7d96e0dea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
