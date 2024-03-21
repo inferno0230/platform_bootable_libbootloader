@@ -239,10 +239,134 @@ pub trait FastbootImplementation {
         f: &mut dyn FnMut(&str, &[&str], &str) -> Result<(), CommandError>,
     ) -> Result<(), CommandError>;
 
+    /// Backend for `fastboot get_staged ...`
+    ///
+    /// # Args
+    ///
+    /// * `upload_builder`: An instance of `UploadBuilder` for initiating and uploading data. For
+    ///   example:
+    ///
+    ///   ```
+    ///   fn upload(
+    ///       &mut self,
+    ///       upload_builder: UploadBuilder,
+    ///       download_buffer: &mut [u8],
+    ///   ) -> Result<(), CommandError> {
+    ///       // Sends a total of 1024 bytes data.
+    ///       let mut uploader = upload_builder.start(1024)?;
+    ///       // Can upload in multiple batches.
+    ///       uploader.upload(&download_buffer[..512])?;
+    ///       uploader.upload(&download_buffer[512..])?;
+    ///       Ok(())
+    ///   }
+    ///   ```
+    ///
+    ///   If implementation fails to upload enough, or upload more than expected data with
+    ///   `Uploader::upload` a Fastboot error will be sent to the host.
+    /// * `download_buffer`: The download buffer. Re-using the download buffer for upload
+    ///   is a common practice. Thus it's provided here.
+    /// * `download_data_size`: The size of current download data in `download_buffer`.
+    fn upload(
+        &mut self,
+        upload_builder: UploadBuilder,
+        download_buffer: &mut [u8],
+        download_data_size: usize,
+    ) -> Result<(), CommandError>;
+
+    /// Backend for `fastboot oem ...`.
+    ///
+    /// # Args
+    ///
+    /// * `cmd`: The OEM command string that starts with "oem ".
+    /// * `fb_info`: A closure for sending a Fastboot "INFO<message>" message. Implementation
+    ///   should call the closure with the message string to send.
+    /// * `res`: The response buffer. Upon success, implementation can use the buffer to
+    ///   construct a string which will be sent as "OKAY<string>"
+    ///
+    /// # Returns
+    ///
+    /// On success, returns the size of the string message constrcuted in `out`.
+    fn oem(
+        &mut self,
+        cmd: &str,
+        fb_info: &mut dyn FnMut(&str) -> Result<(), CommandError>,
+        download_buffer: &mut [u8],
+        download_data_size: usize,
+        res: &mut [u8],
+    ) -> Result<usize, CommandError>;
+
     // TODO(b/322540167): Add methods for other commands.
 }
 
-/// An internal convenient macro helper for `fastboot_okay` and `fastboot_fail`.
+/// `UploadBuilder` can be consumed to create an `Uploader` for sending data to the host during
+/// handling of command `fastboot get_staged`.
+pub struct UploadBuilder<'a> {
+    remaining: &'a mut u64,
+    // `send` sends a bytes array as fastboot packet.
+    send: &'a mut dyn FnMut(&[u8]) -> Result<(), CommandError>,
+}
+
+impl<'a> UploadBuilder<'a> {
+    /// Consumes the builder to create an `Uploader` to start uploading data.
+    pub fn start(self, data_size: u64) -> Result<Uploader<'a>, CommandError> {
+        let mut res = [0u8; 16];
+        (self.send)(snprintf!(res, "DATA{:08x}", data_size).as_bytes())?;
+        *self.remaining = data_size;
+        Ok(Uploader { remaining: self.remaining, send: self.send })
+    }
+}
+
+/// `UploadBuilder` provides APIs for sending data from the device in response to
+/// `fastboot get_staged`
+pub struct Uploader<'a> {
+    remaining: &'a mut u64,
+    send: &'a mut dyn FnMut(&[u8]) -> Result<(), CommandError>,
+}
+
+impl<'a> Uploader<'a> {
+    /// Uploads data. Returns error if accumulative amount exceeds `data_size` passed to
+    /// `UploadBuilder::start()`.
+    pub fn upload(&mut self, data: &[u8]) -> Result<(), CommandError> {
+        if *self.remaining < data.len().try_into().map_err(|_| "usize -> u64 overflows")? {
+            return Err("Upload more than expected".into());
+        }
+        *self.remaining -= u64::try_from(data.len()).map_err(|_| "usize -> u64 overflows")?;
+        (self.send)(data)
+    }
+}
+
+/// Runs a closure with a mock uploader for user implementation to test
+/// `FastbootImplementation::upload()`.
+///
+/// The mock uploader simply uploads to a user provided buffer.
+///
+/// Returns the total uploaded size and remaining size.
+pub fn with_mock_upload_builder<F>(buffer: &mut [u8], mut f: F) -> (usize, usize)
+where
+    F: FnMut(UploadBuilder),
+{
+    let mut remaining = 0u64;
+    let mut sent = 0;
+    let mut send = |data: &[u8]| -> Result<(), CommandError> {
+        // Skips the first 12 bytes "DATAXXXXXXXX" fastboot message.
+        match sent == 0 {
+            true => {
+                assert_eq!(data.len(), 12);
+                assert!(data.starts_with(b"DATA"));
+                sent += data.len()
+            }
+            _ => {
+                buffer[sent - 12..][..data.len()].clone_from_slice(data);
+                sent += data.len();
+            }
+        };
+        Ok(())
+    };
+    f(UploadBuilder { remaining: &mut remaining, send: &mut send });
+    (core::cmp::max(sent, 12) - 12, remaining.try_into().unwrap())
+}
+
+/// An internal convenient macro helper for `fastboot_okay`, `fastboot_fail` and `fastboot_info`.
 macro_rules! fastboot_msg {
     ( $arr:expr, $msg_type:expr, $( $x:expr ),* $(,)? ) => {
         {
@@ -263,6 +387,11 @@ macro_rules! fastboot_okay {
 /// An internal convenient macro that constructs a formatted fastboot FAIL message.
 macro_rules! fastboot_fail {
     ( $arr:expr, $( $x:expr ),* ) => { fastboot_msg!($arr, "FAIL", $($x,)*) };
+}
+
+/// An internal convenient macro that constructs a formatted fastboot INFO message.
+macro_rules! fastboot_info {
+    ( $arr:expr, $( $x:expr ),* ) => { fastboot_msg!($arr, "INFO", $($x,)*) };
 }
 
 const MAX_DOWNLOAD_SIZE_NAME: &'static str = "max-download-size";
@@ -318,14 +447,14 @@ impl<'a> Fastboot<'a> {
                     }
 
                     let mut res = [0u8; MAX_RESPONSE_SIZE];
-                    let cmd = match from_utf8(&packet[..cmd_size]) {
+                    let cmd_str = match from_utf8(&packet[..cmd_size]) {
                         Ok(s) => s,
                         _ => {
                             transport.send_packet(fastboot_fail!(res, "Invalid Command"))?;
                             continue;
                         }
                     };
-                    let mut args = cmd.split(':');
+                    let mut args = cmd_str.split(':');
                     let Some(cmd) = args.next() else {
                         transport.send_packet(fastboot_fail!(res, "No command"))?;
                         continue;
@@ -333,6 +462,10 @@ impl<'a> Fastboot<'a> {
                     match cmd {
                         "getvar" => self.get_var(args, transport, fb_impl)?,
                         "download" => self.download(args, transport, fb_impl)?,
+                        "upload" => self.upload(transport, fb_impl)?,
+                        _ if cmd_str.starts_with("oem ") => {
+                            self.oem(cmd_str, transport, fb_impl)?
+                        }
                         _ => {
                             transport.send_packet(fastboot_fail!(res, "Command not found"))?;
                         }
@@ -501,6 +634,68 @@ impl<'a> Fastboot<'a> {
         self.state = ProtocolState::Download;
         Ok(())
     }
+
+    /// Method for handling "fastboot get_staged ...".
+    pub fn upload(
+        &mut self,
+        transport: &mut impl Transport,
+        fb_impl: &mut impl FastbootImplementation,
+    ) -> Result<(), TransportError> {
+        let mut transport_error = Ok(());
+        let mut remaining = 0u64;
+        let mut send = |data: &[u8]| -> Result<(), CommandError> {
+            transport_error?;
+            transport_error = transport.send_packet(data);
+            Ok(transport_error?)
+        };
+        let upload_res = fb_impl.upload(
+            UploadBuilder { remaining: &mut remaining, send: &mut send },
+            &mut self.download_buffer[..],
+            self.total_download_size,
+        );
+        transport_error?;
+        let mut res = [0u8; MAX_RESPONSE_SIZE];
+        match upload_res {
+            Err(e) => transport.send_packet(fastboot_fail!(res, "{}", e.to_str())),
+            Ok(()) if remaining > 0 => {
+                transport.send_packet(fastboot_fail!(res, "Failed to upload all data"))
+            }
+            _ => transport.send_packet(fastboot_okay!(res, "")),
+        }
+    }
+
+    /// Method for handling "fastboot oem ...".
+    pub fn oem(
+        &mut self,
+        cmd: &str,
+        transport: &mut impl Transport,
+        fb_impl: &mut impl FastbootImplementation,
+    ) -> Result<(), TransportError> {
+        let mut transport_error: Result<(), TransportError> = Ok(());
+        let mut fb_info = |msg: &str| -> Result<(), CommandError> {
+            transport_error?;
+            let mut res = [0u8; MAX_RESPONSE_SIZE];
+            transport_error = transport.send_packet(fastboot_info!(res, "{}", msg));
+            Ok(transport_error?)
+        };
+        let mut oem_out = [0u8; MAX_RESPONSE_SIZE];
+        let oem_res = fb_impl.oem(
+            cmd,
+            &mut fb_info,
+            &mut self.download_buffer[..],
+            self.total_download_size,
+            &mut oem_out[..],
+        );
+        transport_error?;
+        let mut res = [0u8; MAX_RESPONSE_SIZE];
+        match oem_res {
+            Ok(sz) => match from_utf8(&oem_out[..sz]) {
+                Ok(s) => transport.send_packet(fastboot_okay!(res, "{}", s)),
+                Err(e) => transport.send_packet(fastboot_fail!(res, "Invalid return string {}", e)),
+            },
+            Err(e) => transport.send_packet(fastboot_fail!(res, "{}", e.to_str())),
+        }
+    }
 }
 
 /// A helper data structure for writing formatted string to fixed size bytes array.
@@ -568,12 +763,23 @@ mod test {
     use std::collections::{BTreeMap, VecDeque};
 
     #[derive(Default)]
-    struct FastbootTest {
+    struct FastbootTest<'a> {
         // A mapping from (variable name, argument) to variable value.
         vars: BTreeMap<(&'static str, &'static [&'static str]), &'static str>,
+        upload_cb:
+            Option<&'a mut dyn FnMut(UploadBuilder, &mut [u8], usize) -> Result<(), CommandError>>,
+        oem_cb: Option<
+            &'a mut dyn FnMut(
+                &str,
+                &mut dyn FnMut(&str) -> Result<(), CommandError>,
+                &mut [u8],
+                usize,
+                &mut [u8],
+            ) -> Result<usize, CommandError>,
+        >,
     }
 
-    impl FastbootImplementation for FastbootTest {
+    impl FastbootImplementation for FastbootTest<'_> {
         fn get_var(
             &mut self,
             var: &str,
@@ -598,6 +804,26 @@ mod test {
                 f(var, config, value)?;
             }
             Ok(())
+        }
+
+        fn upload(
+            &mut self,
+            upload_builder: UploadBuilder,
+            download_buffer: &mut [u8],
+            download_data_size: usize,
+        ) -> Result<(), CommandError> {
+            (self.upload_cb.as_mut().unwrap())(upload_builder, download_buffer, download_data_size)
+        }
+
+        fn oem(
+            &mut self,
+            cmd: &str,
+            fb_info: &mut dyn FnMut(&str) -> Result<(), CommandError>,
+            download_buffer: &mut [u8],
+            download_data_size: usize,
+            res: &mut [u8],
+        ) -> Result<usize, CommandError> {
+            (self.oem_cb.as_mut().unwrap())(cmd, fb_info, download_buffer, download_data_size, res)
         }
     }
 
@@ -849,6 +1075,131 @@ mod test {
                 b"DATA0x3ff".into(),
                 b"FAILMore data received then expected".into(),
                 b"OKAY0x400".into(),
+            ])
+        );
+    }
+
+    #[test]
+    fn test_oem_cmd() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        const DOWNLOAD_BUFFER_LEN: usize = 2048;
+        let mut download_buffer = vec![0u8; DOWNLOAD_BUFFER_LEN];
+        let download_content: Vec<u8> = (0..1024).into_iter().map(|v| v as u8).collect();
+        let mut fastboot = Fastboot::new(&mut download_buffer[..]);
+        let mut transport = TestTransport::new();
+        transport.add_input(format!("download:{:#x}", download_content.len()).as_bytes());
+        transport.add_input(&download_content[..]);
+        transport.add_input(b"oem oem-command");
+
+        let mut oem_cb = |cmd: &str,
+                          fb_info: &mut dyn FnMut(&str) -> Result<(), CommandError>,
+                          download_buffer: &mut [u8],
+                          download_data_size: usize,
+                          res: &mut [u8]| {
+            assert_eq!(cmd, "oem oem-command");
+            assert_eq!(download_buffer.len(), DOWNLOAD_BUFFER_LEN);
+            assert_eq!(download_buffer[..download_data_size].to_vec(), download_content);
+            fb_info("oem-info-1").unwrap();
+            fb_info("oem-info-2").unwrap();
+            Ok(snprintf!(res, "oem-return").len())
+        };
+        fastboot_impl.oem_cb = Some(&mut oem_cb);
+        let _ = fastboot.run(&mut transport, &mut fastboot_impl);
+        assert_eq!(
+            transport.out_queue,
+            VecDeque::<Vec<u8>>::from([
+                b"DATA0x400".into(),
+                b"OKAY".into(),
+                b"INFOoem-info-1".into(),
+                b"INFOoem-info-2".into(),
+                b"OKAYoem-return".into(),
+            ])
+        );
+    }
+
+    #[test]
+    fn test_upload() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        const DOWNLOAD_BUFFER_LEN: usize = 2048;
+        let mut download_buffer = vec![0u8; DOWNLOAD_BUFFER_LEN];
+        let download_content: Vec<u8> = (0..1024).into_iter().map(|v| v as u8).collect();
+        let mut fastboot = Fastboot::new(&mut download_buffer[..]);
+        let mut transport = TestTransport::new();
+        transport.add_input(format!("download:{:#x}", download_content.len()).as_bytes());
+        transport.add_input(&download_content[..]);
+        transport.add_input(b"upload");
+
+        let mut upload_cb = |upload_builder: UploadBuilder,
+                             download_buffer: &mut [u8],
+                             download_data_size: usize| {
+            assert_eq!(download_buffer.len(), DOWNLOAD_BUFFER_LEN);
+            assert_eq!(download_buffer[..download_data_size].to_vec(), download_content);
+            let to_send = &download_buffer[..download_data_size];
+            let mut uploader = upload_builder.start(u64::try_from(to_send.len()).unwrap()).unwrap();
+            uploader.upload(&to_send[..to_send.len() / 2]).unwrap();
+            uploader.upload(&to_send[to_send.len() / 2..]).unwrap();
+            Ok(())
+        };
+        fastboot_impl.upload_cb = Some(&mut upload_cb);
+        let _ = fastboot.run(&mut transport, &mut fastboot_impl);
+        assert_eq!(
+            transport.out_queue,
+            VecDeque::<Vec<u8>>::from([
+                b"DATA0x400".into(),
+                b"OKAY".into(),
+                b"DATA00000400".into(),
+                download_content[..download_content.len() / 2].to_vec(),
+                download_content[download_content.len() / 2..].to_vec(),
+                b"OKAY".into(),
+            ])
+        );
+    }
+
+    #[test]
+    fn test_upload_not_enough_data() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        let mut download_buffer = vec![0u8; 2048];
+        let mut fastboot = Fastboot::new(&mut download_buffer[..]);
+        let mut transport = TestTransport::new();
+        transport.add_input(b"upload");
+
+        let mut upload_cb = |upload_builder: UploadBuilder, _: &mut [u8], _: usize| {
+            let mut uploader = upload_builder.start(0x400).unwrap();
+            uploader.upload(&[0u8; 0x400 - 1]).unwrap();
+            Ok(())
+        };
+        fastboot_impl.upload_cb = Some(&mut upload_cb);
+        let _ = fastboot.run(&mut transport, &mut fastboot_impl);
+        assert_eq!(
+            transport.out_queue,
+            VecDeque::<Vec<u8>>::from([
+                b"DATA00000400".into(),
+                [0u8; 0x400 - 1].to_vec(),
+                b"FAILFailed to upload all data".into(),
+            ])
+        );
+    }
+
+    #[test]
+    fn test_upload_more_data() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        let mut download_buffer = vec![0u8; 2048];
+        let mut fastboot = Fastboot::new(&mut download_buffer[..]);
+        let mut transport = TestTransport::new();
+        transport.add_input(b"upload");
+
+        let mut upload_cb = |upload_builder: UploadBuilder, _: &mut [u8], _: usize| {
+            let mut uploader = upload_builder.start(0x400).unwrap();
+            uploader.upload(&[0u8; 0x400 + 1])?;
+            Ok(())
+        };
+        fastboot_impl.upload_cb = Some(&mut upload_cb);
+        let _ = fastboot.run(&mut transport, &mut fastboot_impl);
+        assert_eq!(
+            transport.out_queue,
+            VecDeque::<Vec<u8>>::from([
+                b"DATA00000400".into(),
+                b"FAILUpload more than expected".into(),
             ])
         );
     }

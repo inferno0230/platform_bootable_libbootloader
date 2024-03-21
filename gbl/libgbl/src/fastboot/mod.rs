@@ -13,7 +13,7 @@
 // limitations under the License.
 
 use core::str::Split;
-use fastboot::{CommandError, FastbootImplementation};
+use fastboot::{CommandError, FastbootImplementation, UploadBuilder};
 use gbl_storage::AsMultiBlockDevices;
 
 mod vars;
@@ -65,6 +65,27 @@ impl FastbootImplementation for GblFastboot<'_> {
         f: &mut dyn FnMut(&str, &[&str], &str) -> Result<(), CommandError>,
     ) -> Result<(), CommandError> {
         Self::NATIVE_VARS.iter().find_map(|v| v.get_all(self, f).err()).map_or(Ok(()), |e| Err(e))
+    }
+
+    fn upload(
+        &mut self,
+        _upload_builder: UploadBuilder,
+        _download_buffer: &mut [u8],
+        _download_data_size: usize,
+    ) -> Result<(), CommandError> {
+        Err("Unimplemented".into())
+    }
+
+    fn oem(
+        &mut self,
+        _cmd: &str,
+        fb_info: &mut dyn FnMut(&str) -> Result<(), CommandError>,
+        _download_buffer: &mut [u8],
+        _download_data_size: usize,
+        _res: &mut [u8],
+    ) -> Result<usize, CommandError> {
+        fb_info("GBL OEM not implemented yet")?;
+        Err("Unimplemented".into())
     }
 }
 
