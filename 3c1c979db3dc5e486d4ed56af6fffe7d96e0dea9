@@ -22,6 +22,30 @@
       },
       "revId": "3c1c979db3dc5e486d4ed56af6fffe7d96e0dea9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e2339b_cb0cc653",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-21T16:39:06Z",
+      "side": 1,
+      "message": "I notice that if I write\n```\nmatch name {\n   PARTITION_SIZE \u003d\u003e {}\n   ...\n}\n```\n\nCompiler will treat `PARTITION_SIZE` as a variable and that branch will always match. Adding a bracket is simply a workaround by making it an array which will disambiguate this situation. This feels like a very common problem but I can\u0027t find a clean solution",
+      "parentUuid": "3320bfb0_ede4f4ce",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 23
+      },
+      "revId": "3c1c979db3dc5e486d4ed56af6fffe7d96e0dea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
