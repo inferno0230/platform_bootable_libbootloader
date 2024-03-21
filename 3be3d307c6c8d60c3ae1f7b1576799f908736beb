@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ecd80a_bce25dbb",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-21T15:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fce7e653_bea3e456",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "3be3d307c6c8d60c3ae1f7b1576799f908736beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d51a0fb3_661ed0dc",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-20T22:31:47Z",
       "side": 1,
       "message": "I think the host fastboot expects `partition-size` as a single variable rather than `size` being an argument to `partition` (e.g. https://cs.android.com/android/platform/superproject/main/+/main:system/core/fastboot/fastboot.cpp;l\u003d1173)",
+      "range": {
+        "startLine": 67,
+        "startChar": 21,
+        "endLine": 67,
+        "endChar": 35
+      },
+      "revId": "3be3d307c6c8d60c3ae1f7b1576799f908736beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e0eeb2_5f991f65",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-21T15:54:34Z",
+      "side": 1,
+      "message": "Done. Refactored the `Variable` trait to support multiple variables.",
+      "parentUuid": "d51a0fb3_661ed0dc",
       "range": {
         "startLine": 67,
         "startChar": 21,
