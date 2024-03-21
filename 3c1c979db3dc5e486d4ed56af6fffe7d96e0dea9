@@ -70,6 +70,30 @@
       },
       "revId": "3c1c979db3dc5e486d4ed56af6fffe7d96e0dea9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae990f1b_d77d7a7b",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-21T18:06:16Z",
+      "side": 1,
+      "message": "I see. Constant matching is handled properly. I probably have done this before that leads me to think it is the rust behavior\nhttps://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003da78532d0deba356abc0eac1a5ac43d82\n\nLooks like constant used to have this issue too but rust decided to be stricter for const https://github.com/rust-lang/rfcs/pull/1445\n\nThe brackets are now removed.",
+      "parentUuid": "c8f74ea4_a64d6f51",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 23
+      },
+      "revId": "3c1c979db3dc5e486d4ed56af6fffe7d96e0dea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
