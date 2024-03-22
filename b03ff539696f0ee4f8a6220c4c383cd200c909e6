@@ -354,6 +354,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd9840f4_f1ad2260",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-22T22:30:18Z",
+      "side": 1,
+      "message": "The other problem is that the protocol is not currently implemented by U-boot or OVMF QEMU. It\u0027s possibly not a very commonly supported protocol.",
+      "parentUuid": "06d58264_44efa695",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccf12792_23c5579c",
