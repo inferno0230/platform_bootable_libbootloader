@@ -1,0 +1,360 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6defea_bce0ff16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "Thanks for starting on this!",
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4418dbc_6e92c838",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "WDYT about putting this in something like `gbl/docs/`? I\u0027m sure we\u0027ll have more stuff to document in the future and it might be helpful to have it all gathered in one place.\n\nAlternatively, I\u0027m a little worried that this doc will get out-of-sync with the implementation - would it work to just put all this documentation directly in a `.h` file which defines these things, and then we use that as our bindgen source, to make sure it\u0027s a single source-of-truth?\n\nIdeally we\u0027d define the source-of-truth in Rust then we can use `rustdoc` to easily generate a nice-looking document from the markdown. That wouldn\u0027t be as useful for consumers though since the EFI side is almost certainly going to be written in C, so unless we can also auto-generate `.h` files for them that might not be the best approach.",
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711bd63a_8083a49d",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "These feel distinct enough that they should either be their own protocols, or we should just have one generic GBL protocol for all our EFI callbacks. Tucking fastboot under something called `EFI_AVB_PROTOCOL` feels confusing.",
+      "range": {
+        "startLine": 4,
+        "startChar": 69,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da970718_add41602",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "nit: I would reorder this as \"platform-specific AVB operations\" - it\u0027s slightly less ambiguous this way since the adjective clause \"platform-specific\" comes first so is more clearly describing the \"AVB operations\".",
+      "range": {
+        "startLine": 17,
+        "startChar": 38,
+        "endLine": 17,
+        "endChar": 70
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd82551_dce6f864",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure if there\u0027s an official recommendation here, but I think we may want to include \"GBL\" somewhere in our naming structure, e.g. the [TCG protocol](https://trustedcomputinggroup.org/resource/tcg-efi-protocol-specification/) seems to pretty commonly use \"TCG\" to prefix their types.\n\nAny of `EFI_GBL_*`, `GBL_EFI_*`, or just `GBL_*` seem fine to me.",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78c96db5_e0cc41bf",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "nit: indent (official UEFI docs look like they\u0027re using single-space indent for docs, but I think it\u0027s also fine if we want to use 2 or 4)",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 6
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482d284f_f200612e",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "It can help readability and discoverability to use a common prefix for grouped items, so here maybe `*_FASTBOOT_USB_INTERFACE_START` and `*_FASTBOOT_USB_INTERFACE_STOP` to keep a consistent `FASTBOOT_USB_*` prefix?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98dc1cc_0a46a837",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think text formatting like this creates a line break so this would render as \"*Revision* The revision to which ...\" which is a bit hard to read.\n\nCould we use the next-level header instead, or add some kind of text separator e.g. \"*Revision* - the revision to which ...\"",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5004acb4_d4f313a5",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "optional: would it make sense to start with `0` and indicate here that we aren\u0027t backwards-compatible yet, and only start guaranteeing ABI stability on v1?",
+      "range": {
+        "startLine": 57,
+        "startChar": 52,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f995b7_d2dcf6f2",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "Start",
+      "range": {
+        "startLine": 66,
+        "startChar": 36,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb46acbb_d5aa7af9",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 70,
+        "startChar": 42,
+        "endLine": 70,
+        "endChar": 51
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf82956_a0a409f8",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "These should either be constants we define or parameters we provide to this function.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 15
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2022c31e_6ac8c9f1",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 112,
+        "startChar": 74,
+        "endLine": 112,
+        "endChar": 79
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b63d55_1158498b",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 112,
+        "startChar": 17,
+        "endLine": 112,
+        "endChar": 26
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b0f46d_8bc1e6f8",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "Maybe also mention here updating this param if the packet is too large.",
+      "range": {
+        "startLine": 192,
+        "startChar": 16,
+        "endLine": 192,
+        "endChar": 25
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2262e52d_e349393e",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T23:13:20Z",
+      "side": 1,
+      "message": "Would it simplify things to have `StartFastbootUsbInterface()` provide the maximum packet sizes up front, then the implementation doesn\u0027t have to worry about these buffer overflow cases? Or do you think the USB packet sizes might fluctuate while the interface is running?",
+      "range": {
+        "startLine": 238,
+        "startChar": 52,
+        "endLine": 239,
+        "endChar": 28
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
