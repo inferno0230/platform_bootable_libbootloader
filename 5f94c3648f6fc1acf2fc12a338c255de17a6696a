@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326be914_fce545f2",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-22T18:55:14Z",
+      "side": 1,
+      "message": "The two spaces are added on purpose to as per markdown line break format https://www.markdownguide.org/basic-syntax/#line-breaks",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "5f94c3648f6fc1acf2fc12a338c255de17a6696a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
