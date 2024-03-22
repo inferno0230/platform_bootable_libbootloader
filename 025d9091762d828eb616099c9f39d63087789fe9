@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb921a0_6c8737fd",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T18:25:13Z",
+      "side": 1,
+      "message": "This is kind of interesting, is the idea here that we could actually upload an image larger than our buffer size by e.g. loading from disk on-the-fly and calling `upload()` on each chunk?",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 56
+      },
+      "revId": "025d9091762d828eb616099c9f39d63087789fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30aa9f7_5a68a14c",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T18:25:13Z",
+      "side": 1,
+      "message": "optional: doesn\u0027t have to be done now, but do we have easy access to `arrayvec` or any similar crates? It would be nice to have a wrapper here to manage the buffer and it\u0027s current size as a single object with a vec-like API, and would help prevent possible bugs of not correctly updating the size.",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 34
+      },
+      "revId": "025d9091762d828eb616099c9f39d63087789fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018a6298_9352d8a4",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T18:25:13Z",
+      "side": 1,
+      "message": "optional: instead of trying to guess when certain backends might need to send INFO, use the download buffer, etc, would it be useful to just package up a small common struct containing these data and APIs and always pass it into the backend calls? e.g.\n\n```\nstruct FastbootUtils {\n  pub download_buffer: \u0026mut [u8],\n  pub download_data_size: \u0026mut usize,\n  // Some callbacks may be optional so that we can omit them when\n  // not supported e.g. during `upload` sending an INFO message would\n  // break the protocol.\n  fb_info: Option\u003c\u0026mut dyn FnMut(\u0026str) -\u003e Result\u003c(), CommandError\u003e\u003e,\n}\n```\n\nThis might reduce the number of params we send in to each function which would help lower mental overhead, but if it makes things more complicated than helpful it\u0027s also fine to leave as-is.",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 66
+      },
+      "revId": "025d9091762d828eb616099c9f39d63087789fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0b27ac_99dc574d",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T18:25:13Z",
+      "side": 1,
+      "message": "Might be worth adding here that `res` must be valid UTF8.",
+      "range": {
+        "startLine": 283,
+        "startChar": 38,
+        "endLine": 284,
+        "endChar": 65
+      },
+      "revId": "025d9091762d828eb616099c9f39d63087789fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6334d7cb_40d92b86",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T18:25:13Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 288,
+        "startChar": 59,
+        "endLine": 288,
+        "endChar": 70
+      },
+      "revId": "025d9091762d828eb616099c9f39d63087789fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4d7075_0af9c726",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T18:25:13Z",
+      "side": 1,
+      "message": "Should this be `res` instead of `out`?",
+      "range": {
+        "startLine": 288,
+        "startChar": 75,
+        "endLine": 288,
+        "endChar": 78
+      },
+      "revId": "025d9091762d828eb616099c9f39d63087789fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "953219ea_a6b72f74",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T18:25:13Z",
+      "side": 1,
+      "message": "These params need documenting",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 34
+      },
+      "revId": "025d9091762d828eb616099c9f39d63087789fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd30839_bf42caff",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T18:25:13Z",
+      "side": 1,
+      "message": "Would it work to return `\u0026[u8]` here instead? That way if the implementation wants to use `res` they can and will just return the portion of it they used, but if they don\u0027t want to e.g. if it\u0027s a hardcoded value then they don\u0027t have to copy it into `res`.\n\nEdit: I realized this might not work if they try to give a return value longer than we can accept. If there\u0027s an easy way to truncate or something then it might be worth considering still, otherwise we can just keep as-is.",
+      "range": {
+        "startLine": 296,
+        "startChar": 16,
+        "endLine": 296,
+        "endChar": 21
+      },
+      "revId": "025d9091762d828eb616099c9f39d63087789fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd5bc60_683c0e55",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T18:25:13Z",
+      "side": 1,
+      "message": "nit: doing this twice feels a bit confusing, could we fold it into a single call something like this?\n\n```\n*self.remaining \u003d self.remaining\n    .checked_sub(data.len().try_into().map_err(|_| \"usize -\u003e u64 overflows\")?)\n    .ok_or(\"Upload more than expected\".into());\n```",
+      "range": {
+        "startLine": 333,
+        "startChar": 27,
+        "endLine": 333,
+        "endChar": 91
+      },
+      "revId": "025d9091762d828eb616099c9f39d63087789fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028b35ba_b701f991",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T18:25:13Z",
+      "side": 1,
+      "message": "Can this either be put in a test module or gated behind `#[cfg(test)]`?",
+      "range": {
+        "startLine": 344,
+        "startChar": 7,
+        "endLine": 344,
+        "endChar": 31
+      },
+      "revId": "025d9091762d828eb616099c9f39d63087789fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "621134e0_9b1bce34",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T18:25:13Z",
+      "side": 1,
+      "message": "optional: would it be more convenient for implementations if we passed `cmd_str[4:]` since then all the backends don\u0027t have to ignore this first piece?",
+      "range": {
+        "startLine": 467,
+        "startChar": 37,
+        "endLine": 467,
+        "endChar": 44
+      },
+      "revId": "025d9091762d828eb616099c9f39d63087789fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9627cef0_7058b8cf",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T18:25:13Z",
+      "side": 1,
+      "message": "Should this one be `MAX_RESPONSE_SIZE - 4` to leave room for \"OKAY\"? Or do we just automatically truncate if `fastboot_okay!` overflows the buffer?",
+      "range": {
+        "startLine": 681,
+        "startChar": 32,
+        "endLine": 681,
+        "endChar": 49
+      },
+      "revId": "025d9091762d828eb616099c9f39d63087789fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
