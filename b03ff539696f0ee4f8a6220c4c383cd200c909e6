@@ -330,6 +330,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d58264_44efa695",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-22T22:11:46Z",
+      "side": 1,
+      "message": "Just adding a note for the record - I just stumbled across a timestamp protocol: https://uefi.org/specs/UEFI/2.10/39_Micellaneous_Protocols.html#efi-timestampprotocol-micellaneous-protocols.\n\nIt looks like implementations aren\u0027t required to support a full 64-bit timer though, so if we can\u0027t tolerate rollovers then it might make more sense just to keep the existing implementation.",
+      "parentUuid": "9dda3402_99f1c718",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "b03ff539696f0ee4f8a6220c4c383cd200c909e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccf12792_23c5579c",
