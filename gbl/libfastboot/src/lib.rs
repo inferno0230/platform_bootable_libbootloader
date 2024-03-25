@@ -347,21 +347,39 @@ pub trait FastbootInfoSend {
 pub struct FastbootUtils<'a> {
     // TODO(b/328784766): Consider using arrayvec crate or similar instead of passing download
     // buffer and size separately.
-    /// The total download buffer.
-    pub download_buffer: &'a mut [u8],
-    /// Current downloaded data size.
-    pub download_data_size: usize,
+    // The total download buffer.
+    download_buffer: &'a mut [u8],
+    // Current downloaded data size.
+    download_data_size: &'a mut usize,
     /// When available, a trait object `FastbootInfoSend` for sending Fastboot INFO messages.
-    pub fb_info: Option<&'a mut dyn FastbootInfoSend>,
+    fb_info: Option<&'a mut dyn FastbootInfoSend>,
 }
 
 impl<'a> FastbootUtils<'a> {
-    fn new(fb: &'a mut Fastboot, fb_info: Option<&'a mut dyn FastbootInfoSend>) -> Self {
-        Self {
-            download_buffer: fb.download_buffer,
-            download_data_size: fb.total_download_size,
-            fb_info: fb_info,
-        }
+    /// Creates a new instance.
+    pub fn new(
+        download_buffer: &'a mut [u8],
+        download_data_size: &'a mut usize,
+        fb_info: Option<&'a mut dyn FastbootInfoSend>,
+    ) -> Self {
+        Self { download_buffer, download_data_size, fb_info }
+    }
+
+    /// Returns the current downloaded data.
+    pub fn download_data(&mut self) -> &mut [u8] {
+        &mut self.download_buffer[..*self.download_data_size]
+    }
+
+    /// Take the download buffer. The download size will be reset to 0, which effectively
+    /// clears the download data.
+    pub fn take_download_buffer(&mut self) -> &mut [u8] {
+        *self.download_data_size = 0;
+        self.download_buffer
+    }
+
+    /// Returns the `FastbootInfoSend` sender.
+    pub fn fb_info<'b>(&'b mut self) -> Option<&'b mut dyn FastbootInfoSend> {
+        self.fb_info.as_mut().map::<&'b mut dyn FastbootInfoSend, _>(|v| *v)
     }
 }
 
@@ -625,7 +643,7 @@ impl<'a> Fastboot<'a> {
         fb_impl: &mut impl FastbootImplementation,
     ) -> Result<&'s str, CommandError> {
         let mut info_sender = FastbootInfoSender::new(transport);
-        let mut utils = FastbootUtils::new(self, Some(&mut info_sender));
+        let mut utils = self.utils(Some(&mut info_sender));
         fb_impl.get_var_as_str(var, args, out, &mut utils)
     }
 
@@ -639,7 +657,7 @@ impl<'a> Fastboot<'a> {
         let mut size_str = [0u8; 32];
         f(MAX_DOWNLOAD_SIZE_NAME, &[], snprintf!(size_str, "{:#x}", self.download_buffer.len()))?;
 
-        fb_impl.get_var_all(f, &mut FastbootUtils::new(self, None))
+        fb_impl.get_var_all(f, &mut self.utils(None))
     }
 
     /// Method for handling "fastboot getvar all"
@@ -716,7 +734,7 @@ impl<'a> Fastboot<'a> {
             transport_error = transport.send_packet(data);
             Ok(transport_error?)
         };
-        let mut utils = FastbootUtils::new(self, None);
+        let mut utils = self.utils(None);
         let upload_res = fb_impl
             .upload(UploadBuilder { remaining: &mut remaining, send: &mut send }, &mut utils);
         transport_error?;
@@ -738,7 +756,7 @@ impl<'a> Fastboot<'a> {
         fb_impl: &mut impl FastbootImplementation,
     ) -> Result<(), TransportError> {
         let mut info_sender = FastbootInfoSender::new(transport);
-        let mut utils = FastbootUtils::new(self, Some(&mut info_sender));
+        let mut utils = self.utils(Some(&mut info_sender));
         let mut oem_out = [0u8; MAX_RESPONSE_SIZE - 4];
         let oem_res = fb_impl.oem(cmd, &mut utils, &mut oem_out[..]);
         info_sender.transport_error()?;
@@ -750,6 +768,11 @@ impl<'a> Fastboot<'a> {
             },
             Err(e) => transport.send_packet(fastboot_fail!(res, "{}", e.to_str())),
         }
+    }
+
+    /// Helper method to create an instance of `FastbootUtils`.
+    fn utils<'b>(&'b mut self, info: Option<&'b mut dyn FastbootInfoSend>) -> FastbootUtils<'b> {
+        FastbootUtils::new(self.download_buffer, &mut self.total_download_size, info.map(|v| v))
     }
 }
 
@@ -1144,12 +1167,9 @@ mod test {
         let mut oem_cb = |cmd: &str, utils: &mut FastbootUtils, res: &mut [u8]| {
             assert_eq!(cmd, "oem-command");
             assert_eq!(utils.download_buffer.len(), DOWNLOAD_BUFFER_LEN);
-            assert_eq!(
-                utils.download_buffer[..utils.download_data_size].to_vec(),
-                download_content
-            );
-            utils.fb_info.as_mut().unwrap().send("oem-info-1").unwrap();
-            utils.fb_info.as_mut().unwrap().send("oem-info-2").unwrap();
+            assert_eq!(utils.download_data().to_vec(), download_content);
+            utils.fb_info().as_mut().unwrap().send("oem-info-1").unwrap();
+            utils.fb_info().as_mut().unwrap().send("oem-info-2").unwrap();
             Ok(snprintf!(res, "oem-return").len())
         };
         fastboot_impl.oem_cb = Some(&mut oem_cb);
@@ -1180,15 +1200,14 @@ mod test {
 
         let mut upload_cb = |upload_builder: UploadBuilder, utils: &mut FastbootUtils| {
             assert_eq!(utils.download_buffer.len(), DOWNLOAD_BUFFER_LEN);
-            assert_eq!(
-                utils.download_buffer[..utils.download_data_size].to_vec(),
-                download_content
-            );
-            let to_send = &utils.download_buffer[..utils.download_data_size];
+            assert_eq!(utils.download_data().to_vec(), download_content);
+            let download_len = utils.download_data().len();
+            let to_send = &mut utils.take_download_buffer()[..download_len];
             let mut uploader = upload_builder.start(u64::try_from(to_send.len()).unwrap()).unwrap();
-            uploader.upload(&to_send[..to_send.len() / 2]).unwrap();
-            uploader.upload(&to_send[to_send.len() / 2..]).unwrap();
-            assert!(utils.fb_info.is_none());
+            uploader.upload(&to_send[..download_len / 2]).unwrap();
+            uploader.upload(&to_send[download_len / 2..]).unwrap();
+            assert!(utils.fb_info().is_none());
+            assert_eq!(utils.download_data().len(), 0);
             Ok(())
         };
         fastboot_impl.upload_cb = Some(&mut upload_cb);
