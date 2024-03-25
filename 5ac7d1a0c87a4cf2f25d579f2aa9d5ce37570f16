@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63ae27a8_414492a3",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "Moved to `gbl/docs`.\n\nLooking at some other open source projects that publish EFI protocols [EFI_DT_FIXUP_PROTOCOL](https://github.com/U-Boot-EFI/EFI_DT_FIXUP_PROTOCOL) and [RISCV_EFI_BOOT_PROTOCOL](https://github.com/riscv-non-isa/riscv-uefi/blob/main/boot_protocol.adoc), it looks like a common practice to publish a UEFI style spec for custom protocols. I think it is worthwhile that we to do the same in case we need to interact with external consumers from the community who are used to this.",
+      "parentUuid": "f4418dbc_6e92c838",
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "711bd63a_8083a49d",
         "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2024-03-22T23:13:20Z",
       "side": 1,
       "message": "These feel distinct enough that they should either be their own protocols, or we should just have one generic GBL protocol for all our EFI callbacks. Tucking fastboot under something called `EFI_AVB_PROTOCOL` feels confusing.",
+      "range": {
+        "startLine": 4,
+        "startChar": 69,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff25340_30018f0f",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "Done. The protocol is renamed to `EFI_ANDROID_BOOT_PROTOCOL` to be more general. I worry that `GBL` will be more referring to our GBL UEFI app specifically in the future and it sounds a little strange that a protocol is defined for a specific binary.",
+      "parentUuid": "711bd63a_8083a49d",
       "range": {
         "startLine": 4,
         "startChar": 69,
@@ -71,6 +113,30 @@
       "writtenOn": "2024-03-22T23:13:20Z",
       "side": 1,
       "message": "nit: I would reorder this as \"platform-specific AVB operations\" - it\u0027s slightly less ambiguous this way since the adjective clause \"platform-specific\" comes first so is more clearly describing the \"AVB operations\".",
+      "range": {
+        "startLine": 17,
+        "startChar": 38,
+        "endLine": 17,
+        "endChar": 70
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cb4b61_3a8c8453",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da970718_add41602",
       "range": {
         "startLine": 17,
         "startChar": 38,
@@ -106,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27864527_8b5186b5",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "My concern about the term `GBL` is that I think in the future it will be referring more and more to the UEFI app binary we build. `EFI_GBL*` will make it sound like the protocol is only for running a specific EFI binary. My impression about UEFI interfaces is that they are defined to support EFI apps in general to do a certain type of task. Thus I think it\u0027s more appropriate to position our protocol as interfaces for any EFI application that wants to implement an Android bootloader that is in compliance with the Android Verified Boot requirement and tooling interfaces such as Fastboot over USB. The GBL UEFI app we build is just one reference application.\n\nI renamed the protocol to `EFI_ANDROID_BOOT_PROTOCOL`. This might be less confusing for developers who are very familiar with the term `libavb`.",
+      "parentUuid": "7cd82551_dce6f864",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78c96db5_e0cc41bf",
         "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
         "patchSetId": 2
@@ -117,6 +207,30 @@
       "writtenOn": "2024-03-22T23:13:20Z",
       "side": 1,
       "message": "nit: indent (official UEFI docs look like they\u0027re using single-space indent for docs, but I think it\u0027s also fine if we want to use 2 or 4)",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 6
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a783ab43_3dde3379",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "Done. Added indent",
+      "parentUuid": "78c96db5_e0cc41bf",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -140,6 +254,30 @@
       "writtenOn": "2024-03-22T23:13:20Z",
       "side": 1,
       "message": "It can help readability and discoverability to use a common prefix for grouped items, so here maybe `*_FASTBOOT_USB_INTERFACE_START` and `*_FASTBOOT_USB_INTERFACE_STOP` to keep a consistent `FASTBOOT_USB_*` prefix?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885bfb86_0b23bdfc",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "482d284f_f200612e",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -175,6 +313,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec31487c_cf49980f",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "Based on markdown doc https://www.markdownguide.org/basic-syntax/#line-breaks. Adding 2 spaces before a linebreak will render as a regular line break instead of a paragraph break. I tested and confirmed it in VS Code markdown preview. This would create the same doc style as that used by the [microsoft doc webpage](https://github.com/MicrosoftDocs/windows-driver-docs/blob/staging/windows-driver-docs-pr/bringup/efi-usbfn-io-protocol-configureenableendpointsex.md#parameters), which I think looks better than the UEFI pdf style which requires a boldface param name follows by what looks like a 2x space.",
+      "parentUuid": "e98dc1cc_0a46a837",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5004acb4_d4f313a5",
         "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
         "patchSetId": 2
@@ -186,6 +348,30 @@
       "writtenOn": "2024-03-22T23:13:20Z",
       "side": 1,
       "message": "optional: would it make sense to start with `0` and indicate here that we aren\u0027t backwards-compatible yet, and only start guaranteeing ABI stability on v1?",
+      "range": {
+        "startLine": 57,
+        "startChar": 52,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6fac6c_a19a7d95",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "Done. The revision constant is set to 0. The description of `Revision` follows that of all other `Revisions` from other protocols in the UEFI spec.",
+      "parentUuid": "5004acb4_d4f313a5",
       "range": {
         "startLine": 57,
         "startChar": 52,
@@ -219,6 +405,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00cf43de_53521de1",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1f995b7_d2dcf6f2",
+      "range": {
+        "startLine": 66,
+        "startChar": 36,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb46acbb_d5aa7af9",
@@ -242,6 +452,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a1307b_806bbe98",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb46acbb_d5aa7af9",
+      "range": {
+        "startLine": 70,
+        "startChar": 42,
+        "endLine": 70,
+        "endChar": 51
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bf82956_a0a409f8",
@@ -255,6 +489,30 @@
       "writtenOn": "2024-03-22T23:13:20Z",
       "side": 1,
       "message": "These should either be constants we define or parameters we provide to this function.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 15
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d978105_a796a719",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "In the UEFI spec, it looks like a related definition is added only if the type/constant is defined by the protocol and is part of the interface definition.  But these code are not defined by our protocol but by usb.org and adb/fastboot protocol. They are mandatory requirement only meant for the platform owner who implement the interface. I have added more clarification about where the codes come from so it should be clear for the platform USB owner .",
+      "parentUuid": "2bf82956_a0a409f8",
       "range": {
         "startLine": 109,
         "startChar": 0,
@@ -311,6 +569,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "969cf84d_fd467cba",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2022c31e_6ac8c9f1",
+      "range": {
+        "startLine": 112,
+        "startChar": 74,
+        "endLine": 112,
+        "endChar": 79
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9c43e7_b769d7ba",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03b63d55_1158498b",
+      "range": {
+        "startLine": 112,
+        "startChar": 17,
+        "endLine": 112,
+        "endChar": 26
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33b0f46d_8bc1e6f8",
@@ -334,6 +640,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9c772b_45081425",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "I was using [EFI_SIMPLE_NETWORK.Receive()](https://uefi.org/specs/UEFI/2.9_A/24_Network_Protocols_SNP_PXE_BIS.html#efi-simple-network-receive) as a reference. It seems that the practice is to specify this requirement in the returned error code `EFI_BUFFER_TOO_SMALL`",
+      "parentUuid": "33b0f46d_8bc1e6f8",
+      "range": {
+        "startLine": 192,
+        "startChar": 16,
+        "endLine": 192,
+        "endChar": 25
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2262e52d_e349393e",
@@ -347,6 +677,30 @@
       "writtenOn": "2024-03-22T23:13:20Z",
       "side": 1,
       "message": "Would it simplify things to have `StartFastbootUsbInterface()` provide the maximum packet sizes up front, then the implementation doesn\u0027t have to worry about these buffer overflow cases? Or do you think the USB packet sizes might fluctuate while the interface is running?",
+      "range": {
+        "startLine": 238,
+        "startChar": 52,
+        "endLine": 239,
+        "endChar": 28
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f63172fe_1c4812ec",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T16:34:23Z",
+      "side": 1,
+      "message": "Done. Added it as an output argument in the `FastbootUsbInterfaceStart()` interface.",
+      "parentUuid": "2262e52d_e349393e",
       "range": {
         "startLine": 238,
         "startChar": 52,
