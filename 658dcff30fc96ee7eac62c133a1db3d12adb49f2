@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f01ee13_0c0d227c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T23:39:05Z",
+      "side": 1,
+      "message": "Good point. The Send interface is made non-blocking. Added a `EFI_ANDROID_BOOT_PROTOCOL.FastbootUsbGetSendStatus()` to poll status.",
+      "parentUuid": "54e1721d_1df827dd",
+      "revId": "658dcff30fc96ee7eac62c133a1db3d12adb49f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "683fc24b_d6dbf800",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff54925_c485ecd5",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T23:39:05Z",
+      "side": 1,
+      "message": "I think unless marked with OPTIONAL, they are all required to be non-null",
+      "parentUuid": "683fc24b_d6dbf800",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 56
+      },
+      "revId": "658dcff30fc96ee7eac62c133a1db3d12adb49f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "131a3e9e_a3a9d96a",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-03-25T21:31:36Z",
       "side": 1,
       "message": "I think we should explicitly state here that this means partial packets can be sent, and that the caller is responsible for making sure the full packet is sent.",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 28
+      },
+      "revId": "658dcff30fc96ee7eac62c133a1db3d12adb49f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3ba65b_4181a08f",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T23:39:05Z",
+      "side": 1,
+      "message": "Done. The doc is corrected. As output, it is only intended to be set to the max packet size when the input size is greater than it.",
+      "parentUuid": "131a3e9e_a3a9d96a",
       "range": {
         "startLine": 243,
         "startChar": 0,
