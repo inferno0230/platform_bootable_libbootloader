@@ -120,7 +120,7 @@ pub use multi_blocks::{with_id, AsMultiBlockDevices};
 pub type Result<T> = core::result::Result<T, StorageError>;
 
 /// Error code for this library.
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Copy, Clone, PartialEq)]
 pub enum StorageError {
     ArithmeticOverflow,
     OutOfRange,
@@ -260,14 +260,19 @@ pub trait AsBlockDevice {
     ///   smaller bound on it, it is recommended to always return 128.
     fn with(&mut self, f: &mut dyn FnMut(&mut dyn BlockIo, &mut [u8], u64));
 
-    // Returns the block size of the underlying `BlockIo`
+    /// Returns the block size of the underlying `BlockIo`
     fn block_size(&mut self) -> Result<u64> {
         with_partitioned_scratch(self, |io, _, _, _| io.block_size())
     }
 
-    // Returns the number of blocks of the underlying `BlockIo`
+    /// Returns the number of blocks of the underlying `BlockIo`
     fn num_blocks(&mut self) -> Result<u64> {
         with_partitioned_scratch(self, |io, _, _, _| io.num_blocks())
+    }
+
+    /// Returns the total size in number of bytes.
+    fn total_size(&mut self) -> Result<u64> {
+        mul(self.block_size()?, self.num_blocks()?)
     }
 
     /// Read data from the block device.

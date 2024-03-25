@@ -43,18 +43,18 @@ pub trait AsMultiBlockDevices {
     }
 
     /// Checks that a partition exists and is unique among all block devices with GPT.
-    fn check_part(&mut self, part: &str) -> Result<()> {
-        let mut count = 0usize;
-        self.for_each_until(&mut |v, _| {
-            count += (|| -> Result<bool> { Ok(v.find_partition(part).is_ok()) })().unwrap_or(false)
-                as usize;
-            count > 1
+    ///
+    /// Returns the block device ID for the partition.
+    fn check_part(&mut self, part: &str) -> Result<u64> {
+        let mut res = Err(StorageError::NotExist);
+        self.for_each_until(&mut |v, id| {
+            res = match v.find_partition(part).map(|_| id) {
+                Ok(_) if res.is_ok() => Err(StorageError::PartitionNotUnique),
+                v => v.or(res),
+            };
+            res.err() == Some(StorageError::PartitionNotUnique)
         });
-        match count {
-            1 => Ok(()),
-            0 => Err(StorageError::NotExist),
-            _ => Err(StorageError::PartitionNotUnique),
-        }
+        res
     }
 
     /// Returns the block size and `GptEntry` for a partition.
