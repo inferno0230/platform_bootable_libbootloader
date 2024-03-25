@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1653db37_3eda5e3b",
+        "filename": "gbl/libgbl/src/slots/android.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-25T22:43:29Z",
+      "side": 1,
+      "message": "Should we use bindgen for this? so that we have a single source of truth from the header file and it also generates [Bitfield](https://rust-lang.github.io/rust-bindgen/using-bitfields.html#using-the-bitfield-types-generated-by-bindgen) getter/setter methods that take care of nuances such as \"Overflowing a bitfield will result in the same behavior as in C/C++: the bitfield will be set to 0.\"",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "6ed757b9d9b4ed8284c60b2b26377946e4bd03ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
