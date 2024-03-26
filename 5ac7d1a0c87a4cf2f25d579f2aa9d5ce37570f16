@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7aa7d4_3c465129",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-26T16:24:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "63ae27a8_414492a3",
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "711bd63a_8083a49d",
@@ -194,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18079125_056f3ce1",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-26T16:24:47Z",
+      "side": 1,
+      "message": "Ack that works thanks. `ANDROID` might be somewhat confusing when we add details for Fuchsia but we can always rename later too if we need.",
+      "parentUuid": "27864527_8b5186b5",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78c96db5_e0cc41bf",
@@ -325,6 +367,30 @@
       "side": 1,
       "message": "Based on markdown doc https://www.markdownguide.org/basic-syntax/#line-breaks. Adding 2 spaces before a linebreak will render as a regular line break instead of a paragraph break. I tested and confirmed it in VS Code markdown preview. This would create the same doc style as that used by the [microsoft doc webpage](https://github.com/MicrosoftDocs/windows-driver-docs/blob/staging/windows-driver-docs-pr/bringup/efi-usbfn-io-protocol-configureenableendpointsex.md#parameters), which I think looks better than the UEFI pdf style which requires a boldface param name follows by what looks like a 2x space.",
       "parentUuid": "e98dc1cc_0a46a837",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e6948e_a858855e",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-26T16:24:47Z",
+      "side": 1,
+      "message": "Huh interesting, didn\u0027t know about the trailing space trick thanks.\n\nI was looking at the HTML spec e.g. https://uefi.org/specs/UEFI/2.10/07_Services_Boot_Services.html#efi-boot-services-createevent where the params seem to be in a specific header style, but this seems fine too. The trailing double-space is slightly annoying with the Gerrit linter flagging all of them, but it\u0027s not a huge deal.",
+      "parentUuid": "ec31487c_cf49980f",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -513,6 +579,30 @@
       "side": 1,
       "message": "In the UEFI spec, it looks like a related definition is added only if the type/constant is defined by the protocol and is part of the interface definition.  But these code are not defined by our protocol but by usb.org and adb/fastboot protocol. They are mandatory requirement only meant for the platform owner who implement the interface. I have added more clarification about where the codes come from so it should be clear for the platform USB owner .",
       "parentUuid": "2bf82956_a0a409f8",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 15
+      },
+      "revId": "5ac7d1a0c87a4cf2f25d579f2aa9d5ce37570f16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "358c3e2e_9ea189a3",
+        "filename": "gbl/efi_avb_protocol/EFI_AVB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-26T16:24:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8d978105_a796a719",
       "range": {
         "startLine": 109,
         "startChar": 0,

@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c42339c5_a7b520a6",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-26T16:24:47Z",
+      "side": 1,
+      "message": "Would it be worth mentioning somewhere why we don\u0027t use `EFI_USB2_HC_PROTOCOL` (maybe in the note at the end)? Since initially it might seem confusing to a reader that we\u0027re creating a separate more specific USB protocol instead of using the existing generic one.",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a62104_65d22cdc",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-26T16:24:47Z",
+      "side": 1,
+      "message": "I\u0027m also thinking about the case where a device may want to time out if there\u0027s no USB connection detected (as we do on smart displays to protect against accidental Vol+ presses). Do you think it\u0027s useful to explicitly support and detect these cases e.g. maybe with `EFI_NO_RESPONSE`, or should we just group that case under `EFI_DEVICE_ERROR`?\n\nI suppose if we wouldn\u0027t do anything differently in this case it\u0027s probably not worth disambiguating from a generic device error.",
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "719c893c_88f5522b",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-26T16:24:47Z",
+      "side": 1,
+      "message": "Should we also allow `EFI_UNSUPPORTED` for devices that don\u0027t do USB fastboot e.g. NUC? (assuming we\u0027re also going to add non-fastboot APIs to this protocol; if we expect this to just be USB fastboot stuff and AVB APIs will be a separate protocol then the implementation can just not provide this protocol when USB isn\u0027t supported)",
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55cf4227_656b3f59",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-26T16:24:47Z",
+      "side": 1,
+      "message": "Should this be `EFI_BAD_BUFFER_SIZE` to match `FastbootUsbSend()` below?",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 22
+      },
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3e0f28_426d0dac",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-26T16:24:47Z",
+      "side": 1,
+      "message": "WDYT about letting this API borrow the packet instead and providing an `EFI_EVENT` param that the caller can wait on to determine when the packet has been released? This would avoid making an additional copy of the data, and we wouldn\u0027t need the `FastbootUsbGetSendStatus()` API at all.",
+      "range": {
+        "startLine": 260,
+        "startChar": 27,
+        "endLine": 261,
+        "endChar": 51
+      },
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
