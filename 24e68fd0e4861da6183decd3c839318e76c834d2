@@ -167,6 +167,30 @@
       },
       "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bab7add_bbce8e45",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-26T16:54:23Z",
+      "side": 1,
+      "message": "Never mind, it looks like David asked the same question above.",
+      "parentUuid": "93e5ea20_e8705b78",
+      "range": {
+        "startLine": 295,
+        "startChar": 6,
+        "endLine": 295,
+        "endChar": 8
+      },
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
