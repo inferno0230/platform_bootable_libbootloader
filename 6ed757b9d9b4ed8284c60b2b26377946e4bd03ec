@@ -63,6 +63,30 @@
       },
       "revId": "6ed757b9d9b4ed8284c60b2b26377946e4bd03ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e723cf69_686b83d5",
+        "filename": "gbl/libgbl/src/slots/android.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-26T18:46:01Z",
+      "side": 1,
+      "message": "I think the bootloader_message.h comes from [here](https://android.googlesource.com/platform/bootable/recovery/+/main/bootloader_message/include/bootloader_message/bootloader_message.h). So we want to add this repo to the manifest https://android.googlesource.com/platform/bootable/recovery/. \n\nHere is an example CL https://r.android.com/2964884. You\u0027ll need do make this change in the [kernel/manifest](https://android.git.corp.google.com/kernel/manifest/) repo in the uefi-gbl-mainline branch. So the checkout command will be\n```\nmkdir -p android/kernel/manifest \u0026\u0026 cd android/kernel/manifest\ngit clone sso://android/kernel/manifest\ngit checkout -b add-ab-deps --track origin/uefi-gbl-mainline\n```\nThen you can start making changes and upload commit via \n```\ngit push origin HEAD:refs/for/uefi-gbl-mainline\n```",
+      "parentUuid": "f39fab37_7c3b6863",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "6ed757b9d9b4ed8284c60b2b26377946e4bd03ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
