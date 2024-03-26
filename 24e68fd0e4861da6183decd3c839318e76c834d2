@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d2f12a_055f9286",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-26T20:56:20Z",
+      "side": 1,
+      "message": "Done. Added an addition note explaining why existing USB protocol is not used.",
+      "parentUuid": "c42339c5_a7b520a6",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 15
+      },
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42a62104_65d22cdc",
@@ -76,6 +100,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "352457fa_1855b18a",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-26T20:56:20Z",
+      "side": 1,
+      "message": "Done. Added `EFI_NO_RESPONSE` in case we need log verboseness",
+      "parentUuid": "42a62104_65d22cdc",
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f699a7db_fd126def",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-26T20:56:20Z",
+      "side": 1,
+      "message": "Done. Added. This will apply to emulator as well.",
+      "parentUuid": "229e1248_9c7cb62b",
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55cf4227_656b3f59",
@@ -89,6 +149,30 @@
       "writtenOn": "2024-03-26T16:24:47Z",
       "side": 1,
       "message": "Should this be `EFI_BAD_BUFFER_SIZE` to match `FastbootUsbSend()` below?",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 22
+      },
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0085b467_dca9b291",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-26T20:56:20Z",
+      "side": 1,
+      "message": "By looking at examples such as the [EFI_UDP6_PROTOCOL](https://uefi.org/specs/UEFI/2.10/30_Network_Protocols_UDP_and_MTFTP.html?highlight\u003defi_bad_buffer_size#efi-udp6-protocol). It seems common to used `EFI_BUFFER_TOO_SMALL` for not enough buffer receiving data and `EFI_BAD_BUFFER_SIZE` for sending more than the device can handle",
+      "parentUuid": "55cf4227_656b3f59",
       "range": {
         "startLine": 222,
         "startChar": 2,
@@ -136,6 +220,30 @@
       "side": 1,
       "message": "+1\nIt\u0027s much nicer to check events than to do manual buffer lifetime tracking.",
       "parentUuid": "0c3e0f28_426d0dac",
+      "range": {
+        "startLine": 260,
+        "startChar": 27,
+        "endLine": 261,
+        "endChar": 51
+      },
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0524c2ae_0d902eef",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-03-26T20:56:20Z",
+      "side": 1,
+      "message": "I added a `EFI_EVENT WaitForSendCompletion` in the protocol structure, similar to `EFI_SIMPLE_NETWORK_PROTOCOL.WaitForpacket`, `EFI_SIMPLE_TEXT_INPUT_PROTOCOL.WaitForKey`. FastbootUsbGetSendStatus() is removed.\n\nI think it\u0027s better to keep user and driver buffer separated. IIUC a USB packet needs to be placed in a dedicated DMA buffer first for the USB driver to send. Letting driver retain arbitrary user buffer is not going to avoid the copy unless the user buffer itself is a DMA buffer allocated by the driver via some additional interfaces such as `EFI_USBFN_IO_PROTOCOL.AllocateTransferBuffer()`. In the context of Fastboot, this at most makes command \"OKAY/INFO/FAIL...\" message slightly faster. This won\u0027t help cases like dumping partition, as that typically is done by reading to a large buffer first. Reading/sending by 64/512/1024bytes chunk at a time will likely introduce too much overhead. Besides, when driver can retained buffer, application code becomes very fragile and difficult to ensure safety , as we have seen when handling [`EFI_SIMPLE_NETWORK.transmit()` in GBL](https://android.googlesource.com/platform/bootable/libbootloader/+/refs/heads/main/gbl/efi/src/net.rs#213)",
+      "parentUuid": "c74921d5_cce885a5",
       "range": {
         "startLine": 260,
         "startChar": 27,
