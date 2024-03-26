@@ -39,6 +39,30 @@
       },
       "revId": "6ed757b9d9b4ed8284c60b2b26377946e4bd03ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39fab37_7c3b6863",
+        "filename": "gbl/libgbl/src/slots/android.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-26T17:56:49Z",
+      "side": 1,
+      "message": "I\u0027m running into problems with the bindgen step. I\u0027ve set up the bindgen rule and the generated rust library, added the relevant entry to the workspace file, and copied the structure from `libfdt`.\n\nHowever, when I try to build I get the following error:\n```\nexternal/android_boot_control/include/private/boot_control_definition.h:19:10:\nfatal error: \u0027bootloader_message/bootloader_message.h\u0027 file not found\n```\n\nThe file doesn\u0027t exist at all in the the current checkout, so I\u0027m guessing that we need to add something to the manifest. I\u0027m not sure what to add or how.\nThere may be an alternative. The `bootloader_message.h` doesn\u0027t define any types for the two structures we need from `boot_control_definition.h`, so if there is any way to tell bindgen/clang that this include should be ignored that would also solve the problem.",
+      "parentUuid": "1653db37_3eda5e3b",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "6ed757b9d9b4ed8284c60b2b26377946e4bd03ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
