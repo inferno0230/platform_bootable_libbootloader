@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "229e1248_9c7cb62b",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-26T16:33:24Z",
+      "side": 1,
+      "message": "Won\u0027t this case already be handled if we try to open the protocol on a NUC? This seems like it\u0027s handled by the driver binding logic.",
+      "parentUuid": "719c893c_88f5522b",
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55cf4227_656b3f59",
         "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
         "patchSetId": 9
@@ -99,6 +117,53 @@
         "startChar": 27,
         "endLine": 261,
         "endChar": 51
+      },
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74921d5_cce885a5",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-26T16:33:24Z",
+      "side": 1,
+      "message": "+1\nIt\u0027s much nicer to check events than to do manual buffer lifetime tracking.",
+      "parentUuid": "0c3e0f28_426d0dac",
+      "range": {
+        "startLine": 260,
+        "startChar": 27,
+        "endLine": 261,
+        "endChar": 51
+      },
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e5ea20_e8705b78",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-03-26T16:33:24Z",
+      "side": 1,
+      "message": "I\u0027m getting little pink squares in the diff after some of the markdown. It looks like those are trailing tabs. Are they necessary, or should they be cleaned up?",
+      "range": {
+        "startLine": 295,
+        "startChar": 6,
+        "endLine": 295,
+        "endChar": 8
       },
       "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
