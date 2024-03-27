@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d17f7e6_aca9fb66",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-27T23:54:10Z",
+      "side": 1,
+      "message": "Why do we need a new explicit lifetime here?",
+      "range": {
+        "startLine": 405,
+        "startChar": 49,
+        "endLine": 405,
+        "endChar": 50
+      },
+      "revId": "68476811b22cded9c98a67ad6eca2048837eafde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf536bb4_dcb3d361",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-27T23:54:10Z",
+      "side": 1,
+      "message": "Since we\u0027re wrapping this object in an accessor anyway, would it be easier to just pipe to `send()` here directly rather than returning the object?\n\n```\npub fn info_send(\u0026mut self, msg: \u0026str) -\u003e Result\u003c(), CommandError\u003e {\n  // No-op if info is not allowed here (or could return bool to indicate this)\n  // otherwise call fb_info.send()\n}\n```",
+      "range": {
+        "startLine": 405,
+        "startChar": 11,
+        "endLine": 405,
+        "endChar": 18
+      },
+      "revId": "68476811b22cded9c98a67ad6eca2048837eafde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1071b69e_b380dd1e",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-27T23:54:10Z",
+      "side": 1,
+      "message": "optional: in the no-info cases it might be helpful to add a quick comment indicating why info is disallowed here.",
+      "range": {
+        "startLine": 712,
+        "startChar": 47,
+        "endLine": 712,
+        "endChar": 51
+      },
+      "revId": "68476811b22cded9c98a67ad6eca2048837eafde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30bb0f16_dc4908b2",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-27T23:54:10Z",
+      "side": 1,
+      "message": "optional: since we have `GPT_NAME_LEN_U16` it might be clearer to name this `GPT_NAME_LEN_U8` for consistency and so callers don\u0027t accidentally use this one thinking it\u0027s in UTF-16 units.",
+      "range": {
+        "startLine": 26,
+        "startChar": 17,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "68476811b22cded9c98a67ad6eca2048837eafde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6308c4b7_3718c13a",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-27T23:54:10Z",
+      "side": 1,
+      "message": "This is a bit confusing, at this point reading this code it looks like we\u0027re double-counting the partition start offset, once in `self.check_range()` and then another time in `dev.read_gpt_partition()`.\n\nLater on if you read the rest of the file it seems that `GblFbPartition.offset` isn\u0027t actually the partition offset itself but an offset from the start of the partition, but it\u0027s not clear at this point.\n\nIt might help to rename either the struct or offset/size fields, maybe something like `FbPartitionWindow` or `window_offset`/`window_size`?",
+      "range": {
+        "startLine": 65,
+        "startChar": 49,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "68476811b22cded9c98a67ad6eca2048837eafde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e573beb_450a970e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-27T23:54:10Z",
+      "side": 1,
+      "message": "It\u0027s not immediately clear here who this documentation is for, e.g. when these different format strings are used. If this is just indicating what strings we support for `fastboot fetch` it might be useful to provide a few sample fastboot commands.",
+      "revId": "68476811b22cded9c98a67ad6eca2048837eafde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
