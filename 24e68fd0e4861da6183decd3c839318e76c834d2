@@ -254,6 +254,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11007471_9f55f4ff",
+        "filename": "gbl/docs/EFI_ANDROID_BOOT_PROTOCOL.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-27T21:07:05Z",
+      "side": 1,
+      "message": "Ack makes sense thanks.\n\n\u003e as we have seen when handling EFI_SIMPLE_NETWORK.transmit() in GBL\n\nI think the problem here is not so much the borrowing, but that the protocol has no way to return the borrowed buffer to the right caller. If each packet was just tagged with an owner ID or something so you can just request your own buffers it would be totally usable.\n\nBut in this case what you say about DMA buffers etc makes sense",
+      "parentUuid": "0524c2ae_0d902eef",
+      "range": {
+        "startLine": 260,
+        "startChar": 27,
+        "endLine": 261,
+        "endChar": 51
+      },
+      "revId": "24e68fd0e4861da6183decd3c839318e76c834d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93e5ea20_e8705b78",
