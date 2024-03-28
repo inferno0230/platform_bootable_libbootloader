@@ -258,6 +258,14 @@ pub trait FastbootImplementation {
         utils: &mut FastbootUtils,
     ) -> Result<(), CommandError>;
 
+    /// Backend for `fastboot flash ...`
+    ///
+    /// # Args
+    ///
+    /// * `part`: Name of the partition.
+    /// * `utils`: A mutable reference to an instance of `FastbootUtils`.
+    fn flash(&mut self, part: &str, utils: &mut FastbootUtils) -> Result<(), CommandError>;
+
     /// Backend for `fastboot get_staged ...`
     ///
     /// # Args
@@ -608,6 +616,7 @@ impl<'a> Fastboot<'a> {
                     match cmd {
                         "getvar" => self.get_var(args, transport, fb_impl)?,
                         "download" => self.download(args, transport, fb_impl)?,
+                        "flash" => self.flash(cmd_str, transport, fb_impl)?,
                         "upload" => self.upload(transport, fb_impl)?,
                         "fetch" => self.fetch(&cmd_str, args, transport, fb_impl)?,
                         _ if cmd_str.starts_with("oem ") => {
@@ -780,6 +789,24 @@ impl<'a> Fastboot<'a> {
         Ok(())
     }
 
+    /// Method for handling "fastboot flash ...".
+    fn flash(
+        &mut self,
+        cmd: &str,
+        transport: &mut impl Transport,
+        fb_impl: &mut impl FastbootImplementation,
+    ) -> Result<(), TransportError> {
+        let mut res = [0u8; MAX_RESPONSE_SIZE];
+        match (|| -> Result<(), CommandError> {
+            let part =
+                cmd.strip_prefix("flash:").ok_or::<CommandError>("Missing arguments".into())?;
+            fb_impl.flash(part, &mut self.utils(Some(&mut FastbootInfoSender::new(transport))))
+        })() {
+            Err(e) => transport.send_packet(fastboot_fail!(res, "{}", e.to_str())),
+            _ => transport.send_packet(fastboot_okay!(res, "")),
+        }
+    }
+
     /// Method for handling "fastboot get_staged ...".
     fn upload(
         &mut self,
@@ -805,9 +832,10 @@ impl<'a> Fastboot<'a> {
         transport: &mut impl Transport,
         fb_impl: &mut impl FastbootImplementation,
     ) -> Result<(), TransportError> {
-        let cmd = cmd.strip_prefix("fetch:").unwrap();
         let mut res = [0u8; MAX_RESPONSE_SIZE];
         match with_upload_builder(transport, |upload_builder| -> Result<(), CommandError> {
+            let cmd =
+                cmd.strip_prefix("fetch:").ok_or::<CommandError>("Missing partition".into())?;
             if args.clone().count() < 3 {
                 return Err("Not enough argments".into());
             }
@@ -962,6 +990,7 @@ mod test {
     struct FastbootTest<'a> {
         // A mapping from (variable name, argument) to variable value.
         vars: BTreeMap<(&'static str, &'static [&'static str]), &'static str>,
+        flash_cb: Option<&'a mut dyn FnMut(&str, &mut FastbootUtils) -> Result<(), CommandError>>,
         upload_cb: Option<
             &'a mut dyn FnMut(UploadBuilder, &mut FastbootUtils) -> Result<(), CommandError>,
         >,
@@ -1006,6 +1035,10 @@ mod test {
                 f(var, config, value)?;
             }
             Ok(())
+        }
+
+        fn flash(&mut self, part: &str, utils: &mut FastbootUtils) -> Result<(), CommandError> {
+            (self.flash_cb.as_mut().unwrap())(part, utils)
         }
 
         fn upload(
@@ -1325,6 +1358,43 @@ mod test {
     }
 
     #[test]
+    fn test_flash() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        const DOWNLOAD_BUFFER_LEN: usize = 2048;
+        let mut download_buffer = vec![0u8; DOWNLOAD_BUFFER_LEN];
+        let download_content: Vec<u8> = (0..1024).into_iter().map(|v| v as u8).collect();
+        let mut fastboot = Fastboot::new(&mut download_buffer[..]);
+        let mut transport = TestTransport::new();
+        transport.add_input(format!("download:{:#x}", download_content.len()).as_bytes());
+        transport.add_input(&download_content[..]);
+        transport.add_input(b"flash:boot_a:0::");
+
+        let mut flash_cb = |part: &str, utils: &mut FastbootUtils| {
+            assert_eq!(part, "boot_a:0::");
+            assert_eq!(utils.download_data().to_vec(), download_content);
+            Ok(())
+        };
+        fastboot_impl.flash_cb = Some(&mut flash_cb);
+        let _ = fastboot.run(&mut transport, &mut fastboot_impl);
+        assert_eq!(
+            transport.out_queue,
+            VecDeque::<Vec<u8>>::from([b"DATA0x400".into(), b"OKAY".into(), b"OKAY".into(),])
+        );
+    }
+
+    #[test]
+    fn test_flash_missing_partition() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        let mut fastboot = Fastboot::new(&mut []);
+        let mut transport = TestTransport::new();
+        transport.add_input(b"flash");
+        let mut flash_cb = |_: &str, _: &mut FastbootUtils| Ok(());
+        fastboot_impl.flash_cb = Some(&mut flash_cb);
+        let _ = fastboot.run(&mut transport, &mut fastboot_impl);
+        assert_eq!(transport.out_queue, [b"FAILMissing partition"].into());
+    }
+
+    #[test]
     fn test_upload() {
         let mut fastboot_impl: FastbootTest = Default::default();
         const DOWNLOAD_BUFFER_LEN: usize = 2048;
@@ -1435,6 +1505,8 @@ mod test {
         let mut download_buffer = vec![0u8; 2048];
         let mut fastboot = Fastboot::new(&mut download_buffer[..]);
         let mut transport = TestTransport::new();
+        transport.add_input(b"fetch");
+        transport.add_input(b"fetch:");
         transport.add_input(b"fetch:boot_a");
         transport.add_input(b"fetch:boot_a:200");
         transport.add_input(b"fetch:boot_a::400");
