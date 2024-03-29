@@ -145,27 +145,20 @@ impl AsBlockDevice for SelectedBlockDevice<'_> {
 
 #[cfg(test)]
 mod test {
-    use super::*;
-    use crate::gpt::test::gpt_block_device;
-    use crate::test::TestBlockDevice;
-    use crate::AsMultiBlockDevices;
-
-    impl<B: AsBlockDevice> AsMultiBlockDevices for Vec<B> {
-        fn for_each_until(&mut self, f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64) -> bool) {
-            for (idx, ele) in self.iter_mut().enumerate() {
-                if f(ele, u64::try_from(idx).unwrap()) {
-                    return;
-                }
-            }
-        }
-    }
+    use gbl_storage_testlib::{
+        AsBlockDevice, AsMultiBlockDevices, TestBlockDeviceBuilder, TestMultiBlockDevices,
+    };
 
     #[test]
     fn test_get() {
-        let devs = &mut vec![
-            gpt_block_device(128, include_bytes!("../test/gpt_test_1.bin")),
-            gpt_block_device(128, include_bytes!("../test/gpt_test_2.bin")),
-        ];
+        let mut devs: TestMultiBlockDevices = TestMultiBlockDevices(vec![
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../test/gpt_test_1.bin"))
+                .build(),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../test/gpt_test_2.bin"))
+                .build(),
+        ]);
         devs.sync_gpt_all(&mut |_, _, _| panic!("GPT sync failed"));
         devs.get(0).unwrap();
         devs.get(1).unwrap();
@@ -177,7 +170,10 @@ mod test {
         let off = 512; // Randomly selected offset.
         let blk_0 = include_bytes!("../test/gpt_test_1.bin");
         let blk_1 = include_bytes!("../test/gpt_test_2.bin");
-        let mut devs = vec![gpt_block_device(128, blk_0), gpt_block_device(128, blk_1)];
+        let mut devs = TestMultiBlockDevices(vec![
+            TestBlockDeviceBuilder::new().set_data(blk_0).build(),
+            TestBlockDeviceBuilder::new().set_data(blk_1).build(),
+        ]);
 
         let mut out = vec![0u8; blk_0[off..].len()];
         devs.get(0).unwrap().read(u64::try_from(off).unwrap(), &mut out[..]).unwrap();
@@ -191,26 +187,30 @@ mod test {
     #[test]
     fn test_multi_block_write() {
         let off = 512; // Randomly selected offset.
-        let mut blk_0 = Vec::from(include_bytes!("../test/gpt_test_1.bin"));
-        let mut blk_1 = Vec::from(include_bytes!("../test/gpt_test_2.bin"));
-        let mut devs = vec![
-            gpt_block_device(128, &vec![0u8; blk_0.len()][..]),
-            gpt_block_device(128, &vec![0u8; blk_1.len()][..]),
-        ];
+        let mut blk_0 = include_bytes!("../test/gpt_test_1.bin").to_vec();
+        let mut blk_1 = include_bytes!("../test/gpt_test_2.bin").to_vec();
+        let mut devs = TestMultiBlockDevices(vec![
+            TestBlockDeviceBuilder::new().set_size(blk_0.len()).build(),
+            TestBlockDeviceBuilder::new().set_size(blk_1.len()).build(),
+        ]);
 
         devs.get(0).unwrap().write(u64::try_from(off).unwrap(), &mut blk_0[off..]).unwrap();
-        assert_eq!(blk_0[off..], devs[0].io.storage[off..]);
+        assert_eq!(blk_0[off..], devs.0[0].io.storage[off..]);
 
         devs.get(1).unwrap().write(u64::try_from(off).unwrap(), &mut blk_1[off..]).unwrap();
-        assert_eq!(blk_1[off..], devs[1].io.storage[off..]);
+        assert_eq!(blk_1[off..], devs.0[1].io.storage[off..]);
     }
 
     #[test]
     fn test_multi_block_gpt_partition_size() {
-        let devs = &mut vec![
-            gpt_block_device(128, include_bytes!("../test/gpt_test_1.bin")),
-            gpt_block_device(128, include_bytes!("../test/gpt_test_2.bin")),
-        ];
+        let mut devs = TestMultiBlockDevices(vec![
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../test/gpt_test_1.bin"))
+                .build(),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../test/gpt_test_2.bin"))
+                .build(),
+        ]);
         devs.sync_gpt_all(&mut |_, _, _| panic!("GPT sync failed"));
 
         assert_eq!(devs.find_partition("boot_a").and_then(|v| v.size()).unwrap(), 8 * 1024);
@@ -242,7 +242,7 @@ mod test {
     /// It verifies that data read partition `part` at offset `off` is the same as
     /// `expected[off..]`.
     fn check_read_partition(
-        devs: &mut Vec<TestBlockDevice>,
+        devs: &mut TestMultiBlockDevices,
         part: &str,
         off: u64,
         part_data: &[u8],
@@ -257,10 +257,14 @@ mod test {
     fn test_multi_block_gpt_read() {
         let off = 512u64; // Randomly selected offset.
 
-        let mut devs = vec![
-            gpt_block_device(128, include_bytes!("../test/gpt_test_1.bin")),
-            gpt_block_device(128, include_bytes!("../test/gpt_test_2.bin")),
-        ];
+        let mut devs = TestMultiBlockDevices(vec![
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../test/gpt_test_1.bin"))
+                .build(),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../test/gpt_test_2.bin"))
+                .build(),
+        ]);
         devs.sync_gpt_all(&mut |_, _, _| panic!("GPT sync failed"));
 
         let expect_boot_a = include_bytes!("../test/boot_a.bin");
@@ -279,7 +283,7 @@ mod test {
     /// A test helper for `AsMultiBlockDevices::write_gpt_partition`
     /// It verifies that `data[off..]` is correctly written to partition `part` at offset `off`.
     fn check_write_partition(
-        devs: &mut Vec<TestBlockDevice>,
+        devs: &mut TestMultiBlockDevices,
         part: &str,
         off: u64,
         data: &mut [u8],
@@ -301,10 +305,14 @@ mod test {
     fn test_multi_block_gpt_write() {
         let off = 512u64; // Randomly selected offset.
 
-        let mut devs = vec![
-            gpt_block_device(128, include_bytes!("../test/gpt_test_1.bin")),
-            gpt_block_device(128, include_bytes!("../test/gpt_test_2.bin")),
-        ];
+        let mut devs = TestMultiBlockDevices(vec![
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../test/gpt_test_1.bin"))
+                .build(),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../test/gpt_test_2.bin"))
+                .build(),
+        ]);
         devs.sync_gpt_all(&mut |_, _, _| panic!("GPT sync failed"));
 
         let expect_boot_a = &mut include_bytes!("../test/boot_a.bin").to_vec();
@@ -326,10 +334,14 @@ mod test {
 
     #[test]
     fn test_none_block_id_fail_with_non_unique_partition() {
-        let mut devs = vec![
-            gpt_block_device(128, include_bytes!("../test/gpt_test_1.bin")),
-            gpt_block_device(128, include_bytes!("../test/gpt_test_1.bin")),
-        ];
+        let mut devs = TestMultiBlockDevices(vec![
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../test/gpt_test_1.bin"))
+                .build(),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../test/gpt_test_1.bin"))
+                .build(),
+        ]);
         devs.sync_gpt_all(&mut |_, _, _| panic!("GPT sync failed"));
         assert!(devs.read_gpt_partition("boot_a", 0, &mut []).is_err());
         assert!(devs.write_gpt_partition_mut("boot_a", 0, &mut []).is_err());
