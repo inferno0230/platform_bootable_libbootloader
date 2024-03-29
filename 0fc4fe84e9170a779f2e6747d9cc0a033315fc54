@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c72254a_0d40d07c",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-29T16:40:01Z",
+      "side": 1,
+      "message": "optional/personal opinion: I find nested result/option types somewhat difficult to read, it took me a few minutes to understand what was happening here (the `unwrap_or()` at the end in particular because that exists for both `Option` and `Result` so it\u0027s hard to reason quickly which one it\u0027s being called on).\n\nWDYT about something a little more explicit here like:\n\n```\nmatch self.fb_info {\n  Some(info) \u003d\u003e info.send(msg).map(|_| true),\n  None \u003d\u003e Ok(false)\n}\n```",
+      "range": {
+        "startLine": 409,
+        "startChar": 8,
+        "endLine": 409,
+        "endChar": 85
+      },
+      "revId": "0fc4fe84e9170a779f2e6747d9cc0a033315fc54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858ad951_c7502f3d",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-03-29T16:40:01Z",
+      "side": 1,
+      "message": "Should these be `assert!()`?",
+      "range": {
+        "startLine": 1306,
+        "startChar": 12,
+        "endLine": 1306,
+        "endChar": 20
+      },
+      "revId": "0fc4fe84e9170a779f2e6747d9cc0a033315fc54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
