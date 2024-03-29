@@ -50,5 +50,6 @@ rust_test(
         "@avb//:avb_test",
         "@static_assertions",
         "@uuid",
+        "@gbl//libstorage:libstorage_testlib",
     ],
 )

@@ -256,68 +256,9 @@ fn sub(lhs: u64, rhs: u64) -> Result<u64, CommandError> {
 mod test {
     use super::*;
     use fastboot::test_utils::with_mock_upload_builder;
-    use gbl_storage::{required_scratch_size, AsBlockDevice, BlockIo};
+    use gbl_storage_testlib::{TestBlockDeviceBuilder, TestMultiBlockDevices};
     use std::string::String;
     use Vec;
-
-    const BLOCK_SIZE: u64 = 512;
-    const MAX_GPT_ENTRIES: u64 = 128;
-
-    // TODO(b/329138620): Migrate to common storage test library once available.
-    struct TestBlockIo(Vec<u8>);
-
-    impl BlockIo for TestBlockIo {
-        fn block_size(&mut self) -> u64 {
-            BLOCK_SIZE
-        }
-
-        fn num_blocks(&mut self) -> u64 {
-            u64::try_from(self.0.len()).unwrap() / BLOCK_SIZE
-        }
-
-        fn alignment(&mut self) -> u64 {
-            BLOCK_SIZE
-        }
-
-        fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> bool {
-            out.clone_from_slice(
-                &self.0[usize::try_from(blk_offset * BLOCK_SIZE).unwrap()..][..out.len()],
-            );
-            true
-        }
-
-        fn write_blocks(&mut self, blk_offset: u64, data: &[u8]) -> bool {
-            self.0[usize::try_from(blk_offset * BLOCK_SIZE).unwrap()..][..data.len()]
-                .clone_from_slice(data);
-            true
-        }
-    }
-
-    struct TestBlockDevice((TestBlockIo, Vec<u8>));
-
-    impl AsBlockDevice for TestBlockDevice {
-        fn with(&mut self, f: &mut dyn FnMut(&mut dyn BlockIo, &mut [u8], u64)) {
-            f(&mut self.0 .0, &mut self.0 .1[..], MAX_GPT_ENTRIES)
-        }
-    }
-
-    fn test_block_device(storage: &[u8]) -> TestBlockDevice {
-        let mut io = TestBlockIo(Vec::from(storage));
-        let scratch_size = required_scratch_size(&mut io, MAX_GPT_ENTRIES).unwrap();
-        TestBlockDevice((io, vec![0u8; scratch_size]))
-    }
-
-    struct TestMultiBlockDevices(Vec<TestBlockDevice>);
-
-    impl AsMultiBlockDevices for TestMultiBlockDevices {
-        fn for_each_until(&mut self, f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64) -> bool) {
-            let _ = self
-                .0
-                .iter_mut()
-                .enumerate()
-                .find_map(|(idx, ele)| f(ele, u64::try_from(idx).unwrap()).then_some(()));
-        }
-    }
 
     /// Helper to test fastboot variable value.
     fn check_var(gbl_fb: &mut GblFastboot, var: &str, args: &str, expected: &str) {
@@ -333,8 +274,12 @@ mod test {
     #[test]
     fn test_get_var_partition_info() {
         let mut devs = TestMultiBlockDevices(vec![
-            test_block_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin")),
-            test_block_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin")),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../../../libstorage/test/gpt_test_1.bin"))
+                .build(),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../../../libstorage/test/gpt_test_2.bin"))
+                .build(),
         ]);
         devs.sync_gpt_all(&mut |_, _, _| panic!("GPT sync failed"));
         let mut gbl_fb = GblFastboot::new(&mut devs);
@@ -365,8 +310,12 @@ mod test {
     #[test]
     fn test_get_var_all() {
         let mut devs = TestMultiBlockDevices(vec![
-            test_block_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin")),
-            test_block_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin")),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../../../libstorage/test/gpt_test_1.bin"))
+                .build(),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../../../libstorage/test/gpt_test_2.bin"))
+                .build(),
         ]);
         devs.sync_gpt_all(&mut |_, _, _| panic!("GPT sync failed"));
         let mut gbl_fb = GblFastboot::new(&mut devs);
@@ -428,9 +377,15 @@ mod test {
     #[test]
     fn test_fetch_invalid_partition_arg() {
         let mut devs = TestMultiBlockDevices(vec![
-            test_block_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin")),
-            test_block_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin")),
-            test_block_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin")),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../../../libstorage/test/gpt_test_1.bin"))
+                .build(),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../../../libstorage/test/gpt_test_2.bin"))
+                .build(),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../../../libstorage/test/gpt_test_2.bin"))
+                .build(),
         ]);
         devs.sync_gpt_all(&mut |_, _, _| panic!("GPT sync failed"));
         let mut fb = GblFastboot::new(&mut devs);
@@ -469,8 +424,10 @@ mod test {
     fn test_fetch_raw_block() {
         let disk_0 = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let disk_1 = include_bytes!("../../../libstorage/test/gpt_test_2.bin");
-        let mut devs =
-            TestMultiBlockDevices(vec![test_block_device(disk_0), test_block_device(disk_1)]);
+        let mut devs = TestMultiBlockDevices(vec![
+            TestBlockDeviceBuilder::new().set_data(disk_0).build(),
+            TestBlockDeviceBuilder::new().set_data(disk_1).build(),
+        ]);
         devs.sync_gpt_all(&mut |_, _, _| panic!("GPT sync failed"));
         let mut gbl_fb = GblFastboot::new(&mut devs);
 
@@ -505,8 +462,12 @@ mod test {
     #[test]
     fn test_fetch_gpt_partition() {
         let mut devs = TestMultiBlockDevices(vec![
-            test_block_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin")),
-            test_block_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin")),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../../../libstorage/test/gpt_test_1.bin"))
+                .build(),
+            TestBlockDeviceBuilder::new()
+                .set_data(include_bytes!("../../../libstorage/test/gpt_test_2.bin"))
+                .build(),
         ]);
         devs.sync_gpt_all(&mut |_, _, _| panic!("GPT sync failed"));
         let mut gbl_fb = GblFastboot::new(&mut devs);
@@ -552,8 +513,8 @@ mod test {
         let mut disk_0 = include_bytes!("../../../libstorage/test/gpt_test_1.bin").to_vec();
         let mut disk_1 = include_bytes!("../../../libstorage/test/gpt_test_2.bin").to_vec();
         let mut devs = TestMultiBlockDevices(vec![
-            test_block_device(&disk_0[..]),
-            test_block_device(&disk_1[..]),
+            TestBlockDeviceBuilder::new().set_data(disk_0.as_slice()).build(),
+            TestBlockDeviceBuilder::new().set_data(disk_1.as_slice()).build(),
         ]);
         devs.sync_gpt_all(&mut |_, _, _| panic!("GPT sync failed"));
 
