@@ -87,6 +87,30 @@
       },
       "revId": "6ed757b9d9b4ed8284c60b2b26377946e4bd03ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307301a4_5df52ad0",
+        "filename": "gbl/libgbl/src/slots/android.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-01T17:41:29Z",
+      "side": 1,
+      "message": "Posted the review for the manifest update here: https://android-review.git.corp.google.com/c/kernel/manifest/+/3018501\n\nIt looks like I\u0027m waiting on Ram to okay that PR, and he\u0027s OoO until the 5th. I can work on other stuff until then, or if you think it\u0027s worthwhile we can do review on the other parts of this PR and ignore specifics of the struct definition and attribute access.",
+      "parentUuid": "e723cf69_686b83d5",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "6ed757b9d9b4ed8284c60b2b26377946e4bd03ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
