@@ -226,7 +226,7 @@ impl<'a> TestBlockDeviceBuilder<'a> {
         };
         let scratch_size = match self.scratch_size {
             Some(s) => s,
-            None => required_scratch_size(&mut io, self.max_gpt_entries).unwrap(),
+            None => required_scratch_size(&mut io, self.max_gpt_entries).try_into().unwrap(),
         };
         TestBlockDevice {
             io,
