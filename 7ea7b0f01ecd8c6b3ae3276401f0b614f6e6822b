@@ -69,6 +69,30 @@
       },
       "revId": "7ea7b0f01ecd8c6b3ae3276401f0b614f6e6822b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b18e616_a95f0de7",
+        "filename": "gbl/libgbl/src/fastboot/sparse.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-02T20:49:13Z",
+      "side": 1,
+      "message": "Gotcha that makes sense.\n\nIn that case, WDYT about going back to the previous definition but adding some small helpers here to encode/decode the data? That way at least this somewhat confusing data format is all internal to the struct and the usage sites don\u0027t need to know about it:\n\n```\nstruct FillInfo {\n  pub fill_blocks: u32,\n  pub fill_value_or_skip_blocks: u32\n}\n\nimpl FillInfo {\n  fn new_fill(blocks: u32, value: u32) -\u003e Self { ... }\n  fn new_skip(blocks: u32) -\u003e Self { ... }\n  \n  // Returns (blocks, None) for Skip or (blocks, Some(value)) for Fill.\n  fn get_blocks_and_value(\u0026self) -\u003e (u32, Option\u003cu32\u003e) { ... }\n}\n```\n\nIt might be a little overkill, but does reduce the mental overhead at the call sites and helps readability.",
+      "parentUuid": "63a4ff5e_539111f3",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "7ea7b0f01ecd8c6b3ae3276401f0b614f6e6822b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
