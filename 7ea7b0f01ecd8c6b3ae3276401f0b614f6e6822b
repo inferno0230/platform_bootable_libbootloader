@@ -45,6 +45,30 @@
       },
       "revId": "7ea7b0f01ecd8c6b3ae3276401f0b614f6e6822b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a4ff5e_539111f3",
+        "filename": "gbl/libgbl/src/fastboot/sparse.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-02T19:35:04Z",
+      "side": 1,
+      "message": "The problem is that zerocopy crate only supports C-like enum, i.e. enums with `repr(u8)`, and Option of NonZero* integers, i.e. Option\u003cNonZeroU32\u003e. I have changed `chunk_sz` to a Option\u003cNonZeroU32\u003e but we might still need to interpret the `fill_or_skip` value base on it.",
+      "parentUuid": "9fdbc78c_8b7b3526",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "7ea7b0f01ecd8c6b3ae3276401f0b614f6e6822b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
