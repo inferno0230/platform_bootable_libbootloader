@@ -20,10 +20,9 @@ use efi::defs::{
     EfiEvent, EfiMacAddress, EFI_STATUS_ALREADY_STARTED, EFI_STATUS_NOT_STARTED,
     EFI_TIMER_DELAY_TIMER_PERIODIC,
 };
-use efi::{
-    efi_print, efi_println, DeviceHandle, EfiEntry, EventNotify, EventType, Protocol,
-    SimpleNetworkProtocol, Tpl,
-};
+use efi::protocol::simple_network::SimpleNetworkProtocol;
+use efi::protocol::Protocol;
+use efi::{efi_print, efi_println, DeviceHandle, EfiEntry, EventNotify, EventType, Tpl};
 //use fastboot::{Fastboot, FastbootImplementation, FormattedBytes, TcpStream, TransportError};
 use crate::error::{EfiAppError, Result};
 use crate::utils::{get_device_path, loop_with_timeout, ms_to_100ns};

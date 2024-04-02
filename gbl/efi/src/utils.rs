@@ -17,10 +17,12 @@ use core::ffi::CStr;
 
 use crate::error::{EfiAppError, Result};
 use efi::defs::{EfiGuid, EFI_TIMER_DELAY_TIMER_RELATIVE};
-use efi::{
-    BlockIoProtocol, DeviceHandle, DevicePathProtocol, DevicePathText, DevicePathToTextProtocol,
-    EfiEntry, EventType, LoadedImageProtocol, Protocol, SimpleTextInputProtocol,
-};
+use efi::protocol::block_io::BlockIoProtocol;
+use efi::protocol::device_path::{DevicePathProtocol, DevicePathText, DevicePathToTextProtocol};
+use efi::protocol::loaded_image::LoadedImageProtocol;
+use efi::protocol::simple_text_input::SimpleTextInputProtocol;
+use efi::protocol::Protocol;
+use efi::{DeviceHandle, EfiEntry, EventType};
 use fdt::FdtHeader;
 use gbl_storage::{required_scratch_size, AsBlockDevice, AsMultiBlockDevices, BlockIo};
 

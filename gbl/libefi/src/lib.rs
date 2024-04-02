@@ -67,19 +67,9 @@ mod allocation;
 #[cfg(not(test))]
 pub use allocation::{efi_free, efi_malloc};
 
-mod protocol;
-// Protocol type and implementation to export.
-pub use protocol::BlockIoProtocol;
-pub use protocol::DevicePathProtocol;
-pub use protocol::DevicePathText;
-pub use protocol::DevicePathToTextProtocol;
-pub use protocol::LoadedImageProtocol;
-pub use protocol::Protocol;
-pub use protocol::ProtocolInfo;
-pub use protocol::RiscvBootProtocol;
-pub use protocol::SimpleNetworkProtocol;
-pub use protocol::SimpleTextInputProtocol;
-pub use protocol::SimpleTextOutputProtocol;
+pub mod protocol;
+use protocol::simple_text_output::SimpleTextOutputProtocol;
+use protocol::{Protocol, ProtocolInfo};
 
 mod error {
     use super::defs::EFI_STATUS_SUCCESS;
@@ -173,6 +163,11 @@ pub unsafe fn initialize(
         allocation::init_efi_global_alloc(EfiEntry { image_handle, systab_ptr })?;
     }
     Ok(efi_entry)
+}
+
+#[cfg(not(test))]
+pub fn global_efi_entry() -> &'static EfiEntry {
+    allocation::internal_efi_entry().unwrap()
 }
 
 /// A helper for getting a subslice with an aligned address.
@@ -688,6 +683,7 @@ fn panic(panic: &PanicInfo) -> ! {
 #[cfg(test)]
 mod test {
     use super::*;
+    use crate::protocol::block_io::BlockIoProtocol;
     use std::cell::RefCell;
     use std::collections::VecDeque;
     use std::mem::size_of;
