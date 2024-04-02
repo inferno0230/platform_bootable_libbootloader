@@ -30,6 +30,7 @@ rust_library(
     deps = [
         "@crc32fast",
         "@zerocopy",
+        "@gbl//libsafemath",
     ],
 )
 

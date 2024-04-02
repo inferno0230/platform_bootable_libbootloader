@@ -64,7 +64,7 @@
 //! let mut ram_block_io = RamBlockIo { storage: vec![0u8; 64 * 1024] };
 //! // Prepare a scratch buffer, size calculated with `required_scratch_size()`.
 //! let mut scratch =
-//!     vec![0u8; required_scratch_size(&mut ram_block_io, MAX_GPT_ENTRIES).unwrap()];
+//!     vec![0u8; required_scratch_size(&mut ram_block_io, MAX_GPT_ENTRIES).try_into().unwrap()];
 //! // Create a `BlockDevice`
 //! let mut ram_block_dev =
 //!     BlockDevice::new(&mut ram_block_io, &mut scratch[..], MAX_GPT_ENTRIES);
@@ -107,6 +107,9 @@
 #![cfg_attr(not(test), no_std)]
 
 use core::cmp::min;
+use core::convert::TryFrom;
+
+use safemath::SafeNum;
 
 // Selective export of submodule types.
 mod gpt;
@@ -133,6 +136,13 @@ pub enum StorageError {
     NotExist,
     PartitionNotUnique,
     U64toUSizeOverflow,
+}
+
+#[macro_export]
+macro_rules! force_num {
+    ($exp:expr, $into_type:tt) => {
+        safemath::force_num!($exp, $into_type, StorageError::ArithmeticOverflow)
+    };
 }
 
 impl Into<&'static str> for StorageError {
@@ -512,16 +522,13 @@ impl AsBlockDevice for BlockDevice<'_, '_> {
 }
 
 /// Calculates the required scratch buffer size for a `BlockIo` and number of maximum GPT entries.
-pub fn required_scratch_size(
-    io: &mut (impl BlockIo + ?Sized),
-    max_gpt_entries: u64,
-) -> Result<usize> {
-    let alignment_size = alignment_scratch_size(io)?;
+pub fn required_scratch_size(io: &mut (impl BlockIo + ?Sized), max_gpt_entries: u64) -> SafeNum {
+    let alignment_size = safe_alignment_scratch_size(io);
     let gpt_buffer_size = match max_gpt_entries {
-        0 => 0,
-        v => Gpt::required_buffer_size(v)?,
+        0 => 0u8.into(),
+        v => Gpt::safe_required_buffer_size(v),
     };
-    alignment_size.checked_add(gpt_buffer_size).ok_or(StorageError::ArithmeticOverflow)
+    alignment_size + gpt_buffer_size
 }
 
 /// A helper that wraps `AsBlockDevice::with` and additionally partitions the scratch buffer into
@@ -536,7 +543,7 @@ where
     let mut res: Result<R> = Err(StorageError::BlockIoNotProvided);
     dev.with(&mut |io, scratch, max_entries| {
         res = (|| {
-            if scratch.len() < required_scratch_size(io, max_entries)? {
+            if !(required_scratch_size(io, max_entries) <= scratch.len().into()) {
                 return Err(StorageError::ScratchTooSmall);
             }
             let (alignment, gpt) = scratch.split_at_mut(alignment_scratch_size(io)?);
@@ -604,15 +611,21 @@ pub fn to_usize(val: u64) -> Result<usize> {
 /// Check read/write range and calculate offset in number of blocks.
 fn check_range(blk_io: &mut (impl BlockIo + ?Sized), offset: u64, buffer: &[u8]) -> Result<u64> {
     // The following should be invariants if implementation is correct.
-    debug_assert!(is_aligned(offset, blk_io.block_size())?);
-    debug_assert!(is_aligned(buffer.len() as u64, blk_io.block_size())?);
-    debug_assert!(is_buffer_aligned(buffer, blk_io.alignment())?);
-    let blk_offset = offset / blk_io.block_size();
-    let blk_count = buffer.len() as u64 / blk_io.block_size();
-    match add(blk_offset, blk_count)? <= blk_io.num_blocks() {
-        true => Ok(blk_offset),
-        false => Err(StorageError::OutOfRange),
-    }
+    let offset: SafeNum = offset.into();
+    let block_size = blk_io.block_size();
+    let buf_len: SafeNum = buffer.len().into();
+    let buf_ptr: SafeNum = (buffer.as_ptr() as usize).into();
+
+    debug_assert!(offset % block_size == SafeNum::ZERO);
+    debug_assert!(buf_len % block_size == SafeNum::ZERO);
+    debug_assert!(buf_ptr % blk_io.alignment() == SafeNum::ZERO);
+
+    let blk_offset = offset / block_size;
+    let blk_count = buf_len / block_size;
+
+    (force_num!(blk_count + blk_offset, u64)? <= blk_io.num_blocks())
+        .then_some(force_num!(blk_offset, u64)?)
+        .ok_or(StorageError::OutOfRange)
 }
 
 /// Read with block-aligned offset, length and aligned buffer
@@ -718,19 +731,35 @@ pub fn alignment_scratch_size(blk_io: &mut (impl BlockIo + ?Sized)) -> Result<us
     // This guarantees that we can craft out two aligned scratch buffers:
     // [u8; blk_io.alignment() - 1] and [u8; blk_io.block_size())] respectively. They are
     // needed for handing buffer and read/write range misalignment.
-    let block_alignment = match blk_io.block_size() {
+    let block_alignment: SafeNum = match blk_io.block_size() {
         1 => 0,
         v => v,
-    };
-    let buffer_alignment = mul(2, sub(blk_io.alignment(), 1)?)?;
-    to_usize(add(block_alignment, buffer_alignment)?)
+    }
+    .into();
+    let buffer_alignment: SafeNum = (SafeNum::from(blk_io.alignment()) - 1u8) * 2u8;
+    force_num!(block_alignment + buffer_alignment, usize)
+}
+
+pub fn safe_alignment_scratch_size(blk_io: &mut (impl BlockIo + ?Sized)) -> SafeNum {
+    // block_size() + 2 * (alignment() - 1)
+    // This guarantees that we can craft out two aligned scratch buffers:
+    // [u8; blk_io.alignment() - 1] and [u8; blk_io.block_size())] respectively. They are
+    // needed for handing buffer and read/write range misalignment.
+    let block_alignment: SafeNum = match blk_io.block_size() {
+        1 => 0,
+        v => v,
+    }
+    .into();
+    let buffer_alignment: SafeNum = (SafeNum::from(blk_io.alignment()) - 1u8) * 2u8;
+    block_alignment + buffer_alignment
 }
 
 /// Gets a subslice of the given slice with aligned address according to `alignment`
 fn aligned_subslice(buffer: &mut [u8], alignment: u64) -> Result<&mut [u8]> {
-    let addr =
-        u64::try_from(buffer.as_ptr() as usize).map_err(|_| StorageError::ArithmeticOverflow)?;
-    Ok(&mut buffer[to_usize(sub(round_up(addr, alignment)?, addr)?)?..])
+    let addr: SafeNum = SafeNum::from(buffer.as_ptr() as usize);
+    let lhs = force_num!(addr.round_up(alignment) - addr, usize)?;
+
+    Ok(&mut buffer[lhs..])
 }
 
 // Partition a scratch into two aligned parts: [u8; alignment()-1] and [u8; block_size())]
@@ -991,6 +1020,7 @@ mod test {
     use gbl_storage_testlib::{
         required_scratch_size, AsBlockDevice, TestBlockDevice, TestBlockDeviceBuilder,
     };
+    use safemath::SafeNum;
 
     #[derive(Debug)]
     struct TestCase {
@@ -1400,7 +1430,7 @@ mod test {
             .set_max_gpt_entries(0)
             .set_size(1)
             .build();
-        assert_eq!(required_scratch_size(&mut blk.io, 0).unwrap(), 0);
+        assert_eq!(required_scratch_size(&mut blk.io, 0), SafeNum::ZERO);
     }
 
     #[test]
