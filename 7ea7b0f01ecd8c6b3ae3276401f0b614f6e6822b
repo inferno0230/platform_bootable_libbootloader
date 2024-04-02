@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abd941b_2e2991dc",
+        "filename": "gbl/libgbl/src/fastboot/sparse.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-02T18:50:27Z",
+      "side": 1,
+      "message": "Cool idea!",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "revId": "7ea7b0f01ecd8c6b3ae3276401f0b614f6e6822b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fdbc78c_8b7b3526",
+        "filename": "gbl/libgbl/src/fastboot/sparse.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-02T18:50:27Z",
+      "side": 1,
+      "message": "Can we use an enum here instead? Rust enums are really good for this kind of case where you have to interpret values differently, it takes a lot of the correctness burden off the programmer and pushes it onto the compiler.\n\nMaybe something like:\n\n```\npub struct FillChunk {\n  blocks: u32,\n  value: u32\n}\n\npub enum SecondPassChunk {\n  Fill(FillChunk),\n  Skip(u32)\n}\n```\n\nOr does that end up being larger than a `ChunkHeader`?\n\nAnother alternative maybe if this fits:\n\n```\npub struct FillOrSkipChunk {\n  blocks: u32,\n  fill_value: Option\u003cu32\u003e\n}\n```",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "7ea7b0f01ecd8c6b3ae3276401f0b614f6e6822b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
