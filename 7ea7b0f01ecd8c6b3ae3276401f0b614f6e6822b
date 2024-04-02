@@ -93,6 +93,30 @@
       },
       "revId": "7ea7b0f01ecd8c6b3ae3276401f0b614f6e6822b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff06324e_f8b52263",
+        "filename": "gbl/libgbl/src/fastboot/sparse.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-02T21:10:09Z",
+      "side": 1,
+      "message": "Done. Good idea. that\u0027s clearer",
+      "parentUuid": "1b18e616_a95f0de7",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "7ea7b0f01ecd8c6b3ae3276401f0b614f6e6822b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
