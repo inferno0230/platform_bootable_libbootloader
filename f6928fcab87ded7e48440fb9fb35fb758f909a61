@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25e6bbf1_85da4025",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-03T17:11:42Z",
+      "side": 1,
+      "message": "Since these are only needed by test. We can let TestBlockDevice::gpt() returns the gpt buffer instead and let the tests copy and parse it into a GPT. For example,\n```\npub fn gpt(\u0026mut self) -\u003e \u0026[u8] {\nself.scratch.split_at_mut(alignment_scratch_size(\u0026mut self.io).unwrap()).1\n}\n```\n\nIn test:\n```\nlet gpt \u003d Gpt::from_existing(\u0026mut dev.gpt().to_vec()[..]);\n```\nThen these can continue to be internal only types.",
+      "parentUuid": "77b0a0a2_c71e6961",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 7
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b66e44a8_4b62418d",
         "filename": "gbl/libstorage/src/lib.rs",
         "patchSetId": 2
