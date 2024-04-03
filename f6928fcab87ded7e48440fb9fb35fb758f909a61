@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "054f3bbc_d97816d4",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-03T20:55:03Z",
+      "side": 1,
+      "message": "Oooh, good thinking. Will do.",
+      "parentUuid": "770d07ef_a5755781",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 25
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7fb4659_e302ec6c",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-03T16:22:37Z",
       "side": 1,
       "message": "optional nit: I usually see imports from the same crate grouped like:\n\n```\nuse crate::slots::{Cursor, partition::CacheStatus};\n```\n\nbut either way is fine.",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 29
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8867f7_5251938a",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-03T20:55:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7fb4659_e302ec6c",
       "range": {
         "startLine": 299,
         "startChar": 0,
@@ -111,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70851d9d_2a7c7045",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-03T20:55:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25e6bbf1_85da4025",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 7
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b66e44a8_4b62418d",
@@ -124,6 +196,30 @@
       "writtenOn": "2024-04-03T16:22:37Z",
       "side": 1,
       "message": "optional: this is a judgment call, but IMO hardcoding the number is actually a bit more readable here. In real code of course constants are preferred, but for tests readability is the highest priority and hardcoded 512/513 seems more obvious to me what we\u0027re testing than `(size + 1) as usize`.",
+      "range": {
+        "startLine": 1420,
+        "startChar": 8,
+        "endLine": 1420,
+        "endChar": 27
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "455e7142_d4748e4d",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-03T20:55:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b66e44a8_4b62418d",
       "range": {
         "startLine": 1420,
         "startChar": 8,
@@ -157,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a36bc7_1823177d",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-03T20:55:03Z",
+      "side": 1,
+      "message": "Turns out we can make it even simpler 😄\n```\n    fn check_alignment(\u0026mut self, buffer: \u0026[u8]) -\u003e bool {\n        matches!(is_buffer_aligned(buffer, self.alignment()), Ok(true))\n            \u0026\u0026 matches!(is_aligned(buffer.len() as u64, self.block_size()), Ok(true))\n    }\n\n```",
+      "parentUuid": "f04d8afc_c4714248",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12cffb17_0c8df278",
@@ -170,6 +290,30 @@
       "writtenOn": "2024-04-03T16:22:37Z",
       "side": 1,
       "message": "optional: do you think it\u0027s worth asserting that storage is a multiple of block size somewhere in these APIs? I\u0027m mostly wondering if somehow a test could pass when it should fail if there\u0027s some trailing non-block-aligned data it doesn\u0027t properly consider.",
+      "range": {
+        "startLine": 51,
+        "startChar": 34,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1d9433_5997c2c2",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-03T20:55:03Z",
+      "side": 1,
+      "message": "I think an assert during construction should catch that.",
+      "parentUuid": "12cffb17_0c8df278",
       "range": {
         "startLine": 51,
         "startChar": 34,
@@ -203,6 +347,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "487ffafa_d2866296",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-03T20:55:03Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "2d57e81f_84a7f09f",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 114,
+        "endChar": 16
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a18a7a15_d41732d4",
@@ -216,6 +384,30 @@
       "writtenOn": "2024-04-03T16:22:37Z",
       "side": 1,
       "message": "nit: line length looks a bit odd here, typically in Rust I see both comments and code going to 100",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 67
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23d5e8c_6c0f33a4",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-03T20:55:03Z",
+      "side": 1,
+      "message": "I think a better layout would be something like\n```\n/// Builder struct for TestBlockDevice.\n/// Most tests will either want:\n/// A blank device of a reasonable size\n/// OR device with specific initial data.\n/// Other customizations include block size,\n/// the maximum number of GPT entries,\n```",
+      "parentUuid": "a18a7a15_d41732d4",
       "range": {
         "startLine": 118,
         "startChar": 0,
