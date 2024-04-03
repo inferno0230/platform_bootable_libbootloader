@@ -1,6 +1,161 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e1a1cd9_71d3520c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-03T16:22:37Z",
+      "side": 1,
+      "message": "This seems like a really nice cleanup, thanks!",
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "770d07ef_a5755781",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-03T16:22:37Z",
+      "side": 1,
+      "message": "optional: since this seems to be a common pattern, do you think it would be helpful to provide a shortcut function e.g. something like:\n\n```\nimpl From\u003c\u0026[u8]\u003e for TestBlockDevice {\n  fn from(data: \u0026[u8]) -\u003e Self {\n    TestBlockDeviceBuilder::new().set_data(data).build()\n  }\n}\n```\n\nWhich should then allow this code to look like:\n\n```\nlet mut devs \u003d TestMultiBlockDevices(vec![\n    include_bytes!(\"../../../libstorage/test/gpt_test_1.bin\").into(),\n    include_bytes!(\"../../../libstorage/test/gpt_test_2.bin\").into()\n]);\n```",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 25
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7fb4659_e302ec6c",
+        "filename": "gbl/libgbl/src/slots/fuchsia.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-03T16:22:37Z",
+      "side": 1,
+      "message": "optional nit: I usually see imports from the same crate grouped like:\n\n```\nuse crate::slots::{Cursor, partition::CacheStatus};\n```\n\nbut either way is fine.",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 29
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77b0a0a2_c71e6961",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-03T16:22:37Z",
+      "side": 1,
+      "message": "I\u0027m a bit nervous about exposing the raw bits as mutable, at the very least it seems easy to get into an inconsistent state e.g. modifying these buffers then `check_valid()` will still return true even though the contents are corrupted.\n\nWould it be feasible provide some more specific APIs to make changes we need rather than exposing the mutable buffers directly?",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 7
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b66e44a8_4b62418d",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-03T16:22:37Z",
+      "side": 1,
+      "message": "optional: this is a judgment call, but IMO hardcoding the number is actually a bit more readable here. In real code of course constants are preferred, but for tests readability is the highest priority and hardcoded 512/513 seems more obvious to me what we\u0027re testing than `(size + 1) as usize`.",
+      "range": {
+        "startLine": 1420,
+        "startChar": 8,
+        "endLine": 1420,
+        "endChar": 27
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f04d8afc_c4714248",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-03T16:22:37Z",
+      "side": 1,
+      "message": "optional: `Result` and `Option` have some nice logical-chaining APIs that might make this a little simpler e.g. I think something like this should work?\n\n```\nfn check_alignment(...) {\n    is_buffer_aligned(buffer, self.alignment())\n        .and(is_aligned(buffer.len() as u64, self.block_size()))\n        .unwrap_or(false)\n}\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12cffb17_0c8df278",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-03T16:22:37Z",
+      "side": 1,
+      "message": "optional: do you think it\u0027s worth asserting that storage is a multiple of block size somewhere in these APIs? I\u0027m mostly wondering if somehow a test could pass when it should fail if there\u0027s some trailing non-block-aligned data it doesn\u0027t properly consider.",
+      "range": {
+        "startLine": 51,
+        "startChar": 34,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d57e81f_84a7f09f",
@@ -19,6 +174,29 @@
         "startChar": 3,
         "endLine": 114,
         "endChar": 16
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18a7a15_d41732d4",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-03T16:22:37Z",
+      "side": 1,
+      "message": "nit: line length looks a bit odd here, typically in Rust I see both comments and code going to 100",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 67
       },
       "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
