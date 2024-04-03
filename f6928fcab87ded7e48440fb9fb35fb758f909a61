@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d57e81f_84a7f09f",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-04-03T04:28:23Z",
+      "side": 1,
+      "message": "It took me some time to understend how we can have same object to be either size or data array. Small comment explaining size would be helpful.\n```\n/// Immitation of zeroed data block of `Size` bytes.\nSize(usize),\n```",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 114,
+        "endChar": 16
+      },
+      "revId": "f6928fcab87ded7e48440fb9fb35fb758f909a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
