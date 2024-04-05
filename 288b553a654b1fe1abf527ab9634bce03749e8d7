@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da0890d_0373a677",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-05T17:44:38Z",
+      "side": 1,
+      "message": "optional nit: I find it helps mentally organize imports when we group them hierarchically as much as possible, expecially now that the `efi` crate is going to be a bit deeper it will reduce redundancy. e.g. something like:\n\n```\nuse efi::{\n  efi_print, efi_println, ...,\n  defs::{...},\n  protocol::{\n    Protocol,\n    simple_network::SimpleNetworkProtocol,\n  },\n}\n```\n\n(same in other files)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 87
+      },
+      "revId": "288b553a654b1fe1abf527ab9634bce03749e8d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f203421_95c28c74",
+        "filename": "gbl/libefi/defs/protocols/android_boot_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-05T17:44:38Z",
+      "side": 1,
+      "message": "optional: since this is surrounded by general EFI protocols, it may be helpful to add a quick comment here explaining that this is our own custom protocol and referring to the documentation.\n\nIt may potentially be worth even splitting our own protocols into their own directory if possible to be extra clear, but if we only expect there to be one custom protocol it\u0027s probably not worth it.",
+      "revId": "288b553a654b1fe1abf527ab9634bce03749e8d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97bcc9fa_3c2bfe47",
+        "filename": "gbl/libefi/src/protocol/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-05T17:44:38Z",
+      "side": 1,
+      "message": "optional: do you think it would be useful/feasible to create a small macro to reduce this boilerplate that all protocols have to do? e.g. so it would look something like:\n\n```\nefi_protocol!(\n    AndroidBootProtocol,\n    0x6281a893, 0xac23, 0x4ca7, [0xb2, 0x81, 0x34, 0x0e, 0xf8, 0x16, 0x89, 0x55],\n) {\n  pub fn ...\n}\n```\n\nMaybe even better if we could specify the GUID in the format used by the UEFI docs `{0xA19832B9,0xAC25,0x11D3,{0x9A,0x2D,0x00,0x90,0x27,0x3f,0xc1,0x4d}}` so you can just copy-paste with only minor modifications.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 40
+      },
+      "revId": "288b553a654b1fe1abf527ab9634bce03749e8d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38fd136_2495288b",
+        "filename": "gbl/libefi/src/protocol/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-05T17:44:38Z",
+      "side": 1,
+      "message": "Is this always how `efi_call!` starts? Would it be cleaner to fold that bit into the macro, or do you think it\u0027s valuable to always be explicit for safety documentation?\n\nSimilarly `self.interface` will always be the first param right, would it be useful to fold that in as well? So that it ends up looking like:\n\n```\n// SAFETY:\n// * `efi_call` guarantees non-null and valid protocol pointers.\n// * `max_packet_size` outlives the call and will not be retained.\nunsafe { efi_call!(fastboot_usb_interface_start, \u0026mut max_packet_size) }?;\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "288b553a654b1fe1abf527ab9634bce03749e8d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b8dc12_7325c542",
+        "filename": "gbl/libefi/src/protocol/block_io.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-05T17:44:38Z",
+      "side": 1,
+      "message": "I can\u0027t remember if we talked about this before sorry, but the docs say this:\n\n\u003e The following data values in EFI_BLOCK_IO_MEDIA are read-only and are updated by the code that produces the EFI_BLOCK_IO_PROTOCOL functions\n\nI\u0027m not 100% sure but to me it sounds like this struct is shared and may be updated asynchronously by the driver, which is unsafe in Rust. I think we may need to return a copy of this struct instead and just require the user to re-call this function whenever they need a refreshed copy.\n\nAnd to make the copy safely I think we\u0027ll have to temporarily raise the TPL to the highest `TPL_NOTIFY` level (to prevent asynchronous modification of the data), then make a copy, then restore the TPL.",
+      "range": {
+        "startLine": 90,
+        "startChar": 27,
+        "endLine": 90,
+        "endChar": 64
+      },
+      "revId": "288b553a654b1fe1abf527ab9634bce03749e8d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
