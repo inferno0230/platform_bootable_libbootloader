@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "354065c4_abafcd9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-05T17:46:32Z",
+      "side": 1,
+      "message": "optional: a few notes don\u0027t have anything to do with this CL but were pre-existing, if you think they\u0027re worth doing it may be better to make this more of a refactor-only CL and then do the actual changes in a follow-up.",
+      "revId": "288b553a654b1fe1abf527ab9634bce03749e8d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1da0890d_0373a677",
