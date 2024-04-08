@@ -147,6 +147,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49a6208_13a90f4f",
+        "filename": "gbl/libefi/src/protocol/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-08T16:38:23Z",
+      "side": 1,
+      "message": "Ack makes sense",
+      "parentUuid": "686698c9_80c6c9c0",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 40
+      },
+      "revId": "288b553a654b1fe1abf527ab9634bce03749e8d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d38fd136_2495288b",
