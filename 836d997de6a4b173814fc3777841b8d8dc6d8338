@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72760e09_fd6c831c",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-08T21:29:00Z",
+      "side": 1,
+      "message": "optional: if this pattern of using `loop_with_timeout` to repeatedly check an event seems like it will be common, it might be worth adding a helper for this explicitly:\n\n```\nfn wait_for_event(efi_entry, event, timeout);\n```\n\nSide note: a more efficient implementation here might be to create a timer event for the timeout period and then use `WaitForEvent()` to wait on both of them. It probably won\u0027t matter in terms of performance (since we\u0027re single-threaded anyway a busy-wait is fine) but may eventually matter in terms of power consumption. But if it complicated then busy-wait should be OK for now.",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "836d997de6a4b173814fc3777841b8d8dc6d8338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
