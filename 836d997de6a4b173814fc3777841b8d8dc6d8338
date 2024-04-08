@@ -22,6 +22,30 @@
       },
       "revId": "836d997de6a4b173814fc3777841b8d8dc6d8338",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6984fb_7d11f321",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-08T23:16:35Z",
+      "side": 1,
+      "message": "Good idea. Looks like I can move `loop_with_timeout` into `libefi` and make a `wait_for_event_with_timeout` for single event use case. `WaitForEvent` requires an array of EFI_EVENT. But because the API uses a wrapper type `Event`, it is tricky to create an array of EFI_EVENT from an array of \u0027Event`. It might need dynamic allocation or a fixed size bound. I\u0027ll take a look in a separate patch.",
+      "parentUuid": "72760e09_fd6c831c",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "836d997de6a4b173814fc3777841b8d8dc6d8338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
