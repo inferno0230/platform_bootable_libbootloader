@@ -19,6 +19,7 @@
 extern crate libc;
 
 use core::ffi::CStr;
+use core::fmt::{Display, Formatter};
 use core::mem::size_of;
 use core::slice::{from_raw_parts, from_raw_parts_mut};
 
@@ -35,6 +36,12 @@ pub enum FdtError {
     CLibError(&'static str),
     InvalidInput,
     IntegerOverflow,
+}
+
+impl Display for FdtError {
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
+        write!(f, "{:?}", self)
+    }
 }
 
 /// libfdt result type,

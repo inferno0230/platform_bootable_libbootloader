@@ -109,12 +109,16 @@ impl AsBlockDevice for EfiGptDevice<'_> {
 pub struct EfiMultiBlockDevices<'a>(pub alloc::vec::Vec<EfiGptDevice<'a>>);
 
 impl AsMultiBlockDevices for EfiMultiBlockDevices<'_> {
-    fn for_each_until(&mut self, f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64) -> bool) {
+    fn for_each_until(
+        &mut self,
+        f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64) -> bool,
+    ) -> core::result::Result<(), ()> {
         for (idx, ele) in self.0.iter_mut().enumerate() {
             if f(ele, u64::try_from(idx).unwrap()) {
-                return;
+                break;
             }
         }
+        Ok(())
     }
 }
 

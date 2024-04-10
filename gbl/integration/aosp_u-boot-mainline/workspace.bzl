@@ -168,6 +168,7 @@ cc_library(
             features = [
                 "mutex",
                 "spin_mutex",
+                "rwlock",
             ],
             rustc_flags = [
                 "-A",
