@@ -18,6 +18,8 @@
 
 #![cfg_attr(not(test), no_std)]
 
+use core::fmt::{Display, Formatter};
+
 /// Library error type.
 #[derive(Debug)]
 pub enum BootConfigError {
@@ -25,6 +27,12 @@ pub enum BootConfigError {
     BufferTooSmall,
     InvalidConfigString,
     GenericReaderError(i64),
+}
+
+impl Display for BootConfigError {
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
+        write!(f, "{:?}", self)
+    }
 }
 
 /// The type of Result used in this library.

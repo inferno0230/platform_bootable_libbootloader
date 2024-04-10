@@ -96,7 +96,7 @@ impl Variable for Partition {
         let mut res: Result<(), CommandError> = Ok(());
         let part_name = &mut [0u8; GPT_NAME_LEN_U8][..];
         let mut size_str = [0u8; 32];
-        gbl_fb.storage().for_each_until(&mut |mut v, id| {
+        gbl_fb.storage().for_each_until_checked(&mut |mut v, id| {
             // `AsBlockDevice::partition_iter()` has `Self:Sized` constraint thus we make it into a
             // `&mut &mut dyn AsBlockDevice` to meet the bound requirement.
             let v = &mut v;
@@ -113,7 +113,7 @@ impl Variable for Partition {
                 Ok(())
             })();
             res.is_err()
-        });
+        })?;
         res
     }
 }
@@ -157,7 +157,7 @@ impl Variable for BlockDevice {
     ) -> Result<(), CommandError> {
         let mut val = [0u8; 32];
         let mut res: Result<(), CommandError> = Ok(());
-        gbl_fb.storage().for_each_until(&mut |blk, id| {
+        gbl_fb.storage().for_each_until_checked(&mut |blk, id| {
             let mut id_str = [0u8; 32];
             let id = snprintf!(id_str, "{:x}", id);
             res = (|| {
@@ -165,7 +165,7 @@ impl Variable for BlockDevice {
                 f(BLOCK_DEVICE, &[id, "block-size"], snprintf!(val, "{:#x}", blk.block_size()?))
             })();
             res.is_err()
-        });
+        })?;
         res
     }
 }

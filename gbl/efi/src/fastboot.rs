@@ -214,7 +214,7 @@ pub fn run_fastboot(
     let mut usb = match init_usb(&android_boot_protocol) {
         Ok(v) => Some(v),
         Err(e) => {
-            efi_println!(efi_entry, "Failed to start Fastboot over USB. {:?}.", e);
+            efi_println!(efi_entry, "Failed to start Fastboot over USB. {}.", e);
             None
         }
     };

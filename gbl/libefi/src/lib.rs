@@ -74,6 +74,7 @@ use protocol::{Protocol, ProtocolInfo};
 mod error {
     use super::defs::EFI_STATUS_SUCCESS;
     use super::EfiStatus;
+    use core::fmt::{Display, Formatter};
 
     #[derive(Debug, Copy, Clone, PartialEq)]
     pub enum ErrorTypes {
@@ -105,6 +106,12 @@ mod error {
                     efi_status & !(1 << (core::mem::size_of::<EfiStatus>() * 8 - 1)),
                 ),
             })
+        }
+    }
+
+    impl Display for EfiError {
+        fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
+            write!(f, "{:?}", self)
         }
     }
 }

@@ -14,6 +14,8 @@
 
 #![cfg_attr(not(test), no_std)]
 
+use core::fmt::{Display, Formatter};
+
 // Library error type.
 #[derive(Debug)]
 pub enum BootError {
@@ -22,6 +24,12 @@ pub enum BootError {
     InvalidZImage,
     UnsupportedZImage,
     E820MemoryMapCallbackError(i64),
+}
+
+impl Display for BootError {
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
+        write!(f, "{:?}", self)
+    }
 }
 
 /// Library result type,
