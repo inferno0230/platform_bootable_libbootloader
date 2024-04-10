@@ -17,9 +17,28 @@ use crate::{AsBlockDevice, BlockIo, Partition, Result, StorageError};
 /// `AsMultiBlockDevices` provides APIs for finding/reading/writing raw data or GPT partitions from
 /// multiple block devices.
 pub trait AsMultiBlockDevices {
-    /// Calls closure `f` for each `AsBlockDevice` object and its unique `id` until reaching end or
-    /// `f` returns true.
-    fn for_each_until(&mut self, f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64) -> bool);
+    /// Calls closure `f` for each `AsBlockDevice` object and its unique `id` until reaching end.
+    ///
+    /// Implementation can return early when the closure returns `true`. Any subsequent invocations
+    /// will be noop in the context of the APIs.
+    fn for_each_until(
+        &mut self,
+        f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64) -> bool,
+    ) -> core::result::Result<(), Option<&'static str>>;
+
+    /// A wrapper of `for_each_until` that tracks the returned value of `f` and guarantees not to
+    /// call it further after it returns true.
+    fn for_each_until_checked(
+        &mut self,
+        f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64) -> bool,
+    ) -> Result<()> {
+        let mut stop = false;
+        self.for_each_until(&mut |io, id| {
+            stop = stop || f(io, id);
+            stop
+        })
+        .map_err(|v| StorageError::FailedGettingBlockDevices(v))
+    }
 
     /// Gets the block device with the given id.
     fn get(&mut self, id: u64) -> Result<SelectedBlockDevice>
@@ -33,7 +52,7 @@ pub trait AsMultiBlockDevices {
     /// Syncs gpt for all block devices. Caller provides a callback for handling sync error for
     /// each block device.
     fn sync_gpt_all(&mut self, f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64, StorageError)) {
-        self.for_each_until(&mut |v, id| {
+        let _ = self.for_each_until_checked(&mut |v, id| {
             match v.sync_gpt() {
                 Err(e) => f(v, id, e),
                 _ => {}
@@ -47,13 +66,13 @@ pub trait AsMultiBlockDevices {
     /// Returns the block device ID for the partition.
     fn check_part(&mut self, part: &str) -> Result<(u64, Partition)> {
         let mut res = Err(StorageError::NotExist);
-        self.for_each_until(&mut |v, id| {
+        self.for_each_until_checked(&mut |v, id| {
             res = match v.find_partition(part).map(|v| (id, v)) {
                 Ok(_) if res.is_ok() => Err(StorageError::PartitionNotUnique),
                 v => v.or(res),
             };
             res.err() == Some(StorageError::PartitionNotUnique)
-        });
+        })?;
         res
     }
 
@@ -97,7 +116,10 @@ pub trait AsMultiBlockDevices {
 }
 
 impl<T: ?Sized + AsMultiBlockDevices> AsMultiBlockDevices for &mut T {
-    fn for_each_until(&mut self, f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64) -> bool) {
+    fn for_each_until(
+        &mut self,
+        f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64) -> bool,
+    ) -> core::result::Result<(), Option<&'static str>> {
         (*self).for_each_until(&mut |io, id| f(io, id))
     }
 }
@@ -108,19 +130,15 @@ where
     F: FnMut(&mut dyn AsBlockDevice, u64) -> Result<R>,
 {
     let mut res: Result<R> = Err(StorageError::BlockDeviceNotFound);
-    devs.for_each_until(&mut |v, id| {
+    devs.for_each_until_checked(&mut |v, id| {
         res = f(v, id);
         res.is_ok()
-    });
+    })?;
     res
 }
 
 /// Finds the first block device with the given ID and runs a closure with it.
-pub fn with_id<F, R>(
-    devs: &mut (impl AsMultiBlockDevices + ?Sized),
-    dev_id: u64,
-    mut f: F,
-) -> Result<R>
+fn with_id<F, R>(devs: &mut (impl AsMultiBlockDevices + ?Sized), dev_id: u64, mut f: F) -> Result<R>
 where
     F: FnMut(&mut dyn AsBlockDevice) -> R,
 {
@@ -148,6 +166,35 @@ mod test {
     use gbl_storage_testlib::{
         AsBlockDevice, AsMultiBlockDevices, TestBlockDeviceBuilder, TestMultiBlockDevices,
     };
+
+    struct ForEachUntilCheckedTest {}
+
+    impl AsMultiBlockDevices for ForEachUntilCheckedTest {
+        fn for_each_until(
+            &mut self,
+            f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64) -> bool,
+        ) -> core::result::Result<(), Option<&'static str>> {
+            // Always loop 2 times.
+            for i in 0..2u64 {
+                // Don't return regardless of result.
+                let _ = f(&mut TestBlockDeviceBuilder::new().set_size(1024).build(), i);
+            }
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn test_for_each_until_checked() {
+        let mut count = 0;
+        ForEachUntilCheckedTest {}
+            .for_each_until_checked(&mut |_, _| {
+                count += 1;
+                true
+            })
+            .unwrap();
+        // The closure should only be called once.
+        assert_eq!(count, 1);
+    }
 
     #[test]
     fn test_get() {

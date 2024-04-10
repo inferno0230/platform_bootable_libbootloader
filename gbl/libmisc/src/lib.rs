@@ -23,6 +23,7 @@
 #![cfg_attr(not(test), no_std)]
 
 use core::ffi::CStr;
+use core::fmt::{Display, Formatter};
 
 use zerocopy::{AsBytes, FromBytes, FromZeroes, Ref};
 
@@ -30,6 +31,12 @@ use zerocopy::{AsBytes, FromBytes, FromZeroes, Ref};
 #[derive(Debug)]
 pub enum BcbError {
     InvalidInput(&'static str),
+}
+
+impl Display for BcbError {
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
+        write!(f, "{:?}", self)
+    }
 }
 
 /// Libmisc BCB result type
