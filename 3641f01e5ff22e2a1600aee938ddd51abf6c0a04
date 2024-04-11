@@ -284,6 +284,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab753774_298e54b1",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-11T23:37:15Z",
+      "side": 1,
+      "message": "Having a custom comparison function that returns a `Result\u003cOrdering\u003e` feels a little bespoke, and as your snippet points out it means we don\u0027t get the infix operators. IMO, forcing the problem onto the caller is the least bad choice.",
+      "parentUuid": "7aec717e_51d9cde0",
+      "range": {
+        "startLine": 194,
+        "startChar": 14,
+        "endLine": 194,
+        "endChar": 64
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a51da800_ddebd3f5",
