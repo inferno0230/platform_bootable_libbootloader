@@ -213,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74173082_4f3fa83a",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-11T23:34:20Z",
+      "side": 1,
+      "message": "The two main problems I was trying to solve with the macro(s) were mapping the error type and coercing into the correct primitive type. I _think_ the first problem can be worked around with if the user has `impl From\u003csafemath::Error\u003e for CustomError`, but I want to check to make sure all works together. The second problem I\u0027m less certain about, but I\u0027m going to try some more thing.",
+      "parentUuid": "57b226a9_ed220264",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 1
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c561af88_77f76483",
