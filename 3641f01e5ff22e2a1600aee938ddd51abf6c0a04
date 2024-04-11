@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23230ce5_cea8c46b",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-11T21:44:27Z",
+      "side": 1,
+      "message": "Let\u0027s add a `get` method or similar to convert and get the value i.e.\n```\n    pub fn get\u003cT: TryFrom\u003cu64\u003e\u003e(self) -\u003e Result\u003cT, Error\u003e {\n        self.0?.try_into().map_err(|_| Location::caller())\n    }\n```\n\nso that library can choose to implement error conversion `From\u003csafemath::Error\u003e`, and use `get()?` directly in the code i.e `scratch[..size.get()?]`",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 1
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
