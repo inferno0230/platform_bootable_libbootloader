@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f25df9_1220d572",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-11T18:34:23Z",
+      "side": 1,
+      "message": "Here\u0027s a work-in-progress implementation of libsafemath and some example uses in libstorage. Please take a look and let me know what you think about the semantics and ergonomics.\nIf you really have a lot of time on your hands, download it locally and try using it a little!",
+      "revId": "9bff36a85b862e11d87d76d2c44c274957005ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
