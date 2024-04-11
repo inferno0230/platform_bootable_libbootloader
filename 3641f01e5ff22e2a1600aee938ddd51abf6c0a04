@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "954717dc_11a89399",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-11T22:33:31Z",
+      "side": 1,
+      "message": "nit: I would define a type alias so that we can more easily modify the storage type if needed e.g.\n\n```\npub type SafePrimitive \u003d u64;\n\npub struct SafeNum(Result\u003cSafePrimitive, Error\u003e);\n```",
+      "range": {
+        "startLine": 133,
+        "startChar": 26,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac6bb23_0f509658",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-11T22:33:31Z",
+      "side": 1,
+      "message": "I may not be quite following this, but it seems like a more idiomatic way would be `try_from()` + implicit `?` error conversion:\n\n```\nfn foo() -\u003e Result\u003cu32, MyErrorType\u003e {\n  let safenum : SafeNum \u003d ...;\n  Ok(safenum.try_into()?)\n}\n\n// Error conversion for `?`\nimpl From\u003csafemath::Error\u003e for MyErrorType {\n  ...\n}\n```\n\nOr is this macro doing something else?",
+      "range": {
+        "startLine": 139,
+        "startChar": 13,
+        "endLine": 139,
+        "endChar": 22
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c768808_f1425487",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-11T22:33:31Z",
+      "side": 1,
+      "message": "optional: it seems like the built-in `#[derive(Debug)]` would work just as well here, but manually defining it is fine as well if you think the extra text helps debuggability.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 28
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23230ce5_cea8c46b",
         "filename": "gbl/libsafemath/src/lib.rs",
         "patchSetId": 4
@@ -19,6 +88,75 @@
         "startChar": 0,
         "endLine": 189,
         "endChar": 1
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c561af88_77f76483",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-11T22:33:31Z",
+      "side": 1,
+      "message": "These docs are super helpful, thanks for spelling out all the risks here.\n\nGiven all these caveats, personally I think it\u0027s too hard to get this right and we should just force the user to convert to real numbers for comparison.\n\nOptionally, we could provide a custom comparison function that returns a `Result\u003cOrdering\u003e`, to force the user to handle errors by unwrapping it e.g.:\n\n```\nlet safe : SafeNum \u003d ...;\n\nif safe.compare(5)? \u003d\u003d Ordering::Less {\n  ...\n}\n```\n\na bit more awkward but forces the user to handle the error case.",
+      "range": {
+        "startLine": 194,
+        "startChar": 14,
+        "endLine": 194,
+        "endChar": 64
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51da800_ddebd3f5",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-11T22:33:31Z",
+      "side": 1,
+      "message": "Is it possible to use blanket implementations here to get the behavior for the correct types automatically? e.g.\n\n```\n// Try SafeNum -\u003e primitive\nimpl\u003cT\u003e TryFrom\u003cSafeNum\u003e for T where T: TryFrom\u003cSafePrimitive\u003e { ... }\n\n// No-fail primitive -\u003e SafeNum\nimpl\u003cT\u003e From\u003cT\u003e for SafeNum where SafePrimitive: From\u003cT\u003e { ... }\n\n// Try primitive -\u003e SafeNum\nimpl\u003cT\u003e TryFrom\u003cT\u003e for SafeNum where SafePrimitive::TryFrom\u003cT\u003e { ... }\n```\n\nI think this way you shouldn\u0027t need to use the macros to declare the implementation for each primitive type.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 32
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e73b7f_3b6d9fa8",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-11T22:33:31Z",
+      "side": 1,
+      "message": "This is glorious, and exactly what I was hoping this library would be able to do :) 100x better than the previous code.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 17
       },
       "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
