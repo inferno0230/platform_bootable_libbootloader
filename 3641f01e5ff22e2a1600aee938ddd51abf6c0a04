@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "756bac74_117a3404",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-11T23:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "954717dc_11a89399",
+      "range": {
+        "startLine": 133,
+        "startChar": 26,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ac6bb23_0f509658",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-11T22:33:31Z",
       "side": 1,
       "message": "I may not be quite following this, but it seems like a more idiomatic way would be `try_from()` + implicit `?` error conversion:\n\n```\nfn foo() -\u003e Result\u003cu32, MyErrorType\u003e {\n  let safenum : SafeNum \u003d ...;\n  Ok(safenum.try_into()?)\n}\n\n// Error conversion for `?`\nimpl From\u003csafemath::Error\u003e for MyErrorType {\n  ...\n}\n```\n\nOr is this macro doing something else?",
+      "range": {
+        "startLine": 139,
+        "startChar": 13,
+        "endLine": 139,
+        "endChar": 22
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "365459f4_0dc8ca94",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-11T23:23:47Z",
+      "side": 1,
+      "message": "I didn\u0027t consider that `?` might be sophisticated enough to do automatic conversion. Will try that to see if it works.\n\nI will admit to trying to be clever with the macro. It would be nice to have a compact conversion/error forcer that also maps error types but not before the caller has the option of printing the lexical location error. On further consideration, especially if the error conversion works well with `?`, it\u0027s better to have the caller handle that explicitly.",
+      "parentUuid": "7ac6bb23_0f509658",
       "range": {
         "startLine": 139,
         "startChar": 13,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de629941_57db3c09",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-11T23:23:47Z",
+      "side": 1,
+      "message": "It\u0027s a completely subjective personal preference on my part that the manual implementation is easier to eyeball parse than the `derive` one that wraps the `Result`.\n\nConsider the following fragment and its output under the two schemes:\n```\nlet safe \u003d SafeNum::from(16);\nlet err \u003d SafeNum::MAX + 1;\n\neprintln!(\"safe: {:#?}\", safe);\neprintln!(\"err: {:#?}\", err);\n```\n\nDerived:\n```\nsafe: SafeNum(\n    Ok(\n        16,\n    ),\n)\nerr: SafeNum(\n    Err(\n        Location {\n            file: \"src/main.rs\",\n            line: 503,\n            col: 15,\n        },\n    ),\n)\n```\n\nCustom:\n```\nsafe: val \u003d 16\nerr: error at src/main.rs:503:15\n```\n\nThe top one is a bit wordy in both cases, and it\u0027s not helpful in the case where the number is valid.",
+      "parentUuid": "5c768808_f1425487",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 28
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23230ce5_cea8c46b",
         "filename": "gbl/libsafemath/src/lib.rs",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-11T21:44:27Z",
       "side": 1,
       "message": "Let\u0027s add a `get` method or similar to convert and get the value i.e.\n```\n    pub fn get\u003cT: TryFrom\u003cu64\u003e\u003e(self) -\u003e Result\u003cT, Error\u003e {\n        self.0?.try_into().map_err(|_| Location::caller())\n    }\n```\n\nso that library can choose to implement error conversion `From\u003csafemath::Error\u003e`, and use `get()?` directly in the code i.e `scratch[..size.get()?]`",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 1
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a58bb8c5_1e3b7291",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-11T23:23:47Z",
+      "side": 1,
+      "message": "I\u0027m sure I understand how this would be different from `impl TryFrom\u003cSafeNum\u003e for T` for the caller in practice. \n```\nlet scratch_slice \u003d scratch[..size.try_into()?];\nlet scratch_slice \u003d scratch[..size.get()?]\n```\n\nAm I missing something?",
+      "parentUuid": "23230ce5_cea8c46b",
       "range": {
         "startLine": 189,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aec717e_51d9cde0",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-11T23:23:47Z",
+      "side": 1,
+      "message": "After some more thought and trying to use comparisons in `libstorage`, I agree. Floating point comparison is similarly awful but is tolerated for reasons that don\u0027t apply here: performance concerns, industry-wide standardization, lack of a safe alternative. Forcing the conversion and error check is safer, none of this code is particularly performance sensitive, and we\u0027re the only ones using it.",
+      "parentUuid": "c561af88_77f76483",
+      "range": {
+        "startLine": 194,
+        "startChar": 14,
+        "endLine": 194,
+        "endChar": 64
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a51da800_ddebd3f5",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-04-11T22:33:31Z",
       "side": 1,
       "message": "Is it possible to use blanket implementations here to get the behavior for the correct types automatically? e.g.\n\n```\n// Try SafeNum -\u003e primitive\nimpl\u003cT\u003e TryFrom\u003cSafeNum\u003e for T where T: TryFrom\u003cSafePrimitive\u003e { ... }\n\n// No-fail primitive -\u003e SafeNum\nimpl\u003cT\u003e From\u003cT\u003e for SafeNum where SafePrimitive: From\u003cT\u003e { ... }\n\n// Try primitive -\u003e SafeNum\nimpl\u003cT\u003e TryFrom\u003cT\u003e for SafeNum where SafePrimitive::TryFrom\u003cT\u003e { ... }\n```\n\nI think this way you shouldn\u0027t need to use the macros to declare the implementation for each primitive type.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 32
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c3ac87a_2ec7014e",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-11T23:23:47Z",
+      "side": 1,
+      "message": "I was running into compiler problems due to Rust\u0027s orphan rule; the macro and explicit implementation was the simplest fix. The type alias may be enough to cheat that system, but I\u0027m not certain. Definitely worth trying again.",
+      "parentUuid": "a51da800_ddebd3f5",
       "range": {
         "startLine": 230,
         "startChar": 0,
