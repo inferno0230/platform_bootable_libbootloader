@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "162ecf07_72255af5",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-12T18:08:41Z",
+      "side": 1,
+      "message": "This worked even better than I hoped. Not only is the type system smart enough to do conversion on the error type for `?`, but it\u0027s smart enough to interpolate the `Ok` type. The result is very tidy and compact in the majority of uses.",
+      "parentUuid": "365459f4_0dc8ca94",
+      "range": {
+        "startLine": 139,
+        "startChar": 13,
+        "endLine": 139,
+        "endChar": 22
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c768808_f1425487",
