@@ -166,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c438effc_8bad2d78",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-12T19:18:13Z",
+      "side": 1,
+      "message": "Tweaked the debug fmt a little to be more normal in the `Ok` case.",
+      "parentUuid": "de629941_57db3c09",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 28
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23230ce5_cea8c46b",
@@ -416,6 +440,30 @@
       "side": 1,
       "message": "I was running into compiler problems due to Rust\u0027s orphan rule; the macro and explicit implementation was the simplest fix. The type alias may be enough to cheat that system, but I\u0027m not certain. Definitely worth trying again.",
       "parentUuid": "a51da800_ddebd3f5",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 32
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6777983_46b0b5ca",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-12T19:18:13Z",
+      "side": 1,
+      "message": "On subsequent attempt, while something like this may be possible it certainly isn\u0027t easy, and I can\u0027t figure out how. The macro and explicitly adding conversion from and too specific types is the path of least resistance.",
+      "parentUuid": "7c3ac87a_2ec7014e",
       "range": {
         "startLine": 230,
         "startChar": 0,
