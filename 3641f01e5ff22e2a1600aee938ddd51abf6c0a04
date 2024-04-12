@@ -355,6 +355,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46486e65_897ead4a",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-12T18:31:32Z",
+      "side": 1,
+      "message": "Thanks! I was pretty proud of it.\nI will admit to being a bit of a functional programming nerd, and chaining `Option` and `Result` monads is a lot of fun for people like that.",
+      "parentUuid": "ebdeb21b_c2ab9a12",
+      "range": {
+        "startLine": 226,
+        "startChar": 8,
+        "endLine": 226,
+        "endChar": 61
+      },
+      "revId": "3641f01e5ff22e2a1600aee938ddd51abf6c0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a51da800_ddebd3f5",
