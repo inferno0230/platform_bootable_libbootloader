@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ae0f12_2b5c8258",
+        "filename": "gbl/libsafemath/BUILD",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-15T19:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe801369_53c1f1d3",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 32
+      },
+      "revId": "d555386839117a676674f4b1331572223c4be612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a430aab_5470067e",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-04-15T18:45:50Z",
       "side": 1,
       "message": "optional nit: I like to leave a newline between the license header and Rustdoc, it\u0027s a bit more readable and can make things slightly easier for license-parsing tools.",
+      "revId": "d555386839117a676674f4b1331572223c4be612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c639b5_41625341",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-15T19:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a430aab_5470067e",
       "revId": "d555386839117a676674f4b1331572223c4be612",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f888d7d_b9fac260",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-15T19:15:09Z",
+      "side": 1,
+      "message": "There are two ergonomic-inspired use cases I was trying to address in particular: `usize` and `i32`. Since the primary intended arches are 64 bit targets, direct conversion from `usize` seems reasonable, even though it can technically fail.\n\nDirect conversion from `i32` makes arithmetic chains involving constants more pleasant because suffixless numbers are assumed to be `i32`.\n\nCompare\n```\nlet result \u003d (SafeNum::from(255u8) + 25u8 + 2112u64) / 2048u64;\n```\n\nwith\n```\nlet result \u003d (SafeNum::from(255) + 25 + 2112) / 2048;\n```\n\nThe arithmetic ops first call `from::\u003cT\u003e` for the right hand operand. If instead `i32` were only convertable via `try_from`, we would need to handle conversion in the operation in some way, either via an explicit escape hatch or by poisoning the result. The second is what implicitly happens already, and the first negates a lot of the ergonomic benefit of SafeNum arithmetic.\n\nI agree that it\u0027s a little surprising, but the whole premise of SafeNum is to silently track overflow errors until the result needs to be used. Changing the semantics to fail instantly for conversion is a minor discontinuity. I would argue that the better general solution is to have more uniform semantics for SafeNum overall than to more strictly adhere to the semantics of `From`.",
+      "parentUuid": "fdc183de_23192b74",
+      "range": {
+        "startLine": 225,
+        "startChar": 13,
+        "endLine": 225,
+        "endChar": 41
+      },
+      "revId": "d555386839117a676674f4b1331572223c4be612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86e8f79b_bc780948",
         "filename": "gbl/libsafemath/src/lib.rs",
         "patchSetId": 7
@@ -94,6 +160,30 @@
       "writtenOn": "2024-04-15T18:45:50Z",
       "side": 1,
       "message": "Do we need both params here? They seem to always be identical.",
+      "range": {
+        "startLine": 417,
+        "startChar": 21,
+        "endLine": 417,
+        "endChar": 27
+      },
+      "revId": "d555386839117a676674f4b1331572223c4be612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82482b2_7d4c36d8",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-15T19:15:09Z",
+      "side": 1,
+      "message": "Apparently this works fine. I was running into compiler errors during a previous iteration due to `ident` vs `type` differences in `macro_rules`, not sure how those got resolved.",
+      "parentUuid": "86e8f79b_bc780948",
       "range": {
         "startLine": 417,
         "startChar": 21,
