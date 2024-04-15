@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79902e06_3f663ab4",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-15T19:44:19Z",
+      "side": 1,
+      "message": "Hmm I see your point, thanks for the examples.\n\nWhat would you think about providing a `SafeNum::new()` which does take any type and may result in an initial error state, whereas `SafeNum::from()` is only provided for types which are guaranteed to succeed?",
+      "parentUuid": "6f888d7d_b9fac260",
+      "range": {
+        "startLine": 225,
+        "startChar": 13,
+        "endLine": 225,
+        "endChar": 41
+      },
+      "revId": "d555386839117a676674f4b1331572223c4be612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86e8f79b_bc780948",
         "filename": "gbl/libsafemath/src/lib.rs",
         "patchSetId": 7
