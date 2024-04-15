@@ -16,6 +16,92 @@
       "message": "Safe math library is posted with intent to merge; the libstorage changes have been removed. They will be posted for review as a standalone PR.",
       "revId": "d555386839117a676674f4b1331572223c4be612",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe801369_53c1f1d3",
+        "filename": "gbl/libsafemath/BUILD",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-15T18:45:50Z",
+      "side": 1,
+      "message": "nit: I think given that we\u0027re submitting this to AOSP we should use the standard Android copyright header (`Copyright 2024 The Android Open Source Project`).\n\nIf we want to eventually upstream this to crates.io or something as a general-purpose lib we can modify the header then to be the more general Google format.\n\n(Same for other files)",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 32
+      },
+      "revId": "d555386839117a676674f4b1331572223c4be612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a430aab_5470067e",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-15T18:45:50Z",
+      "side": 1,
+      "message": "optional nit: I like to leave a newline between the license header and Rustdoc, it\u0027s a bit more readable and can make things slightly easier for license-parsing tools.",
+      "revId": "d555386839117a676674f4b1331572223c4be612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc183de_23192b74",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-15T18:45:50Z",
+      "side": 1,
+      "message": "While technically we can unconditionally convert any value to `SafeNum` with `From` since it just initializes to an error state, I think this might be somewhat surprising for users as the `From` trait generally implies no-fail conversions. Unless there\u0027s a compelling use case here I would probably suggest only implementing `TryFrom` for these types.",
+      "range": {
+        "startLine": 225,
+        "startChar": 13,
+        "endLine": 225,
+        "endChar": 41
+      },
+      "revId": "d555386839117a676674f4b1331572223c4be612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e8f79b_bc780948",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-15T18:45:50Z",
+      "side": 1,
+      "message": "Do we need both params here? They seem to always be identical.",
+      "range": {
+        "startLine": 417,
+        "startChar": 21,
+        "endLine": 417,
+        "endChar": 27
+      },
+      "revId": "d555386839117a676674f4b1331572223c4be612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
