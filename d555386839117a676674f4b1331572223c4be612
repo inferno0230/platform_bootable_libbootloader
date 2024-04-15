@@ -173,6 +173,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b875d0f9_7408d45f",
+        "filename": "gbl/libsafemath/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-15T22:16:17Z",
+      "side": 1,
+      "message": "After some experimentation, the biggest sticking point is trait bounds in the arithmetic operations. It\u0027s easy to have a bound that says `impl \u003cT: Into\u003cSafeNum\u003e\u003e` but annoying to specify the following:\n```\nimpl SafeNum {\n\n  fn new\u003cT: TryInto\u003cu64\u003e\u003e(val: T) -\u003e Self {\n   ...\n  }\n\n}\n\nimpl\u003cT: TryInto\u003cu64\u003e\u003e Add\u003cT\u003e for SafeNum {\n\n  fn add(self, rhs: T) -\u003e Self {\n    let rhs \u003d Self::new(rhs);\n\n    ...\n  }\n\n}\n```\n\nEven though the end result is the same as the current posted diff, it\u0027s more steps for the implementer to link \"T can try into SafeNum, therefore there is a SafeNum::new for T\". I\u0027m leaning towards keeping the status quo because of the simpler manipulation of trait bounds.",
+      "parentUuid": "79902e06_3f663ab4",
+      "range": {
+        "startLine": 225,
+        "startChar": 13,
+        "endLine": 225,
+        "endChar": 41
+      },
+      "revId": "d555386839117a676674f4b1331572223c4be612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86e8f79b_bc780948",
         "filename": "gbl/libsafemath/src/lib.rs",
         "patchSetId": 7
