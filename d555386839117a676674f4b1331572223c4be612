@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400273cf_a49d5a53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-15T17:24:33Z",
+      "side": 1,
+      "message": "Safe math library is posted with intent to merge; the libstorage changes have been removed. They will be posted for review as a standalone PR.",
+      "revId": "d555386839117a676674f4b1331572223c4be612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
