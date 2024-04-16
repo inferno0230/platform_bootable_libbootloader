@@ -34,7 +34,7 @@ pub const EFI_DTB_TABLE_GUID: EfiGuid =
     EfiGuid::new(0xb1b621d5, 0xf19c, 0x41a5, [0x83, 0x0b, 0xd9, 0x15, 0x2c, 0x69, 0xaa, 0xe0]);
 
 /// Checks and converts an integer into usize
-fn to_usize<T: TryInto<usize>>(val: T) -> Result<usize> {
+pub fn to_usize<T: TryInto<usize>>(val: T) -> Result<usize> {
     Ok(val.try_into().map_err(|_| EfiAppError::ArithmeticOverflow)?)
 }
 
@@ -241,6 +241,7 @@ pub fn wait_key_stroke(efi_entry: &EfiEntry, expected: char, timeout_ms: u64) ->
         .system_table()
         .boot_services()
         .find_first_and_open::<SimpleTextInputProtocol>()?;
+    input.reset(false)?;
     loop_with_timeout(efi_entry, timeout_ms, || -> core::result::Result<Result<bool>, bool> {
         match input.read_key_stroke() {
             Ok(Some(key)) => match char::decode_utf16([key.unicode_char]).next().unwrap() {
