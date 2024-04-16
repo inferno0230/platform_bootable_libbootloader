@@ -144,10 +144,10 @@ impl<'a> GblFastboot<'a> {
                 (blk_id, devs.get(blk_id)?.total_size()?)
             }
             gpt => match blk_id {
-                Some(id) => (id, devs.get(id)?.find_partition(gpt)?.size()?),
-                _ => {
-                    devs.check_part(gpt).map(|(id, p)| Ok::<_, CommandError>((id, p.size()?)))??
-                }
+                Some(id) => (id, devs.get(id)?.find_partition(gpt)?.size().try_into()?),
+                _ => devs
+                    .check_part(gpt)
+                    .map(|(id, p)| Ok::<_, CommandError>((id, p.size().try_into()?)))??,
             },
         };
         let max_size = max_size.checked_sub(window_start).ok_or("Offset overflows")?;
