@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c5012d_0f0fe0cc",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-17T17:16:02Z",
+      "side": 1,
+      "message": "nit: this should probably be `Fuchsia` now as well",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "e4677c211455d5db7eabf8dc02de9ef27de7d830",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
