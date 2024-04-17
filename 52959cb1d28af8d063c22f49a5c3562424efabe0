@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7c2505_71954021",
+        "filename": "gbl/efi/src/error.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-17T16:14:11Z",
+      "side": 1,
+      "message": "NA. Switched to use Debug for print everywhere.",
+      "parentUuid": "875bf1de_0dee615f",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "52959cb1d28af8d063c22f49a5c3562424efabe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aa68539_485f365c",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-16T22:57:33Z",
       "side": 1,
       "message": "nit: alphabetize if possible",
+      "range": {
+        "startLine": 171,
+        "startChar": 17,
+        "endLine": 171,
+        "endChar": 23
+      },
+      "revId": "52959cb1d28af8d063c22f49a5c3562424efabe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c344c309_23fd539d",
+        "filename": "gbl/integration/aosp_u-boot-mainline/workspace.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-17T16:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aa68539_485f365c",
       "range": {
         "startLine": 171,
         "startChar": 17,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7cf0a5_64bc006d",
+        "filename": "gbl/libgbl/src/error.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-17T16:14:11Z",
+      "side": 1,
+      "message": "Done. `IntegrationError` now use Debug for display. I\u0027ll leave existing Display implementation alone.",
+      "parentUuid": "4b06a324_697c33ee",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "52959cb1d28af8d063c22f49a5c3562424efabe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca71512_c0921882",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-16T22:57:33Z",
       "side": 1,
       "message": "nit: unfinished comment",
+      "range": {
+        "startLine": 104,
+        "startChar": 56,
+        "endLine": 104,
+        "endChar": 59
+      },
+      "revId": "52959cb1d28af8d063c22f49a5c3562424efabe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf431ad_2219d338",
+        "filename": "gbl/libgbl/src/error.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-17T16:14:11Z",
+      "side": 1,
+      "message": "Done. Removed.",
+      "parentUuid": "8ca71512_c0921882",
       "range": {
         "startLine": 104,
         "startChar": 56,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6739c243_916533b1",
+        "filename": "gbl/libgbl/src/error.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-17T16:14:11Z",
+      "side": 1,
+      "message": "Done. Now used Debug for display.",
+      "parentUuid": "0c9d5f79_0d3042b4",
+      "range": {
+        "startLine": 173,
+        "startChar": 19,
+        "endLine": 173,
+        "endChar": 58
+      },
+      "revId": "52959cb1d28af8d063c22f49a5c3562424efabe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d23c7bfc_435a242b",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-04-16T22:57:33Z",
       "side": 1,
       "message": "nit: `ZirconBootImages` (or maybe `FuchsiaBootImages` might better mirror `AndroidBootImages`? either way seems ok though)",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "52959cb1d28af8d063c22f49a5c3562424efabe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee696df_931fdf03",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-17T16:14:11Z",
+      "side": 1,
+      "message": "Done. Changed to FuchsiaBootImages.",
+      "parentUuid": "d23c7bfc_435a242b",
       "range": {
         "startLine": 47,
         "startChar": 5,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc882bcc_27483a52",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-17T16:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16fa8c03_785b4fcc",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 3
+      },
+      "revId": "52959cb1d28af8d063c22f49a5c3562424efabe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6893fb6_d2bc043c",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-04-16T22:57:33Z",
       "side": 1,
       "message": "IIUC a single UTF-8 in Rust is actually `char`, but if we intend to only support e.g. ASCII here then `u8` should work.\n\nAlternatively, would it work if we instead had some `get_console()` method that returns a `core::fmt::Write` trait implementation? That might be a little more flexible and idiomatic and we\u0027d get multi-char and formatted writes for free.",
+      "range": {
+        "startLine": 107,
+        "startChar": 17,
+        "endLine": 107,
+        "endChar": 31
+      },
+      "revId": "52959cb1d28af8d063c22f49a5c3562424efabe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138de591_b4c11083",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-17T16:14:11Z",
+      "side": 1,
+      "message": "Done. Updated comment. Let\u0027s focus on ASCII for now. I think it\u0027s unlikely that GBL will need to print non-ascii characters.",
+      "parentUuid": "f6893fb6_d2bc043c",
       "range": {
         "startLine": 107,
         "startChar": 17,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3212053c_5eafd383",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-17T16:14:11Z",
+      "side": 1,
+      "message": "Done. Changed to `should_stop_in_fastboot()`",
+      "parentUuid": "f5543603_40d3b2fc",
+      "range": {
+        "startLine": 110,
+        "startChar": 16,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "52959cb1d28af8d063c22f49a5c3562424efabe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13e039d5_5b0c3ae1",
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6701990_4f15208c",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-17T16:14:11Z",
+      "side": 1,
+      "message": "Done. Sure we can wait later.\n\nI\u0027ll have to do something simiar eventually for fastboot because `Fastboot::run(\u0026mut impl Transport,\u0026mut impl FastbootImplementation)` takes two different mutable borrows for transport and command implementation separately. But both of these will need `GblOps` interfaces and therefore it has to support shared reference.\n\nI think rust synchronization primitives are implemented directly using architecture support like compare-and-swap instructions. It is supposed to be portable regardless of platform software.",
+      "parentUuid": "13e039d5_5b0c3ae1",
+      "range": {
+        "startLine": 178,
+        "startChar": 11,
+        "endLine": 178,
+        "endChar": 23
+      },
+      "revId": "52959cb1d28af8d063c22f49a5c3562424efabe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3b95ef3_026ac3bd",
@@ -244,6 +484,30 @@
       "writtenOn": "2024-04-16T22:57:33Z",
       "side": 1,
       "message": "This is a bit confusing, what\u0027s the tradeoff e.g. why would an implementation want to return early or not? And are they responsible for making sure subsequent calls are no-ops after `true`?\n\nWould it be possible just to make this an unconditional `for_each()` instead for simplicity of implementation, and then the below API can be `for_each_until()`?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "52959cb1d28af8d063c22f49a5c3562424efabe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "582696fa_da50c8ae",
+        "filename": "gbl/libstorage/src/multi_blocks.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-17T16:14:11Z",
+      "side": 1,
+      "message": "Done. Updated to `for_each` and no longer require early return.",
+      "parentUuid": "a3b95ef3_026ac3bd",
       "range": {
         "startLine": 22,
         "startChar": 0,
