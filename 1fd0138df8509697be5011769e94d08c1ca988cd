@@ -22,6 +22,30 @@
       },
       "revId": "1fd0138df8509697be5011769e94d08c1ca988cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec21951_25c30ca9",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-18T18:20:52Z",
+      "side": 1,
+      "message": "Done. Sorry was about to make a pass myself but forgot to set it as WIP. Thanks a lot for the quick review!",
+      "parentUuid": "9a101643_b68d4501",
+      "range": {
+        "startLine": 79,
+        "startChar": 49,
+        "endLine": 79,
+        "endChar": 57
+      },
+      "revId": "1fd0138df8509697be5011769e94d08c1ca988cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
