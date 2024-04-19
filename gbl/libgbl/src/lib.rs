@@ -49,6 +49,7 @@ pub mod digest;
 pub mod error;
 pub mod fastboot;
 pub mod ops;
+pub mod partition;
 
 /// The 'slots' module, containing types and traits for
 /// querying and modifying slotted boot behavior.
@@ -67,6 +68,7 @@ pub use error::{Error, IntegrationError, Result};
 pub use ops::{
     AndroidBootImages, BootImages, DefaultGblOps, FuchsiaBootImages, GblOps, GblOpsError,
 };
+pub use partition::{GblPartition, GblPartitionName};
 #[cfg(feature = "sw_digest")]
 pub use sw_digest::{SwContext, SwDigest};
 
@@ -545,7 +547,7 @@ where
         let ptn_size = block_devices.find_partition("zircon_a")?.size()?;
         let (kernel, remains) =
             load_buffer.split_at_mut(ptn_size.try_into().map_err(|_| Error::ArithmeticOverflow)?);
-        block_devices.read_gpt_partition("zircon_a", 0, kernel)?;
+        block_devices.read_from_partition("zircon_a", 0, kernel)?;
         self.ops.boot(BootImages::Fuchsia(FuchsiaBootImages {
             zbi_kernel: kernel,
             zbi_items: &mut [],

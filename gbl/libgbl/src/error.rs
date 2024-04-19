@@ -19,6 +19,7 @@ use avb::{DescriptorError, SlotVerifyError};
 use core::ffi::{FromBytesUntilNulError, FromBytesWithNulError};
 use core::fmt::{Debug, Display, Formatter};
 use gbl_storage::StorageError;
+use safemath::Error as SafeMathError;
 
 /// Helper type GBL functions will return.
 pub type Result<T> = core::result::Result<T, IntegrationError>;
@@ -144,6 +145,7 @@ composite_enum! {
         GblOpsError(GblOpsError),
         FromBytesUntilNulError(FromBytesUntilNulError),
         FromBytesWithNulError(FromBytesWithNulError),
+        SafeMathError(SafeMathError),
         StorageError(StorageError),
     }
 }

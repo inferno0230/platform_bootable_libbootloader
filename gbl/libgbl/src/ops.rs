@@ -21,6 +21,7 @@ extern crate static_assertions;
 
 use crate::digest::{Algorithm, Context};
 use crate::error::{Error, Result as GblResult};
+use crate::partition::{GblPartition, GblPartitionIo};
 #[cfg(feature = "sw_digest")]
 use crate::sw_digest::SwContext;
 #[cfg(feature = "alloc")]
@@ -97,6 +98,23 @@ pub trait GblOps {
     ///
     /// Implementation is not expected to return on success.
     fn boot(&mut self, boot_images: BootImages) -> Result<(), GblOpsError>;
+
+    /// Overrides partition.
+    ///
+    /// By default, Android/Fuchsia expects a standard set of GPT partitions on the storage for
+    /// getting boot images. For example. Android expects "boot_a", "boot_b" "init_boot_a",
+    /// "init_boot_b". Fuchsia expects "zircon_a", "zircon_b", "zircon_r" etc. Platform can
+    /// implement this method to override them and tell GBL to find images from a different place.
+    ///
+    /// # Args
+    ///
+    /// `part`: Name of the partition to override.
+    ///
+    /// # Returns
+    ///
+    /// Returns None if the partition doesn't need to be overridden, `Some(GblPartition)`
+    /// otherwise.
+    fn get_partition_override(&mut self, part: &str) -> Option<GblPartition>;
 
     /// Create digest object to use for hash computations.
     ///
@@ -177,6 +195,24 @@ impl<'a, 'b, T: GblOps> GblUtils<'a, 'b, T> {
         let total_scratch_size = ops.required_scratch_size()?;
         let (scratch, remaining) = scratch.split_at_mut(total_scratch_size);
         Ok((Self { ops: ops, scratch: scratch }, remaining))
+    }
+
+    /// Creates an instance of `GblPartitionIo` from a `GblPartition`.
+    pub fn partition_io(&mut self, part: GblPartition) -> GblPartitionIo {
+        GblPartitionIo { part, devs: self }
+    }
+
+    /// Reads from a partition.
+    pub fn read_from_partition(
+        &mut self,
+        part: &str,
+        offset: u64,
+        out: &mut [u8],
+    ) -> GblResult<()> {
+        match self.ops.get_partition_override(part) {
+            Some(v) => self.partition_io(v).read(offset, out),
+            _ => Ok(self.read_gpt_partition(part, offset, out)?),
+        }
     }
 }
 

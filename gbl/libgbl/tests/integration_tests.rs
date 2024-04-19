@@ -16,7 +16,7 @@ use gbl_storage::BlockIo;
 use gbl_storage_testlib::TestBlockIo;
 use libgbl::{
     digest::Algorithm, BootImages, Context, Digest, FuchsiaBootImages, GblBuilder, GblOps,
-    GblOpsError,
+    GblOpsError, GblPartition, GblPartitionName,
 };
 use std::{collections::VecDeque, vec::Vec};
 
@@ -33,6 +33,7 @@ struct TestGblOps<'a> {
     block_io: Vec<GblTestBlockIo>,
     console_out: VecDeque<u8>,
     boot_cb: Option<MustUse<&'a mut dyn FnMut(BootImages)>>,
+    get_partition_override_cb: Option<MustUse<&'a mut dyn FnMut(&str) -> Option<GblPartition>>>,
 }
 
 impl TestGblOps<'_> {
@@ -74,6 +75,10 @@ impl GblOps for TestGblOps<'_> {
 
     fn boot(&mut self, boot_images: BootImages) -> Result<(), GblOpsError> {
         Ok((self.boot_cb.as_mut().unwrap().get())(boot_images))
+    }
+
+    fn get_partition_override(&mut self, part: &str) -> Option<GblPartition> {
+        (self.get_partition_override_cb.as_mut()?.get())(part)
     }
 }
 
@@ -162,6 +167,41 @@ mod tests {
         };
         let mut ops: TestGblOps = Default::default();
         ops.add_block_device(512, 512, 128, include_bytes!("../testdata/zircon_gpt.bin"));
+        ops.boot_cb = Some(MustUse::new(&mut boot_cb));
+        let mut gbl = GblBuilder::new(&mut ops).build();
+        let mut load_buffer = vec![0u8; 64 * 1024];
+        let _ = gbl.zircon_load_and_boot(&mut load_buffer[..]);
+    }
+
+    #[test]
+    fn test_partition_override() {
+        // TODO(b/334962583): Invocation test only. Update this test once
+        // `Gbl::zircon_load_and_boot()` is implemented.
+
+        let zircon_b = include_bytes!("../testdata/zircon_b.bin");
+        // Override "zircon_a" to "zircon_b".
+        let mut get_partition_override_cb = |part: &str| -> Option<GblPartition> {
+            match part {
+                "zircon_a" => Some(GblPartition {
+                    blk_id: 0,
+                    gpt_part: Some(GblPartitionName::from_str("zircon_b").unwrap()),
+                    window_start: 0,
+                    window_size: zircon_b.len().try_into().unwrap(),
+                }),
+                _ => None,
+            }
+        };
+        let mut boot_cb = |boot_images: BootImages| {
+            let BootImages::Fuchsia(FuchsiaBootImages { zbi_kernel, zbi_items }) = boot_images
+            else {
+                panic!("Wrong image type");
+            };
+            assert_eq!(zbi_kernel, zircon_b);
+            assert_eq!(zbi_items, []);
+        };
+        let mut ops: TestGblOps = Default::default();
+        ops.add_block_device(512, 512, 128, include_bytes!("../testdata/zircon_gpt.bin"));
+        ops.get_partition_override_cb = Some(MustUse::new(&mut get_partition_override_cb));
         ops.boot_cb = Some(MustUse::new(&mut boot_cb));
         let mut gbl = GblBuilder::new(&mut ops).build();
         let mut load_buffer = vec![0u8; 64 * 1024];

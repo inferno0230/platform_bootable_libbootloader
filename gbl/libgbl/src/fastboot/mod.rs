@@ -12,82 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+use crate::partition::GblPartitionIo;
+use crate::{GblPartition, GblPartitionName};
 use core::cmp::min;
-use core::ffi::CStr;
 use core::str::Split;
 use fastboot::{
     next_arg, next_arg_u64, CommandError, FastbootImplementation, FastbootUtils, UploadBuilder,
 };
-use gbl_storage::{AsBlockDevice, AsMultiBlockDevices, GPT_NAME_LEN_U16};
+use gbl_storage::{AsBlockDevice, AsMultiBlockDevices};
 
 mod vars;
 use vars::{BlockDevice, Partition, Variable};
 
 mod sparse;
 use sparse::{is_sparse_image, write_sparse_image};
-
-pub(crate) const GPT_NAME_LEN_U8: usize = GPT_NAME_LEN_U16 * 2;
-
-/// `GblFbPartition` represents a GBL Fastboot partition, which is defined as any sub window of a
-/// GPT partition or raw storage.
-#[derive(Debug, Copy, Clone)]
-pub(crate) struct GblFbPartition {
-    // GPT partition if it is a non-null string, raw block otherwise.
-    part: [u8; GPT_NAME_LEN_U8],
-    blk_id: u64,
-    // The offset where the window starts.
-    window_start: u64,
-    // The size of the window.
-    window_size: u64,
-}
-
-impl GblFbPartition {
-    pub fn part(&self) -> &str {
-        // The construction is guaranteed to give a valid UTF8 string.
-        CStr::from_bytes_until_nul(&self.part[..]).unwrap().to_str().unwrap()
-    }
-}
-
-/// `GblFbPartitionIo` provides read/write/size methods for a GBL Fastboot partition.
-pub(crate) struct GblFbPartitionIo<'a> {
-    part: GblFbPartition,
-    devs: &'a mut dyn AsMultiBlockDevices,
-}
-
-impl GblFbPartitionIo<'_> {
-    /// Checks read/write offset/size and returns the absolute offset.
-    fn check_range(&self, rw_off: u64, rw_size: usize) -> Result<u64, CommandError> {
-        if add(rw_off, u64::try_from(rw_size)?)? > self.part.window_size {
-            return Err("Read/Write range overflow".into());
-        }
-        Ok(add(rw_off, self.part.window_start)?)
-    }
-
-    /// Reads from the GBL Fastboot partition.
-    pub fn read(&mut self, offset: u64, out: &mut [u8]) -> Result<(), CommandError> {
-        let offset = self.check_range(offset, out.len())?;
-        let mut dev = (&mut self.devs).get(self.part.blk_id)?;
-        Ok(match self.part.part() {
-            "" => dev.read(offset, out),
-            part => dev.read_gpt_partition(part, offset, out),
-        }?)
-    }
-
-    /// Writes to the GBL Fastboot partition.
-    pub fn write(&mut self, offset: u64, data: &mut [u8]) -> Result<(), CommandError> {
-        let offset = self.check_range(offset, data.len())?;
-        let mut dev = (&mut self.devs).get(self.part.blk_id)?;
-        Ok(match self.part.part() {
-            "" => dev.write(offset, data),
-            part => dev.write_gpt_partition_mut(part, offset, data),
-        }?)
-    }
-
-    /// Returns the size of the GBL Fastboot partition.
-    pub fn size(&mut self) -> u64 {
-        self.part.window_size
-    }
-}
 
 /// `GblFastboot` implements fastboot commands in the GBL context.
 pub struct GblFastboot<'a> {
@@ -120,30 +58,28 @@ impl<'a> GblFastboot<'a> {
     }
 
     /// Parses and checks partition name, block device ID and offset from the arguments and
-    /// returns an instance of `GblFbPartition`.
+    /// returns an instance of `GblPartition`.
     pub(crate) fn parse_partition<'b>(
         &mut self,
         mut args: Split<'b, char>,
-    ) -> Result<GblFbPartition, CommandError> {
+    ) -> Result<GblPartition, CommandError> {
         let devs = self.storage();
-        // Copies over partition name string
-        let part = next_arg(&mut args, Ok(""))?;
-        let mut part_str = [0u8; GPT_NAME_LEN_U8];
-        part_str
-            .get_mut(..part.len())
-            .ok_or("Partition name too long")?
-            .clone_from_slice(part.as_bytes());
+        // Get partition name string
+        let gpt_part = next_arg(&mut args, Err("".into())).ok();
+        let gpt_part = gpt_part
+            .map(|v| GblPartitionName::from_str(v).ok_or("Partition name too long"))
+            .transpose()?;
         // Parses block device ID.
         let blk_id = next_arg_u64(&mut args, Err("".into())).ok();
         // Parses offset
         let window_start = next_arg_u64(&mut args, Ok(0))?;
         // Checks blk_id and computes maximum partition size.
-        let (blk_id, max_size) = match part {
-            "" => {
+        let (blk_id, max_size) = match gpt_part.as_ref().map(|v| v.to_str()) {
+            None => {
                 let blk_id = blk_id.ok_or("Must provide a block device ID")?;
                 (blk_id, devs.get(blk_id)?.total_size()?)
             }
-            gpt => match blk_id {
+            Some(gpt) => match blk_id {
                 Some(id) => (id, devs.get(id)?.find_partition(gpt)?.size()?),
                 _ => {
                     devs.check_part(gpt).map(|(id, p)| Ok::<_, CommandError>((id, p.size()?)))??
@@ -155,18 +91,18 @@ impl<'a> GblFastboot<'a> {
         let window_size = next_arg_u64(&mut args, Ok(max_size))?;
         match window_size > max_size {
             true => Err("Size overflows".into()),
-            _ => Ok(GblFbPartition {
-                part: part_str,
+            _ => Ok(GblPartition {
                 blk_id: blk_id,
+                gpt_part,
                 window_start: window_start,
                 window_size: window_size,
             }),
         }
     }
 
-    /// Creates an instance of `GblFbPartitionIO`
-    pub(crate) fn partition_io(&mut self, part: GblFbPartition) -> GblFbPartitionIo {
-        GblFbPartitionIo { part: part, devs: self.storage() }
+    /// Creates an instance of `GblPartitionIo`
+    pub(crate) fn partition_io(&mut self, part: GblPartition) -> GblPartitionIo {
+        GblPartitionIo { part: part, devs: self.storage() }
     }
 }
 
@@ -197,10 +133,10 @@ impl FastbootImplementation for GblFastboot<'_> {
         match is_sparse_image(utils.download_data()) {
             // Passes the entire download buffer so that more can be used as fill buffer.
             Ok(_) => write_sparse_image(utils.take_download_buffer().0, |off, data| {
-                self.partition_io(part).write(off, data)
+                Ok(self.partition_io(part).write(off, data)?)
             })
             .map(|_| ()),
-            _ => self.partition_io(part).write(0, utils.download_data()),
+            _ => Ok(self.partition_io(part).write(0, utils.download_data())?),
         }
     }
 
@@ -269,6 +205,8 @@ mod test {
     use gbl_storage_testlib::{TestBlockDeviceBuilder, TestMultiBlockDevices};
     use std::string::String;
     use Vec;
+
+    extern crate avb_sysdeps;
 
     /// Helper to test fastboot variable value.
     fn check_var(gbl_fb: &mut GblFastboot, var: &str, args: &str, expected: &str) {
