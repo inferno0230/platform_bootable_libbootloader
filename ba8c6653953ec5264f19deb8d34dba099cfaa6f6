@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "06455330_952fb190",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-22T19:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4c72c2e_6ed060d0",
+      "revId": "ba8c6653953ec5264f19deb8d34dba099cfaa6f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6fff02be_dcc259c5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-22T07:06:46Z",
       "side": 1,
       "message": "Verified it works on QCOM Pineapple board",
+      "revId": "ba8c6653953ec5264f19deb8d34dba099cfaa6f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c147e8_b88ebaec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-22T19:07:23Z",
+      "side": 1,
+      "message": "Thanks for testing!",
+      "parentUuid": "6fff02be_dcc259c5",
       "revId": "ba8c6653953ec5264f19deb8d34dba099cfaa6f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
