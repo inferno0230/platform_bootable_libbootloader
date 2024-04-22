@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9ffaa3_042ad65d",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-22T20:52:32Z",
+      "side": 1,
+      "message": "let\u0027s add  a `SafeMathError(safemath::Error)` entry in `IntegrationError` so that we can avoid the map_err. We might have many more of such uses in the future.",
+      "range": {
+        "startLine": 549,
+        "startChar": 12,
+        "endLine": 550,
+        "endChar": 80
+      },
+      "revId": "1d2d0a55c83895cc5dbdf03b7713a0c619fb173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71fe2e16_46575a9d",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-22T20:52:32Z",
+      "side": 1,
+      "message": "For library public API let\u0027s keep it as `Result\u003cu64\u003e`, so that if callers don\u0027t need additional arithmetic, they can avoid handling additional type and being forced to add libsafemath to their direct dependency.",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "1d2d0a55c83895cc5dbdf03b7713a0c619fb173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab136cc_042903a7",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-22T20:52:32Z",
+      "side": 1,
+      "message": "I think we can push these `.try_into()?` into `fn check_offset()` so that we don\u0027t duplicate. `fn check_offset()` can still return `Result\u003cu64\u003e`",
+      "range": {
+        "startLine": 404,
+        "startChar": 28,
+        "endLine": 404,
+        "endChar": 40
+      },
+      "revId": "1d2d0a55c83895cc5dbdf03b7713a0c619fb173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e527e03_19e8b445",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-22T20:52:32Z",
+      "side": 1,
+      "message": "`TryFrom` seems to be part of prelude. Does it work without explicit import?",
+      "range": {
+        "startLine": 110,
+        "startChar": 19,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "1d2d0a55c83895cc5dbdf03b7713a0c619fb173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84026d9d_08b066d7",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-22T20:52:32Z",
+      "side": 1,
+      "message": "Since this is library public API, let\u0027s keep it as `Result\u003cu64\u003e` to be as simple as possible.",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 35
+      },
+      "revId": "1d2d0a55c83895cc5dbdf03b7713a0c619fb173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79cb4ba_97b0d3b1",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-22T20:52:32Z",
+      "side": 1,
+      "message": "For library public API let\u0027s keep it as `Result\u003cusize\u003e` to be simple.",
+      "range": {
+        "startLine": 528,
+        "startChar": 87,
+        "endLine": 528,
+        "endChar": 95
+      },
+      "revId": "1d2d0a55c83895cc5dbdf03b7713a0c619fb173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
