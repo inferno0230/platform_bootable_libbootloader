@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fff02be_dcc259c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-04-22T07:06:46Z",
+      "side": 1,
+      "message": "Verified it works on QCOM Pineapple board",
+      "revId": "ba8c6653953ec5264f19deb8d34dba099cfaa6f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
