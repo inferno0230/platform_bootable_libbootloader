@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6cd6ab_6ef00506",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-22T23:55:50Z",
+      "side": 1,
+      "message": "There are a few areas where explicit `map_err` calls still seem to be required, and oddly enough they also tend to require explicit annotation for the error type. Not sure what\u0027s happening.",
+      "parentUuid": "9a9ffaa3_042ad65d",
+      "range": {
+        "startLine": 549,
+        "startChar": 12,
+        "endLine": 550,
+        "endChar": 80
+      },
+      "revId": "1d2d0a55c83895cc5dbdf03b7713a0c619fb173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71fe2e16_46575a9d",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-22T20:52:32Z",
       "side": 1,
       "message": "For library public API let\u0027s keep it as `Result\u003cu64\u003e`, so that if callers don\u0027t need additional arithmetic, they can avoid handling additional type and being forced to add libsafemath to their direct dependency.",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "1d2d0a55c83895cc5dbdf03b7713a0c619fb173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f103f81_07555842",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-22T23:55:50Z",
+      "side": 1,
+      "message": "Agreed, that seems reasonable. I\u0027ll keep `SafeNum` as an internal implementation detail.",
+      "parentUuid": "71fe2e16_46575a9d",
       "range": {
         "startLine": 72,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b190c8a0_5ea5a2c9",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-22T23:55:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ab136cc_042903a7",
+      "range": {
+        "startLine": 404,
+        "startChar": 28,
+        "endLine": 404,
+        "endChar": 40
+      },
+      "revId": "1d2d0a55c83895cc5dbdf03b7713a0c619fb173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e527e03_19e8b445",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-22T20:52:32Z",
       "side": 1,
       "message": "`TryFrom` seems to be part of prelude. Does it work without explicit import?",
+      "range": {
+        "startLine": 110,
+        "startChar": 19,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "1d2d0a55c83895cc5dbdf03b7713a0c619fb173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6441d2c_27db159e",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-22T23:55:50Z",
+      "side": 1,
+      "message": "Huh, it works without this `use` statement. Looks like I have more reading to do to figure out why.",
+      "parentUuid": "9e527e03_19e8b445",
       "range": {
         "startLine": 110,
         "startChar": 19,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e1862c_d7b8a8d3",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-22T23:55:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84026d9d_08b066d7",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 35
+      },
+      "revId": "1d2d0a55c83895cc5dbdf03b7713a0c619fb173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a79cb4ba_97b0d3b1",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-04-22T20:52:32Z",
       "side": 1,
       "message": "For library public API let\u0027s keep it as `Result\u003cusize\u003e` to be simple.",
+      "range": {
+        "startLine": 528,
+        "startChar": 87,
+        "endLine": 528,
+        "endChar": 95
+      },
+      "revId": "1d2d0a55c83895cc5dbdf03b7713a0c619fb173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d9c31c_77ae0839",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-04-22T23:55:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a79cb4ba_97b0d3b1",
       "range": {
         "startLine": 528,
         "startChar": 87,
