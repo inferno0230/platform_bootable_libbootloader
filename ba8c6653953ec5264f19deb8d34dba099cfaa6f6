@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4c72c2e_6ed060d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-04-22T07:07:41Z",
+      "side": 1,
+      "message": "nit: Add `Bug: 316349883` to put more context into the history",
+      "revId": "ba8c6653953ec5264f19deb8d34dba099cfaa6f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6fff02be_dcc259c5",
