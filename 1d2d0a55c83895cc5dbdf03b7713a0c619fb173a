@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb6c3c5_52579292",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-23T01:18:29Z",
+      "side": 1,
+      "message": "I see. We can worry about it later.",
+      "parentUuid": "ea6cd6ab_6ef00506",
+      "range": {
+        "startLine": 549,
+        "startChar": 12,
+        "endLine": 550,
+        "endChar": 80
+      },
+      "revId": "1d2d0a55c83895cc5dbdf03b7713a0c619fb173a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71fe2e16_46575a9d",
