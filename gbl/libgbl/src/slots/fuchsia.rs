@@ -26,7 +26,7 @@ use core::iter::zip;
 use core::mem::size_of;
 use crc32fast::Hasher;
 use zerocopy::byteorder::big_endian::U32 as BigEndianU32;
-use zerocopy::{AsBytes, ByteSlice, FromBytes, FromZeroes, Ref};
+use zerocopy::{AsBytes, FromBytes, FromZeroes};
 
 const DEFAULT_PRIORITY: u8 = 15;
 const DEFAULT_RETRIES: u8 = 7;
@@ -118,21 +118,18 @@ impl AbrData {
 }
 
 impl MetadataBytes for AbrData {
-    fn validate<B: ByteSlice>(buffer: B) -> Result<Ref<B, AbrData>, MetadataParseError> {
-        let abr_data =
-            Ref::<B, AbrData>::new_from_prefix(buffer).ok_or(MetadataParseError::BufferTooSmall)?.0;
-
-        if abr_data.magic != *ABR_MAGIC {
+    fn validate(&self) -> Result<(), MetadataParseError> {
+        if self.magic != *ABR_MAGIC {
             return Err(MetadataParseError::BadMagic);
         }
-        if abr_data.version_major > ABR_VERSION_MAJOR {
+        if self.version_major > ABR_VERSION_MAJOR {
             return Err(MetadataParseError::BadVersion);
         }
-        if abr_data.crc32.get() != abr_data.calculate_crc32() {
+        if self.crc32.get() != self.calculate_crc32() {
             return Err(MetadataParseError::BadChecksum);
         }
 
-        Ok(abr_data)
+        Ok(())
     }
 
     fn prepare_for_sync(&mut self) {
@@ -297,7 +294,7 @@ mod test {
     use super::*;
     use crate::slots::{partition::CacheStatus, Cursor};
     use gbl_storage::AsBlockDevice;
-    use gbl_storage_testlib::TestBlockDevice;
+    use gbl_storage_testlib::{BackingStore, TestBlockDevice, TestBlockDeviceBuilder};
 
     #[test]
     fn test_slot_block_defaults() {
@@ -330,27 +327,21 @@ mod test {
     #[test]
     fn test_slot_block_parse() {
         let abr: AbrData = Default::default();
-        assert_eq!(AbrData::validate(abr.as_bytes()), Ok(Ref::new(abr.as_bytes()).unwrap()));
-    }
-
-    #[test]
-    fn test_slot_block_parse_buffer_too_small() {
-        let buffer: [u8; 0] = Default::default();
-        assert_eq!(AbrData::validate(&buffer[..]), Err(MetadataParseError::BufferTooSmall),);
+        assert_eq!(abr.validate(), Ok(()));
     }
 
     #[test]
     fn test_slot_block_parse_bad_magic() {
         let mut abr: AbrData = Default::default();
         abr.magic[0] += 1;
-        assert_eq!(AbrData::validate(abr.as_bytes()), Err(MetadataParseError::BadMagic));
+        assert_eq!(abr.validate(), Err(MetadataParseError::BadMagic));
     }
 
     #[test]
     fn test_slot_block_parse_bad_version_major() {
         let mut abr: AbrData = Default::default();
         abr.version_major = 15;
-        assert_eq!(AbrData::validate(abr.as_bytes()), Err(MetadataParseError::BadVersion));
+        assert_eq!(abr.validate(), Err(MetadataParseError::BadVersion));
     }
 
     #[test]
@@ -358,7 +349,7 @@ mod test {
         let mut abr: AbrData = Default::default();
         let bad_crc = abr.crc32.get() ^ BigEndianU32::MAX_VALUE.get();
         abr.crc32 = bad_crc.into();
-        assert_eq!(AbrData::validate(abr.as_bytes()), Err(MetadataParseError::BadChecksum));
+        assert_eq!(abr.validate(), Err(MetadataParseError::BadChecksum));
     }
 
     #[test]
@@ -572,17 +563,20 @@ mod test {
 
     #[test]
     fn test_deserialize_default_to_dirty_cache() {
+        let part_name = "partition_moniker";
         let mut abr_data: AbrData = Default::default();
         // Changing the success both invalidates the crc
         // and lets us verify that the deserialized slot block
         // uses defaulted backing bytes instead of the provided bytes.
         abr_data.slot_data[0].successful = 1;
-        let sb = SlotBlock::<AbrData>::deserialize(
-            abr_data.as_bytes(),
-            "partition_moniker",
-            0,
-            BootToken(()),
-        );
+
+        let mut test_disk = TestBlockDeviceBuilder::new()
+            .add_partition(part_name, BackingStore::Data(abr_data.as_bytes()))
+            .build();
+        assert!(test_disk.sync_gpt().is_ok());
+
+        let sb =
+            SlotBlock::<AbrData>::initialize_from_disk(part_name, &mut test_disk, BootToken(()));
         assert_eq!(sb.cache_status(), CacheStatus::Dirty);
         assert_eq!(
             sb.slots_iter().next().unwrap().bootability,
@@ -592,18 +586,22 @@ mod test {
 
     #[test]
     fn test_deserialize_modified_to_clean_cache() {
+        let part_name = "partition_moniker";
+
         let mut abr_data: AbrData = Default::default();
         abr_data.slot_data[0].successful = 1;
         // If we recalculate the crc,
         // that just means we have a metadata block that stores
         // relevant, non-default information.
         abr_data.crc32.set(abr_data.calculate_crc32());
-        let sb = SlotBlock::<AbrData>::deserialize(
-            abr_data.as_bytes(),
-            "partition_moniker",
-            0,
-            BootToken(()),
-        );
+
+        let mut test_disk = TestBlockDeviceBuilder::new()
+            .add_partition(part_name, BackingStore::Data(abr_data.as_bytes()))
+            .build();
+        assert!(test_disk.sync_gpt().is_ok());
+
+        let sb =
+            SlotBlock::<AbrData>::initialize_from_disk(part_name, &mut test_disk, BootToken(()));
         assert_eq!(sb.cache_status(), CacheStatus::Clean);
         assert_eq!(sb.slots_iter().next().unwrap().bootability, Bootability::Successful);
     }
@@ -611,29 +609,26 @@ mod test {
     #[test]
     fn test_writeback() {
         const PARTITION: &str = "test_partition";
-        const OFFSET: u64 = 2112; // Deliberately wrong to test propagation of parameter.
         let mut block_dev: TestBlockDevice =
             include_bytes!("../../testdata/writeback_test_disk.bin").as_slice().into();
         assert!(block_dev.sync_gpt().is_ok());
         let mut sb: SlotBlock<AbrData> = Default::default();
         sb.partition = PARTITION;
-        sb.partition_offset = OFFSET;
 
         let mut read_buffer: [u8; size_of::<AbrData>()] = Default::default();
 
         // Clean cache, write_back is a no-op
         sb.write_back(&mut block_dev);
-        let res = block_dev.read_gpt_partition(PARTITION, OFFSET, &mut read_buffer);
+        let res = block_dev.read_gpt_partition(PARTITION, 0, &mut read_buffer);
         assert!(res.is_ok());
         assert_eq!(read_buffer, [0; std::mem::size_of::<AbrData>()]);
 
         // Make a change, write_back writes back to the defined partition
-        // at the defined offset.
         assert_eq!(sb.set_oneshot_status(OneShot::Bootloader), Ok(()));
         assert_eq!(sb.cache_status(), CacheStatus::Dirty);
 
         sb.write_back(&mut block_dev);
-        let res = block_dev.read_gpt_partition(PARTITION, OFFSET, &mut read_buffer);
+        let res = block_dev.read_gpt_partition(PARTITION, 0, &mut read_buffer);
         assert!(res.is_ok());
         assert_eq!(read_buffer, sb.get_data().as_bytes());
         assert_eq!(sb.cache_status(), CacheStatus::Clean);
@@ -642,7 +637,6 @@ mod test {
     #[test]
     fn test_writeback_with_cursor() {
         const PARTITION: &str = "test_partition";
-        const OFFSET: u64 = 2112; // Deliberately wrong to test propagation of parameter.
         let mut block_dev: TestBlockDevice =
             include_bytes!("../../testdata/writeback_test_disk.bin").as_slice().into();
         assert!(block_dev.sync_gpt().is_ok());
@@ -651,7 +645,6 @@ mod test {
 
         let mut sb: SlotBlock<AbrData> = Default::default();
         sb.partition = PARTITION;
-        sb.partition_offset = OFFSET;
 
         // New block to trigger drop on the cursor.
         {
@@ -663,7 +656,7 @@ mod test {
         // Need to manually recalculate crc because the cursor updates that
         // right before writing to disk.
         abr_data.prepare_for_sync();
-        let res = block_dev.read_gpt_partition(PARTITION, OFFSET, &mut read_buffer);
+        let res = block_dev.read_gpt_partition(PARTITION, 0, &mut read_buffer);
         assert!(res.is_ok());
         assert_eq!(read_buffer, abr_data.as_bytes());
     }

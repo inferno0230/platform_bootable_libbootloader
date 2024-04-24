@@ -13,7 +13,7 @@
 // limitations under the License.
 
 use super::BootToken;
-use zerocopy::{AsBytes, ByteSlice, FromBytes, FromZeroes, Ref};
+use zerocopy::{AsBytes, FromBytes, FromZeroes};
 
 /// Tracks whether slot metadata differs from on-disk representation.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
@@ -40,26 +40,45 @@ pub enum MetadataParseError {
 /// Trait that describes the operations all slot metadata implementations must support
 /// to be used as the backing store in a SlotBlock.
 pub trait MetadataBytes: Copy + AsBytes + FromBytes + FromZeroes + Default {
-    /// Returns a zerocopy reference to Self if buffer
-    /// represents a valid serialization of Self.
+    /// Returns Ok if `self` represents valid metadata.
     /// Implementors should check for invariants,
     /// e.g. checksums, magic numbers, and version numbers.
     ///
-    /// Returns Err if the buffer does not represent a valid structure.
-    fn validate<B: ByteSlice>(buffer: B) -> Result<Ref<B, Self>, MetadataParseError>;
+    /// Returns Err if `self` does not represent a valid structure.
+    fn validate(&self) -> Result<(), MetadataParseError>;
 
     /// Called right before writing metadata back to disk.
     /// Implementors should restore invariants,
     /// update checksums, or take other appropriate actions.
     fn prepare_for_sync(&mut self);
+
+    /// Read the serialized metadata from disk from the given partition.
+    ///
+    /// Default implementation assumes consecutive metadata at the beginning of the partition.
+    fn read_from_disk<BlockDev: gbl_storage::AsBlockDevice>(
+        &mut self,
+        partition: &str,
+        block_dev: &mut BlockDev,
+    ) -> Result<(), gbl_storage::StorageError> {
+        block_dev.read_gpt_partition(partition, 0, self.as_bytes_mut())
+    }
+
+    /// Read the serialized metadata from disk from the given partition.
+    ///
+    /// Default implementation assumes consecutive metadata at the beginning of the partition.
+    fn write_to_disk<BlockDev: gbl_storage::AsBlockDevice>(
+        &mut self,
+        partition: &str,
+        block_dev: &mut BlockDev,
+    ) -> Result<(), gbl_storage::StorageError> {
+        block_dev.write_gpt_partition_mut(partition, 0, self.as_bytes_mut())
+    }
 }
 
 /// Generalized description of a partition-backed ABR metadata structure.
 pub struct SlotBlock<'a, MB: MetadataBytes> {
     /// The partition the metadata was read from and will be written back to.
     pub partition: &'a str,
-    /// The offset from the beginning of the partition in bytes.
-    pub partition_offset: u64,
 
     // Internally tracked cache clean/dirty info
     cache_status: CacheStatus,
@@ -96,7 +115,7 @@ impl<'a, MB: MetadataBytes> SlotBlock<'a, MB> {
         self.cache_status
     }
 
-    /// Attempt to deserialize a slot control block
+    /// Attempt to initialize a slot block from the backing partition on disk.
     ///
     /// # Returns
     /// * `SlotBlock` - returns either the deserialized
@@ -105,23 +124,33 @@ impl<'a, MB: MetadataBytes> SlotBlock<'a, MB> {
     ///                 if there was an internal error.
     ///
     ///                 TODO(b/329116902): errors are logged
-    pub fn deserialize<B: ByteSlice>(
-        buffer: B,
+    ///
+    /// Panics if disk read fails.
+    pub fn initialize_from_disk<BlockDev: gbl_storage::AsBlockDevice>(
         partition: &'a str,
-        partition_offset: u64,
+        block_dev: &mut BlockDev,
         boot_token: BootToken,
     ) -> Self {
+        let mut data: MB = FromZeroes::new_zeroed();
+        let _ = data.read_from_disk(partition, block_dev).or_else(|e| {
+            panic!("{}", e);
+            Err(e)
+        });
+
         // TODO(b/329116902): log failures
-        // validate(buffer)
+        // data.validate()
         // .inspect_err(|e| {
         //     eprintln!("ABR metadata failed verification, using metadata defaults: {e}")
         // })
-        let (data, cache_status) = match MB::validate(buffer) {
-            Ok(data) => (*data, CacheStatus::Clean),
-            Err(_) => (Default::default(), CacheStatus::Dirty),
+        let cache_status = match data.validate() {
+            Ok(_) => CacheStatus::Clean,
+            Err(_) => {
+                data = Default::default();
+                CacheStatus::Dirty
+            }
         };
 
-        SlotBlock { cache_status, boot_token: Some(boot_token), data, partition, partition_offset }
+        Self { partition, cache_status, boot_token: Some(boot_token), data }
     }
 
     /// Write back slot metadata to disk.
@@ -136,12 +165,7 @@ impl<'a, MB: MetadataBytes> SlotBlock<'a, MB> {
         }
 
         self.data.prepare_for_sync();
-
-        match block_dev.write_gpt_partition_mut(
-            self.partition,
-            self.partition_offset,
-            self.get_mut_data().as_bytes_mut(),
-        ) {
+        match self.data.write_to_disk(self.partition, block_dev) {
             Ok(_) => self.cache_status = CacheStatus::Clean,
             Err(e) => panic!("{}", e),
         };
@@ -155,7 +179,6 @@ impl<MB: MetadataBytes> Default for SlotBlock<'_, MB> {
     fn default() -> Self {
         Self {
             partition: "",
-            partition_offset: 0,
             cache_status: CacheStatus::Clean,
             boot_token: Some(BootToken(())),
             data: Default::default(),
