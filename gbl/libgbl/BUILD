@@ -54,6 +54,7 @@ rust_test(
     deps = [
         "@avb//:avb_test",
         "@gbl//libavb:sysdeps",
+        "@gbl//libsafemath",
         "@gbl//libstorage:libstorage_testlib",
         "@static_assertions",
         "@uuid",
