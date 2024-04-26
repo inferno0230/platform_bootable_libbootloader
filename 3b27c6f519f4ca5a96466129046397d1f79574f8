@@ -16,6 +16,24 @@
       "message": "Nice fix thanks! Sorry I broke the build :(",
       "revId": "3b27c6f519f4ca5a96466129046397d1f79574f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19567a0c_f8329bf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-26T16:48:42Z",
+      "side": 1,
+      "message": "No worry at all. Otherwise we won\u0027t know these stuff. Now I probably understand what was happening in https://cs.opensource.google/fuchsia/fuchsia/+/main:src/firmware/gigaboot/cpp/BUILD.gn;l\u003d165. Issues like this we have to figure out eventually otherwise they come back.",
+      "parentUuid": "9f2146b9_9ce851f5",
+      "revId": "3b27c6f519f4ca5a96466129046397d1f79574f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
