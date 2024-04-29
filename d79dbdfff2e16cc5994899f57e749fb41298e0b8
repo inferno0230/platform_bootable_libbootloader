@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71146470_40806e24",
+        "filename": "gbl/libabr/src/c_staticlib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-04-29T20:56:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2a087666_2bdbc254",
+      "revId": "d79dbdfff2e16cc5994899f57e749fb41298e0b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d3870f5_a23a03c1",
