@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65058668_1c9fc10a",
+        "filename": "gbl/libabr/src/c_staticlib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-04-29T19:36:38Z",
+      "side": 1,
+      "message": "This doesn\u0027t work - you can construct an `AbrOps` with any values you want, which means that you don\u0027t know that `self.context` is valid, or that `self.read_abr_metadata` has the requirements you expect.\n\nYou either need to:\n1. Make the `Ops` trait functions unsafe\n2. Make the fields on `AbrOps` private to prevent external construction, and make `context` validity and the properties of `read_abr_metadata` and `write_abr_metadata` invariants. You\u0027d then make a `unsafe` constructor for `AbrOps` which requires the caller to validate those properties when constructing an `AbrOps`. If the value is coming in from C, the function that populates/returns it would need to be annotated explaining that the C function maintains that property.",
+      "revId": "d79dbdfff2e16cc5994899f57e749fb41298e0b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3870f5_a23a03c1",
+        "filename": "gbl/libabr/src/c_staticlib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-04-29T19:36:38Z",
+      "side": 1,
+      "message": "As above.",
+      "revId": "d79dbdfff2e16cc5994899f57e749fb41298e0b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "695b45de_518a5d62",
+        "filename": "gbl/libabr/src/c_staticlib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-04-29T19:36:38Z",
+      "side": 1,
+      "message": "AbrOps also needs to maintain your implicit invariants on each of the fields. Those invariants need to be documented, either here or on the struct. If you document them here rather than the struct, you need to do it on all the other functions with the \"valid\" requirement, because what valid means beyond \"live pointer to something with a legal bit pattern\" is not currently written down anywhere.",
+      "revId": "d79dbdfff2e16cc5994899f57e749fb41298e0b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
