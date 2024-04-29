@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a087666_2bdbc254",
+        "filename": "gbl/libabr/src/c_staticlib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-29T20:55:52Z",
+      "side": 1,
+      "message": "Ah I see. Makes sense.\n\nI\u0027ve added an internal wrapper struct `AbrOpsSafe` created by an unsafe constructor that mandates the safety invariant on `AbrOps`. The `Ops` trait is now implemented for `AbrOpsSafe` instead.\n\nThe same safety requirement on the constructor is also documented for every public C functions.",
+      "parentUuid": "65058668_1c9fc10a",
+      "revId": "d79dbdfff2e16cc5994899f57e749fb41298e0b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d3870f5_a23a03c1",
         "filename": "gbl/libabr/src/c_staticlib.rs",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-29T19:36:38Z",
       "side": 1,
       "message": "As above.",
+      "revId": "d79dbdfff2e16cc5994899f57e749fb41298e0b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1cb70cb_85b3082e",
+        "filename": "gbl/libabr/src/c_staticlib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-29T20:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d3870f5_a23a03c1",
       "revId": "d79dbdfff2e16cc5994899f57e749fb41298e0b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2024-04-29T19:36:38Z",
       "side": 1,
       "message": "AbrOps also needs to maintain your implicit invariants on each of the fields. Those invariants need to be documented, either here or on the struct. If you document them here rather than the struct, you need to do it on all the other functions with the \"valid\" requirement, because what valid means beyond \"live pointer to something with a legal bit pattern\" is not currently written down anywhere.",
+      "revId": "d79dbdfff2e16cc5994899f57e749fb41298e0b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649a7e31_b3b62466",
+        "filename": "gbl/libabr/src/c_staticlib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-04-29T20:55:52Z",
+      "side": 1,
+      "message": "Done. Every C function now documents the safety requirement on `AbrOps` invariant",
+      "parentUuid": "695b45de_518a5d62",
       "revId": "d79dbdfff2e16cc5994899f57e749fb41298e0b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
