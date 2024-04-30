@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030f7b72_c317d62a",
+        "filename": "gbl/libabr/src/c_staticlib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-30T23:31:57Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of a closure here vs. just a function to convert a `c_uint` into an `AbrResult\u003cT\u003e`? A conversion function seems like it would be a lot simpler if possible.",
+      "range": {
+        "startLine": 158,
+        "startChar": 25,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "dac2593100310fe54e766506916e26bcd105e818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52efc8c8_4400fbf6",
+        "filename": "gbl/libabr/src/c_staticlib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-30T23:31:57Z",
+      "side": 1,
+      "message": "nit: this disjoint error handling feels a bit awkward when we\u0027re already implementing a match statement below anyway. Could we just fold them together into something like:\n\n```\nmatch SlotIndex::try_from(slot_index) {\n  Ok(SlotIndex::A) \u003d\u003e \u0026SLOT_A_SUFFIX,\n  Ok(SlotIndex::B) \u003d\u003e \u0026SLOT_B_SUFFIX,\n  Ok(SlotIndex::R) \u003d\u003e \u0026SLOT_R_SUFFIX,\n  Err(_) \u003d\u003e \u0026SLOT_SUFFIX_INVALID\n}.as_ptr() as _\n```",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 6
+      },
+      "revId": "dac2593100310fe54e766506916e26bcd105e818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f660b9_5cd2b6cc",
+        "filename": "gbl/libabr/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-30T23:31:57Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "dac2593100310fe54e766506916e26bcd105e818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e66f86c_bab47ec9",
+        "filename": "gbl/libabr/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-30T23:31:57Z",
+      "side": 1,
+      "message": "IMO we should just provide an implementation here, for a data structure as small as the A/B metadata there\u0027s very little benefit to hooking into hardware acceleration, a software implementation shouldn\u0027t be noticeably slower and is much simpler.\n\nWe can use https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_crc32.c as a reference, implementation should just be a small handful of lines.",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 12
+      },
+      "revId": "dac2593100310fe54e766506916e26bcd105e818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521b0ef1_129cda5b",
+        "filename": "gbl/libabr/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-30T23:31:57Z",
+      "side": 1,
+      "message": "nit: it feels like we\u0027re sort of re-implementing existing standard library stuff, could this just return a `core::fmt::Write` object and we use that directly?\n\n```\npub trait Ops {\n  fn console(\u0026mut self) -\u003e \u0026mut dyn core::fmt::Write;\n}\n\n# Usage\nwrite!(ops.console(), \"123\");\nwriteln!(ops.console(), \"456\");\n```\n\nThis should also be a bit more efficient since we can pass entire strings as a time, though it probably won\u0027t make any significant difference.",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 21
+      },
+      "revId": "dac2593100310fe54e766506916e26bcd105e818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77666000_4b29a623",
+        "filename": "gbl/libabr/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-30T23:31:57Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessarily guaranteed to be an ASCII char, since we allow arbitrary UTF-8 `\u0026str` to be held in `OpsError`",
+      "range": {
+        "startLine": 73,
+        "startChar": 46,
+        "endLine": 73,
+        "endChar": 60
+      },
+      "revId": "dac2593100310fe54e766506916e26bcd105e818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36631797_998462fd",
+        "filename": "gbl/libabr/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-30T23:31:57Z",
+      "side": 1,
+      "message": "nit: Rust docs recommend implementing `From`/`TryFrom` instead if possible (https://doc.rust-lang.org/std/convert/trait.From.html)",
+      "range": {
+        "startLine": 105,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 9
+      },
+      "revId": "dac2593100310fe54e766506916e26bcd105e818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcd2ff7_1394910c",
+        "filename": "gbl/libabr/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-30T23:31:57Z",
+      "side": 1,
+      "message": "It seems easy to forget to copy the documentation over later when we do the migration, I would either file a bug for tracking or just copy the documentation over here now (same for the rest of the file)",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 39
+      },
+      "revId": "dac2593100310fe54e766506916e26bcd105e818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a642ab3_be244f21",
+        "filename": "gbl/libabr/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-04-30T23:31:57Z",
+      "side": 1,
+      "message": "This struct is not very Rust-y, there\u0027s too many non-sensical states possible. Since IIUC this is just API and not on-disk format, could we change it here e.g. something like:\n\n```\npub enum SlotState {\n  Successful,\n  Bootable(u8),  // u8 \u003d tries remaining\n  Unbootable\n}\n\npub enum SlotInfo {\n  state: SlotState,\n  active: bool\n}\n```",
+      "range": {
+        "startLine": 135,
+        "startChar": 11,
+        "endLine": 135,
+        "endChar": 19
+      },
+      "revId": "dac2593100310fe54e766506916e26bcd105e818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
