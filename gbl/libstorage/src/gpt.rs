@@ -25,7 +25,7 @@ pub const GPT_NAME_LEN_U16: usize = 36;
 
 #[repr(C, packed)]
 #[derive(Debug, Default, Copy, Clone, AsBytes, FromBytes, FromZeroes)]
-struct GptHeader {
+pub struct GptHeader {
     pub magic: u64,
     pub revision: u32,
     pub size: u32,
@@ -49,7 +49,7 @@ impl GptHeader {
     }
 
     /// Update the header crc32 value.
-    fn update_crc(&mut self) {
+    pub fn update_crc(&mut self) {
         self.crc32 = 0;
         self.crc32 = crc32(self.as_bytes());
     }
@@ -118,7 +118,7 @@ const GPT_MAX_ENTRIES_SIZE: u64 = GPT_MAX_NUM_ENTRIES * GPT_ENTRY_SIZE;
 const GPT_HEADER_SIZE: u64 = size_of::<GptHeader>() as u64; // 92 bytes.
 const GPT_HEADER_SIZE_PADDED: u64 =
     (GPT_HEADER_SIZE + GPT_ENTRY_ALIGNMENT - 1) / GPT_ENTRY_ALIGNMENT * GPT_ENTRY_ALIGNMENT;
-const GPT_MAGIC: u64 = 0x5452415020494645;
+pub const GPT_MAGIC: u64 = 0x5452415020494645;
 
 enum HeaderType {
     Primary,
