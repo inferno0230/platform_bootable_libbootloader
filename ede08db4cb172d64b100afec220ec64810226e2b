@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9bf680_9a5c6c99",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-05-01T21:25:35Z",
+      "side": 1,
+      "message": "Is this final % necessary?",
+      "range": {
+        "startLine": 297,
+        "startChar": 55,
+        "endLine": 297,
+        "endChar": 68
+      },
+      "revId": "ede08db4cb172d64b100afec220ec64810226e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d59245_b71ea7ed",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-05-01T21:25:35Z",
+      "side": 1,
+      "message": "Strictly speaking, zero type and unique GUIDs should be considered invalid. Some implementation will enforce that, i.e. in Fuchsia [paver](https://cs.opensource.google/fuchsia/fuchsia/+/main:src/storage/gpt/gpt.cc;l\u003d384-385). We haven\u0027t added these check yet but may do so in the future. Just to be future-proof, let\u0027s assign this to something nonzero. It can be as simple as the index value.",
+      "range": {
+        "startLine": 346,
+        "startChar": 21,
+        "endLine": 346,
+        "endChar": 41
+      },
+      "revId": "ede08db4cb172d64b100afec220ec64810226e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c29033c_9883b413",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-05-01T21:25:35Z",
+      "side": 1,
+      "message": "I think `last` is inclusive and should be `block-1`",
+      "range": {
+        "startLine": 358,
+        "startChar": 11,
+        "endLine": 358,
+        "endChar": 15
+      },
+      "revId": "ede08db4cb172d64b100afec220ec64810226e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981febef_fd6c44d2",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-05-01T21:25:35Z",
+      "side": 1,
+      "message": "I think this should be the position of the back up header instead of the backup entries.",
+      "range": {
+        "startLine": 359,
+        "startChar": 10,
+        "endLine": 359,
+        "endChar": 30
+      },
+      "revId": "ede08db4cb172d64b100afec220ec64810226e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b70ff2_4c48cc25",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-05-01T21:25:35Z",
+      "side": 1,
+      "message": "`header.entries` should be updated to point to the secondary entries.\n\nOr we can simply just allocate space for secondary header/entries and let `sync_gpt()` repair the secondary for us. So that we don\u0027t need to care about constructing a correct secondary.",
+      "range": {
+        "startLine": 395,
+        "startChar": 4,
+        "endLine": 395,
+        "endChar": 10
+      },
+      "revId": "ede08db4cb172d64b100afec220ec64810226e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
