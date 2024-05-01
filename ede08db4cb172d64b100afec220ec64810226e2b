@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84c571ea_b84a8ef6",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-05-01T21:35:23Z",
+      "side": 1,
+      "message": "The final `%` handles the case where `store.len() \u003d\u003d block_size`. We don\u0027t want to add another block if the store is already a multiple of the block size.",
+      "parentUuid": "3d9bf680_9a5c6c99",
+      "range": {
+        "startLine": 297,
+        "startChar": 55,
+        "endLine": 297,
+        "endChar": 68
+      },
+      "revId": "ede08db4cb172d64b100afec220ec64810226e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89d59245_b71ea7ed",
         "filename": "gbl/libstorage/src/testlib.rs",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-01T21:25:35Z",
       "side": 1,
       "message": "Strictly speaking, zero type and unique GUIDs should be considered invalid. Some implementation will enforce that, i.e. in Fuchsia [paver](https://cs.opensource.google/fuchsia/fuchsia/+/main:src/storage/gpt/gpt.cc;l\u003d384-385). We haven\u0027t added these check yet but may do so in the future. Just to be future-proof, let\u0027s assign this to something nonzero. It can be as simple as the index value.",
+      "range": {
+        "startLine": 346,
+        "startChar": 21,
+        "endLine": 346,
+        "endChar": 41
+      },
+      "revId": "ede08db4cb172d64b100afec220ec64810226e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2886f1_59db361c",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-05-01T21:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d59245_b71ea7ed",
       "range": {
         "startLine": 346,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90adfe0_657cd17e",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-05-01T21:35:23Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "3c29033c_9883b413",
+      "range": {
+        "startLine": 358,
+        "startChar": 11,
+        "endLine": 358,
+        "endChar": 15
+      },
+      "revId": "ede08db4cb172d64b100afec220ec64810226e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "981febef_fd6c44d2",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d898c01a_1ab2d13f",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-05-01T21:35:23Z",
+      "side": 1,
+      "message": "Good catch, will fix.",
+      "parentUuid": "981febef_fd6c44d2",
+      "range": {
+        "startLine": 359,
+        "startChar": 10,
+        "endLine": 359,
+        "endChar": 30
+      },
+      "revId": "ede08db4cb172d64b100afec220ec64810226e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51b70ff2_4c48cc25",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-05-01T21:25:35Z",
       "side": 1,
       "message": "`header.entries` should be updated to point to the secondary entries.\n\nOr we can simply just allocate space for secondary header/entries and let `sync_gpt()` repair the secondary for us. So that we don\u0027t need to care about constructing a correct secondary.",
+      "range": {
+        "startLine": 395,
+        "startChar": 4,
+        "endLine": 395,
+        "endChar": 10
+      },
+      "revId": "ede08db4cb172d64b100afec220ec64810226e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "551d0574_96fd0f08",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-05-01T21:35:23Z",
+      "side": 1,
+      "message": "The more I think about it, the more I agree. It\u0027s the job of `sync_gpt` to validate and repair invariants for the backup header, and if we add fixes or validation to `sync_gpt` it would be better not to have to port the changes to this code as well.\n\nI\u0027ll add a comment that the backup header is explicitly missing.",
+      "parentUuid": "51b70ff2_4c48cc25",
       "range": {
         "startLine": 395,
         "startChar": 4,
