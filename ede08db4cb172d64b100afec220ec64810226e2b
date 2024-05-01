@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19655471_7c3053ae",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-05-01T21:59:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "84c571ea_b84a8ef6",
+      "range": {
+        "startLine": 297,
+        "startChar": 55,
+        "endLine": 297,
+        "endChar": 68
+      },
+      "revId": "ede08db4cb172d64b100afec220ec64810226e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89d59245_b71ea7ed",
