@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c85c032_608c8d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-05-06T17:13:04Z",
+      "side": 1,
+      "message": "Some of the changes in `gpt.rs` are part of a bugfix that lets the new test pass, some are small cleanups that emerged from diagnosing the bug. Those can be reverted if people want.",
+      "revId": "7392f41137e455e74539cac6dd1316ad669e24a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
