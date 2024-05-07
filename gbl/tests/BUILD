@@ -28,5 +28,6 @@ test_suite(
         "@gbl//libstorage:libstorage_test",
         "@gbl//libstorage:libstorage_testlib_test",
         "@gbl//third_party/libzbi:libzbi_test",
+        "@gbl//:readme_test",
     ],
 )
