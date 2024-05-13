@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfbca999_6aee2dd9",
+        "filename": "gbl/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-05-13T21:47:38Z",
+      "side": 1,
+      "message": "Nice, already catching the issues :) Either way is fine, we could also submit a separate CL for fixing the docs first and then push this one in.",
+      "parentUuid": "9323a15f_89b80184",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "3a7880874f36b892b8aaa633d45d53351453ceab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb721cb6_ac656fa6",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "It is probably possible to make a python script target and feed that into the action as the executable command. Personally, this script is just under the limit of my Bash-script-complexity-threshold, and any attempt at making it more sophisticated will probably push it over.\n\nThe tradeoffs would be\n1. Argument parsing is a little simpler in bash.\n2. Wiring up the python script into the rule definition is going to involve some trial and error, and the result is likely to be more complex than this.\n\n\u003e (With a script it might also be easier to have it automatically locate all .rs files under the current dir so we don\u0027t have to manually list them)\n\nI don\u0027t think this is possible because of limitations that Bazel puts on globs matching files in subpackages.\n\nhttps://bazel.build/reference/be/functions#glob\n\nThis is still a lot of new material for me, and I am probably getting certain details wrong, but Bazel treats packages as primary concepts and directories as secondary. So long as a directory has its own `BUILD` file, it is a subpackage, and it has primary ownership of all files contained.",
       "parentUuid": "bb721cb6_ac656fa6",
+      "range": {
+        "startLine": 88,
+        "startChar": 18,
+        "endLine": 88,
+        "endChar": 30
+      },
+      "revId": "3a7880874f36b892b8aaa633d45d53351453ceab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6060c4d_2522c0a8",
+        "filename": "gbl/readme.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-05-13T21:47:38Z",
+      "side": 1,
+      "message": "Ack, that seems reasonable, we can leave it as-is for now, but if more complexity gets added later we should consider moving to another language.",
+      "parentUuid": "2efcbc94_cdc80b6f",
       "range": {
         "startLine": 88,
         "startChar": 18,
