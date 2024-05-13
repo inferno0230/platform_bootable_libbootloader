@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48eb1cb2_acf18254",
+        "filename": "gbl/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-05-13T21:59:08Z",
+      "side": 1,
+      "message": "I\u0027ll submit with the check commented out and immediately start a followup that re-enables the check and adds documentation.",
+      "parentUuid": "cfbca999_6aee2dd9",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "3a7880874f36b892b8aaa633d45d53351453ceab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb721cb6_ac656fa6",
