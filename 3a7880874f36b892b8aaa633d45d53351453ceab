@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f95c972_2930d795",
+        "filename": "gbl/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-05-13T20:44:43Z",
+      "side": 1,
+      "message": "The one caveat there is that the test currently fails, so it will either need to be commented out for this submission or this PR will need to add documentation for the exposed protocols.",
+      "parentUuid": "fcb1ba74_ffef40dc",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "3a7880874f36b892b8aaa633d45d53351453ceab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb721cb6_ac656fa6",
         "filename": "gbl/readme.bzl",
         "patchSetId": 5
