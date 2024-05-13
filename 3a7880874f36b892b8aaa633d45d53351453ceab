@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c3f818_683c3c26",
+        "filename": "gbl/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-05-13T18:51:54Z",
+      "side": 1,
+      "message": "Is it possible to add this rule to the tests at https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/tests/BUILD so that it gets automatically run by presubmit?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "3a7880874f36b892b8aaa633d45d53351453ceab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb721cb6_ac656fa6",
+        "filename": "gbl/readme.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-05-13T18:51:54Z",
+      "side": 1,
+      "message": "Is it possible to convert this to a small Python script instead that gets run at build time? Or do we not have a Python interpreter to use here?\n\n(With a script it might also be easier to have it automatically locate all .rs files under the current dir so we don\u0027t have to manually list them)",
+      "range": {
+        "startLine": 88,
+        "startChar": 18,
+        "endLine": 88,
+        "endChar": 30
+      },
+      "revId": "3a7880874f36b892b8aaa633d45d53351453ceab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
