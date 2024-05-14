@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25f80634_7766e999",
+        "filename": "gbl/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-05-14T18:46:36Z",
+      "side": 1,
+      "message": "I agree, good call.",
+      "parentUuid": "3056e9b0_f657e80d",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 16
+      },
+      "revId": "2a9ed10be40e2b4a10c56cf0e67043d6f6920902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59aad565_4b5839cc",
         "filename": "gbl/README.md",
         "patchSetId": 2
@@ -120,6 +144,30 @@
           ]
         }
       ],
+      "revId": "2a9ed10be40e2b4a10c56cf0e67043d6f6920902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f42ca23c_ab712bb7",
+        "filename": "gbl/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-05-14T18:46:36Z",
+      "side": 1,
+      "message": "It should be reasonably straightforward to do something like \n```\nUNUSED_PROTOCOLS\u003d\"\"\n\nREADME_PROTOCOLS\u003d($(grep -P \" .*?Protocol$\" README.md | awk \u0027{print $NF}\u0027) | sort | uniq)\n\nfor P in README_PROTOCOLS\ndo\n  grep -qhE \"impl ProtocolInfo for $P\" $(echo ${INPUT} | sed \u0027s/,/ /g\u0027) || UNUSED_PROTOCOLS+\u003d\"\\n\\t$P\"\ndone\n```\n\nThis is now entering the orange zone for shell script fire danger: no individual chunk is particularly difficult, nor is doing anything magic. It\u0027s not easy to read or update, however, and there is more material.",
+      "parentUuid": "7c4fab1b_05bf3b54",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 69
+      },
       "revId": "2a9ed10be40e2b4a10c56cf0e67043d6f6920902",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
