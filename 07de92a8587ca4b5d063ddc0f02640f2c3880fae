@@ -100,6 +100,30 @@
       ],
       "revId": "07de92a8587ca4b5d063ddc0f02640f2c3880fae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95cca1ce_902fc7b0",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-05-14T19:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aeaaa4c_03a0bf54",
+      "range": {
+        "startLine": 14,
+        "startChar": 95,
+        "endLine": 14,
+        "endChar": 106
+      },
+      "revId": "07de92a8587ca4b5d063ddc0f02640f2c3880fae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
