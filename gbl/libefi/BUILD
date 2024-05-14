@@ -38,6 +38,7 @@ cc_library(
         "defs/efi.h",
         "defs/protocols/ab_slot_protocol.h",
         "defs/protocols/android_boot_protocol.h",
+        "defs/protocols/block_io2_protocol.h",
         "defs/protocols/block_io_protocol.h",
         "defs/protocols/device_path_protocol.h",
         "defs/protocols/loaded_image_protocol.h",
@@ -110,6 +111,7 @@ rust_library(
         "src/protocol/ab_slot.rs",
         "src/protocol/android_boot.rs",
         "src/protocol/block_io.rs",
+        "src/protocol/block_io2.rs",
         "src/protocol/device_path.rs",
         "src/protocol/loaded_image.rs",
         "src/protocol/riscv.rs",
@@ -120,7 +122,10 @@ rust_library(
     crate_name = "efi",
     data = [":efi_defs_genrule"],
     rustc_flags = ANDROID_RUST_LINTS,
-    deps = ["@zerocopy"],
+    deps = [
+        "@gbl//libasync",
+        "@zerocopy",
+    ],
 )
 
 rust_test(
