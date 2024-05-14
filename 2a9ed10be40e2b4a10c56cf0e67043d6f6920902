@@ -40,6 +40,88 @@
       ],
       "revId": "2a9ed10be40e2b4a10c56cf0e67043d6f6920902",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59aad565_4b5839cc",
+        "filename": "gbl/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-05-14T17:42:49Z",
+      "side": 1,
+      "message": "This is a bit of an implementation detail, and if we ever switch network stacks we\u0027ll likely forget to update the readme. Let\u0027s just make this a little more generic that GBL provides its own TCP stack based on SNP.",
+      "range": {
+        "startLine": 154,
+        "startChar": 41,
+        "endLine": 154,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9b270df9_c5205d1d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/README.md",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "If present, no other EFI protocols are required: GBL uses smoltcp to provide a TCP endpoint.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2a9ed10be40e2b4a10c56cf0e67043d6f6920902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4fab1b_05bf3b54",
+        "filename": "gbl/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-05-14T17:42:49Z",
+      "side": 1,
+      "message": "As per discussion we\u0027re going to ditch this in favor of a more general-purpose fastboot trigger. Maybe just a `TODO: remove this protocol` here for now? I\u0027m worried if we describe actual functionality we\u0027ll forget to come update it when we remove the protocol.\n\n(Side note: I guess that\u0027s one more interesting thing we could think about, removing protocols from the docs when they are no longer used in code. But maybe not worth worrying about since it won\u0027t happen often)",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6be3a756_909b884a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/README.md",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "TODO: remove this protocol\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2a9ed10be40e2b4a10c56cf0e67043d6f6920902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
