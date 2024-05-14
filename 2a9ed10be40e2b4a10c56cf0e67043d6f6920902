@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3056e9b0_f657e80d",
+        "filename": "gbl/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-05-14T17:30:40Z",
+      "side": 1,
+      "message": "I think this might be better to go into a separate doc in `docs/`",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ee662a2_d76860fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/README.md",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2a9ed10be40e2b4a10c56cf0e67043d6f6920902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
