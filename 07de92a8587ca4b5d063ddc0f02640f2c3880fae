@@ -1,0 +1,105 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aeaaa4c_03a0bf54",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-05-14T19:05:02Z",
+      "side": 1,
+      "message": "nit: though it doesn\u0027t affect the Markdown rendering, prefer 80 column limit for .md files to make Gerrit code reviews a little more readable.",
+      "range": {
+        "startLine": 14,
+        "startChar": 95,
+        "endLine": 14,
+        "endChar": 106
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fa5dc732_5ab6347d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/efi_protocols.md",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "On systems where there is no output functionality, this can be implemented as a\nseries of no-op functions.\n"
+            },
+            {
+              "path": "gbl/docs/efi_protocols.md",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "This is a custom protocol intended to provide specific functionality needed to\nboot Android. A full description is available [here](./EFI_ANDROID_BOOT_PROTOCOL.md).\n"
+            },
+            {
+              "path": "gbl/docs/efi_protocols.md",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "The DevicePath protocol is a variable length binary structure made of variable\nlength Device Path nodes. A handle representing a hardware resource is mapped to\nthe protocol and provides specific data about that resource.\n"
+            },
+            {
+              "path": "gbl/docs/efi_protocols.md",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "If all three of DevicePath protocol, DevicePathToText protocol, and LoadedImage\nprotocol are present, the GBL image path is logged to the console on load.\n"
+            },
+            {
+              "path": "gbl/docs/efi_protocols.md",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "This is a useful proof of concept for development to demonstrate that GBL is\nrunning and can interact with the UEFI environment.\n"
+            },
+            {
+              "path": "gbl/docs/efi_protocols.md",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "The LoadedImage protocol can be used on the handle of an image to provide\ninformation about that image, including its device handle and device path\nprotocol.\n"
+            },
+            {
+              "path": "gbl/docs/efi_protocols.md",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "If present, the SimpleNetwork protocol is used to provide Fastboot over TCP. No\nother EFI protocols are required: GBL wraps SimpleNetwork to provide a TCP\nendpoint.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "07de92a8587ca4b5d063ddc0f02640f2c3880fae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
