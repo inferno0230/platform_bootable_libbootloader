@@ -25,6 +25,9 @@ The following command creates a 16mb disk file gpt.bin with two partitions:
     gen_gpt_disk.py ./gpt.bin 16M
         --partition "boot_a,4096K,<path to file_a>" \
         --partition "boot_b,8192K,"
+
+Currently all partition GUIDs and the disk GUID will be set to zeros for
+reproducibility.
 """
 
 import argparse
@@ -36,19 +39,22 @@ import subprocess
 import tempfile
 
 GPT_BLOCK_SIZE = 512
+ZERO_GUID = "00000000-0000-0000-0000-000000000000"
 
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument('out', help="output file")
-    parser.add_argument('disk_size',
-                        type=str,
-                        help="disk size of the image. i.e. 64k, 1M etc")
-    parser.add_argument("--partition",
-                        type=str,
-                        action='append',
-                        help="specifies a partition. Format should be"
-                        "--partition=<part name>,<size>,<file name>")
+    parser.add_argument("out", help="output file")
+    parser.add_argument(
+        "disk_size", type=str, help="disk size of the image. i.e. 64k, 1M etc"
+    )
+    parser.add_argument(
+        "--partition",
+        type=str,
+        action="append",
+        help="specifies a partition. Format should be"
+        "--partition=<part name>,<size>,<file name>",
+    )
     return parser.parse_args()
 
 
@@ -80,13 +86,12 @@ def _append(src_file: str, offset: int, size: int, dst_file: str):
     Returns:
         number of bytes actually copied.
     """
-    with open(src_file, 'rb') as src_f:
+    with open(src_file, "rb") as src_f:
         src_f.seek(offset, 0)
         data = src_f.read(size)
         if len(data) != size:
-            raise ValueError(
-                f"Want {size} bytes from {src_file}, but got {len(data)}.")
-        with open(dst_file, 'ab') as dst_f:
+            raise ValueError(f"Want {size} bytes from {src_file}, but got {len(data)}.")
+        with open(dst_file, "ab") as dst_f:
             dst_f.write(data)
     return size
 
@@ -97,26 +102,34 @@ def main() -> int:
         temp_disk = pathlib.Path(temp_dir) / "temp_disk"
 
         disk_size = parse_size_str(args.disk_size)
-        temp_disk.write_bytes(disk_size * b'\x00')
+        temp_disk.write_bytes(disk_size * b"\x00")
 
         part_start = 34 * GPT_BLOCK_SIZE  # MBR + GPT header + entries
         partition_info = []
         sgdisk_command = [
             "sgdisk",
-            str(temp_disk), "--clear", "--set-alignment", "1"
+            str(temp_disk),
+            "--clear",
+            "--set-alignment",
+            "1",
+            "--disk-guid",
+            ZERO_GUID,
         ]
 
         for i, part in enumerate(args.partition, start=1):
-            name, size, file = part.split(',')
+            name, size, file = part.split(",")
             if not size:
                 raise ValueError("Must provide a size")
             size = parse_size_str(size)
 
             sgdisk_command += [
                 "--new",
-                f"{i}:{part_start // GPT_BLOCK_SIZE}:{(part_start + size) // GPT_BLOCK_SIZE - 1}"
+                f"{i}:{part_start // GPT_BLOCK_SIZE}:{(part_start + size) // GPT_BLOCK_SIZE - 1}",
+                "--partition-guid",
+                f"{i}:{ZERO_GUID}",
+                "--change-name",
+                f"{i}:{name}",
             ]
-            sgdisk_command += ["--change-name", f"{i}:{name}"]
 
             partition_info.append((name, part_start, size, file))
             part_start += size
@@ -125,13 +138,14 @@ def main() -> int:
 
         # Create the final disk with partition content
         dest_file = pathlib.Path(args.out)
-        dest_file.write_bytes(0 * b'\x00')
+        dest_file.write_bytes(0 * b"\x00")
         append_offset = 0
         for name, start, size, file in partition_info:
             end = start + size
             # Fill gap
-            append_offset += _append(str(temp_disk), append_offset,
-                                     start - append_offset, args.out)
+            append_offset += _append(
+                str(temp_disk), append_offset, start - append_offset, args.out
+            )
 
             # Copy over file
             if file:
@@ -142,15 +156,17 @@ def main() -> int:
 
             # If partition size greater than file size, copy the remaining
             # partition content from `temp_disk` (zeroes)
-            append_offset += _append(str(temp_disk), append_offset,
-                                     end - append_offset, args.out)
+            append_offset += _append(
+                str(temp_disk), append_offset, end - append_offset, args.out
+            )
 
         # Copy the remaining disk from `temp_disk` (zeroes + back up header/entries)
-        append_offset += _append(str(temp_disk), append_offset,
-                                 disk_size - append_offset, args.out)
+        append_offset += _append(
+            str(temp_disk), append_offset, disk_size - append_offset, args.out
+        )
 
     return 0
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     sys.exit(main())
