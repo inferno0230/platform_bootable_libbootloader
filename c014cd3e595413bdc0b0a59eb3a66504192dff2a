@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb9f4fc_7a9fb2a4",
+        "filename": "gbl/tools/gen_gpt_disk.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-05-20T18:55:57Z",
+      "side": 1,
+      "message": "I think zero type and unique GUIDs are usually considered invalid by some implementations such as [fuchsia](https://cs.opensource.google/fuchsia/fuchsia/+/main:src/storage/gpt/gpt.cc;l\u003d384-385). GBL haven\u0027t added such checks. But I think we can use an index based non-zero GUID for now to be future proof.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b70b58d8_6885cf56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/tools/gen_gpt_disk.py",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "ZERO_GUID \u003d \"00000000-0000-0000-0000-000000000000\"  # invalid GUID\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c014cd3e595413bdc0b0a59eb3a66504192dff2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
