@@ -40,6 +40,30 @@
       ],
       "revId": "c014cd3e595413bdc0b0a59eb3a66504192dff2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b74001_8cba44eb",
+        "filename": "gbl/tools/gen_gpt_disk.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-05-20T19:12:47Z",
+      "side": 1,
+      "message": "Ah I was wondering about that, thanks for the reference. Fixed.",
+      "parentUuid": "5bb9f4fc_7a9fb2a4",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 50
+      },
+      "revId": "c014cd3e595413bdc0b0a59eb3a66504192dff2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
