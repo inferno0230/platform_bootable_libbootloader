@@ -78,7 +78,7 @@ impl GblFbPartitionIo<'_> {
         let offset = self.check_range(offset, data.len())?;
         let mut dev = (&mut self.devs).get(self.part.blk_id)?;
         Ok(match self.part.part() {
-            "" => dev.write(offset, data),
+            "" => dev.write_mut(offset, data),
             part => dev.write_gpt_partition_mut(part, offset, data),
         }?)
     }

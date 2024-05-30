@@ -11,15 +11,46 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+use core::cell::RefCell;
+use crc32fast::Hasher;
 pub use gbl_storage::{
     alignment_scratch_size, is_aligned, is_buffer_aligned, required_scratch_size, AsBlockDevice,
-    AsMultiBlockDevices, BlockIo, GptEntry, GptHeader, GPT_MAGIC, GPT_NAME_LEN_U16,
+    AsMultiBlockDevices, BlockInfo, BlockIo, BlockIoError, GptEntry, GptHeader, IoStatus,
+    NonBlockingBlockIo, GPT_MAGIC, GPT_NAME_LEN_U16,
 };
-
-use crc32fast::Hasher;
 use safemath::SafeNum;
 use std::collections::BTreeMap;
 use zerocopy::AsBytes;
+
+// Declares a per-thread global instance of timestamp. The timestamp is used to control the execution of non-blocking IO.
+thread_local! {
+    static TIMESTAMP: RefCell<u64> = RefCell::new(Default::default());
+    // `ADVANCE_BY_QUERY` determines whether timestamp should increase every time it is queried in `query_timestamp()`.
+    static ADVANCE_BY_QUERY: RefCell<bool> = RefCell::new(true);
+}
+
+/// Increases the value of timestamp.
+pub fn advance_timestamp() {
+    TIMESTAMP.with(|ts| (*ts.borrow_mut()) += 1);
+}
+
+/// Queries the current value of timestamp.
+pub fn query_timestamp() -> u64 {
+    ADVANCE_BY_QUERY.with(|v| *v.borrow()).then(|| advance_timestamp());
+    TIMESTAMP.with(|ts| *ts.borrow())
+}
+
+/// Configures `ADVANCE_BY_QUERY`.
+pub fn set_timestamp_advance_by_query(val: bool) {
+    ADVANCE_BY_QUERY.with(|v| *v.borrow_mut() = val);
+}
+
+/// `NonBlockingIoState` tracks the non-blocking IO state.
+enum NonBlockingIoState {
+    // (timestamp when initiated, blk offset, buffer, is read)
+    Pending(u64, u64, &'static mut [u8], bool),
+    Ready(IoStatus),
+}
 
 /// Helper `gbl_storage::BlockIo` struct for TestBlockDevice.
 pub struct TestBlockIo {
@@ -33,11 +64,13 @@ pub struct TestBlockIo {
     pub num_writes: usize,
     /// The number of successful read calls.
     pub num_reads: usize,
+    /// Pending non-blocking IO
+    io: Option<NonBlockingIoState>,
 }
 
 impl TestBlockIo {
     pub fn new(block_size: u64, alignment: u64, data: Vec<u8>) -> Self {
-        Self { block_size, alignment, storage: data, num_writes: 0, num_reads: 0 }
+        Self { block_size, alignment, storage: data, num_writes: 0, num_reads: 0, io: None }
     }
 
     fn check_alignment(&mut self, buffer: &[u8]) -> bool {
@@ -47,40 +80,106 @@ impl TestBlockIo {
 }
 
 impl BlockIo for TestBlockIo {
-    fn block_size(&mut self) -> u64 {
-        self.block_size
+    fn info(&mut self) -> BlockInfo {
+        NonBlockingBlockIo::info(self)
     }
 
-    fn num_blocks(&mut self) -> u64 {
-        self.storage.len() as u64 / self.block_size()
+    fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<(), BlockIoError> {
+        // `BlockIo` is implemented for `&mut dyn NonBlockingBlockIo`
+        BlockIo::read_blocks(&mut (self as &mut dyn NonBlockingBlockIo), blk_offset, out)
     }
 
-    fn alignment(&mut self) -> u64 {
-        self.alignment
+    fn write_blocks(&mut self, blk_offset: u64, data: &mut [u8]) -> Result<(), BlockIoError> {
+        BlockIo::write_blocks(&mut (self as &mut dyn NonBlockingBlockIo), blk_offset, data)
     }
+}
 
-    fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> bool {
-        if !self.check_alignment(out) {
-            return false;
+// SAFETY:
+// * check_status() returns `IoStatus::Pending` when `TestBlockIo::io` is holding a buffer referrence as `NonBlockingIoState::Pending(_, _, buffer, _)`. When it returns other status type, it is guaranteed that it is not holding the reference anymore.
+unsafe impl NonBlockingBlockIo for TestBlockIo {
+    /// Returns a `BlockInfo` for the block device.
+    fn info(&mut self) -> BlockInfo {
+        BlockInfo {
+            block_size: self.block_size,
+            num_blocks: u64::try_from(self.storage.len()).unwrap() / self.block_size,
+            alignment: self.alignment,
         }
-
-        let start = SafeNum::from(blk_offset) * self.block_size();
-        let end = start + out.len();
-        out.clone_from_slice(&self.storage[start.try_into().unwrap()..end.try_into().unwrap()]);
-        self.num_reads += 1;
-        true
     }
 
-    fn write_blocks(&mut self, blk_offset: u64, data: &[u8]) -> bool {
-        if !self.check_alignment(data) {
-            return false;
+    unsafe fn write_blocks(
+        &mut self,
+        blk_offset: u64,
+        buffer: *mut [u8],
+    ) -> core::result::Result<(), BlockIoError> {
+        match self.io {
+            Some(_) => Err(BlockIoError::MediaBusy),
+            _ => {
+                self.num_writes += 1;
+                // SAFETY: By safety requirement, trait implementation can retain the buffer until it no longer returns `IoStatus::Pending` in `Self::check_status()`.
+                let buffer = unsafe { &mut *buffer };
+                assert!(self.check_alignment(buffer));
+                self.io =
+                    Some(NonBlockingIoState::Pending(query_timestamp(), blk_offset, buffer, false));
+                Ok(())
+            }
         }
+    }
 
-        let start = SafeNum::from(blk_offset) * self.block_size();
-        let end = start + data.len();
-        self.storage[start.try_into().unwrap()..end.try_into().unwrap()].clone_from_slice(&data);
-        self.num_writes += 1;
-        true
+    unsafe fn read_blocks(
+        &mut self,
+        blk_offset: u64,
+        buffer: *mut [u8],
+    ) -> core::result::Result<(), BlockIoError> {
+        match self.io {
+            //Some(_) => Err(BlockIoError::MediaBusy),
+            Some(_) => panic!("Busy"),
+            _ => {
+                let len = unsafe { &mut *buffer }.len();
+                println!("buffer: {:?}, blk_offset: {:#x}, len: {}", buffer, blk_offset, len,);
+                self.num_reads += 1;
+                // SAFETY: By safety requirement, trait implementation can retain the buffer until it no longer returns `IoStatus::Pending` in `Self::check_status()`.
+                let buffer = unsafe { &mut *buffer };
+                assert!(self.check_alignment(buffer));
+                self.io =
+                    Some(NonBlockingIoState::Pending(query_timestamp(), blk_offset, buffer, true));
+                Ok(())
+            }
+        }
+    }
+
+    fn check_status(&mut self, buf: *mut [u8]) -> IoStatus {
+        match self.io.as_mut() {
+            Some(NonBlockingIoState::Pending(ts, blk_offset, ref mut buffer, is_read))
+                if std::ptr::eq(*buffer as *const [u8], buf as _) =>
+            {
+                // Execute the IO if current timestamp is newer.
+                if query_timestamp() > *ts {
+                    let offset = (SafeNum::from(*blk_offset) * self.block_size).try_into().unwrap();
+                    match is_read {
+                        true => buffer.clone_from_slice(&self.storage[offset..][..buffer.len()]),
+                        _ => self.storage[offset..][..buffer.len()].clone_from_slice(buffer),
+                    }
+                    self.io = Some(NonBlockingIoState::Ready(IoStatus::Completed));
+                }
+                IoStatus::Pending
+            }
+            Some(NonBlockingIoState::Ready(v)) => {
+                let res = *v;
+                self.io.take();
+                res
+            }
+            _ => IoStatus::NotFound,
+        }
+    }
+
+    fn abort(&mut self) -> core::result::Result<(), BlockIoError> {
+        match self.io {
+            Some(NonBlockingIoState::Pending(_, _, _, _)) => {
+                self.io = Some(NonBlockingIoState::Ready(IoStatus::Aborted));
+            }
+            _ => {}
+        }
+        Ok(())
     }
 }
 
@@ -438,7 +537,7 @@ mod test {
             .build();
 
         assert!(block_dev.sync_gpt().is_ok());
-        assert!(block_dev.read_gpt_partition("squid", 0, actual.as_mut_slice()).is_ok());
+        assert_eq!(block_dev.read_gpt_partition("squid", 0, actual.as_mut_slice()), Ok(()));
         assert_eq!(actual, data);
 
         assert!(block_dev.read_gpt_partition("clam", 0, actual.as_mut_slice()).is_ok());
