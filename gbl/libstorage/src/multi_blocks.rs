@@ -101,14 +101,6 @@ pub trait AsMultiBlockDevices {
         self.check_part(part_name)?;
         until_ok(self, |dev, _| dev.write_gpt_partition_mut(part_name, offset, &mut data[..]))
     }
-
-    /// Writes a GPT partition with const input buffer.
-    ///
-    /// Returns Ok(()) if the partition is unique among all block devices and write is successful.
-    fn write_gpt_partition(&mut self, part_name: &str, offset: u64, data: &mut [u8]) -> Result<()> {
-        self.check_part(part_name)?;
-        until_ok(self, |dev, _| dev.write_gpt_partition(part_name, offset, &mut data[..]))
-    }
 }
 
 impl<T: ?Sized + AsMultiBlockDevices> AsMultiBlockDevices for &mut T {
@@ -202,10 +194,10 @@ mod test {
             TestBlockDeviceBuilder::new().set_size(blk_1.len()).build(),
         ]);
 
-        devs.get(0).unwrap().write(u64::try_from(off).unwrap(), &mut blk_0[off..]).unwrap();
+        devs.get(0).unwrap().write_mut(u64::try_from(off).unwrap(), &mut blk_0[off..]).unwrap();
         assert_eq!(blk_0[off..], devs.0[0].io.storage[off..]);
 
-        devs.get(1).unwrap().write(u64::try_from(off).unwrap(), &mut blk_1[off..]).unwrap();
+        devs.get(1).unwrap().write_mut(u64::try_from(off).unwrap(), &mut blk_1[off..]).unwrap();
         assert_eq!(blk_1[off..], devs.0[1].io.storage[off..]);
     }
 
@@ -337,7 +329,6 @@ mod test {
         devs.sync_gpt_all(&mut |_, _, _| panic!("GPT sync failed"));
         assert!(devs.read_gpt_partition("boot_a", 0, &mut []).is_err());
         assert!(devs.write_gpt_partition_mut("boot_a", 0, &mut []).is_err());
-        assert!(devs.write_gpt_partition("boot_a", 0, &mut []).is_err());
         assert!(devs.find_partition("boot_a").is_err());
     }
 }
