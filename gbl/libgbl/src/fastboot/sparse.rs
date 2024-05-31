@@ -32,7 +32,7 @@ const SPARSE_HEADER_MAJOR_VER: u16 = 1;
 const SPARSE_HEADER_MINOR_VER: u16 = 0;
 
 #[repr(C)]
-#[derive(Debug, Default, Copy, Clone, AsBytes, FromBytes, FromZeroes)]
+#[derive(Debug, Default, Copy, Clone, AsBytes, FromBytes, FromZeroes, Eq, PartialEq)]
 pub struct SparseHeader {
     pub magic: u32,
     pub major_version: u16,
@@ -124,73 +124,10 @@ impl FillInfo {
 
 const_assert!(size_of::<FillInfo>() < size_of::<ChunkHeader>());
 
-/// Write a sparse image in `sparse_img`.
-///
-/// # Args
-//
-/// * `sparse_img`: The input buffer containing the sparse image. The API modifes input buffer for
-///   internal optimization.
-/// * `write`: A closure as the writer. It takes an offset and a `&mut [u8]` as the write data.
-///
-/// # Returns
-///
-/// Returns the total number of bytes written, including don't care chunks.
-pub fn write_sparse_image<F>(sparse_img: &mut [u8], mut write: F) -> Result<u64, CommandError>
-where
-    F: FnMut(u64, &mut [u8]) -> Result<(), CommandError>,
-{
-    let sparse_header: SparseHeader = is_sparse_image(sparse_img)?;
-    let mut curr: usize = size_of::<SparseHeader>();
-    let mut write_offset = 0u64;
-
-    // First pass. Writes non-fill chunk and constructs `FillInfo`.
-    let mut fill_off = 0usize;
-    for _ in 0..sparse_header.total_chunks {
-        let header: ChunkHeader = copy_from(&mut sparse_img[curr..])?;
-        let payload = &mut sparse_img[curr + size_of::<ChunkHeader>()..];
-        let payload_sz = u64_mul(header.chunk_sz, sparse_header.blk_sz)?;
-        let mut fill = FillInfo::new_skip(header.chunk_sz);
-        match header.chunk_type {
-            CHUNK_TYPE_RAW => write(write_offset, get_mut(payload, 0, to_usize(payload_sz)?)?)?,
-            CHUNK_TYPE_FILL if header.chunk_sz != 0 => {
-                let fill_val = u32::from_le_bytes(get_mut(payload, 0, 4)?.try_into().unwrap());
-                fill = FillInfo::new_fill(header.chunk_sz, fill_val);
-            }
-            CHUNK_TYPE_DONT_CARE | CHUNK_TYPE_CRC32 => {}
-            _ => return Err("Invalid Chunk Type".into()),
-        };
-        write_offset = u64_add(write_offset, payload_sz)?;
-        sparse_img[fill_off..][..size_of::<FillInfo>()].clone_from_slice(fill.as_bytes());
-        fill_off = usize_add(fill_off, size_of::<FillInfo>())?;
-        curr = usize_add(curr, header.total_sz)?;
-    }
-    let total = write_offset;
-
-    // Second pass. Writes fill chunks.
-    // Use all reamining buffer as fill buffer.
-    let (fill_infos, fill_buffer) = sparse_img.split_at_mut(fill_off);
-    let mut fill_buffer = FillBuffer { curr_val: None, curr_size: 0, buffer: fill_buffer };
-    let fill_infos = Ref::<_, [FillInfo]>::new_slice(fill_infos).unwrap().into_slice();
-    write_offset = 0;
-    for ele in fill_infos {
-        match ele.get_blocks_and_value() {
-            (blks, None) => {
-                write_offset = u64_add(write_offset, u64_mul(blks, sparse_header.blk_sz)?)?;
-            }
-            (blks, Some(v)) => {
-                let sz = u64_mul(blks, sparse_header.blk_sz)?;
-                let buffer = fill_buffer.get(v, sz)?;
-                let buffer_len = to_u64(buffer.len())?;
-                let end = u64_add(write_offset, sz)?;
-                while write_offset < end {
-                    let to_write = min(buffer_len, end - write_offset);
-                    write(write_offset, &mut buffer[..to_usize(to_write).unwrap()])?;
-                    write_offset += to_write;
-                }
-            }
-        }
-    }
-    Ok(total)
+/// `FillBufferState` tracks the current status of a fill buffer
+struct FillBufferState {
+    curr_val: Option<u32>,
+    curr_size: usize,
 }
 
 /// `FillUnit` is a packed C struct wrapping a u32. It is mainly used for filling a buffer of
@@ -199,28 +136,156 @@ where
 #[derive(Debug, Default, Copy, Clone, AsBytes, FromBytes, FromZeroes)]
 struct FillUnit(u32);
 
-/// `FillBuffer` manages a buffer and provides API for making a fill buffer with the given value.
-struct FillBuffer<'a> {
-    curr_val: Option<u32>,
-    curr_size: usize,
-    buffer: &'a mut [u8],
+/// Fills a buffer with `val` for up to `size` number of bytes and updates the state.
+fn fill(
+    state: &mut FillBufferState,
+    val: u32,
+    size: u64,
+    buffer: &mut [u8],
+) -> Result<usize, CommandError> {
+    let aligned_len = buffer.len() - (buffer.len() % size_of::<u32>());
+    let size: usize = min(to_u64(aligned_len)?, size).try_into().unwrap();
+    if Some(val) != state.curr_val {
+        state.curr_size = 0;
+        state.curr_val = Some(val);
+    }
+    let gap = max(state.curr_size, size) - state.curr_size;
+    let to_fill = &mut buffer[state.curr_size..][..gap];
+    Ref::<_, [FillUnit]>::new_slice(to_fill).unwrap().into_mut_slice().fill(FillUnit(val));
+    state.curr_size += gap;
+    Ok(size)
 }
 
-impl FillBuffer<'_> {
-    /// Get a buffer up to `size` number of bytes filled with `val`.
-    fn get(&mut self, val: u32, size: u64) -> Result<&mut [u8], CommandError> {
-        let aligned_len = self.buffer.len() - (self.buffer.len() % size_of::<u32>());
-        let size: usize = min(to_u64(aligned_len)?, size).try_into().unwrap();
-        if Some(val) != self.curr_val {
-            self.curr_size = 0;
-            self.curr_val = Some(val);
+/// `SparseWriteContext` tracks the current progress of sparse image write by `write_sparse_next`.
+pub struct SparseWriteContext {
+    sparse_header: SparseHeader,
+    state: SparseWriteState,
+    write_offset: u64,
+    fill_info_total: usize,
+    fill_buffer_state: FillBufferState,
+}
+
+impl SparseWriteContext {
+    /// Creates a new instance.
+    pub(crate) fn new(sparse_header: SparseHeader) -> Self {
+        Self {
+            sparse_header,
+            state: SparseWriteState::NonFillChunks(size_of::<SparseHeader>()),
+            write_offset: 0,
+            fill_info_total: 0,
+            fill_buffer_state: FillBufferState { curr_val: None, curr_size: 0 },
         }
-        let gap = max(self.curr_size, size) - self.curr_size;
-        let to_fill = &mut self.buffer[self.curr_size..][..gap];
-        Ref::<_, [FillUnit]>::new_slice(to_fill).unwrap().into_mut_slice().fill(FillUnit(val));
-        self.curr_size += gap;
-        Ok(&mut self.buffer[..size])
     }
+}
+
+/// `SparseWriteState` represents the write phase by `write_sparse_next`.
+///
+/// See document of `FillInfo` for details of the algorithm.
+enum SparseWriteState {
+    // (current offset in the sparse image)
+    NonFillChunks(usize),
+    // (current fill info index, bytes already filled for the current)
+    FillChunks(usize, u64),
+    Done,
+}
+
+/// Writes the next chunk of data from a sparse image.
+///
+/// * The function modifies input buffer for internal optimization.
+/// * If the image has remaining chunks to write, the function returns a `Some((<destination offset>, <src offset>, <src size>))`. Caller should then perform the actual write of data `src[<src offset>..][..<src size>]` to the destination storage at offset `<destination offset>`.
+/// * If the image has no more chunk left to write, the function returns Ok(None).
+pub fn write_sparse_next<'a>(
+    src: &'a mut [u8],
+    ctx: &mut SparseWriteContext,
+) -> Result<Option<(u64, usize, usize)>, CommandError> {
+    let sparse_header = &ctx.sparse_header;
+    loop {
+        let fill_info_end = ctx.fill_info_total.checked_mul(size_of::<FillInfo>()).unwrap();
+        let mut res = None;
+        match ctx.state {
+            SparseWriteState::NonFillChunks(curr) => {
+                let header: ChunkHeader = copy_from(&mut src[curr..])?;
+                let payload_off = curr + size_of::<ChunkHeader>();
+                let payload = &mut src[payload_off..];
+                let payload_sz = u64_mul(header.chunk_sz, sparse_header.blk_sz)?;
+                let mut fill = FillInfo::new_skip(header.chunk_sz);
+                match header.chunk_type {
+                    CHUNK_TYPE_RAW => {
+                        res = Some((ctx.write_offset, payload_off, to_usize(payload_sz)?));
+                    }
+                    CHUNK_TYPE_FILL if header.chunk_sz != 0 => {
+                        let fill_val =
+                            u32::from_le_bytes(get_mut(payload, 0, 4)?.try_into().unwrap());
+                        fill = FillInfo::new_fill(header.chunk_sz, fill_val);
+                    }
+                    CHUNK_TYPE_DONT_CARE | CHUNK_TYPE_CRC32 => {}
+                    _ => return Err("Invalid Chunk Type".into()),
+                };
+                ctx.write_offset = u64_add(ctx.write_offset, payload_sz)?;
+                src[fill_info_end..][..size_of::<FillInfo>()].clone_from_slice(fill.as_bytes());
+                ctx.fill_info_total += 1;
+                ctx.state = match ctx.fill_info_total == to_usize(sparse_header.total_chunks)? {
+                    true => {
+                        ctx.write_offset = 0;
+                        SparseWriteState::FillChunks(0, 0)
+                    }
+                    _ => SparseWriteState::NonFillChunks(usize_add(curr, header.total_sz)?),
+                }
+            }
+            SparseWriteState::FillChunks(fill_curr, filled) => {
+                let (fill_infos, fill_buffer) = src.split_at_mut(fill_info_end);
+                let fill_infos = Ref::<_, [FillInfo]>::new_slice(fill_infos).unwrap().into_slice();
+                let (blks, value) = fill_infos[fill_curr].get_blocks_and_value();
+                let sz = u64_mul(blks, sparse_header.blk_sz)?;
+                ctx.state = match value {
+                    None => {
+                        ctx.write_offset = u64_add(ctx.write_offset, sz)?;
+                        SparseWriteState::FillChunks(fill_curr + 1, 0)
+                    }
+                    Some(v) if filled < sz => {
+                        let to_write = min(
+                            to_u64(fill(&mut ctx.fill_buffer_state, v, sz, fill_buffer)?)?,
+                            sz - filled,
+                        );
+                        res = Some((ctx.write_offset, fill_info_end, to_usize(to_write).unwrap()));
+                        ctx.write_offset += to_write;
+                        SparseWriteState::FillChunks(fill_curr, filled + to_write)
+                    }
+                    Some(v) if filled == sz => match fill_curr + 1 == ctx.fill_info_total {
+                        true => SparseWriteState::Done,
+                        _ => SparseWriteState::FillChunks(fill_curr + 1, 0),
+                    },
+                    _ => unreachable!(),
+                }
+            }
+            SparseWriteState::Done => break,
+        }
+        match res.is_some() {
+            true => return Ok(res),
+            _ => {}
+        }
+    }
+    Ok(None)
+}
+
+/// Write a sparse image in `sparse_img`.
+///
+/// Unlike `write_sparse_next`, the function writes the entire image before returning.
+///
+/// # Args
+//
+/// * `sparse_img`: The input buffer containing the sparse image. The API modifes input buffer for
+///   internal optimization.
+/// * `write`: A closure as the writer. It takes an offset and a `&mut [u8]` as the write data.
+pub fn write_sparse_image<F>(sparse_img: &mut [u8], mut write: F) -> Result<(), CommandError>
+where
+    F: FnMut(u64, &mut [u8]) -> Result<(), CommandError>,
+{
+    let mut ctx = SparseWriteContext::new(is_sparse_image(sparse_img)?);
+    while let Some((dst_off, src_off, src_sz)) = write_sparse_next(sparse_img, &mut ctx)? {
+        write(dst_off, &mut sparse_img[src_off..][..src_sz])?;
+    }
+    Ok(())
 }
 
 /// A helper to check and get a mutable sub slice.
@@ -283,14 +348,11 @@ mod test {
         let sparse = include_bytes!("../../testdata/sparse_test.bin");
         // Gives a larger output buffer.
         let mut out = vec![0u8; 2 * raw.len()];
-        assert_eq!(
-            write_sparse_image(&mut sparse.to_vec()[..], |off, data| {
-                out[off.try_into().unwrap()..][..data.len()].clone_from_slice(data);
-                Ok(())
-            })
-            .unwrap(),
-            raw.len().try_into().unwrap()
-        );
+        write_sparse_image(&mut sparse.to_vec()[..], |off, data| {
+            out[off.try_into().unwrap()..][..data.len()].clone_from_slice(data);
+            Ok(())
+        })
+        .unwrap();
         assert_eq!(out[..raw.len()].to_vec(), raw);
     }
 
@@ -300,14 +362,11 @@ mod test {
         let sparse = include_bytes!("../../testdata/sparse_test_blk1024.bin");
         // Gives a larger output buffer.
         let mut out = vec![0u8; 2 * raw.len()];
-        assert_eq!(
-            write_sparse_image(&mut sparse.to_vec()[..], |off, data| {
-                out[off.try_into().unwrap()..][..data.len()].clone_from_slice(data);
-                Ok(())
-            })
-            .unwrap(),
-            raw.len().try_into().unwrap()
-        );
+        write_sparse_image(&mut sparse.to_vec()[..], |off, data| {
+            out[off.try_into().unwrap()..][..data.len()].clone_from_slice(data);
+            Ok(())
+        })
+        .unwrap();
         assert_eq!(out[..raw.len()].to_vec(), raw);
     }
 
