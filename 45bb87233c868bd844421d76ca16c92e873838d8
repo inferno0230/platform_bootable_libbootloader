@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06e9f4b4_8479be63",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-04T18:41:28Z",
+      "side": 1,
+      "message": "I worry this can be easily misused and cause undefined behavior. Writing arbitrary bytes to the memory of an arbitrary type object can be unsafe. I think we want to instead pass an output bytes array explicitly such as:\n\n```\npub fn get_variable(\u0026self, name: \u0026str, out: \u0026mut [u8]) -\u003e EfiResult\u003cU\u003e {\n```",
+      "range": {
+        "startLine": 489,
+        "startChar": 40,
+        "endLine": 489,
+        "endChar": 51
+      },
+      "revId": "45bb87233c868bd844421d76ca16c92e873838d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f1c104_61eebc3d",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-04T18:41:28Z",
+      "side": 1,
+      "message": "ProtocolInfo is mainly intended for EFI protocols, ProtocolInfo::InterfaceType seems irrelevant to this API. I think we can just pass `EfiGuid` as an input argument.",
+      "range": {
+        "startLine": 489,
+        "startChar": 27,
+        "endLine": 489,
+        "endChar": 39
+      },
+      "revId": "45bb87233c868bd844421d76ca16c92e873838d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c25ff6da_d17f9b97",
         "filename": "gbl/libefi/src/lib.rs",
         "patchSetId": 2
