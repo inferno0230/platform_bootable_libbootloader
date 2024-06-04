@@ -34,6 +34,7 @@ cc_library(
     srcs = [":bindgen_noop_cc"],
     hdrs = [
         "defs/boot_service.h",
+        "defs/runtime_service.h",
         "defs/efi.h",
         "defs/protocols/android_boot_protocol.h",
         "defs/protocols/block_io_protocol.h",
