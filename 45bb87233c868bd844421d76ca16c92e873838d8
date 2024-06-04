@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25ff6da_d17f9b97",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-04T17:44:19Z",
+      "side": 1,
+      "message": "nit: Typically unsafe block needs to be documented to justify why the code is safe. In this case, I think it can be\n```\n// SAFETY:\n// * `\u0026mut size` and `\u0026mut value` are input/output params only and will not be retained\n// * `\u0026mut size` and `\u0026mut value` are valid pointers and outlive the call\n```",
+      "range": {
+        "startLine": 496,
+        "startChar": 7,
+        "endLine": 496,
+        "endChar": 22
+      },
+      "revId": "45bb87233c868bd844421d76ca16c92e873838d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
