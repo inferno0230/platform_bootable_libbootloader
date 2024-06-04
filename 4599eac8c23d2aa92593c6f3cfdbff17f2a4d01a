@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c45331_06c12114",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-04T22:57:13Z",
+      "side": 1,
+      "message": "(edit: I hadn\u0027t read the rest of the file yet before commenting here, it looks like maybe you\u0027re doing something very similar to this already with `IoBuffer`. I\u0027ll leave this here for now, I have to run for the day, but will keep reading more tomorrow)\n\nI don\u0027t think there\u0027s a way to make this totally safe but I\u0027m wondering if we could at least reduce the safety requirements here by some sort of transactional API where we use the compiler to pass ownership, something like:\n\n```\nstruct Transaction {\n  buf: \u0026mut [u8],\n  disk: \u0026mut dyn NonBlockingBlockIo,\n}\n\nimpl Drop for Transaction {\n  fn Drop(\u0026mut self) {\n    // If transaction isn\u0027t finished, cancel it and\n    // block until the buffer has been released.\n    //\n    // I don\u0027t think this even needs to be unsafe, because\n    // there\u0027s nothing the caller can do to affect the safety\n    // of this call - the trait itself is unsafe since it\u0027s likely\n    // impossible to implement safely, but the function is\n    // safe to call.\n    self.disk.cancel()\n  }\n}\n\nfn write_async(buf: \u0026mut [u8], disk: \u0026mut dyn NonBlockingBlockIo) {\n  while (!buf.is_empty()) {\n    let (chunk, buf) \u003d buf.split_at_mut(CHUNK_SIZE);\n\n    // Passes ownership of `chunk` and `disk` into a returned `transaction`\n    // object. No unsafe needed, the compiler ensures we no longer\n    // have access to `chunk` while `transaction` exists.\n    let transaction \u003d disk.write(chunk);\n    \n    while transaction.poll() \u003d\u003d PENDING {\n      // .. do other async stuff ..\n    }\n    \n    // Transaction leaves scope, unsafe trait impl requirements\n    // mean `chunk` must be returned to us.\n  }\n}\n```\n\nI\u0027m hoping that this could reduce unsafe code since from the caller\u0027s perspective there\u0027s no unsafe code - we\u0027re just passing a borrow of a buffer into a `Transaction` object, and then once it goes out of scope we get it back, just like normal Rust. It\u0027s just the internal details of how that\u0027s given to hardware that needs to be unsafe.\n\n(This might also be a good candidate for something we ask the Rust experts on Fuchsia security about, they may have some suggestions we aren\u0027t thinking of. LMK if you want me to set up a meeting)",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94147082_52122879",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-04T22:57:13Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 38,
+        "startChar": 77,
+        "endLine": 38,
+        "endChar": 87
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
