@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be5e10ee_7346bba1",
+        "filename": "gbl/android_external_rust_crates/BUILD.either.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-05T17:36:54Z",
+      "side": 1,
+      "message": "Where do we use either?",
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a442447_032d22ce",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-05T17:36:54Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this error return only if there *is* overlap?",
+      "range": {
+        "startLine": 509,
+        "startChar": 8,
+        "endLine": 509,
+        "endChar": 24
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19661fe4_9eada959",
+        "filename": "gbl/libgbl/src/overlap.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-05T17:36:54Z",
+      "side": 1,
+      "message": "We can be slick with iterators here a little.\n\n```\nuse itertools::tuple_combinations\n\n...\n\nbuffers\n.iter()\n.filter(|buf| !buf.is_empty())\n.map(as_ptr_range)\n.tuple_combinations()\n.all(\n  |((r1_start, r1_end), (r2_start, r2_end)) r1_start \u003e\u003d r2_end || r2_start \u003e\u003d r1_end\n)\n```\n\nGreater or equal because `as_ptr_range` points to one past the last.",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
