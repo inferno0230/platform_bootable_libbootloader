@@ -38,6 +38,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "587b71ba_b8dfd899",
+        "filename": "gbl/integration/aosp_u-boot-mainline/workspace.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-05T17:54:53Z",
+      "side": 1,
+      "message": "This is for crates that has BUILD file coming from upstream. It doesn\u0027t take `gbl/android_external_rust_crates/BUILD.itertools.bazel`. For custom crate BUILD file, you can take a look at the `managed` repo exapmle above which generates BUILD file with `rust_crate_build_file`, or the `smoltcp` example which uses a checked-in BUILD file.",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 208,
+        "endChar": 22
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a442447_032d22ce",
         "filename": "gbl/libgbl/src/lib.rs",
         "patchSetId": 1
@@ -54,6 +77,29 @@
         "startChar": 8,
         "endLine": 509,
         "endChar": 24
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1180d88_48cf7c35",
+        "filename": "gbl/libgbl/src/overlap.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-05T17:54:53Z",
+      "side": 1,
+      "message": "Optional: Looks like it can be consolidated as `max(a.0, b.0) \u003e\u003d min(a.1, b.1)` \u003d\u003e no overlap",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 13
       },
       "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
