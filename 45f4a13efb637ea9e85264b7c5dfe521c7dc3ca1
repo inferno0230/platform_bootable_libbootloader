@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2d0de2_8e08f0bf",
+        "filename": "gbl/libgbl/src/slots/android.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-05T20:41:18Z",
+      "side": 1,
+      "message": "There might be some overlap with the library https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libmisc/src/lib.rs;l\u003d63. But we can sort it out later how to unify.",
+      "range": {
+        "startLine": 242,
+        "startChar": 7,
+        "endLine": 242,
+        "endChar": 24
+      },
+      "revId": "45f4a13efb637ea9e85264b7c5dfe521c7dc3ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc30f36_45665b97",
+        "filename": "gbl/libgbl/src/slots/android.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-05T20:41:18Z",
+      "side": 1,
+      "message": "nit: Since we do this a few times, it might be worth to add `use core:;str::from_utf8` and make this chain call a helper function.",
+      "range": {
+        "startLine": 354,
+        "startChar": 32,
+        "endLine": 357,
+        "endChar": 19
+      },
+      "revId": "45f4a13efb637ea9e85264b7c5dfe521c7dc3ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
