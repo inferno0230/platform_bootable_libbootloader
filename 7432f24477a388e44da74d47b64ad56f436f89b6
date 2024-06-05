@@ -197,6 +197,29 @@
       },
       "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff3d8f9_958216e5",
+        "filename": "gbl/libgbl/src/overlap.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-05T21:11:33Z",
+      "side": 1,
+      "message": "Do we actually need this for tests? If it\u0027s just a safeguard, in tests its generally better to just assert rather than adding conditional statements, and force the caller to fix their usage if they\u0027ve swapped bounds.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
