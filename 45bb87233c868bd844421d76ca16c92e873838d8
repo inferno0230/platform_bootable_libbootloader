@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e17b654_b1d1e9b1",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-05T05:59:40Z",
+      "side": 1,
+      "message": "Yeah that looks good.",
+      "parentUuid": "14a4f20c_28bf7aee",
+      "range": {
+        "startLine": 489,
+        "startChar": 40,
+        "endLine": 489,
+        "endChar": 51
+      },
+      "revId": "45bb87233c868bd844421d76ca16c92e873838d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c25ff6da_d17f9b97",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Done. Could you please share what \"will not be retained\" means in this context? Do you mean it will not be retained on UEFI implementation side?",
       "parentUuid": "c25ff6da_d17f9b97",
+      "range": {
+        "startLine": 496,
+        "startChar": 7,
+        "endLine": 496,
+        "endChar": 22
+      },
+      "revId": "45bb87233c868bd844421d76ca16c92e873838d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c29e5e_2c12bb47",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-05T05:59:40Z",
+      "side": 1,
+      "message": "Yeah. It means the function will not internally keep the reference after it returns.",
+      "parentUuid": "eaea456b_4297d9d0",
       "range": {
         "startLine": 496,
         "startChar": 7,
