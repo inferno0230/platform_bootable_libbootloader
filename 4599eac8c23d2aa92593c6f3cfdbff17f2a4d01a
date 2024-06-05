@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1180dcab_dd2b0fa1",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-05T17:57:15Z",
+      "side": 1,
+      "message": "Yes the idea is largely the same. The non-blocking APIs in this library are provided via a `struct BlockDeviceEx` type which are all safe methods. It\u0027s structure is basically the same as the `Transaction` object in the example and behave similarly, except that it\u0027s extended to represent a block device and can update its state to become a new \"transaction\" if the current one complete.\n\nOverall, the current approach is for the `NonBlockingIo` trait to just implement the unsafe hardware detail, while the library provides a generic implementation for transaction management on top of it, so that callers don\u0027t need to worry about implementing it correctly.\n\nI\u0027m not sure, may be we can send this initial trait CL for Fuchsia security to take a look first and let them comment?",
+      "parentUuid": "38c45331_06c12114",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94147082_52122879",
         "filename": "gbl/libstorage/src/non_blocking.rs",
         "patchSetId": 6
