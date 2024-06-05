@@ -80,6 +80,30 @@
       },
       "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9016882f_c245b0c5",
+        "filename": "gbl/libgbl/src/overlap.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-05T17:51:30Z",
+      "side": 1,
+      "message": "Whoops, the above checks that there is _no_ overlap.\n```\n.all(\n  |((r1_s, r1_e), (r2_s, r2_e))| !((r1_s \u003e\u003d r2_e) || (r2_s \u003e\u003d r1_e))\n)\n```",
+      "parentUuid": "19661fe4_9eada959",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
