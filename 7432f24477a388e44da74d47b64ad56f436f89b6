@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4368c211_8a3d1d19",
+        "filename": "gbl/android_external_rust_crates/BUILD.either.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-05T17:46:09Z",
+      "side": 1,
+      "message": "Nevermind, I see it\u0027s a dep of `itertools`.",
+      "parentUuid": "be5e10ee_7346bba1",
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a442447_032d22ce",
