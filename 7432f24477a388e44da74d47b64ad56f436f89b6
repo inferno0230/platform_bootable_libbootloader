@@ -105,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d449ef10_663c1a16",
+        "filename": "gbl/libgbl/src/overlap.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-05T19:05:33Z",
+      "side": 1,
+      "message": "That\u0027s very clever.",
+      "parentUuid": "b1180d88_48cf7c35",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 13
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19661fe4_9eada959",
