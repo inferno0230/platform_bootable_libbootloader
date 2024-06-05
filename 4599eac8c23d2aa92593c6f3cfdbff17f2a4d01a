@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa21672e_04b72b0f",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-05T23:22:35Z",
+      "side": 1,
+      "message": "Ack makes sense thanks, added some more specific comments about the Transaction idea below, but if it doesn\u0027t work it\u0027s OK.\n\nSending the CL itself might be a little overwhelming without any context, maybe we\u0027ll see how far we can get in a round of reviews or two and then we can loop them in at a high level next week",
+      "parentUuid": "1180dcab_dd2b0fa1",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94147082_52122879",
@@ -66,6 +90,236 @@
         "startChar": 77,
         "endLine": 38,
         "endChar": 87
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e507b48f_fb433d52",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-05T23:22:35Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 65,
+        "startChar": 65,
+        "endLine": 65,
+        "endChar": 71
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15467454_c1e69a0d",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-05T23:22:35Z",
+      "side": 1,
+      "message": "Can we make these read/write args `\u0026mut` instead? My thinking is that the trait implementation will likely want to call some slice functions e.g. `len()`, so we might as well give them a slice and they can safely convert to a pointer rather than giving a pointer and they have to unsafely convert back to slice.",
+      "range": {
+        "startLine": 70,
+        "startChar": 16,
+        "endLine": 70,
+        "endChar": 20
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3763488_5958a0b3",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-05T23:22:35Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 91,
+        "startChar": 65,
+        "endLine": 91,
+        "endChar": 71
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af856d0_47a340e2",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-05T23:22:35Z",
+      "side": 1,
+      "message": "Do we anticipate ever queuing multiple transactions at the same time? If all of our expected use patterns are just a single async read/write at a time (which I think might be the case?), it might make implementing this trait easier to reduce the API to just a single transaction at a time and require it to return `MediaBusy` otherwise.",
+      "range": {
+        "startLine": 116,
+        "startChar": 31,
+        "endLine": 116,
+        "endChar": 45
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e0f7a85_8f05c9bd",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-05T23:22:35Z",
+      "side": 1,
+      "message": "Let\u0027s also document the buffer release behavior in this case - it sounds like the implementation is allowed to do async abort and the buffers aren\u0027t actually guaranteed to be released until `check_status()` returned `Completed` or `Aborted`, is that correct?",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 48
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15116c2a_1aefa4b7",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-05T23:22:35Z",
+      "side": 1,
+      "message": "I guess this is the rough equivalent of the `Transaction` object I was thinking of. If possible, IMO it does feel a little bit more idiomatic to have a separate object to manage borrowing lifetimes, so that you decouple the lifetime from the overall `BlockDevice` and are guided to do the correct thing by the API rather than having to remember to always call `sub_instance()`.\n\nBut if it\u0027s a pain or requires a lot more boilerplate, then this is fine as well. Maybe we could just name it something a bit more indicative of lifetimes, e.g. `scoped_instance()`, `locally_scoped()`, etc?",
+      "range": {
+        "startLine": 200,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 19
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2804e168_179a81cf",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-05T23:22:35Z",
+      "side": 1,
+      "message": "optional: can we make `IoBuffer` the enum and implement these traits and functions directly on it? Just to remove one layer of wrapping.",
+      "range": {
+        "startLine": 219,
+        "startChar": 7,
+        "endLine": 219,
+        "endChar": 15
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b539ec1d_ac7834e6",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-05T23:22:35Z",
+      "side": 1,
+      "message": "optional: might be worth documenting that this just returns the cached status and does not update or check the actual progress (same for `is_pending()`/`is_aborted()` below)",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 24
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4b1c01_2e1c8543",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-05T23:22:35Z",
+      "side": 1,
+      "message": "nit: \"usage error\" indicates that the library user did something wrong, I would say \"internal error\" here since it indicates a bug entirely inside our library.",
+      "range": {
+        "startLine": 275,
+        "startChar": 25,
+        "endLine": 275,
+        "endChar": 30
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "495d71ac_3103c1ed",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-05T23:22:35Z",
+      "side": 1,
+      "message": "This is another place that a transactional API would feel better. I think if we return some `Transaction\u003c\u0027b\u003e` object, it would naturally capture the lifetime externally to the `BlockDeviceEx` so we don\u0027t need to do this awkward handshake of passing in entire buffers and their offsets and then pulling them back out again, we could just pass the slice and when the `Transaction\u003c\u0027b\u003e` goes out of scope the compiler gives it back to you.\n\nBut of course Rust always surprises me, so this may not work or be far more complicated than I\u0027m expecting. But maybe play around a little bit and see if there\u0027s a reasonable way to provide a more idiomatic API here.",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 20
       },
       "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
