@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50811d8_477ee2bd",
+        "filename": "gbl/integration/aosp_u-boot-mainline/workspace.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-06-06T05:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "587b71ba_b8dfd899",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 208,
+        "endChar": 22
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a442447_032d22ce",
@@ -72,6 +96,30 @@
       "writtenOn": "2024-06-05T17:36:54Z",
       "side": 1,
       "message": "Shouldn\u0027t this error return only if there *is* overlap?",
+      "range": {
+        "startLine": 509,
+        "startChar": 8,
+        "endLine": 509,
+        "endChar": 24
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c27f05_bb1d078a",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-06-06T05:48:26Z",
+      "side": 1,
+      "message": "Changed logic and forgot to change condidiot.",
+      "parentUuid": "1a442447_032d22ce",
       "range": {
         "startLine": 509,
         "startChar": 8,
@@ -129,6 +177,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e854bb0d_e9bd8d45",
+        "filename": "gbl/libgbl/src/overlap.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-06-06T05:48:26Z",
+      "side": 1,
+      "message": "That\u0027s nice, I\u0027ll use it",
+      "parentUuid": "d449ef10_663c1a16",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 13
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19661fe4_9eada959",
@@ -166,6 +238,30 @@
       "side": 1,
       "message": "Whoops, the above checks that there is _no_ overlap.\n```\n.all(\n  |((r1_s, r1_e), (r2_s, r2_e))| !((r1_s \u003e\u003d r2_e) || (r2_s \u003e\u003d r1_e))\n)\n```",
       "parentUuid": "19661fe4_9eada959",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf96729_fc8108e7",
+        "filename": "gbl/libgbl/src/overlap.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-06-06T05:48:26Z",
+      "side": 1,
+      "message": "I could find right helper and combinations require `alloc`. It is surprising that tuple version doesn\u0027t require it.\n\nI and up using Yechang suggestion for check. And `any(...)`, since `all(...)` return false if iter is empty.",
+      "parentUuid": "9016882f_c245b0c5",
       "range": {
         "startLine": 35,
         "startChar": 3,
@@ -223,6 +319,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f1d11a7_03ddf254",
+        "filename": "gbl/libgbl/src/overlap.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-06-06T05:48:26Z",
+      "side": 1,
+      "message": "That\u0027s a good idea to use static slice and return actual slices.\nRemoves all unsafe code.",
+      "parentUuid": "08fe250f_8e963242",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ff3d8f9_958216e5",
@@ -236,6 +356,30 @@
       "writtenOn": "2024-06-05T21:11:33Z",
       "side": 1,
       "message": "Do we actually need this for tests? If it\u0027s just a safeguard, in tests its generally better to just assert rather than adding conditional statements, and force the caller to fix their usage if they\u0027ve swapped bounds.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e763e817_f2945c28",
+        "filename": "gbl/libgbl/src/overlap.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-06-06T05:48:26Z",
+      "side": 1,
+      "message": "It was easier to defive empty slice with e.g. (10; 0).\nBut after refactor without unsafe it is not needed. empty slice would be (10;10)",
+      "parentUuid": "9ff3d8f9_958216e5",
       "range": {
         "startLine": 67,
         "startChar": 8,
