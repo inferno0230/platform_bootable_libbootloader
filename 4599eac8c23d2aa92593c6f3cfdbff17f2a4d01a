@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab11495_e7d91db8",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-06T20:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94147082_52122879",
+      "range": {
+        "startLine": 38,
+        "startChar": 77,
+        "endLine": 38,
+        "endChar": 87
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e507b48f_fb433d52",
@@ -108,6 +132,30 @@
       "writtenOn": "2024-06-05T23:22:35Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 65,
+        "startChar": 65,
+        "endLine": 65,
+        "endChar": 71
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5341a8a_a3ddf415",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-06T20:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e507b48f_fb433d52",
       "range": {
         "startLine": 65,
         "startChar": 65,
@@ -143,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "614c65ad_0bd0240c",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-06T20:51:08Z",
+      "side": 1,
+      "message": "I think by rust convention if we write `fn func(val: \u0026mut T)`, `val` is only considered borrowed for the duration of the function. To express the fact that the object will be retained by the function, I think the common practice is to use a pointer and make the whole function unsafe to call this out as well as the safety requirement explicitly.",
+      "parentUuid": "15467454_c1e69a0d",
+      "range": {
+        "startLine": 70,
+        "startChar": 16,
+        "endLine": 70,
+        "endChar": 20
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3763488_5958a0b3",
         "filename": "gbl/libstorage/src/non_blocking.rs",
         "patchSetId": 6
@@ -154,6 +226,30 @@
       "writtenOn": "2024-06-05T23:22:35Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 91,
+        "startChar": 65,
+        "endLine": 91,
+        "endChar": 71
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "410c7cc9_8fa9473e",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-06T20:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3763488_5958a0b3",
       "range": {
         "startLine": 91,
         "startChar": 65,
@@ -189,6 +285,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c351b2e1_6cfb8bf5",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-06T20:51:08Z",
+      "side": 1,
+      "message": "I\u0027m hoping to keep it as it helps making things less error-prone. Later I\u0027ll add block/alignment scratch and the API might use different buffers at different write stage. The explicit buffer allows me to do assert check such as  `check_status(ptr) !\u003d IoStatus::NotFound`, to make sure I\u0027m not trying to pair status with the wrong buffer. For the backend, forcing them to track and match buffer explicitly might also help being less error-prone.",
+      "parentUuid": "5af856d0_47a340e2",
+      "range": {
+        "startLine": 116,
+        "startChar": 31,
+        "endLine": 116,
+        "endChar": 45
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e0f7a85_8f05c9bd",
         "filename": "gbl/libstorage/src/non_blocking.rs",
         "patchSetId": 6
@@ -200,6 +320,30 @@
       "writtenOn": "2024-06-05T23:22:35Z",
       "side": 1,
       "message": "Let\u0027s also document the buffer release behavior in this case - it sounds like the implementation is allowed to do async abort and the buffers aren\u0027t actually guaranteed to be released until `check_status()` returned `Completed` or `Aborted`, is that correct?",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 48
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6219f9ce_e532b184",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-06T20:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e0f7a85_8f05c9bd",
       "range": {
         "startLine": 118,
         "startChar": 8,
@@ -223,6 +367,30 @@
       "writtenOn": "2024-06-05T23:22:35Z",
       "side": 1,
       "message": "I guess this is the rough equivalent of the `Transaction` object I was thinking of. If possible, IMO it does feel a little bit more idiomatic to have a separate object to manage borrowing lifetimes, so that you decouple the lifetime from the overall `BlockDevice` and are guided to do the correct thing by the API rather than having to remember to always call `sub_instance()`.\n\nBut if it\u0027s a pain or requires a lot more boilerplate, then this is fine as well. Maybe we could just name it something a bit more indicative of lifetimes, e.g. `scoped_instance()`, `locally_scoped()`, etc?",
+      "range": {
+        "startLine": 200,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 19
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b02e86ac_a5c3de57",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-06T20:51:08Z",
+      "side": 1,
+      "message": "Done. Changed to `scoped_instance()` and add a `Transaction` object and `write_scoped/read_scoped` API for the usage.",
+      "parentUuid": "15116c2a_1aefa4b7",
       "range": {
         "startLine": 200,
         "startChar": 7,
@@ -258,6 +426,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac05552e_57b2fcb1",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-06T20:51:08Z",
+      "side": 1,
+      "message": "Because `IoBuffer` has a Drop implementation. If it is an enum directly, when I try to update the state from pending i.e. `*self \u003d IoBuffer::Ready`, drop() will be triggered and assert failed. Thus I have to make a wrapper and implement drop on the wrapper, so that I can update state without triggering Drop.",
+      "parentUuid": "2804e168_179a81cf",
+      "range": {
+        "startLine": 219,
+        "startChar": 7,
+        "endLine": 219,
+        "endChar": 15
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b539ec1d_ac7834e6",
         "filename": "gbl/libstorage/src/non_blocking.rs",
         "patchSetId": 6
@@ -269,6 +461,30 @@
       "writtenOn": "2024-06-05T23:22:35Z",
       "side": 1,
       "message": "optional: might be worth documenting that this just returns the cached status and does not update or check the actual progress (same for `is_pending()`/`is_aborted()` below)",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 24
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b021711_ec484353",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-06T20:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b539ec1d_ac7834e6",
       "range": {
         "startLine": 238,
         "startChar": 4,
@@ -302,6 +518,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1f69b1_8d880f8f",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-06T20:51:08Z",
+      "side": 1,
+      "message": "Done. Changed to unreachable!() to be consistent with others.",
+      "parentUuid": "ee4b1c01_2e1c8543",
+      "range": {
+        "startLine": 275,
+        "startChar": 25,
+        "endLine": 275,
+        "endChar": 30
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "495d71ac_3103c1ed",
@@ -315,6 +555,30 @@
       "writtenOn": "2024-06-05T23:22:35Z",
       "side": 1,
       "message": "This is another place that a transactional API would feel better. I think if we return some `Transaction\u003c\u0027b\u003e` object, it would naturally capture the lifetime externally to the `BlockDeviceEx` so we don\u0027t need to do this awkward handshake of passing in entire buffers and their offsets and then pulling them back out again, we could just pass the slice and when the `Transaction\u003c\u0027b\u003e` goes out of scope the compiler gives it back to you.\n\nBut of course Rust always surprises me, so this may not work or be far more complicated than I\u0027m expecting. But maybe play around a little bit and see if there\u0027s a reasonable way to provide a more idiomatic API here.",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 20
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488dfb48_90daee12",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-06T20:51:08Z",
+      "side": 1,
+      "message": "Added `Transaction` and a `read_scoped`/`write_scoped` API for this usage. But I might need to keep this version for now because it seems to have the following limitation in the current fastboot use case\n\n```\nstruct Fastboot {\n  dev: \u0026mut BlockDeviceEx,\n}\n\nimpl FastbootImplementation for Fastboot {\n  fn flash(\u0026mut self) {\n    let transaction \u003d self.dev.write();\n    // Execution cannot leave flash() without waiting for transaction to finish,\n    // which makes parallell flashing/downloading impossible.\n  }\n}\n```\n\nIt might be possible to workaround this by taking `dev: \u0026mut BlockDeviceEx,` out of Fastboot and instead storing a `Transaction`. The BlockDeviceEx then has to be passed to `fn flash(\u0026mut self, dev: \u0026mut BlockDeviceEx)`. But that would mean pushing the BlockDeviceEx backend detail up into the `FastbootImplementation` trait interface, which can be awkward.",
+      "parentUuid": "495d71ac_3103c1ed",
       "range": {
         "startLine": 404,
         "startChar": 0,
