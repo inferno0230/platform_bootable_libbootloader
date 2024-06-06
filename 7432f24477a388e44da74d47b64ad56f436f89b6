@@ -201,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb05e74d_30015234",
+        "filename": "gbl/libgbl/src/overlap.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-06-06T05:42:09Z",
+      "side": 1,
+      "message": "Unsafe Rust review: Please use a static `[u8; 64]` as suggested by David instead of this.",
+      "parentUuid": "08fe250f_8e963242",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "7432f24477a388e44da74d47b64ad56f436f89b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ff3d8f9_958216e5",
         "filename": "gbl/libgbl/src/overlap.rs",
         "patchSetId": 1
