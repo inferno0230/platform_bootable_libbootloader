@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf09b096_2b012dd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-06-06T06:06:30Z",
+      "side": 1,
+      "message": "Build fails since `itertools` and `either` are not brought it yet.\nWaiting for https://r.android.com/3115520 to be merged.",
+      "revId": "0f1e176a7a7b609608ea9940917ad36aeae7b41b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
