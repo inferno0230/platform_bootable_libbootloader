@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "977a0a2b_ac666e87",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-07T20:03:44Z",
+      "side": 1,
+      "message": "Done. Added additional trait safety doc. The `buf` here should only be used as key value for looking up request being tracked. In particular, if caller passed an invalid pointer, implementation should be able to safety returns `IoStatus::NotFound`.",
+      "parentUuid": "066b565f_6084d2ab",
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85e4e159_a53b1db6",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-06-07T18:18:47Z",
       "side": 1,
       "message": "nit: I think it\u0027s probably possible in some cases that `abort()` happens to execute after the transaction has already completed - do we expect the driver to always force the status to `Aborted` in this case? Allowing `Completed` here as well seems a bit simpler on the implementation and might be more accurate in some cases.",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd14541_fb7afc53",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-07T20:03:44Z",
+      "side": 1,
+      "message": "Done. Yes that\u0027s the intention. Updated the doc to clarify that pending request should be marked aborted. Completed requests should stay the same.",
+      "parentUuid": "85e4e159_a53b1db6",
       "range": {
         "startLine": 121,
         "startChar": 8,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2f6343_32005983",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-07T20:03:44Z",
+      "side": 1,
+      "message": "Done. Actually I think the returned value is misleading as it\u0027s vague on the difference between no IO/completed IO. I removed the returned value for this patch.",
+      "parentUuid": "3aaeaf6b_91d431e4",
+      "range": {
+        "startLine": 394,
+        "startChar": 30,
+        "endLine": 394,
+        "endChar": 36
+      },
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "947a1613_06efe0f5",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-06-07T18:18:47Z",
       "side": 1,
       "message": "optional: I find the timestamp and pausing controls a little bit complicated, would it be any simpler if the user explicitly controlled when bytes get read and written? e.g. something like:\n\n```\nstruct TestBlockDeviceEx { ... }\n\nimpl BlockDeviceEx for TestBlockDeviceEx { ... }\n\nimpl TestBlockDeviceEx {\n  fn bytes_ready(usize) {\n    // Copy bytes from/into the pending buffer, update status\n  }\n}\n\n// Usage\nlet block \u003d TestBlockDeviceBuilder::new(..., [1, 2, 3, 4], ...).build();\nlet block_ex \u003d block.as_block_device_ex();\n\nlet buffer \u003d [1, 0, 0, 1];\nblk_ex.read(1, \u0026mut buffer, 1, 2);\n\nassert!(!blk_ex.poll().unwrap()); // still in-progress\nblk_ex.bytes_ready(2);            // \"async\" read 2 bytes\nassert!(blk_ex.poll().unwrap());  // now we\u0027re done\n\nassert_eq!(io_buffer, [1, 2, 3, 1]);\n```",
+      "range": {
+        "startLine": 665,
+        "startChar": 35,
+        "endLine": 665,
+        "endChar": 57
+      },
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eda926a_19e9ea95",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-07T20:03:44Z",
+      "side": 1,
+      "message": "I wasn\u0027t able to find a good way to achieve this. The issue is that once `TestBlockDevice` becomes the abstracted `\u0026mut dyn NonBlockingBlockIo` field inside `BlockDeviceEx`, `TestBlockDevice` specific methods are no longer accessible.\n\nThe closest we can get might be to pass an external `timer` or controller when creating a `TestBlockDevice` such as\n```\nlet timer \u003d Timer{};\nlet block \u003d TestBlockDeviceBuilder::new(..., \u0026timer).build();\nlet block_ex \u003d block.as_block_device_ex();\n\nblk_ex.read(1, \u0026mut buffer, 1, 2);\ntimer.tick()\n```\nBut that\u0027s probably more complexity and we might not need per device control in test.",
+      "parentUuid": "947a1613_06efe0f5",
       "range": {
         "startLine": 665,
         "startChar": 35,
@@ -150,6 +240,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8225481_5e7bdc72",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-07T20:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c484f1d6_9016b054",
+      "range": {
+        "startLine": 119,
+        "startChar": 91,
+        "endLine": 119,
+        "endChar": 99
+      },
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3d5f4a_58fc47a2",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-07T20:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d23cfb7_c29d3e26",
+      "range": {
+        "startLine": 119,
+        "startChar": 26,
+        "endLine": 119,
+        "endChar": 30
+      },
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20b35ab6_3966457d",
@@ -163,6 +301,30 @@
       "writtenOn": "2024-06-07T10:52:09Z",
       "side": 1,
       "message": "returning",
+      "range": {
+        "startLine": 120,
+        "startChar": 33,
+        "endLine": 120,
+        "endChar": 43
+      },
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74623f88_01089c16",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-07T20:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20b35ab6_3966457d",
       "range": {
         "startLine": 120,
         "startChar": 33,

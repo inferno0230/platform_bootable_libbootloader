@@ -683,6 +683,30 @@
       },
       "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a47388_60f84b40",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-07T20:03:44Z",
+      "side": 1,
+      "message": "Sure, we can take a closer look when applying the API to the fastboot usage and see how these can be solved.",
+      "parentUuid": "c936f9cc_bafd0adf",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 20
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
