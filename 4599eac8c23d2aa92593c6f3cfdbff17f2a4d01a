@@ -213,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5cdabc_2c3e5a3f",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-07T18:18:47Z",
+      "side": 1,
+      "message": "Gotcha that makes sense, thanks.",
+      "parentUuid": "614c65ad_0bd0240c",
+      "range": {
+        "startLine": 70,
+        "startChar": 16,
+        "endLine": 70,
+        "endChar": 20
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3763488_5958a0b3",
@@ -297,6 +321,30 @@
       "side": 1,
       "message": "I\u0027m hoping to keep it as it helps making things less error-prone. Later I\u0027ll add block/alignment scratch and the API might use different buffers at different write stage. The explicit buffer allows me to do assert check such as  `check_status(ptr) !\u003d IoStatus::NotFound`, to make sure I\u0027m not trying to pair status with the wrong buffer. For the backend, forcing them to track and match buffer explicitly might also help being less error-prone.",
       "parentUuid": "5af856d0_47a340e2",
+      "range": {
+        "startLine": 116,
+        "startChar": 31,
+        "endLine": 116,
+        "endChar": 45
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5f2a0a_ad6d4b6a",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-07T18:18:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c351b2e1_6cfb8bf5",
       "range": {
         "startLine": 116,
         "startChar": 31,
@@ -448,6 +496,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "957518e7_ee3e73ac",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-07T18:18:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ac05552e_57b2fcb1",
+      "range": {
+        "startLine": 219,
+        "startChar": 7,
+        "endLine": 219,
+        "endChar": 15
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b539ec1d_ac7834e6",
@@ -579,6 +651,30 @@
       "side": 1,
       "message": "Added `Transaction` and a `read_scoped`/`write_scoped` API for this usage. But I might need to keep this version for now because it seems to have the following limitation in the current fastboot use case\n\n```\nstruct Fastboot {\n  dev: \u0026mut BlockDeviceEx,\n}\n\nimpl FastbootImplementation for Fastboot {\n  fn flash(\u0026mut self) {\n    let transaction \u003d self.dev.write();\n    // Execution cannot leave flash() without waiting for transaction to finish,\n    // which makes parallell flashing/downloading impossible.\n  }\n}\n```\n\nIt might be possible to workaround this by taking `dev: \u0026mut BlockDeviceEx,` out of Fastboot and instead storing a `Transaction`. The BlockDeviceEx then has to be passed to `fn flash(\u0026mut self, dev: \u0026mut BlockDeviceEx)`. But that would mean pushing the BlockDeviceEx backend detail up into the `FastbootImplementation` trait interface, which can be awkward.",
       "parentUuid": "495d71ac_3103c1ed",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 20
+      },
+      "revId": "4599eac8c23d2aa92593c6f3cfdbff17f2a4d01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c936f9cc_bafd0adf",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-07T18:18:47Z",
+      "side": 1,
+      "message": "Ack, yeah that makes sense, I was thinking we\u0027d probably have to have a separate function for concurrent download + flash or inject some sort of `get_next_chunk()` callback into `flash()` so that it all happens in the same scope, which should allow us to use the `Transaction` API.\n\nBut does your current usage exit out of `flash()` and return to the main fastboot loop to fetch more data? I guess in that case `Transaction` would need to exist at a much higher level which as you mention might be pretty awkward.\n\nFor now I think keeping both is fine, and when we take a look at the fastboot usage we can look more closely at usage and maybe delete one of them. The main thing I was hoping for with `Transaction` was to de-couple the buffer lifetime from the overall `BlockDeviceEx` structure, so if we continue to need this `write()` implementation then `Transaction` probably isn\u0027t work keeping around too.",
+      "parentUuid": "488dfb48_90daee12",
       "range": {
         "startLine": 404,
         "startChar": 0,
