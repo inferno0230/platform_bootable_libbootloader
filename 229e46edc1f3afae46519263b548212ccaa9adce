@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5603826b_93a4b4d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-06-07T10:52:09Z",
+      "side": 1,
+      "message": "Thanks for the detailed safety comments!",
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066b565f_6084d2ab",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-06-07T10:52:09Z",
+      "side": 1,
+      "message": "Does the caller need to guarantee that `buf` is valid here as well? If so this should also be an unsafe method.",
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c484f1d6_9016b054",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-06-07T10:52:09Z",
+      "side": 1,
+      "message": "retains",
+      "range": {
+        "startLine": 119,
+        "startChar": 91,
+        "endLine": 119,
+        "endChar": 99
+      },
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d23cfb7_c29d3e26",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-06-07T10:52:09Z",
+      "side": 1,
+      "message": "set",
+      "range": {
+        "startLine": 119,
+        "startChar": 26,
+        "endLine": 119,
+        "endChar": 30
+      },
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b35ab6_3966457d",
+        "filename": "gbl/libstorage/src/testlib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-06-07T10:52:09Z",
+      "side": 1,
+      "message": "returning",
+      "range": {
+        "startLine": 120,
+        "startChar": 33,
+        "endLine": 120,
+        "endChar": 43
+      },
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
