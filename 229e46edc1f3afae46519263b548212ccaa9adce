@@ -218,6 +218,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d74926_b56cf333",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-07T20:20:35Z",
+      "side": 1,
+      "message": "Done. I see. Make sense. If we run into that need in the future we can switch to use generic `pub struct BlockDeviceEx\u003cT: NonBlockingBlockIo\u003e` etc.",
+      "parentUuid": "df7c6456_02fe8dea",
+      "range": {
+        "startLine": 665,
+        "startChar": 35,
+        "endLine": 665,
+        "endChar": 57
+      },
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c484f1d6_9016b054",
