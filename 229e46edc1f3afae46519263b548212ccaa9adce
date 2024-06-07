@@ -196,6 +196,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df7c6456_02fe8dea",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-07T20:11:57Z",
+      "side": 1,
+      "message": "Gotcha that makes sense. Do you think this is something real code might need to do (access their actual I/O implementation to use custom functions)? Or are tests the only real use case that might do this?\n\nIf it\u0027s just tests then leaving it as-is works, but if this is an indication that real users might need this kind of thing we might want to consider something like generics so the API can expose the actual type.",
+      "parentUuid": "6eda926a_19e9ea95",
+      "range": {
+        "startLine": 665,
+        "startChar": 35,
+        "endLine": 665,
+        "endChar": 57
+      },
+      "revId": "229e46edc1f3afae46519263b548212ccaa9adce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c484f1d6_9016b054",
         "filename": "gbl/libstorage/src/testlib.rs",
         "patchSetId": 8
