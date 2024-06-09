@@ -84,7 +84,7 @@ rust_library(
 
 rust_test(
     name = "libfdt_test",
-    compile_data = ["@gbl//libfdt/test:test.dtb"],
+    compile_data = ["@gbl//libfdt/test:overlay.dtbo", "@gbl//libfdt/test:test.dtb"],
     crate = ":libfdt",
 )
 
