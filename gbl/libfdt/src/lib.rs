@@ -23,8 +23,8 @@ use core::mem::size_of;
 use core::slice::{from_raw_parts, from_raw_parts_mut};
 
 use libfdt_c_def::{
-    fdt_add_subnode_namelen, fdt_header, fdt_setprop, fdt_setprop_placeholder, fdt_strerror,
-    fdt_subnode_offset_namelen,
+    fdt_add_subnode_namelen, fdt_header, fdt_overlay_apply, fdt_setprop, fdt_setprop_placeholder,
+    fdt_strerror, fdt_subnode_offset_namelen,
 };
 
 use zerocopy::{AsBytes, FromBytes, FromZeroes, Ref};
@@ -282,6 +282,18 @@ impl<T: AsMut<[u8]> + AsRef<[u8]>> Fdt<T> {
         Ok(unsafe { from_raw_parts_mut(out_ptr, len) })
     }
 
+    /// Wrapper/equivalent of fdt_overlay_apply.
+    /// It extend current FDT by applying a given DTBO.
+    pub fn overlay_apply(&mut self, overlay: &mut [u8]) -> Result<()> {
+        fdt_check_header(overlay)?;
+        // SAFETY: API from libfdt_c.
+        map_result(unsafe {
+            fdt_overlay_apply(self.0.as_mut().as_mut_ptr() as *mut _, overlay.as_ptr() as *mut _)
+        })?;
+
+        Ok(())
+    }
+
     /// Find the offset of a node by a given node path. Add if node does not exist.
     fn find_or_add_node(&mut self, path: &str) -> Result<core::ffi::c_int> {
         let mut curr: core::ffi::c_int = 0;
@@ -393,5 +405,43 @@ mod test {
         assert_eq!(fdt.size().unwrap(), fdt_buf_len);
         fdt.shrink_to_fit().unwrap();
         assert_eq!(fdt.size().unwrap(), init.len());
+    }
+
+    #[test]
+    fn test_fdt_overlay_apply() {
+        let init = include_bytes!("../test/test.dtb").to_vec();
+        let mut overlay = include_bytes!("../test/overlay.dtbo").to_vec();
+
+        let mut fdt_buf = vec![0u8; init.len() + overlay.len() + 512];
+        let mut fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
+        fdt.overlay_apply(&mut overlay[..]).unwrap();
+        fdt.shrink_to_fit().unwrap();
+
+        assert_eq!(
+            CStr::from_bytes_with_nul(fdt.get_property("/", &to_cstr("info")).unwrap())
+                .unwrap()
+                .to_str()
+                .unwrap(),
+            "test device overlay"
+        );
+
+        assert_eq!(
+            CStr::from_bytes_with_nul(fdt.get_property("/", &to_cstr("info_overlay")).unwrap())
+                .unwrap()
+                .to_str()
+                .unwrap(),
+            "test device overlay"
+        );
+    }
+
+    #[test]
+    fn test_fdt_overlay_apply_not_enough_space_is_error() {
+        let init = include_bytes!("../test/test.dtb").to_vec();
+        let mut overlay = include_bytes!("../test/overlay.dtbo").to_vec();
+
+        let mut fdt_buf = vec![0u8; init.len()];
+        let mut fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
+
+        assert!(fdt.overlay_apply(&mut overlay[..]).is_err());
     }
 }

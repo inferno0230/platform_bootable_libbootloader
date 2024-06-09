@@ -19,3 +19,4 @@ set -e
 readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 
 dtc -I dts -O dtb -o ${SCRIPT_DIR}/test.dtb ${SCRIPT_DIR}/test.dts
+dtc -I dts -O dtb -o ${SCRIPT_DIR}/overlay.dtbo ${SCRIPT_DIR}/overlay.dts
