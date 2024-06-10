@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65c639c1_874f420a",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-06-10T18:23:39Z",
+      "side": 1,
+      "message": "tl;dr: Change your `new()` on `Fdt` to call `fdt_check_full` intstead, passing the buffer size through, then make this function take a `\u0026mut Fdt` rather than a `\u0026mut [u8]`, and this will all be much easier for you to explain.\n\n\nLong explanation:\n\u003e That\u0027s true, we are relying on the assumption and hoping that libfdt is implemented correctly and does proper bound checking internally against the size information in the FDT header.\n\nIt can\u0027t do this - you\u0027re passing in a slice of bytes - that could contain *anything*, not necessarily a header which doesn\u0027t lie. I could put a header there that says you can have 1000 bytes following, but be exactly the size of a header.\n\n\u003e I guess it does as there is an error code `FDT_ERR_TRUNCATED` for and improper termination and overflow.\nUnfortunately, `FDT_ERR_TRUNCATED` only checks for consistency within the header offsets/sizes, it can\u0027t check that it\u0027s within the slice: https://android.googlesource.com/kernel/common/+/f88eb7c0d002/scripts/dtc/libfdt/fdt.c\n\nI did some more investigation, and it appears the correct function to call before using a buffer with `fdt_check_full` - this function takes a *size* in addition to a pointer, which allows it to validate that everything is in range. After calling `fdt_check_full` on a slice, it should be clean to use the pointer to that buffer in other fdt functions.\n\nSince you may use the same slice multiple times, rather than repeatedly validating it, you can use the `Fdt` type you already have to encapsulate the property \"This is a buffer which has been safety checked\". You can then put that onto the type signature of `apply_overlay` by taking a `FDT` as your overlay argument rather than a buffer.",
+      "parentUuid": "34c726e0_857c5717",
+      "revId": "360a14dfbb6be297f0d8a6182b73e9fd40a2ed97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1aabf35a_1d23735f",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 3
