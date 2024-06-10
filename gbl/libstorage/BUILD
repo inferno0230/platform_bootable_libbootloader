@@ -55,6 +55,7 @@ rust_test(
     compile_data = ["@gbl//libstorage/test:test_data"],
     crate = ":libstorage",
     deps = [
+        ":libstorage",
         ":libstorage_testlib",
     ],
 )
