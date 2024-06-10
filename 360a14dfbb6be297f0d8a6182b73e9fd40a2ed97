@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dbbb6b7_34015402",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-10T17:40:33Z",
+      "side": 1,
+      "message": "Will it be better if `fdt_check_header` is written as follows:\n```\nfn fdt_check_header(fdt: \u0026[u8]) -\u003e Result\u003c()\u003e {\n    let hdr \u003d FdtHeader::from_bytes_ref(fdt)?;\n    // SAFETY:\n    // `FdtHeader::from_bytes_ref(fdt)?` ensures that `fdt` is large enough to\n    // fit an FDT header for `libfdt_c_def::fdt_check_header` to check\n    map_result(unsafe { libfdt_c_def::fdt_check_header(fdt.as_ptr() as *const _) })?;\n    match hdr.totalsize() \u003c\u003d fdt.len() {\n        true \u003d\u003e Ok(()),\n        _ \u003d\u003e Err(FdtError::InvalidInput),\n    }\n}\n```\n\nFor the call to `fdt_overlay_apply` we justify as follows.\n```\n// SAFETY:\n// * `fdt_check_header` ensures that `overlay` contains a valid FDT header and is large enough to hold an FDT of the size specified in the header.\n// * `Self` is created from `Self::new()` which calls `fdt_check_header`. It ensures `Self` has a valid FDT header and is large enough for the current FDT.\n```",
+      "parentUuid": "45faa9d0_1165ac05",
+      "revId": "360a14dfbb6be297f0d8a6182b73e9fd40a2ed97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1aabf35a_1d23735f",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 3
