@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d40ec6d_92298e7c",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-10T15:40:32Z",
+      "side": 1,
+      "message": "optional: may also be worth documenting that this will modify `overlay` - the fact that it\u0027s a `mut` arg sort of implies this, but since it may be surprising to callers it might help to be explicit.",
+      "revId": "360a14dfbb6be297f0d8a6182b73e9fd40a2ed97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
