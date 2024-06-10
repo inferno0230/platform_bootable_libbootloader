@@ -16,6 +16,40 @@
       "message": "optional: may also be worth documenting that this will modify `overlay` - the fact that it\u0027s a `mut` arg sort of implies this, but since it may be surprising to callers it might help to be explicit.",
       "revId": "360a14dfbb6be297f0d8a6182b73e9fd40a2ed97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45faa9d0_1165ac05",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-06-10T16:08:14Z",
+      "side": 1,
+      "message": "I don\u0027t see you using the size of the `overlay` slice anywhere here, so it\u0027s hard to believe that passing a pointer from it into a C function can possibly be safe - `\u0026mut []` is a legal argument to this function, but any attempt to use that pointer by C would be illegal, it would be dangling.\n\nIt *could* be possible if you did a size check in `fdt_check_header` (since it has the slice info still), but I checked, and you don\u0027t - it looks like `fdt_check_header` is invalid too for the same reason - you don\u0027t validate that the slice is at least as long as what `fdt_check_header` will read.",
+      "revId": "360a14dfbb6be297f0d8a6182b73e9fd40a2ed97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aabf35a_1d23735f",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-06-10T16:08:14Z",
+      "side": 1,
+      "message": "This is not a valid safety comment. What does `fdt_overlay_apply` require of its arguments? Why do you satisfy it?.",
+      "revId": "360a14dfbb6be297f0d8a6182b73e9fd40a2ed97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
