@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::{aligned_subslice, read, write_bytes_mut, BlockIo, Result, StorageError};
+use crate::{aligned_subslice, BlockDeviceEx, Result, StorageError};
 use core::default::Default;
 use core::mem::{align_of, size_of};
 use core::num::NonZeroU64;
@@ -225,6 +225,12 @@ impl<'a> Gpt<'a> {
             [..self.info.num_valid_entries()?.try_into()?])
     }
 
+    /// Returns the block size.
+    pub(crate) fn block_size(&self) -> Result<u64> {
+        self.check_valid()?;
+        Ok(self.info.block_size)
+    }
+
     /// Search for a partition entry.
     ///
     /// If partition doesn't exist, the method returns `Ok(None)`.
@@ -250,8 +256,7 @@ impl<'a> Gpt<'a> {
     /// Helper function for loading and validating GPT header and entries.
     fn validate_gpt(
         &mut self,
-        blk_dev: &mut (impl BlockIo + ?Sized),
-        scratch: &mut [u8],
+        blk_dev: &mut BlockDeviceEx,
         header_type: HeaderType,
     ) -> Result<bool> {
         let (header_start, header_bytes, entries) = match header_type {
@@ -264,7 +269,7 @@ impl<'a> Gpt<'a> {
                 &mut self.secondary_entries,
             ),
         };
-        read(blk_dev, header_start.try_into()?, header_bytes, scratch)?;
+        blk_dev.read_blocking(header_start.try_into()?, header_bytes)?;
         let header =
             Ref::<_, GptHeader>::new_from_prefix(header_bytes.as_bytes()).unwrap().0.into_ref();
 
@@ -292,17 +297,13 @@ impl<'a> Gpt<'a> {
 
         // Load the entries
         let out = &mut entries[..entries_size.try_into()?];
-        read(blk_dev, entries_offset.try_into()?, out, scratch)?;
+        blk_dev.read_blocking(entries_offset.try_into()?, out)?;
         // Validate entries crc32.
         Ok(header.entries_crc == crc32(out))
     }
 
     /// Load and sync GPT from a block device.
-    fn load_and_sync(
-        &mut self,
-        blk_dev: &mut (impl BlockIo + ?Sized),
-        scratch: &mut [u8],
-    ) -> Result<()> {
+    fn load_and_sync(&mut self, blk_dev: &mut BlockDeviceEx) -> Result<()> {
         self.info.num_valid_entries = None;
 
         let block_size = blk_dev.block_size();
@@ -316,8 +317,8 @@ impl<'a> Gpt<'a> {
         // Entries position for restoring.
         let primary_entries_blk = 2;
         let primary_entries_pos = SafeNum::from(primary_entries_blk) * block_size;
-        let primary_valid = self.validate_gpt(blk_dev, scratch, HeaderType::Primary)?;
-        let secondary_valid = self.validate_gpt(blk_dev, scratch, HeaderType::Secondary)?;
+        let primary_valid = self.validate_gpt(blk_dev, HeaderType::Primary)?;
+        let secondary_valid = self.validate_gpt(blk_dev, HeaderType::Secondary)?;
 
         let primary_header = GptHeader::from_bytes(self.primary_header);
         let secondary_header = GptHeader::from_bytes(self.secondary_header);
@@ -333,13 +334,8 @@ impl<'a> Gpt<'a> {
             primary_header.entries = primary_entries_blk;
             primary_header.update_crc();
 
-            write_bytes_mut(blk_dev, primary_header_pos, primary_header.as_bytes_mut(), scratch)?;
-            write_bytes_mut(
-                blk_dev,
-                primary_entries_pos.try_into()?,
-                self.primary_entries,
-                scratch,
-            )?
+            blk_dev.write_blocking(primary_header_pos, primary_header.as_bytes_mut())?;
+            blk_dev.write_blocking(primary_entries_pos.try_into()?, self.primary_entries)?;
         } else if !secondary_valid {
             // Restore to secondary
             let secondary_entries_pos = secondary_header_pos
@@ -353,18 +349,11 @@ impl<'a> Gpt<'a> {
             secondary_header.entries = secondary_entries_blk.try_into()?;
             secondary_header.update_crc();
 
-            write_bytes_mut(
-                blk_dev,
+            blk_dev.write_blocking(
                 secondary_header_pos.try_into()?,
                 secondary_header.as_bytes_mut(),
-                scratch,
             )?;
-            write_bytes_mut(
-                blk_dev,
-                secondary_entries_pos.try_into()?,
-                self.secondary_entries,
-                scratch,
-            )?;
+            blk_dev.write_blocking(secondary_entries_pos.try_into()?, self.secondary_entries)?;
         }
 
         // Calculate actual number of GPT entries by finding the first invalid entry.
@@ -380,13 +369,13 @@ impl<'a> Gpt<'a> {
     }
 }
 
-/// Wrapper of gpt.load_and_sync(). Library internal helper for AsBlockDevice::sync_gpt().
+/// Sync and load GPT into the given cache buffer.
 pub(crate) fn gpt_sync(
-    blk_dev: &mut (impl BlockIo + ?Sized),
-    gpt: &mut Gpt,
-    scratch: &mut [u8],
+    blk_dev: &mut BlockDeviceEx,
+    gpt_cache: &mut [u8],
+    max_gpt_entries: u64,
 ) -> Result<()> {
-    gpt.load_and_sync(blk_dev, scratch)
+    Gpt::new_from_buffer(max_gpt_entries, gpt_cache)?.load_and_sync(blk_dev)
 }
 
 /// Checks if a read/write range into a GPT partition overflows and returns the range's absolute

@@ -19,7 +19,7 @@ pub use gbl_storage::{
     IoStatus, NonBlockingBlockIo, GPT_MAGIC, GPT_NAME_LEN_U16,
 };
 use safemath::SafeNum;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, VecDeque};
 use zerocopy::AsBytes;
 
 // Declares a per-thread global instance of timestamp. The timestamp is used to control the
@@ -83,11 +83,21 @@ pub struct TestBlockIo {
     pub num_reads: usize,
     /// Pending non-blocking IO
     io: Option<NonBlockingIoState>,
+    /// Injected IO errors
+    pub io_errors: VecDeque<BlockIoError>,
 }
 
 impl TestBlockIo {
     pub fn new(block_size: u64, alignment: u64, data: Vec<u8>) -> Self {
-        Self { block_size, alignment, storage: data, num_writes: 0, num_reads: 0, io: None }
+        Self {
+            block_size,
+            alignment,
+            storage: data,
+            num_writes: 0,
+            num_reads: 0,
+            io: None,
+            io_errors: [].into(),
+        }
     }
 
     fn check_alignment(&mut self, buffer: &[u8]) -> bool {
@@ -134,6 +144,11 @@ unsafe impl NonBlockingBlockIo for TestBlockIo {
         blk_offset: u64,
         buffer: *mut [u8],
     ) -> core::result::Result<(), BlockIoError> {
+        match self.io_errors.pop_front() {
+            Some(e) => return Err(e),
+            _ => {}
+        }
+
         match self.io {
             Some(_) => Err(BlockIoError::MediaBusy),
             _ => {
@@ -154,6 +169,11 @@ unsafe impl NonBlockingBlockIo for TestBlockIo {
         blk_offset: u64,
         buffer: *mut [u8],
     ) -> core::result::Result<(), BlockIoError> {
+        match self.io_errors.pop_front() {
+            Some(e) => return Err(e),
+            _ => {}
+        }
+
         match self.io {
             Some(_) => Err(BlockIoError::MediaBusy),
             _ => {
@@ -216,7 +236,12 @@ pub struct TestBlockDevice {
 
 impl TestBlockDevice {
     pub fn as_block_device_ex(&mut self) -> BlockDeviceEx {
-        BlockDeviceEx::new((&mut self.io as &mut dyn NonBlockingBlockIo).into())
+        BlockDeviceEx::new(
+            (&mut self.io as &mut dyn NonBlockingBlockIo).into(),
+            &mut self.scratch[..],
+            self.max_gpt_entries,
+        )
+        .unwrap()
     }
 }
 
