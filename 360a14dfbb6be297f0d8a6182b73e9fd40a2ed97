@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34c726e0_857c5717",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-10T17:55:50Z",
+      "side": 1,
+      "message": "That\u0027s true, we are relying on the assumption and hoping that libfdt is implemented correctly and does proper bound checking internally against the size information in the FDT header. I guess it does as there is an error code `FDT_ERR_TRUNCATED` for and improper termination and overflow. Should we call this out in the document as well?",
+      "parentUuid": "fc5eb9e8_56db31f8",
+      "revId": "360a14dfbb6be297f0d8a6182b73e9fd40a2ed97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1aabf35a_1d23735f",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 3
