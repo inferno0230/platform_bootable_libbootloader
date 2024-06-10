@@ -100,11 +100,8 @@
 
 #![cfg_attr(not(test), no_std)]
 
-use core::cmp::min;
-
 // Selective export of submodule types.
 mod gpt;
-use gpt::check_gpt_rw_params;
 use gpt::Gpt;
 pub use gpt::{GptEntry, GptHeader, GPT_MAGIC, GPT_NAME_LEN_U16};
 
@@ -114,7 +111,7 @@ mod multi_blocks;
 pub use multi_blocks::AsMultiBlockDevices;
 
 mod non_blocking;
-pub use non_blocking::{BlockDeviceEx, IoStatus, NonBlockingBlockIo, Transaction};
+pub use non_blocking::{BlockDeviceEx, BlockDeviceIo, IoStatus, NonBlockingBlockIo};
 
 /// The type of Result used in this library.
 pub type Result<T> = core::result::Result<T, StorageError>;
@@ -254,12 +251,16 @@ pub trait BlockIo {
 pub struct Partition {
     entry: GptEntry,
     block_size: u64,
+    name_buffer: Result<([u8; GPT_NAME_LEN_U16 * 2], usize)>,
 }
 
 impl Partition {
     /// Creates a new instance.
     fn new(entry: GptEntry, block_size: u64) -> Self {
-        Self { entry, block_size }
+        let mut buffer = [0u8; GPT_NAME_LEN_U16 * 2];
+        let len = entry.name_to_str(&mut buffer[..]).map(|v| v.len());
+        let name_buffer = len.map(|v| (buffer, v));
+        Self { entry, block_size, name_buffer }
     }
 
     /// Returns the partition size in bytes.
@@ -278,12 +279,42 @@ impl Partition {
     pub fn gpt_entry(&self) -> &GptEntry {
         &self.entry
     }
+
+    /// Returns the decoded name of the partition.
+    pub fn name(&self) -> Result<&str> {
+        match self.name_buffer.as_ref() {
+            Err(e) => Err(*e),
+            Ok((v, sz)) => Ok(core::str::from_utf8(&v[..*sz]).unwrap()),
+        }
+    }
+}
+
+/// `WithGptBuffer` defines an interface to access a GPT cache buffer.
+///
+/// This is to achieve code share between `AsBlockDevice` and `BlockDeviceEx`. `AsBlockDevice`
+/// allows emphemeral construction of GPT cache buffer, while `BlockDeviceEx` internally holds a
+/// reference to the GPT cache buffer.
+trait WithGptBuffer {
+    /// Accesses the GPT cache buffer. Implementation must call `f` with the buffer.
+    fn with(&mut self, f: &mut dyn FnMut(&mut [u8])) -> Result<()>;
+}
+
+impl<T: AsBlockDevice> WithGptBuffer for T {
+    fn with(&mut self, f: &mut dyn FnMut(&mut [u8])) -> Result<()> {
+        with_partitioned_scratch(self, |_, _, gpt_buffer, _| f(gpt_buffer))
+    }
+}
+
+impl WithGptBuffer for BlockDeviceEx<'_, '_, '_> {
+    fn with(&mut self, f: &mut dyn FnMut(&mut [u8])) -> Result<()> {
+        Ok(f(self.gpt_cache))
+    }
 }
 
 /// `PartitionIterator` is returned by `AsBlockDevice::partition_iter()` and can be used to iterate
 /// all GPT partition entries.
 pub struct PartitionIterator<'a> {
-    dev: &'a mut dyn AsBlockDevice,
+    gpt_buffer: &'a mut dyn WithGptBuffer,
     idx: usize,
 }
 
@@ -291,24 +322,22 @@ impl Iterator for PartitionIterator<'_> {
     type Item = Partition;
 
     fn next(&mut self) -> Option<Self::Item> {
-        let res = with_partitioned_scratch(
-            self.dev,
-            |io, _, gpt_buffer, _| -> Result<Option<Partition>> {
-                Ok(Gpt::from_existing(gpt_buffer)?
-                    .entries()?
-                    .get(self.idx)
-                    .map(|v| Partition::new(*v, io.block_size())))
-            },
-        )
-        .ok()?
-        .ok()??;
+        let mut res = None;
+        self.gpt_buffer
+            .with(&mut |gpt_buffer| {
+                res = (|| {
+                    let gpt = Gpt::from_existing(gpt_buffer).ok()?;
+                    let blk_size = gpt.block_size().ok()?;
+                    gpt.entries().ok()?.get(self.idx).map(|v| Partition::new(*v, blk_size))
+                })()
+            })
+            .ok()?;
         self.idx += 1;
-        Some(res)
+        res
     }
 }
 
-/// `AsBlockDevice` provides APIs for reading raw block content and GPT partitions with
-/// arbirary offset, size and input/output buffer.
+/// `AsBlockDevice` provides APIs for blocking read/write of raw block content and GPT partitions.
 pub trait AsBlockDevice {
     /// Runs the provided closure `f` with the following parameters:
     ///
@@ -367,7 +396,9 @@ pub trait AsBlockDevice {
     ///
     /// * Returns success when exactly `out.len()` number of bytes are read.
     fn read(&mut self, offset: u64, out: &mut [u8]) -> Result<()> {
-        with_partitioned_scratch(self, |io, alignment, _, _| read(io, offset, out, alignment))?
+        with(self, |io, scratch, max_entries| {
+            BlockDeviceEx::new(io.into(), scratch, max_entries)?.read_blocking(offset, out)
+        })?
     }
 
     /// Write data to the device.
@@ -384,8 +415,8 @@ pub trait AsBlockDevice {
     ///
     /// * Returns success when exactly `data.len()` number of bytes are written.
     fn write(&mut self, offset: u64, data: &mut [u8]) -> Result<()> {
-        with_partitioned_scratch(self, |io, alignment_scratch, _, _| {
-            write_bytes_mut(io, offset, data, alignment_scratch)
+        with(self, |io, scratch, max_entries| {
+            BlockDeviceEx::new(io.into(), scratch, max_entries)?.write_blocking(offset, data)
         })?
     }
 
@@ -397,12 +428,8 @@ pub trait AsBlockDevice {
     ///
     /// Returns success if GPT is loaded/restored successfully.
     fn sync_gpt(&mut self) -> Result<()> {
-        with_partitioned_scratch(self, |io, alignment_scratch, gpt_buffer, max_entries| {
-            gpt::gpt_sync(
-                io,
-                &mut Gpt::new_from_buffer(max_entries, gpt_buffer)?,
-                alignment_scratch,
-            )
+        with(self, |io, scratch, max_entries| {
+            BlockDeviceEx::new(io.into(), scratch, max_entries)?.sync_gpt()
         })?
     }
 
@@ -411,7 +438,7 @@ pub trait AsBlockDevice {
     where
         Self: Sized,
     {
-        PartitionIterator { dev: self, idx: 0 }
+        PartitionIterator { gpt_buffer: self, idx: 0 }
     }
 
     /// Returns the `Partition` for a partition.
@@ -420,11 +447,8 @@ pub trait AsBlockDevice {
     ///
     /// * `part`: Name of the partition.
     fn find_partition(&mut self, part: &str) -> Result<Partition> {
-        with_partitioned_scratch(self, |io, _, gpt_buffer, _| {
-            Ok(Partition::new(
-                *Gpt::from_existing(gpt_buffer)?.find_partition(part)?,
-                io.block_size(),
-            ))
+        with(self, |io, scratch, max_entries| {
+            BlockDeviceEx::new(io.into(), scratch, max_entries)?.find_partition(part)
         })?
     }
 
@@ -442,10 +466,10 @@ pub trait AsBlockDevice {
     ///
     /// Returns success when exactly `out.len()` of bytes are read successfully.
     fn read_gpt_partition(&mut self, part_name: &str, offset: u64, out: &mut [u8]) -> Result<()> {
-        let offset = with_partitioned_scratch(self, |_, _, gpt_buffer, _| {
-            check_gpt_rw_params(gpt_buffer, part_name, offset, out.len())
-        })??;
-        self.read(offset, out)
+        with(self, |io, scratch, max_entries| {
+            BlockDeviceEx::new(io.into(), scratch, max_entries)?
+                .read_partition_blocking(part_name, offset, out)
+        })?
     }
 
     /// Write a GPT partition on a block device.
@@ -465,10 +489,10 @@ pub trait AsBlockDevice {
     ///
     /// Returns success when exactly `data.len()` of bytes are written successfully.
     fn write_gpt_partition(&mut self, part_name: &str, offset: u64, data: &mut [u8]) -> Result<()> {
-        let offset = with_partitioned_scratch(self, |_, _, gpt_buffer, _| {
-            check_gpt_rw_params(gpt_buffer, part_name, offset, data.len())
-        })??;
-        self.write(offset, data)
+        with(self, |io, scratch, max_entries| {
+            BlockDeviceEx::new(io.into(), scratch, max_entries)?
+                .write_partition_blocking(part_name, offset, data)
+        })?
     }
 }
 
@@ -532,6 +556,18 @@ where
     res
 }
 
+/// A helper that wraps `AsBlockDevice::with` and returns user defined type.
+pub(crate) fn with<F, R>(dev: &mut (impl AsBlockDevice + ?Sized), mut f: F) -> Result<R>
+where
+    F: FnMut(&mut dyn BlockIo, &mut [u8], u64) -> R,
+{
+    let mut res: Result<R> = Err(StorageError::BlockIoNotProvided);
+    dev.with(&mut |io, scratch, max_entries| {
+        res = (|| Ok(f(io, scratch, max_entries)))();
+    });
+    res
+}
+
 /// Check if `value` is aligned to (multiples of) `alignment`
 /// It can fail if the remainider calculation fails overflow check.
 pub fn is_aligned(value: SafeNum, alignment: SafeNum) -> Result<bool> {
@@ -542,120 +578,6 @@ pub fn is_aligned(value: SafeNum, alignment: SafeNum) -> Result<bool> {
 /// It can fail if the remainider calculation fails overflow check.
 pub fn is_buffer_aligned(buffer: &[u8], alignment: u64) -> Result<bool> {
     is_aligned((buffer.as_ptr() as usize).into(), alignment.into())
-}
-
-/// Check read/write range and calculate offset in number of blocks.
-fn check_range(
-    blk_io: &mut (impl BlockIo + ?Sized),
-    offset: u64,
-    buffer: &[u8],
-) -> Result<SafeNum> {
-    let offset: SafeNum = offset.into();
-    let block_size: SafeNum = blk_io.block_size().into();
-    debug_assert!(is_aligned(offset, block_size)?);
-    debug_assert!(is_aligned(buffer.len().into(), block_size)?);
-    debug_assert!(is_buffer_aligned(buffer, blk_io.alignment().into())?);
-    let blk_offset = offset / block_size;
-    let blk_count = SafeNum::from(buffer.len()) / block_size;
-    match u64::try_from(blk_offset + blk_count)? <= blk_io.num_blocks() {
-        true => Ok(blk_offset),
-        false => Err(StorageError::OutOfRange),
-    }
-}
-
-/// Read with block-aligned offset, length and aligned buffer
-fn read_aligned_all(
-    blk_io: &mut (impl BlockIo + ?Sized),
-    offset: u64,
-    out: &mut [u8],
-) -> Result<()> {
-    let blk_offset = check_range(blk_io, offset, out).map(u64::try_from)??;
-    Ok(blk_io.read_blocks(blk_offset, out)?)
-}
-
-/// Read with block-aligned offset and aligned buffer. Size don't need to be block aligned.
-///   |~~~~~~~~~read~~~~~~~~~|
-///   |---------|---------|---------|
-fn read_aligned_offset_and_buffer(
-    blk_io: &mut (impl BlockIo + ?Sized),
-    offset: u64,
-    out: &mut [u8],
-    scratch: &mut [u8],
-) -> Result<()> {
-    let block_size = SafeNum::from(blk_io.block_size());
-    debug_assert!(is_aligned(offset.into(), block_size)?);
-    debug_assert!(is_buffer_aligned(out, blk_io.alignment())?);
-
-    let aligned_read: usize = SafeNum::from(out.len()).round_down(block_size).try_into()?;
-
-    if aligned_read > 0 {
-        read_aligned_all(blk_io, offset, &mut out[..aligned_read])?;
-    }
-    let unaligned = &mut out[aligned_read..];
-    if unaligned.is_empty() {
-        return Ok(());
-    }
-    // Read unalinged part.
-    let block_scratch = &mut scratch[..block_size.try_into()?];
-    let aligned_offset = SafeNum::from(offset) + aligned_read;
-    read_aligned_all(blk_io, aligned_offset.try_into()?, block_scratch)?;
-    unaligned.clone_from_slice(&block_scratch[..unaligned.len()]);
-    Ok(())
-}
-
-/// Read with aligned buffer. Offset and size don't need to be block aligned.
-/// Case 1:
-///            |~~~~~~read~~~~~~~|
-///        |------------|------------|
-/// Case 2:
-///          |~~~read~~~|
-///        |---------------|--------------|
-fn read_aligned_buffer(
-    blk_io: &mut (impl BlockIo + ?Sized),
-    offset: u64,
-    out: &mut [u8],
-    scratch: &mut [u8],
-) -> Result<()> {
-    debug_assert!(is_buffer_aligned(out, blk_io.alignment())?);
-
-    if is_aligned(offset.into(), blk_io.block_size().into())? {
-        return read_aligned_offset_and_buffer(blk_io, offset, out, scratch);
-    }
-    let offset = SafeNum::from(offset);
-    let aligned_start: u64 =
-        min(offset.round_up(blk_io.block_size()).try_into()?, (offset + out.len()).try_into()?);
-
-    let aligned_relative_offset: usize = (SafeNum::from(aligned_start) - offset).try_into()?;
-    if aligned_relative_offset < out.len() {
-        if is_buffer_aligned(&out[aligned_relative_offset..], blk_io.alignment())? {
-            // If new output address is aligned, read directly.
-            read_aligned_offset_and_buffer(
-                blk_io,
-                aligned_start,
-                &mut out[aligned_relative_offset..],
-                scratch,
-            )?;
-        } else {
-            // Otherwise read into `out` (assumed aligned) and memmove to the correct
-            // position
-            let read_len: usize =
-                (SafeNum::from(out.len()) - aligned_relative_offset).try_into()?;
-            read_aligned_offset_and_buffer(blk_io, aligned_start, &mut out[..read_len], scratch)?;
-            out.copy_within(..read_len, aligned_relative_offset);
-        }
-    }
-
-    // Now read the unaligned part
-    let block_scratch = &mut scratch[..SafeNum::from(blk_io.block_size()).try_into()?];
-    let round_down_offset = offset.round_down(blk_io.block_size());
-    read_aligned_all(blk_io, round_down_offset.try_into()?, block_scratch)?;
-    let offset_relative = offset - round_down_offset;
-    let unaligned = &mut out[..aligned_relative_offset];
-    unaligned.clone_from_slice(
-        &block_scratch
-            [offset_relative.try_into()?..(offset_relative + unaligned.len()).try_into()?],
-    );
-    Ok(())
 }
 
 /// Calculates the necessary scratch buffer size for handling block and buffer misalignment.
@@ -689,205 +611,6 @@ fn split_scratch<'a>(
         v => v.into(),
     };
     Ok((buffer_alignment, &mut block_alignment[..block_alignment_scratch_size.try_into()?]))
-}
-
-/// Read with no alignment requirement.
-fn read(
-    blk_io: &mut (impl BlockIo + ?Sized),
-    offset: u64,
-    out: &mut [u8],
-    scratch: &mut [u8],
-) -> Result<()> {
-    let (buffer_alignment_scratch, block_alignment_scratch) = split_scratch(blk_io, scratch)?;
-
-    if is_buffer_aligned(out, blk_io.alignment())? {
-        return read_aligned_buffer(blk_io, offset, out, block_alignment_scratch);
-    }
-
-    // Buffer misalignment:
-    // Case 1:
-    //     |~~~~~~~~~~~~buffer~~~~~~~~~~~~|
-    //   |----------------------|---------------------|
-    //      blk_io.alignment()
-    //
-    // Case 2:
-    //    |~~~~~~buffer~~~~~|
-    //  |----------------------|---------------------|
-    //     blk_io.alignment()
-
-    let out_addr_value = SafeNum::from(out.as_ptr() as usize);
-    let unaligned_read: usize =
-        min((out_addr_value.round_up(blk_io.alignment()) - out_addr_value).try_into()?, out.len());
-
-    // Read unaligned part
-    let unaligned_out = &mut buffer_alignment_scratch[..unaligned_read];
-    read_aligned_buffer(blk_io, offset, unaligned_out, block_alignment_scratch)?;
-    out[..unaligned_read].clone_from_slice(unaligned_out);
-
-    if unaligned_read == out.len() {
-        return Ok(());
-    }
-    // Read aligned part
-    read_aligned_buffer(
-        blk_io,
-        (SafeNum::from(offset) + unaligned_read).try_into()?,
-        &mut out[unaligned_read..],
-        block_alignment_scratch,
-    )
-}
-
-fn write_aligned_all(
-    blk_io: &mut (impl BlockIo + ?Sized),
-    offset: u64,
-    data: &mut [u8],
-) -> Result<()> {
-    let blk_offset = check_range(blk_io, offset, data)?;
-    Ok(blk_io.write_blocks(blk_offset.try_into()?, data)?)
-}
-
-/// Write with block-aligned offset and aligned buffer. `data.len()` can be unaligned.
-///   |~~~~~~~~~size~~~~~~~~~|
-///   |---------|---------|---------|
-fn write_aligned_offset_and_buffer(
-    blk_io: &mut (impl BlockIo + ?Sized),
-    offset: u64,
-    data: &mut [u8],
-    scratch: &mut [u8],
-) -> Result<()> {
-    debug_assert!(is_aligned(offset.into(), blk_io.block_size().into())?);
-    debug_assert!(is_buffer_aligned(data, blk_io.alignment())?);
-
-    let aligned_write: usize =
-        SafeNum::from(data.len()).round_down(blk_io.block_size()).try_into()?;
-    if aligned_write > 0 {
-        write_aligned_all(blk_io, offset, &mut data[..aligned_write])?;
-    }
-    let unaligned = &data[aligned_write..];
-    if unaligned.len() == 0 {
-        return Ok(());
-    }
-
-    // Perform read-modify-write for the unaligned part
-    let unaligned_start: u64 = (SafeNum::from(offset) + aligned_write).try_into()?;
-    let block_scratch = &mut scratch[..SafeNum::from(blk_io.block_size()).try_into()?];
-    read_aligned_all(blk_io, unaligned_start, block_scratch)?;
-    block_scratch[..unaligned.len()].clone_from_slice(unaligned);
-    write_aligned_all(blk_io, unaligned_start, block_scratch)
-}
-
-/// Swap the position of sub segment [0..pos] and [pos..]
-fn swap_slice(slice: &mut [u8], pos: usize) {
-    let (left, right) = slice.split_at_mut(pos);
-    left.reverse();
-    right.reverse();
-    slice.reverse();
-}
-
-/// Write with aligned buffer. Offset and size don't need to be block aligned.
-/// Case 1:
-///            |~~~~~~write~~~~~~~|
-///        |------------|------------|
-/// Case 2:
-///          |~~~write~~~|
-///        |---------------|--------------|
-fn write_aligned_buffer(
-    blk_io: &mut (impl BlockIo + ?Sized),
-    offset: u64,
-    data: &mut [u8],
-    scratch: &mut [u8],
-) -> Result<()> {
-    debug_assert!(is_buffer_aligned(data, blk_io.alignment())?);
-
-    let offset = SafeNum::from(offset);
-    if is_aligned(offset, blk_io.block_size().into())? {
-        return write_aligned_offset_and_buffer(blk_io, offset.try_into()?, data, scratch);
-    }
-
-    let aligned_start: u64 =
-        min(offset.round_up(blk_io.block_size()).try_into()?, (offset + data.len()).try_into()?);
-    let aligned_relative_offset: usize = (SafeNum::from(aligned_start) - offset).try_into()?;
-    if aligned_relative_offset < data.len() {
-        if is_buffer_aligned(&data[aligned_relative_offset..], blk_io.alignment())? {
-            // If new address is aligned, write directly.
-            write_aligned_offset_and_buffer(
-                blk_io,
-                aligned_start,
-                &mut data[aligned_relative_offset..],
-                scratch,
-            )?;
-        } else {
-            let write_len: usize =
-                (SafeNum::from(data.len()) - aligned_relative_offset).try_into()?;
-            // Swap the offset-aligned part to the beginning of the buffer (assumed aligned)
-            swap_slice(data, aligned_relative_offset);
-            let res = write_aligned_offset_and_buffer(
-                blk_io,
-                aligned_start,
-                &mut data[..write_len],
-                scratch,
-            );
-            // Swap the two parts back before checking the result.
-            swap_slice(data, write_len);
-            res?;
-        }
-    }
-
-    // perform read-modify-write for the unaligned part.
-    let block_scratch = &mut scratch[..SafeNum::from(blk_io.block_size()).try_into()?];
-    let round_down_offset: u64 = offset.round_down(blk_io.block_size()).try_into()?;
-    read_aligned_all(blk_io, round_down_offset, block_scratch)?;
-    let offset_relative = offset - round_down_offset;
-    block_scratch
-        [offset_relative.try_into()?..(offset_relative + aligned_relative_offset).try_into()?]
-        .clone_from_slice(&data[..aligned_relative_offset]);
-    write_aligned_all(blk_io, round_down_offset, block_scratch)
-}
-
-/// Same as write_bytes(). Expcet that the API takes a mutable input bytes slice instead.
-/// It does internal optimization that temporarily modifies `data` layout to minimize number of
-/// calls to `blk_io.read_blocks()`/`blk_io.write_blocks()` (down to O(1)).
-fn write_bytes_mut(
-    blk_io: &mut (impl BlockIo + ?Sized),
-    offset: u64,
-    data: &mut [u8],
-    scratch: &mut [u8],
-) -> Result<()> {
-    let (buffer_alignment_scratch, block_alignment_scratch) = split_scratch(blk_io, scratch)?;
-    if is_buffer_aligned(data, blk_io.alignment())? {
-        return write_aligned_buffer(blk_io, offset, data, block_alignment_scratch);
-    }
-
-    // Buffer misalignment:
-    // Case 1:
-    //     |~~~~~~~~~~~~buffer~~~~~~~~~~~~|
-    //   |----------------------|---------------------|
-    //      blk_io.alignment()
-    //
-    // Case 2:
-    //    |~~~~~~buffer~~~~~|
-    //  |----------------------|---------------------|
-    //     blk_io.alignment()
-
-    // Write unaligned part
-    let data_addr_value = SafeNum::from(data.as_ptr() as usize);
-    let unaligned_write: usize = min(
-        (data_addr_value.round_up(blk_io.alignment()) - data_addr_value).try_into()?,
-        data.len(),
-    );
-    let mut unaligned_data = &mut buffer_alignment_scratch[..unaligned_write];
-    unaligned_data.clone_from_slice(&data[..unaligned_write]);
-    write_aligned_buffer(blk_io, offset, &mut unaligned_data, block_alignment_scratch)?;
-    if unaligned_write == data.len() {
-        return Ok(());
-    }
-
-    // Write aligned part
-    write_aligned_buffer(
-        blk_io,
-        (SafeNum::from(offset) + unaligned_write).try_into()?,
-        &mut data[unaligned_write..],
-        block_alignment_scratch,
-    )
 }
 
 #[cfg(test)]
@@ -979,7 +702,6 @@ mod test {
             "Failed. Test case {:?}",
             case,
         );
-
         assert!(blk.io.num_reads <= READ_WRITE_BLOCKS_UPPER_BOUND);
     }
 
@@ -1087,6 +809,13 @@ mod test {
     read_write_test! {
         aligned_offset_intra_block, 0, BLOCK_SIZE - 1, 0, ALIGNMENT, BLOCK_SIZE, STORAGE
     }
+    // offset
+    //   |~~size~~|
+    //   |---------|---------|---------|
+    // size < alignment
+    read_write_test! {
+        aligned_offset_intra_block_less_than_alignment, 0, ALIGNMENT - 1, 0, ALIGNMENT, BLOCK_SIZE, STORAGE
+    }
     //     offset
     //       |~~~~~~~~~~~size~~~~~~~~~~|
     //   |---------|---------|---------|
@@ -1140,6 +869,15 @@ mod test {
         aligned_offset_intra_block_extra_offset,
         BLOCK_SIZE,
         BLOCK_SIZE - 1,
+        0,
+        ALIGNMENT,
+        BLOCK_SIZE,
+        STORAGE + BLOCK_SIZE
+    }
+    read_write_test! {
+        aligned_offset_intra_block_less_than_alignment_extra_offset,
+        BLOCK_SIZE,
+        ALIGNMENT - 1,
         0,
         ALIGNMENT,
         BLOCK_SIZE,
@@ -1205,6 +943,15 @@ mod test {
         aligned_offset_intra_block_unaligned_buffer,
         0,
         BLOCK_SIZE - 1,
+        1,
+        ALIGNMENT,
+        BLOCK_SIZE,
+        STORAGE
+    }
+    read_write_test! {
+        aligned_offset_intra_block_less_than_alignment_unaligned_buffer,
+        0,
+        ALIGNMENT - 1,
         1,
         ALIGNMENT,
         BLOCK_SIZE,

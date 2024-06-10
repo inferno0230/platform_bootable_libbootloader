@@ -13,9 +13,17 @@
 // limitations under the License.
 
 use crate::{
-    is_aligned, is_buffer_aligned, BlockInfo, BlockIo, BlockIoError, Result, StorageError,
+    alignment_scratch_size,
+    gpt::{check_gpt_rw_params, gpt_sync},
+    is_aligned, is_buffer_aligned, required_scratch_size, split_scratch, BlockInfo, BlockIo,
+    BlockIoError, Partition, PartitionIterator, Result, StorageError,
 };
-use core::{marker::PhantomData, mem::swap};
+use core::{
+    cmp::{max, min},
+    marker::PhantomData,
+    mem::swap,
+};
+use safemath::SafeNum;
 
 /// `IoStatus` represents the status of a non-blocking IO.
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
@@ -313,6 +321,14 @@ impl<'a> IoBuffer<'a> {
         }
     }
 
+    /// Reset the `IoStatus` to `IoStatus::Completed` if buffer is not pending.
+    fn reset_status(&mut self) {
+        match &mut self.0 {
+            IoBufferState::Ready(_, v) => *v = IoStatus::Completed,
+            _ => unreachable!(),
+        }
+    }
+
     /// Consumes and returns the raw buffer.
     fn take(mut self) -> &'a mut [u8] {
         match &mut self.0 {
@@ -328,11 +344,450 @@ impl<'a> IoBuffer<'a> {
     }
 }
 
+/// `WriteAlignedStep` represents the step for writing data from an aligned buffer.
+///
+/// # Algorithm
+///
+/// Partitions the input data into 3 parts:
+///
+/// |-----------------------|---------------|------------------------|
+/// | Leading partial block | Center blocks | Trailing partial block |
+/// |-----------------------|---------------|------------------------|
+///
+/// To write the data:
+///
+/// 1. If center blocks is not at an aligned address, rotate it to the start:
+///    |---------------|------------------------|-----------------------|
+///    | Center blocks | Trailing partial block | Leading partial block |
+///    |---------------|------------------------|-----------------------|
+/// 2. Write center blocks to the block device.
+/// 3. Read the block containing "leading partial block" to a scratch buffer.
+/// 4. Modify the scratch buffer with the input data.
+/// 5. Write the modified data back to the block device.
+/// 6. Read the block containing "trailing partial block" to a scratch buffer.
+/// 7. Modify the scratch buffer with the input data.
+/// 8. Write the modified data back to the block device.
+/// 9. Restore the changes done by 1 if any.
+#[derive(Default)]
+enum WriteAlignedStep {
+    #[default]
+    RotateLeft,
+    Center,
+    LeadingPartialRead,
+    LeadingPartialModify,
+    LeadingPartialWrite,
+    TrailingPartialRead,
+    TrailingPartialModify,
+    TrailingPartialWrite,
+    RotateRight,
+    Done,
+}
+
+/// `WriteStep` represents the step for writing data from an arbitrarily aligned buffer.
+///
+/// Partitioned the input buffer into two parts:
+///
+/// |------------------------|--------------|
+/// | Leading unaligned part | Aligned part |
+/// |------------------------|--------------|
+///
+/// To write data from it:
+///
+/// 1. Copy the "leading unaligned part" to a scratch buffer.
+/// 2. Write the "alinged part" to the block device.
+/// 3. Write the scratch buffer to the block device.
+enum WriteStep {
+    CopyUnalignedToScratch,
+    Aligned(WriteAlignedStep),
+    Unaligned(WriteAlignedStep),
+    Done,
+}
+
+/// `ReadAlignedStep` represents the step for reading data to an aligned buffer.
+///
+/// # Algorithm
+///
+/// Partitions the output buffer into 3 parts:
+///
+/// |-----------------------|---------------|------------------------|
+/// | Leading partial block | Center blocks | Trailing partial block |
+/// |-----------------------|---------------|------------------------|
+///
+/// If center blocks is not at an aligned address, read according to a rotated layout:
+///
+/// |---------------|------------------------|-----------------------|
+/// | Center blocks | Trailing partial block | Leading partial block |
+/// |---------------|------------------------|-----------------------|
+///
+/// 1. Read center blocks to the output buffer.
+/// 2. Read the block containing "leading partial block" to a scratch buffer.
+/// 3. Copy the "leading partial block" from scratch to output buffer.
+/// 4. Read the block containing "trailing partial block" to a scratch buffer.
+/// 5. Copy the "trailing partial block" from scratch to output buffer.
+/// 6. Rotate the "center blocks" to the correct position if using the rotated layout.
+#[derive(Default)]
+enum ReadAlignedStep {
+    #[default]
+    Center,
+    LeadingPartialRead,
+    LeadingPartialCopy,
+    TrailingPartialRead,
+    TrailingPartialCopy,
+    Rotate,
+    Done,
+}
+
+/// `ReadStep` represents the step for reading data to an arbitrarily aligned buffer.
+///
+/// Partitioned the out buffer into two parts:
+///
+/// |------------------------|--------------|
+/// | Leading unaligned part | Aligned part |
+/// |------------------------|--------------|
+///
+/// 1. Read the data for "aligned part" into the output buffer.
+/// 2. Read the data for "leading unaligned part" into a scratch buffer.
+/// 3. Copy the scratch buffer to the output buffer.
+enum ReadStep {
+    Aligned(ReadAlignedStep),
+    Unaligned(ReadAlignedStep),
+    CopyScratchToUnaligned,
+    Done,
+}
+
+/// `IoState` represents the current read/write step.
+enum IoState {
+    Write(WriteStep),
+    Read(ReadStep),
+}
+
+/// `DestinationInfo` stores and provides API for computing the ranges corresponding to
+/// "leading partial block", "center blocks", and "trailing partial block" for a given read/write
+/// range.
+#[derive(Debug)]
+pub(crate) struct DestinationInfo {
+    dst_size: usize,
+    blk_size: usize,
+    // (blk offset, intra-block offset in bytes, size in bytes)
+    // Note: Both intra-block offset and size are stored for convenience in case leading partial
+    // block does not end at block boundary (i..e when total size is less than a block)
+    leading_partial: (u64, usize, usize),
+    // (blk offset, size in bytes)
+    center_blocks: (u64, usize),
+    // (blk offset, size in bytes)
+    trailing_partial: (u64, usize),
+}
+
+impl DestinationInfo {
+    /// Derives the `DestinationInfo` fot the given read/write range.
+    pub fn new(dst_offset: u64, dst_size: usize, blk_info: &BlockInfo) -> Result<Self> {
+        let blk_size = blk_info.block_size;
+        let offset = SafeNum::from(dst_offset);
+        let end = offset + dst_size;
+        if u64::try_from(end)? > blk_info.total_size()? {
+            return Err(StorageError::OutOfRange);
+        }
+
+        // Center blocks range.
+        let center_blocks_start: u64 = offset.round_up(blk_size).try_into()?;
+        let center_blocks_end: u64 = end.round_down(blk_size).try_into()?;
+        let center_blocks_sz: usize = (SafeNum::from(max(center_blocks_start, center_blocks_end))
+            - center_blocks_start)
+            .try_into()?;
+        // Leading partial block range.
+        let leading_partial_start: u64 = offset.round_down(blk_size).try_into()?;
+        let leading_partial_sz: usize =
+            (SafeNum::from(min(center_blocks_start, end.try_into()?)) - offset).try_into()?;
+        // Trailing partial block range.
+        let trailing_partial_sz: usize =
+            (SafeNum::from(dst_size) - leading_partial_sz - center_blocks_sz).try_into()?;
+
+        Ok(Self {
+            dst_size,
+            blk_size: blk_size.try_into()?,
+            leading_partial: (
+                leading_partial_start / blk_size,
+                usize::try_from(dst_offset - leading_partial_start)?,
+                leading_partial_sz,
+            ),
+            center_blocks: (center_blocks_start / blk_size, center_blocks_sz),
+            trailing_partial: (center_blocks_end / blk_size, trailing_partial_sz),
+        })
+    }
+}
+
+/// Derives the `DestinationInfo` corresponding to the unaligned and aligned part of a buffer.
+fn derive_destination_info(
+    blk_info: &BlockInfo,
+    dst_offset: u64,
+    rw_size: usize,
+    buffer_addr: usize,
+) -> Result<(DestinationInfo, DestinationInfo)> {
+    let aligned_relative_offset =
+        (SafeNum::from(buffer_addr).round_up(blk_info.alignment) - buffer_addr).try_into()?;
+    let unaglined_len = min(aligned_relative_offset, rw_size);
+    let algined_size = rw_size - unaglined_len;
+    let aligned_abs_offset = (SafeNum::from(dst_offset) + aligned_relative_offset).try_into()?;
+    Ok((
+        DestinationInfo::new(dst_offset, unaglined_len, blk_info)?,
+        DestinationInfo::new(aligned_abs_offset, algined_size, blk_info)?,
+    ))
+}
+
+/// `IoContext` contains state information about the current read/write IO in progress.
+struct IoContext<'b> {
+    buffer: IoBuffer<'b>,
+    buffer_offset: usize,         // offset into `buffer` for read/write
+    buffer_aligned_offset: usize, // The offset to the next aligned address after `buffer_offset`,
+    unaligned_dst_info: DestinationInfo,
+    aligned_dst_info: DestinationInfo,
+    state: IoState,
+}
+
+impl<'b> IoContext<'b> {
+    /// Creates a new instance for read.
+    fn new_read(
+        blk_info: &BlockInfo,
+        dst_offset: u64,
+        rw_size: usize,
+        io_buffer: &mut Option<&'b mut [u8]>,
+        offset: usize,
+    ) -> Result<Self> {
+        let end = (SafeNum::from(offset) + rw_size).try_into()?;
+        let buffer = io_buffer.as_mut().ok_or(StorageError::InvalidInput)?;
+        let buffer = buffer.get_mut(offset..end).ok_or(StorageError::InvalidInput)?;
+        let (unaligned_dst_info, aligned_dst_info) =
+            derive_destination_info(blk_info, dst_offset, rw_size, buffer.as_ptr() as _)?;
+        Ok(IoContext {
+            buffer: IoBuffer::new(io_buffer.take().unwrap()),
+            buffer_offset: offset,
+            buffer_aligned_offset: offset + unaligned_dst_info.dst_size,
+            unaligned_dst_info,
+            aligned_dst_info,
+            state: IoState::Read(ReadStep::Aligned(Default::default())),
+        })
+    }
+
+    /// Creates a new instance for write.
+    fn new_write(
+        blk_info: &BlockInfo,
+        dst_offset: u64,
+        rw_size: usize,
+        io_buffer: &mut Option<&'b mut [u8]>,
+        offset: usize,
+    ) -> Result<Self> {
+        let mut res = Self::new_read(blk_info, dst_offset, rw_size, io_buffer, offset)?;
+        res.state = IoState::Write(WriteStep::CopyUnalignedToScratch);
+        Ok(res)
+    }
+}
+
+/// Rotates a buffer to the left by the size of leading partial block.
+///
+/// This moves center blocks to the beginning of the buffer.
+///
+/// Since we have a `block_scratch` buffer, we can use memory copy to do the rotation instead of
+/// using `slice::rotate`, which shoud give better performance.
+fn rotate_left_by_leading_partial_sz(
+    dst_info: &DestinationInfo,
+    buffer: &mut [u8],
+    block_scratch: &mut [u8],
+) {
+    let (_, _, leading_sz) = dst_info.leading_partial;
+    if leading_sz == 0 {
+        return;
+    }
+    let buffer_len = buffer.len();
+    block_scratch[..leading_sz].clone_from_slice(&buffer[..leading_sz]);
+    buffer.copy_within(leading_sz.., 0);
+    buffer[buffer_len.checked_sub(leading_sz).unwrap()..]
+        .clone_from_slice(&block_scratch[..leading_sz])
+}
+
+/// Rotates a buffer to the right by the size of leading partial block.
+///
+/// This restores the changes made by `rotate_left_by_leading_partial_sz`.
+fn rotate_right_by_leading_partial_sz(
+    dst_info: &DestinationInfo,
+    buffer: &mut [u8],
+    block_scratch: &mut [u8],
+) {
+    let (_, _, leading_sz) = dst_info.leading_partial;
+    if leading_sz == 0 {
+        return;
+    }
+    let buffer_len = buffer.len();
+    let start = buffer_len.checked_sub(leading_sz).unwrap();
+    block_scratch[..leading_sz].clone_from_slice(&buffer[start..]);
+    buffer.copy_within(0..start, leading_sz);
+    buffer[..leading_sz].clone_from_slice(&block_scratch[..leading_sz])
+}
+
+/// A helper that performs the next step of write.
+///
+/// Returns true if done.
+fn write_next(
+    io: &mut BlockDeviceIo,
+    dst_info: &DestinationInfo,
+    step: &mut WriteAlignedStep,
+    io_buffer: &mut IoBuffer,
+    offset: usize,
+    block_scratch: &mut IoBuffer,
+) -> Result<bool> {
+    if dst_info.dst_size == 0 {
+        *step = WriteAlignedStep::Done;
+        return Ok(true);
+    }
+
+    let (center_blk, center_sz) = dst_info.center_blocks;
+    let (leading_blk, leading_off, leading_sz) = dst_info.leading_partial;
+    let (trailing_blk, trailing_sz) = dst_info.trailing_partial;
+    let scratch = block_scratch.get();
+    let buffer = &mut io_buffer.get()[offset..][..dst_info.dst_size];
+    // If data for center blocks is not at an aligned address, rotation is needed.
+    let rotate_needed = (leading_sz % usize::try_from(io.as_block_io().alignment()).unwrap()) != 0;
+    match step {
+        WriteAlignedStep::RotateLeft => {
+            rotate_needed.then(|| rotate_left_by_leading_partial_sz(dst_info, buffer, scratch));
+            *step = WriteAlignedStep::Center;
+        }
+        WriteAlignedStep::Center => match center_sz {
+            0 => *step = WriteAlignedStep::LeadingPartialRead,
+            _ => {
+                let off = match rotate_needed {
+                    true => offset,
+                    _ => offset + leading_sz,
+                };
+                write_io_buffer(io, center_blk, io_buffer, off, center_sz)?;
+                *step = WriteAlignedStep::LeadingPartialRead;
+            }
+        },
+        WriteAlignedStep::LeadingPartialRead => match leading_sz {
+            0 => *step = WriteAlignedStep::TrailingPartialRead,
+            _ => {
+                read_io_buffer(io, leading_blk, block_scratch, 0, dst_info.blk_size)?;
+                *step = WriteAlignedStep::LeadingPartialModify;
+            }
+        },
+        WriteAlignedStep::LeadingPartialModify => {
+            scratch[leading_off..][..leading_sz].clone_from_slice(match rotate_needed {
+                true => &buffer[buffer.len() - leading_sz..],
+                _ => &buffer[..leading_sz],
+            });
+            *step = WriteAlignedStep::LeadingPartialWrite;
+        }
+        WriteAlignedStep::LeadingPartialWrite => {
+            write_io_buffer(io, leading_blk, block_scratch, 0, dst_info.blk_size)?;
+            *step = WriteAlignedStep::TrailingPartialRead;
+        }
+        WriteAlignedStep::TrailingPartialRead => match trailing_sz {
+            0 => *step = WriteAlignedStep::RotateRight,
+            _ => {
+                read_io_buffer(io, trailing_blk, block_scratch, 0, dst_info.blk_size)?;
+                *step = WriteAlignedStep::TrailingPartialModify;
+            }
+        },
+        WriteAlignedStep::TrailingPartialModify => {
+            scratch[..trailing_sz].clone_from_slice(match rotate_needed {
+                true => &buffer[center_sz..][..trailing_sz],
+                _ => &buffer[buffer.len() - trailing_sz..],
+            });
+            *step = WriteAlignedStep::TrailingPartialWrite;
+        }
+        WriteAlignedStep::TrailingPartialWrite => {
+            write_io_buffer(io, trailing_blk, block_scratch, 0, dst_info.blk_size)?;
+            *step = WriteAlignedStep::RotateRight;
+        }
+        WriteAlignedStep::RotateRight => {
+            rotate_needed.then(|| rotate_right_by_leading_partial_sz(dst_info, buffer, scratch));
+            *step = WriteAlignedStep::Done;
+        }
+        WriteAlignedStep::Done => return Ok(true),
+    }
+    Ok(false)
+}
+
+/// A helper function to perform the next step of read.
+///
+/// Return true if done.
+fn read_next(
+    io: &mut BlockDeviceIo,
+    dst_info: &DestinationInfo,
+    step: &mut ReadAlignedStep,
+    io_buffer: &mut IoBuffer,
+    offset: usize,
+    block_scratch: &mut IoBuffer,
+) -> Result<bool> {
+    if dst_info.dst_size == 0 {
+        *step = ReadAlignedStep::Done;
+        return Ok(true);
+    }
+
+    let (center_blk, center_sz) = dst_info.center_blocks;
+    let (leading_blk, leading_off, leading_sz) = dst_info.leading_partial;
+    let (trailing_blk, trailing_sz) = dst_info.trailing_partial;
+    let scratch = block_scratch.get();
+    let buffer = &mut io_buffer.get()[offset..][..dst_info.dst_size];
+    // If buffer for reading center blocks is not at an aligned address, rotation is needed.
+    let rotate_needed = (leading_sz % usize::try_from(io.as_block_io().alignment()).unwrap()) != 0;
+    match step {
+        ReadAlignedStep::Center => {
+            match center_sz {
+                0 => Ok(()),
+                _ => {
+                    let off = match rotate_needed {
+                        true => offset,
+                        _ => offset + leading_sz,
+                    };
+                    read_io_buffer(io, center_blk, io_buffer, off, center_sz)
+                }
+            }?;
+            *step = ReadAlignedStep::LeadingPartialRead;
+        }
+        ReadAlignedStep::LeadingPartialRead => match leading_sz {
+            0 => *step = ReadAlignedStep::TrailingPartialRead,
+            _ => {
+                read_io_buffer(io, leading_blk, block_scratch, 0, dst_info.blk_size)?;
+                *step = ReadAlignedStep::LeadingPartialCopy;
+            }
+        },
+        ReadAlignedStep::LeadingPartialCopy => {
+            match rotate_needed {
+                true => &mut buffer[center_sz..][trailing_sz..],
+                _ => &mut buffer[..leading_sz],
+            }
+            .clone_from_slice(&scratch[leading_off..][..leading_sz]);
+            *step = ReadAlignedStep::TrailingPartialRead;
+        }
+        ReadAlignedStep::TrailingPartialRead => match trailing_sz {
+            0 => *step = ReadAlignedStep::Rotate,
+            _ => {
+                read_io_buffer(io, trailing_blk, block_scratch, 0, dst_info.blk_size)?;
+                *step = ReadAlignedStep::TrailingPartialCopy;
+            }
+        },
+        ReadAlignedStep::TrailingPartialCopy => {
+            match rotate_needed {
+                true => &mut buffer[center_sz..][..trailing_sz],
+                _ => &mut buffer[leading_sz..][center_sz..][..trailing_sz],
+            }
+            .clone_from_slice(&scratch[..trailing_sz]);
+            *step = ReadAlignedStep::Rotate;
+        }
+        ReadAlignedStep::Rotate => {
+            rotate_needed.then(|| rotate_right_by_leading_partial_sz(&dst_info, buffer, scratch));
+            *step = ReadAlignedStep::Done;
+        }
+        ReadAlignedStep::Done => return Ok(true),
+    }
+    Ok(false)
+}
+
 /// `Transaction` tracks the non-blocking read/write IO request made by
 /// `BlockDeviceEx::read_scoped()` and `BlockDeviceEx::write_scoped()`. It automatically performs
 /// sync when going out of scope.
 pub struct Transaction<'a, 'b> {
-    dev: BlockDeviceEx<'a, 'a>,
+    dev: BlockDeviceEx<'a, 'a, 'a>,
     _phantom: PhantomData<&'b mut [u8]>,
 }
 
@@ -363,40 +818,177 @@ impl Drop for Transaction<'_, '_> {
 /// `BlockDeviceEx` provides safe APIs for performing blocking/non-blocking read/write.
 ///
 /// `'a`: Lifetime of the borrow to BlockIo / NonBlockingBlockIo,
-/// `'b`: Lifetime of the external user buffers that will be passed to `Self::read()` and
+/// `'b`: Lifetime of the externally borrowed scratch buffer.
+/// `'c`: Lifetime of the external user buffers that will be passed to `Self::read()` and
 ///       `Self::write()`.
-pub struct BlockDeviceEx<'a, 'b> {
+pub struct BlockDeviceEx<'a, 'b, 'c> {
     io: BlockDeviceIo<'a>,
-    current_io: Option<IoBuffer<'b>>,
+    alignment_scratch: IoBuffer<'b>,
+    block_scratch: IoBuffer<'b>,
+    pub(crate) gpt_cache: &'b mut [u8],
+    max_gpt_entries: u64,
+    current_io: Option<IoContext<'c>>,
 }
 
-impl<'a, 'b> BlockDeviceEx<'a, 'b> {
+impl<'a, 'b, 'c> BlockDeviceEx<'a, 'b, 'c> {
     /// Creates a new instance.
-    pub fn new(io: BlockDeviceIo<'a>) -> Self {
-        Self { io, current_io: None }
+    pub fn new(
+        mut io: BlockDeviceIo<'a>,
+        scratch: &'b mut [u8],
+        max_gpt_entries: u64,
+    ) -> Result<Self> {
+        let block_io = io.as_block_io();
+        if scratch.len() < required_scratch_size(block_io, max_gpt_entries)? {
+            return Err(StorageError::ScratchTooSmall);
+        }
+        let (alignment, gpt_cache) = scratch.split_at_mut(alignment_scratch_size(block_io)?);
+        let (alignment_scratch, block_scratch) = split_scratch(block_io, alignment)?;
+        Ok(Self {
+            io,
+            alignment_scratch: IoBuffer::new(alignment_scratch),
+            block_scratch: IoBuffer::new(block_scratch),
+            gpt_cache,
+            max_gpt_entries,
+            current_io: None,
+        })
+    }
+
+    /// Returns the block size.
+    pub fn block_size(&mut self) -> u64 {
+        self.io.as_block_io().info().block_size
+    }
+
+    /// Returns the number of blocks.
+    pub fn num_blocks(&mut self) -> u64 {
+        self.io.as_block_io().info().num_blocks
     }
 
     /// Checks if any IO buffer is pending.
-    pub fn is_pending(&self) -> bool {
-        self.current_io.as_ref().map(|v| v.is_pending()).unwrap_or(false)
+    fn is_pending(&self) -> bool {
+        self.alignment_scratch.is_pending()
+            || self.block_scratch.is_pending()
+            || self.current_io.as_ref().map(|v| v.buffer.is_pending()).unwrap_or(false)
     }
 
-    /// Updates the IO status.
-    fn update_status(&mut self) {
+    /// Updates the IO status for all IO buffers.
+    pub fn update_status(&mut self) {
         let BlockDeviceIo::NonBlocking(ref mut io) = self.io else {
+            assert!(!self.is_pending());
             return;
         };
 
-        match self.current_io.as_mut() {
-            Some(buffer) => buffer.update(*io),
-            _ => {}
-        }
+        let Some(ctx) = self.current_io.as_mut() else {
+            assert!(!self.is_pending());
+            return;
+        };
+
+        self.alignment_scratch.update(*io);
+        self.block_scratch.update(*io);
+        ctx.buffer.update(*io);
     }
 
-    /// Polls and updates IO status.
-    pub fn poll(&mut self) {
-        if self.current_io.is_some() {
+    /// Polls and update IO status and makes further progress of the current read/write.
+    fn do_poll(&mut self) -> Result<()> {
+        if self.current_io.is_none() {
+            return Ok(());
+        }
+
+        self.update_status();
+        while !self.is_pending() && !self.is_completed() {
             self.update_status();
+
+            // If any buffer is aborted, don't proceed.
+            if self.is_aborted() {
+                return Ok(());
+            }
+
+            let ctx = self.current_io.as_mut().unwrap();
+            match &mut ctx.state {
+                IoState::Write(state) => {
+                    match state {
+                        WriteStep::CopyUnalignedToScratch => {
+                            // Copy over the data from the unaligned part of the input buffer to
+                            // `Self::alignment_scratch`.
+                            let unaligned_len = ctx.unaligned_dst_info.dst_size;
+                            self.alignment_scratch.get()[..unaligned_len].clone_from_slice(
+                                &ctx.buffer.get()[ctx.buffer_offset..][..unaligned_len],
+                            );
+                            *state = WriteStep::Aligned(Default::default());
+                        }
+                        WriteStep::Aligned(step) => {
+                            if write_next(
+                                &mut self.io,
+                                &ctx.aligned_dst_info,
+                                step,
+                                &mut ctx.buffer,
+                                ctx.buffer_aligned_offset,
+                                &mut self.block_scratch,
+                            )? {
+                                *state = WriteStep::Unaligned(Default::default())
+                            }
+                        }
+                        WriteStep::Unaligned(step) => {
+                            if write_next(
+                                &mut self.io,
+                                &ctx.unaligned_dst_info,
+                                step,
+                                &mut self.alignment_scratch,
+                                0,
+                                &mut self.block_scratch,
+                            )? {
+                                *state = WriteStep::Done;
+                            }
+                        }
+                        WriteStep::Done => {}
+                    }
+                }
+                IoState::Read(state) => {
+                    match state {
+                        ReadStep::Aligned(step) => {
+                            if read_next(
+                                &mut self.io,
+                                &ctx.aligned_dst_info,
+                                step,
+                                &mut ctx.buffer,
+                                ctx.buffer_aligned_offset,
+                                &mut self.block_scratch,
+                            )? {
+                                *state = ReadStep::Unaligned(Default::default());
+                            }
+                        }
+                        ReadStep::Unaligned(step) => {
+                            if read_next(
+                                &mut self.io,
+                                &ctx.unaligned_dst_info,
+                                step,
+                                &mut self.alignment_scratch,
+                                0,
+                                &mut self.block_scratch,
+                            )? {
+                                *state = ReadStep::CopyScratchToUnaligned;
+                            }
+                        }
+                        ReadStep::CopyScratchToUnaligned => {
+                            // Copy over the data read to `Self::alignment_scratch` to the output
+                            // buffer.
+                            let unaligned_len = ctx.unaligned_dst_info.dst_size;
+                            ctx.buffer.get()[ctx.buffer_offset..][..unaligned_len]
+                                .clone_from_slice(&self.alignment_scratch.get()[..unaligned_len]);
+                            *state = ReadStep::Done;
+                        }
+                        ReadStep::Done => {}
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// Polls and update IO status and makes further progress of the current read/write.
+    pub fn poll(&mut self) -> Result<()> {
+        match self.do_poll() {
+            Err(StorageError::BlockIoError(BlockIoError::MediaBusy)) => Ok(()),
+            v => v,
         }
     }
 
@@ -409,25 +1001,46 @@ impl<'a, 'b> BlockDeviceEx<'a, 'b> {
     }
 
     /// Checks if any IO is aborted.
-    pub fn is_aborted(&self) -> bool {
+    fn is_aborted(&self) -> bool {
         match self.current_io.as_ref() {
-            Some(buffer) => buffer.is_aborted(),
+            Some(ctx) => {
+                self.alignment_scratch.is_aborted()
+                    || self.block_scratch.is_aborted()
+                    || ctx.buffer.is_aborted()
+            }
             _ => false,
         }
     }
 
-    /// Waits until the IO is completed or aborted.
+    /// Check if an IO exsits and is completed.
+    fn is_completed(&self) -> bool {
+        match &self.current_io {
+            Some(v) => {
+                matches!(v.state, IoState::Write(WriteStep::Done))
+                    || matches!(v.state, IoState::Read(ReadStep::Done))
+            }
+            _ => false,
+        }
+    }
+
+    /// Waits until the IO is completed or aborted
     pub fn sync(&mut self) -> Result<()> {
-        while self.is_pending() {
-            self.poll();
+        if self.current_io.is_some() {
+            while !self.is_completed() && !self.is_aborted() {
+                self.poll()?;
+            }
         }
         Ok(())
     }
 
     /// Checks whether an IO is currently in progress.
+    pub fn is_busy(&self) -> bool {
+        self.current_io.is_some()
+    }
+
+    /// Checks whether an IO is currently in progress.
     fn check_busy(&self) -> Result<()> {
-        // No IO implies not pending.
-        match self.current_io.is_some() {
+        match self.is_busy() {
             true => Err(StorageError::NotReady),
             _ => Ok(()),
         }
@@ -447,27 +1060,20 @@ impl<'a, 'b> BlockDeviceEx<'a, 'b> {
     pub fn write(
         &mut self,
         dst_offset: u64,
-        buffer: &mut Option<&'b mut [u8]>,
+        buffer: &mut Option<&'c mut [u8]>,
         offset: usize,
         size: usize,
     ) -> Result<()> {
         self.check_busy()?;
-        let blk_size = self.io.as_block_io().block_size();
-        // TODO(b/338439051): Implement support for arbitrarily aligned buffer and read range.
-        assert_eq!(dst_offset % blk_size, 0);
-        let buffer_raw = buffer.take().ok_or(StorageError::InvalidInput)?;
-        let mut io_buffer = IoBuffer::new(buffer_raw);
-        match write_io_buffer(&mut self.io, dst_offset / blk_size, &mut io_buffer, offset, size) {
-            Err(e) => {
-                // Error. Returns the buffer to caller.
-                *buffer = Some(io_buffer.take());
-                Err(e)
-            }
-            Ok(()) => {
-                self.current_io = Some(io_buffer);
-                Ok(())
-            }
-        }
+        self.current_io = Some(IoContext::new_write(
+            &self.io.as_block_io().info(),
+            dst_offset,
+            size,
+            buffer,
+            offset,
+        )?);
+        self.poll()?;
+        Ok(())
     }
 
     /// Reads data from the block device at offset `dst_offset` into `buffer[offset..][..size]`.
@@ -481,40 +1087,48 @@ impl<'a, 'b> BlockDeviceEx<'a, 'b> {
     ///   or aborts, caller can retrieve the buffer via `Self::take_io_buffer()`.
     /// * `offset`: Offset of `buffer` to read to.
     /// * `size`: Size of the read.
+    // Reads data from the block device
     pub fn read(
         &mut self,
         dst_offset: u64,
-        buffer: &mut Option<&'b mut [u8]>,
+        buffer: &mut Option<&'c mut [u8]>,
         offset: usize,
         size: usize,
     ) -> Result<()> {
         self.check_busy()?;
-        let blk_size = self.io.as_block_io().block_size();
-        // TODO(b/338439051): Implement support for arbitrarily aligned buffer and read range.
-        assert_eq!(dst_offset % blk_size, 0);
-        let buffer_raw = buffer.take().ok_or(StorageError::InvalidInput)?;
-        let mut io_buffer = IoBuffer::new(buffer_raw);
-        match read_io_buffer(&mut self.io, dst_offset / blk_size, &mut io_buffer, offset, size) {
-            Err(e) => {
-                // Error. Returns the buffer to caller.
-                *buffer = Some(io_buffer.take());
-                Err(e)
-            }
-            Ok(()) => {
-                self.current_io = Some(io_buffer);
-                Ok(())
-            }
-        }
+        self.current_io = Some(IoContext::new_read(
+            &self.io.as_block_io().info(),
+            dst_offset,
+            size,
+            buffer,
+            offset,
+        )?);
+        self.poll()?;
+        Ok(())
+    }
+
+    /// Resets buffer status.
+    fn reset_status(&mut self) {
+        self.alignment_scratch.reset_status();
+        self.block_scratch.reset_status();
     }
 
     /// Retrieves the IO buffer if it is completed/aborted.
-    pub fn take_io_buffer(&mut self) -> Result<&'b mut [u8]> {
-        match self.current_io {
-            None => Err(StorageError::NotExist),
-            Some(_) => match !self.is_pending() {
-                true => Ok(self.current_io.take().unwrap().take()),
-                _ => Err(StorageError::NotReady),
-            },
+    ///
+    /// Returns Ok((buffer, true)) is IO is completed.
+    /// Returns Ok((buffer ,false)) if IO is aborted.
+    pub fn take_io_buffer(&mut self) -> Result<(&'c mut [u8], bool)> {
+        match () {
+            _ if self.current_io.is_none() => Err(StorageError::NotExist),
+            _ if self.is_completed() => {
+                self.reset_status();
+                Ok((self.current_io.take().unwrap().buffer.take(), true))
+            }
+            _ if self.is_aborted() => {
+                self.reset_status();
+                Ok((self.current_io.take().unwrap().buffer.take(), false))
+            }
+            _ => Err(StorageError::NotReady),
         }
     }
 
@@ -525,16 +1139,23 @@ impl<'a, 'b> BlockDeviceEx<'a, 'b> {
     /// operation.
     fn scoped_instance(&mut self) -> Result<BlockDeviceEx> {
         self.check_busy()?;
-        Ok(BlockDeviceEx { io: self.io.scoped_instance(), current_io: None })
+        Ok(BlockDeviceEx {
+            io: self.io.scoped_instance(),
+            alignment_scratch: IoBuffer::new(self.alignment_scratch.get()),
+            block_scratch: IoBuffer::new(self.block_scratch.get()),
+            gpt_cache: self.gpt_cache,
+            max_gpt_entries: self.max_gpt_entries,
+            current_io: None,
+        })
     }
 
     /// Performs a non-blocking write and returns a `Transanction` object which automatically
     /// performs sync when going out of scope.
-    pub fn write_scoped<'c, 'd: 'c>(
-        &'c mut self,
+    pub fn write_scoped<'d, 'e: 'd>(
+        &'d mut self,
         offset: u64,
-        data: &'d mut [u8],
-    ) -> Result<Transaction<'c, 'd>> {
+        data: &'e mut [u8],
+    ) -> Result<Transaction<'d, 'e>> {
         let mut dev = self.scoped_instance()?;
         let len = data.len();
         dev.write(offset, &mut Some(data), 0, len)?;
@@ -543,11 +1164,11 @@ impl<'a, 'b> BlockDeviceEx<'a, 'b> {
 
     /// Performs a non-blocking read and returns a `Transanction` object which automatically
     /// performs sync when going out of scope.
-    pub fn read_scoped<'c, 'd: 'c>(
-        &'c mut self,
+    pub fn read_scoped<'d, 'e: 'd>(
+        &'d mut self,
         offset: u64,
-        out: &'d mut [u8],
-    ) -> Result<Transaction<'c, 'd>> {
+        out: &'e mut [u8],
+    ) -> Result<Transaction<'d, 'e>> {
         let mut dev = self.scoped_instance()?;
         let len = out.len();
         dev.read(offset, &mut Some(out), 0, len)?;
@@ -563,9 +1184,84 @@ impl<'a, 'b> BlockDeviceEx<'a, 'b> {
     pub fn read_blocking(&mut self, offset: u64, out: &mut [u8]) -> Result<()> {
         self.read_scoped(offset, out)?.sync()
     }
+
+    /// Loads and syncs GPT on this block device.
+    pub fn sync_gpt(&mut self) -> Result<()> {
+        // Creates an instance without GPT. So that we can access a `BlockDeviceEx` instance and
+        // `Self::gpt_cache` separately for GPT initialization.
+        let mut raw = BlockDeviceEx {
+            io: self.io.scoped_instance(),
+            alignment_scratch: IoBuffer::new(self.alignment_scratch.get()),
+            block_scratch: IoBuffer::new(self.block_scratch.get()),
+            gpt_cache: &mut [],
+            max_gpt_entries: 0,
+            current_io: None,
+        };
+        gpt_sync(&mut raw, self.gpt_cache, self.max_gpt_entries)
+    }
+
+    /// Performs non-blocking write to a GPT partition.
+    pub fn write_partition(
+        &mut self,
+        part: &str,
+        dst_offset: u64,
+        buffer: &mut Option<&'c mut [u8]>,
+        buffer_offset: usize,
+        size: usize,
+    ) -> Result<()> {
+        let offset = check_gpt_rw_params(self.gpt_cache, part, dst_offset, size)?;
+        self.write(offset, buffer, buffer_offset, size)
+    }
+
+    /// Performs non-blocking read from a GPT partition.
+    pub fn read_partition(
+        &mut self,
+        part: &str,
+        dst_offset: u64,
+        buffer: &mut Option<&'c mut [u8]>,
+        buffer_offset: usize,
+        size: usize,
+    ) -> Result<()> {
+        let offset = check_gpt_rw_params(self.gpt_cache, part, dst_offset, size)?;
+        self.read(offset, buffer, buffer_offset, size)
+    }
+
+    /// Performs blocking write to a GPT partition.
+    pub fn write_partition_blocking(
+        &mut self,
+        part: &str,
+        offset: u64,
+        data: &mut [u8],
+    ) -> Result<()> {
+        let offset = check_gpt_rw_params(self.gpt_cache, part, offset, data.len())?;
+        self.write_blocking(offset, data)
+    }
+
+    /// Performs blocking read from a GPT partition.
+    pub fn read_partition_blocking(
+        &mut self,
+        part: &str,
+        offset: u64,
+        out: &mut [u8],
+    ) -> Result<()> {
+        let offset = check_gpt_rw_params(self.gpt_cache, part, offset, out.len())?;
+        self.read_blocking(offset, out)
+    }
+
+    /// Returns an iterator to GPT partition entries.
+    pub fn partition_iter(&mut self) -> PartitionIterator {
+        PartitionIterator { gpt_buffer: self, idx: 0 }
+    }
+
+    /// Finds a GPT partition.
+    pub fn find_partition(&mut self, part: &str) -> Result<Partition> {
+        self.partition_iter()
+            .find(|v| v.name().map(|v| v == part).unwrap_or(false))
+            .ok_or(StorageError::NotExist)
+    }
 }
 
-impl Drop for BlockDeviceEx<'_, '_> {
+impl Drop for BlockDeviceEx<'_, '_, '_> {
     fn drop(&mut self) {
         self.abort().unwrap();
         self.sync().unwrap();
@@ -644,13 +1340,13 @@ mod test {
             let mut blk_ex = blk.as_block_device_ex();
             blk_ex.write(1, &mut to_write, 1, 2).unwrap();
             assert!(to_write.is_none());
-            // Timestamp paused. IO not being processed. poll() should return false.
-            blk_ex.poll();
-            assert!(blk_ex.is_pending());
+            // Timestamp paused. IO not being processed.
+            blk_ex.poll().unwrap();
+            assert!(blk_ex.take_io_buffer().is_err());
 
             timestamp_pauser.resume();
             blk_ex.sync().unwrap();
-            blk_ex.poll();
+            blk_ex.poll().unwrap();
         }
         assert_eq!(blk.io.storage, [1, 0, 0, 4]);
     }
@@ -670,8 +1366,8 @@ mod test {
             blk_ex.read(1, &mut to_read, 1, 2).unwrap();
             assert!(to_read.is_none());
             // Timestamp paused. IO not being processed.
-            blk_ex.poll();
-            assert!(blk_ex.is_pending());
+            blk_ex.poll().unwrap();
+            assert!(blk_ex.take_io_buffer().is_err());
 
             timestamp_pauser.resume();
             blk_ex.sync().unwrap();
@@ -712,7 +1408,7 @@ mod test {
             blk_ex.write(1, &mut to_write, 1, 2).unwrap();
             blk_ex.abort().unwrap();
             blk_ex.sync().unwrap();
-            assert!(blk_ex.is_aborted())
+            assert!(!blk_ex.take_io_buffer().unwrap().1)
         }
         assert_eq!(blk.io.storage, [1, 2, 3, 4]);
 
@@ -723,7 +1419,7 @@ mod test {
             blk_ex.read(1, &mut to_read, 1, 2).unwrap();
             blk_ex.abort().unwrap();
             blk_ex.sync().unwrap();
-            assert!(blk_ex.is_aborted())
+            assert!(!blk_ex.take_io_buffer().unwrap().1)
         }
         assert_eq!(io_buffer, [1, 0, 0, 1]);
     }

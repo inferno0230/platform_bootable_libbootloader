@@ -216,7 +216,12 @@ pub struct TestBlockDevice {
 
 impl TestBlockDevice {
     pub fn as_block_device_ex(&mut self) -> BlockDeviceEx {
-        BlockDeviceEx::new((&mut self.io as &mut dyn NonBlockingBlockIo).into())
+        BlockDeviceEx::new(
+            (&mut self.io as &mut dyn NonBlockingBlockIo).into(),
+            &mut self.scratch[..],
+            self.max_gpt_entries,
+        )
+        .unwrap()
     }
 }
 
