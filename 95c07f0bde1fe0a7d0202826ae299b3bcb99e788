@@ -16,6 +16,24 @@
       "message": "nit: IIRC owners files are generally kept alphabetical",
       "revId": "95c07f0bde1fe0a7d0202826ae299b3bcb99e788",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11d5310_0405b403",
+        "filename": "gbl/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-12T23:13:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd77daa_10e62e62",
+      "revId": "95c07f0bde1fe0a7d0202826ae299b3bcb99e788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
