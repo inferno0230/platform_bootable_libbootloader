@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd77daa_10e62e62",
+        "filename": "gbl/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-12T23:07:39Z",
+      "side": 1,
+      "message": "nit: IIRC owners files are generally kept alphabetical",
+      "revId": "95c07f0bde1fe0a7d0202826ae299b3bcb99e788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
