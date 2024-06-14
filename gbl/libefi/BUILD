@@ -41,6 +41,7 @@ cc_library(
         "defs/protocols/block_io2_protocol.h",
         "defs/protocols/block_io_protocol.h",
         "defs/protocols/device_path_protocol.h",
+        "defs/protocols/image_loading_protocol.h",
         "defs/protocols/loaded_image_protocol.h",
         "defs/protocols/riscv_efi_boot_protocol.h",
         "defs/protocols/simple_network_protocol.h",
@@ -71,6 +72,8 @@ rust_bindgen(
         "--with-derive-custom-struct=EfiMemoryDescriptor=AsBytes,FromBytes,FromZeroes",
         "--allowlist-type",
         "(Efi.*)",
+        "--allowlist-var",
+        "GPT_.*",
         "--raw-line",
         """
 #![allow(non_camel_case_types)]
