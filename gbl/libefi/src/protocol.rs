@@ -24,6 +24,7 @@ pub mod android_boot;
 pub mod block_io;
 pub mod block_io2;
 pub mod device_path;
+pub mod image_loading;
 pub mod loaded_image;
 pub mod riscv;
 pub mod simple_network;
