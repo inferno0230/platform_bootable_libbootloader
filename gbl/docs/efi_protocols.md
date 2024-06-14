@@ -69,3 +69,9 @@ TODO: remove this protocol
 If present, the system is expected to boot Android. This protocol abstracts over
 implementation details in the system AB metadata and provides a common interface
 for GBL.
+
+#### GblImageLoadingProtocol
+
+If present, the GblImageLoadingProtocol is used to provide buffers to load
+different images for verification and boot process.  As well as provide list of
+partitions to be verified before booting.
