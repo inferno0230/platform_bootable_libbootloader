@@ -77,6 +77,8 @@ use protocol::{Protocol, ProtocolInfo};
 /// The Android EFI protocol implementation of an A/B slot manager.
 pub mod ab_slots;
 
+mod set;
+
 mod error {
     use super::defs::EFI_STATUS_SUCCESS;
     use super::EfiStatus;
