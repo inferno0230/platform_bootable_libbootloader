@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0767e2_a14e167d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-14T21:12:05Z",
+      "side": 1,
+      "message": "I think overall this logic looks correct, but it\u0027s unfortunately a decently complicated chunk of code, so I\u0027m worried about maintainability and subtle bugs.\n\nLet\u0027s take a quick pause here and dig a bit deeper into the possibility of using `async` to get a better idea of the complexities involved there, since IIUC that would drastically simplify this by more or less removing the state machine altogether. I\u0027ll fire off that conversation ASAP and if we determine that `async` is not feasible or just as complicated as this, then I\u0027ll come back and do one more review pass.",
+      "revId": "938bdb2a88c7b3693e4a7ce8c41819a65ddc832e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d89e90_fad9b83a",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-14T21:12:05Z",
+      "side": 1,
+      "message": "Does this have to be a `Result`? Since we\u0027re providing the buffer ourselves we know it\u0027s big enough, and it looks like that\u0027s the only error condition.",
+      "range": {
+        "startLine": 254,
+        "startChar": 17,
+        "endLine": 254,
+        "endChar": 23
+      },
+      "revId": "938bdb2a88c7b3693e4a7ce8c41819a65ddc832e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65bb19da_9d19febd",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-14T21:12:05Z",
+      "side": 1,
+      "message": "nit: do you need `core::` here?",
+      "range": {
+        "startLine": 287,
+        "startChar": 30,
+        "endLine": 287,
+        "endChar": 36
+      },
+      "revId": "938bdb2a88c7b3693e4a7ce8c41819a65ddc832e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78a977b_a5dbafb2",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-14T21:12:05Z",
+      "side": 1,
+      "message": "nit: do we need the closure here?",
+      "range": {
+        "startLine": 327,
+        "startChar": 22,
+        "endLine": 327,
+        "endChar": 26
+      },
+      "revId": "938bdb2a88c7b3693e4a7ce8c41819a65ddc832e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c45b095_e79f8f13",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-14T21:12:05Z",
+      "side": 1,
+      "message": "optional: could we use the `SafeNum` properties here to instead just let it overflow and know that case means 0 center blocks? I think the big advantage of `SafeNum` is that you can do this kind of thing without having to perform any manual checks or safeguards, e.g.\n\n```\nlet center_blocks_sz: usize \u003d (SafeNum::from(center_blocks_end) - center_blocks_start).unwrap_or(0);\n```\n\nAlso if possible I would suggest just keeping everything as a `SafeNum` as much as possible rather than converting in and out so often, and only put it back into a raw value on the API boundaries outside this module.",
+      "range": {
+        "startLine": 540,
+        "startChar": 38,
+        "endLine": 542,
+        "endChar": 25
+      },
+      "revId": "938bdb2a88c7b3693e4a7ce8c41819a65ddc832e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed35c50f_0638e00b",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-14T21:12:05Z",
+      "side": 1,
+      "message": "optional nit: it doesn\u0027t really matter since this is just an internal helper, but the fact that we need to manipulate this as a `usize` feels more like an implementation detail and the API would be a little cleaner if this took the actual buffer instead.",
+      "range": {
+        "startLine": 570,
+        "startChar": 17,
+        "endLine": 570,
+        "endChar": 22
+      },
+      "revId": "938bdb2a88c7b3693e4a7ce8c41819a65ddc832e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701a350c_7f5fad0b",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-14T21:12:05Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 574,
+        "startChar": 8,
+        "endLine": 574,
+        "endChar": 21
+      },
+      "revId": "938bdb2a88c7b3693e4a7ce8c41819a65ddc832e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec47c5f9_ee0237eb",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-14T21:12:05Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 575,
+        "startChar": 8,
+        "endLine": 575,
+        "endChar": 20
+      },
+      "revId": "938bdb2a88c7b3693e4a7ce8c41819a65ddc832e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8bded3a_4a01e138",
+        "filename": "gbl/libstorage/src/non_blocking.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-14T21:12:05Z",
+      "side": 1,
+      "message": "optional nit: again, doesn\u0027t really matter since this is internal-only but it might help readability to make the majority of this logic a separate helper e.g. something like:\n\n```\nfn new_read(...) {\n  Self::new(IoState::Read(ReadStep::Aligned(Default::default()), ...);\n}\n\nfn new_write(...) {\n  Self::new(IoState::Write(WriteStep::CopyUnalignedToScratch), ...);\n}\n```",
+      "range": {
+        "startLine": 625,
+        "startChar": 22,
+        "endLine": 625,
+        "endChar": 36
+      },
+      "revId": "938bdb2a88c7b3693e4a7ce8c41819a65ddc832e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
