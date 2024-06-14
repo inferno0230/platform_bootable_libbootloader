@@ -40,6 +40,7 @@ cc_library(
         "defs/protocols/android_boot_protocol.h",
         "defs/protocols/block_io_protocol.h",
         "defs/protocols/device_path_protocol.h",
+        "defs/protocols/image_loading_protocol.h",
         "defs/protocols/loaded_image_protocol.h",
         "defs/protocols/riscv_efi_boot_protocol.h",
         "defs/protocols/simple_network_protocol.h",
@@ -70,6 +71,8 @@ rust_bindgen(
         "--with-derive-custom-struct=EfiMemoryDescriptor=AsBytes,FromBytes,FromZeroes",
         "--allowlist-type",
         "(Efi.*)",
+        "--allowlist-var",
+        "GPT_.*",
         "--raw-line",
         """
 #![allow(non_camel_case_types)]
@@ -111,6 +114,7 @@ rust_library(
         "src/protocol/android_boot.rs",
         "src/protocol/block_io.rs",
         "src/protocol/device_path.rs",
+        "src/protocol/image_loading.rs",
         "src/protocol/loaded_image.rs",
         "src/protocol/riscv.rs",
         "src/protocol/simple_network.rs",
