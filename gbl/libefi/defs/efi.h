@@ -27,6 +27,7 @@
 #include "protocols/android_boot_protocol.h"
 #include "protocols/block_io_protocol.h"
 #include "protocols/device_path_protocol.h"
+#include "protocols/image_loading_protocol.h"
 #include "protocols/loaded_image_protocol.h"
 #include "protocols/riscv_efi_boot_protocol.h"
 #include "protocols/simple_network_protocol.h"
