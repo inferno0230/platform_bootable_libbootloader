@@ -244,6 +244,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51f47307_4e077bd5",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-17T21:56:00Z",
+      "side": 1,
+      "message": "Yikes, yeah looks like you\u0027re right. In that case I think we need to swap `merge_status` to be before `unbootable_reason` in `EfiGblSlotInfo` to pad out the 32-bit block, and we need some padding bytes in `EfiGblSlotMetadataBlock` as well.",
+      "parentUuid": "bd0c73f1_22eb2afa",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d75bb268_95d7a852",
         "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
         "patchSetId": 1
@@ -632,6 +656,30 @@
       "side": 1,
       "message": "Apparently we can, removing the cast and the comment.\n\nI\u0027m having a hard time determining what level of paranoia and distrust is reasonable when going across the FFI boundary; \u0027no trust at all\u0027 seems like a defensible position, but it isn\u0027t very practical.",
       "parentUuid": "e9a24d5c_b2cd58d1",
+      "range": {
+        "startLine": 137,
+        "startChar": 74,
+        "endLine": 137,
+        "endChar": 107
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1841fd4a_530572fe",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-17T21:56:00Z",
+      "side": 1,
+      "message": "Haha yeah I\u0027m trying to get a good feel for this as well.\n\nI think we can trust the intent of the EFI firmware, e.g. that they are not maliciously trying to hack GBL (they could just refuse to boot GBL in the first place if that was the goal). So compile-time protections like `const` are worthwhile because it gives proper guide rails to a well-intentioned protocol implementations, and if an attacker gains code execution at runtime all bets are off anyway since they could access our entire memory space directly and modify all sorts of const variables.",
+      "parentUuid": "5d1986fd_1ba7b4df",
       "range": {
         "startLine": 137,
         "startChar": 74,
