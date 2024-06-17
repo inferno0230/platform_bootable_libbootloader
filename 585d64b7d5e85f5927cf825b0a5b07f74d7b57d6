@@ -149,6 +149,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc243a4e_e19a116c",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-17T21:09:53Z",
+      "side": 1,
+      "message": "Should we mark all UEFI structs as `packed` to make sure both sides are using the exact same layout?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d75bb268_95d7a852",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-17T21:09:53Z",
+      "side": 1,
+      "message": "IIRC, *technically* C does not require a bool to be 1 byte, which could lead to struct mismatch on different toolchains/configurations. Though it looks like the UEFI standard and all our existing code uses `bool` in protocol definitions, so maybe we just don\u0027t care enough about that case to work around it.\n\nSince we already seem to have bools everywhere it\u0027s fine to keep here, but if you want to be extra-cautious and explicit `uint8_t` might be more portable.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97849a2c_ffd2297b",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-17T21:09:53Z",
+      "side": 1,
+      "message": "Similarly here, enum sizes I don\u0027t think are portable, it\u0027s up to the compiler to decide the underlying type, which means different builds might have mismatched enum sizes.\n\nIn this case the UEFI spec seems to explicitly say [not to use enums in structs](https://uefi.org/specs/UEFI/2.10/02_Overview.html#data-types):\n\n\u003e Type INT32 or UINT32. ANSI C does not define the size of sign of an enum so they should never be used in structures\n\nso let\u0027s do `uint32_t` instead.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 21
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6564face_30a452af",
         "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
         "patchSetId": 1
@@ -218,6 +287,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "208456d5_2bc8b13a",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-17T21:09:53Z",
+      "side": 1,
+      "message": "Can we just take a `u8` into this function directly? Unchecked arithmetic casting with `as` makes me nervous, and in this case means the implementation doesn\u0027t quite do what the API would have a caller believe (i.e. be able to actually use a `usize` index value).\n\nSame for other functions below.",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e59ec553_b0696ae8",
         "filename": "gbl/libefi/src/protocol/ab_slot.rs",
         "patchSetId": 1
@@ -232,6 +324,29 @@
       "range": {
         "startLine": 137,
         "startChar": 86,
+        "endLine": 137,
+        "endChar": 107
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a24d5c_b2cd58d1",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-17T21:09:53Z",
+      "side": 1,
+      "message": "Can we make the signature take `const`?",
+      "range": {
+        "startLine": 137,
+        "startChar": 74,
         "endLine": 137,
         "endChar": 107
       },
