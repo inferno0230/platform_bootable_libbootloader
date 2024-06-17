@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "368b7eb5_ed8b085a",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-17T19:06:50Z",
+      "side": 1,
+      "message": "Corrected, Should be `typedef enum EFI_UNBOOTABLE_REASON{} EfiUnbootableReason`",
+      "parentUuid": "289cdb97_4e044757",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6564face_30a452af",
         "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
         "patchSetId": 1
