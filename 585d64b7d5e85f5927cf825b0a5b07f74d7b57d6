@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8e01e6_ed3f7879",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-17T21:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5b8cc70_ae5ea518",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "289cdb97_4e044757",
@@ -147,6 +171,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe05ccc_b3afa2ad",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-17T21:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "368b7eb5_ed8b085a",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc243a4e_e19a116c",
@@ -160,6 +208,30 @@
       "writtenOn": "2024-06-17T21:09:53Z",
       "side": 1,
       "message": "Should we mark all UEFI structs as `packed` to make sure both sides are using the exact same layout?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0c73f1_22eb2afa",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-17T21:41:30Z",
+      "side": 1,
+      "message": "No other protocol or info structs are packed; it looks like the preferred alignment/offset mechanism is careful, explicit layout plus reserved fields.\nWith the slot info and metadata block structs, it should be fine.",
+      "parentUuid": "cc243a4e_e19a116c",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -193,6 +265,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a28b6fa7_b79f1716",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-17T21:41:30Z",
+      "side": 1,
+      "message": "Nor does C require true to be `1`; any nonzero value is permitted, which causes undefined behavior in rust. I\u0027ll change all the bools to `uint8_t`.",
+      "parentUuid": "d75bb268_95d7a852",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97849a2c_ffd2297b",
@@ -206,6 +302,54 @@
       "writtenOn": "2024-06-17T21:09:53Z",
       "side": 1,
       "message": "Similarly here, enum sizes I don\u0027t think are portable, it\u0027s up to the compiler to decide the underlying type, which means different builds might have mismatched enum sizes.\n\nIn this case the UEFI spec seems to explicitly say [not to use enums in structs](https://uefi.org/specs/UEFI/2.10/02_Overview.html#data-types):\n\n\u003e Type INT32 or UINT32. ANSI C does not define the size of sign of an enum so they should never be used in structures\n\nso let\u0027s do `uint32_t` instead.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 21
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47a12ee_66564038",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-17T21:41:30Z",
+      "side": 1,
+      "message": "As of C23 explicitly setting the width of an enum is allowed!\n\nExpecting to be able to use this is unrealistic, however, so changing it to a `uint32_t` and moving it earlier in the struct.",
+      "parentUuid": "97849a2c_ffd2297b",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 21
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5318aca2_5770bf94",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-17T21:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97849a2c_ffd2297b",
       "range": {
         "startLine": 53,
         "startChar": 2,
@@ -239,6 +383,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "038e4a57_f70979f4",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-17T21:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6564face_30a452af",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 9
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0ccea31_5c4c27a1",
@@ -252,6 +420,30 @@
       "writtenOn": "2024-06-17T19:05:07Z",
       "side": 1,
       "message": "Let\u0027s make this `GblSlotProtocol` for consistent",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a10332_26d351cc",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-17T21:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0ccea31_5c4c27a1",
       "range": {
         "startLine": 22,
         "startChar": 11,
@@ -285,6 +477,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cad67f4_7ff90e1c",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-17T21:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6906679_231173bd",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 72
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "208456d5_2bc8b13a",
@@ -298,6 +514,30 @@
       "writtenOn": "2024-06-17T21:09:53Z",
       "side": 1,
       "message": "Can we just take a `u8` into this function directly? Unchecked arithmetic casting with `as` makes me nervous, and in this case means the implementation doesn\u0027t quite do what the API would have a caller believe (i.e. be able to actually use a `usize` index value).\n\nSame for other functions below.",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0bceb0d_52e59053",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-17T21:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "208456d5_2bc8b13a",
       "range": {
         "startLine": 56,
         "startChar": 16,
@@ -344,6 +584,54 @@
       "writtenOn": "2024-06-17T21:09:53Z",
       "side": 1,
       "message": "Can we make the signature take `const`?",
+      "range": {
+        "startLine": 137,
+        "startChar": 74,
+        "endLine": 137,
+        "endChar": 107
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91dd8ad2_82a1a3b8",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-17T21:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e59ec553_b0696ae8",
+      "range": {
+        "startLine": 137,
+        "startChar": 86,
+        "endLine": 137,
+        "endChar": 107
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d1986fd_1ba7b4df",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-17T21:41:30Z",
+      "side": 1,
+      "message": "Apparently we can, removing the cast and the comment.\n\nI\u0027m having a hard time determining what level of paranoia and distrust is reasonable when going across the FFI boundary; \u0027no trust at all\u0027 seems like a defensible position, but it isn\u0027t very practical.",
+      "parentUuid": "e9a24d5c_b2cd58d1",
       "range": {
         "startLine": 137,
         "startChar": 74,
