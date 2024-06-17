@@ -266,6 +266,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0cb68f_857094ac",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-17T23:53:15Z",
+      "side": 1,
+      "message": "Moved fields around and substituted all enum fields and parameters with uint32_t",
+      "parentUuid": "51f47307_4e077bd5",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d75bb268_95d7a852",
