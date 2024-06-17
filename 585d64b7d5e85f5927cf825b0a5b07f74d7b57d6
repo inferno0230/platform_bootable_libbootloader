@@ -1,0 +1,218 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b8cc70_ae5ea518",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-17T19:05:07Z",
+      "side": 1,
+      "message": "As shown in the presubmit check failure, bindgen outputs are currently subject to lint check as well. Let\u0027s make these capital snake case. There are some examples in `types.h`",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8fa9fb31_8694a1bb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  UNKNOWN_REASON \u003d 0,\n  NO_MORE_TRIES,\n  SYSTEM_UPDATE,\n  USER_REQUESTED,\n  VERIFICATION_FAILURE,\n"
+            },
+            {
+              "path": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "  EMPTY_EFI_BOOT_REASON \u003d 0,\n  UNKNOWN_EFI_BOOT_REASON \u003d 1,\n  WATCHDOG \u003d 14,\n  KERNEL_PANIC \u003d 15,\n  RECOVERY \u003d 3,\n  BOOTLOADER \u003d 55,\n  COLD \u003d 56,\n  HARD \u003d 57,\n  WARM \u003d 58,\n  SHUTDOWN,  // TODO: not sure what correct value is\n  REBOOT \u003d 18,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289cdb97_4e044757",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-17T19:05:07Z",
+      "side": 1,
+      "message": "Capital snake case to prevent lint check error.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ae66d7b_bb5db53a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "typedef enum EfiUnbootableReasonCap {\n"
+            },
+            {
+              "path": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "} EfiUnbootableReasonCap;\n"
+            },
+            {
+              "path": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "  EfiUnbootableReasonCap unbootable_reason;\n"
+            },
+            {
+              "path": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "                                   EfiUnbootableReasonCap);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6564face_30a452af",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-17T19:05:07Z",
+      "side": 1,
+      "message": "It looks like most revisions are uint32_t. We can do the same to have more flexibility in case.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 9
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ccea31_5c4c27a1",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-17T19:05:07Z",
+      "side": 1,
+      "message": "Let\u0027s make this `GblSlotProtocol` for consistent",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6906679_231173bd",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-17T19:05:07Z",
+      "side": 1,
+      "message": "Let\u0027s add a brief doc for all these public interfaces.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 72
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59ec553_b0696ae8",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-17T19:05:07Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 137,
+        "startChar": 86,
+        "endLine": 137,
+        "endChar": 107
+      },
+      "revId": "585d64b7d5e85f5927cf825b0a5b07f74d7b57d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
