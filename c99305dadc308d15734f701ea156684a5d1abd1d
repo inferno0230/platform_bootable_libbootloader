@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9cc35ed_1c24ca34",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-18T17:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb32c721_ccf400d0",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "c99305dadc308d15734f701ea156684a5d1abd1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "100f2d5c_f78bcd47",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-06-18T00:13:19Z",
       "side": 1,
       "message": "Typically with UEFI calls, if you provide a buffer + size and it\u0027s too small, the protocol will fill the size param with the actual required size so the caller can try again with a larger buffer if they want.\n\nI\u0027m not quite sure what the right approach here is, it might be useful to at least support that pattern somehow, but I\u0027m not sure what\u0027s a good Rusty way to do that. I think the best thing to do would be to actually make the `EFI_BUFFER_TOO_SMALL` enum hold a `usize` where we report the required size, but that\u0027s a pretty invasive change that would require a separate effort.\n\nMaybe an extra arg `\u0026mut Option\u003cusize\u003e` that the function sets on `EFI_BUFFER_TOO_SMALL` with the required size? That feels kind of gross, but so does everything else I can think of.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 36
+      },
+      "revId": "c99305dadc308d15734f701ea156684a5d1abd1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4af902_25921e57",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-18T17:49:49Z",
+      "side": 1,
+      "message": "I\u0027m more in favor of plumbing the suggested size through `EFI_BUFFER_TOO_SMALL`.\n\nThis gets into opinionated territory, but in general I am willing to go to great lengths to avoid outparams. Buffers themselves are unavoidable because they must be caller allocated, but putting the suggested size into the error lets the caller do something like this:\n\n```\nlet mut fixed \u003d [0u8; 32];\nlet mut slice \u003d fixed.as_mut_slice();\n// Handwaving the path that allocates a little\nlet mut dynamic: Option\u003cVec\u003cu8\u003e\u003e \u003d None;\n\nmatch slot_proto.get_boot_reason(slice) {\n    Ok(_) \u003d {}\n    Err(EfiError::EfiBufferTooSmall(size)) \u003d\u003e {\n        let mut tmp \u003d Vec::with_capacity(size);\n        slice \u003d tmp.as_mut_slice();\n        dynamic \u003d Some(tmp);\n        slot_proto.get_boot_reason(slice)?;\n    }\n    Err(e) \u003d\u003e { return Err(e); }\n}\n\nuse_boot_reason(slice);\n```\n\nIt\u0027s easier to have idiomatic error handling and control flow if we put the resize into the error.\n\nIf that seems reasonable, I can rework the buffer-too-small error in a followup or prereq PR and patch it here, too. It\u0027s too disjoint of a change to include here directly.",
+      "parentUuid": "100f2d5c_f78bcd47",
       "range": {
         "startLine": 121,
         "startChar": 0,
