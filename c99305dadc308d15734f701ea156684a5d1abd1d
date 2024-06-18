@@ -111,6 +111,30 @@
       },
       "revId": "c99305dadc308d15734f701ea156684a5d1abd1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba73187_4a61bb0a",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-18T17:55:59Z",
+      "side": 1,
+      "message": "OK yeah I agree that would be the best solution, let\u0027s give it a shot in a follow-up then. One really cool thing with that approach might be the possibility of a generic wrapper that makes it easy to apply that pattern for any EFI protocol call, I remember it being super annoying in Gigaboot to have to write similar code for that kind of thing in a bunch of different places.",
+      "parentUuid": "fe4af902_25921e57",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 36
+      },
+      "revId": "c99305dadc308d15734f701ea156684a5d1abd1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
