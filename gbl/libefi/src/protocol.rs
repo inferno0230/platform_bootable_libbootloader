@@ -113,13 +113,47 @@ macro_rules! efi_call {
     };
 }
 
+#[macro_export]
+macro_rules! efi_call_better_size {
+    ( $sizevar:ident, $method:expr, $($x:expr),*$(,)? ) => {
+        {
+            use core::num::NonZeroUsize;
+            use crate::defs::*;
+
+            let res: EfiResult<()> = match $method {
+                None => Err(EFI_STATUS_NOT_FOUND.into()),
+                Some(f) => {
+                    // Don't match on (f(...), $sizevar)
+                    // because f should modify $sizevar
+                    // on BUFFER_TOO_SMALL, and we want to make sure
+                    // that it is evaluated *after* the call.
+                    match f($($x,)*) {
+                        EFI_STATUS_BUFFER_TOO_SMALL => {
+                            match NonZeroUsize::try_from($sizevar) {
+                                Ok(size) => Err(size.into()),
+                                _ => Err(EFI_STATUS_BUFFER_TOO_SMALL.into())
+                            }
+                        }
+                        r => map_efi_err(r),
+                    }
+                }
+            };
+            res
+        }
+    };
+}
+
 // Following are protocol specific implementations for Protocol<T>.
 // TODO(300168989): Consdier splitting each protocol into separate file as we add more protocols.
 
 #[cfg(test)]
 mod test {
     use super::*;
+
+    use crate::error::*;
+    use crate::map_efi_err;
     use crate::test::*;
+    use core::num::NonZeroUsize;
 
     #[test]
     fn test_dont_close_protocol_without_device_handle() {
@@ -138,5 +172,31 @@ mod test {
                 assert_eq!(traces.borrow_mut().close_protocol_trace.inputs.len(), 0);
             });
         })
+    }
+
+    #[test]
+    fn test_efi_call_better_size() {
+        let func = |s: &mut usize| {
+            *s *= 10;
+            EFI_STATUS_BUFFER_TOO_SMALL
+        };
+
+        let mut size = 2112;
+
+        let mut res = efi_call_better_size!(size, Some(func), &mut size);
+        assert_eq!(size, 21120);
+        assert_eq!(res, Err(EfiError::from(NonZeroUsize::try_from(21120).unwrap())));
+
+        size = 0;
+        res = efi_call_better_size!(size, Some(func), &mut size);
+        assert_eq!(res, Err(EFI_STATUS_BUFFER_TOO_SMALL.into()));
+
+        let timeout = |_: &mut usize| EFI_STATUS_TIMEOUT;
+        res = efi_call_better_size!(size, Some(timeout), &mut size);
+        assert_eq!(res, Err(EFI_STATUS_TIMEOUT.into()));
+
+        let succeed = |_: &mut usize| EFI_STATUS_SUCCESS;
+        res = efi_call_better_size!(size, Some(succeed), &mut size);
+        assert_eq!(res, Ok(()));
     }
 }
