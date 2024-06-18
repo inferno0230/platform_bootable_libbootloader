@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d4b05e_666c9dc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-18T23:00:08Z",
+      "side": 1,
+      "message": "This is deliberately unpolished: I wanted to see what other people thought of the design before cleaning up names and macro safety checks.",
+      "revId": "8b576772fc643a923271a0e1e6100f601e84c8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
