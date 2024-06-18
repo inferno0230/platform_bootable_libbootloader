@@ -17,7 +17,7 @@ use crate::defs::{
     EfiUnbootableReason, EFI_STATUS_INVALID_PARAMETER, EFI_STATUS_NOT_FOUND,
 };
 use crate::protocol::{Protocol, ProtocolInfo};
-use crate::{efi_call, error::EfiError, map_efi_err, EfiResult};
+use crate::{efi_call, efi_call_better_size, error::EfiError, map_efi_err, EfiResult};
 
 pub struct GblSlotProtocol;
 
@@ -115,7 +115,8 @@ impl<'a> Protocol<'a, GblSlotProtocol> {
         // `subreason_size` is an in-out parameter. It is not retained, and it outlives the call.
         // `subreason` remains valid during the call.
         unsafe {
-            efi_call!(
+            efi_call_better_size!(
+                subreason_size,
                 self.interface()?.get_boot_reason,
                 self.interface,
                 &mut reason,

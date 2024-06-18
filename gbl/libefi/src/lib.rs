@@ -75,13 +75,16 @@ use protocol::simple_text_output::SimpleTextOutputProtocol;
 use protocol::{Protocol, ProtocolInfo};
 
 mod error {
-    use super::defs::EFI_STATUS_SUCCESS;
+    use super::defs::{EFI_STATUS_BUFFER_TOO_SMALL, EFI_STATUS_SUCCESS};
     use super::EfiStatus;
+
+    use core::num::NonZeroUsize;
 
     #[derive(Debug, Copy, Clone, PartialEq)]
     pub enum ErrorTypes {
         Unknown,
         EfiStatusError(EfiStatus),
+        EfiBufferTooSmall(Option<NonZeroUsize>),
     }
 
     #[derive(Debug, PartialEq)]
@@ -95,19 +98,28 @@ mod error {
         /// Checks if the error is a particular EFI error.
         pub fn is_efi_err(&self, code: EfiStatus) -> bool {
             *self == code.into()
+                || (matches!(self.0, ErrorTypes::EfiBufferTooSmall(_))
+                    && code == EFI_STATUS_BUFFER_TOO_SMALL)
         }
     }
 
     impl From<EfiStatus> for EfiError {
-        fn from(efi_status: EfiStatus) -> EfiError {
-            EfiError(match efi_status {
+        fn from(efi_status: EfiStatus) -> Self {
+            Self(match efi_status {
                 EFI_STATUS_SUCCESS => ErrorTypes::Unknown,
+                EFI_STATUS_BUFFER_TOO_SMALL => ErrorTypes::EfiBufferTooSmall(None),
                 _ => ErrorTypes::EfiStatusError(
                     // Remove the highest bit in the error code so that it's eaiser to interpret
                     // when printing.
                     efi_status & !(1 << (core::mem::size_of::<EfiStatus>() * 8 - 1)),
                 ),
             })
+        }
+    }
+
+    impl From<NonZeroUsize> for EfiError {
+        fn from(size: NonZeroUsize) -> Self {
+            Self(ErrorTypes::EfiBufferTooSmall(Some(size)))
         }
     }
 }
