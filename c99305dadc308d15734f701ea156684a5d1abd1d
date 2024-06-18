@@ -135,6 +135,30 @@
       },
       "revId": "c99305dadc308d15734f701ea156684a5d1abd1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee493f3_2637d15a",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-18T18:00:13Z",
+      "side": 1,
+      "message": "Sounds good, I\u0027ll merge this as-is and start on the followup immediately.",
+      "parentUuid": "5ba73187_4a61bb0a",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 36
+      },
+      "revId": "c99305dadc308d15734f701ea156684a5d1abd1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
