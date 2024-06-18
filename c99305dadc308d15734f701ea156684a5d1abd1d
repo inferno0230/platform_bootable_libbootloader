@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb32c721_ccf400d0",
+        "filename": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-18T00:13:19Z",
+      "side": 1,
+      "message": "nit: we briefly mentioned on the doc, but as long as we\u0027re using the common UEFI 32-bit revision here we might as well start with 0x00010000 to match the major/minor standard too, even if we don\u0027t plan to use it the extra flexibility might be handy.",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b6a7fc87_76d9132f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/defs/protocols/ab_slot_protocol.h",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  // Currently must contain 0x00010000\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c99305dadc308d15734f701ea156684a5d1abd1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100f2d5c_f78bcd47",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-18T00:13:19Z",
+      "side": 1,
+      "message": "Typically with UEFI calls, if you provide a buffer + size and it\u0027s too small, the protocol will fill the size param with the actual required size so the caller can try again with a larger buffer if they want.\n\nI\u0027m not quite sure what the right approach here is, it might be useful to at least support that pattern somehow, but I\u0027m not sure what\u0027s a good Rusty way to do that. I think the best thing to do would be to actually make the `EFI_BUFFER_TOO_SMALL` enum hold a `usize` where we report the required size, but that\u0027s a pretty invasive change that would require a separate effort.\n\nMaybe an extra arg `\u0026mut Option\u003cusize\u003e` that the function sets on `EFI_BUFFER_TOO_SMALL` with the required size? That feels kind of gross, but so does everything else I can think of.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 36
+      },
+      "revId": "c99305dadc308d15734f701ea156684a5d1abd1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
