@@ -29,7 +29,8 @@ use efi::{
 };
 use fdt::FdtHeader;
 use gbl_storage::{
-    required_scratch_size, AsBlockDevice, AsMultiBlockDevices, BlockInfo, BlockIo, BlockIoError,
+    required_scratch_size, AsMultiBlockDevices, BlockInfo, BlockIo, BlockIoError, BlockIoSync,
+    SyncBlockDevice,
 };
 
 pub const EFI_DTB_TABLE_GUID: EfiGuid =
@@ -63,7 +64,7 @@ pub fn aligned_subslice(bytes: &mut [u8], alignment: usize) -> Result<&mut [u8]>
 // Implement a block device on top of BlockIoProtocol
 pub struct EfiBlockIo<'a>(pub Protocol<'a, BlockIoProtocol>);
 
-impl BlockIo for EfiBlockIo<'_> {
+impl BlockIoSync for EfiBlockIo<'_> {
     fn info(&mut self) -> BlockInfo {
         BlockInfo {
             block_size: self.0.media().unwrap().block_size as u64,
@@ -93,7 +94,7 @@ impl BlockIo for EfiBlockIo<'_> {
     }
 }
 
-/// `EfiGptDevice` wraps a `EfiBlockIo` and implements `AsBlockDevice` interface.
+/// `EfiGptDevice` wraps a `EfiBlockIo` and implements `SyncBlockDevice` interface.
 pub struct EfiGptDevice<'a> {
     io: EfiBlockIo<'a>,
     scratch: Vec<u8>,
@@ -105,14 +106,14 @@ impl<'a> EfiGptDevice<'a> {
     /// Initialize from a `BlockIoProtocol` EFI protocol
     pub fn new(protocol: Protocol<'a, BlockIoProtocol>) -> Result<Self> {
         let mut io = EfiBlockIo(protocol);
-        let scratch = vec![0u8; required_scratch_size(&mut io, MAX_GPT_ENTRIES)?];
+        let scratch = vec![0u8; required_scratch_size(io.info(), MAX_GPT_ENTRIES)?];
         Ok(Self { io, scratch })
     }
 }
 
-impl AsBlockDevice for EfiGptDevice<'_> {
-    fn with(&mut self, f: &mut dyn FnMut(&mut dyn BlockIo, &mut [u8], u64)) {
-        f(&mut self.io, &mut self.scratch[..], MAX_GPT_ENTRIES)
+impl SyncBlockDevice for EfiGptDevice<'_> {
+    fn with(&mut self, f: &mut dyn FnMut(&mut BlockIo, &mut [u8], u64)) {
+        f(&mut BlockIo::Sync(&mut self.io), &mut self.scratch[..], MAX_GPT_ENTRIES)
     }
 }
 
@@ -121,7 +122,7 @@ pub struct EfiMultiBlockDevices<'a>(pub alloc::vec::Vec<EfiGptDevice<'a>>);
 impl AsMultiBlockDevices for EfiMultiBlockDevices<'_> {
     fn for_each(
         &mut self,
-        f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64),
+        f: &mut dyn FnMut(&mut dyn SyncBlockDevice, u64),
     ) -> core::result::Result<(), Option<&'static str>> {
         for (idx, ele) in self.0.iter_mut().enumerate() {
             f(ele, u64::try_from(idx).unwrap());

@@ -25,7 +25,7 @@ use core::{
     result::Result,
 };
 use gbl_storage::{
-    required_scratch_size, AsBlockDevice, AsMultiBlockDevices, BlockDevice, BlockIo,
+    required_scratch_size, AsMultiBlockDevices, BlockDevice, BlockIoSync, SyncBlockDevice,
 };
 use safemath::SafeNum;
 
@@ -66,7 +66,7 @@ missing:
 pub trait GblOps {
     /// Iterates block devices on the platform.
     ///
-    /// For each block device, implementation should call `f` with its 1) `BlockIo` trait
+    /// For each block device, implementation should call `f` with its 1) `BlockIoSync` trait
     /// implementation, 2) a unique u64 ID and 3) maximum number of gpt entries. If the maximum
     /// entries is 0, it is considered that the block should not use GPT.
     ///
@@ -75,7 +75,7 @@ pub trait GblOps {
     /// be returned. Dynamic media change is not supported for now.
     fn visit_block_devices(
         &mut self,
-        f: &mut dyn FnMut(&mut dyn BlockIo, u64, u64),
+        f: &mut dyn FnMut(&mut dyn BlockIoSync, u64, u64),
     ) -> Result<(), GblOpsError>;
 
     /// Prints a ASCII character to the platform console.
@@ -100,7 +100,7 @@ pub trait GblOps {
 
     /// Callback for when fastboot mode is requested.
     // Nevertype could be used here when it is stable https://github.com/serde-rs/serde/issues/812
-    fn do_fastboot<B: gbl_storage::AsBlockDevice>(
+    fn do_fastboot<B: gbl_storage::SyncBlockDevice>(
         &self,
         cursor: &mut slots::Cursor<B, impl slots::Manager>,
     ) -> GblResult<()> {
@@ -115,7 +115,7 @@ pub trait GblOps {
     }
 
     /// Load and initialize a slot manager and return a cursor over the manager on success.
-    fn load_slot_interface<'b, B: gbl_storage::AsBlockDevice, M: slots::Manager>(
+    fn load_slot_interface<'b, B: gbl_storage::SyncBlockDevice, M: slots::Manager>(
         &mut self,
         block_device: &'b mut B,
         boot_token: slots::BootToken,
@@ -129,7 +129,7 @@ pub trait GblOps {
         let mut res = Ok(());
         self.visit_block_devices(&mut |io, id, max_gpt_entries| {
             res = (|| {
-                total += required_scratch_size(io, max_gpt_entries).unwrap();
+                total += required_scratch_size(io.info(), max_gpt_entries).unwrap();
                 Ok(())
             })();
         })?;
@@ -166,13 +166,14 @@ impl<'a, 'b, T: GblOps> GblUtils<'a, 'b, T> {
 impl<T: GblOps> AsMultiBlockDevices for GblUtils<'_, '_, T> {
     fn for_each(
         &mut self,
-        f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64),
+        f: &mut dyn FnMut(&mut dyn SyncBlockDevice, u64),
     ) -> core::result::Result<(), Option<&'static str>> {
         let mut scratch_offset = SafeNum::ZERO;
         self.ops
             .visit_block_devices(&mut |io, id, max_gpt_entries| {
                 // Not expected to fail as `Self::new()` should have checked any overflow.
-                let scratch_size: usize = required_scratch_size(io, max_gpt_entries).unwrap();
+                let scratch_size: usize =
+                    required_scratch_size(io.info(), max_gpt_entries).unwrap();
                 let scratch =
                     &mut self.scratch[scratch_offset.try_into().unwrap()..][..scratch_size];
                 scratch_offset += scratch_size;
@@ -198,7 +199,7 @@ pub struct DefaultGblOps {}
 impl GblOps for DefaultGblOps {
     fn visit_block_devices(
         &mut self,
-        f: &mut dyn FnMut(&mut dyn BlockIo, u64, u64),
+        f: &mut dyn FnMut(&mut dyn BlockIoSync, u64, u64),
     ) -> Result<(), GblOpsError> {
         Err(GblOpsError(Some("unimplemented")))
     }

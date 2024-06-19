@@ -12,22 +12,22 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::{AsBlockDevice, BlockIo, Partition, Result, StorageError};
+use crate::{BlockIo, Partition, Result, StorageError, SyncBlockDevice};
 
 /// `AsMultiBlockDevices` provides APIs for finding/reading/writing raw data or GPT partitions from
 /// multiple block devices.
 pub trait AsMultiBlockDevices {
-    /// Calls closure `f` for each `AsBlockDevice` object and its unique `id` until reaching end.
+    /// Calls closure `f` for each `SyncBlockDevice` object and its unique `id` until reaching end.
     fn for_each(
         &mut self,
-        f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64),
+        f: &mut dyn FnMut(&mut dyn SyncBlockDevice, u64),
     ) -> core::result::Result<(), Option<&'static str>>;
 
-    /// Calls closure `f` for each `AsBlockDevice` object and its unique `id` until reaching end of
+    /// Calls closure `f` for each `SyncBlockDevice` object and its unique `id` until reaching end of
     /// returnning true.
     fn for_each_until(
         &mut self,
-        f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64) -> bool,
+        f: &mut dyn FnMut(&mut dyn SyncBlockDevice, u64) -> bool,
     ) -> Result<()> {
         let mut stop = false;
         self.for_each(&mut |io, id| {
@@ -47,7 +47,7 @@ pub trait AsMultiBlockDevices {
 
     /// Syncs gpt for all block devices. Caller provides a callback for handling sync error for
     /// each block device.
-    fn sync_gpt_all(&mut self, f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64, StorageError)) {
+    fn sync_gpt_all(&mut self, f: &mut dyn FnMut(&mut dyn SyncBlockDevice, u64, StorageError)) {
         let _ = self.for_each_until(&mut |v, id| {
             match v.sync_gpt() {
                 Err(e) => f(v, id, e),
@@ -100,7 +100,7 @@ pub trait AsMultiBlockDevices {
 impl<T: ?Sized + AsMultiBlockDevices> AsMultiBlockDevices for &mut T {
     fn for_each(
         &mut self,
-        f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64),
+        f: &mut dyn FnMut(&mut dyn SyncBlockDevice, u64),
     ) -> core::result::Result<(), Option<&'static str>> {
         (*self).for_each(&mut |io, id| f(io, id))
     }
@@ -109,7 +109,7 @@ impl<T: ?Sized + AsMultiBlockDevices> AsMultiBlockDevices for &mut T {
 /// Iterates and runs a closure on each block device until `Ok(R)` is returned.
 fn until_ok<F, R>(devs: &mut (impl AsMultiBlockDevices + ?Sized), mut f: F) -> Result<R>
 where
-    F: FnMut(&mut dyn AsBlockDevice, u64) -> Result<R>,
+    F: FnMut(&mut dyn SyncBlockDevice, u64) -> Result<R>,
 {
     let mut res: Result<R> = Err(StorageError::BlockDeviceNotFound);
     devs.for_each_until(&mut |v, id| {
@@ -122,7 +122,7 @@ where
 /// Finds the first block device with the given ID and runs a closure with it.
 fn with_id<F, R>(devs: &mut (impl AsMultiBlockDevices + ?Sized), dev_id: u64, mut f: F) -> Result<R>
 where
-    F: FnMut(&mut dyn AsBlockDevice) -> R,
+    F: FnMut(&mut dyn SyncBlockDevice) -> R,
 {
     until_ok(devs, |dev, id| match dev_id == id {
         true => Ok(f(dev)),
@@ -131,14 +131,14 @@ where
 }
 
 /// `SelectedBlockDevice` is returned by `AsMultiBlockDevices::get()` and provides access to
-/// the `AsBlockDevice` object of the given id.
+/// the `SyncBlockDevice` object of the given id.
 pub struct SelectedBlockDevice<'a> {
     devs: &'a mut dyn AsMultiBlockDevices,
     id: u64,
 }
 
-impl AsBlockDevice for SelectedBlockDevice<'_> {
-    fn with(&mut self, f: &mut dyn FnMut(&mut dyn BlockIo, &mut [u8], u64)) {
+impl SyncBlockDevice for SelectedBlockDevice<'_> {
+    fn with(&mut self, f: &mut dyn FnMut(&mut BlockIo, &mut [u8], u64)) {
         let _ = with_id(self.devs, self.id, |dev| dev.with(f));
     }
 }
@@ -146,7 +146,7 @@ impl AsBlockDevice for SelectedBlockDevice<'_> {
 #[cfg(test)]
 mod test {
     use gbl_storage_testlib::{
-        AsBlockDevice, AsMultiBlockDevices, TestBlockDeviceBuilder, TestMultiBlockDevices,
+        AsMultiBlockDevices, SyncBlockDevice, TestBlockDeviceBuilder, TestMultiBlockDevices,
     };
 
     #[test]

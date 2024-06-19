@@ -406,11 +406,11 @@ pub trait Manager: private::SlotGet {
     /// This is useful for partition based slot setups,
     /// where we do not write back every interaction in order to coalesce writes
     /// and preserve disk lifetime.
-    fn write_back<B: gbl_storage::AsBlockDevice>(&mut self, block_dev: &mut B) {}
+    fn write_back<B: gbl_storage::SyncBlockDevice>(&mut self, block_dev: &mut B) {}
 }
 
 /// RAII helper object for coalescing changes.
-pub struct Cursor<'a, B: gbl_storage::AsBlockDevice, M: Manager> {
+pub struct Cursor<'a, B: gbl_storage::SyncBlockDevice, M: Manager> {
     /// The backing manager for slot metadata.
     pub ctx: M,
     /// The backing disk. Used for partition-backed metadata implementations
@@ -418,7 +418,7 @@ pub struct Cursor<'a, B: gbl_storage::AsBlockDevice, M: Manager> {
     pub block_dev: &'a mut B,
 }
 
-impl<'a, B: gbl_storage::AsBlockDevice, M: Manager> Drop for Cursor<'a, B, M> {
+impl<'a, B: gbl_storage::SyncBlockDevice, M: Manager> Drop for Cursor<'a, B, M> {
     fn drop(&mut self) {
         self.ctx.write_back(&mut self.block_dev);
     }

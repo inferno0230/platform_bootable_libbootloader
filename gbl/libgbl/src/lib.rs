@@ -248,7 +248,7 @@ where
     ///
     /// * `Ok(Cursor)` - Cursor object that manages a Manager
     /// * `Err(Error)` - on failure
-    pub fn load_slot_interface<'b, B: gbl_storage::AsBlockDevice, M: Manager>(
+    pub fn load_slot_interface<'b, B: gbl_storage::SyncBlockDevice, M: Manager>(
         &mut self,
         block_device: &'b mut B,
     ) -> Result<Cursor<'b, B, M>> {
@@ -401,7 +401,7 @@ where
     /// * `Err(Error)` - on failure
     // Nevertype could be used here when it is stable https://github.com/serde-rs/serde/issues/812
     #[allow(clippy::too_many_arguments)]
-    pub fn load_verify_boot<'b: 'c, 'c, 'd: 'b, B: gbl_storage::AsBlockDevice>(
+    pub fn load_verify_boot<'b: 'c, 'c, 'd: 'b, B: gbl_storage::SyncBlockDevice>(
         &mut self,
         avb_ops: &mut impl avb::Ops<'b>,
         partitions_ram_map: &'d mut [PartitionRamMap<'b, 'c>],
@@ -448,7 +448,7 @@ where
         false
     }
 
-    fn lvb_inner<'b: 'c, 'c, 'd: 'b, 'e, B: gbl_storage::AsBlockDevice>(
+    fn lvb_inner<'b: 'c, 'c, 'd: 'b, 'e, B: gbl_storage::SyncBlockDevice>(
         &mut self,
         avb_ops: &mut impl avb::Ops<'b>,
         ramdisk: &mut Ramdisk,

@@ -13,10 +13,12 @@
 // limitations under the License.
 use core::cell::RefCell;
 use crc32fast::Hasher;
+use gbl_async::block_on;
 pub use gbl_storage::{
-    alignment_scratch_size, is_aligned, is_buffer_aligned, required_scratch_size, AsBlockDevice,
-    AsMultiBlockDevices, BlockDeviceEx, BlockInfo, BlockIo, BlockIoError, GptEntry, GptHeader,
-    IoStatus, NonBlockingBlockIo, GPT_MAGIC, GPT_NAME_LEN_U16,
+    alignment_scratch_size, is_aligned, is_buffer_aligned, read_blocks_async,
+    required_scratch_size, write_blocks_async, AsMultiBlockDevices, BlockInfo, BlockIo,
+    BlockIoAsync, BlockIoError, BlockIoSync, GptEntry, GptHeader, IoStatus, SyncBlockDevice,
+    GPT_MAGIC, GPT_NAME_LEN_U16,
 };
 use safemath::SafeNum;
 use std::collections::BTreeMap;
@@ -69,7 +71,7 @@ enum NonBlockingIoState {
     Ready(IoStatus),
 }
 
-/// Helper `gbl_storage::BlockIo` struct for TestBlockDevice.
+/// Helper `gbl_storage::BlockIoSync` struct for TestBlockDevice.
 pub struct TestBlockIo {
     /// The storage block size in bytes.
     pub block_size: u64,
@@ -91,23 +93,25 @@ impl TestBlockIo {
     }
 
     fn check_alignment(&mut self, buffer: &[u8]) -> bool {
-        matches!(is_buffer_aligned(buffer, self.alignment()), Ok(true))
-            && matches!(is_aligned(buffer.len().into(), self.block_size().into()), Ok(true))
+        let info = BlockIoSync::info(self);
+        matches!(is_buffer_aligned(buffer, info.alignment), Ok(true))
+            && matches!(is_aligned(buffer.len().into(), info.block_size.into()), Ok(true))
     }
 }
 
-impl BlockIo for TestBlockIo {
+impl BlockIoSync for TestBlockIo {
     fn info(&mut self) -> BlockInfo {
-        NonBlockingBlockIo::info(self)
+        BlockIoAsync::info(self)
     }
 
     fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<(), BlockIoError> {
-        // `BlockIo` is implemented for `&mut dyn NonBlockingBlockIo`
-        BlockIo::read_blocks(&mut (self as &mut dyn NonBlockingBlockIo), blk_offset, out)
+        block_on(|| read_blocks_async(self as &mut dyn BlockIoAsync, blk_offset, out)).unwrap();
+        Ok(())
     }
 
     fn write_blocks(&mut self, blk_offset: u64, data: &mut [u8]) -> Result<(), BlockIoError> {
-        BlockIo::write_blocks(&mut (self as &mut dyn NonBlockingBlockIo), blk_offset, data)
+        block_on(|| write_blocks_async(self as &mut dyn BlockIoAsync, blk_offset, data)).unwrap();
+        Ok(())
     }
 }
 
@@ -119,7 +123,7 @@ impl BlockIo for TestBlockIo {
 // * `Self::check_status()` does not dereference the input pointer.
 // * `TestBlockIo::io` is set to `Some(NonBlockingIoState(Pending(_, _, buffer, _)))` and retains
 //   the buffer only on success (returning Ok(())).
-unsafe impl NonBlockingBlockIo for TestBlockIo {
+unsafe impl BlockIoAsync for TestBlockIo {
     /// Returns a `BlockInfo` for the block device.
     fn info(&mut self) -> BlockInfo {
         BlockInfo {
@@ -207,17 +211,11 @@ unsafe impl NonBlockingBlockIo for TestBlockIo {
 
 /// Simple RAM based block device used by unit tests.
 pub struct TestBlockDevice {
-    /// The BlockIo helper struct.
+    /// The mock block device.
     pub io: TestBlockIo,
     /// In-memory backing store.
     pub scratch: Vec<u8>,
     max_gpt_entries: u64,
-}
-
-impl TestBlockDevice {
-    pub fn as_block_device_ex(&mut self) -> BlockDeviceEx {
-        BlockDeviceEx::new((&mut self.io as &mut dyn NonBlockingBlockIo).into())
-    }
 }
 
 impl From<&[u8]> for TestBlockDevice {
@@ -226,9 +224,9 @@ impl From<&[u8]> for TestBlockDevice {
     }
 }
 
-impl AsBlockDevice for TestBlockDevice {
-    fn with(&mut self, f: &mut dyn FnMut(&mut dyn BlockIo, &mut [u8], u64)) {
-        f(&mut self.io, &mut self.scratch[..], self.max_gpt_entries)
+impl SyncBlockDevice for TestBlockDevice {
+    fn with(&mut self, f: &mut dyn FnMut(&mut BlockIo, &mut [u8], u64)) {
+        f(&mut BlockIo::Async(&mut self.io), &mut self.scratch[..], self.max_gpt_entries)
     }
 }
 
@@ -400,7 +398,9 @@ impl<'a> TestBlockDeviceBuilder<'a> {
         let mut io = TestBlockIo::new(self.block_size, self.alignment, storage);
         let scratch_size = match self.scratch_size {
             Some(s) => s,
-            None => required_scratch_size(&mut io, self.max_gpt_entries).unwrap(),
+            None => {
+                required_scratch_size(BlockIoSync::info(&mut io), self.max_gpt_entries).unwrap()
+            }
         };
         TestBlockDevice {
             io,
@@ -540,7 +540,7 @@ pub struct TestMultiBlockDevices(pub Vec<TestBlockDevice>);
 impl AsMultiBlockDevices for TestMultiBlockDevices {
     fn for_each(
         &mut self,
-        f: &mut dyn FnMut(&mut dyn AsBlockDevice, u64),
+        f: &mut dyn FnMut(&mut dyn SyncBlockDevice, u64),
     ) -> core::result::Result<(), Option<&'static str>> {
         let _ = self
             .0

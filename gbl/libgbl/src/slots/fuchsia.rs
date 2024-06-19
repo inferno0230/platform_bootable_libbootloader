@@ -283,7 +283,7 @@ impl Manager for SlotBlock<'_, AbrData> {
         }
     }
 
-    fn write_back<B: gbl_storage::AsBlockDevice>(&mut self, block_dev: &mut B) {
+    fn write_back<B: gbl_storage::SyncBlockDevice>(&mut self, block_dev: &mut B) {
         self.sync_to_disk(block_dev);
     }
 }
@@ -301,7 +301,7 @@ impl<'a> SlotBlock<'a, AbrData> {
 mod test {
     use super::*;
     use crate::slots::{partition::CacheStatus, Cursor};
-    use gbl_storage::AsBlockDevice;
+    use gbl_storage::SyncBlockDevice;
     use gbl_storage_testlib::TestBlockDevice;
 
     #[test]
