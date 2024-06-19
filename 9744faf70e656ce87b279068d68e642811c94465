@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38ce4c3_8cea6566",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-19T00:18:16Z",
+      "side": 1,
+      "message": "I\u0027m a little worried that this means the caller has to know internal details about how the EFI call is made in order to handle errors properly - e.g. whether you expect a raw `EfiStatus` or the higher-level `EfiBufferTooSmall` depends on the internal implementation of the wrapper.\n\nWould it help anything to define a separate error type here for functions that do buffer size handling like this? If we define `From\u003c\u003e` for each of them into the other then callers should be able to just use `?` in either case and get automatic `Result` type conversion, but it would make it so that the compiler tells you which to expect:\n\n```\nmatch no_buffer_size_handling(foo) {\n  ErrorTypes::Unknown \u003d\u003e ...\n  ErrorTypes::EfiStatusError(e) \u003d\u003e ...\n}\n\nmatch buffer_size_handling(foo) {\n  ErrorTypesWithBufferSize::Unknown \u003d\u003e ...\n  ErrorTypesWithBufferSize::EfiStatusError(e) \u003d\u003e ... /* will never be BUFFER_TOO_SMALL here */\n  ErrorTypesWithBufferSize::BufferTooSmall(required_size) \u003d\u003e ...\n}\n```",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 48
+      },
+      "revId": "9744faf70e656ce87b279068d68e642811c94465",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9930bfc_1d2134f5",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-19T00:18:16Z",
+      "side": 1,
+      "message": "optional: it would be super slick if this could be some sort of optional tag inside `efi_call()` rather than a whole separate macro, so usage could be something like:\n\n```\n// Normal EFI call - no size handling.\nefi_call!(get_foo, interface, \u0026mut foo, \u0026mut foo_size);\n\n// EFI call with built-in `EFI_STATUS_BUFFER_TOO_SMALL` handling.\nefi_call!(get_foo, interface, \u0026mut foo, #[buffer_size] \u0026mut foo_size);\n```\n\nHowever this would most likely require proc-macros which sounds like it\u0027s a *lot* more complicated, so it might not be worth the extra effort.",
+      "range": {
+        "startLine": 119,
+        "startChar": 16,
+        "endLine": 119,
+        "endChar": 31
+      },
+      "revId": "9744faf70e656ce87b279068d68e642811c94465",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
