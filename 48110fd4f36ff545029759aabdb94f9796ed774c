@@ -245,6 +245,30 @@
       },
       "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79223c2d_0e7ca61d",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-20T20:14:44Z",
+      "side": 1,
+      "message": "Ah right I forgot about that. Yeah let\u0027s try this for now, and if it turns out not to scale well to our different targets then we can re-visit.",
+      "parentUuid": "f8882ca3_5276bbae",
+      "range": {
+        "startLine": 208,
+        "startChar": 6,
+        "endLine": 208,
+        "endChar": 12
+      },
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
