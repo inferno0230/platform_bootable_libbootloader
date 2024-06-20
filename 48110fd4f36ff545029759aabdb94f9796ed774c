@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cd0babc_d1b84d6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-20T19:42:32Z",
+      "side": 1,
+      "message": "I think this is easier and more scalable.\n\nThe only issue is that there will likely need to be some sort of dynamic allocation in order for task spawning/scheduling to work. Mainly because Futures are immovable and async blocks are anonymously typed. This won\u0027t be a problem in the EFI environment, but for libgbl, some fastboot code will need to be moved out to be a separate kinds of libraries that assume alloc.",
+      "parentUuid": "ef6dd2af_b51fb020",
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86b3fa0d_53968911",
         "filename": "gbl/libasync/src/lib.rs",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-20T17:14:34Z",
       "side": 1,
       "message": "nit: I would add a bit more detail here e.g. mentioning that this is a very bare-bones async implementation that just always polls tasks, with no support for sleep/wake, threading, etc.",
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0dd7c15_243f3c3d",
+        "filename": "gbl/libasync/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-20T19:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86b3fa0d_53968911",
       "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca6d503a_20d3ff67",
+        "filename": "gbl/libstorage/src/algorithm.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-20T19:42:32Z",
+      "side": 1,
+      "message": "Done. Changed to be the same as `write_aligned_all()` into ` let blk_offset \u003d check_range(io.info(), offset, out)?.try_into()?;`. I don\u0027t remember how it end up differently in this form.",
+      "parentUuid": "9d001251_1f13f6bc",
+      "range": {
+        "startLine": 117,
+        "startChar": 75,
+        "endLine": 117,
+        "endChar": 77
+      },
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "196bc1d6_4df203a6",
@@ -71,6 +131,24 @@
       "writtenOn": "2024-06-20T17:14:34Z",
       "side": 1,
       "message": "I assume these functions are identical to before just with `await` on all the I/O access, so I didn\u0027t really look at them, but LMK if there are any significant changes here and I should do a real review.",
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07d01e8_b0b772a1",
+        "filename": "gbl/libstorage/src/algorithm.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-20T19:42:32Z",
+      "side": 1,
+      "message": "Done. Yes they are the same except the await.",
+      "parentUuid": "196bc1d6_4df203a6",
       "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -98,6 +176,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "308703f9_d17eef69",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-20T19:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ba5b1d8_1ef2b842",
+      "range": {
+        "startLine": 206,
+        "startChar": 13,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef9d53da_a8aea254",
@@ -111,6 +213,30 @@
       "writtenOn": "2024-06-20T17:14:34Z",
       "side": 1,
       "message": "Would we potentially be able to make this safe by just making the trait functions `async` instead? I think this is supported as of Rust 1.75 and it looks like we\u0027re past that.\n\nOr would that make implementing the trait a lot more complicated? My hope/understanding is that `async` function implementations are pretty universal and it\u0027s just the particular executor runtime that needs to be specific to the environment, but I could definitely be mistaken.",
+      "range": {
+        "startLine": 208,
+        "startChar": 6,
+        "endLine": 208,
+        "endChar": 12
+      },
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8882ca3_5276bbae",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-20T19:42:32Z",
+      "side": 1,
+      "message": "Done. Sure we can use that and push the unsafe detail to backend.\n\nI got some errors that needs to be suppressed with `#![allow(async_fn_in_trait)]`, which says it\u0027s not recommended to use `async fn` in public library trait. It\u0027s basically the issue discussed in https://blog.rust-lang.org/inside-rust/2022/11/17/async-fn-in-trait-nightly.html#limitation-spawning-from-generics. Since there seems to be workaround and we are the only user of this library, it should be fine for now.\n\nThe only other difference is that it can no longer be used as a trait object such as `\u0026mut dyn BlockIoAsync`, but this doesn\u0027t matter too much.",
+      "parentUuid": "ef9d53da_a8aea254",
       "range": {
         "startLine": 208,
         "startChar": 6,
