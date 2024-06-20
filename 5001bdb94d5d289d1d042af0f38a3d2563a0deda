@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e609e3_e7c98a04",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-06-20T11:35:00Z",
+      "side": 1,
+      "message": "Seems like you\u0027re still trying to read `init_boot_a` to get the header buffer which should fail if you don\u0027t have the partition presented. You may try to use similar approach we use for another optional partition \"bootconfig\" below. May look something like that:\n\n```\nlet (generic_ramdisk_size, init_boot_hdr_size) \u003d match gpt_devices.partition_size(\"init_boot_a\") {\n    Ok(sz) \u003d\u003e {\n        gpt_devices.read_gpt_partition(\"init_boot_a\", 0, init_boot_header_buffer)?;\n        let init_boot_header \u003d BootImage::parse(init_boot_header_buffer)?;\n        match init_boot_header {\n            BootImage::V3(ref hdr) \u003d\u003e (hdr.ramdisk_size as usize, PAGE_SIZE),\n            BootImage::V4(ref hdr) \u003d\u003e (hdr._base.ramdisk_size as usize, PAGE_SIZE),\n            _ \u003d\u003e {\n                efi_println!(efi_entry, \"V0/V1/V2 images are not supported\");\n                return Err(GblEfiError::EfiAppError(EfiAppError::Unsupported));\n            }\n        }\n    }\n    _ \u003d\u003e (0, 0)\n};\n```",
+      "revId": "5001bdb94d5d289d1d042af0f38a3d2563a0deda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
