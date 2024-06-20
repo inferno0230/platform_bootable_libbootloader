@@ -38,6 +38,7 @@ use utils::{loaded_image_path, wait_key_stroke};
 #[cfg(target_arch = "riscv64")]
 mod riscv64;
 
+mod ab_slots;
 mod android_boot;
 mod avb;
 mod error;
