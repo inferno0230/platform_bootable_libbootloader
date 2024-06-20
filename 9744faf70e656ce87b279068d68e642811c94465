@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99b154e5_7cc1da4d",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-20T18:19:05Z",
+      "side": 1,
+      "message": "Good question, I *think* this is the only one, looking at https://uefi.org/specs/UEFI/2.10/Apx_D_Status_Codes.html it specifically calls out this error code as also setting the size param, and I don\u0027t see any other codes that have this kind of side-effect indicated.\n\nIn that sense I suppose it\u0027s also possible we could just modify bindgen or run a post-script to just adjust that one entry in the `EfiStatus` Rust definition, then it would be unambiguous and there\u0027s only one single buffer size EFI error type.",
+      "parentUuid": "08981b41_e80c9590",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 48
+      },
+      "revId": "9744faf70e656ce87b279068d68e642811c94465",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9930bfc_1d2134f5",
         "filename": "gbl/libefi/src/protocol/ab_slot.rs",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "That almost certainly requires a proc macro, which is something I have no experience with at all.\n\nThe user experience is a lot better, definitely, so I\u0027ll spend some time learning proc macros and trying it out.",
       "parentUuid": "f9930bfc_1d2134f5",
+      "range": {
+        "startLine": 119,
+        "startChar": 16,
+        "endLine": 119,
+        "endChar": 31
+      },
+      "revId": "9744faf70e656ce87b279068d68e642811c94465",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d4b5795_fcc89344",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-20T18:19:05Z",
+      "side": 1,
+      "message": "Yeah it would be good to get some experience with them (I haven\u0027t done any either) but don\u0027t spend too long just for this, it\u0027s nicer but definitely not necessary.",
+      "parentUuid": "4ddbb0f6_bbc8b521",
       "range": {
         "startLine": 119,
         "startChar": 16,
