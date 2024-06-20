@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "855a7b1e_c40fb463",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-20T20:16:13Z",
+      "side": 1,
+      "message": "Interesting, yeah hopefully that doesn\u0027t cause too much problem. It looks like the embassy lib uses statically-allocated tasks instead, we might also be able to look into that if needed.",
+      "parentUuid": "1cd0babc_d1b84d6b",
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86b3fa0d_53968911",
