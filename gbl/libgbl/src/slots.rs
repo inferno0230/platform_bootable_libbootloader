@@ -89,6 +89,14 @@ impl TryFrom<usize> for Suffix {
     }
 }
 
+impl TryFrom<u32> for Suffix {
+    type Error = Error;
+
+    fn try_from(value: u32) -> Result<Self, Self::Error> {
+        char::from_u32(value).ok_or(Error::Other).map(Self)
+    }
+}
+
 // Includes a null terminator
 const SUFFIX_CSTR_MAX_BYTES: usize = size_of::<Suffix>() + 1;
 
@@ -273,6 +281,8 @@ pub enum Error {
     NoSuchSlot(Suffix),
     /// The backend policy has denied permission for the given operation.
     OperationProhibited,
+    /// Similar to NoSuchSlot but used when index is used for lookup internally.
+    BadSlotIndex(usize),
     /// Unspecified error.
     Other,
 }
