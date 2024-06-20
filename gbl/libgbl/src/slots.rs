@@ -18,6 +18,9 @@ pub mod fuchsia;
 /// Reference Android implementation
 pub mod android;
 
+/// Custom AB EFI protocol backed implementation
+pub mod efi_protocol;
+
 /// Generic functionality for partition backed ABR schemes
 pub mod partition;
 
@@ -86,6 +89,14 @@ impl TryFrom<usize> for Suffix {
 
     fn try_from(value: usize) -> Result<Self, Self::Error> {
         u32::try_from(value).ok().and_then(char::from_u32).ok_or(Error::Other).map(Self)
+    }
+}
+
+impl TryFrom<u32> for Suffix {
+    type Error = Error;
+
+    fn try_from(value: u32) -> Result<Self, Self::Error> {
+        char::from_u32(value).ok_or(Error::Other).map(Self)
     }
 }
 
@@ -273,6 +284,8 @@ pub enum Error {
     NoSuchSlot(Suffix),
     /// The backend policy has denied permission for the given operation.
     OperationProhibited,
+    /// Similar to NoSuchSlot but used when index is used for lookup internally.
+    BadSlotIndex(usize),
     /// Unspecified error.
     Other,
 }
