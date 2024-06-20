@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08981b41_e80c9590",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-20T17:20:14Z",
+      "side": 1,
+      "message": "Before the design/impl get too far, we should consider the more general case of in/out params. I\u0027ll do cursory pass on the standard protocols, but can you think of other in/out patterns that we could generalize over with the expanded `ErrorTypes`?",
+      "parentUuid": "f38ce4c3_8cea6566",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 48
+      },
+      "revId": "9744faf70e656ce87b279068d68e642811c94465",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9930bfc_1d2134f5",
         "filename": "gbl/libefi/src/protocol/ab_slot.rs",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-19T00:18:16Z",
       "side": 1,
       "message": "optional: it would be super slick if this could be some sort of optional tag inside `efi_call()` rather than a whole separate macro, so usage could be something like:\n\n```\n// Normal EFI call - no size handling.\nefi_call!(get_foo, interface, \u0026mut foo, \u0026mut foo_size);\n\n// EFI call with built-in `EFI_STATUS_BUFFER_TOO_SMALL` handling.\nefi_call!(get_foo, interface, \u0026mut foo, #[buffer_size] \u0026mut foo_size);\n```\n\nHowever this would most likely require proc-macros which sounds like it\u0027s a *lot* more complicated, so it might not be worth the extra effort.",
+      "range": {
+        "startLine": 119,
+        "startChar": 16,
+        "endLine": 119,
+        "endChar": 31
+      },
+      "revId": "9744faf70e656ce87b279068d68e642811c94465",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ddbb0f6_bbc8b521",
+        "filename": "gbl/libefi/src/protocol/ab_slot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-20T17:20:14Z",
+      "side": 1,
+      "message": "That almost certainly requires a proc macro, which is something I have no experience with at all.\n\nThe user experience is a lot better, definitely, so I\u0027ll spend some time learning proc macros and trying it out.",
+      "parentUuid": "f9930bfc_1d2134f5",
       "range": {
         "startLine": 119,
         "startChar": 16,

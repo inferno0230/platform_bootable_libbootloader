@@ -39,6 +39,30 @@
       },
       "revId": "8b576772fc643a923271a0e1e6100f601e84c8c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d89387_4ec7986b",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-20T17:20:14Z",
+      "side": 1,
+      "message": "That sounds reasonable.",
+      "parentUuid": "60fd633a_ce6075a9",
+      "range": {
+        "startLine": 120,
+        "startChar": 3,
+        "endLine": 120,
+        "endChar": 41
+      },
+      "revId": "8b576772fc643a923271a0e1e6100f601e84c8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
