@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6dd2af_b51fb020",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-20T17:14:34Z",
+      "side": 1,
+      "message": "This feels SO much nicer to me than the state machine approach, WDYT? Do you see any problems that might come up if we go in this direction?",
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b3fa0d_53968911",
+        "filename": "gbl/libasync/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-20T17:14:34Z",
+      "side": 1,
+      "message": "nit: I would add a bit more detail here e.g. mentioning that this is a very bare-bones async implementation that just always polls tasks, with no support for sleep/wake, threading, etc.",
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d001251_1f13f6bc",
+        "filename": "gbl/libstorage/src/algorithm.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-20T17:14:34Z",
+      "side": 1,
+      "message": "optional nit: I personally find multiple `?` in a row somewhat hard to read, would it be possible to move the `map` out to a call, e.g. something like:\n\n```\nlet blk_offset \u003d u64::try_from(check_range(io.info(), offset, out)?)?;\n```\n\nThe question marks are still nearby, but I find it easier to follow chained operations where we `?` each one individually rather then nesting `Result\u003cResult\u003c...\u003e\u003e`.",
+      "range": {
+        "startLine": 117,
+        "startChar": 75,
+        "endLine": 117,
+        "endChar": 77
+      },
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "196bc1d6_4df203a6",
+        "filename": "gbl/libstorage/src/algorithm.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-20T17:14:34Z",
+      "side": 1,
+      "message": "I assume these functions are identical to before just with `await` on all the I/O access, so I didn\u0027t really look at them, but LMK if there are any significant changes here and I should do a real review.",
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ba5b1d8_1ef2b842",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-20T17:14:34Z",
+      "side": 1,
+      "message": "nit: lower-case S to match the trait name",
+      "range": {
+        "startLine": 206,
+        "startChar": 13,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9d53da_a8aea254",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-20T17:14:34Z",
+      "side": 1,
+      "message": "Would we potentially be able to make this safe by just making the trait functions `async` instead? I think this is supported as of Rust 1.75 and it looks like we\u0027re past that.\n\nOr would that make implementing the trait a lot more complicated? My hope/understanding is that `async` function implementations are pretty universal and it\u0027s just the particular executor runtime that needs to be specific to the environment, but I could definitely be mistaken.",
+      "range": {
+        "startLine": 208,
+        "startChar": 6,
+        "endLine": 208,
+        "endChar": 12
+      },
+      "revId": "48110fd4f36ff545029759aabdb94f9796ed774c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
