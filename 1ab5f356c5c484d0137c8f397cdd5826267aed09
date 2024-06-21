@@ -16,6 +16,24 @@
       "message": "I think this should be moved into the efi app code (efi/src/*.rs). libgbl is intended to be agnostic of backends/platforms.",
       "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab49f6b8_ddafc41d",
+        "filename": "gbl/libgbl/src/slots/efi_protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-21T22:52:18Z",
+      "side": 1,
+      "message": "The dependency layout becomes tricky because of BootToken.\nlibgbl currently owns BootToken, and it is desirable to keep it there to guarantee that its constructor is crate-only private.\n\nThis is simplified if there are no unit tests for the AB slots protocol implementation because it is no longer necessary to construct a token out-of-crate. While I would like to write unit tests for the protocol implementation, it doesn\u0027t look like there are other unit tests for similar protocol wrappers. Only having system/integration tests for protocol AB manager seems reasonable if it bypasses this issue.",
+      "parentUuid": "635c2ca2_2c64ee59",
+      "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
