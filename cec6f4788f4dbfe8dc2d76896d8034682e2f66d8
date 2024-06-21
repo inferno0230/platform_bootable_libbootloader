@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a125aa_54edf67b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-21T21:57:47Z",
+      "side": 1,
+      "message": "Note: currently doesn\u0027t pass compile due to duplicated `panic_impl` providers. I am experimenting with moving dependencies around, but there are some gotchas that make this tricky.",
+      "revId": "cec6f4788f4dbfe8dc2d76896d8034682e2f66d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
