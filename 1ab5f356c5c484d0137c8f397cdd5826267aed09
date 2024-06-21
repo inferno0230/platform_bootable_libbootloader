@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635c2ca2_2c64ee59",
+        "filename": "gbl/libgbl/src/slots/efi_protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-21T22:42:26Z",
+      "side": 1,
+      "message": "I think this should be moved into the efi app code (efi/src/*.rs). libgbl is intended to be agnostic of backends/platforms.",
+      "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
