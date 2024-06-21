@@ -30,6 +30,7 @@ use efi::{
     protocol::{simple_network::SimpleNetworkProtocol, Protocol},
     DeviceHandle, EfiEntry, EventNotify, EventType, Tpl,
 };
+use gbl_async::{r#yield, YieldCounter};
 use smoltcp::{
     iface::{Config, Interface, SocketSet},
     phy,
@@ -317,6 +318,7 @@ pub struct EfiTcpSocket<'a, 'b> {
     interface: &'b mut Interface,
     sockets: &'b mut SocketSet<'b>,
     efi_entry: &'a EfiEntry,
+    io_yield_counter: YieldCounter,
 }
 
 impl<'a, 'b> EfiTcpSocket<'a, 'b> {
@@ -348,6 +350,76 @@ impl<'a, 'b> EfiTcpSocket<'a, 'b> {
     /// Checks whether a socket is closed.
     fn is_closed(&mut self) -> bool {
         return !self.get_socket().is_open() || self.get_socket().state() == tcp::State::CloseWait;
+    }
+
+    /// Sets the maximum number of bytes to read or write before a force await.
+    pub fn set_io_yield_threshold(&mut self, threshold: u64) {
+        self.io_yield_counter = YieldCounter::new(threshold)
+    }
+
+    /// Receives exactly `out.len()` number of bytes to `out`.
+    #[allow(dead_code)]
+    pub async fn receive_exact_async(&mut self, out: &mut [u8], timeout: u64) -> Result<()> {
+        let timer = crate::utils::Timeout::new(self.efi_entry, timeout)?;
+        let mut curr = &mut out[..];
+        while !curr.is_empty() {
+            self.poll();
+            let mut has_progress = false;
+
+            if self.is_closed() {
+                return Err(EfiAppError::PeerClosed.into());
+            } else if timer.check()? {
+                return Err(EfiAppError::Timeout.into());
+            } else if self.get_socket().can_recv() {
+                let recv_size = self.get_socket().recv_slice(curr)?;
+                curr = curr.get_mut(recv_size..).ok_or(EfiAppError::ArithmeticOverflow)?;
+                has_progress = recv_size > 0;
+                self.io_yield_counter.increment(recv_size).await;
+            }
+
+            match has_progress {
+                true => timer.reset(timeout)?,
+                _ => r#yield().await,
+            }
+        }
+        Ok(())
+    }
+
+    /// Sends exactly `data.len()` number of bytes from `data`.
+    #[allow(dead_code)]
+    pub async fn send_exact_async(&mut self, data: &[u8], timeout: u64) -> Result<()> {
+        let timer = crate::utils::Timeout::new(self.efi_entry, timeout)?;
+        let mut curr = &data[..];
+        let mut last_send_queue = self.get_socket().send_queue();
+        loop {
+            self.poll();
+            if curr.is_empty() && self.get_socket().send_queue() == 0 {
+                return Ok(());
+            } else if self.is_closed() {
+                return Err(EfiAppError::PeerClosed.into());
+            } else if timer.check()? {
+                return Err(EfiAppError::Timeout.into());
+            }
+
+            let mut has_progress = false;
+            // Checks if any data in the queue is sent.
+            if self.get_socket().send_queue() != last_send_queue {
+                last_send_queue = self.get_socket().send_queue();
+                has_progress = true;
+            }
+            // Checks if there are more data to be queued.
+            if self.get_socket().can_send() && !curr.is_empty() {
+                let sent = self.get_socket().send_slice(curr)?;
+                curr = curr.get(sent..).ok_or(EfiAppError::ArithmeticOverflow)?;
+                self.io_yield_counter.increment(sent).await;
+                has_progress = true;
+            }
+
+            match has_progress {
+                true => timer.reset(timeout)?,
+                _ => r#yield().await,
+            }
+        }
     }
 
     /// Receives exactly `out.len()` number of bytes to `out`.
@@ -466,6 +538,7 @@ where
         interface: &mut interface,
         sockets: &mut sockets,
         efi_entry: efi_entry,
+        io_yield_counter: YieldCounter::new(u64::MAX),
     };
 
     Ok(f(&mut socket))

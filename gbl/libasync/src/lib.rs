@@ -57,7 +57,7 @@ pub fn block_on<O>(fut: impl Future<Output = O>) -> O {
 /// Polls a Future.
 ///
 /// Returns Some(_) if ready, None otherwise.
-pub fn poll<F: Future<Output = O>, O>(fut: &mut Pin<&mut F>) -> Option<O> {
+pub fn poll<F: Future<Output = O> + ?Sized, O>(fut: &mut Pin<&mut F>) -> Option<O> {
     // SAFETY:
     // * All methods for noop_raw_waker() are either noop or have no shared state. Thus they are
     //   thread-safe.
@@ -66,5 +66,49 @@ pub fn poll<F: Future<Output = O>, O>(fut: &mut Pin<&mut F>) -> Option<O> {
     match fut.as_mut().poll(&mut context) {
         Poll::Pending => None,
         Poll::Ready(res) => Some(res),
+    }
+}
+
+/// `Yield` implements a simple API for yielding control once to the executor.
+struct Yield(bool);
+
+impl Future for Yield {
+    type Output = ();
+
+    fn poll(mut self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Self::Output> {
+        self.0 = !self.0;
+        match self.0 {
+            true => Poll::Pending,
+            _ => Poll::Ready(()),
+        }
+    }
+}
+
+/// Yield the execution once.
+pub async fn r#yield() {
+    Yield(false).await
+}
+
+/// `YieldCounter` maintains a counter and yield control to executor once it overflows a given
+/// threshold.
+pub struct YieldCounter {
+    threshold: u64,
+    current: u64,
+}
+
+impl YieldCounter {
+    /// Creates an instance with a given threshold.
+    pub fn new(threshold: u64) -> Self {
+        Self { threshold, current: 0 }
+    }
+
+    /// Updates the current counter and yield execution if the value overflows the threshold.
+    pub async fn increment<T: TryInto<u64>>(&mut self, inc: T) {
+        let inc = inc.try_into().unwrap_or(u64::MAX);
+        self.current -= core::cmp::min(self.current, inc);
+        if self.current == 0 {
+            self.current = self.threshold;
+            r#yield().await;
+        }
     }
 }
