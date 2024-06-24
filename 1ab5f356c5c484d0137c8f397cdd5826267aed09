@@ -88,6 +88,24 @@
       "parentUuid": "5ec2014b_41108a11",
       "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab4b21d_ae5ebf07",
+        "filename": "gbl/libgbl/src/slots/efi_protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-24T21:32:20Z",
+      "side": 1,
+      "message": "Ack I forgot that the token was global static. A few other ideas:\n\n1. Could it be a member of `Gbl` instead of global? Then each test can just instantiate its own `Gbl` and doesn\u0027t have to reset the global token.\n\n2. The way I\u0027ve envisioned this working in general is that `GblOps` contains the generic Rust callbacks, then the different backends implement those ops however they want to. Would that work here, to have the slots callbacks be new functions in the `GblOps` trait with no EFI dependency, and then our EFI app implements those ops using this protocol?",
+      "parentUuid": "d6196693_f471bf5b",
+      "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
