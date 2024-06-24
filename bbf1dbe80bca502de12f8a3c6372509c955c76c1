@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f4f5ed_ad97020b",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-24T23:34:30Z",
+      "side": 1,
+      "message": "This seems like a bit of a reversal of how I would expect `async` to work - why are we yielding when we\u0027re all done, but returning normally when blocked? Don\u0027t we want it to be the other way around, so that a caller can `await` on this function and know it won\u0027t return until the transaction is completed?",
+      "range": {
+        "startLine": 103,
+        "startChar": 13,
+        "endLine": 103,
+        "endChar": 27
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4cb2c75_22550400",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-24T23:34:30Z",
+      "side": 1,
+      "message": "This also feels a bit odd, IMO this should be something the caller controls at the call site rather than building artificial yields into the `async` function. I was envisioning something like this:\n\n```\nlet chunk_size \u003d 4096;\nlet (chunk, remaining) \u003d data.split_at(chunk_size);\ndo_thing_1(chunk).await;\nwhile (chunk) {\n  let (next_chunk, remaining) \u003d remaining.split_at(chunk_size);\n  if next_chunk {\n    join!(do_thing_1(next_chunk), do_thing_2(chunk));\n    chunk \u003d next_chunk;\n  } else {\n    do_thing_2(chunk).await;\n    chunk \u003d None;\n  }\n}\n```\n\nor is that infeasible/more awkward?",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 63
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1d2cc4_85579f8b",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-24T23:34:30Z",
+      "side": 1,
+      "message": "optional: this seems like it might be useful as an `async` interface as well, so we could do something like:\n\n```\nselect!(\n  my_async_task(...),\n  Timeout::async(\u0026efi_entry, 5000)\n);\n```\n\nBut if this doesn\u0027t seem useful let\u0027s wait until we actually have a use case. And it\u0027s dependent on whether we can have a usable `select` implementation, since `await` wouldn\u0027t be super useful on a timeout like this as you couldn\u0027t do anything else while you wait.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 48
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e1f8b2_df3a4cf7",
+        "filename": "gbl/libasync/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-24T23:34:30Z",
+      "side": 1,
+      "message": "optional nit: the `r#` naming seems like a bit of an obscure feature that isn\u0027t super useful here; if `yield` becomes a real thing in Rust all of our call sites will have to change the name anyway from `r#yield` to `yield`, so IMO we might as well just give it a normal name.\n\nOr is `r#yield` a standard that people are using? I see `yield_now()` as a fairly common one.",
+      "range": {
+        "startLine": 88,
+        "startChar": 13,
+        "endLine": 88,
+        "endChar": 20
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b9e7f5f_8f4d5645",
+        "filename": "gbl/libasync/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-24T23:34:30Z",
+      "side": 1,
+      "message": "nit: we should also document the behavior after this point - looks like it resets automatically after hitting the threshold, but any overflow is discarded rather than carrying over?",
+      "range": {
+        "startLine": 105,
+        "startChar": 59,
+        "endLine": 105,
+        "endChar": 95
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "313531a0_6966d345",
+        "filename": "gbl/libasync/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-24T23:34:30Z",
+      "side": 1,
+      "message": "This might cause confusing behavior if someone passes a negative `inc` expecting it to back the counter down, only to have it trigger immediately. Could we take `Into\u003cu64\u003e` here rather than `TryInto\u003cu64\u003e` to avoid this case, or do we have places where we commonly need to pass signed types?",
+      "range": {
+        "startLine": 107,
+        "startChar": 43,
+        "endLine": 107,
+        "endChar": 51
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193e2e2f_bcdb885f",
+        "filename": "gbl/libasync/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-24T23:34:30Z",
+      "side": 1,
+      "message": "nit: `saturating_sub()` seems perfect for this and slightly simpler:\n\n```\nself.current \u003d self.current.saturating_sub(inc);\n```",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 58
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c54b2936_4cfb400a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-24T23:34:30Z",
+      "side": 1,
+      "message": "nit: explicit `drop` calls always feel a bit sketchy, why do we need this here? Could we use some sort of scope instead, e.g. maybe something like:\n\n```\nlet oem_res \u003d {\n  let mut utils \u003d self.utils(transport);\n  let res \u003d fb_impl.oem(cmd, \u0026mut utils, \u0026mut oem_out[..]);\n  utils.transport_error()?;\n  res\n};\n```",
+      "range": {
+        "startLine": 877,
+        "startChar": 8,
+        "endLine": 877,
+        "endChar": 20
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
