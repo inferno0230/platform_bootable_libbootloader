@@ -52,6 +52,24 @@
       "parentUuid": "ab49f6b8_ddafc41d",
       "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec2014b_41108a11",
+        "filename": "gbl/libgbl/src/slots/efi_protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-24T17:15:27Z",
+      "side": 1,
+      "message": "\u003e Or the public constructor could be gated behind some test_only feature.\n\nI tried something similar to this when adding the storage testlib; `test` tags are not transitive across crates. That is, if crate A depends on crate B, compiling and running A\u0027s unit tests does not set `test` while compiling B.\n\nIt should be possible to do something similar with crate features, but that moves more complexity into the build system.\n\nWhat about making the `efi_protocol` module an optional feature, which would make its dependency on `libefi` optional/conditional as well?\n\nI also have changes to this diff that moves this module into `gbl/efi`. That feels a little weird, but it bypasses messing with the build system.",
+      "parentUuid": "b09bbf99_726399fd",
+      "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
