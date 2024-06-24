@@ -34,6 +34,24 @@
       "parentUuid": "635c2ca2_2c64ee59",
       "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09bbf99_726399fd",
+        "filename": "gbl/libgbl/src/slots/efi_protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-24T16:20:27Z",
+      "side": 1,
+      "message": "Hmm yeah we definitely do want libgbl to be platform-independent, I agree that we don\u0027t want any EFI code here.\n\nThe benefit of the BootToken mechanism is that it\u0027s a guide for the user to call the API correctly, but it\u0027s not a security mechanism (i.e. we don\u0027t need to try to prevent abuse) so we could potentially make a public constructor and just document that it\u0027s not meant to be called externally. Or the public constructor could be gated behind some `test_only` feature.\n\nBut it also doesn\u0027t seem like we\u0027re constructing a `BootToken` here directly, do we need the constructor or would it be possible to just rely on the exposed boot APIs to write our tests and get a `BootToken` through the normal means?",
+      "parentUuid": "ab49f6b8_ddafc41d",
+      "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
