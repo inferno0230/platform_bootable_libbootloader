@@ -70,6 +70,24 @@
       "parentUuid": "b09bbf99_726399fd",
       "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6196693_f471bf5b",
+        "filename": "gbl/libgbl/src/slots/efi_protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-24T17:27:18Z",
+      "side": 1,
+      "message": "\u003e But it also doesn\u0027t seem like we\u0027re constructing a BootToken here directly, do we need the constructor or would it be possible to just rely on the exposed boot APIs to write our tests and get a BootToken through the normal means?\n\nIn `libgbl`, there is one `BootToken` that starts its life as a global variable protected by a mutex, i.e.:\n```\nstatic BOOT_TOKEN: Mutex\u003cOption\u003cBootToken\u003e\u003e \u003d Mutex::new(Some(BootToken(())));\n\n```\n\nUsing that within unit tests is highly unergonomic. Tests would be de-facto serialized, and each test would need to put the token back unconditionally.\n\nAll the unit tests within `libgbl` freely construct `BootToken`s because they live within the same crate. That was the reason I originally put this module in that crate.\n\nWe aren\u0027t constructing a `BootToken` here directly, but since it\u0027s an injected construction parameter, unit tests would need to create one in order to pass it to make a new `ABManager`.\n\nOne solution is to not write any unit tests. It\u0027s not a lot of new code, and we can make sure the logic is covered by system/integration tests.\n\nAnother solution would be to cheat in new unit tests and create a `BootToken` using `mem::transmute` along with warnings to never, ever do this in production code.",
+      "parentUuid": "5ec2014b_41108a11",
+      "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
