@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd831992_086098a2",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-25T20:37:38Z",
+      "side": 1,
+      "message": "Done. Added explanation to all callsites.",
+      "parentUuid": "6d822f0d_edbfff94",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 63
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd1d2cc4_85579f8b",
@@ -391,6 +415,30 @@
       "writtenOn": "2024-06-24T23:34:30Z",
       "side": 1,
       "message": "nit: explicit `drop` calls always feel a bit sketchy, why do we need this here? Could we use some sort of scope instead, e.g. maybe something like:\n\n```\nlet oem_res \u003d {\n  let mut utils \u003d self.utils(transport);\n  let res \u003d fb_impl.oem(cmd, \u0026mut utils, \u0026mut oem_out[..]);\n  utils.transport_error()?;\n  res\n};\n```",
+      "range": {
+        "startLine": 877,
+        "startChar": 8,
+        "endLine": 877,
+        "endChar": 20
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef68e0d6_e088b51a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-25T20:37:38Z",
+      "side": 1,
+      "message": "Done. I make `Self::utils` returns the actual type `FastbootUtilData\u003c\u0027a, impl Transport\u003e ` and it\u0027s not necessary anymore. I think what happened was when it returns `impl FastbootUtils + \u0027a `, rust doesn\u0027t know the type and will conservatively assume the real type has a drop implementation. This causes it to assume that utils will live until the end of the function and `transport` is kept being borrowed. This gave error that `transport` was borrowed more than once, when it\u0027s used to send result.",
+      "parentUuid": "c54b2936_4cfb400a",
       "range": {
         "startLine": 877,
         "startChar": 8,
