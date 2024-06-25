@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f940cdf_46493250",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-25T17:30:09Z",
+      "side": 1,
+      "message": "This is mainly to prevent the async code from holding the CPU for too long. For the initial version, we likely won\u0027t have a \"fair time\" scheduler such as multi-thread and probably will just cyclically poll a list of futures manually. In that case, a future can execute non-preemptively for as long as they can. If driver has very high speed IO and is never idle, this async block can use up all CPU resource. This is just to ensure that the transport will cooperatively yield to the executor at least once in a while during burst of large input.\n\nFrom the caller\u0027s perspective this is all transparent and the behavior stays the same.",
+      "parentUuid": "e7f4f5ed_ad97020b",
+      "range": {
+        "startLine": 103,
+        "startChar": 13,
+        "endLine": 103,
+        "endChar": 27
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4cb2c75_22550400",
         "filename": "gbl/efi/src/fastboot.rs",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-24T23:34:30Z",
       "side": 1,
       "message": "This also feels a bit odd, IMO this should be something the caller controls at the call site rather than building artificial yields into the `async` function. I was envisioning something like this:\n\n```\nlet chunk_size \u003d 4096;\nlet (chunk, remaining) \u003d data.split_at(chunk_size);\ndo_thing_1(chunk).await;\nwhile (chunk) {\n  let (next_chunk, remaining) \u003d remaining.split_at(chunk_size);\n  if next_chunk {\n    join!(do_thing_1(next_chunk), do_thing_2(chunk));\n    chunk \u003d next_chunk;\n  } else {\n    do_thing_2(chunk).await;\n    chunk \u003d None;\n  }\n}\n```\n\nor is that infeasible/more awkward?",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 63
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f355e62a_13529885",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-25T17:30:09Z",
+      "side": 1,
+      "message": "This will be the code in \"fastboot upload\". But the line here is to ensure that the transport backend has a minimum level of cooperation for scheduling during large amount of high speed IO. Otherwise `join!` might end up running do_thing_2 all the time if we use cyclic poll as the executor.\n\nBecause this is backend/platform specific (low speed IO or platform with thread based scheduler probably doesn\u0027t need it). The backend is a better place for putting whether or how to do this.",
+      "parentUuid": "a4cb2c75_22550400",
       "range": {
         "startLine": 126,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b45a7e0d_874ef038",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-25T17:30:09Z",
+      "side": 1,
+      "message": "Sure we can add that once we have a executor. The current TCP use case is slightly more complicated as it only wants to timeout if connection has been idle for a while. Once any amount data is sent/received, the timeout needs to be reset.",
+      "parentUuid": "dd1d2cc4_85579f8b",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 48
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95e1f8b2_df3a4cf7",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-06-24T23:34:30Z",
       "side": 1,
       "message": "optional nit: the `r#` naming seems like a bit of an obscure feature that isn\u0027t super useful here; if `yield` becomes a real thing in Rust all of our call sites will have to change the name anyway from `r#yield` to `yield`, so IMO we might as well just give it a normal name.\n\nOr is `r#yield` a standard that people are using? I see `yield_now()` as a fairly common one.",
+      "range": {
+        "startLine": 88,
+        "startChar": 13,
+        "endLine": 88,
+        "endChar": 20
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83db0986_1c7c4331",
+        "filename": "gbl/libasync/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-25T17:30:09Z",
+      "side": 1,
+      "message": "Done. Switch to yield_now.",
+      "parentUuid": "95e1f8b2_df3a4cf7",
       "range": {
         "startLine": 88,
         "startChar": 13,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "404fe4a8_6cf2e6e8",
+        "filename": "gbl/libasync/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-25T17:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b9e7f5f_8f4d5645",
+      "range": {
+        "startLine": 105,
+        "startChar": 59,
+        "endLine": 105,
+        "endChar": 95
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "313531a0_6966d345",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee3d9a9_f437a942",
+        "filename": "gbl/libasync/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-25T17:30:09Z",
+      "side": 1,
+      "message": "Done. Switch to u64 and we\u0027ll require the caller to handle conversion.",
+      "parentUuid": "313531a0_6966d345",
+      "range": {
+        "startLine": 107,
+        "startChar": 43,
+        "endLine": 107,
+        "endChar": 51
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "193e2e2f_bcdb885f",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-06-24T23:34:30Z",
       "side": 1,
       "message": "nit: `saturating_sub()` seems perfect for this and slightly simpler:\n\n```\nself.current \u003d self.current.saturating_sub(inc);\n```",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 58
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72e48d9_fbfff576",
+        "filename": "gbl/libasync/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-25T17:30:09Z",
+      "side": 1,
+      "message": "Done. Good idea. Switched to `saturating_sub`",
+      "parentUuid": "193e2e2f_bcdb885f",
       "range": {
         "startLine": 108,
         "startChar": 8,
