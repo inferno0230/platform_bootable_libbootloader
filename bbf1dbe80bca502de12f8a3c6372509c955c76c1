@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0711714d_74e30b6f",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-25T19:35:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7f940cdf_46493250",
+      "range": {
+        "startLine": 103,
+        "startChar": 13,
+        "endLine": 103,
+        "endChar": 27
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4cb2c75_22550400",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "This will be the code in \"fastboot upload\". But the line here is to ensure that the transport backend has a minimum level of cooperation for scheduling during large amount of high speed IO. Otherwise `join!` might end up running do_thing_2 all the time if we use cyclic poll as the executor.\n\nBecause this is backend/platform specific (low speed IO or platform with thread based scheduler probably doesn\u0027t need it). The backend is a better place for putting whether or how to do this.",
       "parentUuid": "a4cb2c75_22550400",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 63
+      },
+      "revId": "bbf1dbe80bca502de12f8a3c6372509c955c76c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d822f0d_edbfff94",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-25T19:35:15Z",
+      "side": 1,
+      "message": "Ok thanks for the explanation, that makes sense. Let\u0027s just add some comments about this in this file somewhere to help future readers since it\u0027s not entirely obvious why we\u0027re doing this in a non-typical way.",
+      "parentUuid": "f355e62a_13529885",
       "range": {
         "startLine": 126,
         "startChar": 16,
