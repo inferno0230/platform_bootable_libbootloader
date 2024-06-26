@@ -124,6 +124,24 @@
       "parentUuid": "dab4b21d_ae5ebf07",
       "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "104b705e_92bed1b3",
+        "filename": "gbl/libgbl/src/slots/efi_protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-26T19:17:19Z",
+      "side": 1,
+      "message": "I think it might still be worthwhile for us to take a deeper look on the global static token. It\u0027s a little unexpected that we have to face such awkwardness and even be unsafe to achieve abstraction boundary.\n\nIt looks like the goal to prevent multiple calls of mark_boot_attemp(). I think it should be sufficient to make token a private member of GBL as David suggested. Then update `mark_boot_attemp()` to take a boot token as input:\n\n```\npub struct Gbl\n{\n  token: Option\u003cBootToken\u003e\n}\n\n/// On success, takes and returns the token in `token` param.\n/// On error, returns Error and leaves `token` param as it is\nfn mark_boot_attempt(\u0026mut self, token: \u0026mut Option\u003cBootToken\u003e) -\u003e Result\u003cBootToken, Error\u003e;\n``\n\nWe can continue to keep constructor of `BootToken` private. This basically makes Gbl the only allowed caller of `mark_boot_attempt` and that it can only be called once `mark_boot_attempt` takes the token and return success.",
+      "parentUuid": "5e55c334_26b4cb3d",
+      "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
