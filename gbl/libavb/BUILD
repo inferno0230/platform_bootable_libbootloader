@@ -13,6 +13,7 @@
 # limitations under the License.
 
 load("@rules_rust//rust:defs.bzl", "rust_library")
+load("@gbl//toolchain:gbl_workspace_util.bzl", "ANDROID_RUST_LINTS")
 
 package(
     default_visibility = ["//visibility:public"],
@@ -31,4 +32,5 @@ rust_library(
     srcs = glob(["**/*.rs"]),
     crate_name = "avb_sysdeps",
     edition = "2021",
+    rustc_flags = ANDROID_RUST_LINTS,
 )
