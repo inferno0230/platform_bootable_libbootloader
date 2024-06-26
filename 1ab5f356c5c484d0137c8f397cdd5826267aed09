@@ -160,6 +160,24 @@
       "parentUuid": "104b705e_92bed1b3",
       "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576dd98b_744abc6d",
+        "filename": "gbl/libgbl/src/slots/efi_protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-26T22:11:50Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure how global static ensure exactly one call and the necessity. From the current code, it looks like a caller can repetitively recycle `BootToken` from the return value of `AbManager::mark_boot_attempt()`, then use it to create new a instance of `AbManager` and do it again, which basically allows them to call `mark_boot_attempt()` for arbitrary number of times if they really want.\n\nOr do you mean we want to make sure `kernel_jump` is called exactly once per boot? That sounds odd because at that point image would have been verified and we are most likely just doing an unconditional address jump, in which case whether success or not, control is not going to return to GBL. Even if it can return error, we probably will just panic and reset immediately, in which case the token doesn\u0027t matter. If we don\u0027t reset immediately, we most likely will fallback to fastboot mode, in which case it can be problematic to have this constraint because user might expect flash and continue to work. In `fx flash` flow for example, ffx will flash all images and issue an `fastboot continue`. It can\u0027t reboot in between because SSH key staging is volatile.",
+      "parentUuid": "b1588718_5ed4734e",
+      "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
