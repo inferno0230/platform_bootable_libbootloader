@@ -142,6 +142,24 @@
       "parentUuid": "5e55c334_26b4cb3d",
       "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1588718_5ed4734e",
+        "filename": "gbl/libgbl/src/slots/efi_protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-26T20:53:24Z",
+      "side": 1,
+      "message": "The goal is not just to prevent multiple calls but to require exactly one call. If the the call to `kernel_jump` consumes a token, and the only way to generate a token is to call `mark_boot_attempt`, that forces the library to make sure that `mark_boot_attempt` runs before exiting the bootloader.\n\nI still think this was an interesting idea and a useful way to use the type system to enforce correct API usage, but it works better if structures and function signatures outside of the crate don\u0027t need the token. This PR is a perfect example.\nIn a better world, we could somehow make the `BootToken` constructor public only when the highest transitive caller is `#[cfg(test)]`, but the rust toolchain doesn\u0027t work that way.\n\nI\u0027ll try the above idea to see how it works.",
+      "parentUuid": "104b705e_92bed1b3",
+      "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
