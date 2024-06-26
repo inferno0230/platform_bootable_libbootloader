@@ -106,6 +106,24 @@
       "parentUuid": "d6196693_f471bf5b",
       "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e55c334_26b4cb3d",
+        "filename": "gbl/libgbl/src/slots/efi_protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-26T18:24:28Z",
+      "side": 1,
+      "message": "Wound up just cheating and using `mem::transmute` to generate tokens for tests.",
+      "parentUuid": "dab4b21d_ae5ebf07",
+      "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
