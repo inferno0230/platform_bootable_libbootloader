@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "688e40be_6920a7cb",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-27T18:20:44Z",
+      "side": 1,
+      "message": "What about an explicit alignment check? If possible it would be nice not to make these functions unsafe.",
+      "parentUuid": "effc7448_fdcd11a2",
+      "revId": "0602fd38086e861d8b1018950c7318fc178bd1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "407e408e_b2007263",
         "filename": "gbl/libefi/src/ab_slots.rs",
         "patchSetId": 4

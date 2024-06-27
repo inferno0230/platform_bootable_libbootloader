@@ -178,6 +178,24 @@
       "parentUuid": "b1588718_5ed4734e",
       "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143d7fa2_6acc3d7a",
+        "filename": "gbl/libgbl/src/slots/efi_protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-27T18:20:44Z",
+      "side": 1,
+      "message": "Hopefully `kernel_jump` doesn\u0027t return; either it boots or it fails and forces a restart.\n\nDrat, your\u0027re completely right about recycling the token. I do think that that\u0027s a pathological case, but it is definitely not as fool-proof and ergonomic as I had initially hoped. I\u0027m moving the token into Gbl, and that\u0027s causing some cascading changes, but it solves a problem with making cursor generic.",
+      "parentUuid": "576dd98b_744abc6d",
+      "revId": "1ab5f356c5c484d0137c8f397cdd5826267aed09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
