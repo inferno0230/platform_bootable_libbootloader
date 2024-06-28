@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fbb463e_360d5581",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-06-28T14:00:51Z",
+      "side": 1,
+      "message": "How can you check that an arbitrary pointer is valid and doesn\u0027t alias any other reference? Just being non-null and aligned is not enough.\n\nIn general, if you have a function taking a raw pointer and dereferencing it, you can\u0027t get around that function being unsafe. The caller could safely construct any arbitrary invalid pointer and pass it.",
+      "parentUuid": "688e40be_6920a7cb",
+      "revId": "0602fd38086e861d8b1018950c7318fc178bd1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "407e408e_b2007263",
         "filename": "gbl/libefi/src/ab_slots.rs",
         "patchSetId": 4
