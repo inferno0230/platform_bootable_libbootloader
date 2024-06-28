@@ -81,6 +81,54 @@
       ],
       "revId": "76b31df4fa74fccb95eacc729052b58de02f15d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "376cecdc_1a0ae298",
+        "filename": "vts/VtsBootconfigTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-06-28T23:47:26Z",
+      "side": 1,
+      "message": "dang... the AI-suggested fix looks good! Living in the future here.",
+      "parentUuid": "13fe2d55_3629df35",
+      "range": {
+        "startLine": 29,
+        "startChar": 31,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "76b31df4fa74fccb95eacc729052b58de02f15d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f450dfc9_c51584b9",
+        "filename": "vts/VtsBootconfigTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-06-28T23:47:26Z",
+      "side": 1,
+      "message": "Yes! Requires bootloader and vendor_boot changes so no-go for GRF devices.",
+      "parentUuid": "98e6ca86_2116684c",
+      "range": {
+        "startLine": 29,
+        "startChar": 44,
+        "endLine": 29,
+        "endChar": 70
+      },
+      "revId": "76b31df4fa74fccb95eacc729052b58de02f15d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
