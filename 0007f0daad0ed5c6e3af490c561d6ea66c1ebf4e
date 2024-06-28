@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11855f52_608d80ed",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-28T14:46:11Z",
+      "side": 1,
+      "message": "optional: this one feels a bit odd to be `async`, do we ever expect this to actually block?",
+      "range": {
+        "startLine": 285,
+        "startChar": 4,
+        "endLine": 285,
+        "endChar": 9
+      },
+      "revId": "0007f0daad0ed5c6e3af490c561d6ea66c1ebf4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
