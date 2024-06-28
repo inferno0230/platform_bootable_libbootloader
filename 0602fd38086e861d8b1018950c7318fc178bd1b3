@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc28bb7b_7ebdc58b",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-28T17:39:19Z",
+      "side": 1,
+      "message": "Good point. I\u0027m still dipping my toes into unsafe rust, so having to be pathologically untrusting of input is something to work on.",
+      "parentUuid": "3fbb463e_360d5581",
+      "revId": "0602fd38086e861d8b1018950c7318fc178bd1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "407e408e_b2007263",
