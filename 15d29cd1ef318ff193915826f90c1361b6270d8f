@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6935e0cb_29ab3706",
+        "filename": "gbl/libefi/BUILD",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-06-28T19:03:21Z",
+      "side": 1,
+      "message": "Can this dependency be moved to the `libefi_test` target? Is the avb C symbol referenced by any libefi public API?",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 31
+      },
+      "revId": "15d29cd1ef318ff193915826f90c1361b6270d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
