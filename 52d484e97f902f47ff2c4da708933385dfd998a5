@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "418709d3_ca257383",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-28T23:54:21Z",
+      "side": 1,
+      "message": "This is something I need to go back to the design for and clarify. I think I mushed together a few different methods that should be more distinct.",
+      "parentUuid": "87978513_c7e09cef",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "52d484e97f902f47ff2c4da708933385dfd998a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cabd5fd0_e119d53a",
         "filename": "gbl/libefi/src/ab_slots.rs",
         "patchSetId": 8
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "169371cc_aab1764c",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-28T23:54:21Z",
+      "side": 1,
+      "message": "For most if not all of the protocol methods, I would argue that there is not a good, reasonable default behavior if a valid method call (i.e. one with valid parameters) fails. `Result` really only makes sense if the generated error is recoverable or ignorable. For `flush` at least, the most reasonable thing to do is to log the error and panic/crash.\n\nE.g., if we can\u0027t get the boot target, how do we know that booting a chosen default slot leads to a coherent vertical?",
+      "parentUuid": "cabd5fd0_e119d53a",
+      "range": {
+        "startLine": 51,
+        "startChar": 81,
+        "endLine": 51,
+        "endChar": 90
+      },
+      "revId": "52d484e97f902f47ff2c4da708933385dfd998a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da691c20_f32f9b7f",
         "filename": "gbl/libefi/src/ab_slots.rs",
         "patchSetId": 8
@@ -77,6 +125,30 @@
       "writtenOn": "2024-06-28T23:35:36Z",
       "side": 1,
       "message": "optional: since this code is so similar to the recovery detection in `get_boot_target()`, would it make sense for this function to be the source-of-truth for decoding the boot reason and everything else can just deal with the enum values?\n\nEdit: looking below maybe I\u0027m misunderstanding something - both reboot-to-bootloader and reboot-to-recovery are provided by `get_boot_reason()` but bootloader is oneshot and recovery is persistent?",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 25
+      },
+      "revId": "52d484e97f902f47ff2c4da708933385dfd998a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53f4301_183ea048",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-28T23:54:21Z",
+      "side": 1,
+      "message": "\u003e  but bootloader is oneshot and recovery is persistent?\n\nThis is exactly correct based on my understanding of `bootstat.cpp`. A bootreason of `bootloader` is expected to be cleared by the bootloader, making it a de facto oneshot equivalent. There is no recovery oneshot equivalent.",
+      "parentUuid": "da691c20_f32f9b7f",
       "range": {
         "startLine": 108,
         "startChar": 7,
