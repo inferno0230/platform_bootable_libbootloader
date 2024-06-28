@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e6ca86_2116684c",
+        "filename": "vts/VtsBootconfigTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-06-28T23:25:55Z",
+      "side": 1,
+      "message": "should this be ro.vendor.api_level, or does the requirement apply to GRF devices?",
+      "range": {
+        "startLine": 29,
+        "startChar": 44,
+        "endLine": 29,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aefff9c9_a89a23d9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "vts/VtsBootconfigTest.cpp",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  if (std::stoi(android::base::GetProperty(\"ro.vendor.api_level\", \"0\"))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "76b31df4fa74fccb95eacc729052b58de02f15d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
