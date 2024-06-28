@@ -22,6 +22,30 @@
       },
       "revId": "15d29cd1ef318ff193915826f90c1361b6270d8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18076c1_d680faca",
+        "filename": "gbl/libefi/BUILD",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-06-28T19:06:44Z",
+      "side": 1,
+      "message": "It does not look like the symbol is referenced by any public API. I was getting linker errors, and David suggested I add this dependency.",
+      "parentUuid": "6935e0cb_29ab3706",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 31
+      },
+      "revId": "15d29cd1ef318ff193915826f90c1361b6270d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
