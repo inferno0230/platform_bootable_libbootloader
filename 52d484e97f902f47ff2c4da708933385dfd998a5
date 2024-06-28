@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "413defc7_7a6c7fac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-28T23:35:36Z",
+      "side": 1,
+      "message": "I\u0027m OOO so won\u0027t be able to get back to this sorry, @zyecheng if you think it looks good you can go ahead and +2, but if either of you have questions I\u0027ll get back to it as soon as I return. Thanks!",
+      "revId": "52d484e97f902f47ff2c4da708933385dfd998a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87978513_c7e09cef",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-28T23:35:36Z",
+      "side": 1,
+      "message": "Don\u0027t we want the current slot here, not the last-active? e.g. if we tried to OTA to slot B but failed and fell back to A, we\u0027d want to boot A but the last-active would be B.",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "52d484e97f902f47ff2c4da708933385dfd998a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cabd5fd0_e119d53a",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-28T23:35:36Z",
+      "side": 1,
+      "message": "IMO we should always assume a vendor-provided protocol could fail in fun and unexpected ways, we probably either want to change this API to return a `Result` or just default to a normal boot (probably with a console warning) if this fails.\n\n(same for other protocol calls in this file)",
+      "range": {
+        "startLine": 51,
+        "startChar": 81,
+        "endLine": 51,
+        "endChar": 90
+      },
+      "revId": "52d484e97f902f47ff2c4da708933385dfd998a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da691c20_f32f9b7f",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-06-28T23:35:36Z",
+      "side": 1,
+      "message": "optional: since this code is so similar to the recovery detection in `get_boot_target()`, would it make sense for this function to be the source-of-truth for decoding the boot reason and everything else can just deal with the enum values?\n\nEdit: looking below maybe I\u0027m misunderstanding something - both reboot-to-bootloader and reboot-to-recovery are provided by `get_boot_reason()` but bootloader is oneshot and recovery is persistent?",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 25
+      },
+      "revId": "52d484e97f902f47ff2c4da708933385dfd998a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
