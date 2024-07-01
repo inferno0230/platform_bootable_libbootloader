@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee0f0c1_bc9ba0fd",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T18:11:56Z",
+      "side": 1,
+      "message": "Fixed in latest diff.",
+      "parentUuid": "418709d3_ca257383",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "52d484e97f902f47ff2c4da708933385dfd998a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cabd5fd0_e119d53a",
