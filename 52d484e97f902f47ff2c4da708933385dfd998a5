@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1ee62d6_3097ebab",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T18:51:13Z",
+      "side": 1,
+      "message": "I will take another pass at the methods in Manager and make some judgement calls about whether any of them should return errors instead of just panicking on a protocol error. All of the \u0027setter\u0027 methods already return results, so it\u0027s really just `get_boot_target`, `get_slot_last_set_active`, and maybe `get_max_retries`.\n\nI still think `write_back` should panic, but it looks like that\u0027s the only one.",
+      "parentUuid": "bee7137d_0dae49e8",
+      "range": {
+        "startLine": 51,
+        "startChar": 81,
+        "endLine": 51,
+        "endChar": 90
+      },
+      "revId": "52d484e97f902f47ff2c4da708933385dfd998a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da691c20_f32f9b7f",
         "filename": "gbl/libefi/src/ab_slots.rs",
         "patchSetId": 8
