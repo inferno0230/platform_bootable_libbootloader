@@ -46,6 +46,30 @@
       },
       "revId": "915a7c7a541ec1dd09550416c43df3658e16c707",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c58fb8ac_ef60b548",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-07-01T18:25:10Z",
+      "side": 1,
+      "message": "Ah, it was just stabilised in 1.79. Maybe leave a TODO to switch to `is_aligned` once we have 1.79 in Android.",
+      "parentUuid": "82cdd568_a55b3e0a",
+      "range": {
+        "startLine": 209,
+        "startChar": 30,
+        "endLine": 209,
+        "endChar": 81
+      },
+      "revId": "915a7c7a541ec1dd09550416c43df3658e16c707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
