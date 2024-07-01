@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bee7137d_0dae49e8",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-01T18:23:01Z",
+      "side": 1,
+      "message": "I think propagating an error is helpful as it gives top level API such as load_and_boot() a chance to log and fall back to fastboot mode etc.",
+      "parentUuid": "169371cc_aab1764c",
+      "range": {
+        "startLine": 51,
+        "startChar": 81,
+        "endLine": 51,
+        "endChar": 90
+      },
+      "revId": "52d484e97f902f47ff2c4da708933385dfd998a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da691c20_f32f9b7f",
         "filename": "gbl/libefi/src/ab_slots.rs",
         "patchSetId": 8
