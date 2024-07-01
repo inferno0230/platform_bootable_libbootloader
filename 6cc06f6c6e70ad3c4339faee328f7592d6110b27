@@ -16,6 +16,264 @@
       "message": "Oops, looks like a rebase will cause any existing code review vote to be outdated. Needs another code review vote.",
       "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8876f1f_28d365f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T21:58:59Z",
+      "side": 1,
+      "message": "First pass, going to do a reread to make sure I understand what\u0027s going on.\n\nI think the code examples all need to have async functions.",
+      "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b012976_ee61e488",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T21:58:59Z",
+      "side": 1,
+      "message": "Async example here",
+      "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e42f9c7_7d546a89",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T21:58:59Z",
+      "side": 1,
+      "message": "Async example here",
+      "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6162573b_4e8403d7",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T21:58:59Z",
+      "side": 1,
+      "message": "Should the unwraps be turned into error propagation?",
+      "range": {
+        "startLine": 443,
+        "startChar": 8,
+        "endLine": 445,
+        "endChar": 54
+      },
+      "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea6f3e4_d36eb6d4",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T21:58:59Z",
+      "side": 1,
+      "message": "Is the intention here to save the error even when propagating it upward?",
+      "range": {
+        "startLine": 447,
+        "startChar": 8,
+        "endLine": 448,
+        "endChar": 36
+      },
+      "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c123d05a_27bc1628",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T21:58:59Z",
+      "side": 1,
+      "message": "To clarify, if there is an error sending the packet, that error isn\u0027t propagated until the next poll?",
+      "range": {
+        "startLine": 536,
+        "startChar": 6,
+        "endLine": 538,
+        "endChar": 0
+      },
+      "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8609e1f4_e3589296",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T21:58:59Z",
+      "side": 1,
+      "message": "Nit: can this be `[self.0..data.len()]` ?",
+      "range": {
+        "startLine": 563,
+        "startChar": 18,
+        "endLine": 563,
+        "endChar": 42
+      },
+      "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c21b16_743b7b76",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T21:58:59Z",
+      "side": 1,
+      "message": "This is a little confusing to read. Could you refactor the `async` block to a variable and then match on that?",
+      "range": {
+        "startLine": 836,
+        "startChar": 0,
+        "endLine": 841,
+        "endChar": 14
+      },
+      "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d553c2c5_f7f3dc25",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T21:58:59Z",
+      "side": 1,
+      "message": "Comment is out of date",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 68
+      },
+      "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb63644_5a5671fc",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T21:58:59Z",
+      "side": 1,
+      "message": "This is very clever.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 6
+      },
+      "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "567f458d_51159ac8",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T21:58:59Z",
+      "side": 1,
+      "message": "I\u0027m having some trouble understanding the code that this macro expands into. Can you describe it some more in the comments?",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 6
+      },
+      "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c26e96b_668134c0",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T21:58:59Z",
+      "side": 1,
+      "message": "Is the `max-fetch-size` really UINT_MAX?",
+      "range": {
+        "startLine": 243,
+        "startChar": 24,
+        "endLine": 243,
+        "endChar": 42
+      },
+      "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
