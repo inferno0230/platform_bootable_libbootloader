@@ -208,6 +208,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d45427_1aa7c34d",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T22:37:13Z",
+      "side": 1,
+      "message": "I\u0027ll file a bug for followup, tag it in comments here, and leave it for another PR.",
+      "parentUuid": "ffec0e6b_2d6bb331",
+      "range": {
+        "startLine": 51,
+        "startChar": 81,
+        "endLine": 51,
+        "endChar": 90
+      },
+      "revId": "52d484e97f902f47ff2c4da708933385dfd998a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da691c20_f32f9b7f",
