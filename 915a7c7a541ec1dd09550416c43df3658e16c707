@@ -22,6 +22,30 @@
       },
       "revId": "915a7c7a541ec1dd09550416c43df3658e16c707",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82cdd568_a55b3e0a",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-01T18:22:21Z",
+      "side": 1,
+      "message": "Yes. It\u0027s harder to read, but unfortunately `is_aligned` is currently unstable.",
+      "parentUuid": "c79aee56_c250adc7",
+      "range": {
+        "startLine": 209,
+        "startChar": 30,
+        "endLine": 209,
+        "endChar": 81
+      },
+      "revId": "915a7c7a541ec1dd09550416c43df3658e16c707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
