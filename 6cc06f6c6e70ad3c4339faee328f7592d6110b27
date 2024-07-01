@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "350b84be_0e53f66e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-01T20:00:20Z",
+      "side": 1,
+      "message": "Oops, looks like a rebase will cause any existing code review vote to be outdated. Needs another code review vote.",
+      "revId": "6cc06f6c6e70ad3c4339faee328f7592d6110b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

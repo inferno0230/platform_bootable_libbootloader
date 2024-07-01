@@ -22,6 +22,30 @@
       },
       "revId": "0007f0daad0ed5c6e3af490c561d6ea66c1ebf4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b485ea_ef450c28",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-01T20:00:20Z",
+      "side": 1,
+      "message": "Yes when a block is being written, the download buffer needs to be taken temporarily owned by the async code. The fastboot backend will need to wait or finds a different available download buffer.",
+      "parentUuid": "11855f52_608d80ed",
+      "range": {
+        "startLine": 285,
+        "startChar": 4,
+        "endLine": 285,
+        "endChar": 9
+      },
+      "revId": "0007f0daad0ed5c6e3af490c561d6ea66c1ebf4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
