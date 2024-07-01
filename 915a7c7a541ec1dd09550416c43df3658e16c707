@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c79aee56_c250adc7",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-07-01T18:19:17Z",
+      "side": 1,
+      "message": "Is this the same as `info.is_aligned()`?",
+      "range": {
+        "startLine": 209,
+        "startChar": 30,
+        "endLine": 209,
+        "endChar": 81
+      },
+      "revId": "915a7c7a541ec1dd09550416c43df3658e16c707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
