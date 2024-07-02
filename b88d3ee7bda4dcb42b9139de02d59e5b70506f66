@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac2b316_08a938b3",
+        "filename": "gbl/libefi/src/protocol/block_io2.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-02T18:01:44Z",
+      "side": 1,
+      "message": "This is a little funny that there\u0027s an async method called sync.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "b88d3ee7bda4dcb42b9139de02d59e5b70506f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4770e51_529f5e3f",
+        "filename": "gbl/libefi/src/protocol/block_io2.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-02T18:01:44Z",
+      "side": 1,
+      "message": "IIUC, this means that this implementation of `read_blocks_ex` is actually blocking on the read. Does this mean that we can\u0027t conduct concurrent/streaming reads and interleaved with verifying blocks, or am I missing something?",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "b88d3ee7bda4dcb42b9139de02d59e5b70506f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
