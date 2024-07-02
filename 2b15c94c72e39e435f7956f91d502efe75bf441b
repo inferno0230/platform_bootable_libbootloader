@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3acc2dfc_fe3ccd01",
+        "filename": "gbl/libefi/defs/protocols/block_io2_protocol.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-02T18:28:00Z",
+      "side": 1,
+      "message": "Done. Fixed this and a few others.",
+      "parentUuid": "ca041c49_420356b0",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "2b15c94c72e39e435f7956f91d502efe75bf441b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9d6e5ba_ad9ae051",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-02T18:01:44Z",
       "side": 1,
       "message": "Nit: waiting for the",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "2b15c94c72e39e435f7956f91d502efe75bf441b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d146299_66f93374",
+        "filename": "gbl/libefi/src/protocol/block_io2.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-02T18:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d6e5ba_ad9ae051",
       "range": {
         "startLine": 40,
         "startChar": 41,

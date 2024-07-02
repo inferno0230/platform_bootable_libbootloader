@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a099ae5_d860d9a9",
+        "filename": "gbl/libefi/src/protocol/block_io2.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-02T18:28:00Z",
+      "side": 1,
+      "message": "Yeah a little. Changed to wait_io_completion.",
+      "parentUuid": "aac2b316_08a938b3",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "b88d3ee7bda4dcb42b9139de02d59e5b70506f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4770e51_529f5e3f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-02T18:01:44Z",
       "side": 1,
       "message": "IIUC, this means that this implementation of `read_blocks_ex` is actually blocking on the read. Does this mean that we can\u0027t conduct concurrent/streaming reads and interleaved with verifying blocks, or am I missing something?",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "b88d3ee7bda4dcb42b9139de02d59e5b70506f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ff8c16_38fe41c1",
+        "filename": "gbl/libefi/src/protocol/block_io2.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-02T18:28:00Z",
+      "side": 1,
+      "message": "It\u0027s blocking from the perspective of the caller in the containing async code. But since this method is async, and `Self::wait_io_completion()` guarantees to yield when IO is not ready, this code can execute \"concurrently\" with other async code with an executor. So the usage will be like\n```\nexecutor.spawn(async {\nblock_io2_protocol.read_blocks(buffer_read)\n})\nexecutor.spawn(async {\nverify(buffer_verify)\n})\nexecutor.run()\nswap(\u0026mut buffer_read, \u0026mut buffer_verify)\n```",
+      "parentUuid": "b4770e51_529f5e3f",
       "range": {
         "startLine": 70,
         "startChar": 8,
