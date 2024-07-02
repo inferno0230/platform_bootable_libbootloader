@@ -93,6 +93,30 @@
       },
       "revId": "b88d3ee7bda4dcb42b9139de02d59e5b70506f66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76535bd7_c70aad37",
+        "filename": "gbl/libefi/src/protocol/block_io2.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-02T18:30:55Z",
+      "side": 1,
+      "message": "Cool, thanks for clearing that up. It\u0027s tricky to think in async.",
+      "parentUuid": "d5ff8c16_38fe41c1",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "b88d3ee7bda4dcb42b9139de02d59e5b70506f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
