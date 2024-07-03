@@ -248,6 +248,15 @@ cc_library(
         build_file = "@gbl//smoltcp:BUILD.smoltcp.bazel",
     )
 
+    native.new_local_repository(
+        name = "zune_inflate",
+        path = "external/rust/crates/zune-inflate",
+        build_file_content = rust_crate_build_file(
+            "zune_inflate",
+            features = ["gzip"],
+        ),
+    )
+
     # Following are third party rust crates dependencies.
 
     THIRD_PARTY_CRATES = [
