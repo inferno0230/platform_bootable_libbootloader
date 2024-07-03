@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf063d8_ebdf4a92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-07-03T16:36:23Z",
+      "side": 1,
+      "message": "@dimorinny@google.com + @zyecheng@google.com - can you confirm the compiler update doesn\u0027t break the dev boards that you\u0027re bringing up on the internal branches?",
+      "revId": "83002a0185bbfde1c6eb3994d188b2f6aac90e7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
