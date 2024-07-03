@@ -50,6 +50,7 @@ rust_library(
         "@spin",
         "@uuid",
         "@zerocopy",
+        "@zune_inflate",
     ],
 )
 
