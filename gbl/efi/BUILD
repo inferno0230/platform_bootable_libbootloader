@@ -68,6 +68,7 @@ rust_binary(
         "@spin",
         "@uuid",
         "@zerocopy",
+	"@zune_inflate",
     ] + select(
         {
             "@gbl//toolchain:gbl_rust_elf_riscv64": [
