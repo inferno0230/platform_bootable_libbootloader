@@ -34,6 +34,9 @@ use crate::{
 use crate::avb::GblEfiAvbOps;
 use avb::{slot_verify, HashtreeErrorMode, Ops, SlotVerifyFlags};
 
+#[cfg(target_arch="aarch64")]
+use zune_inflate::DeflateDecoder;
+
 // Linux kernel requires 2MB alignment.
 const KERNEL_ALIGNMENT: usize = 2 * 1024 * 1024;
 // libfdt requires FDT buffer to be 8-byte aligned.
@@ -202,6 +205,38 @@ pub fn load_android_simple<'a>(
         kernel_hdr_size.try_into().unwrap(),
         &mut kernel_tail_buffer[..kernel_size],
     )?;
+
+    #[cfg(target_arch = "aarch64")]
+    let (load, kernel_size, kernel_tail_buffer) = {
+        if kernel_tail_buffer[0] == 0x1f && kernel_tail_buffer[1] == 0x8b {
+            efi_println!(efi_entry, "kernel is gzip compressed");
+            let mut decoder = DeflateDecoder::new(&kernel_tail_buffer);
+            let decompressed_data = match decoder.decode_gzip() {
+                Ok(decompressed_data) => decompressed_data,
+                _ => {
+                    efi_println!(efi_entry, "decompression error");
+                    return Err(Error::InvalidInput.into());
+                }
+            };
+            efi_println!(efi_entry, "kernel decompressed size {}", decompressed_data.len());
+            let kernel_size = decompressed_data.len();
+            // Concat load and kernel_tail_buffer and re-split at kernel_size
+            // Concat the splitted buffer is an unsafe action.
+            let (load, kernel_tail_buffer) = unsafe {
+                let load = core::slice::from_raw_parts_mut(
+                    load.as_mut_ptr(),
+                    load.len() + kernel_tail_buffer.len(),
+                );
+                // Re-split at kernel_size
+                load.split_at_mut(load.len() - kernel_size)
+            };
+            // Move decompressed data to slice
+            kernel_tail_buffer[..kernel_size].clone_from_slice(&decompressed_data);
+            (load, kernel_size, kernel_tail_buffer)
+        } else {
+            (load, kernel_size, kernel_tail_buffer)
+        }
+    };
 
     // Load vendor ramdisk
     let mut ramdisk_load_curr = SafeNum::ZERO;
