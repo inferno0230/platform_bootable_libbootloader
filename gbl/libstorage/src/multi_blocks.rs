@@ -256,14 +256,14 @@ mod test {
         let expect_boot_a = include_bytes!("../test/boot_a.bin");
         let expect_boot_b = include_bytes!("../test/boot_b.bin");
 
-        check_read_partition(&mut devs, "boot_a", off, expect_boot_a);
-        check_read_partition(&mut devs, "boot_b", off, expect_boot_b);
+        check_read_partition(&mut devs, "boot_a", off, &expect_boot_a[off..]);
+        check_read_partition(&mut devs, "boot_b", off, &expect_boot_b[off..]);
 
         let expect_vendor_boot_a = include_bytes!("../test/vendor_boot_a.bin");
         let expect_vendor_boot_b = include_bytes!("../test/vendor_boot_b.bin");
 
-        check_read_partition(&mut devs, "vendor_boot_a", off, expect_vendor_boot_a);
-        check_read_partition(&mut devs, "vendor_boot_b", off, expect_vendor_boot_b);
+        check_read_partition(&mut devs, "vendor_boot_a", off, &expect_vendor_boot_a[off..]);
+        check_read_partition(&mut devs, "vendor_boot_b", off, &expect_vendor_boot_b[off..]);
     }
 
     /// A test helper for `AsMultiBlockDevices::write_gpt_partition`
