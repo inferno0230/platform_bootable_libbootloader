@@ -1,6 +1,138 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33924c1e_9feaaca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T19:02:56Z",
+      "side": 1,
+      "message": "First pass, will do some more in a bit.",
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7affeb03_856dc1e6",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T19:02:56Z",
+      "side": 1,
+      "message": "Nit:\n\nboot process. In addition, this protocol provides a list of partitions...",
+      "range": {
+        "startLine": 81,
+        "startChar": 50,
+        "endLine": 81,
+        "endChar": 55
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca519ea_5c924227",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T19:02:56Z",
+      "side": 1,
+      "message": "We should make it more explicit that this protocol is optional.",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 41
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b401665_e5bb5649",
+        "filename": "gbl/libefi/BUILD",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T19:02:56Z",
+      "side": 1,
+      "message": "Outside the scope of this review, but are there any headers in `defs` that we don\u0027t want to include? Should we just glob?",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 6
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca262d0b_d3ca5211",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T19:02:56Z",
+      "side": 1,
+      "message": "Nit: 2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086cd9f6_5228a70d",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T19:02:56Z",
+      "side": 1,
+      "message": "Nit: include guards should go before anything else.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b523fee_1ef670e5",
@@ -223,6 +355,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea8db668_7f8cfc43",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T19:02:56Z",
+      "side": 1,
+      "message": "This needs to be a pointer since it\u0027s an output parameter.",
+      "range": {
+        "startLine": 45,
+        "startChar": 26,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62ae12cc_be8dc61b",
         "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
         "patchSetId": 11
@@ -280,6 +435,98 @@
         "startChar": 58,
         "endLine": 48,
         "endChar": 76
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d75e8c_e67db179",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T19:02:56Z",
+      "side": 1,
+      "message": "I think the type here needs to be `char16_t ***` since it\u0027s an output parameter and the callee is providing/allocating the required storage. I don\u0027t think the C array-\u003epointer decay rules let us assert that the pointed to arrays are of a particular size in this circumstance.",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1917cc3_9560f081",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T19:02:56Z",
+      "side": 1,
+      "message": "Personal preference: what do you think about\n```\nfor (in_name, out_name) in zip(names.iter().take(len), partitions_list.names_utf16.iter_mut()) {\n```\n\nand skip the manual indexing?",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 61
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e8d1324_7459cb58",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T19:02:56Z",
+      "side": 1,
+      "message": "Can\u0027t this just be \n```\nif null_pos \u003c GPT_NAME_LEN_U16 {\n```\n?",
+      "range": {
+        "startLine": 87,
+        "startChar": 16,
+        "endLine": 87,
+        "endChar": 61
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3073d2ac_4823f712",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T19:02:56Z",
+      "side": 1,
+      "message": "Alternatively, what do you think about\n```\nif out_name.iter().position(|v| v \u003d 0).is_some_and(|p| p \u003c GPT_NAME_LEN_U16) {\n```\n?\n\nIt bypasses the annoying limitation of `if let`, but it\u0027s a judgement call/personal preference as to whether it\u0027s more readable.",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 0
       },
       "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
