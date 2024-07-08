@@ -239,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26e54a51_8fac784e",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-08T23:38:01Z",
+      "side": 1,
+      "message": "We considered asking for buffer for 2 images that should go one after another.\nLike `kernel_dtb` (means buffer for kernel and DTB). Probably doesn\u0027t matter much since we returned size.",
+      "parentUuid": "f29f5f52_e4756c73",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dd4f6e0_703341cc",
         "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
         "patchSetId": 11
@@ -314,6 +338,30 @@
       "writtenOn": "2024-07-08T18:56:05Z",
       "side": 1,
       "message": "nit: I think typically we just typedef directly in the definition e.g.\n\n```\ntypedef struct Foo {\n  ...\n} Foo;\n```\n\nbut if this way is more standard for EFI definitions we can switch over.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df484aa3_1e414e8c",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-08T23:38:01Z",
+      "side": 1,
+      "message": "I think I\u0027ve seen both. The only difference is that this way there is no need to type `struct Foo*` in arguments, just `Foo*`.\nHappy to change.",
+      "parentUuid": "c126eaff_6e28638e",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -473,6 +521,30 @@
       "range": {
         "startLine": 48,
         "startChar": 37,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4263c7_ce1b5396",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-08T23:38:01Z",
+      "side": 1,
+      "message": "I considered using struct to inforce length.\nI found that compiler does basic checks for second index:\n```\n#include \u003cstddef.h\u003e\n\nsize_t f(size_t n, char names[][3])\n{\n    return sizeof(names[0]);\n\n}\n\nint main() {\n    char names[][4] \u003d {{0,0,0}, {1,1,1}};\n    return f(1, names);\n}\n\n```\nYeilds error:\n```\n\u003csource\u003e: In function \u0027main\u0027:\n\u003csource\u003e:11:17: error: passing argument 2 of \u0027f\u0027 from incompatible pointer type [-Wincompatible-pointer-types]\n   11 |     return f(1, names);\n      |                 ^~~~~\n      |                 |\n      |                 char (*)[4]\n\u003csource\u003e:3:25: note: expected \u0027char (*)[3]\u0027 but argument is of type \u0027char (*)[4]\u0027\n    3 | size_t f(size_t n, char names[][3])\n      |                    ~~~~~^~~~~~~~~~\nCompiler returned: 1\n```\n\nInitialization for this structure can cause some issues but provides warnings for:\n```\nint main() {\n    char names[][3] \u003d {{0,0,0}, {1,1,1,1}};\n    return f(1, names);\n\n```\nOutput:\n```\n\u003csource\u003e: In function \u0027main\u0027:\n\u003csource\u003e:10:40: warning: excess elements in array initializer\n   10 |     char names[][3] \u003d {{0,0,0}, {1,1,1,1}};\n      |                                        ^\n```\nBut builds.\n\nHappy to changes to structure it is not sufficient.",
+      "parentUuid": "77cf23a9_899f8e13",
+      "range": {
+        "startLine": 48,
+        "startChar": 58,
         "endLine": 48,
         "endChar": 76
       },
