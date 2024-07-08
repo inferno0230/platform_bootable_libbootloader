@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ce0bbb_4906f5eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T22:38:48Z",
+      "side": 1,
+      "message": "Second pass, mostly outrageous nitpicking.",
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7affeb03_856dc1e6",
@@ -557,6 +574,144 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32f77a60_6a89ec58",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T22:38:48Z",
+      "side": 1,
+      "message": "Nit: into an array of strings",
+      "range": {
+        "startLine": 101,
+        "startChar": 44,
+        "endLine": 101,
+        "endChar": 53
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f4265a6_75c5653a",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T22:38:48Z",
+      "side": 1,
+      "message": "Strictly speaking, this should be `get_strs` since we\u0027re getting more than one.",
+      "range": {
+        "startLine": 113,
+        "startChar": 11,
+        "endLine": 113,
+        "endChar": 18
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66c7651_4915436b",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T22:38:48Z",
+      "side": 1,
+      "message": "I think this can be cleaned up a little with `itertools`, which we already depend on in `libgbl`.\n\n```\nfor (name_utf16, buffer_utf8, res) in itertools::izip!(self.names_utf16.iter().take(self.len()), buffer.iter_mut(), result.iter_mut()) {\n```",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 123,
+        "endChar": 98
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125ce558_17a08b77",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T22:38:48Z",
+      "side": 1,
+      "message": "Outrageous style judgement call, but what do you think about\n```\n    for c in char::decode_utf16(ucs2.into_iter().map(|v| *v))\n        .map(|c_res| c_res.unwrap_or(char::REPLACEMENT_CHARACTER))\n        .take_while(|c| *c !\u003d \u0027\\0\u0027)\n    {\n        if c.len_utf8() \u003c\u003d utf8[index..].len() {\n            index +\u003d c.encode_utf8(\u0026mut utf8[index..]).len()\n        } else {\n            return Err(EfiError::from(EFI_STATUS_BUFFER_TOO_SMALL));\n        }\n    }\n```\n\nPersonally, I find nested, complicated control flow hard to read, and moving as much complexity into simple functions, iterators, and so forth helps break it up into chunks that I can understand one at a time. Please feel free to ignore if you think the above is worse.",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 5
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f869e47_3cada8ca",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T22:38:48Z",
+      "side": 1,
+      "message": "Hmm, this is a slightly unwieldy name. What about `partition_count`?\nI think David pointed this out earlier, but this is an output parameter, so it should be mutable and passed by pointer.",
+      "range": {
+        "startLine": 196,
+        "startChar": 12,
+        "endLine": 196,
+        "endChar": 32
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd81a68_f39d2a93",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T22:38:48Z",
+      "side": 1,
+      "message": "Passed by mut ptr.",
+      "range": {
+        "startLine": 208,
+        "startChar": 16,
+        "endLine": 208,
+        "endChar": 31
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dc992b0_ebef1e75",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 11
@@ -619,6 +774,98 @@
         "startChar": 4,
         "endLine": 229,
         "endChar": 26
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4062731_ce86a83d",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T22:38:48Z",
+      "side": 1,
+      "message": "Between these two,",
+      "range": {
+        "startLine": 235,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 5
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33c2aa7_15ff2e3d",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T22:38:48Z",
+      "side": 1,
+      "message": "Nit: can write this as `all(str::is_empty)`",
+      "range": {
+        "startLine": 305,
+        "startChar": 46,
+        "endLine": 305,
+        "endChar": 68
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f679ff2_df8dcafc",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T22:38:48Z",
+      "side": 1,
+      "message": "If I\u0027m reading this correctly, we can bypass the first `collect` with something like\n```\n(0..GPT_NAME_LEN_U16)\n.cycle()\n.take(4 * GPT_PARTITIONS_MAX)\n.map(|i| (\u0026printable_utf16[i..]).as_ptr())\n.collect()\n```",
+      "range": {
+        "startLine": 328,
+        "startChar": 41,
+        "endLine": 334,
+        "endChar": 23
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b5a01e_82e8d0d7",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-08T22:38:48Z",
+      "side": 1,
+      "message": "Same here: I think this can be simplified using a similar pattern.",
+      "range": {
+        "startLine": 336,
+        "startChar": 39,
+        "endLine": 342,
+        "endChar": 23
       },
       "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
