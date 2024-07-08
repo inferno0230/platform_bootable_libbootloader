@@ -465,6 +465,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d926b177_b8e2d2cf",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-08T20:50:06Z",
+      "side": 1,
+      "message": "I think we also need to document lifetime requirement for `names`. Static might be simpliest.",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1917cc3_9560f081",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 11
@@ -527,6 +550,75 @@
         "startChar": 12,
         "endLine": 88,
         "endChar": 0
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc992b0_ebef1e75",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-08T20:50:06Z",
+      "side": 1,
+      "message": "should this be \"at most\"?",
+      "range": {
+        "startLine": 214,
+        "startChar": 59,
+        "endLine": 214,
+        "endChar": 64
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc42eaa_1b9ab2ea",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-08T20:50:06Z",
+      "side": 1,
+      "message": "Is this left over?",
+      "range": {
+        "startLine": 220,
+        "startChar": 8,
+        "endLine": 221,
+        "endChar": 52
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5840f87f_cee12986",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-08T20:50:06Z",
+      "side": 1,
+      "message": "Can this be removed?",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 26
       },
       "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
