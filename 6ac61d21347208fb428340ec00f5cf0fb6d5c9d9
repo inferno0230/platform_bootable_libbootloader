@@ -1,0 +1,288 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b523fee_1ef670e5",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-08T18:56:05Z",
+      "side": 1,
+      "message": "nit: name seems too generic, maybe add a `_REVISION` suffix?",
+      "range": {
+        "startLine": 25,
+        "startChar": 15,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c52cba_259c8e8d",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-08T18:56:05Z",
+      "side": 1,
+      "message": "nit: these constants feel a bit out of place here, I think we may want to de-couple these from the GPT definitions, if we have to declare our own constants that happen to have the same value as the GPT that\u0027s fine.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 35
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29f5f52_e4756c73",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-08T18:56:05Z",
+      "side": 1,
+      "message": "I can\u0027t remember, why is this larger than the maximum partition name?",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "410cc39a_652dae92",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "  char16_t ImageType[GPT_NAME_LEN_U16];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd4f6e0_703341cc",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-08T18:56:05Z",
+      "side": 1,
+      "message": "I think this can just be a `uint8_t*`, or maybe `void*` is a bit more typical in UEFI definitions. We\u0027re in physical addressing mode here so `EfiVirtualAddr` doesn\u0027t seem relevant, and it seems like `EfiPhysicalAddr` is only used for hardware access or address mapping.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46d23b08_68dae431",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  void* Memory;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dbd12a8_5175dca2",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-08T18:56:05Z",
+      "side": 1,
+      "message": "nit: this also feels too generic, maybe `GblImageBuffer`?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c126eaff_6e28638e",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-08T18:56:05Z",
+      "side": 1,
+      "message": "nit: I think typically we just typedef directly in the definition e.g.\n\n```\ntypedef struct Foo {\n  ...\n} Foo;\n```\n\nbut if this way is more standard for EFI definitions we can switch over.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52566632_cdec50d9",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-08T18:56:05Z",
+      "side": 1,
+      "message": "Since this struct is fairly large, could we pass a const pointer instead of a copy?",
+      "range": {
+        "startLine": 44,
+        "startChar": 57,
+        "endLine": 44,
+        "endChar": 69
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc6c385_98612018",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-08T18:56:05Z",
+      "side": 1,
+      "message": "A pointer here might be a good idea also, the size isn\u0027t a big deal but a pointer allows the struct to grow over time without breaking the ABI.",
+      "range": {
+        "startLine": 45,
+        "startChar": 26,
+        "endLine": 45,
+        "endChar": 35
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ae12cc_be8dc61b",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-08T18:56:05Z",
+      "side": 1,
+      "message": "For these kinds of protocols usually the count is a pointer, so that on input it can indicate the maximum number of entries and on output be updated to the actual number of entries.",
+      "range": {
+        "startLine": 47,
+        "startChar": 37,
+        "endLine": 47,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "27c9655e_310731b6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "                                     size_t* NumberOfPartitions,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77cf23a9_899f8e13",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-08T18:56:05Z",
+      "side": 1,
+      "message": "Array bounds in function parameters are misleading, I suggest avoiding them if at all possible; the compiler doesn\u0027t actually do any checking that the values you pass in are valid for the given length, and the `sizeof(foo)/sizeof(foo[0])` trick silently breaks even though it looks like it should work.\n\nOther potential options could be an array of structs which themselves contain a `char16_t` array, or potentially just a flat `char16_t` array where the protocol just fills it in with consecutive names.",
+      "range": {
+        "startLine": 48,
+        "startChar": 58,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
