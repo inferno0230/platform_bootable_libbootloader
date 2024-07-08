@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "341bb6e4_032ac05e",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-08T20:17:28Z",
+      "side": 1,
+      "message": "nit:\n\nMissed this one on the last iteration, sorry for that. You can move init_boot_header_buffer variable within Ok(_sz) block, since it\u0027s used only there",
+      "revId": "3d3e4a7d76cab2d649100ed6d1fc75d46fa94b9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
