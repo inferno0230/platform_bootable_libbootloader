@@ -16,6 +16,24 @@
       "message": "I suppose it\u0027s safer to explicitly shut down the GBL in case `BootImage::parse(init_boot_header_buffer)` is failed because invalid boot image header isn\u0027t something we would expect on presented `init_boot_a` partition. \n\nCurrently you\u0027re falling back to `(0, 0)` which is logically correct, but may camouflage the issues. To easily fix that you can handle error like this:\n\n```\nmatch BootImage::parse(init_boot_header_buffer)? {\n...\n}\n```\n\nSo then you can drop one of `_ \u003d\u003e (0, 0)` handles. You can also check this code I proposed before as an example: https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3139059/comment/53e609e3_e7c98a04/\n\nWhat is your opinion on that?",
       "revId": "f4e87fdfe1f7e1b44c51a638d5ad1152a2fa6d6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7512a1b6_a4fbb79d",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-07-08T20:10:53Z",
+      "side": 1,
+      "message": "OK. I will use part of the original code. So it will fail when init_boot partition is empty.",
+      "parentUuid": "b5ce4099_fcc14bff",
+      "revId": "f4e87fdfe1f7e1b44c51a638d5ad1152a2fa6d6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
