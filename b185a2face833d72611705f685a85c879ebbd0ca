@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05bcf5f5_513f468f",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-09T21:09:03Z",
+      "side": 1,
+      "message": "Sorry that a recent CL causes a merge conflict. It should be sufficient to update this to `read_gpt_partition_sync`",
+      "range": {
+        "startLine": 151,
+        "startChar": 28,
+        "endLine": 151,
+        "endChar": 46
+      },
+      "revId": "b185a2face833d72611705f685a85c879ebbd0ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
