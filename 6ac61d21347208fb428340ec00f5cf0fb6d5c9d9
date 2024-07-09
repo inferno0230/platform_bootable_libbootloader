@@ -431,6 +431,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c31b992_54d9502b",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-09T17:06:08Z",
+      "side": 1,
+      "message": "Ah interesting, yeah I think since we switched back to a size param let\u0027s just use `PARTITION_NAME_LEN_U16` here for consistency. We can grow it later if we decide we need explicit multi-image buffers after all.",
+      "parentUuid": "26e54a51_8fac784e",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dd4f6e0_703341cc",
         "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
         "patchSetId": 11
@@ -905,6 +929,30 @@
       "range": {
         "startLine": 48,
         "startChar": 37,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f15baf9c_0a9c2fd2",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-09T17:06:08Z",
+      "side": 1,
+      "message": "Ack, good to know there is some checking on the second dimension. IMO it\u0027s still worth switching to either a structure or flat array though, the current API with two pointers and an array bound is quite confusing.",
+      "parentUuid": "3b4263c7_ce1b5396",
+      "range": {
+        "startLine": 48,
+        "startChar": 58,
         "endLine": 48,
         "endChar": 76
       },

@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f95d54_15129a7f",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-09T17:06:08Z",
+      "side": 1,
+      "message": "Do we need this here? It doesn\u0027t seem related to this protocol.",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cf4936b8_1f727f98",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6701db0a_3edd502c",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-09T17:06:08Z",
+      "side": 1,
+      "message": "nit: this const is unnecessary, the pointer itself is passed by copy so if for some reason the receiver wants to re-assign their copy of the pointer to a different address it\u0027s fine, it won\u0027t affect the caller at all.",
+      "range": {
+        "startLine": 43,
+        "startChar": 46,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1b669301_2db15c11",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "                          const GblImageInfo* ImageInfo,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8112d49_2dc7fd32",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-09T17:06:08Z",
+      "side": 1,
+      "message": "This is going to be pretty awkward, I think we may need to find a different way to manage this memory.\n\nOne issue is that it\u0027s very unusual to require a protocol to hand back statically-allocated pointers; I\u0027m not sure I\u0027ve ever seen this before, and it would be something that would be very easy for an implementation to get wrong with very bad results if they do.\n\nAdditionally, I\u0027m not 100% sure, but I think that if the driver becomes unloaded (e.g. during `ExitBootServices()`) then its static memory will also be freed, which means that we also need safety guidelines here to never use this object past driver unload which is quite awkward.\n\nA few alternatives I can think of:\n\n1. Embed this information as part of the protocol struct rather than a callback\n2. Have the protocol heap-allocate and the caller has to free it when done\n3. Use caller-provided buffers\n\n#3 is probably the most common approach, it\u0027s annoying to have to deal with the `EFI_BUFFER_TOO_SMALL` case but it\u0027s a very common pattern and we\u0027ve been working on some helper functions to make it easier. I would personally lean this way.\n\n#2 could also be OK, we just need to implement `Drop` for this object to trigger memory dealloction. The downside is that now we\u0027re mandating more heap memory usage, but we should have plenty. We would also need to specify exactly how the allocation is done so we can properly free, e.g. is each name a separate allocation or is the entire structure expected to be a single allocation?\n\n#1 is simplest but could make the protocol structure quite large, I\u0027m not sure if there\u0027s precedent for this.",
+      "range": {
+        "startLine": 59,
+        "startChar": 52,
+        "endLine": 59,
+        "endChar": 76
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
