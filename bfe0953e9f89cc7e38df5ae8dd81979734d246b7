@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b35d493e_ad6291c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-09T23:06:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the combination of guarding `tasks` in a mutex and then accessing it with `try_lock().unwrap()`. Can you describe what that pattern is doing?",
+      "revId": "bfe0953e9f89cc7e38df5ae8dd81979734d246b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10cadae0_a8a63765",
+        "filename": "gbl/libasync/src/cyclic_executor.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-09T23:06:05Z",
+      "side": 1,
+      "message": "Why `try_lock().unwrap()`? Does this solve reentrancy problems with calling `self.poll` from `self.run`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 55
+      },
+      "revId": "bfe0953e9f89cc7e38df5ae8dd81979734d246b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe46ae89_6f984cce",
+        "filename": "gbl/libasync/src/cyclic_executor.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-09T23:06:05Z",
+      "side": 1,
+      "message": "What do you think about\n```\nif poll(\u0026mut task.as_mut()).is_some() {\n  let _ \u003d tasks.swap_remove(idx);\n} else {\n  idx +\u003d 1;\n}\n```\n?",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "bfe0953e9f89cc7e38df5ae8dd81979734d246b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
