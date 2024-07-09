@@ -1570,6 +1570,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a8cd3c_5be99904",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-09T16:52:27Z",
+      "side": 1,
+      "message": "My mistake. I think I was trying to refactor these a little bit, but I couldn\u0027t figure out a good way, and I forgot to delete the draft comment.",
+      "parentUuid": "53bbe839_3ec4bfb3",
+      "range": {
+        "startLine": 235,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 5
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b33c2aa7_15ff2e3d",
@@ -1617,6 +1641,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f54cea8_91af49fd",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-09T16:52:27Z",
+      "side": 1,
+      "message": "Interesting, good to know.",
+      "parentUuid": "2d3ef757_19e9d864",
+      "range": {
+        "startLine": 305,
+        "startChar": 46,
+        "endLine": 305,
+        "endChar": 68
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f679ff2_df8dcafc",
@@ -1654,6 +1702,30 @@
       "side": 1,
       "message": "`cycle()` was what I looked for.\nWhy did you add `4 * GPT_PARTTITIONS_MAX`?\nI think just using `take(GPT_PARTITIONS_MAX)` gives me max elements.",
       "parentUuid": "0f679ff2_df8dcafc",
+      "range": {
+        "startLine": 328,
+        "startChar": 41,
+        "endLine": 334,
+        "endChar": 23
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc69f57_0127df7c",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-09T16:52:27Z",
+      "side": 1,
+      "message": "I think I was getting confused by the `.repeat(GPT_PARTITIONS_MAX / GPT_NAME_LEN_U16 + 1)`.",
+      "parentUuid": "f70851f8_dfe714e0",
       "range": {
         "startLine": 328,
         "startChar": 41,
