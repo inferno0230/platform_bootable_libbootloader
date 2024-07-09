@@ -18,20 +18,23 @@
 // supported/unsupported features at the moment.
 
 use crate::{
-    efi_blocks::{find_block_devices, EfiBlockDeviceIo},
+    efi_blocks::{find_block_devices, EfiBlockDeviceIo, EfiMultiBlockDevices},
     error::{EfiAppError, GblEfiError, Result as GblResult},
     net::{with_efi_network, EfiTcpSocket},
 };
-use core::{cmp::min, fmt::Write, result::Result};
+use alloc::vec::Vec;
+use core::{cmp::min, fmt::Write, future::Future, mem::take, ops::DerefMut, result::Result};
 use efi::{
     defs::{EFI_STATUS_NOT_READY, EFI_STATUS_NOT_STARTED},
     efi_print, efi_println,
     protocol::{android_boot::AndroidBootProtocol, Protocol},
     EfiEntry,
 };
-use fastboot::{Fastboot, TcpStream, Transport, TransportError};
-use gbl_async::{block_on, yield_now, YieldCounter};
-use libgbl::fastboot::GblFastboot;
+use fastboot::{CommandError, Fastboot, TcpStream, Transport, TransportError};
+use gbl_async::{yield_now, YieldCounter};
+use gbl_cyclic_executor::CyclicExecutor;
+use libgbl::fastboot::{GblFastboot, GblFbBlockDevice, GblFbResource, TasksExecutor};
+use spin::{Mutex, MutexGuard};
 
 const DEFAULT_TIMEOUT_MS: u64 = 5_000;
 const FASTBOOT_TCP_PORT: u16 = 5554;
@@ -70,6 +73,7 @@ pub struct UsbTransport<'a, 'b> {
     max_packet_size: usize,
     protocol: &'b Protocol<'a, AndroidBootProtocol>,
     io_yield_counter: YieldCounter,
+    prefetched: (Vec<u8>, usize),
 }
 
 impl<'a, 'b> UsbTransport<'a, 'b> {
@@ -79,6 +83,7 @@ impl<'a, 'b> UsbTransport<'a, 'b> {
             max_packet_size,
             protocol,
             io_yield_counter: YieldCounter::new(u64::MAX),
+            prefetched: (vec![0u8; max_packet_size], 0),
         }
     }
 
@@ -99,25 +104,46 @@ impl<'a, 'b> UsbTransport<'a, 'b> {
         }
         Err(EfiAppError::Timeout.into())
     }
+
+    /// Waits until the next packet is received.
+    async fn receive_packet(&mut self, out: &mut [u8]) -> Result<usize, TransportError> {
+        let mut out_size = 0;
+        self.last_err = Ok(());
+        loop {
+            match self.protocol.fastboot_usb_receive(out, &mut out_size) {
+                Ok(()) => {
+                    self.io_yield_counter.increment(out_size.try_into().unwrap()).await;
+                    return Ok(out_size);
+                }
+                Err(e) if e.is_efi_err(EFI_STATUS_NOT_READY) => yield_now().await,
+                Err(e) => {
+                    self.last_err = Err(e.into());
+                    return Err(TransportError::Others("USB receive error"));
+                }
+            }
+        }
+    }
+
+    /// Waits until a packet is available.
+    async fn wait_for_packet(&mut self) -> Result<(), TransportError> {
+        let mut packet = take(&mut self.prefetched).0;
+        let len = self.receive_packet(&mut packet[..]).await?;
+        self.prefetched = (packet, len);
+        Ok(())
+    }
 }
 
 impl Transport for UsbTransport<'_, '_> {
     async fn receive_packet(&mut self, out: &mut [u8]) -> Result<usize, TransportError> {
-        let mut out_size = 0;
-        self.last_err = Ok(());
-        match self.protocol.fastboot_usb_receive(out, &mut out_size) {
-            Ok(()) => {
-                // Forces a yield to the executor if the data received/sent reaches a certain
-                // threshold. This is to prevent the async code from holding up the CPU for too long
-                // in case IO speed is high and the executor uses cooperative scheduling.
-                self.io_yield_counter.increment(out_size.try_into().unwrap()).await;
-                Ok(out_size)
+        match &mut self.prefetched {
+            (pkt, len) if *len > 0 => {
+                out.get_mut(..*len)
+                    .ok_or(TransportError::Others("Buffer too small"))?
+                    .clone_from_slice(&pkt[..]);
+                *len = 0;
+                return Ok(*len);
             }
-            Err(e) if e.is_efi_err(EFI_STATUS_NOT_READY) => Ok(0),
-            Err(e) => {
-                self.last_err = Err(e.into());
-                Err(TransportError::Others("USB receive error"))
-            }
+            _ => self.receive_packet(out).await,
         }
     }
 
@@ -128,9 +154,6 @@ impl Transport for UsbTransport<'_, '_> {
                 let to_send = min(curr.len(), self.max_packet_size);
                 let mut out_size = 0;
                 self.protocol.fastboot_usb_send(&curr[..to_send], &mut out_size)?;
-                // Forces a yield to the executor if the data received/sent reaches a certain
-                // threshold. This is to prevent the async code from holding up the CPU for too long
-                // in case IO speed is high and the executor uses cooperative scheduling.
                 self.io_yield_counter.increment(to_send.try_into().unwrap()).await;
                 curr = &curr[to_send..];
                 self.wait_for_send().await?;
@@ -142,13 +165,123 @@ impl Transport for UsbTransport<'_, '_> {
     }
 }
 
-/// Loops and polls both USB and TCP transport. Runs Fastboot if any is available.
-async fn fastboot_loop(
+/// Initializes the Fastboot USB interface and returns a `UsbTransport`.
+fn init_usb<'a, 'b>(
+    android_boot_protocol: &Option<&'b Protocol<'a, AndroidBootProtocol>>,
+) -> GblResult<UsbTransport<'a, 'b>> {
+    let protocol = android_boot_protocol.ok_or(EfiAppError::Unsupported)?;
+    match protocol.fastboot_usb_interface_stop() {
+        Err(e) if !e.is_efi_err(EFI_STATUS_NOT_STARTED) => return Err(e.into()),
+        _ => {}
+    };
+    Ok(UsbTransport::new(protocol.fastboot_usb_interface_start()?, protocol))
+}
+
+/// `EfiFbTaskExecutor` wraps a `CyclicExecutor` and implements `TasksExecutor` trait.
+#[derive(Default)]
+struct EfiFbTaskExecutor<'a>(CyclicExecutor<'a>);
+
+impl<'a> TasksExecutor<'a> for EfiFbTaskExecutor<'a> {
+    fn spawn_task(&self, task: impl Future<Output = ()> + 'a) -> Result<(), CommandError> {
+        self.0.spawn_task(task);
+        Ok(())
+    }
+}
+
+/// Waits until a shared resource is obtained succesfully.
+async fn lock<T>(resource: &Mutex<T>) -> MutexGuard<'_, T> {
+    loop {
+        // Always yield first so that repetitive calls to the function guarantees at least one yield in between. Otherwise the first future that locks the mutex may be able to execute forever, i.e.:
+        // `loop { lock(..).await }`
+        yield_now().await;
+        match resource.try_lock() {
+            Some(v) => return v,
+            _ => {}
+        }
+    }
+}
+
+/// A convenient type alias of `GblFastboot` in the EFI context with all generics filled.
+///
+/// * `'a`: Life time of the task executor borrowed by `GblFastboot` for disk IOs.
+/// * `'b`: Life time of the `GblFbResource` borrowed by `GblFastboot`.
+/// * `'c`: Life time of the `EfiBlockDeviceIo` borrowed for `BlockIoAsync` implementation.
+/// * `'d`: Life time of the &EfiEntry.
+type EfiGblFbImpl<'a, 'b, 'c, 'd> =
+    GblFastboot<'a, 'b, EfiFbTaskExecutor<'b>, &'c mut EfiBlockDeviceIo<'d>>;
+
+/// Task routine for Fastboot over USB.
+async fn fastboot_usb(
     efi_entry: &EfiEntry,
-    gbl_fb: &mut GblFastboot<'_, '_, &'_ mut EfiBlockDeviceIo<'_>>,
+    shared: &Mutex<(&mut EfiGblFbImpl<'_, '_, '_, '_>, &mut Fastboot)>,
+    usb: &mut UsbTransport<'_, '_>,
+) {
+    usb.set_io_yield_threshold(1024 * 1024); // 1MB
+    loop {
+        match usb.wait_for_packet().await {
+            Err(_) => {
+                efi_println!(efi_entry, "Fastboot USB error: {:?}", usb.last_err);
+                continue;
+            }
+            _ => {
+                let mut shared = lock(shared).await;
+                let (gbl_fb, fastboot) = DerefMut::deref_mut(&mut shared);
+                if fastboot.process_next_command(usb, *gbl_fb).await.is_err() {
+                    efi_println!(efi_entry, "Fastboot USB error: {:?}", usb.last_err);
+                }
+            }
+        }
+    }
+}
+
+/// Task routine for Fastboot over TCP.
+async fn fastboot_tcp(
+    efi_entry: &EfiEntry,
+    shared: &Mutex<(&mut EfiGblFbImpl<'_, '_, '_, '_>, &mut Fastboot)>,
+    socket: &mut EfiTcpSocket<'_, '_>,
+) {
+    socket.set_io_yield_threshold(1024 * 1024); // 1MB
+    let mut listen_start_timestamp = EfiTcpSocket::timestamp(0);
+    loop {
+        let mut shared = lock(shared).await;
+        let (gbl_fb, fastboot) = DerefMut::deref_mut(&mut shared);
+
+        socket.poll();
+        let mut reset_socket = false;
+        if socket.check_active() {
+            let remote = socket.get_socket().remote_endpoint().unwrap();
+            efi_println!(efi_entry, "TCP connection from {}", remote);
+            let mut transport = EfiFastbootTcpTransport::new(socket);
+            let _ = fastboot.run_tcp_session(&mut transport, *gbl_fb).await;
+            match transport.last_err {
+                Ok(()) | Err(GblEfiError::EfiAppError(EfiAppError::PeerClosed)) => {}
+                Err(e) => {
+                    efi_println!(efi_entry, "Fastboot TCP error {:?}", e);
+                }
+            }
+            reset_socket = true;
+        } else if EfiTcpSocket::timestamp(listen_start_timestamp) > DEFAULT_TIMEOUT_MS {
+            // Reset once in a while in case a remote client disconnects in the middle of
+            // TCP handshake and leaves the socket in a half open state.
+            reset_socket = true;
+        }
+
+        if reset_socket {
+            listen_start_timestamp = EfiTcpSocket::timestamp(0);
+            if let Err(e) = socket.listen(FASTBOOT_TCP_PORT) {
+                efi_println!(efi_entry, "TCP listen error: {:?}", e);
+            }
+        }
+    }
+}
+
+/// Run Fastboot over USB and TCP (concurrently) if transports are available.
+fn fastboot_loop(
+    efi_entry: &EfiEntry,
+    gbl_fb: &mut EfiGblFbImpl<'_, '_, '_, '_>,
     fastboot: &mut Fastboot,
-    mut socket: Option<&mut EfiTcpSocket<'_, '_>>,
-    mut usb: Option<&mut UsbTransport<'_, '_>>,
+    socket: Option<&mut EfiTcpSocket<'_, '_>>,
+    usb: Option<&mut UsbTransport<'_, '_>>,
 ) -> GblResult<()> {
     if socket.is_none() && usb.is_none() {
         return Err(EfiAppError::Unsupported.into());
@@ -165,59 +298,36 @@ async fn fastboot_loop(
         efi_println!(efi_entry, "Fastboot TCP: No");
     }
 
-    let mut listen_start_timestamp = EfiTcpSocket::timestamp(0);
-    loop {
-        // Checks and processes commands over USB.
-        if let Some(usb) = usb.as_mut() {
-            usb.set_io_yield_threshold(1024 * 1024); // 1MB
-            if fastboot.process_next_command(*usb, gbl_fb).await.is_err() {
-                efi_println!(efi_entry, "Fastboot USB error: {:?}", usb.last_err);
-            }
-        }
+    let disk_io_executor = gbl_fb.task_executor();
+    let shared = Mutex::new((gbl_fb, fastboot));
+    let fb_tasks_executor: EfiFbTaskExecutor = Default::default();
 
-        // Checks and processes commands over TCP.
-        if let Some(socket) = socket.as_mut() {
-            socket.set_io_yield_threshold(1024 * 1024); // 1MB
-            socket.poll();
-            let mut reset_socket = false;
-            if socket.check_active() {
-                let remote = socket.get_socket().remote_endpoint().unwrap();
-                efi_println!(efi_entry, "TCP connection from {}", remote);
-                let mut transport = EfiFastbootTcpTransport::new(socket);
-                let _ = fastboot.run_tcp_session(&mut transport, gbl_fb).await;
-                match transport.last_err {
-                    Ok(()) | Err(GblEfiError::EfiAppError(EfiAppError::PeerClosed)) => {}
-                    Err(e) => {
-                        efi_println!(efi_entry, "Fastboot TCP error {:?}", e);
-                    }
-                }
-                reset_socket = true;
-            } else if EfiTcpSocket::timestamp(listen_start_timestamp) > DEFAULT_TIMEOUT_MS {
-                // Reset once in a while in case a remote client disconnects in the middle of
-                // TCP handshake and leaves the socket in a half open state.
-                reset_socket = true;
-            }
-
-            if reset_socket {
-                listen_start_timestamp = EfiTcpSocket::timestamp(0);
-                if let Err(e) = socket.listen(FASTBOOT_TCP_PORT) {
-                    efi_println!(efi_entry, "TCP listen error: {:?}", e);
-                }
-            }
-        }
+    // Fastboot over USB task.
+    match usb {
+        Some(v) => fb_tasks_executor.spawn_task(fastboot_usb(efi_entry, &shared, v))?,
+        _ => {}
     }
+    // Fastboot over TCP task.
+    match socket {
+        Some(v) => fb_tasks_executor.spawn_task(fastboot_tcp(efi_entry, &shared, v))?,
+        _ => {}
+    }
+    // Task for scheduling disk IO tasks spawned by Fastboot.
+    fb_tasks_executor.spawn_task(async {
+        loop {
+            disk_io_executor.0.poll()
+        }
+    })?;
+    // Run all tasks.
+    fb_tasks_executor.0.run();
+    Ok(())
 }
 
-/// Initializes the Fastboot USB interface and returns a `UsbTransport`.
-fn init_usb<'a, 'b>(
-    android_boot_protocol: &Option<&'b Protocol<'a, AndroidBootProtocol>>,
-) -> GblResult<UsbTransport<'a, 'b>> {
-    let protocol = android_boot_protocol.ok_or(EfiAppError::Unsupported)?;
-    match protocol.fastboot_usb_interface_stop() {
-        Err(e) if !e.is_efi_err(EFI_STATUS_NOT_STARTED) => return Err(e.into()),
-        _ => {}
-    };
-    Ok(UsbTransport::new(protocol.fastboot_usb_interface_start()?, protocol))
+/// A helper funtion to create a vector of `GblFbBlockDevice` from `EfiMultiBlockDevices`.
+fn create_gbl_fb_blks<'a, 'b>(
+    devs: &'b mut EfiMultiBlockDevices<'a>,
+) -> Vec<GblFbBlockDevice<'b, &'b mut EfiBlockDeviceIo<'a>>> {
+    devs.0.iter_mut().map(|v| GblFbBlockDevice::new(v.as_gpt_dev())).collect::<Vec<_>>()
 }
 
 /// Runs Fastboot.
@@ -226,27 +336,30 @@ pub fn run_fastboot(
     android_boot_protocol: Option<&Protocol<'_, AndroidBootProtocol>>,
 ) -> GblResult<()> {
     // TODO(b/328786603): Figure out where to get download buffer size.
-    let mut download_buffer = vec![0u8; 512 * 1024 * 1024];
+    let mut download_buffers = vec![vec![0u8; 512 * 1024 * 1024]; 2];
+    let mut gbl_fb_download_buffers =
+        download_buffers.iter_mut().map(|v| v.as_mut_slice().into()).collect::<Vec<_>>();
     let mut gpt_devices = find_block_devices(efi_entry)?;
-    let mut gpt_devices = gpt_devices.as_gpt_devs();
-
-    let mut gbl_fb = GblFastboot::new(&mut gpt_devices, &mut download_buffer[..]);
+    let mut gbl_fb_devs = create_gbl_fb_blks(&mut gpt_devices);
+    let shared_state = GblFbResource::new(&mut gbl_fb_devs[..], &mut gbl_fb_download_buffers[..]);
+    let task_executor: EfiFbTaskExecutor = Default::default();
+    let mut gbl_fb = GblFastboot::new(&task_executor, &shared_state);
     let mut fastboot = Fastboot::new();
 
     let mut usb = match init_usb(&android_boot_protocol) {
         Ok(v) => Some(v),
         Err(e) => {
-            efi_println!(efi_entry, "Failed to start Fastboot over USB. {:?}.", e);
+            efi_println!(efi_entry, "Failed to start USB interface. {:?}.", e);
             None
         }
     };
 
     match with_efi_network(efi_entry, |socket| -> GblResult<()> {
-        block_on(fastboot_loop(efi_entry, &mut gbl_fb, &mut fastboot, Some(socket), usb.as_mut()))
+        fastboot_loop(efi_entry, &mut gbl_fb, &mut fastboot, Some(socket), usb.as_mut())
     }) {
         Err(e) => {
             efi_println!(efi_entry, "Failed to start EFI network. {:?}.", e);
-            block_on(fastboot_loop(efi_entry, &mut gbl_fb, &mut fastboot, None, usb.as_mut()))
+            fastboot_loop(efi_entry, &mut gbl_fb, &mut fastboot, None, usb.as_mut())
         }
         v => v?,
     }

@@ -17,7 +17,7 @@ use boot::BootError;
 use bootconfig::BootConfigError;
 use bootimg::ImageError;
 use efi::EfiError;
-use fastboot::TransportError;
+use fastboot::{CommandError, TransportError};
 use fdt::FdtError;
 use gbl_storage::StorageError;
 use libgbl::composite_enum;
@@ -52,6 +52,7 @@ composite_enum! {
         BootError(BootError),
         EfiAppError(EfiAppError),
         EfiError(EfiError),
+        FbCommandError(CommandError),
         FdtError(FdtError),
         ImageError(ImageError),
         ListenError(ListenError),

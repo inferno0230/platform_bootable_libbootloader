@@ -14,29 +14,30 @@
 
 //! Fastboot backend for libgbl.
 
-use core::{cmp::min, ffi::CStr, str::Split};
+use core::{cmp::min, future::Future, str::Split};
 use fastboot::{
     next_arg, next_arg_u64, CommandError, FastbootImplementation, FastbootUtils, UploadBuilder,
     Uploader, VarSender,
 };
-use gbl_async::block_on;
-use gbl_storage::{check_part_unique, AsyncGptDevice, BlockIoAsync, GPT_NAME_LEN_U16};
+use gbl_async::yield_now;
+use gbl_storage::{AsyncBlockDevice, BlockIoAsync, GPT_NAME_LEN_U16};
+use safemath::SafeNum;
 
 mod vars;
 use vars::{fb_vars_get, fb_vars_get_all};
 
 mod sparse;
-use sparse::{is_sparse_image, write_sparse_image, SparseRawWriter};
+use sparse::{is_sparse_image, write_sparse_image};
+
+mod shared_resource;
+pub use shared_resource::{GblFbBlockDevice, GblFbDownloadBuffer, GblFbResource};
+use shared_resource::{ScopedGblFbBlockDevice, ScopedGblFbDownloadBuffer};
 
 pub(crate) const GPT_NAME_LEN_U8: usize = GPT_NAME_LEN_U16 * 2;
 
-/// `GblFbPartition` represents a GBL Fastboot partition, which is defined as any sub window of a
-/// GPT partition or raw storage.
+/// `GblFbPartition` represents any sub window of a block device..
 #[derive(Debug, Copy, Clone)]
 pub(crate) struct GblFbPartition {
-    // GPT partition if it is a non-null string, raw block otherwise.
-    part: [u8; GPT_NAME_LEN_U8],
-    blk_id: usize,
     // The offset where the window starts.
     window_start: u64,
     // The size of the window.
@@ -44,139 +45,137 @@ pub(crate) struct GblFbPartition {
 }
 
 impl GblFbPartition {
-    pub fn part(&self) -> &str {
-        // The construction is guaranteed to give a valid UTF8 string.
-        CStr::from_bytes_until_nul(&self.part[..]).unwrap().to_str().unwrap()
-    }
-
     /// Returns the partition size
     pub fn size(&self) -> u64 {
         self.window_size
     }
-}
 
-/// `GblFbPartitionIo` provides read/write/size methods for a GBL Fastboot partition.
-pub(crate) struct GblFbPartitionIo<'a, 'b, B: BlockIoAsync> {
-    part: GblFbPartition,
-    devs: &'b mut [AsyncGptDevice<'a, B>],
-}
-
-impl<'a, 'b, B: BlockIoAsync> GblFbPartitionIo<'a, 'b, B> {
-    fn new(part: GblFbPartition, devs: &'b mut [AsyncGptDevice<'a, B>]) -> Self {
-        Self { part, devs }
-    }
-
-    /// Checks read/write offset/size and returns the absolute offset.
-    fn check_range(&self, rw_off: u64, rw_size: usize) -> Result<u64, CommandError> {
-        if add(rw_off, u64::try_from(rw_size)?)? > self.part.window_size {
-            return Err("Read/Write range overflow".into());
+    /// Checks a given subrange and returns the absolute offset.
+    fn check_range(&self, off: u64, size: usize) -> Result<u64, CommandError> {
+        let off = SafeNum::from(off);
+        match u64::try_from(off + size).unwrap() > self.window_size {
+            true => Err("Out of range".into()),
+            _ => Ok((off + self.window_start).try_into().unwrap()),
         }
-        Ok(add(rw_off, self.part.window_start)?)
-    }
-
-    /// Reads from the GBL Fastboot partition.
-    pub fn read(&mut self, offset: u64, out: &mut [u8]) -> Result<(), CommandError> {
-        let offset = self.check_range(offset, out.len())?;
-        let dev = &mut self.devs[self.part.blk_id];
-        Ok(match self.part.part() {
-            "" => block_on(dev.blk().read(offset, out)),
-            part => block_on(dev.read_gpt_partition(part, offset, out)),
-        }?)
-    }
-
-    /// Writes to the GBL Fastboot partition.
-    pub fn write(&mut self, offset: u64, data: &mut [u8]) -> Result<(), CommandError> {
-        let offset = self.check_range(offset, data.len())?;
-        let dev = &mut self.devs[self.part.blk_id];
-        Ok(match self.part.part() {
-            "" => block_on(dev.blk().write(offset, data)),
-            part => block_on(dev.write_gpt_partition(part, offset, data)),
-        }?)
-    }
-
-    /// Returns the size of the GBL Fastboot partition.
-    pub fn size(&mut self) -> u64 {
-        self.part.window_size
     }
 }
 
-impl<B: BlockIoAsync> SparseRawWriter for GblFbPartitionIo<'_, '_, B> {
-    /// Writes bytes from `data` to the destination storage at offset `off`
-    async fn write(&mut self, off: u64, data: &mut [u8]) -> Result<(), CommandError> {
-        self.write(off, data)
-    }
+/// Writes to a GBL Fastboot partition.
+async fn write_fb_partition<T: BlockIoAsync>(
+    blk: &mut AsyncBlockDevice<'_, T>,
+    part: GblFbPartition,
+    off: u64,
+    data: &mut [u8],
+) -> Result<(), CommandError> {
+    Ok(blk.write(part.check_range(off, data.len())?, data).await?)
+}
+
+/// Reads from a GBL Fastboot partition.
+async fn read_fb_partition<T: BlockIoAsync>(
+    blk: &mut AsyncBlockDevice<'_, T>,
+    part: GblFbPartition,
+    off: u64,
+    out: &mut [u8],
+) -> Result<(), CommandError> {
+    Ok(blk.read(part.check_range(off, out.len())?, out).await?)
+}
+
+/// `TasksExecutor` provides interfaces for spawning and scheduling async tasks.
+pub trait TasksExecutor<'a> {
+    /// Spawns a new task.
+    fn spawn_task(&self, task: impl Future<Output = ()> + 'a) -> Result<(), CommandError>;
 }
 
 /// `GblFastboot` implements fastboot commands in the GBL context.
-pub struct GblFastboot<'a, 'b, B: BlockIoAsync> {
-    /// Block I/O access.
-    pub storage: &'b mut [AsyncGptDevice<'a, B>],
-    download_buffer: &'b mut [u8],
+pub struct GblFastboot<'a, 'b, T: TasksExecutor<'b>, B: BlockIoAsync> {
+    task_executor: &'a T,
+    shared_resource: &'b GblFbResource<'b, B>,
+    current_download_buffer: Option<ScopedGblFbDownloadBuffer<'b, 'b, B>>,
 }
 
-impl<'a, 'b, B: BlockIoAsync> GblFastboot<'a, 'b, B> {
+impl<'a, 'b, T: TasksExecutor<'b>, B: BlockIoAsync> GblFastboot<'a, 'b, T, B> {
     /// Creates a new instance.
-    pub fn new(storage: &'b mut [AsyncGptDevice<'a, B>], download_buffer: &'a mut [u8]) -> Self {
-        Self { storage, download_buffer }
+    pub fn new(task_executor: &'a T, shared_resource: &'b GblFbResource<'b, B>) -> Self {
+        Self { task_executor, shared_resource, current_download_buffer: None }
     }
 
-    /// Returns the storage object.
-    pub fn storage(&mut self) -> &mut [AsyncGptDevice<'a, B>] {
-        &mut self.storage
+    /// Returns the shared state.
+    pub fn shared_resource(&self) -> &'b GblFbResource<'b, B> {
+        self.shared_resource
     }
 
-    /// Parses and checks partition name, block device ID and offset from the arguments and
-    /// returns an instance of `GblFbPartition`.
-    pub(crate) fn parse_partition<'c>(
+    /// Returns the task executor.
+    pub fn task_executor(&self) -> &'a T {
+        self.task_executor
+    }
+
+    /// Parses and checks the partition argument and returns the block device index and a
+    /// `GblFbPartition`.
+    pub(crate) fn parse_partition(
         &mut self,
-        mut args: Split<'c, char>,
-    ) -> Result<GblFbPartition, CommandError> {
-        let devs = self.storage();
-        // Copies over partition name string
+        mut args: Split<char>,
+    ) -> Result<(usize, GblFbPartition), CommandError> {
         let part = next_arg(&mut args, Ok(""))?;
-        let mut part_str = [0u8; GPT_NAME_LEN_U8];
-        part_str
-            .get_mut(..part.len())
-            .ok_or("Partition name too long")?
-            .clone_from_slice(part.as_bytes());
         // Parses block device ID.
         let blk_id = next_arg_u64(&mut args, Err("".into())).ok();
         let blk_id = blk_id.map(|v| usize::try_from(v)).transpose()?;
-        let blk_id = blk_id
-            .map(|id| (devs.get_mut(id).ok_or("Invalid block index").map(|v| (v, id))))
-            .transpose()?;
-        // Parses offset
+        // Parses offset.
         let window_start = next_arg_u64(&mut args, Ok(0))?;
-        // Checks blk_id and computes maximum partition size.
-        let (blk_id, max_size) = match part {
+        // Resolves blk_id and computes absolute offset and maximum end position.
+        let (blk_id, window_start, max_end) = match part {
             "" => {
-                let (blk, id) = blk_id.ok_or("Must provide a block device ID")?;
-                (id, blk.blk().io().info().total_size()?)
+                // Raw block.
+                let blk_id = blk_id.ok_or("Must provide a block device ID")?;
+                (blk_id, window_start, self.shared_resource.blk_info(blk_id).total_size()?)
             }
-            gpt => match blk_id {
-                Some((blk, id)) => (id, blk.gpt_cache().find_partition(gpt)?.size()?),
-                _ => {
-                    let (id, p, _) = check_part_unique(&mut devs[..], gpt)?;
-                    (id, p.size()?)
-                }
-            },
+            gpt => {
+                // GPT partition.
+                let (blk_id, ptn) = match blk_id {
+                    Some(id) => (id, self.shared_resource.find_partition(id, gpt)?),
+                    _ => self.shared_resource.check_part(gpt)?,
+                };
+                let (_, end) = ptn.absolute_range()?;
+                let window_start = ptn.check_range(window_start, 0)?;
+                (blk_id, window_start, end)
+            }
         };
-        let max_size = max_size.checked_sub(window_start).ok_or("Offset overflows")?;
-        // Parses size or uses `max_size`
-        let window_size = next_arg_u64(&mut args, Ok(max_size))?;
-        match window_size > max_size {
-            true => Err("Size overflows".into()),
-            _ => Ok(GblFbPartition {
-                part: part_str,
-                blk_id: blk_id,
-                window_start: window_start,
-                window_size: window_size,
-            }),
+        // Parses size. If not given, use the max size comptued from max end position.
+        let max_window_size = (SafeNum::from(max_end) - window_start).try_into()?;
+        let window_size = next_arg_u64(&mut args, Ok(max_window_size))?;
+        match window_size > max_window_size {
+            true => Err("Out of range".into()),
+            _ => Ok((blk_id, GblFbPartition { window_start, window_size })),
+        }
+    }
+
+    /// Checks and waits until a download buffer is allocated.
+    pub async fn ensure_download_buffer(&mut self) -> &mut [u8] {
+        while self.current_download_buffer.is_none() {
+            self.current_download_buffer = self.shared_resource.find_download_buffer();
+            match self.current_download_buffer.is_some() {
+                true => break,
+                _ => yield_now().await,
+            }
+        }
+        self.current_download_buffer.as_mut().unwrap()
+    }
+
+    /// Checks and waits until a block device is taken.
+    async fn ensure_block_device(
+        &self,
+        blk_idx: usize,
+    ) -> Result<ScopedGblFbBlockDevice<'b, 'b, B>, CommandError> {
+        loop {
+            match self.shared_resource.blk_take(blk_idx)? {
+                None => yield_now().await,
+                Some(v) => return Ok(v),
+            }
         }
     }
 }
-
-impl<B: BlockIoAsync> FastbootImplementation for GblFastboot<'_, '_, B> {
+impl<'b, T: TasksExecutor<'b>, B: BlockIoAsync> FastbootImplementation
+    for GblFastboot<'_, 'b, T, B>
+{
     async fn get_var(
         &mut self,
         var: &str,
@@ -197,7 +196,7 @@ impl<B: BlockIoAsync> FastbootImplementation for GblFastboot<'_, '_, B> {
 
     /// Backend for getting download buffer
     async fn get_download_buffer(&mut self) -> &mut [u8] {
-        self.download_buffer
+        self.ensure_download_buffer().await
     }
 
     async fn flash(
@@ -205,16 +204,30 @@ impl<B: BlockIoAsync> FastbootImplementation for GblFastboot<'_, '_, B> {
         part: &str,
         utils: &mut impl FastbootUtils,
     ) -> Result<(), CommandError> {
-        let part = self.parse_partition(part.split(':'))?;
-        match is_sparse_image(self.download_buffer) {
-            // Passes the entire download buffer so that more can be used as fill buffer.
-            Ok(_) => block_on(write_sparse_image(
-                self.download_buffer,
-                &mut GblFbPartitionIo::new(part, self.storage),
-            ))
-            .map(|_| ()),
-            _ => GblFbPartitionIo::new(part, self.storage)
-                .write(0, &mut self.download_buffer[..utils.download_data_size()]),
+        let (blk_idx, part) = self.parse_partition(part.split(':'))?;
+        let mut blk = self.ensure_block_device(blk_idx).await?;
+        let mut download_buffer = self.current_download_buffer.take().ok_or("No download")?;
+        let download_data_size = utils.download_data_size();
+        let shared_ref = self.shared_resource;
+        match is_sparse_image(&download_buffer) {
+            Ok(_) => self.task_executor.spawn_task(async move {
+                let mut writer = (part, &mut blk);
+                // Passes the entire download buffer so that more can be used as fill buffer.
+                let res = write_sparse_image(&mut download_buffer, &mut writer).await.map(|_| ());
+                blk.set_error(res);
+            }),
+            _ => self.task_executor.spawn_task(async move {
+                let data = &mut download_buffer[..download_data_size];
+                let res = write_fb_partition(&mut blk, part, 0, data).await;
+                blk.set_error(res);
+            }),
+        }?;
+
+        // Checks if block is ready already and returns errors. This can be the case when the block
+        // runs into early errors or its operation is in fact blocking.
+        match self.shared_resource.blk_take(blk_idx) {
+            Err(_) => self.shared_resource.blk_take_err(blk_idx),
+            _ => Ok(()),
         }
     }
 
@@ -234,19 +247,37 @@ impl<B: BlockIoAsync> FastbootImplementation for GblFastboot<'_, '_, B> {
         upload_builder: impl UploadBuilder,
         utils: &mut impl FastbootUtils,
     ) -> Result<(), CommandError> {
-        let part = self.parse_partition(part.split(':'))?;
-        let buffer = &mut self.download_buffer[..];
-        let buffer_len = u64::try_from(buffer.len())
-            .map_err::<CommandError, _>(|_| "buffer size overflow".into())?;
+        let (blk_id, part) = self.parse_partition(part.split(':'))?;
+        let mut blk = self.ensure_block_device(blk_id).await?;
+        let buffer = self.ensure_download_buffer().await;
+        const MAX_CHUNK_SIZE: u64 = 5 * 1024 * 1024; // 5MB
+        let chunk_sz = min(MAX_CHUNK_SIZE, u64::try_from(buffer.len() / 2)?);
         let end = add(offset, size)?;
-        let mut curr = offset;
+        let mut upload_curr = offset;
+        let mut upload_size = 0;
+        let (mut upload_buf, mut read_buf) = buffer.split_at_mut(chunk_sz.try_into()?);
         let mut uploader = upload_builder.start(size).await?;
-        while curr < end {
-            let to_send = min(end - curr, buffer_len);
-            GblFbPartitionIo::new(part, self.storage)
-                .read(curr, &mut buffer[..to_usize(to_send)?])?;
-            uploader.upload(&mut buffer[..to_usize(to_send)?]).await?;
-            curr += to_send;
+        while upload_curr < end {
+            let read_curr = upload_curr + upload_size;
+            let to_read = min(chunk_sz, end - read_curr);
+            // Upload previous chunk while reading next chunk.
+            let (read_res, upload_res) = gbl_async::join(
+                async {
+                    read_fb_partition(
+                        &mut blk,
+                        part,
+                        read_curr,
+                        &mut read_buf[..to_read.try_into()?],
+                    )
+                    .await
+                },
+                async { uploader.upload(&mut upload_buf[..upload_size.try_into()?]).await },
+            )
+            .await;
+            read_res.and(upload_res)?;
+            upload_curr += upload_size;
+            upload_size = to_read;
+            core::mem::swap(&mut upload_buf, &mut read_buf);
         }
         Ok(())
     }
@@ -282,7 +313,7 @@ mod test {
     use super::*;
     use fastboot::{test_utils::TestUploadBuilder, TransportError};
     use gbl_async::block_on;
-    use gbl_storage_testlib::{TestBlockDeviceBuilder, TestBlockIo, TestMultiBlockDevices};
+    use gbl_storage_testlib::{TestBlockDevice, TestBlockDeviceBuilder, TestBlockIo};
     use std::string::String;
     use Vec;
 
@@ -315,7 +346,36 @@ mod test {
         }
     }
 
-    type TestGblFastboot<'a, 'b> = GblFastboot<'a, 'b, &'b mut TestBlockIo>;
+    /// An implementation of `TasksExecutor` that simply spawns a new task by blocks until it
+    /// completes .
+    #[derive(Default)]
+    struct NoopTaskExecutor {}
+
+    impl<'a> TasksExecutor<'a> for NoopTaskExecutor {
+        fn spawn_task(&self, task: impl Future<Output = ()> + 'a) -> Result<(), CommandError> {
+            block_on(task);
+            Ok(())
+        }
+    }
+
+    type TestGblFastboot<'a, 'b> = GblFastboot<'a, 'b, NoopTaskExecutor, &'b mut TestBlockIo>;
+
+    /// A helper to create array of `GblFbBlockDevice` and download buffers for creating
+    /// `GblFbResource`.
+    fn create_shared_data<'a>(
+        blks: &'a mut Vec<TestBlockDevice>,
+        dl_buffers: &'a mut Vec<Vec<u8>>,
+    ) -> (Vec<GblFbBlockDevice<'a, &'a mut TestBlockIo>>, Vec<GblFbDownloadBuffer<'a>>) {
+        (
+            blks.iter_mut().map(|v| GblFbBlockDevice::new(v.as_gpt_dev())).collect::<Vec<_>>(),
+            dl_buffers.iter_mut().map(|v| v.as_mut_slice().into()).collect::<Vec<_>>(),
+        )
+    }
+
+    /// A helper to sync all GPTs
+    fn sync_gpt_all<B: BlockIoAsync>(shared_resource: &GblFbResource<B>) {
+        (0..shared_resource.num_blks()).for_each(|v| shared_resource.sync_gpt(v).unwrap());
+    }
 
     /// Helper to test fastboot variable value.
     fn check_var(gbl_fb: &mut TestGblFastboot, var: &str, args: &str, expected: &str) {
@@ -324,26 +384,29 @@ mod test {
         assert_eq!(
             block_on(gbl_fb.get_var_as_str(var, args.split(':'), &mut out[..], &mut utils))
                 .unwrap(),
-            expected
+            expected,
         );
     }
 
     /// A helper to set the download content.
     fn set_download(gbl_fb: &mut TestGblFastboot, data: &[u8], utils: &mut TestFastbootUtils) {
-        gbl_fb.download_buffer[..data.len()].clone_from_slice(data);
+        block_on(gbl_fb.ensure_download_buffer());
+        gbl_fb.current_download_buffer.as_mut().unwrap()[..data.len()].clone_from_slice(data);
         utils.download_data_size = data.len();
     }
 
     #[test]
     fn test_get_var_partition_info() {
-        let mut devs = TestMultiBlockDevices(vec![
+        let mut devs = vec![
             include_bytes!("../../../libstorage/test/gpt_test_1.bin").as_slice().into(),
             include_bytes!("../../../libstorage/test/gpt_test_2.bin").as_slice().into(),
-        ]);
-        let mut devs = devs.as_gpt_devs();
-        sync_gpt_all(&mut devs[..]);
-        let download_buffer = &mut vec![0u8; 128 * 1024][..];
-        let mut gbl_fb = GblFastboot::new(&mut devs, download_buffer);
+        ];
+        let mut dl_buffers = vec![vec![0u8; 128 * 1024]; 1];
+        let (mut blks, mut dl_buffers) = create_shared_data(&mut devs, &mut dl_buffers);
+        let shared_resource = GblFbResource::new(&mut blks[..], &mut dl_buffers[..]);
+        sync_gpt_all(&shared_resource);
+        let task_executor = NoopTaskExecutor {};
+        let mut gbl_fb = GblFastboot::new(&task_executor, &shared_resource);
 
         // Check different semantics
         check_var(&mut gbl_fb, "partition-size", "boot_a", "0x2000");
@@ -371,11 +434,6 @@ mod test {
         .is_err());
     }
 
-    /// A helper for syncing all test GPT devices.
-    fn sync_gpt_all(devs: &mut [AsyncGptDevice<&mut TestBlockIo>]) {
-        devs.iter_mut().for_each(|v| block_on(v.sync_gpt()).unwrap());
-    }
-
     /// `TestVarSender` implements `TestVarSender`. It stores outputs in a vector of string.
     struct TestVarSender(Vec<String>);
 
@@ -388,14 +446,16 @@ mod test {
 
     #[test]
     fn test_get_var_all() {
-        let mut devs = TestMultiBlockDevices(vec![
+        let mut devs = vec![
             include_bytes!("../../../libstorage/test/gpt_test_1.bin").as_slice().into(),
             include_bytes!("../../../libstorage/test/gpt_test_2.bin").as_slice().into(),
-        ]);
-        let mut devs = devs.as_gpt_devs();
-        sync_gpt_all(&mut devs[..]);
-        let download_buffer = &mut vec![0u8; 128 * 1024][..];
-        let mut gbl_fb = GblFastboot::new(&mut devs, download_buffer);
+        ];
+        let mut dl_buffers = vec![vec![0u8; 128 * 1024]; 1];
+        let (mut blks, mut dl_buffers) = create_shared_data(&mut devs, &mut dl_buffers);
+        let shared_resource = GblFbResource::new(&mut blks[..], &mut dl_buffers[..]);
+        sync_gpt_all(&shared_resource);
+        let task_executor = NoopTaskExecutor {};
+        let mut gbl_fb = GblFastboot::new(&task_executor, &shared_resource);
 
         let mut utils: TestFastbootUtils = Default::default();
         let mut logger = TestVarSender(vec![]);
@@ -439,29 +499,27 @@ mod test {
 
     #[test]
     fn test_fetch_invalid_partition_arg() {
-        let mut devs = TestMultiBlockDevices(vec![
+        let mut devs = vec![
             include_bytes!("../../../libstorage/test/gpt_test_1.bin").as_slice().into(),
             include_bytes!("../../../libstorage/test/gpt_test_2.bin").as_slice().into(),
             include_bytes!("../../../libstorage/test/gpt_test_2.bin").as_slice().into(),
-        ]);
-        let mut devs = devs.as_gpt_devs();
-        sync_gpt_all(&mut devs[..]);
-        let download_buffer = &mut vec![0u8; 128 * 1024][..];
-        let mut gbl_fb = GblFastboot::new(&mut devs, download_buffer);
+        ];
+        let mut dl_buffers = vec![vec![0u8; 128 * 1024]; 1];
+        let (mut blks, mut dl_buffers) = create_shared_data(&mut devs, &mut dl_buffers);
+        let shared_resource = GblFbResource::new(&mut blks[..], &mut dl_buffers[..]);
+        sync_gpt_all(&shared_resource);
+        let task_executor = NoopTaskExecutor {};
+        let mut gbl_fb = GblFastboot::new(&task_executor, &shared_resource);
 
         // Missing mandatory block device ID for raw block partition.
         assert!(fetch(&mut gbl_fb, "::0:0".into(), 0, 0).is_err());
-
         // GPT partition does not exist.
         assert!(fetch(&mut gbl_fb, "non:::".into(), 0, 0).is_err());
-
         // GPT Partition is not unique.
         assert!(fetch(&mut gbl_fb, "vendor_boot_a:::".into(), 0, 0).is_err());
-
         // Offset overflows.
         assert!(fetch(&mut gbl_fb, "boot_a::0x2001:".into(), 0, 1).is_err());
         assert!(fetch(&mut gbl_fb, "boot_a".into(), 0x2000, 1).is_err());
-
         // Size overflows.
         assert!(fetch(&mut gbl_fb, "boot_a:::0x2001".into(), 0, 0).is_err());
         assert!(fetch(&mut gbl_fb, "boot_a".into(), 0, 0x2001).is_err());
@@ -483,12 +541,13 @@ mod test {
     fn test_fetch_raw_block() {
         let disk_0 = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let disk_1 = include_bytes!("../../../libstorage/test/gpt_test_2.bin");
-        let mut devs =
-            TestMultiBlockDevices(vec![disk_0.as_slice().into(), disk_1.as_slice().into()]);
-        let mut devs = devs.as_gpt_devs();
-        sync_gpt_all(&mut devs[..]);
-        let download_buffer = &mut vec![0u8; 128 * 1024][..];
-        let mut gbl_fb = GblFastboot::new(&mut devs, download_buffer);
+        let mut devs = vec![disk_0.as_slice().into(), disk_1.as_slice().into()];
+        let mut dl_buffers = vec![vec![0u8; 128 * 1024]; 1];
+        let (mut blks, mut dl_buffers) = create_shared_data(&mut devs, &mut dl_buffers);
+        let shared_resource = GblFbResource::new(&mut blks[..], &mut dl_buffers[..]);
+        sync_gpt_all(&shared_resource);
+        let task_executor = NoopTaskExecutor {};
+        let mut gbl_fb = GblFastboot::new(&task_executor, &shared_resource);
 
         let off = 512;
         let size = 512;
@@ -520,14 +579,16 @@ mod test {
 
     #[test]
     fn test_fetch_gpt_partition() {
-        let mut devs = TestMultiBlockDevices(vec![
+        let mut devs = vec![
             include_bytes!("../../../libstorage/test/gpt_test_1.bin").as_slice().into(),
             include_bytes!("../../../libstorage/test/gpt_test_2.bin").as_slice().into(),
-        ]);
-        let mut devs = devs.as_gpt_devs();
-        sync_gpt_all(&mut devs[..]);
-        let download_buffer = &mut vec![0u8; 128 * 1024][..];
-        let mut gbl_fb = GblFastboot::new(&mut devs, download_buffer);
+        ];
+        let mut dl_buffers = vec![vec![0u8; 128 * 1024]; 1];
+        let (mut blks, mut dl_buffers) = create_shared_data(&mut devs, &mut dl_buffers);
+        let shared_resource = GblFbResource::new(&mut blks[..], &mut dl_buffers[..]);
+        sync_gpt_all(&shared_resource);
+        let task_executor = NoopTaskExecutor {};
+        let mut gbl_fb = GblFastboot::new(&task_executor, &shared_resource);
 
         let expect_boot_a = include_bytes!("../../../libstorage/test/boot_a.bin");
         let expect_boot_b = include_bytes!("../../../libstorage/test/boot_b.bin");
@@ -570,13 +631,13 @@ mod test {
     fn test_flash_partition() {
         let disk_0 = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let disk_1 = include_bytes!("../../../libstorage/test/gpt_test_2.bin");
-        let mut devs =
-            TestMultiBlockDevices(vec![disk_0.as_slice().into(), disk_1.as_slice().into()]);
-        let mut devs = devs.as_gpt_devs();
-        sync_gpt_all(&mut devs[..]);
-
-        let download_buffer = &mut vec![0u8; 128 * 1024][..];
-        let mut gbl_fb = GblFastboot::new(&mut devs, download_buffer);
+        let mut devs = vec![disk_0.as_slice().into(), disk_1.as_slice().into()];
+        let mut dl_buffers = vec![vec![0u8; 128 * 1024]; 1];
+        let (mut blks, mut dl_buffers) = create_shared_data(&mut devs, &mut dl_buffers);
+        let shared_resource = GblFbResource::new(&mut blks[..], &mut dl_buffers[..]);
+        sync_gpt_all(&shared_resource);
+        let task_executor = NoopTaskExecutor {};
+        let mut gbl_fb = GblFastboot::new(&task_executor, &shared_resource);
 
         let expect_boot_a = include_bytes!("../../../libstorage/test/boot_a.bin");
         let expect_boot_b = include_bytes!("../../../libstorage/test/boot_b.bin");
@@ -598,11 +659,12 @@ mod test {
     fn test_flash_partition_sparse() {
         let raw = include_bytes!("../../testdata/sparse_test_raw.bin");
         let sparse = include_bytes!("../../testdata/sparse_test.bin");
-        let mut devs =
-            TestMultiBlockDevices(vec![TestBlockDeviceBuilder::new().set_size(raw.len()).build()]);
-        let mut devs = devs.as_gpt_devs();
-        let download_buffer = &mut vec![0u8; 128 * 1024][..];
-        let mut gbl_fb = GblFastboot::new(&mut devs, download_buffer);
+        let mut devs = vec![TestBlockDeviceBuilder::new().set_size(raw.len()).build()];
+        let mut dl_buffers = vec![vec![0u8; 128 * 1024]; 1];
+        let (mut blks, mut dl_buffers) = create_shared_data(&mut devs, &mut dl_buffers);
+        let shared_resource = GblFbResource::new(&mut blks[..], &mut dl_buffers[..]);
+        let task_executor = NoopTaskExecutor {};
+        let mut gbl_fb = GblFastboot::new(&task_executor, &shared_resource);
 
         let download = sparse.to_vec();
         let mut utils: TestFastbootUtils = Default::default();

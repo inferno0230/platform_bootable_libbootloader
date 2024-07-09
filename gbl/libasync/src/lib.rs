@@ -112,6 +112,23 @@ impl YieldCounter {
     }
 }
 
+/// Repetitively polls two futures until both of them finish.
+pub async fn join<L, LO, R, RO>(fut_lhs: L, fut_rhs: R) -> (LO, RO)
+where
+    L: Future<Output = LO>,
+    R: Future<Output = RO>,
+{
+    let mut fut_lhs = pin!(fut_lhs);
+    let mut fut_rhs = pin!(fut_rhs);
+    loop {
+        match (poll(&mut fut_lhs), poll(&mut fut_rhs)) {
+            (None, None) => yield_now().await,
+            (Some(l), Some(r)) => return (l, r),
+            _ => {}
+        }
+    }
+}
+
 #[cfg(test)]
 mod test {
     use super::*;
