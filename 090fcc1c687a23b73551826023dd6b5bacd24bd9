@@ -3,6 +3,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "186a6671_4a715faa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-09T17:14:28Z",
+      "side": 1,
+      "message": "Could we add some unit tests for the Protocol as well? Feel free to defer them to a followup review, it\u0027s a little tricky to set up test structures for the UEFI environment.",
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8128679_fd24cb76",
+        "filename": "gbl/libefi/BUILD",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-09T17:14:28Z",
+      "side": 1,
+      "message": "Just curious, what does the alias do?",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 58
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de5e325_293c557b",
+        "filename": "gbl/libefi/BUILD",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-09T17:14:28Z",
+      "side": 1,
+      "message": "Do we need the dependency for the test as well as the library?",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 1
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5f95d54_15129a7f",
         "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
         "patchSetId": 12
@@ -101,6 +164,52 @@
         "startChar": 52,
         "endLine": 59,
         "endChar": 76
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3858de8e_5e407ec3",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-09T17:14:28Z",
+      "side": 1,
+      "message": "This comment is stale, we aren\u0027t referencing `names[i]` anymore.",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 79
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e30bb41_bb16687d",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-09T17:14:28Z",
+      "side": 1,
+      "message": "Both `partition_count` and `partition_names` should be included in the safety comment.",
+      "range": {
+        "startLine": 218,
+        "startChar": 15,
+        "endLine": 219,
+        "endChar": 36
       },
       "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

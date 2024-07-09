@@ -1101,6 +1101,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9e4fa6_b8859c5d",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-09T17:14:28Z",
+      "side": 1,
+      "message": "All the vars are `usize`, so upper bound check is good enough.",
+      "parentUuid": "d4924d75_b0ea2c69",
+      "range": {
+        "startLine": 87,
+        "startChar": 16,
+        "endLine": 87,
+        "endChar": 61
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3073d2ac_4823f712",
