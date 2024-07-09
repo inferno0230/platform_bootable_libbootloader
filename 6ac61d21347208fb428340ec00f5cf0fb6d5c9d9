@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea220b2_137de422",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7affeb03_856dc1e6",
+      "range": {
+        "startLine": 81,
+        "startChar": 50,
+        "endLine": 81,
+        "endChar": 55
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca519ea_5c924227",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-07-08T19:02:56Z",
       "side": 1,
       "message": "We should make it more explicit that this protocol is optional.",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 41
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90653a2_21994e9b",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ca519ea_5c924227",
       "range": {
         "startLine": 80,
         "startChar": 1,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd156042_6ffb090d",
+        "filename": "gbl/libefi/BUILD",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "I thought there were some generated headers, but looks like not.\nUpdated it to glob.",
+      "parentUuid": "1b401665_e5bb5649",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 6
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca262d0b_d3ca5211",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-07-08T19:02:56Z",
       "side": 1,
       "message": "Nit: 2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11fb4c9_03da4aa4",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca262d0b_d3ca5211",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "072d32b5_b560df8d",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "086cd9f6_5228a70d",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b523fee_1ef670e5",
@@ -173,6 +293,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c6a408_78544120",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b523fee_1ef670e5",
+      "range": {
+        "startLine": 25,
+        "startChar": 15,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11c52cba_259c8e8d",
@@ -186,6 +330,30 @@
       "writtenOn": "2024-07-08T18:56:05Z",
       "side": 1,
       "message": "nit: these constants feel a bit out of place here, I think we may want to de-couple these from the GPT definitions, if we have to declare our own constants that happen to have the same value as the GPT that\u0027s fine.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 35
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0159e7_9b77f4a1",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11c52cba_259c8e8d",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -302,6 +470,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc399f2_ebaf76d0",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd4f6e0_703341cc",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dbd12a8_5175dca2",
@@ -315,6 +507,30 @@
       "writtenOn": "2024-07-08T18:56:05Z",
       "side": 1,
       "message": "nit: this also feels too generic, maybe `GblImageBuffer`?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7175d294_733d9ca4",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dbd12a8_5175dca2",
       "range": {
         "startLine": 38,
         "startChar": 2,
@@ -372,6 +588,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2935de1_7e8e85a9",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df484aa3_1e414e8c",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52566632_cdec50d9",
@@ -385,6 +625,30 @@
       "writtenOn": "2024-07-08T18:56:05Z",
       "side": 1,
       "message": "Since this struct is fairly large, could we pass a const pointer instead of a copy?",
+      "range": {
+        "startLine": 44,
+        "startChar": 57,
+        "endLine": 44,
+        "endChar": 69
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7ee4b6_fda229fb",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52566632_cdec50d9",
       "range": {
         "startLine": 44,
         "startChar": 57,
@@ -441,6 +705,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f664a4_657e5e73",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cc6c385_98612018",
+      "range": {
+        "startLine": 45,
+        "startChar": 26,
+        "endLine": 45,
+        "endChar": 35
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d783568_7f814f2e",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea8db668_7f8cfc43",
+      "range": {
+        "startLine": 45,
+        "startChar": 26,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62ae12cc_be8dc61b",
@@ -478,6 +790,30 @@
           ]
         }
       ],
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ccf5ca_142329ff",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62ae12cc_be8dc61b",
+      "range": {
+        "startLine": 47,
+        "startChar": 37,
+        "endLine": 47,
+        "endChar": 62
+      },
       "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -554,6 +890,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dab264fd_f2cf6ea6",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "You are right it should be pointer since it is output parameter.\nWe are discussing array size with David in his comment:\nhttps://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3132095/comment/77cf23a9_899f8e13/\n\nI\u0027m happy to use struct to force size. \n\nIn short first `[]` would decay to `*` without checks, but next `[][N]` is not the same as `**`. It will decay to `*[N]`. And compiler should complain.",
+      "parentUuid": "22d75e8c_e67db179",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d926b177_b8e2d2cf",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 11
@@ -565,6 +925,30 @@
       "writtenOn": "2024-07-08T20:50:06Z",
       "side": 1,
       "message": "I think we also need to document lifetime requirement for `names`. Static might be simpliest.",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adaf90cd_2349d302",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d926b177_b8e2d2cf",
       "range": {
         "startLine": 57,
         "startChar": 5,
@@ -598,6 +982,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c87a018_26efc43f",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Good idea.",
+      "parentUuid": "a1917cc3_9560f081",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 61
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e8d1324_7459cb58",
@@ -611,6 +1019,30 @@
       "writtenOn": "2024-07-08T19:02:56Z",
       "side": 1,
       "message": "Can\u0027t this just be \n```\nif null_pos \u003c GPT_NAME_LEN_U16 {\n```\n?",
+      "range": {
+        "startLine": 87,
+        "startChar": 16,
+        "endLine": 87,
+        "endChar": 61
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4924d75_b0ea2c69",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "I thought I need to check lower bound as well. But now I see it\u0027s good to just check upper one.",
+      "parentUuid": "3e8d1324_7459cb58",
       "range": {
         "startLine": 87,
         "startChar": 16,
@@ -644,6 +1076,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4825437e_4802db92",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Looks nice, but we are loosing `null_pos` for if body logic.\n`filter()` instead of `is_some_and()` works here.",
+      "parentUuid": "3073d2ac_4823f712",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32f77a60_6a89ec58",
@@ -657,6 +1113,30 @@
       "writtenOn": "2024-07-08T22:38:48Z",
       "side": 1,
       "message": "Nit: into an array of strings",
+      "range": {
+        "startLine": 101,
+        "startChar": 44,
+        "endLine": 101,
+        "endChar": 53
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b1db57b_4bfc2e6e",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32f77a60_6a89ec58",
       "range": {
         "startLine": 101,
         "startChar": 44,
@@ -690,6 +1170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de610860_4e2635b6",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f4265a6_75c5653a",
+      "range": {
+        "startLine": 113,
+        "startChar": 11,
+        "endLine": 113,
+        "endChar": 18
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f66c7651_4915436b",
@@ -703,6 +1207,30 @@
       "writtenOn": "2024-07-08T22:38:48Z",
       "side": 1,
       "message": "I think this can be cleaned up a little with `itertools`, which we already depend on in `libgbl`.\n\n```\nfor (name_utf16, buffer_utf8, res) in itertools::izip!(self.names_utf16.iter().take(self.len()), buffer.iter_mut(), result.iter_mut()) {\n```",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 123,
+        "endChar": 98
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e0d5df_26502bf5",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f66c7651_4915436b",
       "range": {
         "startLine": 122,
         "startChar": 8,
@@ -736,6 +1264,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0accd7d7_e30e456e",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "I copied this from `gbl/libefi/src/protocol/device_path.rs`\nBut I like your version more.\nWe probably will use uefi crate for this. If not I was planning to isolate this logic to common tools, since it is used in 3 places now.",
+      "parentUuid": "125ce558_17a08b77",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 5
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f869e47_3cada8ca",
@@ -749,6 +1301,30 @@
       "writtenOn": "2024-07-08T22:38:48Z",
       "side": 1,
       "message": "Hmm, this is a slightly unwieldy name. What about `partition_count`?\nI think David pointed this out earlier, but this is an output parameter, so it should be mutable and passed by pointer.",
+      "range": {
+        "startLine": 196,
+        "startChar": 12,
+        "endLine": 196,
+        "endChar": 32
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b3bfa43_e3e7441c",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f869e47_3cada8ca",
       "range": {
         "startLine": 196,
         "startChar": 12,
@@ -782,6 +1358,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f934482_2723067f",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dd81a68_f39d2a93",
+      "range": {
+        "startLine": 208,
+        "startChar": 16,
+        "endLine": 208,
+        "endChar": 31
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dc992b0_ebef1e75",
@@ -795,6 +1395,30 @@
       "writtenOn": "2024-07-08T20:50:06Z",
       "side": 1,
       "message": "should this be \"at most\"?",
+      "range": {
+        "startLine": 214,
+        "startChar": 59,
+        "endLine": 214,
+        "endChar": 64
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba42cfbb_0b394a4d",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dc992b0_ebef1e75",
       "range": {
         "startLine": 214,
         "startChar": 59,
@@ -828,6 +1452,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fac3b6_d6cfe151",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc42eaa_1b9ab2ea",
+      "range": {
+        "startLine": 220,
+        "startChar": 8,
+        "endLine": 221,
+        "endChar": 52
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5840f87f_cee12986",
@@ -841,6 +1489,30 @@
       "writtenOn": "2024-07-08T20:50:06Z",
       "side": 1,
       "message": "Can this be removed?",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 26
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8766bfa3_85e77fd7",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5840f87f_cee12986",
       "range": {
         "startLine": 229,
         "startChar": 4,
@@ -876,6 +1548,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53bbe839_3ec4bfb3",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "the ending got lost",
+      "parentUuid": "f4062731_ce86a83d",
+      "range": {
+        "startLine": 235,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 5
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b33c2aa7_15ff2e3d",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 11
@@ -887,6 +1583,30 @@
       "writtenOn": "2024-07-08T22:38:48Z",
       "side": 1,
       "message": "Nit: can write this as `all(str::is_empty)`",
+      "range": {
+        "startLine": 305,
+        "startChar": 46,
+        "endLine": 305,
+        "endChar": 68
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d3ef757_19e9d864",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Apparently this works if we have String but with `\u0026str` it expects f(\u0026\u0026_):\n```\n2    |     slice.iter().all(str::is_empty)\n     |                  --- ^^^^^^^^^^^^^\n     |                  |   |\n     |                  |   expected due to this\n     |                  |   found signature defined here\n     |                  required by a bound introduced by this call\n     |\n     \u003d note: expected function signature `fn(\u0026\u0026_) -\u003e _`\n                found function signature `fn(\u0026_) -\u003e _`\nnote: required by a bound in `all`\n    --\u003e /playground/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs:2752:12\n     |\n2749 |     fn all\u003cF\u003e(\u0026mut self, f: F) -\u003e bool\n     |        --- required by a bound in this associated function\n...\n2752 |         F: FnMut(Self::Item) -\u003e bool,\n     |            ^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::all`\nhelp: consider wrapping the function in a closure\n     |\n2    |     slice.iter().all(|arg0: \u0026\u0026str| str::is_empty(*arg0))\n     |                      +++++++++++++  \n```\n\nAnd it would require mapping:\n```\nslice.iter().map(|s| *s).all(str::is_empty)\n```\n\nWhich seems to be worse than current version.",
+      "parentUuid": "b33c2aa7_15ff2e3d",
       "range": {
         "startLine": 305,
         "startChar": 46,
@@ -922,6 +1642,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f70851f8_dfe714e0",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "`cycle()` was what I looked for.\nWhy did you add `4 * GPT_PARTTITIONS_MAX`?\nI think just using `take(GPT_PARTITIONS_MAX)` gives me max elements.",
+      "parentUuid": "0f679ff2_df8dcafc",
+      "range": {
+        "startLine": 328,
+        "startChar": 41,
+        "endLine": 334,
+        "endChar": 23
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b5a01e_82e8d0d7",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 11
@@ -933,6 +1677,30 @@
       "writtenOn": "2024-07-08T22:38:48Z",
       "side": 1,
       "message": "Same here: I think this can be simplified using a similar pattern.",
+      "range": {
+        "startLine": 336,
+        "startChar": 39,
+        "endLine": 342,
+        "endChar": 23
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2851c35e_00f07f19",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-09T05:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81b5a01e_82e8d0d7",
       "range": {
         "startLine": 336,
         "startChar": 39,
