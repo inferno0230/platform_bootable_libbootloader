@@ -148,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be8f6fee_24e3176a",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-09T18:24:07Z",
+      "side": 1,
+      "message": "Something I learned a few years ago is that const, pointer, reference, and array annotations make the most sense if read right to left.\nE.g., in plain language, \"ImageInfo is a pointer to a GblImageInfo constant.\"\n\nIt is also valid to move the leftmost const to the right,\n```\nGblImageInfo const* ImageInfo,\n```\nwhich reads as \"ImageInfo is a pointer to a constant GblImageInfo.\"",
+      "parentUuid": "6701db0a_3edd502c",
+      "range": {
+        "startLine": 43,
+        "startChar": 46,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8112d49_2dc7fd32",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 12
