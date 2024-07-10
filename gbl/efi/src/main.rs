@@ -23,7 +23,7 @@
 // For the `vec!` macro
 #[macro_use]
 extern crate alloc;
-use core::fmt::Write;
+use core::{fmt::Write, num::NonZeroUsize};
 
 use efi::defs::EfiSystemTable;
 use efi::protocol::android_boot::AndroidBootProtocol;
@@ -60,8 +60,8 @@ fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -
         efi_println!(entry, "Image path: {}", v);
     }
 
-    efi_println!(entry, "Press 'f' to enter fastboot.");
-    match wait_key_stroke(&entry, 'f', 2000) {
+    efi_println!(entry, "Keep pressing 'f' to enter fastboot.");
+    match wait_key_stroke(&entry, 'f', 2000, NonZeroUsize::new(3)) {
         Ok(true) => {
             efi_println!(entry, "'f' pressed.");
             let android_boot_protocol = entry

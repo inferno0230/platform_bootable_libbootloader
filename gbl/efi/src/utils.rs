@@ -13,7 +13,7 @@
 // limitations under the License.
 
 use crate::error::{EfiAppError, Result};
-use core::ffi::CStr;
+use core::{ffi::CStr, num::NonZeroUsize};
 use efi::{
     defs::{EfiGuid, EFI_TIMER_DELAY_TIMER_RELATIVE},
     protocol::{
@@ -173,18 +173,35 @@ where
     Ok(None)
 }
 
-/// Waits for a key stroke value from simple text input.
+/// Waits for a key stroke value to appear consecutively for a certain number of times from the
+/// simple text input.
 ///
-/// Returns `Ok(true)` if the expected key stroke is read, `Ok(false)` if timeout, `Err` otherwise.
-pub fn wait_key_stroke(efi_entry: &EfiEntry, expected: char, timeout_ms: u64) -> Result<bool> {
+/// `repeat` default to 1 if not given.
+///
+/// Returns `Ok(true)` if the expected key stroke appears consecutively for `repeat` times,
+///`Ok(false)` if timeout, `Err` otherwise.
+pub fn wait_key_stroke(
+    efi_entry: &EfiEntry,
+    expected: char,
+    timeout_ms: u64,
+    repeat: Option<NonZeroUsize>,
+) -> Result<bool> {
     let input = efi_entry
         .system_table()
         .boot_services()
         .find_first_and_open::<SimpleTextInputProtocol>()?;
+    let repeat = repeat.map(|v| v.get()).unwrap_or(1);
+    let mut left = repeat;
     loop_with_timeout(efi_entry, timeout_ms, || -> core::result::Result<Result<bool>, bool> {
         match input.read_key_stroke() {
             Ok(Some(key)) => match char::decode_utf16([key.unicode_char]).next().unwrap() {
-                Ok(ch) if ch == expected => Ok(Ok(true)),
+                Ok(ch) => {
+                    left = (ch == expected).then_some(left - 1).unwrap_or(repeat);
+                    match left {
+                        0 => Ok(Ok(true)),
+                        _ => Err(false),
+                    }
+                }
                 _ => Err(false),
             },
             Ok(None) => Err(false),
