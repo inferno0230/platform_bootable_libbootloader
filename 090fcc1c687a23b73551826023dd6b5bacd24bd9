@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a2b8ca_22669df9",
+        "filename": "gbl/libefi/BUILD",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-10T04:47:12Z",
+      "side": 1,
+      "message": "Right, we only need `aliases` to make tests build.",
+      "parentUuid": "9de5e325_293c557b",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 1
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5f95d54_15129a7f",
@@ -101,6 +125,30 @@
           ]
         }
       ],
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56beb0e0_3930e817",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-10T04:47:12Z",
+      "side": 1,
+      "message": "It\u0027s maximum `NumberOfPartitions` we will process. So it would be useful information during implementation.",
+      "parentUuid": "a5f95d54_15129a7f",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 27
+      },
       "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -170,6 +218,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c908de42_8a6ff443",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-10T04:47:12Z",
+      "side": 1,
+      "message": "My thinking was to make it explicit that it is input only. But you have good point it is not necessary.",
+      "parentUuid": "be8f6fee_24e3176a",
+      "range": {
+        "startLine": 43,
+        "startChar": 46,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8112d49_2dc7fd32",
@@ -183,6 +255,30 @@
       "writtenOn": "2024-07-09T17:06:08Z",
       "side": 1,
       "message": "This is going to be pretty awkward, I think we may need to find a different way to manage this memory.\n\nOne issue is that it\u0027s very unusual to require a protocol to hand back statically-allocated pointers; I\u0027m not sure I\u0027ve ever seen this before, and it would be something that would be very easy for an implementation to get wrong with very bad results if they do.\n\nAdditionally, I\u0027m not 100% sure, but I think that if the driver becomes unloaded (e.g. during `ExitBootServices()`) then its static memory will also be freed, which means that we also need safety guidelines here to never use this object past driver unload which is quite awkward.\n\nA few alternatives I can think of:\n\n1. Embed this information as part of the protocol struct rather than a callback\n2. Have the protocol heap-allocate and the caller has to free it when done\n3. Use caller-provided buffers\n\n#3 is probably the most common approach, it\u0027s annoying to have to deal with the `EFI_BUFFER_TOO_SMALL` case but it\u0027s a very common pattern and we\u0027ve been working on some helper functions to make it easier. I would personally lean this way.\n\n#2 could also be OK, we just need to implement `Drop` for this object to trigger memory dealloction. The downside is that now we\u0027re mandating more heap memory usage, but we should have plenty. We would also need to specify exactly how the allocation is done so we can properly free, e.g. is each name a separate allocation or is the entire structure expected to be a single allocation?\n\n#1 is simplest but could make the protocol structure quite large, I\u0027m not sure if there\u0027s precedent for this.",
+      "range": {
+        "startLine": 59,
+        "startChar": 52,
+        "endLine": 59,
+        "endChar": 76
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ccf5848_6c1d6493",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-10T04:47:12Z",
+      "side": 1,
+      "message": "I started implementing Drop, but realised that it would limit buffers to be only allocated via EFI.\n\nI like the idea of cleaning.\nMaybe we should add `free_buffer(void*)` that would release buffers to vendor when they are not needed. And it would be up to them to dispose of them.\n\nMaybe split it to deferentiate buffer and names:\n`free_buffer(void*)` - probably optional, we\u0027ll likely keep buffers used.\n`free_name(void*)` - to dispose of memory from names.",
+      "parentUuid": "b8112d49_2dc7fd32",
       "range": {
         "startLine": 59,
         "startChar": 52,
@@ -216,6 +312,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec12500_1f3d1c7e",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-10T04:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3858de8e_5e407ec3",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 79
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e30bb41_bb16687d",
@@ -229,6 +349,30 @@
       "writtenOn": "2024-07-09T17:14:28Z",
       "side": 1,
       "message": "Both `partition_count` and `partition_names` should be included in the safety comment.",
+      "range": {
+        "startLine": 218,
+        "startChar": 15,
+        "endLine": 219,
+        "endChar": 36
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22bdac7e_b673bc8f",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-10T04:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e30bb41_bb16687d",
       "range": {
         "startLine": 218,
         "startChar": 15,

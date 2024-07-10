@@ -453,6 +453,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "784fc4df_759c1f2f",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-10T04:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c31b992_54d9502b",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dd4f6e0_703341cc",
@@ -950,6 +974,54 @@
       "side": 1,
       "message": "Ack, good to know there is some checking on the second dimension. IMO it\u0027s still worth switching to either a structure or flat array though, the current API with two pointers and an array bound is quite confusing.",
       "parentUuid": "3b4263c7_ce1b5396",
+      "range": {
+        "startLine": 48,
+        "startChar": 58,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35d74a6_6e6cb43b",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-10T04:47:12Z",
+      "side": 1,
+      "message": "As per discussion with David, changed it to be:\n```\ntypedef struct GblPartitionName {\n  char16_t StrUtf16[PARTITION_NAME_LEN_U16];\n} GblPartitionName;\n```\nand \n```\nEfiStatus (*get_verify_partitions)(struct EfiImageLoadingProtocol* self,\n                                   size_t* NumberOfPartitions,\n                                   const GblPartitionName** Partitions);\n```",
+      "parentUuid": "dab264fd_f2cf6ea6",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49e12ed_e0eab9d7",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-10T04:47:12Z",
+      "side": 1,
+      "message": "Changed it to be:\n```\ntypedef struct GblPartitionName {\n  char16_t StrUtf16[PARTITION_NAME_LEN_U16];\n} GblPartitionName;\n```",
+      "parentUuid": "f15baf9c_0a9c2fd2",
       "range": {
         "startLine": 48,
         "startChar": 58,
