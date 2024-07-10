@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471eeb92_72300e0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-10T17:42:24Z",
+      "side": 1,
+      "message": "LGTM, one non-blocking issue.",
+      "revId": "2b461ef545b1b156d9fd7b4879e5d10dd8a3574e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aaabea0_1e6dfb05",
+        "filename": "gbl/libasync/src/cyclic_executor.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-10T17:42:24Z",
+      "side": 1,
+      "message": "The `last_mut().unwrap()` is safe because we just pushed the task, but `unwrap` in production code makes me a little uneasy.\n\nWhat if we poll the task before adding it to the executor?\n```\nlet mut task \u003d Box::pin(task);\npoll(\u0026mut task.as_mut());\nself.tasks.push(task);\n```\n\nFeel free to ignore if you think it\u0027s better as is.",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 59
+      },
+      "revId": "2b461ef545b1b156d9fd7b4879e5d10dd8a3574e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
