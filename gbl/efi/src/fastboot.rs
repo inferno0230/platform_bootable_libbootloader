@@ -18,20 +18,21 @@
 // supported/unsupported features at the moment.
 
 use crate::{
-    efi_blocks::{find_block_devices, EfiBlockDeviceIo},
+    efi_blocks::{find_block_devices, EfiBlockDeviceIo, EfiMultiBlockDevices},
     error::{EfiAppError, GblEfiError, Result as GblResult},
     net::{with_efi_network, EfiTcpSocket},
 };
-use core::{cmp::min, fmt::Write, result::Result};
+use alloc::vec::Vec;
+use core::{cmp::min, fmt::Write, future::Future, result::Result};
 use efi::{
     defs::{EFI_STATUS_NOT_READY, EFI_STATUS_NOT_STARTED},
     efi_print, efi_println,
     protocol::{android_boot::AndroidBootProtocol, Protocol},
     EfiEntry,
 };
-use fastboot::{Fastboot, TcpStream, Transport, TransportError};
+use fastboot::{CommandError, Fastboot, TcpStream, Transport, TransportError};
 use gbl_async::{block_on, yield_now, YieldCounter};
-use libgbl::fastboot::GblFastboot;
+use libgbl::fastboot::{GblFastboot, GblFbBlockDevice, GblFbResource, TasksExecutor};
 
 const DEFAULT_TIMEOUT_MS: u64 = 5_000;
 const FASTBOOT_TCP_PORT: u16 = 5554;
@@ -145,7 +146,7 @@ impl Transport for UsbTransport<'_, '_> {
 /// Loops and polls both USB and TCP transport. Runs Fastboot if any is available.
 async fn fastboot_loop(
     efi_entry: &EfiEntry,
-    gbl_fb: &mut GblFastboot<'_, '_, &'_ mut EfiBlockDeviceIo<'_>>,
+    gbl_fb: &mut GblFastboot<'_, '_, EfiFbTaskExecutor, &'_ mut EfiBlockDeviceIo<'_>>,
     fastboot: &mut Fastboot,
     mut socket: Option<&mut EfiTcpSocket<'_, '_>>,
     mut usb: Option<&mut UsbTransport<'_, '_>>,
@@ -220,17 +221,38 @@ fn init_usb<'a, 'b>(
     Ok(UsbTransport::new(protocol.fastboot_usb_interface_start()?, protocol))
 }
 
+/// `EfiFbTaskExecutor` simply blocks a new task to completion.
+/// TODO(b/352143940): Switch to use CyclicExecutor.
+#[derive(Default)]
+struct EfiFbTaskExecutor {}
+
+impl<'a> TasksExecutor<'a> for EfiFbTaskExecutor {
+    fn spawn_task(&self, task: impl Future<Output = ()> + 'a) -> Result<(), CommandError> {
+        Ok(block_on(task))
+    }
+}
+
+/// A helper function to create a vector of `GblFbBlockDevice` from `EfiMultiBlockDevices`.
+fn create_gbl_fb_blks<'a, 'b>(
+    devs: &'b mut EfiMultiBlockDevices<'a>,
+) -> Vec<GblFbBlockDevice<'b, &'b mut EfiBlockDeviceIo<'a>>> {
+    devs.0.iter_mut().map(|v| GblFbBlockDevice::new(v.as_gpt_dev())).collect::<Vec<_>>()
+}
+
 /// Runs Fastboot.
 pub fn run_fastboot(
     efi_entry: &EfiEntry,
     android_boot_protocol: Option<&Protocol<'_, AndroidBootProtocol>>,
 ) -> GblResult<()> {
     // TODO(b/328786603): Figure out where to get download buffer size.
-    let mut download_buffer = vec![0u8; 512 * 1024 * 1024];
+    let mut download_buffers = vec![vec![0u8; 512 * 1024 * 1024]; 2];
+    let mut gbl_fb_download_buffers =
+        download_buffers.iter_mut().map(|v| v.as_mut_slice().into()).collect::<Vec<_>>();
     let mut gpt_devices = find_block_devices(efi_entry)?;
-    let mut gpt_devices = gpt_devices.as_gpt_devs();
-
-    let mut gbl_fb = GblFastboot::new(&mut gpt_devices, &mut download_buffer[..]);
+    let mut gbl_fb_devs = create_gbl_fb_blks(&mut gpt_devices);
+    let shared_state = GblFbResource::new(&mut gbl_fb_devs[..], &mut gbl_fb_download_buffers[..]);
+    let task_executor: EfiFbTaskExecutor = Default::default();
+    let mut gbl_fb = GblFastboot::new(&task_executor, &shared_state);
     let mut fastboot = Fastboot::new();
 
     let mut usb = match init_usb(&android_boot_protocol) {

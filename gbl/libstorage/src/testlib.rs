@@ -15,6 +15,7 @@
 //! Utilities for writing tests with libstorage, e.g. creating fake block devices.
 
 use crc32fast::Hasher;
+use gbl_async::yield_now;
 pub use gbl_storage::*;
 use safemath::SafeNum;
 use std::collections::BTreeMap;
@@ -63,6 +64,7 @@ impl BlockIoAsync for TestBlockIo {
     ) -> core::result::Result<(), BlockIoError> {
         assert!(self.check_alignment(out));
         let offset = (SafeNum::from(blk_offset) * self.block_size).try_into().unwrap();
+        yield_now().await; // yield once to simulate IO pending.
         out.clone_from_slice(&self.storage[offset..][..out.len()]);
         Ok(())
     }
@@ -74,6 +76,7 @@ impl BlockIoAsync for TestBlockIo {
     ) -> core::result::Result<(), BlockIoError> {
         assert!(self.check_alignment(data));
         let offset = (SafeNum::from(blk_offset) * self.block_size).try_into().unwrap();
+        yield_now().await; // yield once to simulate IO pending.
         self.storage[offset..][..data.len()].clone_from_slice(data);
         Ok(())
     }
