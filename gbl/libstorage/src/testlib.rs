@@ -15,9 +15,10 @@
 //! Utilities for writing tests with libstorage, e.g. creating fake block devices.
 
 use crc32fast::Hasher;
+use gbl_async::yield_now;
 pub use gbl_storage::*;
 use safemath::SafeNum;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, VecDeque};
 use zerocopy::AsBytes;
 
 /// Helper `gbl_storage::BlockIoSync` struct for TestBlockDevice.
@@ -32,12 +33,21 @@ pub struct TestBlockIo {
     pub num_writes: usize,
     /// The number of successful read calls.
     pub num_reads: usize,
+    /// Injected errors.
+    pub errors: VecDeque<BlockIoError>,
 }
 
 impl TestBlockIo {
     /// Creates a new [TestBlockIo].
     pub fn new(block_size: u64, alignment: u64, data: Vec<u8>) -> Self {
-        Self { block_size, alignment, storage: data, num_writes: 0, num_reads: 0 }
+        Self {
+            block_size,
+            alignment,
+            storage: data,
+            num_writes: 0,
+            num_reads: 0,
+            errors: Default::default(),
+        }
     }
 
     fn check_alignment(&mut self, buffer: &[u8]) -> bool {
@@ -63,8 +73,11 @@ impl BlockIoAsync for TestBlockIo {
     ) -> core::result::Result<(), BlockIoError> {
         assert!(self.check_alignment(out));
         let offset = (SafeNum::from(blk_offset) * self.block_size).try_into().unwrap();
-        out.clone_from_slice(&self.storage[offset..][..out.len()]);
-        Ok(())
+        yield_now().await; // yield once to simulate IO pending.
+        match self.errors.pop_front() {
+            Some(e) => Err(e),
+            _ => Ok(out.clone_from_slice(&self.storage[offset..][..out.len()])),
+        }
     }
 
     async fn write_blocks(
@@ -74,8 +87,11 @@ impl BlockIoAsync for TestBlockIo {
     ) -> core::result::Result<(), BlockIoError> {
         assert!(self.check_alignment(data));
         let offset = (SafeNum::from(blk_offset) * self.block_size).try_into().unwrap();
-        self.storage[offset..][..data.len()].clone_from_slice(data);
-        Ok(())
+        yield_now().await; // yield once to simulate IO pending.
+        match self.errors.pop_front() {
+            Some(e) => Err(e),
+            _ => Ok(self.storage[offset..][..data.len()].clone_from_slice(data)),
+        }
     }
 }
 
@@ -107,14 +123,28 @@ impl Default for TestBlockDevice {
 }
 
 impl TestBlockDevice {
+    /// Creates a new instance.
+    pub fn new(io: TestBlockIo, scratch: Vec<u8>, max_gpt_entries: u64) -> Self {
+        let mut res = Self { io, scratch, max_gpt_entries };
+        let (_, _, gpt_cache) = res.get_io_scratch_gpt_buffer();
+        GptCache::from_uninit(max_gpt_entries, gpt_cache).unwrap();
+        res
+    }
+
     /// Creates an instance of `AsyncGptDevice`
     pub fn as_gpt_dev(&mut self) -> AsyncGptDevice<'_, &mut TestBlockIo> {
-        AsyncGptDevice::<&mut TestBlockIo>::new_from_monotonic_buffer(
-            &mut self.io,
-            &mut self.scratch[..],
-            self.max_gpt_entries,
+        let (io, scratch, gpt_cache) = self.get_io_scratch_gpt_buffer();
+        AsyncGptDevice::<&mut TestBlockIo>::new(
+            AsyncBlockDevice::new(io, scratch).unwrap(),
+            GptCache::from_existing(gpt_cache).unwrap(),
         )
-        .unwrap()
+    }
+    /// A helper to unpack into `Self::io`, a scratch and GPT cache buffer.
+    pub fn get_io_scratch_gpt_buffer(&mut self) -> (&mut TestBlockIo, &mut [u8], &mut [u8]) {
+        let (scratch, gpt_cache) = self.scratch.split_at_mut(
+            AsyncBlockDevice::<&mut TestBlockIo>::required_scratch_size(&mut self.io).unwrap(),
+        );
+        (&mut self.io, scratch, gpt_cache)
     }
 }
 
@@ -163,7 +193,6 @@ pub struct TestBlockDeviceBuilder<'a> {
     max_gpt_entries: u64,
     alignment: u64,
     disk_description: DiskDescription<'a>,
-    scratch_size: Option<usize>,
 }
 
 impl<'a> TestBlockDeviceBuilder<'a> {
@@ -183,7 +212,6 @@ impl<'a> TestBlockDeviceBuilder<'a> {
             disk_description: DiskDescription::Disk(BackingStore::Size(
                 (Self::DEFAULT_BLOCK_SIZE * 32) as usize,
             )),
-            scratch_size: None,
         }
     }
 
@@ -257,17 +285,6 @@ impl<'a> TestBlockDeviceBuilder<'a> {
         self
     }
 
-    /// Customize the size of the block device's scratch buffer.
-    /// The default size is a known safe minimum calculated when `build()` is called.
-    ///
-    /// Note: Too small a scratch buffer will generate errors.
-    ///       Unless a test is specifically interested in a non-default
-    ///       scratch size, it's better to rely on the default size.
-    pub fn set_scratch_size(mut self, scratch_size: usize) -> Self {
-        self.scratch_size = Some(scratch_size);
-        self
-    }
-
     /// Consumes the builder and generates a TestBlockDevice
     /// with the desired customizations.
     pub fn build(self) -> TestBlockDevice {
@@ -280,17 +297,9 @@ impl<'a> TestBlockDeviceBuilder<'a> {
         };
         assert!(storage.len() % (self.block_size as usize) == 0);
         let mut io = TestBlockIo::new(self.block_size, self.alignment, storage);
-        let scratch_size = match self.scratch_size {
-            Some(s) => s,
-            None => {
-                required_scratch_size(BlockIoSync::info(&mut io), self.max_gpt_entries).unwrap()
-            }
-        };
-        TestBlockDevice {
-            io,
-            scratch: vec![0u8; scratch_size],
-            max_gpt_entries: self.max_gpt_entries,
-        }
+        let scratch_size =
+            required_scratch_size(BlockIoSync::info(&mut io), self.max_gpt_entries).unwrap();
+        TestBlockDevice::new(io, vec![0u8; scratch_size], self.max_gpt_entries)
     }
 }
 

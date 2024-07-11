@@ -767,20 +767,6 @@ impl<'a, T: BlockIoAsync> AsyncGptDevice<'a, T> {
         Self { blk, gpt_cache }
     }
 
-    /// Creates a new instance from a raw `BlockIoAsync` and a raw buffer. The API will attempt to
-    /// partition the `buffer` into scratch buffer and GPT cache buffer.
-    pub fn new_from_monotonic_buffer(
-        mut io: T,
-        buffer: &'a mut [u8],
-        max_gpt_entries: u64,
-    ) -> Result<Self> {
-        let (scratch, gpt) = partition_scratch(io.info(), max_gpt_entries, buffer)?;
-        Ok(Self::new(
-            AsyncBlockDevice::new(io, scratch)?,
-            GptCache::from_uninit(max_gpt_entries, gpt)?,
-        ))
-    }
-
     /// Returns the `AsyncBlockDevice`.
     pub fn blk(&mut self) -> &mut AsyncBlockDevice<'a, T> {
         &mut self.blk
@@ -920,8 +906,8 @@ mod test {
     use gbl_async::block_on;
     use gbl_storage_testlib::{
         read_unique_gpt_partition, required_scratch_size, write_unique_gpt_partition,
-        AsBlockDevice, AsyncGptDevice, TestBlockDevice, TestBlockDeviceBuilder, TestBlockIo,
-        TestMultiBlockDevices,
+        AsBlockDevice, AsyncBlockDevice, AsyncGptDevice, BlockIoAsync, TestBlockDevice,
+        TestBlockDeviceBuilder, TestBlockIo, TestMultiBlockDevices,
     };
     use safemath::SafeNum;
 
@@ -1315,36 +1301,23 @@ mod test {
 
     #[test]
     fn test_no_alignment_require_zero_size_scratch() {
-        let mut blk = TestBlockDeviceBuilder::new()
-            .set_alignment(1)
-            .set_block_size(1)
-            .set_max_gpt_entries(0)
-            .set_size(1)
-            .build();
-        assert_eq!(required_scratch_size(blk.info(), 0).unwrap(), 0);
+        let mut blk_io = TestBlockIo::new(1, 1, vec![]);
+        assert_eq!(required_scratch_size(blk_io.info(), 0).unwrap(), 0);
     }
 
     #[test]
     fn test_scratch_too_small() {
-        let storage_size = (TestBlockDeviceBuilder::DEFAULT_BLOCK_SIZE * 3) as usize;
+        let mut blk_io = TestBlockIo::new(512, 512, vec![]);
         let scratch_size =
-            TestBlockDeviceBuilder::new().set_size(storage_size).build().scratch.len() - 1;
-        let mut blk = TestBlockDeviceBuilder::new()
-            .set_size(storage_size)
-            .set_scratch_size(scratch_size)
-            .build();
-        let block_size = TestBlockDeviceBuilder::DEFAULT_BLOCK_SIZE;
-        assert!(blk.read(0, &mut vec![0u8; block_size.try_into().unwrap()]).is_err());
+            AsyncBlockDevice::<&mut TestBlockIo>::required_scratch_size(&mut blk_io).unwrap() - 1;
+        let mut scratch = vec![0u8; scratch_size];
+        assert!(AsyncBlockDevice::new(blk_io, &mut scratch[..]).is_err());
     }
 
     #[test]
     fn test_read_overflow() {
-        let mut blk = TestBlockDeviceBuilder::new()
-            .set_alignment(1)
-            .set_block_size(1)
-            .set_max_gpt_entries(0)
-            .set_size(512)
-            .build();
+        let mut blk =
+            TestBlockDeviceBuilder::new().set_alignment(1).set_block_size(1).set_size(512).build();
         assert!(blk.read(512, &mut vec![0u8; 1]).is_err());
         assert!(blk.read(0, &mut vec![0u8; 513]).is_err());
     }
@@ -1354,7 +1327,7 @@ mod test {
         let mut blk = TestBlockDeviceBuilder::new()
             .set_alignment(1)
             .set_block_size(1)
-            .set_max_gpt_entries(0)
+            .set_max_gpt_entries(1)
             .set_size(512)
             .build();
         assert!(blk.read(u64::MAX, &mut vec![0u8; 1]).is_err());
@@ -1362,24 +1335,16 @@ mod test {
 
     #[test]
     fn test_write_overflow() {
-        let mut blk = TestBlockDeviceBuilder::new()
-            .set_alignment(1)
-            .set_block_size(1)
-            .set_max_gpt_entries(0)
-            .set_size(512)
-            .build();
+        let mut blk =
+            TestBlockDeviceBuilder::new().set_alignment(1).set_block_size(1).set_size(512).build();
         assert!(blk.write(512, vec![0u8; 1].as_mut_slice()).is_err());
         assert!(blk.write(0, vec![0u8; 513].as_mut_slice()).is_err());
     }
 
     #[test]
     fn test_write_arithmetic_overflow() {
-        let mut blk = TestBlockDeviceBuilder::new()
-            .set_alignment(1)
-            .set_block_size(1)
-            .set_max_gpt_entries(0)
-            .set_size(512)
-            .build();
+        let mut blk =
+            TestBlockDeviceBuilder::new().set_alignment(1).set_block_size(1).set_size(512).build();
         assert!(blk.write(u64::MAX, vec![0u8; 1].as_mut_slice()).is_err());
     }
 

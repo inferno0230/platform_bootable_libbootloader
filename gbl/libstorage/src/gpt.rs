@@ -517,14 +517,11 @@ fn crc32(data: &[u8]) -> u32 {
 #[cfg(test)]
 pub(crate) mod test {
     use super::*;
-    use gbl_storage_testlib::{
-        alignment_scratch_size, AsBlockDevice, TestBlockDevice, TestBlockDeviceBuilder,
-    };
+    use gbl_storage_testlib::{AsBlockDevice, TestBlockDevice, TestBlockDeviceBuilder};
 
     /// Helper function to extract the gpt header from a test block device.
     fn gpt(dev: &mut TestBlockDevice) -> GptCache {
-        let info = dev.info();
-        let (_, gpt) = dev.scratch.split_at_mut(alignment_scratch_size(info).unwrap());
+        let (_, _, gpt) = dev.get_io_scratch_gpt_buffer();
         GptCache::from_existing(gpt).unwrap()
     }
 
@@ -542,18 +539,14 @@ pub(crate) mod test {
 
     #[test]
     fn test_gpt_buffer_too_small() {
-        let mut dev: TestBlockDevice = include_bytes!("../test/gpt_test_1.bin").as_slice().into();
-        dev.scratch = vec![0u8; dev.scratch.len() - 1];
-        assert!(dev.sync_gpt().is_err());
+        let mut buffer = vec![0u8; GptCache::required_buffer_size(128).unwrap() - 1];
+        assert!(GptCache::from_uninit(128, &mut buffer[..]).is_err());
     }
 
     #[test]
     fn test_gpt_too_many_entries() {
-        let mut dev = TestBlockDeviceBuilder::new()
-            .set_data(include_bytes!("../test/gpt_test_1.bin"))
-            .set_max_gpt_entries(129)
-            .build();
-        assert!(dev.sync_gpt().is_err());
+        let mut buffer = vec![0u8; GptCache::required_buffer_size(129).unwrap()];
+        assert!(GptCache::from_uninit(129, &mut buffer[..]).is_err());
     }
 
     #[test]
