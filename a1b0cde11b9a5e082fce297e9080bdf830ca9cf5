@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d48b2a_f0439d8a",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-11T17:37:34Z",
+      "side": 1,
+      "message": "20 seconds seems long. Is CI not hitting the 2 second window?",
+      "range": {
+        "startLine": 64,
+        "startChar": 42,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "a1b0cde11b9a5e082fce297e9080bdf830ca9cf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
