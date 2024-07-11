@@ -57,3 +57,29 @@ introduced for specifying a partition:
   of the raw data on the block device with ID `block_id`. `offset` defaults to
   0 if not given. `size` defaults to the rest of the storage after `offset` if
   not given.
+
+## Non-blocking `fastboot flash`.
+
+If the UEFI firmware supports `EFI_BLOCK_IO2_PROTOCOL` for the storage devices,
+GBL Fastboot provides an option to make `fastboot flash` non-blocking.
+Specifically, after image is downloaded, GBL Fastboot will launch a separate
+task in the background for flashing the image and continue to handle the next
+Fastboot command from the host, including the next `fastboot flash` command.
+This provides some paralellism between downloading and flashing when the host
+is flashing multiple images. Example:
+
+```
+fastboot oem gbl-enable-async-block-io
+fastboot flash boot_a <image>
+fastboot flash boot_b <image>
+fastboot flash vendor_boot_a <image>
+...
+fastboot oem gbl-sync-blocks
+fastboot oem gbl-disable-async-block-io
+```
+
+`fastboot oem gbl-sync-blocks` ensures that all previous flash tasks are
+completed and checks for errors.
+
+If the host issues multiple flash to the same storage device, later flash will
+wait for the previous one to complete first.
