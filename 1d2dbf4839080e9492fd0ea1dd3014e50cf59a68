@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb22cfc1_ea5a03fd",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-11T17:46:40Z",
+      "side": 1,
+      "message": "Why not `impl From\u003c\u0026[u16]\u003e`? It makes the names a little cleaner.",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 5
+      },
+      "revId": "1d2dbf4839080e9492fd0ea1dd3014e50cf59a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
