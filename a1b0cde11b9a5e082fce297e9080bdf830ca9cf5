@@ -22,6 +22,30 @@
       },
       "revId": "a1b0cde11b9a5e082fce297e9080bdf830ca9cf5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88400cdd_b512c6af",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-11T17:45:05Z",
+      "side": 1,
+      "message": "Oops. Good catch. It was a test leftover. Thanks.",
+      "parentUuid": "70d48b2a_f0439d8a",
+      "range": {
+        "startLine": 64,
+        "startChar": 42,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "a1b0cde11b9a5e082fce297e9080bdf830ca9cf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
