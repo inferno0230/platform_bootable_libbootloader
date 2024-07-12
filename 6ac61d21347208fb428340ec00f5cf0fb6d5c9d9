@@ -1032,6 +1032,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "501710f9_1af62c53",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-12T07:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f15baf9c_0a9c2fd2",
+      "range": {
+        "startLine": 48,
+        "startChar": 58,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "6ac61d21347208fb428340ec00f5cf0fb6d5c9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d926b177_b8e2d2cf",

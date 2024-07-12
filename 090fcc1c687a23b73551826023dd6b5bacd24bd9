@@ -291,6 +291,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12bb8c18_57d3d080",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-12T07:52:22Z",
+      "side": 1,
+      "message": "After playing around I don\u0027t think `free` is good idea.\nI\u0027m leaning towards providing buffer for names to be filled.\n\nAdded #3 implementation.",
+      "parentUuid": "8ccf5848_6c1d6493",
+      "range": {
+        "startLine": 59,
+        "startChar": 52,
+        "endLine": 59,
+        "endChar": 76
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3858de8e_5e407ec3",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 12
