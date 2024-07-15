@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe72e88e_bba69e05",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-15T22:18:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7958fca_0a45f14e",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 26
+      },
+      "revId": "9b19d860b749b127f7080fb8a140c533e9dc3257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "919dbafe_de99861f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-15T02:49:42Z",
       "side": 1,
       "message": "nit: gbl_malloc",
+      "range": {
+        "startLine": 80,
+        "startChar": 32,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "9b19d860b749b127f7080fb8a140c533e9dc3257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28748c18_9ffaa015",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-15T22:18:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "919dbafe_de99861f",
       "range": {
         "startLine": 80,
         "startChar": 32,
