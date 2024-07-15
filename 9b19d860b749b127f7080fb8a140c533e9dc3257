@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7958fca_0a45f14e",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-15T02:49:42Z",
+      "side": 1,
+      "message": "Looking at it now, this and the rest of APIs should probably be `unsafe` as they dereference raw pointers. Let\u0027s mark them unsafe and document SAFETY requirement for the parameters.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 26
+      },
+      "revId": "9b19d860b749b127f7080fb8a140c533e9dc3257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919dbafe_de99861f",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-15T02:49:42Z",
+      "side": 1,
+      "message": "nit: gbl_malloc",
+      "range": {
+        "startLine": 80,
+        "startChar": 32,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "9b19d860b749b127f7080fb8a140c533e9dc3257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
