@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9ccb96_f0bd2444",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-15T22:25:24Z",
+      "side": 1,
+      "message": "This is a very interesting idea, but IIUC it won\u0027t help much as-is with flashing the large images e.g. `super` or `fvm` since the write time still dominates, correct? Because our only parallelism there will be whatever small images are flashed immediately before or after the large one, which doesn\u0027t seem hugely substantial.\n\nMostly I\u0027m worried that this adds more complexity to usage and implementation than the performance benefits. If we instead work on a newer `flash` command that sends the partition name first before the data, the overall structure of fastboot doesn\u0027t need to change nearly as much, since we won\u0027t have parallel commands running at the same time, just parallel USB \u0026 disk activity within the same command.\n\nHave you run any experiments to check how much improvement we get from this approach?",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 33
+      },
+      "revId": "3d01bf92098fe7fd490289a736a3fb05b94c9475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41045465_1b356ec3",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-15T22:25:24Z",
+      "side": 1,
+      "message": "optional nit: the outer collection could probably just be a regular array since it\u0027s only 2 `Vec` elements which are small.",
+      "range": {
+        "startLine": 267,
+        "startChar": 31,
+        "endLine": 267,
+        "endChar": 35
+      },
+      "revId": "3d01bf92098fe7fd490289a736a3fb05b94c9475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89fff7cd_21af9387",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-15T22:25:24Z",
+      "side": 1,
+      "message": "optional: could this constructor take in the raw buffers and then do the boilerplate of converting them to whatever classes it needs internally? Might help keep things a little more modular and hide internal details, but if we need the flexibility for callers to construct these objects it\u0027s fine.",
+      "range": {
+        "startLine": 272,
+        "startChar": 23,
+        "endLine": 272,
+        "endChar": 41
+      },
+      "revId": "3d01bf92098fe7fd490289a736a3fb05b94c9475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5ecf64_4161b7c0",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-15T22:25:24Z",
+      "side": 1,
+      "message": "nit: `check_range()` sounds like it just looks for success or failure, but since we also return the absolute offset it might help call site readability to name the function accordingly. Maybe something like `get_subwindow_offset()`, `get_subrange_offset()`, etc?",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "3d01bf92098fe7fd490289a736a3fb05b94c9475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b082c5_c1de4bc8",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-15T22:25:24Z",
+      "side": 1,
+      "message": "Are we 100% sure this will succeed? Might be safer to propagate any error here.",
+      "range": {
+        "startLine": 61,
+        "startChar": 39,
+        "endLine": 61,
+        "endChar": 48
+      },
+      "revId": "3d01bf92098fe7fd490289a736a3fb05b94c9475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e5c053_211ce97e",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-15T22:25:24Z",
+      "side": 1,
+      "message": "optional: the existence of this logic implies that it might be worthwhile to provide a single `blk_status()` function that returns an enum rather than separate APIs. It would also eliminate the possibility of inconsistent state e.g. both `is_err()` and `is_ready()` returning `true` for some reason.",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "3d01bf92098fe7fd490289a736a3fb05b94c9475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
