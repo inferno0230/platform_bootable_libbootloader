@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12364b4e_6ac8543b",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-15T15:35:32Z",
+      "side": 1,
+      "message": "This function feels more complicated than helpful IMO. Exposing a function to convert a single partition name to UTF-8 seems helpful (maybe as a `GblPartitionName` method?), and they can use that to iterate over all the given names in a loop themselves if they want.",
+      "range": {
+        "startLine": 86,
+        "startChar": 11,
+        "endLine": 86,
+        "endChar": 19
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca6503d9_7c7aa8c0",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-15T15:35:32Z",
+      "side": 1,
+      "message": "As much as I prefer returning values, I think we might want this to be an output param. It\u0027s 9KiB which is pretty large for something on the stack, passing it as an output param allows the caller to either put it in static memory or the heap if they want. This also allows the common UEFI pattern of sending in a 0-length buffer just to query how many entries there are, and then calling it again with the correct-sized buffer.\n\nAllowing the caller to decide should also let us drop the `PARTITIONS_MAX` definition - we can support any number of partitions, it\u0027s just up to the caller to decide how many they want. Maybe something like:\n\n```\npub fn get_verify_partitions(\u0026self, \u0026mut [PartitionsList]) -\u003e EfiResult\u003cusize\u003e\n```\n\nwhere we return the number of elements filled, or the EFI error code on failure.",
+      "range": {
+        "startLine": 180,
+        "startChar": 43,
+        "endLine": 180,
+        "endChar": 68
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

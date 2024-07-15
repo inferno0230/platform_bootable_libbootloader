@@ -171,6 +171,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43b069e_c76ea98d",
+        "filename": "gbl/libefi/defs/protocols/image_loading_protocol.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-15T15:35:32Z",
+      "side": 1,
+      "message": "Ack, added some comments to the implementation file, but TL;DR I think we should push this decision into the caller and not encode it here in the protocol definition.",
+      "parentUuid": "56beb0e0_3930e817",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6701db0a_3edd502c",
@@ -321,6 +345,30 @@
       "side": 1,
       "message": "After playing around I don\u0027t think `free` is good idea.\nI\u0027m leaning towards providing buffer for names to be filled.\n\nAdded #3 implementation.",
       "parentUuid": "8ccf5848_6c1d6493",
+      "range": {
+        "startLine": 59,
+        "startChar": 52,
+        "endLine": 59,
+        "endChar": 76
+      },
+      "revId": "090fcc1c687a23b73551826023dd6b5bacd24bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aacbb23a_dc4a8f06",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-15T15:35:32Z",
+      "side": 1,
+      "message": "Ack #3 is a very common UEFI pattern so that works. Thanks for trying things out!",
+      "parentUuid": "12bb8c18_57d3d080",
       "range": {
         "startLine": 59,
         "startChar": 52,
