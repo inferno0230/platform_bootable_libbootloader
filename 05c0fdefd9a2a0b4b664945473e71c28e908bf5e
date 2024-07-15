@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19564aff_b3a6b696",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Looks great, just a bunch of very minor nitpicks.",
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12364b4e_6ac8543b",
@@ -42,6 +59,397 @@
         "startChar": 43,
         "endLine": 180,
         "endChar": 68
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0c8282_329c92fa",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Even though this is test code, I think any EFI stubs that dereference pointers should be `unsafe`.",
+      "range": {
+        "startLine": 386,
+        "startChar": 8,
+        "endLine": 386,
+        "endChar": 43
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168022cf_52ffd6ca",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Very minor nit: since `EfiImageLoadingProtocol` impls `Default`, we can leave this field out.",
+      "range": {
+        "startLine": 409,
+        "startChar": 16,
+        "endLine": 409,
+        "endChar": 33
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd3fd01d_5c8d06a8",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Same here: this should probably be `unsafe`.",
+      "range": {
+        "startLine": 434,
+        "startChar": 8,
+        "endLine": 434,
+        "endChar": 43
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0944c4c1_31ad1ef7",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Don\u0027t need this field.",
+      "range": {
+        "startLine": 450,
+        "startChar": 16,
+        "endLine": 450,
+        "endChar": 33
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27cb0bed_8db47e4c",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "This can all be removed if we just want to return `BAD_BUFFER_SIZE`.",
+      "range": {
+        "startLine": 472,
+        "startChar": 12,
+        "endLine": 476,
+        "endChar": 47
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7679b350_21a170f3",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Don\u0027t need this field.",
+      "range": {
+        "startLine": 482,
+        "startChar": 16,
+        "endLine": 482,
+        "endChar": 33
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86713f0_c373ce58",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Same here: we can just return the error code.",
+      "range": {
+        "startLine": 503,
+        "startChar": 12,
+        "endLine": 504,
+        "endChar": 39
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb906a2_d8dc6b7f",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Don\u0027t need this field.",
+      "range": {
+        "startLine": 512,
+        "startChar": 16,
+        "endLine": 512,
+        "endChar": 44
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99606e6_0ce6c935",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Probably should be unsafe.",
+      "range": {
+        "startLine": 527,
+        "startChar": 8,
+        "endLine": 527,
+        "endChar": 32
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f73d77e_b23403e1",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Don\u0027t need this field.",
+      "range": {
+        "startLine": 548,
+        "startChar": 16,
+        "endLine": 548,
+        "endChar": 44
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9297d429_53b14189",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Leftover crud?",
+      "range": {
+        "startLine": 562,
+        "startChar": 4,
+        "endLine": 566,
+        "endChar": 40
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc49607_0f620a36",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "I don\u0027t know if this is actually a good idea, but since we never dereference the slice, and since the size is zero, could this be replaced with `NonNull::dangling()`?",
+      "range": {
+        "startLine": 584,
+        "startChar": 28,
+        "endLine": 584,
+        "endChar": 80
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0f041e_79adfb11",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Don\u0027t need this field.",
+      "range": {
+        "startLine": 594,
+        "startChar": 15,
+        "endLine": 594,
+        "endChar": 44
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a60c368_96c76278",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Probably should be unsafe.",
+      "range": {
+        "startLine": 610,
+        "startChar": 8,
+        "endLine": 610,
+        "endChar": 32
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd66747e_7c05a27d",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Don\u0027t need this field.",
+      "range": {
+        "startLine": 635,
+        "startChar": 16,
+        "endLine": 635,
+        "endChar": 44
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb7172c_38305c9e",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Probably should be unsafe.",
+      "range": {
+        "startLine": 651,
+        "startChar": 8,
+        "endLine": 651,
+        "endChar": 32
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0418ef28_eaa6733b",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-15T18:07:13Z",
+      "side": 1,
+      "message": "Probably should be unsafe.",
+      "range": {
+        "startLine": 692,
+        "startChar": 8,
+        "endLine": 692,
+        "endChar": 32
       },
       "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
