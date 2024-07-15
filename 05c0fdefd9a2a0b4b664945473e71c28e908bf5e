@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f780968_24b64df4",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-15T18:35:11Z",
+      "side": 1,
+      "message": "You might run into problems later when using this. The return buffer has the same lifetime as `\u0026self`. All protocol object need to go out of scope after exit_boot_service. The compiler will probably not allow you to continue to hold the buffer after that, which will give you trouble when kernel jump. I think this particular one needs to be static as it should live beyond exit_boot_service",
+      "range": {
+        "startLine": 143,
+        "startChar": 80,
+        "endLine": 143,
+        "endChar": 81
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca6503d9_7c7aa8c0",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 19
