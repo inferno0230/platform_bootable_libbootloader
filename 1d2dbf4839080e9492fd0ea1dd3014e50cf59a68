@@ -22,6 +22,30 @@
       },
       "revId": "1d2dbf4839080e9492fd0ea1dd3014e50cf59a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c1dd3e_4843946e",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-15T05:12:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb22cfc1_ea5a03fd",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 5
+      },
+      "revId": "1d2dbf4839080e9492fd0ea1dd3014e50cf59a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
