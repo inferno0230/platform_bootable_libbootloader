@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2121ab12_947dbdf5",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-15T22:20:51Z",
+      "side": 1,
+      "message": "@zyecheng@google.com I added `extern \"C\"`. Is there any reason for me not to do it?",
+      "revId": "ab83f4b60393c4833a81eb2dc476679d113e54bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
