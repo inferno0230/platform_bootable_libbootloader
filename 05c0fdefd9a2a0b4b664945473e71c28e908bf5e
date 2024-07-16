@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89113d53_aeede6b9",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-16T06:35:49Z",
+      "side": 1,
+      "message": "You probably mean\n```\npub fn get_verify_partitions(\u0026self, \u0026mut [GblPartitionNames]) -\u003e EfiResult\u003cusize\u003e\n```\nAnd get rid of `PartitionsList`\n\nLet me know if changes looks good now.",
+      "parentUuid": "ca6503d9_7c7aa8c0",
+      "range": {
+        "startLine": 180,
+        "startChar": 43,
+        "endLine": 180,
+        "endChar": 68
+      },
+      "revId": "05c0fdefd9a2a0b4b664945473e71c28e908bf5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a0c8282_329c92fa",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 19
