@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67634b80_93ee5f2d",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-16T19:40:27Z",
+      "side": 1,
+      "message": "Oh yeah that\u0027s a good point I forgot about sparse images, and separate I/O devices makes sense. Those numbers are pretty solid, this seems worth the extra complexity then, thanks!",
+      "parentUuid": "e7a57c88_92746abb",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 33
+      },
+      "revId": "3d01bf92098fe7fd490289a736a3fb05b94c9475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41045465_1b356ec3",
