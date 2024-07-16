@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7a57c88_92746abb",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-16T19:35:04Z",
+      "side": 1,
+      "message": "Yeah a new type of flash command will be simpler and better for single flash. We can add it later as an option. In practice, the differencd might not be too bad as long as the download buffer size is modest. Because fastboot will convert oversize image into a series of sparse images and flash in order, which is when the parallelism occurs. This is a [result](http://gpaste/5321495947771904) on vim3 fastboot-usb, with 128mb download buffer flashing a 1GB image w/wo async IO. The saving is roughly the smaller between download and flash time, which is the upper bound we can get.\n\nThe current approach will be better for platforms with multiple block devices independently parallelizable. Qualcomm uses a similar strategy by rotating between a flash buffer and download buffer. This can be good to have for the initial pass in case they ask and also realize some benefit without changing infra, until we convince them to use the new flash command.",
+      "parentUuid": "1f9ccb96_f0bd2444",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 33
+      },
+      "revId": "3d01bf92098fe7fd490289a736a3fb05b94c9475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41045465_1b356ec3",
         "filename": "gbl/efi/src/fastboot.rs",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-15T22:25:24Z",
       "side": 1,
       "message": "optional nit: the outer collection could probably just be a regular array since it\u0027s only 2 `Vec` elements which are small.",
+      "range": {
+        "startLine": 267,
+        "startChar": 31,
+        "endLine": 267,
+        "endChar": 35
+      },
+      "revId": "3d01bf92098fe7fd490289a736a3fb05b94c9475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba9e82e_3ae4949f",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-16T19:35:04Z",
+      "side": 1,
+      "message": "Compiler compains that Vec\u003c_\u003e is not copyable, which is a little surprising. I have to write [vec![], vec![]] if using raw array.",
+      "parentUuid": "41045465_1b356ec3",
       "range": {
         "startLine": 267,
         "startChar": 31,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "042a405a_73a56d39",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-16T19:35:04Z",
+      "side": 1,
+      "message": "Done. I removed GblFbDownloadBuffer and simply use `[\u0026mut [u8]]`. It now uses empty slice \u0026mut [] to represent a taken buffer.",
+      "parentUuid": "89fff7cd_21af9387",
+      "range": {
+        "startLine": 272,
+        "startChar": 23,
+        "endLine": 272,
+        "endChar": 41
+      },
+      "revId": "3d01bf92098fe7fd490289a736a3fb05b94c9475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b5ecf64_4161b7c0",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-07-15T22:25:24Z",
       "side": 1,
       "message": "nit: `check_range()` sounds like it just looks for success or failure, but since we also return the absolute offset it might help call site readability to name the function accordingly. Maybe something like `get_subwindow_offset()`, `get_subrange_offset()`, etc?",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "3d01bf92098fe7fd490289a736a3fb05b94c9475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "292045f1_9e759e34",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-16T19:35:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b5ecf64_4161b7c0",
       "range": {
         "startLine": 59,
         "startChar": 7,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63103c9_8b5c67cb",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-16T19:35:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46b082c5_c1de4bc8",
+      "range": {
+        "startLine": 61,
+        "startChar": 39,
+        "endLine": 61,
+        "endChar": 48
+      },
+      "revId": "3d01bf92098fe7fd490289a736a3fb05b94c9475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4e5c053_211ce97e",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-07-15T22:25:24Z",
       "side": 1,
       "message": "optional: the existence of this logic implies that it might be worthwhile to provide a single `blk_status()` function that returns an enum rather than separate APIs. It would also eliminate the possibility of inconsistent state e.g. both `is_err()` and `is_ready()` returning `true` for some reason.",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "3d01bf92098fe7fd490289a736a3fb05b94c9475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c89e63_220acebd",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-16T19:35:04Z",
+      "side": 1,
+      "message": "Done. Added a blk_status() to GblFbResource.",
+      "parentUuid": "b4e5c053_211ce97e",
       "range": {
         "startLine": 127,
         "startChar": 4,
