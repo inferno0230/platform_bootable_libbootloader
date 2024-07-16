@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2af8e3b_caebbe55",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-16T16:01:36Z",
+      "side": 1,
+      "message": "super nit: function comments are generally recommended to be descriptive, not imperative (e.g. \"Decodes ... and returns\" rather than \"Decode ... and return\").",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771b2413_22e0d5ac",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-16T16:01:36Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 103
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "460a034b_78cf6ca0",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-16T16:01:36Z",
+      "side": 1,
+      "message": "nit: might as well use `[]` when referring to other code elements.",
+      "range": {
+        "startLine": 44,
+        "startChar": 31,
+        "endLine": 44,
+        "endChar": 52
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e223920_d0938445",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-16T16:01:36Z",
+      "side": 1,
+      "message": "nit: IIRC the different doc sections should be separated with `#` to mark it as a header, `*` is a bulleted list (same for other docs below)",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 9
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39bdb938_abd958f4",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-16T16:01:36Z",
+      "side": 1,
+      "message": "nit: could this just be a slice to give callers a little more flexibility?",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 56
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e062c9f0_abbd6c84",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-16T16:01:36Z",
+      "side": 1,
+      "message": "optional: I think this is the only call site now, if so we might as well remove this extra indirection and put the logic here directly.",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81a3cde_83ef9e6e",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-16T16:01:36Z",
+      "side": 1,
+      "message": "Ah shoot sorry I had thought we landed additional support for error buffer sizing but I realize now it was just an experiment, I\u0027m realizing now we don\u0027t yet have a good way to do what I was thinking.\n\nThe general goal is to support three possible outcomes:\n\n1. success - `partition_names` has been filled, return the number of names\n2. buffer too small - return `EFI_BUFFER_TOO_SMALL` *and* the required size\n3. other error - return just the EFI error code\n\nI don\u0027t want to block you on trying to figure this out in general since it\u0027s a bit tricky given some of the overlap in 2/3, but I think combining the success case and a special case 0-length query as we have here is probably too confusing.\n\nWhat if we split them into 2 separate functions for now and potentially re-visit later? Maybe something like:\n\n```\n// Only queries the number of partitions.\npub fn get_verify_partitions_count(\u0026self) -\u003e EfiResult\u003cusize\u003e {}\n\n// Fills partitions, but if buffer is too small the caller only gets a\n// generic `EFI_BUFFER_TOO_SMALL`, they have to use\n// `get_verify_partitions_count()` to determine the actual required size.\npub fn get_verify_partitions(\u0026self, \u0026mut [GblPartitionName]) -\u003e EfiResult\u003cusize\u003e {}\n```",
+      "range": {
+        "startLine": 136,
+        "startChar": 9,
+        "endLine": 136,
+        "endChar": 25
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
