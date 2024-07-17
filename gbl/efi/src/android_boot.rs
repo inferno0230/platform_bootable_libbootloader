@@ -137,11 +137,16 @@ pub fn load_android_simple<'a>(
     let (boot_header_buffer, load) = load.split_at_mut(PAGE_SIZE);
     gpt_devices.read_gpt_partition_sync("boot_a", 0, boot_header_buffer)?;
     let boot_header = BootImage::parse(boot_header_buffer).map_err(Error::from)?;
-    let (kernel_size, cmdline, kernel_hdr_size) = match boot_header {
-        BootImage::V3(ref hdr) => (hdr.kernel_size as usize, &hdr.cmdline[..], PAGE_SIZE),
-        BootImage::V4(ref hdr) => {
-            (hdr._base.kernel_size as usize, &hdr._base.cmdline[..], PAGE_SIZE)
+    let (kernel_size, cmdline, kernel_hdr_size, boot_ramdisk_size) = match boot_header {
+        BootImage::V3(ref hdr) => {
+            (hdr.kernel_size as usize, &hdr.cmdline[..], PAGE_SIZE, hdr.ramdisk_size as usize)
         }
+        BootImage::V4(ref hdr) => (
+            hdr._base.kernel_size as usize,
+            &hdr._base.cmdline[..],
+            PAGE_SIZE,
+            hdr._base.ramdisk_size as usize,
+        ),
         _ => {
             efi_println!(efi_entry, "V0/V1/V2 images are not supported");
             return Err(Error::UnsupportedVersion.into());
@@ -149,6 +154,7 @@ pub fn load_android_simple<'a>(
     };
     efi_println!(efi_entry, "boot image size: {}", kernel_size);
     efi_println!(efi_entry, "boot image cmdline: \"{}\"", from_utf8(cmdline).unwrap());
+    efi_println!(efi_entry, "boot ramdisk size: {}", boot_ramdisk_size);
 
     // Parse vendor boot header.
     let (vendor_boot_header_buffer, load) = load.split_at_mut(PAGE_SIZE);
@@ -222,9 +228,37 @@ pub fn load_android_simple<'a>(
         ramdisk_load_curr += generic_ramdisk_size;
     }
 
+    if boot_ramdisk_size > 0 {
+        let boot_ramdisk_offset: usize = match boot_header {
+            BootImage::V3(ref hdr) => {
+                let mut off = SafeNum::from(PAGE_SIZE);
+                off += SafeNum::from(hdr.kernel_size).round_up(PAGE_SIZE);
+                let off_idx: usize = off.try_into().map_err(Error::from)?;
+                off_idx
+            }
+            BootImage::V4(ref hdr) => {
+                let mut off = SafeNum::from(PAGE_SIZE);
+                off += SafeNum::from(hdr._base.kernel_size).round_up(PAGE_SIZE);
+                let off_idx: usize = off.try_into().map_err(Error::from)?;
+                off_idx
+            }
+            _ => {
+                efi_println!(efi_entry, "V0/V1/V2 images are not supported");
+                return Err(Error::UnsupportedVersion.into());
+            }
+        };
+        gpt_devices.read_gpt_partition_sync(
+            "boot_a",
+            boot_ramdisk_offset.try_into().unwrap(),
+            &mut load[ramdisk_load_curr.try_into().map_err(Error::from)?..][..boot_ramdisk_size],
+        )?;
+        ramdisk_load_curr += boot_ramdisk_size;
+    }
+
     // Prepare partition data for avb verification
     let (vendor_boot_load_buffer, remains) = load.split_at_mut(vendor_ramdisk_size);
     let (init_boot_load_buffer, remains) = remains.split_at_mut(generic_ramdisk_size);
+    let (_boot_ramdisk_load_buffer, remains) = remains.split_at_mut(boot_ramdisk_size);
     // Prepare a BootConfigBuilder to add avb generated bootconfig.
     let mut bootconfig_builder = BootConfigBuilder::new(remains)?;
     // Perform avb verification.
