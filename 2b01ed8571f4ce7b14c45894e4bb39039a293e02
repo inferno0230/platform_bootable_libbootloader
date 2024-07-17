@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ab3715_86022656",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-17T06:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2af8e3b_caebbe55",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "771b2413_22e0d5ac",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-16T16:01:36Z",
       "side": 1,
       "message": "nit: line length",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 103
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceddd698_77495909",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-17T06:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "771b2413_22e0d5ac",
       "range": {
         "startLine": 43,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6a9c07_f556ca80",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-17T06:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "460a034b_78cf6ca0",
+      "range": {
+        "startLine": 44,
+        "startChar": 31,
+        "endLine": 44,
+        "endChar": 52
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e223920_d0938445",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-07-16T16:01:36Z",
       "side": 1,
       "message": "nit: IIRC the different doc sections should be separated with `#` to mark it as a header, `*` is a bulleted list (same for other docs below)",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 9
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e51ba6_b93a132a",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-17T06:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e223920_d0938445",
       "range": {
         "startLine": 46,
         "startChar": 8,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "797e0428_63d65ef6",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-17T06:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39bdb938_abd958f4",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 56
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e062c9f0_abbd6c84",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df24062_9d8e8ed1",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-17T06:03:30Z",
+      "side": 1,
+      "message": "I did it intentionally, since we have UCS2-\u003eUTF8 logic in 3 places now that has similar logic. Was thinking to make a common logic.\n\nBut there is no point in having just single function call, you are right. We can change this function when we get to UCS-\u003eUTF8 logic.",
+      "parentUuid": "e062c9f0_abbd6c84",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c81a3cde_83ef9e6e",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-07-16T16:01:36Z",
       "side": 1,
       "message": "Ah shoot sorry I had thought we landed additional support for error buffer sizing but I realize now it was just an experiment, I\u0027m realizing now we don\u0027t yet have a good way to do what I was thinking.\n\nThe general goal is to support three possible outcomes:\n\n1. success - `partition_names` has been filled, return the number of names\n2. buffer too small - return `EFI_BUFFER_TOO_SMALL` *and* the required size\n3. other error - return just the EFI error code\n\nI don\u0027t want to block you on trying to figure this out in general since it\u0027s a bit tricky given some of the overlap in 2/3, but I think combining the success case and a special case 0-length query as we have here is probably too confusing.\n\nWhat if we split them into 2 separate functions for now and potentially re-visit later? Maybe something like:\n\n```\n// Only queries the number of partitions.\npub fn get_verify_partitions_count(\u0026self) -\u003e EfiResult\u003cusize\u003e {}\n\n// Fills partitions, but if buffer is too small the caller only gets a\n// generic `EFI_BUFFER_TOO_SMALL`, they have to use\n// `get_verify_partitions_count()` to determine the actual required size.\npub fn get_verify_partitions(\u0026self, \u0026mut [GblPartitionName]) -\u003e EfiResult\u003cusize\u003e {}\n```",
+      "range": {
+        "startLine": 136,
+        "startChar": 9,
+        "endLine": 136,
+        "endChar": 25
+      },
+      "revId": "2b01ed8571f4ce7b14c45894e4bb39039a293e02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59017f6e_d41c07fa",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-17T06:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c81a3cde_83ef9e6e",
       "range": {
         "startLine": 136,
         "startChar": 9,
