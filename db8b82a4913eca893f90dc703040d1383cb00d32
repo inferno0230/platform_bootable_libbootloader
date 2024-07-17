@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c9c3ec1_05d0e814",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-17T20:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e5c9f5f_b28a34c5",
+      "range": {
+        "startLine": 254,
+        "startChar": 25,
+        "endLine": 254,
+        "endChar": 35
+      },
+      "revId": "db8b82a4913eca893f90dc703040d1383cb00d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24fc9616_b4410cee",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d855dc43_e5f17435",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-17T20:26:31Z",
+      "side": 1,
+      "message": "Will do it as b/353759526",
+      "parentUuid": "24fc9616_b4410cee",
+      "range": {
+        "startLine": 263,
+        "startChar": 8,
+        "endLine": 263,
+        "endChar": 37
+      },
+      "revId": "db8b82a4913eca893f90dc703040d1383cb00d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39a7afc6_8cdb9799",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-07-17T02:14:04Z",
       "side": 1,
       "message": "nit: non-existent",
+      "range": {
+        "startLine": 407,
+        "startChar": 51,
+        "endLine": 407,
+        "endChar": 56
+      },
+      "revId": "db8b82a4913eca893f90dc703040d1383cb00d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e73828_e22ce418",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-17T20:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39a7afc6_8cdb9799",
       "range": {
         "startLine": 407,
         "startChar": 51,
