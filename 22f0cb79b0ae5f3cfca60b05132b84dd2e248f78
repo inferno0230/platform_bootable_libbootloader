@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83ec74e_bf213b34",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-17T23:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "096f70a1_324a9125",
+      "range": {
+        "startLine": 55,
+        "startChar": 57,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdcdb949_4a5ea503",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-07-17T14:36:22Z",
       "side": 1,
       "message": "We don\u0027t need this bit anymore.",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 9
+      },
+      "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7753c61f_6db3c809",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-17T23:56:22Z",
+      "side": 1,
+      "message": "There are few things here:\n1. Should be disallow 0 len input in this function? Users would still be able to use it to get expected length.\n2. Are we trusting vendor implementation to return correct `partition_count`?\n\nI think we should check things if we can and:\n1. disallow 0 length input here\n2. check partition_count not to be bigger than input buffer.\nWDYT?",
+      "parentUuid": "9cda4d33_8f5d561e",
       "range": {
         "startLine": 180,
         "startChar": 0,
