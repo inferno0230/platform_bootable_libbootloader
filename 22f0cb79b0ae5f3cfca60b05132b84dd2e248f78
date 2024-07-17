@@ -1,6 +1,63 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff3bd94_73a4465b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-07-17T16:49:38Z",
+      "side": 1,
+      "message": "Unsafe looks fine assuming the get_buffer function is doing allocation as in the comment.",
+      "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096f70a1_324a9125",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-07-17T16:49:38Z",
+      "side": 1,
+      "message": "Nit: consider `.copied()` instead of writing this out.",
+      "range": {
+        "startLine": 55,
+        "startChar": 57,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdcdb949_4a5ea503",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-07-17T16:49:38Z",
+      "side": 1,
+      "message": "Just to confirm, the other side is doing some sort of allocation?\n\nIf it\u0027s returning a static buffer, or even a per-gbl-image-info buffer, this is unsafe:\n\n```\nlet x \u003d proto.get_buffer(info).unwrap().unwrap();\nlet y \u003d proto.get_buffer(info).unwrap().unwrap();\nx[0] \u003d 1;\n// This is a separate \u0026mut, so surely it doesn\u0027t alias, right?\ny[0] \u003d 1;\n```\n\nTo fix this, you either need to:\n1. Prevent this function from retrieving the same buffer twice.\n2. Use a RO buffer (haven\u0027t checked if this is plausible in your case, it\u0027s likely not)\n3. Guard access to the returned pointer (you can\u0027t have two slices materialized at the same time) based on some mechanism that won\u0027t allow other returns from this function to be accessed.\n\n#1 is probably easiest.",
+      "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cda4d33_8f5d561e",
