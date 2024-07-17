@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d1d16b_4c47c7df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944206
+      },
+      "writtenOn": "2024-07-17T17:58:33Z",
+      "side": 1,
+      "message": "Rust unsafe review: +1 (couple nits)",
+      "revId": "db8b82a4913eca893f90dc703040d1383cb00d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5c9f5f_b28a34c5",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1944206
+      },
+      "writtenOn": "2024-07-17T17:58:33Z",
+      "side": 1,
+      "message": "nit: spelling - guaranteed",
+      "range": {
+        "startLine": 254,
+        "startChar": 25,
+        "endLine": 254,
+        "endChar": 35
+      },
+      "revId": "db8b82a4913eca893f90dc703040d1383cb00d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fc9616_b4410cee",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1944206
+      },
+      "writtenOn": "2024-07-17T17:58:33Z",
+      "side": 1,
+      "message": "Nit: not a part of this change, but would be good to talk about how the safety constraints of `fdt_setprop` are met.",
+      "range": {
+        "startLine": 263,
+        "startChar": 8,
+        "endLine": 263,
+        "endChar": 37
+      },
+      "revId": "db8b82a4913eca893f90dc703040d1383cb00d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39a7afc6_8cdb9799",
