@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a7afc6_8cdb9799",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-17T02:14:04Z",
+      "side": 1,
+      "message": "nit: non-existent",
+      "range": {
+        "startLine": 407,
+        "startChar": 51,
+        "endLine": 407,
+        "endChar": 56
+      },
+      "revId": "db8b82a4913eca893f90dc703040d1383cb00d32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
