@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "258806aa_bd34db5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T20:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dd88254_a28f8369",
+      "revId": "e516da63ac53e6318455da5c16fa368945edb53c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "06c3ec89_a5f4ec0d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -58,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71fe1152_203c93ad",
+        "filename": "gbl/docs/GBL_EFI_FASTBOOT_USB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T20:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8436d71e_802fc77f",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "e516da63ac53e6318455da5c16fa368945edb53c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfbcdf74_d4f5c7ae",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-07-18T20:10:46Z",
       "side": 1,
       "message": "update",
+      "range": {
+        "startLine": 62,
+        "startChar": 67,
+        "endLine": 62,
+        "endChar": 79
+      },
+      "revId": "e516da63ac53e6318455da5c16fa368945edb53c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "121b8bca_ba444157",
+        "filename": "gbl/docs/GBL_EFI_FASTBOOT_USB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T20:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfbcdf74_d4f5c7ae",
       "range": {
         "startLine": 62,
         "startChar": 67,
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2bb0a46_7f058c2b",
+        "filename": "gbl/docs/GBL_EFI_FASTBOOT_USB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T20:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1539e4a5_0b138096",
+      "range": {
+        "startLine": 66,
+        "startChar": 66,
+        "endLine": 66,
+        "endChar": 78
+      },
+      "revId": "e516da63ac53e6318455da5c16fa368945edb53c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80ca439d_9359dc47",
@@ -117,6 +207,30 @@
       "writtenOn": "2024-07-18T20:10:46Z",
       "side": 1,
       "message": "update",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "e516da63ac53e6318455da5c16fa368945edb53c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e80c16_cedf5b54",
+        "filename": "gbl/docs/GBL_EFI_FASTBOOT_USB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T20:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80ca439d_9359dc47",
       "range": {
         "startLine": 71,
         "startChar": 6,
@@ -150,6 +264,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d223a2_388a6896",
+        "filename": "gbl/docs/GBL_EFI_FASTBOOT_USB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T20:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b445621b_1aa784d9",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 18
+      },
+      "revId": "e516da63ac53e6318455da5c16fa368945edb53c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "612a4da4_0cf1982c",
@@ -163,6 +301,30 @@
       "writtenOn": "2024-07-18T20:10:46Z",
       "side": 1,
       "message": "update",
+      "range": {
+        "startLine": 103,
+        "startChar": 56,
+        "endLine": 103,
+        "endChar": 68
+      },
+      "revId": "e516da63ac53e6318455da5c16fa368945edb53c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b214a3ef_d3514a88",
+        "filename": "gbl/docs/GBL_EFI_FASTBOOT_USB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T20:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "612a4da4_0cf1982c",
       "range": {
         "startLine": 103,
         "startChar": 56,
@@ -196,6 +358,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fcf204_eabde58f",
+        "filename": "gbl/docs/GBL_EFI_FASTBOOT_USB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T20:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51d76e5a_e9f9cd93",
+      "range": {
+        "startLine": 169,
+        "startChar": 56,
+        "endLine": 169,
+        "endChar": 68
+      },
+      "revId": "e516da63ac53e6318455da5c16fa368945edb53c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e005f6c3_0e63eede",
@@ -219,6 +405,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77dd7326_e5cf4d36",
+        "filename": "gbl/docs/GBL_EFI_FASTBOOT_USB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T20:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e005f6c3_0e63eede",
+      "range": {
+        "startLine": 210,
+        "startChar": 56,
+        "endLine": 210,
+        "endChar": 68
+      },
+      "revId": "e516da63ac53e6318455da5c16fa368945edb53c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe24e4c5_b17e6771",
@@ -232,6 +442,30 @@
       "writtenOn": "2024-07-18T20:10:46Z",
       "side": 1,
       "message": "update",
+      "range": {
+        "startLine": 258,
+        "startChar": 56,
+        "endLine": 258,
+        "endChar": 68
+      },
+      "revId": "e516da63ac53e6318455da5c16fa368945edb53c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41346d6c_c41cbd83",
+        "filename": "gbl/docs/GBL_EFI_FASTBOOT_USB_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T20:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe24e4c5_b17e6771",
       "range": {
         "startLine": 258,
         "startChar": 56,
@@ -289,6 +523,30 @@
           ]
         }
       ],
+      "revId": "e516da63ac53e6318455da5c16fa368945edb53c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ca4b19_0c748249",
+        "filename": "gbl/libefi/defs/efi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T20:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77b90485_befa1caa",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 40
+      },
       "revId": "e516da63ac53e6318455da5c16fa368945edb53c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
