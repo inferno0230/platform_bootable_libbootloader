@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d2f63c2_72b08a82",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-18T17:52:34Z",
+      "side": 1,
+      "message": "Since IIRC this function can potentially juggle multiple buffers, is it possible that this call might return a smaller buffer than the one above and now be smaller than `total_download_size`? Could we just keep the buffer from the first call to be sure it\u0027s the same one?",
+      "range": {
+        "startLine": 673,
+        "startChar": 39,
+        "endLine": 673,
+        "endChar": 60
+      },
+      "revId": "25d7fe209151163b6025ff06433c1240e1a1d52c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4121a256_9a6328ba",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-18T17:52:34Z",
+      "side": 1,
+      "message": "Why do we need to wrap this in an additional `async` block?",
+      "range": {
+        "startLine": 702,
+        "startChar": 20,
+        "endLine": 702,
+        "endChar": 25
+      },
+      "revId": "25d7fe209151163b6025ff06433c1240e1a1d52c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
