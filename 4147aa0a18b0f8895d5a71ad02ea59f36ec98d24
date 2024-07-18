@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "648f0113_b428d29b",
+        "filename": "gbl/libefi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-18T16:07:10Z",
+      "side": 1,
+      "message": "Oh yeah that makes sense, thanks.",
+      "parentUuid": "c986c012_b2d54156",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "4147aa0a18b0f8895d5a71ad02ea59f36ec98d24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2021278f_1922172b",

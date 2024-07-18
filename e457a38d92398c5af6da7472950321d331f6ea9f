@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83495181_7cd8047e",
+        "filename": "gbl/libefi/src/utils.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-18T16:07:10Z",
+      "side": 1,
+      "message": "This case returns `Err(e)` rather than `Ok(Err)`, right?",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "e457a38d92398c5af6da7472950321d331f6ea9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
