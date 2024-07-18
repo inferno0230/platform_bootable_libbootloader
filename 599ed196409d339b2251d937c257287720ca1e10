@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf7be67_6a9012cf",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-18T17:30:41Z",
+      "side": 1,
+      "message": "optional: would it simplify things to make this `\u0027static` and remove the `ImageBuffer` lifetime?\n\nSince the premise of this API is that we are fetching static buffers that can be held as long as the caller wants, I don\u0027t think it really makes sense for anything other than `\u0027static` slices.\n\nAlthough I suppose it might make unit testing easier to take non-static buffers here, so maybe this is better.",
+      "range": {
+        "startLine": 80,
+        "startChar": 13,
+        "endLine": 80,
+        "endChar": 15
+      },
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f57e0d_8b392424",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-18T17:30:41Z",
+      "side": 1,
+      "message": "If we\u0027re only checking the start address, make sure when documenting the EFI protocol to indicate that the implementation must not return any overlapping buffers. We probably want to mention this in the SAFETY comment next to the `efi_call!` as well, since it\u0027s critical for preventing aliasing.",
+      "range": {
+        "startLine": 87,
+        "startChar": 28,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e3d6f1_ddfa0863",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-18T17:30:41Z",
+      "side": 1,
+      "message": "We probably don\u0027t want to silently discard the return value here, if we ran out of space and failed to add to the set we should return an error or panic.",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 38
+      },
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d598719_5be9b1bd",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-18T17:30:41Z",
+      "side": 1,
+      "message": "nit: can we just use `ok_or()` here since we don\u0027t need any logic in the closure?",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 147,
+        "endChar": 19
+      },
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7208ef4_3d49bff7",
+        "filename": "gbl/libefi/src/set.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-18T17:30:41Z",
+      "side": 1,
+      "message": "nit: I would name this something a little more specific to indicate the no-alloc aspect here, e.g. something like `FixedSet`, `StackSet`, `SmallSet`, `NoAllocSet`, etc.",
+      "range": {
+        "startLine": 15,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c68ac9_1c64f8ce",
+        "filename": "gbl/libefi/src/set.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-18T17:30:41Z",
+      "side": 1,
+      "message": "optional: given the likely small number of buffers we\u0027ll be dealing with (I imagine \u003c10, commonly just the 1 kernel buffer), it may be better to just keep the list unsorted. The code will be much simpler, and I can\u0027t imagine there will be any noticeable performance changes.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

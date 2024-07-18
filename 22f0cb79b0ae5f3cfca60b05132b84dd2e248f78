@@ -138,6 +138,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13e4e281_8a15a5cf",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-18T17:30:41Z",
+      "side": 1,
+      "message": "This works for me thanks, if it turns out our usage really only calls the function a single time for each buffer it may be slightly overkill, but still could be useful as a safety-check against buggy EFI implementations.",
+      "parentUuid": "ac1cb30f_d3bb0bf0",
+      "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cda4d33_8f5d561e",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 25
