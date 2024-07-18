@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00f48d70_a786b769",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-07-18T04:35:18Z",
+      "side": 1,
+      "message": "#1 - Marking it unsafe and documenting the requirement would definitely be sufficient.\n\nDoing #2 requires you to track and check more than I think is worth doing, but you could do it.\n\nIf you know you\u0027ll only ever want to call this once (e.g. the caller could follow the safety rule for #1 easily), you could just define a `static GOT_BUFFER: AtomicBool;` and use it to gate access to this API. (Test + Set on entry to the function, if you went false-\u003etrue continue otherwise bail, if the efi call fails, go true-\u003efalse)\n\nIf need to call it more than once, but only need one buffer at a time, you could wrap the slice in a struct that can\u0027t be constructed by the user, and then allow passing that struct by value to be used to reset the `GOT_BUFFER` flag.\n\nIf you need to call it more than once, have both slices alive, and sometimes `get_buffer` may return the same buffer, I\u0027ll need to know more restrictions to know how to enforce a correct usage pattern - presumably the user would need to know something to predict when the buffers would potentially alias.",
+      "parentUuid": "9e3e713c_c848a2a5",
+      "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cda4d33_8f5d561e",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 25
