@@ -36,4 +36,11 @@
 #include "system_table.h"
 #include "types.h"
 
+#include "protocols/qcom_chip_info_protocol.h"
+#include "protocols/qcom_qsee_protocol.h"
+#include "protocols/qcom_ram_partition_protocol.h"
+#include "protocols/qcom_reset_reason_protocol.h"
+#include "protocols/qcom_scm_protocol.h"
+#include "protocols/qcom_verified_boot_protocol.h"
+
 #endif  // __EFI_H__

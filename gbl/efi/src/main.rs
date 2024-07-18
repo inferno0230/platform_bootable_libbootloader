@@ -46,6 +46,8 @@ mod fastboot;
 mod fuchsia_boot;
 mod net;
 
+mod qcom;
+
 #[panic_handler]
 fn handle_panic(p_info: &PanicInfo) -> ! {
     panic(p_info)

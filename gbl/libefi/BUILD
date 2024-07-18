@@ -30,6 +30,15 @@ genrule(
     cmd = "touch $(OUTS)",
 )
 
+qcom_protocols = [
+    "defs/protocols/qcom_chip_info_protocol.h",
+    "defs/protocols/qcom_qsee_protocol.h",
+    "defs/protocols/qcom_ram_partition_protocol.h",
+    "defs/protocols/qcom_reset_reason_protocol.h",
+    "defs/protocols/qcom_scm_protocol.h",
+    "defs/protocols/qcom_verified_boot_protocol.h",
+]
+
 cc_library(
     name = "efi_c_headers",
     srcs = [":bindgen_noop_cc"],
@@ -49,7 +58,7 @@ cc_library(
         "defs/runtime_service.h",
         "defs/system_table.h",
         "defs/types.h",
-    ],
+    ] + qcom_protocols,
     includes = ["defs"],
 )
 

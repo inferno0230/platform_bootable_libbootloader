@@ -22,6 +22,8 @@
 size_t strlen(const char *str);
 void *memchr(const void *ptr, int ch, size_t count);
 char *strrchr(const char *str, int c);
+char *strchr(const char *str, int c);
 size_t strnlen(const char *s, size_t maxlen);
+unsigned long int strtoul(const char *nptr, char **endptr, int base);
 
 #endif

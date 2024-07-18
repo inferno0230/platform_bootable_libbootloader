@@ -23,8 +23,8 @@ use core::mem::size_of;
 use core::slice::{from_raw_parts, from_raw_parts_mut};
 
 use libfdt_c_def::{
-    fdt_add_subnode_namelen, fdt_del_node, fdt_header, fdt_setprop, fdt_setprop_placeholder,
-    fdt_strerror, fdt_subnode_offset_namelen,
+    fdt_add_subnode_namelen, fdt_del_node, fdt_header, fdt_overlay_apply, fdt_setprop,
+    fdt_setprop_placeholder, fdt_strerror, fdt_subnode_offset_namelen,
 };
 
 use zerocopy::{AsBytes, FromBytes, FromZeroes, Ref};
@@ -235,6 +235,18 @@ impl<T: AsMut<[u8]> + AsRef<[u8]>> Fdt<T> {
     /// Parse and get the FDT header.
     fn header_mut(&mut self) -> Result<&mut FdtHeader> {
         FdtHeader::from_bytes_mut(self.0.as_mut())
+    }
+
+    /// Wrapper/equivalent of fdt_overlay_apply.
+    /// It extend current FDT by applying a given DTBO.
+    pub fn overlay_apply(&mut self, overlay: &[u8]) -> Result<()> {
+        fdt_check_header(overlay)?;
+        // SAFETY: API from libfdt_c.
+        map_result(unsafe {
+            fdt_overlay_apply(self.0.as_mut().as_mut_ptr() as *mut _, overlay.as_ptr() as *mut _)
+        })?;
+
+        Ok(())
     }
 
     /// Reduce the total size field in the header to minimum that will fit existing content.

@@ -12,6 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+use crate::alloc::string::ToString;
+use crate::qcom::{
+    is_qcom, qcom_apply_hyp_overlays, qcom_finalize_bootconfig, qcom_get_command_line,
+    qcom_modify_fdt, qcom_setup_tz, qcom_vendor_boot_get_fdt, FdtSource,
+};
+
+use dtbo::DtboTableImage;
+
 use core::ffi::CStr;
 use core::fmt::Write;
 use core::str::from_utf8;
@@ -45,6 +53,7 @@ macro_rules! cstr_literal {
 
 /// Helper function for performing libavb verification.
 fn avb_verify_slot<'a, 'b, 'c>(
+    efi_entry: &EfiEntry,
     gpt_dev: &'b mut EfiMultiBlockDevices,
     kernel: &'b [u8],
     vendor_boot: &'b [u8],
@@ -67,6 +76,10 @@ fn avb_verify_slot<'a, 'b, 'c>(
         HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_RESTART_AND_INVALIDATE,
     )
     .map_err(|e| Into::<GblEfiError>::into(e.without_verify_data()))?;
+
+    if is_qcom(efi_entry) {
+        qcom_setup_tz(efi_entry, &res)?;
+    }
 
     // Append avb generated bootconfig.
     for cmdline_arg in res.cmdline().to_str().unwrap().split(' ') {
@@ -127,20 +140,36 @@ pub fn load_android_simple<'a>(
     let (vendor_boot_header_buffer, load) = load.split_at_mut(PAGE_SIZE);
     gpt_devices.read_gpt_partition_sync("vendor_boot_a", 0, vendor_boot_header_buffer)?;
     let vendor_boot_header = VendorImageHeader::parse(vendor_boot_header_buffer)?;
-    let (vendor_ramdisk_size, vendor_hdr_size, vendor_cmdline) = match vendor_boot_header {
-        VendorImageHeader::V3(ref hdr) => (
-            hdr.vendor_ramdisk_size as usize,
-            usize_roundup(hdr.bytes().len(), hdr.page_size)?,
-            &hdr.cmdline[..],
-        ),
-        VendorImageHeader::V4(ref hdr) => (
-            hdr._base.vendor_ramdisk_size as usize,
-            usize_roundup(hdr.bytes().len(), hdr._base.page_size)?,
-            &hdr._base.cmdline[..],
-        ),
-    };
+    let (vendor_ramdisk_size, vendor_dtb_size, vendor_hdr_size, vendor_cmdline, vendor_page_size) =
+        match vendor_boot_header {
+            VendorImageHeader::V3(ref hdr) => (
+                hdr.vendor_ramdisk_size as usize,
+                hdr.dtb_size as usize,
+                usize_roundup(hdr.bytes().len(), hdr.page_size)?,
+                &hdr.cmdline[..],
+                hdr.page_size,
+            ),
+            VendorImageHeader::V4(ref hdr) => (
+                hdr._base.vendor_ramdisk_size as usize,
+                hdr._base.dtb_size as usize,
+                usize_roundup(hdr.bytes().len(), hdr._base.page_size)?,
+                &hdr._base.cmdline[..],
+                hdr._base.page_size,
+            ),
+        };
     efi_println!(efi_entry, "vendor ramdisk size: {}", vendor_ramdisk_size);
     efi_println!(efi_entry, "vendor cmdline: \"{}\"", from_utf8(vendor_cmdline).unwrap());
+
+    let (dtbo_buffer, load) = match gpt_devices.find_partition("dtbo_a").map(|v| v.size()) {
+        Ok(Ok(sz)) => {
+            let (dtbo_buffer, load) =
+                aligned_subslice(load, FDT_ALIGNMENT)?.split_at_mut(sz.try_into().unwrap());
+            gpt_devices.read_gpt_partition_sync("dtbo_a", 0, dtbo_buffer)?;
+            (Some(dtbo_buffer), load)
+        }
+        _ => (None, load),
+    };
+    let dtbo = dtbo_buffer.map(|bytes| DtboTableImage::from_bytes(bytes)).transpose()?;
 
     // Parse init_boot header
     let init_boot_header_buffer = &mut load[..PAGE_SIZE];
@@ -183,11 +212,12 @@ pub fn load_android_simple<'a>(
         &mut kernel_tail_buffer[..kernel_size],
     )?;
 
+    let vendor_ramdisk_offset = vendor_hdr_size;
     // Load vendor ramdisk
     let mut ramdisk_load_curr = 0;
     gpt_devices.read_gpt_partition_sync(
         "vendor_boot_a",
-        vendor_hdr_size.try_into().unwrap(),
+        vendor_ramdisk_offset.try_into().unwrap(),
         &mut load[ramdisk_load_curr..][..vendor_ramdisk_size],
     )?;
     ramdisk_load_curr = usize_add(ramdisk_load_curr, vendor_ramdisk_size)?;
@@ -209,6 +239,7 @@ pub fn load_android_simple<'a>(
     let mut bootconfig_builder = BootConfigBuilder::new(remains)?;
     // Perform avb verification.
     avb_verify_slot(
+        &efi_entry,
         &mut gpt_devices,
         kernel_tail_buffer,
         vendor_boot_load_buffer,
@@ -227,6 +258,10 @@ pub fn load_android_simple<'a>(
         _ => {
             // Do nothing
         }
+    }
+
+    if is_qcom(efi_entry) {
+        qcom_finalize_bootconfig(efi_entry, &mut bootconfig_builder)?;
     }
 
     // V4 image has vendor bootconfig.
@@ -272,18 +307,62 @@ pub fn load_android_simple<'a>(
     }
     efi_println!(efi_entry, "final bootconfig: \"{}\"", bootconfig_builder);
     ramdisk_load_curr = usize_add(ramdisk_load_curr, bootconfig_builder.config_bytes().len())?;
+    let (ramdisk_load_buffer, load) = load.split_at_mut(ramdisk_load_curr);
+
+    let (fdt_source, load) = match get_efi_fdt(&efi_entry) {
+        // FdtSource::EfiConfigurationTable
+        Some((_, fdt_bytes)) => (FdtSource::EfiConfigurationTable(fdt_bytes), load),
+        // FdtSource::VendorBoot
+        _ if vendor_dtb_size > 0 => {
+            let vendor_dtb_offset = usize_add(
+                vendor_ramdisk_offset,
+                usize_roundup(vendor_ramdisk_size, vendor_page_size)?,
+            )?;
+
+            qcom_vendor_boot_get_fdt(
+                &efi_entry,
+                load,
+                &mut gpt_devices,
+                "vendor_boot_a",
+                vendor_dtb_offset,
+                vendor_dtb_size,
+            )?
+        }
+        _ => return Err(GblEfiError::EfiAppError(EfiAppError::NoFdt)),
+    };
 
     // Prepare FDT.
 
     // For cuttlefish, FDT comes from EFI vendor configuration table installed by u-boot. In real
     // product, it may come from vendor boot image.
-    let (_, fdt_bytes) = get_efi_fdt(&efi_entry).ok_or_else(|| EfiAppError::NoFdt)?;
+    let fdt_bytes = match fdt_source {
+        FdtSource::EfiConfigurationTable(fdt_bytes) => fdt_bytes,
+        FdtSource::VendorBoot(fdt_bytes) => fdt_bytes,
+    };
     let fdt_origin = Fdt::new(fdt_bytes)?;
 
+    let (dtbo_to_apply, load) = match dtbo {
+        Some(dtbo) => {
+            let dtbo = dtbo.get_nth_dtb(12)?;
+            // dtbo fdt must be 8 bytes alignment, so have to copy it from partition buffer
+            // TODO(b/349352647): that may be not requred for libufdt overlay logic
+            let (dtbo_to_apply, load) =
+                aligned_subslice(load, FDT_ALIGNMENT)?.split_at_mut(dtbo.len());
+            dtbo_to_apply.copy_from_slice(dtbo);
+            (Some(dtbo_to_apply), load)
+        }
+        _ => (None, load),
+    };
+
     // Use the remaining load buffer for updating FDT.
-    let (ramdisk_load_buffer, load) = load.split_at_mut(ramdisk_load_curr);
     let load = aligned_subslice(load, FDT_ALIGNMENT)?;
     let mut fdt = Fdt::new_from_init(&mut load[..], fdt_bytes)?;
+
+    if let Some(ref dtbo_to_apply) = dtbo_to_apply {
+        efi_println!(&efi_entry, "Applying dtbo overlay. It may take about 100 sec (b/349352647)");
+        fdt.overlay_apply(dtbo_to_apply)?;
+        efi_println!(&efi_entry, "Dtbo overlay has been applied");
+    }
 
     // Add ramdisk range to FDT
     let ramdisk_addr: u64 = (ramdisk_load_buffer.as_ptr() as usize).try_into().unwrap();
@@ -303,12 +382,18 @@ pub fn load_android_simple<'a>(
 
     // Concatenate kernel commandline and add it to FDT.
     let bootargs_prop = CStr::from_bytes_with_nul(b"bootargs\0").unwrap();
+
+    let qcom_commandline =
+        if is_qcom(efi_entry) { qcom_get_command_line(&efi_entry)? } else { " ".to_string() };
+
     let all_cmdline = [
         cstr_bytes_to_str(fdt_origin.get_property("chosen", bootargs_prop).unwrap_or(&[0]))?,
         " ",
         cstr_bytes_to_str(cmdline)?,
         " ",
         cstr_bytes_to_str(vendor_cmdline)?,
+        " ",
+        &qcom_commandline,
         "\0",
     ];
     let mut all_cmdline_len = 0;
@@ -321,6 +406,11 @@ pub fn load_android_simple<'a>(
     }
     efi_println!(&efi_entry, "final cmdline: \"{}\"", from_utf8(cmdline_payload).unwrap());
 
+    if is_qcom(efi_entry) {
+        qcom_modify_fdt(&efi_entry, &mut fdt)?;
+        qcom_apply_hyp_overlays(&efi_entry, &mut fdt)?;
+    }
+
     // Finalize FDT to actual used size.
     fdt.shrink_to_fit()?;
 
@@ -328,9 +418,28 @@ pub fn load_android_simple<'a>(
     // necessary in case the input buffer is at the end of address space.
     let kernel_tail_buffer_size = kernel_tail_buffer.len();
     let ramdisk_load_buffer_size = ramdisk_load_buffer.len();
+    let vendor_boot_dt_buffer_size = match fdt_source {
+        FdtSource::VendorBoot(fdt_bytes) => fdt_bytes.len(),
+        _ => 0,
+    };
+    let dtbo_buffer_size = dtbo_to_apply.map_or(0, |data| data.len());
     let fdt_len = fdt.header_ref()?.actual_size();
     // Split out the ramdisk.
     let (ramdisk, remains) = images_buffer.split_at_mut(ramdisk_load_buffer_size);
+
+    // Split out vendor_boot device tree buffer.
+    let remains = if vendor_boot_dt_buffer_size != 0 {
+        aligned_subslice(remains, FDT_ALIGNMENT)?.split_at_mut(vendor_boot_dt_buffer_size).1
+    } else {
+        remains
+    };
+    // Split out dtbo device tree buffer.
+    let remains = if dtbo_buffer_size != 0 {
+        aligned_subslice(remains, FDT_ALIGNMENT)?.split_at_mut(dtbo_buffer_size).1
+    } else {
+        remains
+    };
+
     // Split out the fdt.
     let (fdt, kernel) = aligned_subslice(remains, FDT_ALIGNMENT)?.split_at_mut(fdt_len);
     // Move the kernel backward as much as possible.

@@ -30,6 +30,11 @@ pub mod simple_network;
 pub mod simple_text_input;
 pub mod simple_text_output;
 
+pub mod qcom_qsee;
+pub mod qcom_ram_partitions;
+pub mod qcom_scm;
+pub mod qcom_verified_boot;
+
 /// ProtocolInfo provides GUID info and the EFI data structure type for a protocol.
 pub trait ProtocolInfo {
     /// Data structure type of the interface.

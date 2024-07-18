@@ -182,3 +182,95 @@ pub unsafe extern "C" fn strncmp(s1: *const c_char, s2: *const c_char, n: usize)
     let cmp_size = min(min(lhs.to_bytes().len(), rhs.to_bytes().len()), n);
     Ord::cmp(&lhs.to_bytes()[..cmp_size], &rhs.to_bytes()[..cmp_size]) as i32
 }
+
+/// char *strchr(const char *str, int c);
+///
+/// # Safety
+///
+/// * `str` needs to be a valid null-terminated C string.
+/// * Returns the pointer within `str`, or null if not found.
+#[no_mangle]
+pub unsafe extern "C" fn strchr(ptr: *const c_char, ch: c_int) -> *mut c_char {
+    assert!(!ptr.is_null());
+    // SAFETY: `str` is a valid null terminated string.
+    let bytes = unsafe { CStr::from_ptr(ptr).to_bytes_with_nul() };
+    let target = (ch & 0xff) as u8;
+    for c in bytes.iter() {
+        if *c == target {
+            return c as *const _ as *mut _;
+        }
+    }
+    null_mut()
+}
+
+/// unsigned long int strtoul(const char *s, char **endptr, int base);
+///
+/// # Safety
+///
+/// * TODO
+#[no_mangle]
+pub extern "C" fn strtoul(s: *const c_char, endptr: *mut *mut c_char, base: c_int) -> c_ulong {
+    assert!(!s.is_null());
+    assert!(base == 10 || base == 16);
+
+    // SAFETY: Input is a valid null terminated string.
+    let c_str = unsafe { CStr::from_ptr(s) };
+    let bytes = c_str.to_bytes();
+
+    // Skip leading whitespace
+    let mut pos = 0;
+    while pos < bytes.len() && bytes[pos].is_ascii_whitespace() {
+        pos += 1;
+    }
+
+    // Skip leading zeros
+    while pos < bytes.len() && bytes[pos] == b'0' {
+        pos += 1;
+    }
+
+    // Check for '0x' or '0X' prefix if base is 16
+    if base == 16 && pos < bytes.len() && (bytes[pos] == b'x' || bytes[pos] == b'X') {
+        pos += 1;
+    }
+
+    let base = base as u32;
+
+    // Parse the number
+    let mut result: c_ulong = 0;
+    let mut overflow = false;
+
+    while pos < bytes.len() {
+        let digit = bytes[pos];
+        let value = match digit {
+            b'0'..=b'9' => digit - b'0',
+            b'a'..=b'f' => digit - b'a' + 10,
+            b'A'..=b'F' => digit - b'A' + 10,
+            _ => break,
+        };
+
+        if value as u32 >= base {
+            break;
+        }
+
+        if let Some(new_result) =
+            result.checked_mul(base as c_ulong).and_then(|res| res.checked_add(value as c_ulong))
+        {
+            result = new_result;
+        } else {
+            overflow = true;
+            break;
+        }
+
+        pos += 1;
+    }
+
+    if !endptr.is_null() {
+        unsafe { *endptr = s.add(pos) as *mut c_char };
+    }
+
+    if overflow {
+        c_ulong::MAX
+    } else {
+        result
+    }
+}

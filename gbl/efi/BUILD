@@ -21,6 +21,10 @@ package(
     default_visibility = ["//visibility:public"],
 )
 
+qcom_srcs = [
+    "src/qcom.rs",
+]
+
 rust_binary(
     name = "main",
     srcs = [
@@ -34,7 +38,7 @@ rust_binary(
         "src/net.rs",
         "src/riscv64.rs",
         "src/utils.rs",
-    ],
+    ] + qcom_srcs,
     linker_script = select(
         {
             "@gbl//toolchain:gbl_rust_elf_riscv64": "@gbl//efi/arch/riscv64:riscv64_efi.lds",
@@ -54,6 +58,7 @@ rust_binary(
         "@gbl//libboot",
         "@gbl//libbootconfig",
         "@gbl//libbootimg",
+        "@gbl//libdtboimg",
         "@gbl//libefi",
         "@gbl//libfastboot",
         "@gbl//libfdt",

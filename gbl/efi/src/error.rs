@@ -16,6 +16,7 @@ use avb::{IoError, SlotVerifyError};
 use boot::BootError;
 use bootconfig::BootConfigError;
 use bootimg::ImageError;
+use dtbo::DtboError;
 use efi::EfiError;
 use fastboot::TransportError;
 use fdt::FdtError;
@@ -62,6 +63,7 @@ composite_enum! {
         StorageError(StorageError),
         TransportError(TransportError),
         ZbiError(ZbiError),
+        DtboError(DtboError),
     }
 }
 
