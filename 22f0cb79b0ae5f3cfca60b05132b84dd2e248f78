@@ -127,6 +127,30 @@
       },
       "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179be9da_76b339c1",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-18T00:07:42Z",
+      "side": 1,
+      "message": "\u003e Should be disallow 0 len input in this function? Users would still be able to use it to get expected length.\n\nI think allowing 0-length is fine, this is common in UEFI to just query how much buffer is needed. It\u0027s a bit less useful in our case since we provide that info via the separate function, so in this case it just indicates whether the vendor is providing any extra verify partitions or not.\n\nI think it\u0027s not very idiomatic in Rust to dual-purpose functions like this such that `Ok(5)` could either mean \"I\u0027ve given you 5 names\" OR \"I have 5 names but haven\u0027t given you any\". I\u0027d like to avoid it if possible so that return values are unambiguous.\n\n\u003e Are we trusting vendor implementation to return correct partition_count?\n\nYeah we have to trust this, the vendor could always return an invalid `partition_count` and we\u0027re hosed in any case. For the UEFI protocols, we just have to document the expectations of the functions and count on them to follow the spec",
+      "parentUuid": "7753c61f_6db3c809",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 9
+      },
+      "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
