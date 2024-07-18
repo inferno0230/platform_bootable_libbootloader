@@ -72,6 +72,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d827f86_e19c262a",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-07-18T18:01:20Z",
+      "side": 1,
+      "message": "This check is too late. The point at which UB is incurred is when `from_raw_parts_mut` is called.\n\nYou can pass `gbl_buffer.Memory` and `gbl_buffer.SizeBytes` into `impl ImageBuffer { unsafe fn new(*mut u8, usize) -\u003e Result\u003cSelf\u003e }` to avoid this problem.",
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d598719_5be9b1bd",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 28
@@ -89,6 +106,23 @@
         "endLine": 147,
         "endChar": 19
       },
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8b8bce_d3389586",
+        "filename": "gbl/libefi/src/set.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-07-18T18:01:20Z",
+      "side": 1,
+      "message": "Instead of this, you could consider https://docs.rs/arrayvec/latest/arrayvec/struct.ArrayVec.html and then just use `.push()` and `.contains()`.\n\nIt seems likely you\u0027ll need something like arrayvec in a no-alloc space anyways.",
       "revId": "599ed196409d339b2251d937c257287720ca1e10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

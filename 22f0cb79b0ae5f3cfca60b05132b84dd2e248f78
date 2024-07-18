@@ -156,6 +156,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9bacbd9_af2a1341",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-07-18T18:01:20Z",
+      "side": 1,
+      "message": "Yeah, given the complexity of your situation, I\u0027m currently in the camp of \"just make it unsafe and document that you can only call it once per image type\".\n\nThat said, given the restrictions that the EFI call will always return a unique non-overlapping buffer per-imagetype or error, keeping an array to check what\u0027s being handed out will work.\n\nI pointed it out on the line, but the main thing I want to emphasize here is that the UB occurs when you *create* a slice or reference that potentially aliases, not when it\u0027s accessed. You need to delay reference construction/slice construction until all applicable checks have been performed.",
+      "parentUuid": "13e4e281_8a15a5cf",
+      "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cda4d33_8f5d561e",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 25
