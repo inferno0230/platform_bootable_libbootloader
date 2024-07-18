@@ -25,7 +25,7 @@ rust_library(
     crate_name = "fastboot",
     edition = "2021",
     rustc_flags = ANDROID_RUST_LINTS,
-    deps = ["@gbl//libasync"],
+    deps = [ "@gbl//libasync" ],
 )
 
 rust_test(
