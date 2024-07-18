@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c3308d_ef30827a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T18:08:20Z",
+      "side": 1,
+      "message": "Done. Use the same buffer.",
+      "parentUuid": "3d2f63c2_72b08a82",
+      "range": {
+        "startLine": 673,
+        "startChar": 39,
+        "endLine": 673,
+        "endChar": 60
+      },
+      "revId": "25d7fe209151163b6025ff06433c1240e1a1d52c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4121a256_9a6328ba",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-18T17:52:34Z",
       "side": 1,
       "message": "Why do we need to wrap this in an additional `async` block?",
+      "range": {
+        "startLine": 702,
+        "startChar": 20,
+        "endLine": 702,
+        "endChar": 25
+      },
+      "revId": "25d7fe209151163b6025ff06433c1240e1a1d52c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6bf5522_9e5c1b7c",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T18:08:20Z",
+      "side": 1,
+      "message": "Done. Because the code block returns different kinds of error. using a aysnc block allows me to use `?` to propagate and avoid `match` statment. But in this simple case, match is clearer. Updated to use match.",
+      "parentUuid": "4121a256_9a6328ba",
       "range": {
         "startLine": 702,
         "startChar": 20,
