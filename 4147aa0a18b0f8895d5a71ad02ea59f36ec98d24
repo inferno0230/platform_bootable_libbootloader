@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a19f97_44523114",
+        "filename": "gbl/libasync/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T01:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6e741c6_440f9c37",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 58
+      },
+      "revId": "4147aa0a18b0f8895d5a71ad02ea59f36ec98d24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb3712ee_fd1d2be9",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-18T00:18:16Z",
       "side": 1,
       "message": "Do we need to `impl Drop` for `Timeout` so we can call `CloseEvent()`?",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "4147aa0a18b0f8895d5a71ad02ea59f36ec98d24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c986c012_b2d54156",
+        "filename": "gbl/libefi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T01:08:29Z",
+      "side": 1,
+      "message": "Done. `struct Event` has a Drop which will call CloseEvent.",
+      "parentUuid": "cb3712ee_fd1d2be9",
       "range": {
         "startLine": 35,
         "startChar": 9,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a178fdf_1dcd4290",
+        "filename": "gbl/libefi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T01:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2021278f_1922172b",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 31
+      },
+      "revId": "4147aa0a18b0f8895d5a71ad02ea59f36ec98d24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45e41480_4fef5a42",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-07-18T00:18:16Z",
       "side": 1,
       "message": "I\u0027m having a hard time following the logic here, a quick comment might help.\n\n`timeout_res` is what, an `Option\u003cEfiResult\u003c()\u003e\u003e`? So what is this line doing, just propagating out the error if `EfiResult` has one, and ignoring the outer `Option` either way since `res` will tell us whether the actual operation completed or not?",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "4147aa0a18b0f8895d5a71ad02ea59f36ec98d24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4fd2b24_face4db7",
+        "filename": "gbl/libefi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-18T01:08:29Z",
+      "side": 1,
+      "message": "The intention is if we encounter errors when dealing with EFI timer event, prioritize propagating the error. In other cases we proceed to return an Option of result of the future. I rewrite this to use a match case to be more explicit.",
+      "parentUuid": "45e41480_4fef5a42",
       "range": {
         "startLine": 74,
         "startChar": 4,
