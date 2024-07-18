@@ -84,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e3e713c_c848a2a5",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-18T00:17:17Z",
+      "side": 1,
+      "message": "Other side can do allocations, or use static memory.\nThis is a good catch.\n\nWe need RW buffer, so #2 wouldn\u0027t work.\n\nAfter discussing with David we are considering:\n1. make function unsafe and document this bit, making it users responsibility\n2. keep track of returned buffers and disallow returning same buffer",
+      "parentUuid": "cdcdb949_4a5ea503",
+      "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cda4d33_8f5d561e",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 25
@@ -143,6 +161,30 @@
       "side": 1,
       "message": "\u003e Should be disallow 0 len input in this function? Users would still be able to use it to get expected length.\n\nI think allowing 0-length is fine, this is common in UEFI to just query how much buffer is needed. It\u0027s a bit less useful in our case since we provide that info via the separate function, so in this case it just indicates whether the vendor is providing any extra verify partitions or not.\n\nI think it\u0027s not very idiomatic in Rust to dual-purpose functions like this such that `Ok(5)` could either mean \"I\u0027ve given you 5 names\" OR \"I have 5 names but haven\u0027t given you any\". I\u0027d like to avoid it if possible so that return values are unambiguous.\n\n\u003e Are we trusting vendor implementation to return correct partition_count?\n\nYeah we have to trust this, the vendor could always return an invalid `partition_count` and we\u0027re hosed in any case. For the UEFI protocols, we just have to document the expectations of the functions and count on them to follow the spec",
       "parentUuid": "7753c61f_6db3c809",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 9
+      },
+      "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96423388_61488f0b",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-18T00:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "179be9da_76b339c1",
       "range": {
         "startLine": 180,
         "startChar": 0,
