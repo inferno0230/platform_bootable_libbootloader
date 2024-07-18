@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac1cb30f_d3bb0bf0",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-18T07:05:28Z",
+      "side": 1,
+      "message": "As per our discussion in chat there are 2 options:\n1. use `unsafe` - the easiest for us but moves responsibility on user\n2. try implement tracking for returned buffer.s\n\nI\u0027ve spend some time and implemented `Set` for our `no_std` environment, and added tracking for allocated buffer.\n\nPlease take a look at `get_buffer_safe()` function and let me know if you think it is not an overkill and safe enough now.\n\n@dpursell@google.com, @mmaurer@google.com\n\nIf this works, I\u0027ll clean up the code and add some tests for `Set`.",
+      "parentUuid": "00f48d70_a786b769",
+      "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cda4d33_8f5d561e",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 25
