@@ -15,11 +15,17 @@
 import("//build/rust/rustc_library.gni")
 import("//build/rust/rustc_staticlib.gni")
 
+source_set("shared") {
+  sources = ["../../shared/get_active_gbl_slot.c" ]
+  include_dirs = [ "../../shared/include" ]
+}
+
 rustc_library("libabr") {
   edition = "2021"
   name = "abr"
   source_root = "../../src/lib.rs"
   sources = [ "../../src/lib.rs" ]
+  deps = [":shared" ]
 }
 
 config("panic_as_abort") {

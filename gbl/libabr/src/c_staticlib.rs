@@ -191,7 +191,7 @@ impl Ops for AbrOpsSafe<'_> {
         } else if let Some(f) = self.ops.write_abr_metadata_custom.as_ref() {
             let mut abr_data = [0u8; ABR_DATA_SIZE];
             abr_data.clone_from_slice(data.get(..ABR_DATA_SIZE).ok_or(Some("Invalid data"))?);
-            let abr_data = AbrData::deserialize(&mut abr_data).unwrap();
+            let (abr_data, _) = AbrData::deserialize(&mut abr_data).unwrap();
             // SAFETY:
             // * By safety requirement of `AbrOpsSafe::new()`, `self.ops.context` is either unused,
             //   or a valid pointer to a correct type of object used by

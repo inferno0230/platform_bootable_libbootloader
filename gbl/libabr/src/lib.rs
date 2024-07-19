@@ -18,6 +18,13 @@
 
 use core::{cmp::min, ffi::c_uint, fmt::Write, mem::size_of};
 
+// External C API defined by the firmware shared C library `libabr/shared`.
+mod shared {
+    extern "C" {
+        pub fn get_active_gbl_slot(abr_data: crate::AbrData) -> core::ffi::c_uint;
+    }
+}
+
 const ABR_MAGIC: &[u8; 4] = b"\0AB0";
 const ABR_MAJOR_VERSION: u8 = 2;
 const ABR_MINOR_VERSION: u8 = 2;
@@ -166,9 +173,12 @@ pub type AbrResult<T> = Result<T, Error>;
 #[repr(C, packed)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Default)]
 pub struct AbrSlotData {
-    /// Slot priority. Unbootable slots should always have priority 0.
+    /// Slot priority. Valid values range from 0 to `ABR_MAX_PRIORITY`, both inclusive with 1 being
+    /// the lowest and `ABR_MAX_PRIORITY` being the highest. Unbootable slots should always have
+    /// priority 0.
     pub priority: u8,
-    /// Boot attempts remaining.
+    /// Number of times left attempting to boot this slot ranging from 0 to
+    /// `ABR_MAX_TRIES_REMAINING`.
     pub tries_remaining: u8,
     /// Whether this slot is known successful.
     pub successful_boot: u8,
@@ -202,14 +212,6 @@ impl AbrSlotData {
     fn set_slot_unbootable(&mut self) {
         self.tries_remaining = 0;
         self.successful_boot = 0;
-    }
-
-    /// Gets normalized priority.
-    fn get_normalized_priority(&self) -> u8 {
-        match self.is_slot_bootable() {
-            true => self.priority,
-            _ => 0,
-        }
     }
 
     /// Ensures all unbootable or invalid states are marked as the canonical `unbootable` state.
@@ -279,8 +281,10 @@ impl AbrData {
         &mut self.slot_data[Self::slot_num_index(slot_index)]
     }
 
-    /// Reads, parses and checks metadata from persistent storage.
-    pub fn deserialize(abr_ops: &mut dyn Ops) -> AbrResult<Self> {
+    /// Read and parses the metadata from persistent storage.
+    ///
+    /// Returns an instance of metadata and the CRC32 value.
+    pub fn deserialize(abr_ops: &mut dyn Ops) -> AbrResult<(Self, u32)> {
         let mut bytes = [0u8; ABR_DATA_SIZE];
         abr_ops.read_abr_metadata(&mut bytes[..])?;
         // Usually, the parsing below should be done using the zerocopy crate. However, the Fuchsia
@@ -301,12 +305,17 @@ impl AbrData {
             reserved2: bytes[17..28].try_into().unwrap(),
             crc32: u32::from_be_bytes(bytes[28..ABR_DATA_SIZE].try_into().unwrap()),
         };
+        Ok((res, crc32(&bytes[..28])))
+    }
 
+    /// Reads, parses and checks metadata from persistent storage.
+    fn deserialize_checked(abr_ops: &mut dyn Ops) -> AbrResult<Self> {
+        let (res, crc32) = Self::deserialize(abr_ops)?;
         if res.magic != *ABR_MAGIC {
             avb_print!(abr_ops, "Magic is incorrect.\n");
             return Err(Error::BadMagic);
         }
-        if res.crc32 != crc32(&bytes[..28]) {
+        if res.crc32 != crc32 {
             avb_print!(abr_ops, "CRC32 does not match.\n");
             return Err(Error::BadChecksum);
         }
@@ -339,16 +348,21 @@ impl AbrData {
         Self { magic: [0u8; 4], ..Default::default() }
     }
 
+    /// Gets the active GBL slot based on current metadata.
+    ///
+    /// Oneshot-recovery is always considered when determining active GBL slot.
+    pub fn get_active_gbl_slot(&self) -> SlotIndex {
+        // SAFETY:
+        // * The parameter is passed by value. No dereferencing of any pointer.
+        // * The API has no other safety requirements.
+        unsafe { shared::get_active_gbl_slot(*self) }.try_into().unwrap()
+    }
+
     /// Gets the active slot
     fn get_active_slot(&self) -> SlotIndex {
-        let priority_a = self.slot_data(SlotIndex::A).get_normalized_priority();
-        let priority_b = self.slot_data(SlotIndex::B).get_normalized_priority();
-        if priority_b > priority_a {
-            return SlotIndex::B;
-        } else if priority_a > 0 {
-            return SlotIndex::A;
-        }
-        return SlotIndex::R;
+        let mut data = *self;
+        data.set_one_shot_recovery(false);
+        data.get_active_gbl_slot()
     }
 
     /// Is the given slot active.
@@ -414,7 +428,7 @@ impl Default for AbrData {
 /// On success returns Ok((abr_data, abr_data_orig)). On failure an Error is returned.
 fn load_metadata(abr_ops: &mut dyn Ops) -> AbrResult<(AbrData, AbrData)> {
     let mut abr_data_orig = AbrData::null();
-    let mut abr_data = match AbrData::deserialize(abr_ops) {
+    let mut abr_data = match AbrData::deserialize_checked(abr_ops) {
         Ok(v) => {
             abr_data_orig = v;
             v
@@ -453,6 +467,13 @@ fn save_metadata_if_changed(
         true => Ok(()),
         _ => save_metadata(abr_ops, abr_data),
     }
+}
+
+/// Gets the active GBL slot to boot according to A/B/R.
+///
+/// GBL assumes writable storage. Thus active GBL slot always factors in oneshot-recovery.
+pub fn get_active_gbl_slot(abr_ops: &mut dyn Ops) -> AbrResult<SlotIndex> {
+    Ok(AbrData::deserialize(abr_ops)?.0.get_active_gbl_slot())
 }
 
 /// Equivalent to C API `AbrGetBootSlot()`.
@@ -700,7 +721,101 @@ fn crc32(data: &[u8]) -> u32 {
 
 #[cfg(test)]
 mod test {
-    // Testing is currently done against the C interface tests in upstream Fuchsia:
+    use super::*;
+    use zerocopy::{AsBytes, Ref};
+
+    // Mutch of the testing is currently done against the C interface tests in upstream Fuchsia:
     // https://fuchsia.googlesource.com/fuchsia/+/96f7268b497f998ffcbeef73425b031bd7f4db65/src/firmware/lib/abr/test/libabr_test.cc
     // These tests will be ported to here as rust tests in the future.
+
+    // The firmware shared C library has its own AbrData/AbrSlotData definition in the
+    // shared/include/abr_metadata.h header. Currently we can't use bindgen to generate rust
+    // definitions because Fuchsia build system doesn't support running bindgen at compile time.
+    // Thus we have to keep two copies. The following tests are for verifying that the rust and C
+    // definitions are the same.
+
+    // If the following conversion rules compile, we are guaranteed that
+    // `crate::{AbrData, AbrSlotData}` and the C counterparts have identical set of fields.
+    impl From<shared_defs::AbrSlotData> for AbrSlotData {
+        fn from(val: shared_defs::AbrSlotData) -> Self {
+            Self {
+                priority: val.priority,
+                tries_remaining: val.tries_remaining,
+                successful_boot: val.successful_boot,
+                reserved: val.reserved,
+            }
+        }
+    }
+
+    impl From<AbrSlotData> for shared_defs::AbrSlotData {
+        fn from(val: AbrSlotData) -> Self {
+            Self {
+                priority: val.priority,
+                tries_remaining: val.tries_remaining,
+                successful_boot: val.successful_boot,
+                reserved: val.reserved,
+            }
+        }
+    }
+
+    impl From<shared_defs::AbrData> for AbrData {
+        fn from(val: shared_defs::AbrData) -> Self {
+            Self {
+                magic: val.magic,
+                version_major: val.version_major,
+                version_minor: val.version_minor,
+                reserved: val.reserved,
+                slot_data: [val.slot_data[0].into(), val.slot_data[1].into()],
+                one_shot_flags: val.one_shot_flags,
+                reserved2: val.reserved2,
+                crc32: u32::from_be_bytes(val.crc32_be_bytes),
+            }
+        }
+    }
+
+    impl From<AbrData> for shared_defs::AbrData {
+        fn from(val: AbrData) -> Self {
+            Self {
+                magic: val.magic,
+                version_major: val.version_major,
+                version_minor: val.version_minor,
+                reserved: val.reserved,
+                slot_data: [val.slot_data[0].into(), val.slot_data[1].into()],
+                one_shot_flags: val.one_shot_flags,
+                reserved2: val.reserved2,
+                crc32_be_bytes: val.crc32.to_be_bytes(),
+            }
+        }
+    }
+
+    #[test]
+    fn c_and_rust_defs_has_same_layout() {
+        // Pre-generated abr metadata bytes with valid crc.
+        let abr_bytes = [
+            0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+            24, 25, 26, 27, 215, 8, 8, 93,
+        ];
+        let data_c_def = Ref::<_, shared_defs::AbrData>::new(&abr_bytes[..]).unwrap().into_ref();
+        let mut data_rust_def: AbrData = (*data_c_def).into();
+        // Validates that serializations are the same
+        assert_eq!(data_c_def.as_bytes(), data_rust_def.serialize());
+    }
+
+    #[test]
+    fn shared_defs_constant() {
+        assert_eq!(shared_defs::ABR_SLOT_A, SlotIndex::A.into());
+        assert_eq!(shared_defs::ABR_SLOT_B, SlotIndex::B.into());
+        assert_eq!(shared_defs::ABR_SLOT_R, SlotIndex::R.into());
+        assert_eq!(shared_defs::ABR_ONESHOT_RECOVERY_FLAG, ONE_SHOT_RECOVERY);
+        assert_eq!(shared_defs::ABR_MAGIC[..ABR_MAGIC.len()], *ABR_MAGIC);
+    }
+
+    #[test]
+    fn test_get_active_gbl_slot() {
+        let mut abr_data: AbrData = Default::default();
+        abr_data.set_one_shot_recovery(false);
+        assert_eq!(get_active_gbl_slot(&mut abr_data.serialize()).unwrap(), SlotIndex::A);
+        abr_data.set_one_shot_recovery(true);
+        assert_eq!(get_active_gbl_slot(&mut abr_data.serialize()).unwrap(), SlotIndex::R);
+    }
 }
