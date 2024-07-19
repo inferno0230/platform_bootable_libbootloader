@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9618875_5dc5690c",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 29
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-19T15:00:35Z",
+      "side": 1,
+      "message": "IIUC the point of moving this call is that `from_raw_parts_mut()` must come *after* we check `RETURNED_BUFFERS` - it\u0027s UB just to create a second alias to this memory even if we never use it, so we can\u0027t create the slice until we are sure it\u0027s unique.",
+      "range": {
+        "startLine": 106,
+        "startChar": 25,
+        "endLine": 106,
+        "endChar": 43
+      },
+      "revId": "52a19fd2c2d4644f8e1c9fd27f04b42eff141bfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dccad577_c0b2a1b0",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 29
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-19T15:00:35Z",
+      "side": 1,
+      "message": "nit: I think the iterator `position()` function will find the index a little more simply.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 67
+      },
+      "revId": "52a19fd2c2d4644f8e1c9fd27f04b42eff141bfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e982d4bb_747d9429",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 29
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-19T15:00:35Z",
+      "side": 1,
+      "message": "nit: `swap_remove()` avoids copying the rest of the buffer and should be fine for us since we don\u0027t care about ordering.",
+      "range": {
+        "startLine": 139,
+        "startChar": 29,
+        "endLine": 139,
+        "endChar": 35
+      },
+      "revId": "52a19fd2c2d4644f8e1c9fd27f04b42eff141bfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
