@@ -77,60 +77,17 @@ use protocol::{Protocol, ProtocolInfo};
 /// The Android EFI protocol implementation of an A/B slot manager.
 pub mod ab_slots;
 
-mod error {
-    use super::defs::EFI_STATUS_SUCCESS;
-    use super::EfiStatus;
-
-    /// Wrapper for [EfiStatus] to split the `EFI_SUCCESS` and error cases.
-    #[derive(Debug, Copy, Clone, PartialEq)]
-    pub enum ErrorTypes {
-        /// Unknown state, e.g. trying to create [ErrorTypes] from `EFI_SUCCESS`.
-        Unknown,
-        /// An [EfiStatus] error code.
-        EfiStatusError(EfiStatus),
-    }
-
-    /// Wraps [ErrorTypes] to provide some additional functionality.
-    #[derive(Debug, PartialEq)]
-    pub struct EfiError(ErrorTypes);
-
-    impl EfiError {
-        /// Returns the underlying [ErrorTypes] enum.
-        pub fn err(&self) -> ErrorTypes {
-            self.0
-        }
-
-        /// Checks if the error is a particular EFI error.
-        pub fn is_efi_err(&self, code: EfiStatus) -> bool {
-            *self == code.into()
-        }
-    }
-
-    impl From<EfiStatus> for EfiError {
-        fn from(efi_status: EfiStatus) -> EfiError {
-            EfiError(match efi_status {
-                EFI_STATUS_SUCCESS => ErrorTypes::Unknown,
-                _ => ErrorTypes::EfiStatusError(
-                    // Remove the highest bit in the error code so that it's eaiser to interpret
-                    // when printing.
-                    efi_status & !(1 << (core::mem::size_of::<EfiStatus>() * 8 - 1)),
-                ),
-            })
-        }
-    }
-}
-
-pub use error::*;
+mod error;
+pub use error::{efi_status_to_result, EfiError};
 
 /// Result type for this library.
 pub type EfiResult<T> = core::result::Result<T, EfiError>;
 
 /// Helper method to convert an EFI status code to EfiResult.
+// TODO: delete this and call [EfiError::make_result] or [EfiError::make_result_with_buffer_size]
+// directly, depending on whether the call site supports buffer-too-small or not.
 fn map_efi_err(code: EfiStatus) -> EfiResult<()> {
-    match code {
-        EFI_STATUS_SUCCESS => Ok(()),
-        _ => Err(code.into()),
-    }
+    EfiError::make_result(code)
 }
 
 /// `EfiEntry` stores the EFI system table pointer and image handle passed from the entry point.
@@ -197,7 +154,7 @@ pub fn aligned_subslice(buffer: &mut [u8], alignment: usize) -> Option<&mut [u8]
 /// will be under onwership of the subsequent OS or OS loader code.
 pub fn exit_boot_services(entry: EfiEntry, mmap_buffer: &mut [u8]) -> EfiResult<EfiMemoryMap> {
     let aligned = aligned_subslice(mmap_buffer, core::mem::align_of::<EfiMemoryDescriptor>())
-        .ok_or_else::<EfiError, _>(|| EFI_STATUS_BUFFER_TOO_SMALL.into())?;
+        .ok_or(EfiError::BadBufferSize)?;
 
     let res = entry.system_table().boot_services().get_memory_map(aligned)?;
     entry.system_table().boot_services().exit_boot_services(&res)?;
@@ -365,7 +322,7 @@ impl<'a> BootServices<'a> {
             .locate_handle_buffer_by_protocol::<T>()?
             .handles()
             .first()
-            .ok_or::<EfiError>(EFI_STATUS_NOT_FOUND.into())?;
+            .ok_or(EfiError::NotFound)?;
         self.open_protocol::<T>(handle)
     }
 
@@ -466,7 +423,7 @@ impl<'a> BootServices<'a> {
     pub fn check_event(&self, event: &Event) -> EfiResult<bool> {
         // SAFETY: EFI_BOOT_SERVICES method call.
         match unsafe { efi_call!(self.boot_services.check_event, event.efi_event) } {
-            Err(e) if e != EFI_STATUS_NOT_READY.into() => Err(e),
+            Err(e) if e != EfiError::NotReady => Err(e),
             Ok(()) => Ok(true),
             _ => Ok(false),
         }
