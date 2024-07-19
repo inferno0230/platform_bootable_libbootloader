@@ -45,10 +45,7 @@ impl<'a> ABManager<'a> {
 impl gbl::slots::private::SlotGet for ABManager<'_> {
     fn get_slot_by_number(&self, number: usize) -> Result<Slot, Error> {
         let idx = u8::try_from(number).or(Err(Error::BadSlotIndex(number)))?;
-        let info = self.protocol.get_slot_info(idx).map_err(|e| match e.err() {
-            ErrorTypes::Unknown => Error::Other,
-            _ => Error::BadSlotIndex(number),
-        })?;
+        let info = self.protocol.get_slot_info(idx).or(Err(Error::Other))?;
         info.try_into()
     }
 }

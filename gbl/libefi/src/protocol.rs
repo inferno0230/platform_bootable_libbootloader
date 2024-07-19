@@ -71,7 +71,7 @@ impl<'a, T: ProtocolInfo> Protocol<'a, T> {
     /// Returns the EFI data structure for the protocol interface.
     pub fn interface(&self) -> EfiResult<&T::InterfaceType> {
         // SAFETY: EFI protocol interface data structure.
-        unsafe { self.interface.as_ref() }.ok_or_else(|| EFI_STATUS_INVALID_PARAMETER.into())
+        unsafe { self.interface.as_ref() }.ok_or(EfiError::InvalidParameter)
     }
 
     /// Returns the reference to EFI entry.
@@ -125,8 +125,10 @@ macro_rules! efi_call {
     ( $method:expr, $($x:expr),*$(,)? ) => {
         {
             let res: EfiResult<()> = match $method {
-                None => Err(EFI_STATUS_NOT_FOUND.into()),
-                Some(f) => map_efi_err(f($($x,)*))
+                None => Err(EfiError::NotFound),
+                // TODO: modify efi_call or add another variation that can fold buffer-too-small
+                // sizes into the Result.
+                Some(f) => EfiError::make_result(f($($x,)*))
             };
             res
         }
