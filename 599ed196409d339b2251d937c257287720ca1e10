@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a711aa36_0ca7d3d4",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-19T06:49:20Z",
+      "side": 1,
+      "message": "Shouldn\u0027t matter. Main reason for the wrapper is to have Drop to remove pointer to buffer from tracked list. (to deal with UB)",
+      "parentUuid": "ddf7be67_6a9012cf",
+      "range": {
+        "startLine": 80,
+        "startChar": 13,
+        "endLine": 80,
+        "endChar": 15
+      },
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96f57e0d_8b392424",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 28
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-18T17:30:41Z",
       "side": 1,
       "message": "If we\u0027re only checking the start address, make sure when documenting the EFI protocol to indicate that the implementation must not return any overlapping buffers. We probably want to mention this in the SAFETY comment next to the `efi_call!` as well, since it\u0027s critical for preventing aliasing.",
+      "range": {
+        "startLine": 87,
+        "startChar": 28,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5323990_751e7a12",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-19T06:49:20Z",
+      "side": 1,
+      "message": "Doc already requires it.",
+      "parentUuid": "96f57e0d_8b392424",
       "range": {
         "startLine": 87,
         "startChar": 28,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "550ce907_07e97ccc",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-19T06:49:20Z",
+      "side": 1,
+      "message": "We\u0027ll panic, since it is not clear what to do on error besides logging.\nAnd we don\u0027t expect too many buffers, so if we get more that 100, something is wrong.",
+      "parentUuid": "93e3d6f1_ddfa0863",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 38
+      },
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d827f86_e19c262a",
@@ -83,6 +155,24 @@
       "writtenOn": "2024-07-18T18:01:20Z",
       "side": 1,
       "message": "This check is too late. The point at which UB is incurred is when `from_raw_parts_mut` is called.\n\nYou can pass `gbl_buffer.Memory` and `gbl_buffer.SizeBytes` into `impl ImageBuffer { unsafe fn new(*mut u8, usize) -\u003e Result\u003cSelf\u003e }` to avoid this problem.",
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2736eadf_3ac38f62",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-19T06:49:20Z",
+      "side": 1,
+      "message": "Moved check to `ImageBuffer::new()`",
+      "parentUuid": "3d827f86_e19c262a",
       "revId": "599ed196409d339b2251d937c257287720ca1e10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e9891c_64862a93",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-19T06:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d598719_5be9b1bd",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 147,
+        "endChar": 19
+      },
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad8b8bce_d3389586",
@@ -123,6 +237,24 @@
       "writtenOn": "2024-07-18T18:01:20Z",
       "side": 1,
       "message": "Instead of this, you could consider https://docs.rs/arrayvec/latest/arrayvec/struct.ArrayVec.html and then just use `.push()` and `.contains()`.\n\nIt seems likely you\u0027ll need something like arrayvec in a no-alloc space anyways.",
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "929ec3ac_355e3256",
+        "filename": "gbl/libefi/src/set.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-19T06:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad8b8bce_d3389586",
       "revId": "599ed196409d339b2251d937c257287720ca1e10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -150,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4bde9cc_f7181822",
+        "filename": "gbl/libefi/src/set.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-19T06:49:20Z",
+      "side": 1,
+      "message": "`Set` was obsolete, replaced with `ArrayVec`",
+      "parentUuid": "e7208ef4_3d49bff7",
+      "range": {
+        "startLine": 15,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72c68ac9_1c64f8ce",
@@ -163,6 +319,30 @@
       "writtenOn": "2024-07-18T17:30:41Z",
       "side": 1,
       "message": "optional: given the likely small number of buffers we\u0027ll be dealing with (I imagine \u003c10, commonly just the 1 kernel buffer), it may be better to just keep the list unsorted. The code will be much simpler, and I can\u0027t imagine there will be any noticeable performance changes.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "599ed196409d339b2251d937c257287720ca1e10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bae3a81_ebac8265",
+        "filename": "gbl/libefi/src/set.rs",
+        "patchSetId": 28
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-19T06:49:20Z",
+      "side": 1,
+      "message": "Used unsorted `ArrayVec` logic.",
+      "parentUuid": "72c68ac9_1c64f8ce",
       "range": {
         "startLine": 20,
         "startChar": 0,
