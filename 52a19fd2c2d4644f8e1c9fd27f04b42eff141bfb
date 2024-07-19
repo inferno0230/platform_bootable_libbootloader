@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "967fe86f_a965179b",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 29
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-07-19T16:20:24Z",
+      "side": 1,
+      "message": "David is right - this check needs to be moved past the check in `RETURNED_BUFFERS`.",
+      "parentUuid": "b9618875_5dc5690c",
+      "range": {
+        "startLine": 106,
+        "startChar": 25,
+        "endLine": 106,
+        "endChar": 43
+      },
+      "revId": "52a19fd2c2d4644f8e1c9fd27f04b42eff141bfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dccad577_c0b2a1b0",
         "filename": "gbl/libefi/src/protocol/image_loading.rs",
         "patchSetId": 29
