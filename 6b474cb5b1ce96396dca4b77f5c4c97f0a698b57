@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba386f54_bf90a337",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-19T23:08:23Z",
+      "side": 1,
+      "message": "Done. Changed to `receive_next_from_efi` to indicate it\u0027s reading directly from the EFI protocol.",
+      "parentUuid": "b8b4e4a2_47caf980",
+      "range": {
+        "startLine": 101,
+        "startChar": 13,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "6b474cb5b1ce96396dca4b77f5c4c97f0a698b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c9d1f7b_42d7785c",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4333129_afd0f7a4",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-19T23:08:23Z",
+      "side": 1,
+      "message": "Done. Changed name to cache_next_packet and updates comment.",
+      "parentUuid": "3c9d1f7b_42d7785c",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 42
+      },
+      "revId": "6b474cb5b1ce96396dca4b77f5c4c97f0a698b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3811c8ec_d13bd8a9",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-07-19T22:42:31Z",
       "side": 1,
       "message": "nit: it may be more efficient to poll the socket first, and then only try to grab the GBL instance if someone is actually trying to send a fastboot command.\n\nThough it\u0027s not super relevant here, in general mutexes should be grabbed for the minimum window possible.",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 22
+      },
+      "revId": "6b474cb5b1ce96396dca4b77f5c4c97f0a698b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa394e7_48765d00",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-19T23:08:23Z",
+      "side": 1,
+      "message": "Done. Moved after poll. It might be better to keep it before accepting connection. Because it can be awkward to accept a TCP connection but turns out the fastboot is occupied by the usb routine and the remote has to wait while connected.",
+      "parentUuid": "3811c8ec_d13bd8a9",
       "range": {
         "startLine": 229,
         "startChar": 0,
