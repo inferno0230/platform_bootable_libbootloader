@@ -140,6 +140,30 @@
       },
       "revId": "6b474cb5b1ce96396dca4b77f5c4c97f0a698b57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c588beb_f098c484",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-19T23:12:11Z",
+      "side": 1,
+      "message": "True, if it turns out in practice this is work we can change it back. But I think at least accepting the connection tells the host that there is something on the other end waiting to communicate and it\u0027s up to fastboot to decide how long to wait for it, so that the TCP stack itself doesn\u0027t just timeout the connection waiting for the device to accept.",
+      "parentUuid": "0aa394e7_48765d00",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 22
+      },
+      "revId": "6b474cb5b1ce96396dca4b77f5c4c97f0a698b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
