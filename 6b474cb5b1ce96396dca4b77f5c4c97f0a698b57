@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b4e4a2_47caf980",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-19T22:42:31Z",
+      "side": 1,
+      "message": "It\u0027s a bit confusing that we define this function both in the class and in the `UsbTransport` implementation (plus a third `receive_packet` in the EFI protocol) - could we change the name here to help differentiate them at the call sites?",
+      "range": {
+        "startLine": 101,
+        "startChar": 13,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "6b474cb5b1ce96396dca4b77f5c4c97f0a698b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9d1f7b_42d7785c",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-19T22:42:31Z",
+      "side": 1,
+      "message": "This could use a little more detail, it looks like it\u0027s not just waiting for the next packet, but doing some buffering and then processing packets?",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 42
+      },
+      "revId": "6b474cb5b1ce96396dca4b77f5c4c97f0a698b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3811c8ec_d13bd8a9",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-19T22:42:31Z",
+      "side": 1,
+      "message": "nit: it may be more efficient to poll the socket first, and then only try to grab the GBL instance if someone is actually trying to send a fastboot command.\n\nThough it\u0027s not super relevant here, in general mutexes should be grabbed for the minimum window possible.",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 22
+      },
+      "revId": "6b474cb5b1ce96396dca4b77f5c4c97f0a698b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
