@@ -164,6 +164,30 @@
       },
       "revId": "6b474cb5b1ce96396dca4b77f5c4c97f0a698b57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a30f41_f544d835",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-22T05:08:16Z",
+      "side": 1,
+      "message": "Looks like poll() always process incoming connection anyway. Moved to the run_tcp_session() line.",
+      "parentUuid": "7c588beb_f098c484",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 22
+      },
+      "revId": "6b474cb5b1ce96396dca4b77f5c4c97f0a698b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
