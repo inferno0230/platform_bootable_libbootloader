@@ -16,6 +16,29 @@
       "message": "Just proof-of-concept testing, feel free to take whatever\u0027s useful or just ignore it all",
       "revId": "da3d115d0c085f30049dc4a84fbf29465653471c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a8a88b_2e902aa4",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-22T22:30:22Z",
+      "side": 1,
+      "message": "I also wanted to get more practice with Rust macros so came up with this seemingly-functional way to tag a buffer parameter with @buffer_size that works without needing proc-macros: https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003dd5c51a06987b6c753f519767182e1a1d\n\nCould have some broken corner cases though, it hasn\u0027t had a whole lot of testing.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 41
+      },
+      "revId": "da3d115d0c085f30049dc4a84fbf29465653471c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
