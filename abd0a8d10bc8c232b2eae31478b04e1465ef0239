@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20409f9d_ea54357d",
+        "filename": "gbl/libabr/src/c_staticlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-22T19:12:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6eb169a_04803a42",
+      "range": {
+        "startLine": 156,
+        "startChar": 15,
+        "endLine": 156,
+        "endChar": 21
+      },
+      "revId": "abd0a8d10bc8c232b2eae31478b04e1465ef0239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d18e4bf_c37ea17a",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-22T14:58:41Z",
       "side": 1,
       "message": "optional: could we just pass in the fields of `data` instead of creating an additional set of variables and copying them?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 57
+      },
+      "revId": "abd0a8d10bc8c232b2eae31478b04e1465ef0239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4db92f_945dd1e4",
+        "filename": "gbl/libabr/src/c_staticlib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-22T19:12:11Z",
+      "side": 1,
+      "message": "Done. Was think of avoiding long expression in SAFETY comment. But it should be clear enough",
+      "parentUuid": "0d18e4bf_c37ea17a",
       "range": {
         "startLine": 169,
         "startChar": 0,
