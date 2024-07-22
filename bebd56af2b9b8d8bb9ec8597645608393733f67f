@@ -16,6 +16,24 @@
       "message": "Do we need to clear src flags?\nI found `from_bits()` method in bitflags:\nhttps://docs.rs/bitflags/latest/bitflags/trait.Flags.html#method.from_bits\n\nWould something like following work?\n```\nlet zbi_flags \u003d ZbiFlags::from_bits(0x01).unwrap();\n```\n\nThere is also `union()` method if we need to use default value in `TryFrom`\nhttps://docs.rs/bitflags/latest/bitflags/trait.Flags.html#method.union",
       "revId": "bebd56af2b9b8d8bb9ec8597645608393733f67f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37d72c72_61707920",
+        "filename": "gbl/third_party/libzbi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-22T10:30:05Z",
+      "side": 1,
+      "message": "Ah I see. I was looking for some API like this. The `from_bits` will work.",
+      "parentUuid": "2fcaa53a_9f977c8c",
+      "revId": "bebd56af2b9b8d8bb9ec8597645608393733f67f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
