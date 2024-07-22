@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca36a41_2c64c658",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-22T17:37:25Z",
+      "side": 1,
+      "message": "Just proof-of-concept testing, feel free to take whatever\u0027s useful or just ignore it all",
+      "revId": "da3d115d0c085f30049dc4a84fbf29465653471c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
