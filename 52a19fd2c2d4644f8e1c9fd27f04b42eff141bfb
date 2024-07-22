@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfefee9e_0cc20fcb",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 29
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-22T00:48:26Z",
+      "side": 1,
+      "message": "Totally missed it.",
+      "parentUuid": "967fe86f_a965179b",
+      "range": {
+        "startLine": 106,
+        "startChar": 25,
+        "endLine": 106,
+        "endChar": 43
+      },
+      "revId": "52a19fd2c2d4644f8e1c9fd27f04b42eff141bfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dccad577_c0b2a1b0",
@@ -71,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9949d945_2b59b78d",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 29
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-22T00:48:26Z",
+      "side": 1,
+      "message": "Nice, couldn\u0027t find it :)",
+      "parentUuid": "dccad577_c0b2a1b0",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 67
+      },
+      "revId": "52a19fd2c2d4644f8e1c9fd27f04b42eff141bfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e982d4bb_747d9429",
@@ -84,6 +132,30 @@
       "writtenOn": "2024-07-19T15:00:35Z",
       "side": 1,
       "message": "nit: `swap_remove()` avoids copying the rest of the buffer and should be fine for us since we don\u0027t care about ordering.",
+      "range": {
+        "startLine": 139,
+        "startChar": 29,
+        "endLine": 139,
+        "endChar": 35
+      },
+      "revId": "52a19fd2c2d4644f8e1c9fd27f04b42eff141bfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9692a4f3_b7529562",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 29
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-07-22T00:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e982d4bb_747d9429",
       "range": {
         "startLine": 139,
         "startChar": 29,
