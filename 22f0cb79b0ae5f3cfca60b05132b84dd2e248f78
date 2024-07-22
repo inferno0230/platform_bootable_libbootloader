@@ -190,6 +190,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "489efb17_7e6c3089",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-07-22T16:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a53744c5_a05d17a3",
+      "revId": "22f0cb79b0ae5f3cfca60b05132b84dd2e248f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cda4d33_8f5d561e",

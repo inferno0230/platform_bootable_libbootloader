@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef064e6f_cf8e3530",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-07-22T16:20:24Z",
+      "side": 1,
+      "message": "Seems fine now.\n\nIf you\u0027re designing an API for EFI like `get_buffer` in the future that hands out fixed buffers, you can do this a lot more easily by marking the buffers as you hand them out at the EFI level, and having the API error out on repeated calls. The only reason you had to build an ArrayVec/Set here was because you don\u0027t know statically in this library what buffers may be handed out, while the EFI layer likely does.",
+      "revId": "093514822e4c6ba3166b07d1614aa67cbc2dd08f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
