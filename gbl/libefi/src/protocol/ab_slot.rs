@@ -22,7 +22,7 @@ use crate::defs::{
     EFI_UNBOOTABLE_REASON_USER_REQUESTED, EFI_UNBOOTABLE_REASON_VERIFICATION_FAILURE,
 };
 use crate::protocol::{Protocol, ProtocolInfo};
-use crate::{efi_call, error::EfiError, map_efi_err, EfiResult};
+use crate::{efi_call, map_efi_err, EfiError, EfiResult};
 
 use libgbl::slots::{Bootability, Slot, UnbootableReason};
 
