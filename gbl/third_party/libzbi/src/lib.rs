@@ -993,12 +993,47 @@ bitflags! {
     /// Other flags are specific to each type.
     ///
     /// Matches C-reference `zbi_flags_t` which is `uint32_t`.
+    #[derive(PartialEq, Debug)]
     pub struct ZbiFlags: u32 {
         /// This flag is always required.
         const VERSION = ZBI_FLAGS_VERSION;
         /// ZBI items with the `CRC32` flag must have a valid `crc32`.
         /// Otherwise their `crc32` field must contain `ZBI_ITEM_NO_CRC32`
         const CRC32 = ZBI_FLAGS_CRC32;
+    }
+}
+
+/// Moves the target bit flags from `src` to `out` if set.
+///
+/// The function checks whether the `target` flags are set in `src`. If set, it clears them and set
+/// the flags in `out`
+///
+/// Returns true if set, false otherwise.
+fn move_flags(src: &mut u32, out: &mut ZbiFlags, target: ZbiFlags) -> bool {
+    let res = (*src & target.bits()) == target.bits();
+    if res {
+        *src &= !target.bits();
+        *out |= target;
+    }
+    res
+}
+
+impl TryFrom<u32> for ZbiFlags {
+    type Error = ZbiError;
+
+    fn try_from(mut val: u32) -> Result<Self, Self::Error> {
+        let mut res = Default::default();
+        if !move_flags(&mut val, &mut res, ZbiFlags::VERSION) {
+            return Err(ZbiError::BadFlags);
+        }
+
+        let _ = move_flags(&mut val, &mut res, ZbiFlags::CRC32);
+
+        // Checks if there are unknown flags.
+        match val {
+            0 => Ok(res),
+            _ => Err(ZbiError::BadFlags),
+        }
     }
 }
 
@@ -1155,6 +1190,8 @@ pub enum ZbiError {
     Crc32NotSupported,
     /// Length type overflow
     LengthOverflow,
+    /// Bad ZBI item flags,
+    BadFlags,
 }
 
 // Unfortunately thiserror is not available in `no_std` world.
@@ -1174,6 +1211,7 @@ impl Display for ZbiError {
             ZbiError::PlatformBadLength => "Bad ZBI length for this platform",
             ZbiError::Crc32NotSupported => "CRC32 is not supported yet",
             ZbiError::LengthOverflow => "Length type overflow",
+            ZbiError::BadFlags => "Bad ZBI item flags",
         };
         write!(f, "{str}")
     }
@@ -2647,5 +2685,18 @@ mod tests {
         let buffer = align_buffer(&buffer.0[1..ZBI_ALIGNMENT_USIZE]).unwrap();
         assert_eq!(buffer.as_ptr() as usize % ZBI_ALIGNMENT_USIZE, 0);
         assert_eq!(buffer.len(), 0);
+    }
+
+    #[test]
+    fn zbi_test_u32_to_flags() {
+        assert_eq!(ZbiFlags::try_from(ZBI_FLAGS_VERSION).unwrap(), ZbiFlags::VERSION);
+        assert_eq!(
+            ZbiFlags::try_from(ZBI_FLAGS_VERSION | ZBI_FLAGS_CRC32).unwrap(),
+            ZbiFlags::VERSION | ZbiFlags::CRC32
+        );
+        // Missing version.
+        assert!(ZbiFlags::try_from(0).is_err());
+        // Unknown bits.
+        assert!(ZbiFlags::try_from(0xffffffff).is_err());
     }
 }
