@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a638aa_d324a5ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-07-22T16:16:04Z",
+      "side": 1,
+      "message": "I agree with David\u0027s comments, otherwise looks fine.",
+      "revId": "abd0a8d10bc8c232b2eae31478b04e1465ef0239",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6eb169a_04803a42",
