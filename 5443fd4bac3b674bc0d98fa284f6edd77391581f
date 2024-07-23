@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbf6172_ec05ae13",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-23T22:44:52Z",
+      "side": 1,
+      "message": "To check my understanding, is this correct?\n\n1. For Fuchsia devices that implement `GetCurrentSlot()`:\n  * GBL will use the `GBL_SLOT_PROTOCOL` APIs to interact with the metadata\n  * GBL will not call `MarkBootAttempt()`\n\n2. For Fuchsia devices that do not implement `GetCurrentSlot()`:\n  * GBL will read the A/B/R metadata from disk and ignore `GBL_SLOT_PROTOCOL`\n    * this means metadata *must* use the standard Fuchsia format\n  * GBL will decrement the attempt counter manually\n\n3. For Android devices:\n  * GBL will always use `GBL_SLOT_PROTOCOL` APIs\n  * (how do we handle slotted firmware?)\n\nI may be misunderstanding but it looks like there\u0027s some entanglement of two different settings:\n\n1. Whether GBL is slotted\n2. Whether we have custom A/B/R metadata format\n\nIf all we\u0027re trying to change on a slotted GBL device is whether the retries get decremented or not, could we just say that devices with slotted GBL should make `mark_boot_attempt()` a no-op?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
