@@ -228,6 +228,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6232b866_ee6aebe3",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-23T23:58:21Z",
+      "side": 1,
+      "message": "GBL wouldn\u0027t call `MarkBootAttempt` for slotted firmware because we assume that the per-boot metadata has already been handled by the GBL slot selection logic:\n\n* decrement boot attempts\n* take action on the one-shot flags and reset them\n\n#3 is based on the same logic - how does GBL know on Android whether these once-per-boot behaviors have already been executed or not?",
+      "parentUuid": "1367c63e_4e568016",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a8a06c7_3113ee9c",
         "filename": "gbl/docs/fuchsia_abr_boot.md",
         "patchSetId": 7
