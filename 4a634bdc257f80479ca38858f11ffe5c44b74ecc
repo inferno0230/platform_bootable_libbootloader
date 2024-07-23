@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3aa42a_f9d3610b",
+        "filename": "gbl/libabr/shared/get_active_gbl_slot.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-23T04:32:22Z",
+      "side": 1,
+      "message": "Obsolete",
+      "parentUuid": "cc331557_b52df410",
+      "range": {
+        "startLine": 16,
+        "startChar": 57,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "4a634bdc257f80479ca38858f11ffe5c44b74ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "344c3bd3_17489c74",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-22T22:11:22Z",
       "side": 1,
       "message": "What is the firmware supposed to do if they fail to validate or boot GBL?",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "4a634bdc257f80479ca38858f11ffe5c44b74ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac57811_09f8ec51",
+        "filename": "gbl/libabr/shared/get_active_gbl_slot.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-23T04:32:22Z",
+      "side": 1,
+      "message": "Obsolete.",
+      "parentUuid": "344c3bd3_17489c74",
       "range": {
         "startLine": 34,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9de138_eb2334ac",
+        "filename": "gbl/libabr/shared/get_active_gbl_slot.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-23T04:32:22Z",
+      "side": 1,
+      "message": "Done. This will required the UEFI protocol to provide current slot. Added in the updated doc.",
+      "parentUuid": "b63efb5a_e209459c",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "4a634bdc257f80479ca38858f11ffe5c44b74ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93b17c72_9ee93ecd",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-07-22T22:11:22Z",
       "side": 1,
       "message": "One tricky corner case here is that without clearing the flag, if someone sets the reboot-to-recovery flag but the R slot GBL is invalid/corrupt/etc, we\u0027re locked into a bootloop that can be only recovered by a full re-bootstrap.\n\nI don\u0027t think our current A/B/R on-disk metadata can properly handle this case, it requires passing oneshot data out-of-band instead (e.g. in registers that stay warm across reboot but reset on full power-cycle). Until we can actually solve this with our metadata alone, I think this API needs to take oneshot-recovery information as a separate parameter that the vendor has to implement via other means (or we just don\u0027t support oneshot-recovery yet when a device has A/B/R firmware).",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "4a634bdc257f80479ca38858f11ffe5c44b74ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7836bb_a44fd9c2",
+        "filename": "gbl/libabr/shared/get_active_gbl_slot.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-23T04:32:22Z",
+      "side": 1,
+      "message": "Makes sense. Looks like read-only slot operation isn\u0027t really feasible if GBL cannot be guaranteed bootable. The safest approach is probably to require vendor firmware to run with writable storage, port the whole libabr and perform a normal GetBootSlot() call for booting GBL. GBL will simply follow the slot decision in this case, unless it modifies the metadata during fastboot in which case it\u0027ll trigger reboot. I\u0027ve updated the doc to discuss the requirement. This shared library is removed.",
+      "parentUuid": "93b17c72_9ee93ecd",
       "range": {
         "startLine": 51,
         "startChar": 4,
