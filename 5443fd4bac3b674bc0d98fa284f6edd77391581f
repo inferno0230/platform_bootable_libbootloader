@@ -20,6 +20,167 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f17a2683_8c982765",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-23T23:30:48Z",
+      "side": 1,
+      "message": "Grammar nit: a copy of the GBL image",
+      "range": {
+        "startLine": 5,
+        "startChar": 58,
+        "endLine": 5,
+        "endChar": 71
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50228a9e_6df49067",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-23T23:30:48Z",
+      "side": 1,
+      "message": "Duplicate line",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c0ca6a_1072a4d7",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-23T23:30:48Z",
+      "side": 1,
+      "message": "Should there also be a `durable_boot` entry in the previous section?",
+      "range": {
+        "startLine": 50,
+        "startChar": 43,
+        "endLine": 51,
+        "endChar": 53
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "646882e5_b194b49d",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-23T23:30:48Z",
+      "side": 1,
+      "message": "Nit: to be booted, the device should reboot.",
+      "range": {
+        "startLine": 76,
+        "startChar": 57,
+        "endLine": 77,
+        "endChar": 7
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f91da37_2cc87e84",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-23T23:30:48Z",
+      "side": 1,
+      "message": "Nit: errors",
+      "range": {
+        "startLine": 77,
+        "startChar": 41,
+        "endLine": 77,
+        "endChar": 46
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1938cde_d7020934",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-23T23:30:48Z",
+      "side": 1,
+      "message": "Nit: updates the slot retry counter.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 13
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a371ebd_cf84a813",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-23T23:30:48Z",
+      "side": 1,
+      "message": "This phrasing is a little awkward. What about\n\nA slot that exhausts its retry counter is marked unbootable.",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 79,
+        "endChar": 11
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bbf6172_ec05ae13",
         "filename": "gbl/docs/fuchsia_abr_boot.md",
         "patchSetId": 7
@@ -36,6 +197,76 @@
         "startChar": 0,
         "endLine": 80,
         "endChar": 36
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1367c63e_4e568016",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-23T23:30:48Z",
+      "side": 1,
+      "message": "I hadn\u0027t considered the case where a device is intended to boot Fuchsia but it also has slotted GBL and the vendor firmware implements the GBL AB protocol. If that is a usecase we need to support, then I think the protocol needs to be modified slightly to handle dedicated recovery correctly.\n\nFor point 3 above, what is the issue with handling slotted firmware? Can you elaborate?\n\nFor point 1, why would GBL not call `MarkBootAttempt`?",
+      "parentUuid": "2bbf6172_ec05ae13",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8a06c7_3113ee9c",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-23T23:30:48Z",
+      "side": 1,
+      "message": "Grammar nit:\n\nIf the `GBL_SLOT_PROTOCOL` is not available, GBL will assume that the firmware is not slotted and will assume the standard A/B/R metadata format in `durable_boot`.",
+      "range": {
+        "startLine": 80,
+        "startChar": 73,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3fa5696_38a58336",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-23T23:30:48Z",
+      "side": 1,
+      "message": "This is important to emphasize. Maybe put it on a new line?",
+      "range": {
+        "startLine": 82,
+        "startChar": 41,
+        "endLine": 84,
+        "endChar": 0
       },
       "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
