@@ -276,6 +276,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07a83785_2865584d",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-24T02:47:57Z",
+      "side": 1,
+      "message": "I just realize that if vendor firmware updates retry counter, GBL might get totally different result from GetActiveSlot() afterwards i.e. the slot is at its last retry. So comparing active and current slot may not work. It looks like for both Fuchsia/Android, we\u0027ll need to know if firmware is slotted and the firmware slot, in which case GBL should follow the decision and not double update the counter/metdata.",
+      "parentUuid": "4e8fff35_312260ff",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a8a06c7_3113ee9c",
         "filename": "gbl/docs/fuchsia_abr_boot.md",
         "patchSetId": 7
