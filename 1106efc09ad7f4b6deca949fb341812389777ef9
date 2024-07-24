@@ -80,6 +80,30 @@
       ],
       "revId": "1106efc09ad7f4b6deca949fb341812389777ef9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83fa5a8a_56319557",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-24T15:55:12Z",
+      "side": 1,
+      "message": "Great point, thanks!\n\nAdjusted the text here to indicate that devicetree fixups will happen first in order to set the \"base\" commandline, then commandline fixups will happen on top of that.\n\nWhen I add details about devicetree fixups I will also note that /chosen/bootargs may not be modified during FixupDevicetree and should be modified during FixupKernelCommandline instead. That way GBL can also incorporate the other commandline sources (e.g. boot image) before the final fixup.",
+      "parentUuid": "32cf5b30_86964223",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "1106efc09ad7f4b6deca949fb341812389777ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
