@@ -252,6 +252,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e8fff35_312260ff",
+        "filename": "gbl/docs/fuchsia_abr_boot.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-24T00:20:52Z",
+      "side": 1,
+      "message": "I\u0027m thinking the mostly the same. Just a few clarifications.\n\nFor Fuchsia I think we should try to always standardize on A/B/R metdata + durable_boot. Given this fuchsia only needs two information: 1. whether firmware is slotted and 2 if slotted, what is the current slot\n\nThus For 1, it will be\n\n1. For Fuchsia devices that implement GBL_SLOT_PROTOCOL.GetCurrentSlot():\n\n* GBL assumes firmware is slotted and firmware has selected slot according the same libabr logic\n* GBL will only use the GBL_SLOT_PROTOCOL.GetCurrentSlot() method for getting the current slot only, and will follow the decision unless GBL modifies the metadata in fastboot etc.\n* Other slot related methods like `mark_acitve/unbootable/boot_attempt` are ignored and should not be implemented, as they are irrelevant given standardized metadata.\n* For operation like `fastboot set_active` GBL will still assume standardized abr metadata on durable_boot. Upon booting,\n\n3. For Android devices:\n\n* GBL will always use GBL_SLOT_PROTOCOL APIs\n* Because GBL will only check GetCurrentSlot \u003d\u003d GetActiveSlot() before booting. Devices implementing slotted firmware returns the real firmware slot for GetCurrentSlot. Devices not implemented slotted firmware just always returns the same result by GetActiveSlot.\n\nThe less ideal side is that GBL_SLOT_PROTOCOL now has different interpretation/requirement depending on Fuchsia/Android context and can be confusing. The alternative to separate out the current slot logic, which both share, so that GBL_SLOT_PROTOCOL only needs to focus on Android scheme and can be less ambigous",
+      "parentUuid": "2bbf6172_ec05ae13",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "5443fd4bac3b674bc0d98fa284f6edd77391581f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a8a06c7_3113ee9c",
         "filename": "gbl/docs/fuchsia_abr_boot.md",
         "patchSetId": 7
