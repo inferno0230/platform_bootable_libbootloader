@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32cf5b30_86964223",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-24T02:42:54Z",
+      "side": 1,
+      "message": "I just remember that for Android/Linux, the commandline argument is put in the device-tree as the \"chosen/bootargs\" node. Thus this API might have some overlap with `FixupKernelCommandline`. We can document if the commandline returned by `FixupKernelCommandline` will eventually override any existing \"chosen/bootargs\"",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "842499ca_d2cec1eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_os_configuration_protocol.md",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/docs/gbl_os_configuration_protocol.md",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "  GBL_FIXUP_ASCII_DATA                FixupKernelCommandline;  // Android/Linux\n  GBL_FIXUP_ASCII_DATA                FixupBootconfig;         // Fuchsia\n  GBL_FIXUP_DEVICETREE                FixupDevicetree;         // Fuchsia\n  GBL_FIXUP_ZBI                       FixupZbi;                // Fuchsia\n"
+            },
+            {
+              "path": "gbl/docs/gbl_os_configuration_protocol.md",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "Applies kernel commandline fixups for Android/Linux. See\n"
+            },
+            {
+              "path": "gbl/docs/gbl_os_configuration_protocol.md",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "Applies bootconfig fixups for Fuchsia. See [`FixupBootconfig()`](#FixupBootconfig).\n"
+            },
+            {
+              "path": "gbl/docs/gbl_os_configuration_protocol.md",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "Applies devicetree fixups for Fuchsia. See [`FixupDevicetree()`](#FixupDevicetree).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1106efc09ad7f4b6deca949fb341812389777ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
