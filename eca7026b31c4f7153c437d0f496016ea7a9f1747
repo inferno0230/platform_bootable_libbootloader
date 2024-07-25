@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe4726f_d2eb94fb",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-25T20:36:57Z",
+      "side": 1,
+      "message": "Let\u0027s also document if caller is responsible for updating the bootconfig trailer.\n\nBut I think it\u0027s better to require the caller to update the final size (excluding trailer) into `BufferSize` so that GBL can either verify or reconstruct the trailer. GBL will also need this value to calculate the ramdisk end address to fill in the device tree node `chosen/linux,initrd-end`. I believe kernel uses this information to figure out where bootconfig starts.",
+      "fixSuggestions": [
+        {
+          "fixId": "bc8c0561_159c4eed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_os_configuration_protocol.md",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "GBL will call this function after loading and verifying the base bootconfig\ncontents, to give the device an opportunity to supply any runtime modifications.\n\nThe protocol is responsible for updating the bootconfig trailer, and the\n`BufferSize` parameter must be updated to reflect the new size.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eca7026b31c4f7153c437d0f496016ea7a9f1747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
