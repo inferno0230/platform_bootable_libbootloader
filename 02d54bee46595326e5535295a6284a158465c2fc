@@ -22,6 +22,30 @@
       },
       "revId": "02d54bee46595326e5535295a6284a158465c2fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8024e7_a7d0ab7b",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-25T15:34:23Z",
+      "side": 1,
+      "message": "Thanks for the reminder, I\u0027ll just tag it on this bug and expand the comments, we have the protocol definition we just need to call it.",
+      "parentUuid": "2ee28240_d140603c",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "02d54bee46595326e5535295a6284a158465c2fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
