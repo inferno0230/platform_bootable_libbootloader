@@ -52,7 +52,7 @@ use core::{
     ops::DerefMut,
 };
 use zbi_format::*;
-use zerocopy::{AsBytes, ByteSlice, ByteSliceMut, Ref};
+use zerocopy::{AsBytes, ByteSlice, ByteSliceMut, FromBytes, FromZeroes, Ref};
 
 type ZbiResult<T> = Result<T, ZbiError>;
 
@@ -1128,7 +1128,7 @@ impl ZbiHeader {
 /// ```
 pub type ZbiKernel = zbi_kernel_t;
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Eq)]
 /// Error values that can be returned by function in this library
 pub enum ZbiError {
     /// Generic error
@@ -1200,6 +1200,22 @@ fn is_zbi_aligned(buffer: &impl ByteSlice) -> ZbiResult<()> {
         0 => Ok(()),
         _ => Err(ZbiError::BadAlignment),
     }
+}
+
+/// Represents the ZBI kernel header structure.
+///
+/// A ZBI kernel is a ZBI container where the first ZBI item is a kernel type item.
+///
+/// The structure additionally contains the first two u64 fields of the kernel, which represents
+/// the `entry` field (interpretation depends on arch) and the `reserve_memory_size` field. These
+/// are needed when loading and booting a ZBI kernel.
+#[repr(C)]
+#[derive(Debug, Default, Copy, Clone, FromBytes, AsBytes, FromZeroes)]
+pub struct ZbiKernelHeader {
+    pub container_header: ZbiHeader,
+    pub zbi_item_header: ZbiHeader,
+    pub entry: u64,
+    pub reserve_memory_size: u64,
 }
 
 #[cfg(test)]

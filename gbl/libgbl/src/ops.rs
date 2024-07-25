@@ -20,10 +20,12 @@ extern crate alloc;
 use crate::error::{Error, Result as GblResult};
 #[cfg(feature = "alloc")]
 use alloc::ffi::CString;
+pub use avb::{CertPermanentAttributes, IoResult as AvbIoResult, SHA256_DIGEST_SIZE};
 use core::{
     fmt::{Debug, Write},
     result::Result,
 };
+use gbl_async::block_on;
 
 use super::slots;
 
@@ -54,8 +56,37 @@ pub enum BootImages<'a> {
 }
 
 /// `GblOpsError` is the error type returned by required methods in `GblOps`.
-#[derive(Default, Debug, PartialEq, Eq)]
+#[derive(Default, Debug, PartialEq, Eq, Copy, Clone)]
 pub struct GblOpsError(pub Option<&'static str>);
+
+impl From<&'static str> for GblOpsError {
+    fn from(val: &'static str) -> Self {
+        Self(Some(val))
+    }
+}
+
+/// `AddDeviceZbiItems` provides interfaces for adding device ZBI items.
+pub trait AddDeviceZbiItems {
+    /// Adds a ZBI item.
+    ///
+    /// # Args
+    ///
+    /// * `zbi_type`: Type of the ZBI item.
+    /// * `extra`: Item specific extra data.
+    /// * `flags`: ZBI item flags.
+    /// * `data`: payload of the ZBI item.
+    ///
+    /// # Returns
+    ///
+    /// Returns Ok if operation is successful. Error otherwise.
+    fn add(
+        &mut self,
+        zbi_type: u32,
+        extra: u32,
+        flags: u32,
+        data: &[u8],
+    ) -> Result<(), GblOpsError>;
+}
 
 // https://stackoverflow.com/questions/41081240/idiomatic-callbacks-in-rust
 // should we use traits for this? or optional/box FnMut?
@@ -67,19 +98,19 @@ missing:
 */
 /// Trait that defines callbacks that can be provided to Gbl.
 pub trait GblOps {
-    /// Prints a ASCII character to the platform console.
-    fn console_put_char(&mut self, ch: u8) -> Result<(), GblOpsError> {
-        Err(GblOpsError(Some("not defined yet")))
+    /// Gets a console for logging messages.
+    fn console_out(&mut self) -> Option<&mut dyn Write> {
+        None
     }
 
     /// This method can be used to implement platform specific mechanism for deciding whether boot
     /// should abort and enter Fastboot mode.
-    fn should_stop_in_fastboot(&mut self) -> Result<bool, GblOpsError>;
+    fn should_stop_in_fastboot(&mut self) -> Result<bool, GblOpsError> {
+        unimplemented!()
+    }
 
-    /// Platform specific kernel boot implementation.
-    ///
-    /// Implementation is not expected to return on success.
-    fn boot(&mut self, boot_images: BootImages) -> Result<(), GblOpsError> {
+    /// Platform specific processing of boot images before booting.
+    fn preboot(&mut self, boot_images: BootImages) -> Result<(), GblOpsError> {
         Err(GblOpsError(Some("not defined yet")))
     }
 
@@ -93,6 +124,16 @@ pub trait GblOps {
         Err(GblOpsError(Some("not defined yet")))
     }
 
+    /// Reads data from a partition synchronously.
+    fn read_from_partition_sync(
+        &mut self,
+        part: &str,
+        off: u64,
+        out: &mut [u8],
+    ) -> Result<(), GblOpsError> {
+        block_on(self.read_from_partition(part, off, out))
+    }
+
     /// Writes data to a partition.
     async fn write_to_partition(
         &mut self,
@@ -103,9 +144,33 @@ pub trait GblOps {
         Err(GblOpsError(Some("not defined yet")))
     }
 
+    /// Writes data to a partition synchronously.
+    fn write_to_partition_sync(
+        &mut self,
+        part: &str,
+        off: u64,
+        data: &mut [u8],
+    ) -> Result<(), GblOpsError> {
+        block_on(self.write_to_partition(part, off, data))
+    }
+
     /// Returns the size of a partiiton. Returns Ok(None) if partition doesn't exist.
-    fn partition_size(&mut self, part: &str) -> Result<Option<usize>, GblOpsError> {
+    fn partition_size(&mut self, part: &str) -> Result<Option<u64>, GblOpsError> {
         Err(GblOpsError(Some("not defined yet")))
+    }
+
+    /// Add device specific ZBI items
+    ///
+    /// # Args
+    ///
+    /// * `ops`: An implementation of `AddDeviceZbiItems`. Implementation should call
+    ///   `AddDeviceZbiItems::add` for all device ZBI items. If `AddDeviceZbiItems::add()` returns
+    ///    error. It should be forwarded to the return.
+    fn zircon_add_device_zbi_items(
+        &mut self,
+        ops: &mut impl AddDeviceZbiItems,
+    ) -> Result<(), GblOpsError> {
+        unimplemented!();
     }
 
     // TODO(b/334962570): figure out how to plumb ops-provided hash implementations into
@@ -142,49 +207,8 @@ pub trait GblOps {
     }
 }
 
-/// `GblUtils` takes a reference to `GblOps` and implements various traits.
-pub(crate) struct GblUtils<'a, T: GblOps> {
-    ops: &'a mut T,
-}
-
-impl<'a, T: GblOps> GblUtils<'a, T> {
-    /// Create a new instance.
-    ///
-    /// # Args
-    ///
-    /// * `ops`: A reference to a `GblOps`,
-    ///
-    /// # Returns
-    ///
-    /// Returns a new instance and the trailing unused part of the input scratch buffer.
-    pub fn new(ops: &'a mut T) -> GblResult<Self> {
-        Ok(Self { ops })
-    }
-}
-
-impl<T: GblOps> Write for GblUtils<'_, T> {
-    fn write_str(&mut self, s: &str) -> core::fmt::Result {
-        for ch in s.as_bytes() {
-            self.ops.console_put_char(*ch).map_err(|_| core::fmt::Error {})?;
-        }
-        Ok(())
-    }
-}
-
 /// Default [GblOps] implementation that returns errors and does nothing.
 #[derive(Debug)]
 pub struct DefaultGblOps {}
 
-impl GblOps for DefaultGblOps {
-    fn console_put_char(&mut self, ch: u8) -> Result<(), GblOpsError> {
-        Err(GblOpsError(Some("unimplemented")))
-    }
-
-    fn should_stop_in_fastboot(&mut self) -> Result<bool, GblOpsError> {
-        Err(GblOpsError(Some("unimplemented")))
-    }
-
-    fn boot(&mut self, boot_images: BootImages) -> Result<(), GblOpsError> {
-        Err(GblOpsError(Some("unimplemented")))
-    }
-}
+impl GblOps for DefaultGblOps {}
