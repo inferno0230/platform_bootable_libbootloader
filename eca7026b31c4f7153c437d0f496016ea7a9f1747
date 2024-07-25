@@ -34,6 +34,24 @@
       ],
       "revId": "eca7026b31c4f7153c437d0f496016ea7a9f1747",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c12f1ea_7b44fe16",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-25T21:24:22Z",
+      "side": 1,
+      "message": "Good idea thanks, I agree that GBL should update the trailer. WDYT about still using nul-termination to indicate size rather than updating an output parameter? I don\u0027t think bootconfig is allowed to have embedded nul, and this way the API semantics stay the same as kernel command line.",
+      "parentUuid": "abe4726f_d2eb94fb",
+      "revId": "eca7026b31c4f7153c437d0f496016ea7a9f1747",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
