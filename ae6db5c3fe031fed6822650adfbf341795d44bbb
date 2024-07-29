@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a47a6c_5c31e3a6",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T23:03:14Z",
+      "side": 1,
+      "message": "nit: generally prefer `try_info()` or our `SafeNum` class rather than `as` for conversions - in this case it\u0027s unlikely to ever matter since u32 should always be able to convert to usize, but it can help prevent future bugs e.g. if the fields get updated to u64 we\u0027re unlikely to remember to change this code, but GBL in 32-bit mode this could cause rollover.",
+      "range": {
+        "startLine": 145,
+        "startChar": 39,
+        "endLine": 145,
+        "endChar": 41
+      },
+      "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c13e418_9513bf18",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T23:03:14Z",
+      "side": 1,
+      "message": "nit: I think there are zerocopy APIs to turn a byte buffer into a slice of entries, could we use those to avoid having to do offset math ourselves? e.g. something like:\n\n```\nlet entries_size \u003d entry_size * entry_count;\nlet entries \u003d DtTableHeaderEntry::slice_from(\u0026self.buffer[entries_offset..entries_offset + entries_size]);\nentries[n]\n```\n\nif that\u0027s not possible, then we should also check here to make sure n \u003c entry_count",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 80
+      },
+      "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54180377_27ede8fb",
+        "filename": "gbl/libdttable/test/gen_test_dttable.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T23:03:14Z",
+      "side": 1,
+      "message": "nit: let\u0027s add a quick doc here, e.g. it looks like this needs to be run automatically any time `a.dts` or `b.dts` is changed? Probably a good idea to add a comment to those files as well as a reminder.",
+      "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
