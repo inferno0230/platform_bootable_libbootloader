@@ -590,6 +590,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b01b7d31_f4e3e880",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T22:20:45Z",
+      "side": 1,
+      "message": "Oh sorry I think I wasn\u0027t quite clear, what I meant was we should prefer to leave them actually unimplemented, e.g.:\n\n```\nfn should_stop_in_fastboot(\u0026mut self) -\u003e Result\u003cbool, GblOpsError\u003e;\n```\n\nas opposed to calling `unimplemented!()`, since IIUC that\u0027s a runtime panic. Not providing an implementation at all is better because you get compile-time checking that you have all the required functions, rather than a runtime panic.\n\nIs there a reason we do need to provide a default implementation for all these trait functions?",
+      "parentUuid": "6171f4f9_83a0ec92",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e3fd362_44a8e34b",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 5

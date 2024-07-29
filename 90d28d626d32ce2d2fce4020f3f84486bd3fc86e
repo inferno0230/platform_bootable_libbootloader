@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f53880_6aed691c",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T22:20:45Z",
+      "side": 1,
+      "message": "nit: Is it possible to avoid this second copy by calculating the proper location before `relocate_kernel()`? Maybe something like (kernel_buffer_end - zbi_kernel_size).round_down(ZIRCON_KERNEL_ALIGN)? We\u0027d probably need another libzbi helper function to calculate `zbi_kernel_size` which takes into account the ZBI header + item header + kernel + reserved, but that seems like a reasonable helper function.",
+      "range": {
+        "startLine": 83,
+        "startChar": 14,
+        "endLine": 83,
+        "endChar": 25
+      },
+      "revId": "90d28d626d32ce2d2fce4020f3f84486bd3fc86e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
