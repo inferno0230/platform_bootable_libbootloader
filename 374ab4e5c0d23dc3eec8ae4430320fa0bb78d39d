@@ -1,0 +1,337 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb989738_54be2497",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "nit: do we need to do any endian conversion here? I don\u0027t see any notes on endianness in the definitions, I guess we just always assume everything is little-endian?",
+      "range": {
+        "startLine": 128,
+        "startChar": 33,
+        "endLine": 128,
+        "endChar": 43
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5904271_a7ee2be7",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "nit: looks like `SafeNum` has some rounding helpers, does this work?\n\n```\nlet aligned_offset \u003d addr.round_up(alignment) - addr;\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 25,
+        "endLine": 31,
+        "endChar": 78
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679f15f7_c9e51981",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "optional: do you think it would be worth folding these helpers into the ZBI library? They seem like common enough operations that it might be useful",
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3558f7d3_df82939d",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "nit: `zbi_split_unused_buffer()` might be a slightly more descriptive name, since `get_unused_buffer()` makes it sounds like you\u0027re only returning the unused portion.",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d82001_b785f38d",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "nit: we should mention in docs here that `dest` must be `ZIRCON_KERNEL_ALIGN`ed, and maybe also that the resulting contents will be a ZBI container with just the kernel (as opposed to just the raw kernel itself)",
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67933737_04d3553f",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "optional: WDYT about changing `is_bootable()` to also return a ref/copy of the `zbi_kernel_t` or something similar? Generally I feel that nobody should actually be parsing a ZBI container outside of the ZBI library.",
+      "range": {
+        "startLine": 55,
+        "startChar": 38,
+        "endLine": 55,
+        "endChar": 49
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ff7921_099a3741",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "optional: similarly re: parsing ZBI containers, maybe this could be something like a `truncate()` call on the ZBI container to tell it to only keep the first N items?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 59
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bef73b4_f0f3f11b",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "nit: is the leading underscore still necessary or could we remove it now? It looks like the paver can handle either way: http://cs/h/turquoise-internal/turquoise/+/main:src/storage/lib/paver/abr-client.cc?l\u003d40",
+      "range": {
+        "startLine": 100,
+        "startChar": 42,
+        "endLine": 100,
+        "endChar": 43
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16572598_e85bdfd5",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "optional: we know exactly how much space the kernel needs, would it be more useful to reallocate it to the last possible properly-aligned location in `load` first, and then provide the ZBI item callback with the remaining buffer space?\n\nThe main advantage I\u0027m thinking of is that the implementation gets told immediately once they exceed the provided space, and they can identify exactly which item triggered the overflow. In the current approach you might not find out you used too much until after the relocation due to the extra space taken by the alignment requirements when moving the kernel.\n\nBut maybe this is a corner case that\u0027s not worth worrying about right now.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 35
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59916f18_b6ae758e",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "I don\u0027t have a preference for test code, but out of curiosity why `BTreeMap` here instead of `HashMap`?",
+      "range": {
+        "startLine": 204,
+        "startChar": 31,
+        "endLine": 204,
+        "endChar": 39
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66ce085_e67c2bea",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "optional: I would pass this as a hardcoded str arg, otherwise the test wouldn\u0027t detect an accidental breakage in this argument, e.g.:\n\n```\ntest_load_verify_slotted_helper(\u0026mut ops, SlotIndex::A, zircon_a_zbi, \"zvb.current_slot\u003d_a\");\n```",
+      "range": {
+        "startLine": 339,
+        "startChar": 50,
+        "endLine": 339,
+        "endChar": 80
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4edfd9_706f6354",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "optional: I would split these into their own tests, there\u0027s not much extra boilerplate and it allows tests to be more focused which\n\n1. provides better info on failure whether just one slot is broken or all slots\n2. allows the Rust test runner to parallelize the tests",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 78
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b913586_45b1e31d",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "If there\u0027s a reasonable default behavior (like `console_out()` returning `None`) then it makes sense to implement a default in the trait, but for something like this I think we should just leave it unimplemented and force the implementation to panic if that\u0027s what it wants.\n\nThis way users get compile-time checking that they\u0027ve implemented all the required callbacks, rather than a runtime panic if they forget one.",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3fd362_44a8e34b",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "optional: IMO this is a bit more complicated than helpful, I would just pass the `ZbiContainer` and let the callback use libzbi to do whatever they need with it.\n\nA more abstracted interface like this can be useful if you\u0027re going across compilation boundaries (e.g. an EFI protocol) where the receiver might not have easy access to libzbi, but in this case it\u0027ll already need to be included as a dependency for libgbl so the receiver should trivially be able to use it directly and there\u0027s no risk of version skew.",
+      "range": {
+        "startLine": 169,
+        "startChar": 7,
+        "endLine": 169,
+        "endChar": 34
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da8b096b_2144016e",
+        "filename": "gbl/third_party/libzbi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T17:31:00Z",
+      "side": 1,
+      "message": "optional: this is somewhat personal preference, but I\u0027ve never been a huge fan of this struct. It\u0027s a weird combination of the ZBI container and a single ZBI item that seems like it doesn\u0027t really need a special case to manage.\n\nBut if it does make the code significantly cleaner here then it\u0027s fine to reuse.",
+      "range": {
+        "startLine": 1214,
+        "startChar": 11,
+        "endLine": 1214,
+        "endChar": 26
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
