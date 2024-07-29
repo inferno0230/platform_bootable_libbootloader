@@ -62,6 +62,24 @@
       "message": "nit: let\u0027s add a quick doc here, e.g. it looks like this needs to be run automatically any time `a.dts` or `b.dts` is changed? Probably a good idea to add a comment to those files as well as a reminder.",
       "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ce69de_b62f6f33",
+        "filename": "gbl/libdttable/test/gen_test_dttable.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-29T23:06:45Z",
+      "side": 1,
+      "message": "Oops I meant \"needs to be run manually\"",
+      "parentUuid": "54180377_27ede8fb",
+      "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
