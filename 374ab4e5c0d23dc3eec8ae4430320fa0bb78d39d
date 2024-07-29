@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8d3968_beeb924e",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done. I think its little endian for all cases we\u0027ve seen so far.",
+      "parentUuid": "cb989738_54be2497",
+      "range": {
+        "startLine": 128,
+        "startChar": 33,
+        "endLine": 128,
+        "endChar": 43
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5904271_a7ee2be7",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-29T17:31:00Z",
       "side": 1,
       "message": "nit: looks like `SafeNum` has some rounding helpers, does this work?\n\n```\nlet aligned_offset \u003d addr.round_up(alignment) - addr;\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 25,
+        "endLine": 31,
+        "endChar": 78
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b8d08c_489d8b76",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5904271_a7ee2be7",
       "range": {
         "startLine": 31,
         "startChar": 25,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a72f03_f97c3a6b",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done. Added a `container_size()` method in libzbi.",
+      "parentUuid": "679f15f7_c9e51981",
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3558f7d3_df82939d",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-07-29T17:31:00Z",
       "side": 1,
       "message": "nit: `zbi_split_unused_buffer()` might be a slightly more descriptive name, since `get_unused_buffer()` makes it sounds like you\u0027re only returning the unused portion.",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb71790_c8b789d8",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3558f7d3_df82939d",
       "range": {
         "startLine": 44,
         "startChar": 3,
@@ -104,6 +194,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ee2c90_81e2be7e",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24d82001_b785f38d",
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67933737_04d3553f",
@@ -117,6 +225,30 @@
       "writtenOn": "2024-07-29T17:31:00Z",
       "side": 1,
       "message": "optional: WDYT about changing `is_bootable()` to also return a ref/copy of the `zbi_kernel_t` or something similar? Generally I feel that nobody should actually be parsing a ZBI container outside of the ZBI library.",
+      "range": {
+        "startLine": 55,
+        "startChar": 38,
+        "endLine": 55,
+        "endChar": 49
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae79b4e9_2ca1a5c8",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done. Make is_bootable() returns a ZbiItem.",
+      "parentUuid": "67933737_04d3553f",
       "range": {
         "startLine": 55,
         "startChar": 38,
@@ -150,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c97d8c_818ef3d9",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done. Switched to using `create_entry_with_payload` to create a new container from scratch.",
+      "parentUuid": "54ff7921_099a3741",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 59
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bef73b4_f0f3f11b",
@@ -163,6 +319,30 @@
       "writtenOn": "2024-07-29T17:31:00Z",
       "side": 1,
       "message": "nit: is the leading underscore still necessary or could we remove it now? It looks like the paver can handle either way: http://cs/h/turquoise-internal/turquoise/+/main:src/storage/lib/paver/abr-client.cc?l\u003d40",
+      "range": {
+        "startLine": 100,
+        "startChar": 42,
+        "endLine": 100,
+        "endChar": 43
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7511706d_ca7b3390",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done. Removed.",
+      "parentUuid": "0bef73b4_f0f3f11b",
       "range": {
         "startLine": 100,
         "startChar": 42,
@@ -196,6 +376,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "012e5b9d_f9937c45",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done. `relocate_to_tail` now relocates to as back as possible in the buffer. More space is given to the zbi_items buffer.",
+      "parentUuid": "16572598_e85bdfd5",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 35
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59916f18_b6ae758e",
@@ -209,6 +413,30 @@
       "writtenOn": "2024-07-29T17:31:00Z",
       "side": 1,
       "message": "I don\u0027t have a preference for test code, but out of curiosity why `BTreeMap` here instead of `HashMap`?",
+      "range": {
+        "startLine": 204,
+        "startChar": 31,
+        "endLine": 204,
+        "endChar": 39
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4917ed7_d8d8f669",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done. Switched to HashMap. Should be no difference from API perspective.",
+      "parentUuid": "59916f18_b6ae758e",
       "range": {
         "startLine": 204,
         "startChar": 31,
@@ -242,6 +470,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f2bca5_193d5977",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66ce085_e67c2bea",
+      "range": {
+        "startLine": 339,
+        "startChar": 50,
+        "endLine": 339,
+        "endChar": 80
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a4edfd9_706f6354",
@@ -255,6 +507,30 @@
       "writtenOn": "2024-07-29T17:31:00Z",
       "side": 1,
       "message": "optional: I would split these into their own tests, there\u0027s not much extra boilerplate and it allows tests to be more focused which\n\n1. provides better info on failure whether just one slot is broken or all slots\n2. allows the Rust test runner to parallelize the tests",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 78
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca617a86_492d4b3d",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a4edfd9_706f6354",
       "range": {
         "startLine": 348,
         "startChar": 0,
@@ -288,6 +564,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6171f4f9_83a0ec92",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done. Made all required method unimplemented!().",
+      "parentUuid": "4b913586_45b1e31d",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e3fd362_44a8e34b",
@@ -311,6 +611,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf27e68_79273254",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done. Changed to a `ZbiContainer`.",
+      "parentUuid": "3e3fd362_44a8e34b",
+      "range": {
+        "startLine": 169,
+        "startChar": 7,
+        "endLine": 169,
+        "endChar": 34
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da8b096b_2144016e",
@@ -324,6 +648,30 @@
       "writtenOn": "2024-07-29T17:31:00Z",
       "side": 1,
       "message": "optional: this is somewhat personal preference, but I\u0027ve never been a huge fan of this struct. It\u0027s a weird combination of the ZBI container and a single ZBI item that seems like it doesn\u0027t really need a special case to manage.\n\nBut if it does make the code significantly cleaner here then it\u0027s fine to reuse.",
+      "range": {
+        "startLine": 1214,
+        "startChar": 11,
+        "endLine": 1214,
+        "endChar": 26
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ca6919_f13a88e8",
+        "filename": "gbl/third_party/libzbi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-29T20:47:48Z",
+      "side": 1,
+      "message": "Done. Removed. Not needed anymore.",
+      "parentUuid": "da8b096b_2144016e",
       "range": {
         "startLine": 1214,
         "startChar": 11,
