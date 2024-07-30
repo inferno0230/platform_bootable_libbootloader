@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5df3e23_5fae02cb",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-30T18:14:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8b9767c1_6ac002cc",
+      "range": {
+        "startLine": 145,
+        "startChar": 39,
+        "endLine": 145,
+        "endChar": 41
+      },
+      "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c13e418_9513bf18",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Very useful comment David, thank you. I tried `LayoutVerified` and pre-calculated entries layout during bytes conversion. Please take a look.",
       "parentUuid": "1c13e418_9513bf18",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 80
+      },
+      "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7bacaab_7da5290b",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-30T18:14:02Z",
+      "side": 1,
+      "message": "Looks good thanks!",
+      "parentUuid": "1b321ebf_b7ebdf7d",
       "range": {
         "startLine": 156,
         "startChar": 0,

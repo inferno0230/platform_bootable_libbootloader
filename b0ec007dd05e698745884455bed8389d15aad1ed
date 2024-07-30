@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdedc906_1ba7d2b4",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-30T18:14:02Z",
+      "side": 1,
+      "message": "optional: should we also provide the `custom` field bytes in case an implementation wants to use them?",
+      "revId": "b0ec007dd05e698745884455bed8389d15aad1ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb1e1ac_fc505da0",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-30T18:14:02Z",
+      "side": 1,
+      "message": "optional: if you want, you can define a `From\u003c\u003e` conversion from other error types to `DtTableError` and the `?` operator will automatically convert `Result`s for you",
+      "range": {
+        "startLine": 125,
+        "startChar": 44,
+        "endLine": 125,
+        "endChar": 51
+      },
+      "revId": "b0ec007dd05e698745884455bed8389d15aad1ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "489a49ad_c0eb344f",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-30T18:14:02Z",
+      "side": 1,
+      "message": "optional: I *think* that since we use `entries_start` and `entries_end` below as `usize`, the compiler can infer what type we want, and these could just be:\n\n```\nlet entries_end \u003d (...).into();\n```\n\nTotally optional though, there\u0027s an argument to be made for explicitly declaring the type for human readers as well.",
+      "range": {
+        "startLine": 126,
+        "startChar": 26,
+        "endLine": 126,
+        "endChar": 41
+      },
+      "revId": "b0ec007dd05e698745884455bed8389d15aad1ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
