@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08204d0e_74819f29",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-30T23:07:31Z",
+      "side": 1,
+      "message": "Thought about it, but decided to keep API as simple as possible since I don\u0027t know about any case when it\u0027s used. Adding this will be really straightforward when we need.",
+      "parentUuid": "fdedc906_1ba7d2b4",
+      "revId": "b0ec007dd05e698745884455bed8389d15aad1ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beb1e1ac_fc505da0",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1386de_c609228f",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-30T23:07:31Z",
+      "side": 1,
+      "message": "That\u0027s exactly what I was looking for, now it looks much cleaner.",
+      "parentUuid": "beb1e1ac_fc505da0",
+      "range": {
+        "startLine": 125,
+        "startChar": 44,
+        "endLine": 125,
+        "endChar": 51
+      },
+      "revId": "b0ec007dd05e698745884455bed8389d15aad1ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "489a49ad_c0eb344f",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-07-30T18:14:02Z",
       "side": 1,
       "message": "optional: I *think* that since we use `entries_start` and `entries_end` below as `usize`, the compiler can infer what type we want, and these could just be:\n\n```\nlet entries_end \u003d (...).into();\n```\n\nTotally optional though, there\u0027s an argument to be made for explicitly declaring the type for human readers as well.",
+      "range": {
+        "startLine": 126,
+        "startChar": 26,
+        "endLine": 126,
+        "endChar": 41
+      },
+      "revId": "b0ec007dd05e698745884455bed8389d15aad1ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6b20ce_7822f025",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-30T23:07:31Z",
+      "side": 1,
+      "message": "`try_into()?` since `safe -\u003e primitive` conversion is unsafe. looks better now",
+      "parentUuid": "489a49ad_c0eb344f",
       "range": {
         "startLine": 126,
         "startChar": 26,
