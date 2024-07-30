@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05855dc0_c0d1779f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-30T01:13:30Z",
+      "side": 1,
+      "message": "Additional files touched due to cleaning up undesired code pattern. Needs code review vote gain.",
+      "revId": "ada3ba45c720f9d478b44ce436a177b226bcb2b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

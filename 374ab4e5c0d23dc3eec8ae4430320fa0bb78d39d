@@ -612,6 +612,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "936251cb_b01bf145",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-30T01:13:30Z",
+      "side": 1,
+      "message": "`GblOps` seems to be written from the beginning to provide default for all methods. And now there are a number of places that are taking advantage of this to reduce mocking to so that only those needed for test are implemented.\n\nI don\u0027t think this is a good pattern for the trait itself. It makes it unclear which methods are required or provided. The current state is a result of tech debt. I\u0027ve removed the default for required methods and updated all places that implement GblOps in the repo.",
+      "parentUuid": "b01b7d31_f4e3e880",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e3fd362_44a8e34b",
