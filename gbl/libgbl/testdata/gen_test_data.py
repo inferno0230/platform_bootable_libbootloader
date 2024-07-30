@@ -83,16 +83,20 @@ def gen_sparse_test_file():
 def gen_zircon_test_images(zbi_tool):
     if not zbi_tool:
         print(
-            "Warning: ZBI tool not provided. Skip regenerating zircon test images"
+            "Warning: ZBI tool not provided. Skipp regenerating zircon test images"
         )
         return
 
+    PSK = AVB_TEST_DATA_DIR / "testkey_cert_psk.pem"
+    ATX_METADATA = AVB_TEST_DATA_DIR / "cert_metadata.bin"
+    TEST_ROLLBACK_INDEX_LOCATION = 1
+    TEST_ROLLBACK_INDEX = 2
     with tempfile.TemporaryDirectory() as temp_dir:
         for suffix in ["a", "b", "r", "slotless"]:
             temp_dir = pathlib.Path(temp_dir)
             random.seed(RNG_SEED_ZIRCON[suffix])
             out_kernel_bin_file = temp_dir / f"zircon_{suffix}.bin"
-            # The first 16 bytes are two u64 integers representing `entry` and
+            # The first 16 bytes are to u64 integers representing `entry` and
             # `reserve_memory_size`.
             # Set `entry` value to 2048 and `reserve_memory_size` to 1024.
             kernel_bytes = int(2048).to_bytes(8, "little") + int(1024).to_bytes(
@@ -109,6 +113,46 @@ def gen_zircon_test_images(zbi_tool):
                     out_zbi_file,
                     "--type=KERNEL_X64",
                     out_kernel_bin_file,
+                ]
+            )
+
+            # Generate vbmeta descriptor.
+            vbmeta_desc = f"{temp_dir}/zircon_{suffix}.vbmeta.desc"
+            subprocess.run(
+                [
+                    AVB_TOOL,
+                    "add_hash_footer",
+                    "--image",
+                    out_zbi_file,
+                    "--partition_name",
+                    "zircon",
+                    "--do_not_append_vbmeta_image",
+                    "--output_vbmeta_image",
+                    vbmeta_desc,
+                    "--partition_size",
+                    "209715200",
+                ]
+            )
+            # Generate vbmeta image
+            vbmeta_img = SCRIPT_DIR / f"vbmeta_{suffix}.bin"
+            subprocess.run(
+                [
+                    AVB_TOOL,
+                    "make_vbmeta_image",
+                    "--output",
+                    vbmeta_img,
+                    "--key",
+                    PSK,
+                    "--algorithm",
+                    "SHA512_RSA4096",
+                    "--public_key_metadata",
+                    ATX_METADATA,
+                    "--include_descriptors_from_image",
+                    vbmeta_desc,
+                    "--rollback_index",
+                    f"{TEST_ROLLBACK_INDEX}",
+                    "--rollback_index_location",
+                    f"{TEST_ROLLBACK_INDEX_LOCATION}",
                 ]
             )
 
