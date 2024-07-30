@@ -66,9 +66,7 @@ def gen_sparse_test_file():
     # For now this requires that img2simg exists on $PATH.
     # It can be built from an Android checkout via `m img2simg`; the resulting
     # binary will be at out/host/linux-x86/bin/img2simg.
-    subprocess.run(
-        ["img2simg", "-s", out_file_raw, SCRIPT_DIR / "sparse_test.bin"]
-    )
+    subprocess.run(["img2simg", "-s", out_file_raw, SCRIPT_DIR / "sparse_test.bin"])
     subprocess.run(
         [
             "img2simg",
@@ -79,25 +77,29 @@ def gen_sparse_test_file():
         ]
     )
 
-
 def gen_zircon_test_images(zbi_tool):
     if not zbi_tool:
-        print(
-            "Warning: ZBI tool not provided. Skip regenerating zircon test images"
-        )
+        print("Warning: ZBI tool not provided. Skipp regernating zircon test images")
         return
 
+    PSK = AVB_TEST_DATA_DIR / "testkey_cert_psk.pem"
+    ATX_METADATA = AVB_TEST_DATA_DIR / "cert_metadata.bin"
+    # slot_suffix: (rollback_index_location, rollback_index_index)
+    slot_rollback_config = {
+        "a": (1, 2),
+        "b": (3, 4),
+        "r": (5, 6),
+        "slotless": (7, 8),
+    }
     with tempfile.TemporaryDirectory() as temp_dir:
         for suffix in ["a", "b", "r", "slotless"]:
             temp_dir = pathlib.Path(temp_dir)
             random.seed(RNG_SEED_ZIRCON[suffix])
             out_kernel_bin_file = temp_dir / f"zircon_{suffix}.bin"
-            # The first 16 bytes are two u64 integers representing `entry` and
+            # The first 16 bytes are to u64 integers representing `entry` and
             # `reserve_memory_size`.
             # Set `entry` value to 2048 and `reserve_memory_size` to 1024.
-            kernel_bytes = int(2048).to_bytes(8, "little") + int(1024).to_bytes(
-                8, "little"
-            )
+            kernel_bytes = int(2048).to_bytes(8, "little") + int(1024).to_bytes(8, "little")
             kernel_bytes += random.randbytes(8 * SZ_KB - 16)
             out_kernel_bin_file.write_bytes(kernel_bytes)
             out_zbi_file = SCRIPT_DIR / f"zircon_{suffix}.zbi"
@@ -111,6 +113,66 @@ def gen_zircon_test_images(zbi_tool):
                     out_kernel_bin_file,
                 ]
             )
+
+            # Generate vbmeta descriptor.
+            vbmeta_desc = f"{temp_dir}/zircon_{suffix}.vbmeta.desc"            
+            subprocess.run(
+                [
+                    AVB_TOOL,
+                    "add_hash_footer",
+                    "--image",
+                    out_zbi_file,
+                    "--partition_name",
+                    "zircon",
+                    "--do_not_append_vbmeta_image",
+                    "--output_vbmeta_image",
+                    vbmeta_desc,
+                    "--partition_size",
+                    "209715200",
+                ]
+            )
+            # Generate two cmdline ZBI items to add as property descriptors to vbmeta
+            # image for test.
+            vbmeta_prop_args = []
+            for i in range(2):
+                prop_zbi_payload = f"{temp_dir}/prop_zbi_payload_{i}.bin"
+                subprocess.run(
+                    [
+                        zbi_tool,
+                        "--output",
+                        prop_zbi_payload,
+                        "--type=CMDLINE",
+                        f"--entry=vb_prop_{i}=val",
+                    ]
+                )
+                vbmeta_prop_args += ["--prop_from_file", f"zbi_vb_prop_{i}:{prop_zbi_payload}"]
+                # Also adds a property where the key name does not starts with
+                # "zbi". The item should not be processed.
+                vbmeta_prop_args += ["--prop_from_file", f"vb_prop_{i}:{prop_zbi_payload}"]
+            #vbmeta_prop_args = []
+            # Generate vbmeta image
+            vbmeta_img = SCRIPT_DIR / f"vbmeta_{suffix}.bin"
+            rollback_index_location, rollback_index = slot_rollback_config[suffix]
+            subprocess.run(
+            [
+                AVB_TOOL,
+                "make_vbmeta_image",
+                "--output",
+                vbmeta_img,
+                "--key",
+                PSK,
+                "--algorithm",
+                "SHA512_RSA4096",
+                "--public_key_metadata",
+                ATX_METADATA,
+                "--include_descriptors_from_image",
+                vbmeta_desc,
+                "--rollback_index",
+                f"{rollback_index}",
+                "--rollback_index_location",
+                f"{rollback_index_location}",
+            ] + vbmeta_prop_args
+        )
 
 
 # Generates test data for A/B slot Manager writeback test
@@ -160,9 +222,7 @@ def gen_vbmeta():
     # Also create a corrupted version of the permanent attributes to test failure.
     # This is a little bit of a pain but we don't have an easy way to do a SHA256 in Rust
     # at the moment so we can't generate it on the fly.
-    bad_attrs = bytearray(
-        (SCRIPT_DIR / "cert_permanent_attributes.bin").read_bytes()
-    )
+    bad_attrs = bytearray((SCRIPT_DIR / "cert_permanent_attributes.bin").read_bytes())
     bad_attrs[4] ^= 0x01  # Bytes 0-3 = version, byte 4 starts the public key.
     (SCRIPT_DIR / "cert_permanent_attributes.bad.bin").write_bytes(bad_attrs)
     hash_bytes = sha256_hash(SCRIPT_DIR / "cert_permanent_attributes.bad.bin")
@@ -244,14 +304,14 @@ def gen_vbmeta():
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=__doc__,
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-    )
+        formatter_class=argparse.RawDescriptionHelpFormatter)
 
-    parser.add_argument(
-        "--zbi_tool", default="", help="Path to the Fuchsia ZBI tool"
-    )
+    parser.add_argument("--zbi_tool",
+                        default="",
+                        help="Path to the Fuchsia ZBI tool")
 
     return parser.parse_args()
+
 
 
 if __name__ == "__main__":

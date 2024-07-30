@@ -669,6 +669,23 @@ impl<B: ByteSliceMut + PartialEq> ZbiContainer<B> {
         }
         Ok(())
     }
+
+    /// Extends a ZBI container with another ZBI container stored on a potentially unaligned buffer.
+    pub fn extend_unaligned(&mut self, other: &[u8]) -> ZbiResult<()> {
+        let sz = self.get_payload_length_usize();
+        let remains = &mut self.buffer[sz..];
+        // Copies `other` to `dst` which is guaranteed aligned.
+        let dst = remains.get_mut(..other.len()).ok_or(ZbiError::TooBig)?;
+        dst.clone_from_slice(other);
+        // Checks the incoming container and extract payload length (without padding).
+        let new_payload_len = ZbiContainer::parse(&mut dst[..])?.header.length;
+        // Shifts forward the payload to remove the ZBI header. This effectively appends the payload.
+        dst.copy_within(size_of::<ZbiHeader>().., 0);
+        self.set_payload_length_usize(
+            sz + usize::try_from(new_payload_len).map_err(|_| ZbiError::LengthOverflow)?,
+        )?;
+        self.align_tail()
+    }
 }
 
 impl<B: ByteSlice + PartialEq + DerefMut> ZbiContainer<B> {
@@ -1236,6 +1253,32 @@ fn is_zbi_aligned(buffer: &impl ByteSlice) -> ZbiResult<()> {
         0 => Ok(()),
         _ => Err(ZbiError::BadAlignment),
     }
+}
+
+/// Merges two ZBI container stored on the same buffer.
+///
+/// # Args:
+///
+/// * `buffer`: The buffer that contains the two ZBI containers. The first container must start from the beginning.
+/// * `second_start`: The offset to the second container in the buffer.
+pub fn merge_within(buffer: &mut [u8], second_start: usize) -> ZbiResult<()> {
+    let first_container_size = ZbiContainer::parse(&mut buffer[..])?.container_size();
+    if first_container_size > second_start {
+        return Err(ZbiError::Error);
+    }
+    let second_payload_len =
+        ZbiContainer::parse(&mut buffer[second_start..])?.get_payload_length_usize();
+    // Copy the payload directly to the end of the first.
+    let second_payload_start = second_start + size_of::<ZbiHeader>();
+    let second_payload_end = second_payload_start + second_payload_len;
+    buffer.copy_within(second_payload_start..second_payload_end, first_container_size);
+    // Updates first ZBI header length
+    let hdr = Ref::<_, ZbiHeader>::new_from_prefix(buffer).unwrap().0.into_mut();
+    hdr.length = hdr
+        .length
+        .checked_add(u32::try_from(second_payload_len).unwrap())
+        .ok_or(ZbiError::LengthOverflow)?;
+    Ok(())
 }
 
 #[cfg(test)]
