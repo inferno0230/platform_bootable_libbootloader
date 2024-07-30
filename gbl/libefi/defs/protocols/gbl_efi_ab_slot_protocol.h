@@ -15,8 +15,8 @@
  *
  */
 
-#ifndef __AB_SLOT_PROTOCOL_H__
-#define __AB_SLOT_PROTOCOL_H__
+#ifndef __GBL_EFI_AB_SLOT_PROTOCOL_H__
+#define __GBL_EFI_AB_SLOT_PROTOCOL_H__
 
 #include "system_table.h"
 #include "types.h"
