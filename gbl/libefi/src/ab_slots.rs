@@ -26,7 +26,7 @@ use gbl::slots::{
 use crate::defs::{
     EFI_BOOT_REASON_BOOTLOADER, EFI_BOOT_REASON_EMPTY_EFI_BOOT_REASON, EFI_BOOT_REASON_RECOVERY,
 };
-use crate::protocol::{ab_slot, Protocol};
+use crate::protocol::{gbl_efi_ab_slot as ab_slot, Protocol};
 use crate::ErrorTypes;
 
 const SUBREASON_BUF_LEN: usize = 64;
