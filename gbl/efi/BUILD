@@ -54,6 +54,7 @@ rust_binary(
         "@gbl//libboot",
         "@gbl//libbootconfig",
         "@gbl//libbootimg",
+        "@gbl//libdtboimg",
         "@gbl//libdttable",
         "@gbl//libefi",
         "@gbl//libfastboot",
