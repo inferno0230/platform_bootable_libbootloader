@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffc3547a_8e82eca8",
+        "filename": "gbl/libdttable/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-30T01:29:16Z",
+      "side": 1,
+      "message": "Can `rustc_flags \u003d ANDROID_RUST_LINTS,` be added to this target?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f093a4a_0e20c756",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-30T01:29:16Z",
+      "side": 1,
+      "message": "nit: Documents for public fields.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24a47a6c_5c31e3a6",
         "filename": "gbl/libdttable/src/lib.rs",
         "patchSetId": 3
