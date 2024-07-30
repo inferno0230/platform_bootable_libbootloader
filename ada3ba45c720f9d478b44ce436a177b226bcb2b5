@@ -16,6 +16,29 @@
       "message": "Additional files touched due to cleaning up undesired code pattern. Needs code review vote gain.",
       "revId": "ada3ba45c720f9d478b44ce436a177b226bcb2b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b49140_f26719c8",
+        "filename": "gbl/third_party/libzbi/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-30T16:43:33Z",
+      "side": 1,
+      "message": "nit: could this overflow if we\u0027re running 32-bit and the kernel payload is the maximum size?",
+      "range": {
+        "startLine": 368,
+        "startChar": 25,
+        "endLine": 368,
+        "endChar": 86
+      },
+      "revId": "ada3ba45c720f9d478b44ce436a177b226bcb2b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

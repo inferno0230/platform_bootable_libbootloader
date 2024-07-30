@@ -636,6 +636,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "add00da1_abde20ab",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-30T16:43:33Z",
+      "side": 1,
+      "message": "Perfect thanks, I didn\u0027t realize how many places were depending on this but I think this is a good change.",
+      "parentUuid": "936251cb_b01bf145",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "374ab4e5c0d23dc3eec8ae4430320fa0bb78d39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e3fd362_44a8e34b",
