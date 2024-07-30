@@ -23,8 +23,8 @@ use efi::{
 };
 use gbl_async::block_on;
 use gbl_storage::{
-    check_part_unique, read_unique_gpt_partition, AsAsyncGptDeviceIter, AsyncBlockDevice,
-    AsyncGptDevice, BlockInfo, BlockIoAsync, BlockIoError, GptCache, Partition,
+    check_part_unique, read_unique_gpt_partition, write_unique_gpt_partition, AsAsyncGptDeviceIter,
+    AsyncBlockDevice, AsyncGptDevice, BlockInfo, BlockIoAsync, BlockIoError, GptCache, Partition,
 };
 use safemath::SafeNum;
 
@@ -151,6 +151,16 @@ impl<'a> EfiMultiBlockDevices<'a> {
     /// Checks uniqueness of and reads from a GPT partition synchronously.
     pub fn read_gpt_partition_sync(&mut self, part: &str, off: u64, out: &mut [u8]) -> Result<()> {
         block_on(self.read_gpt_partition(part, off, out))
+    }
+
+    /// Checks uniqueness of and writes to a GPT partition
+    pub async fn write_gpt_partition(
+        &mut self,
+        part: &str,
+        off: u64,
+        buf: &mut [u8],
+    ) -> Result<()> {
+        Ok(write_unique_gpt_partition(self, part, off, buf).await?)
     }
 
     /// Finds a partition.

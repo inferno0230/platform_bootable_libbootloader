@@ -25,7 +25,12 @@ use core::{
     result::Result,
 };
 use gbl_async::block_on;
-use zbi::ZbiContainer;
+
+// Re-exports of types from other dependencies that appear in the APIs of this library.
+pub use avb::{
+    CertPermanentAttributes, IoError as AvbIoError, IoResult as AvbIoResult, SHA256_DIGEST_SIZE,
+};
+pub use zbi::ZbiContainer;
 
 use super::slots;
 
@@ -63,6 +68,43 @@ impl From<&'static str> for GblOpsError {
     fn from(val: &'static str) -> Self {
         Self(Some(val))
     }
+}
+
+/// `GblAvbOps` contains libavb backend interfaces needed by GBL.
+///
+/// The trait is a selective subset of the interfaces in `avb::Ops` and `avb::CertOps`. The rest of the APIs are either not relevant to or implemented and managed by GBL APIs.
+pub trait GblAvbOps {
+    /// Returns if device is in an unlocked state.
+    ///
+    /// The interface has the same requirement as `avb::Ops::read_is_device_unlocked`.
+    fn avb_read_is_device_unlocked(&mut self) -> AvbIoResult<bool>;
+
+    /// Reads the AVB rollback index at the given location
+    ///
+    /// The interface has the same requirement as `avb::Ops::read_rollback_index`.
+    fn avb_read_rollback_index(&mut self, _rollback_index_location: usize) -> AvbIoResult<u64>;
+
+    /// Writes the AVB rollback index at the given location.
+    ///
+    /// The interface has the same requirement as `avb::Ops::write_rollback_index`.
+    fn avb_write_rollback_index(
+        &mut self,
+        _rollback_index_location: usize,
+        _index: u64,
+    ) -> AvbIoResult<()>;
+
+    /// Read AVB certificate extension permanent attributes.
+    ///
+    /// The interface has the same requirement as `avb::CertOps::read_permanent_attributes`.
+    fn avb_cert_read_permanent_attributes(
+        &mut self,
+        attributes: &mut CertPermanentAttributes,
+    ) -> AvbIoResult<()>;
+
+    /// Read AVB certificate extension permanent attributes hash.
+    ///
+    /// The interface has the same requirement as `avb::CertOps::read_permanent_attributes_hash`.
+    fn avb_cert_read_permanent_attributes_hash(&mut self) -> AvbIoResult<[u8; SHA256_DIGEST_SIZE]>;
 }
 
 // https://stackoverflow.com/questions/41081240/idiomatic-callbacks-in-rust
@@ -157,6 +199,18 @@ pub trait GblOps {
         block_device: &'a mut B,
         boot_token: slots::BootToken,
     ) -> GblResult<slots::Cursor<'a, B>>;
+
+    /// Returns an implementation of `GblAvbOps`
+    ///
+    /// Users that don't need verified boot can returns `Self::avb_ops_none()`.
+    fn avb_ops(&mut self) -> Option<impl GblAvbOps> {
+        Self::avb_ops_none()
+    }
+
+    /// Returns a `None` instance for `Option<impl GblAvbOps>`. This can be used as the implementation of `Self::avb_ops()` if users don't need verified boot.
+    fn avb_ops_none() -> Option<impl GblAvbOps> {
+        None::<GblAvbOpsNull>
+    }
 }
 
 /// Default [GblOps] implementation that returns errors and does nothing.
@@ -217,6 +271,38 @@ impl GblOps for DefaultGblOps {
         block_device: &'a mut B,
         boot_token: slots::BootToken,
     ) -> GblResult<slots::Cursor<'a, B>> {
+        unimplemented!();
+    }
+}
+
+/// `GblAvbOpsNull` provides placeholder implementation for `GblAvbOps`. All methods are `unimplemented!()`. The type is used for plugging in `None::<GblAvbOpsNull>` for return by `GblOps::avb_ops_none()`
+struct GblAvbOpsNull {}
+
+impl GblAvbOps for GblAvbOpsNull {
+    fn avb_read_is_device_unlocked(&mut self) -> AvbIoResult<bool> {
+        unimplemented!();
+    }
+
+    fn avb_read_rollback_index(&mut self, _rollback_index_location: usize) -> AvbIoResult<u64> {
+        unimplemented!();
+    }
+
+    fn avb_write_rollback_index(
+        &mut self,
+        _rollback_index_location: usize,
+        _index: u64,
+    ) -> AvbIoResult<()> {
+        unimplemented!();
+    }
+
+    fn avb_cert_read_permanent_attributes(
+        &mut self,
+        attributes: &mut CertPermanentAttributes,
+    ) -> AvbIoResult<()> {
+        unimplemented!();
+    }
+
+    fn avb_cert_read_permanent_attributes_hash(&mut self) -> AvbIoResult<[u8; SHA256_DIGEST_SIZE]> {
         unimplemented!();
     }
 }

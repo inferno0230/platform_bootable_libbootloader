@@ -14,18 +14,29 @@
 
 //! Implements [Gbl::Ops] for the EFI environment.
 
-use crate::{error::GblEfiError, utils::wait_key_stroke};
-
-use core::fmt::Write;
+use crate::{
+    efi_blocks::EfiMultiBlockDevices,
+    error::GblEfiError,
+    utils::{get_efi_fdt, wait_key_stroke},
+};
+use core::{ffi::CStr, fmt::Write};
 use efi::{efi_print, efi_println, EfiEntry};
+use fdt::Fdt;
 use libgbl::{
     slots::{BootToken, Cursor},
     BootImages, GblOps, GblOpsError, Result as GblResult,
 };
 use zbi::ZbiContainer;
 
-pub struct Ops<'a> {
+pub struct Ops<'a, 'b> {
     pub efi_entry: &'a EfiEntry,
+    pub blks: Option<&'b mut EfiMultiBlockDevices<'a>>,
+}
+
+impl<'a> Ops<'a, '_> {
+    fn get_blks_checked(&mut self) -> Result<&mut EfiMultiBlockDevices<'a>, GblOpsError> {
+        Ok(*self.blks.as_mut().ok_or("Blocks not available")?)
+    }
 }
 
 // TODO(b/355217848): figure out a better way to propagate the error type we actually want;
@@ -36,7 +47,7 @@ impl From<GblEfiError> for GblOpsError {
     }
 }
 
-impl GblOps for Ops<'_> {
+impl GblOps for Ops<'_, '_> {
     fn console_out(&mut self) -> Option<&mut dyn Write> {
         unimplemented!();
     }
@@ -58,31 +69,49 @@ impl GblOps for Ops<'_> {
 
     async fn read_from_partition(
         &mut self,
-        _: &str,
-        _: u64,
-        _: &mut [u8],
+        part: &str,
+        off: u64,
+        out: &mut [u8],
     ) -> Result<(), GblOpsError> {
-        unimplemented!();
+        self.get_blks_checked()?
+            .read_gpt_partition(part, off, out)
+            .await
+            .map_err(|_| "Read failed".into())
     }
 
     async fn write_to_partition(
         &mut self,
-        _: &str,
-        _: u64,
-        _: &mut [u8],
+        part: &str,
+        off: u64,
+        data: &mut [u8],
     ) -> Result<(), GblOpsError> {
-        unimplemented!();
+        self.get_blks_checked()?
+            .write_gpt_partition(part, off, data)
+            .await
+            .map_err(|_| "Write failed".into())
     }
 
-    fn partition_size(&mut self, _: &str) -> Result<Option<u64>, GblOpsError> {
-        unimplemented!();
+    fn partition_size(&mut self, part: &str) -> Result<Option<u64>, GblOpsError> {
+        Ok(self.get_blks_checked()?.find_partition(part).and_then(|v| Ok(v.size()?)).ok())
     }
 
     fn zircon_add_device_zbi_items(
         &mut self,
-        _: &mut ZbiContainer<&mut [u8]>,
+        container: &mut ZbiContainer<&mut [u8]>,
     ) -> Result<(), GblOpsError> {
-        unimplemented!();
+        // TODO(): Switch to use OS configuration protocol once it is implemented on existing platforms such as VIM3.
+        match get_efi_fdt(&self.efi_entry) {
+            Some((_, fdt_bytes)) => {
+                let fdt = Fdt::new(fdt_bytes).map_err(|_| "Invalid FDT")?;
+                match fdt.get_property("zircon", CStr::from_bytes_with_nul(b"zbi-blob\0").unwrap()) {
+                    Ok(blob) => {
+                        Ok(container.extend_unaligned(blob).map_err(|_| "Failed to append ZBI items")?)
+                    }
+                    _ => Ok(()),
+                }
+            }
+            _ => Ok(()),
+        }
     }
 
     fn do_fastboot<B: gbl_storage::AsBlockDevice>(&self, _: &mut Cursor<B>) -> GblResult<()> {

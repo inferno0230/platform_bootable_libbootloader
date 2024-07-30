@@ -56,21 +56,24 @@ fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -
     // SAFETY: Called only once here upon EFI app entry.
     let entry = unsafe { initialize(image_handle, systab_ptr)? };
 
-    let mut ops = ops::Ops { efi_entry: &entry };
-
     efi_println!(entry, "****Rust EFI Application****");
     if let Ok(v) = loaded_image_path(&entry) {
         efi_println!(entry, "Image path: {}", v);
     }
 
-    match ops.should_stop_in_fastboot() {
-        Ok(true) => {
-            fastboot::fastboot(&entry)?;
-        }
-        Ok(false) => {}
-        Err(e) => {
-            efi_println!(entry, "Warning: error while checking fastboot trigger ({:?})", e);
-            efi_println!(entry, "Ignoring error and continuing with normal boot");
+    {
+        let mut blks = crate::efi_blocks::find_block_devices(&entry)?;
+        let mut ops = ops::Ops { efi_entry: &entry, blks: Some(&mut blks) };
+
+        match ops.should_stop_in_fastboot() {
+            Ok(true) => {
+                fastboot::fastboot(&entry)?;
+            }
+            Ok(false) => {}
+            Err(e) => {
+                efi_println!(entry, "Warning: error while checking fastboot trigger ({:?})", e);
+                efi_println!(entry, "Ignoring error and continuing with normal boot");
+            }
         }
     }
 
