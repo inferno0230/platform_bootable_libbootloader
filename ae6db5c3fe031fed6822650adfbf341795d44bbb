@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf13295_65e340d0",
+        "filename": "gbl/libdttable/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-30T17:53:40Z",
+      "side": 1,
+      "message": "Added and fixed missing lint issues. Thank you!",
+      "parentUuid": "ffc3547a_8e82eca8",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f093a4a_0e20c756",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-30T01:29:16Z",
       "side": 1,
       "message": "nit: Documents for public fields.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4b64af_b17b4202",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-30T17:53:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f093a4a_0e20c756",
       "range": {
         "startLine": 108,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b9767c1_6ac002cc",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-30T17:53:40Z",
+      "side": 1,
+      "message": "Use `SafeNum`",
+      "parentUuid": "24a47a6c_5c31e3a6",
+      "range": {
+        "startLine": 145,
+        "startChar": 39,
+        "endLine": 145,
+        "endChar": 41
+      },
+      "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c13e418_9513bf18",
         "filename": "gbl/libdttable/src/lib.rs",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2024-07-29T23:03:14Z",
       "side": 1,
       "message": "nit: I think there are zerocopy APIs to turn a byte buffer into a slice of entries, could we use those to avoid having to do offset math ourselves? e.g. something like:\n\n```\nlet entries_size \u003d entry_size * entry_count;\nlet entries \u003d DtTableHeaderEntry::slice_from(\u0026self.buffer[entries_offset..entries_offset + entries_size]);\nentries[n]\n```\n\nif that\u0027s not possible, then we should also check here to make sure n \u003c entry_count",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 80
+      },
+      "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b321ebf_b7ebdf7d",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-30T17:53:40Z",
+      "side": 1,
+      "message": "Very useful comment David, thank you. I tried `LayoutVerified` and pre-calculated entries layout during bytes conversion. Please take a look.",
+      "parentUuid": "1c13e418_9513bf18",
       "range": {
         "startLine": 156,
         "startChar": 0,
@@ -124,6 +220,24 @@
       "side": 1,
       "message": "Oops I meant \"needs to be run manually\"",
       "parentUuid": "54180377_27ede8fb",
+      "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a012036_3b7f9b6f",
+        "filename": "gbl/libdttable/test/gen_test_dttable.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-30T17:53:40Z",
+      "side": 1,
+      "message": "Added here and libfdt",
+      "parentUuid": "d8ce69de_b62f6f33",
       "revId": "ae6db5c3fe031fed6822650adfbf341795d44bbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
