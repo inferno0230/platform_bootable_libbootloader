@@ -180,7 +180,7 @@ mod test {
     use core::ptr::null_mut;
     use gbl::{
         slots::{Bootability, Cursor, RecoveryTarget, UnbootableReason},
-        BootImages, Gbl, GblOps, GblOpsError, Result as GblResult,
+        BootImages, Gbl, GblAvbOps, GblOps, GblOpsError, Result as GblResult,
     };
     use gbl_storage_testlib::TestBlockDevice;
     // TODO(b/350526796): use ptr.is_aligned() when Rust 1.79 is in Android
@@ -299,6 +299,10 @@ mod test {
         ) -> GblResult<Cursor<'a, B>> {
             self.manager.boot_token = Some(boot_token);
             Ok(Cursor { ctx: &mut self.manager, block_dev })
+        }
+
+        fn avb_ops(&mut self) -> Option<impl GblAvbOps> {
+            Self::avb_ops_none()
         }
     }
 

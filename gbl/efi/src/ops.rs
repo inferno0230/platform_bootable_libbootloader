@@ -20,7 +20,7 @@ use core::fmt::Write;
 use efi::{efi_print, efi_println, EfiEntry};
 use libgbl::{
     slots::{BootToken, Cursor},
-    BootImages, GblOps, GblOpsError, Result as GblResult,
+    BootImages, GblAvbOps, GblOps, GblOpsError, Result as GblResult,
 };
 use zbi::ZbiContainer;
 
@@ -95,5 +95,9 @@ impl GblOps for Ops<'_> {
         _: BootToken,
     ) -> GblResult<Cursor<'a, B>> {
         unimplemented!();
+    }
+
+    fn avb_ops(&mut self) -> Option<impl GblAvbOps> {
+        Self::avb_ops_none()
     }
 }
