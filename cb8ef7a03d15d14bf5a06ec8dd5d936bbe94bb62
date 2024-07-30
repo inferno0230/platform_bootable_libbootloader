@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cc393d_dd971d81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-30T23:56:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8036bf27_cfde6f3f",
+      "revId": "cb8ef7a03d15d14bf5a06ec8dd5d936bbe94bb62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b268381_9c8244e6",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6578c88f_524215e3",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-30T23:56:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b268381_9c8244e6",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 39
+      },
+      "revId": "cb8ef7a03d15d14bf5a06ec8dd5d936bbe94bb62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d873755_39825c52",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-07-30T23:40:21Z",
       "side": 1,
       "message": "What about `gbl_efi_ab_slot` so that it\u0027s consistent to the two below?",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "cb8ef7a03d15d14bf5a06ec8dd5d936bbe94bb62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2af458_13464bf7",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-30T23:56:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d873755_39825c52",
       "range": {
         "startLine": 25,
         "startChar": 8,
