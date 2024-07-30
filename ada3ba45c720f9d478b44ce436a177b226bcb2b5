@@ -39,6 +39,30 @@
       },
       "revId": "ada3ba45c720f9d478b44ce436a177b226bcb2b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f326b2_7601c635",
+        "filename": "gbl/third_party/libzbi/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-07-30T17:06:04Z",
+      "side": 1,
+      "message": "I think this should be safe because container is parsed successfully at this point. It should guarantee that container is valid and fits in a buffer and the size shouldn\u0027t overflow usize.",
+      "parentUuid": "86b49140_f26719c8",
+      "range": {
+        "startLine": 368,
+        "startChar": 25,
+        "endLine": 368,
+        "endChar": 86
+      },
+      "revId": "ada3ba45c720f9d478b44ce436a177b226bcb2b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
