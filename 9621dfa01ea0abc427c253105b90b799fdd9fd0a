@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfc9a7a_17de9bb4",
+        "filename": "gbl/libdtboimg/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-31T17:02:43Z",
+      "side": 1,
+      "message": "Do we expect to support other standards in the future? I was under the impression that the https://source.android.com/docs/core/architecture/dto/partitions structure was the only one Android cares about",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "9621dfa01ea0abc427c253105b90b799fdd9fd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
