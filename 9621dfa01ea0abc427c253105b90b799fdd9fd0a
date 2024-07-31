@@ -46,6 +46,30 @@
       },
       "revId": "9621dfa01ea0abc427c253105b90b799fdd9fd0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f9cd16_0e4d4929",
+        "filename": "gbl/libdtboimg/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-31T17:24:45Z",
+      "side": 1,
+      "message": "IMO this feels a bit unnecessary if we don\u0027t currently know of any other formats we might support, we might as well just use `DtTableImage` directly. I find that Rust tends to have a lot of structs/classes and it\u0027s often hard for a reader to remember some of the finer distinctions - if we can simplify the type hierarchy a bit by avoid a single-value enum it seems better.\n\nBut I don\u0027t feel super strongly about it, if you think that this does make the code more maintainable/readable then I\u0027ll leave the decision up to you :)",
+      "parentUuid": "622788ff_00049726",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "9621dfa01ea0abc427c253105b90b799fdd9fd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
