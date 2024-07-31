@@ -70,6 +70,30 @@
       },
       "revId": "9621dfa01ea0abc427c253105b90b799fdd9fd0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3540f252_dbfa96bf",
+        "filename": "gbl/libdtboimg/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-31T21:13:28Z",
+      "side": 1,
+      "message": "I\u0027ve seen a different way of placing multiple DTs rather then using dt table format. But it was vendor_boot partition and i don\u0027t think it\u0027s actually can be applicable to dtbo/dtb partition any soon.\n\nI\u0027m agree having one more module is too much for now.",
+      "parentUuid": "f6f9cd16_0e4d4929",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "9621dfa01ea0abc427c253105b90b799fdd9fd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
