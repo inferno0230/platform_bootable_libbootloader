@@ -22,6 +22,30 @@
       },
       "revId": "4d68a7b6126e05622c6a530cfd308a2fca6b8a1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d4ee77_998f60d3",
+        "filename": "gbl/libefi/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-07-31T17:22:25Z",
+      "side": 1,
+      "message": "Good point, non-namespaced enums mean we need to be more explicit with variants.",
+      "parentUuid": "703f45d1_f88e0c8e",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "4d68a7b6126e05622c6a530cfd308a2fca6b8a1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
