@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703f45d1_f88e0c8e",
+        "filename": "gbl/libefi/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-07-31T17:21:22Z",
+      "side": 1,
+      "message": "All the names defined here should probably also use the `GblEfi*` prefix, WDYT?",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "4d68a7b6126e05622c6a530cfd308a2fca6b8a1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
