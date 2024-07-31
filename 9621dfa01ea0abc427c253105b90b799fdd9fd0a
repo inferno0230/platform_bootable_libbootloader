@@ -22,6 +22,30 @@
       },
       "revId": "9621dfa01ea0abc427c253105b90b799fdd9fd0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "622788ff_00049726",
+        "filename": "gbl/libdtboimg/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-07-31T17:20:10Z",
+      "side": 1,
+      "message": "None I\u0027m aware of now, but decided to keep the image API friendly for that case. What is your opinion on that?",
+      "parentUuid": "edfc9a7a_17de9bb4",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "9621dfa01ea0abc427c253105b90b799fdd9fd0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
