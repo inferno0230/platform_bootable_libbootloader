@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "182c9a83_45228e79",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done. I\u0027ve added a note. I\u0027ll take a look how it can be used in our constrained usage as we add more.",
+      "parentUuid": "10cce0cd_e3b4fbb2",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 291,
+        "endChar": 48
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0797adac_f580a6e2",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-01T21:13:33Z",
       "side": 1,
       "message": "optional: [array_map](https://docs.rs/array_map/latest/array_map/) might provide a more idiomatic interface here, but probably not worth it unless the create is already imported and ready to use.",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 66
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ec1f0d_1897b4de",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done. It\u0027s not imported yet. Added comment that if we have other more complicated that imports it we can use it here as well.",
+      "parentUuid": "0797adac_f580a6e2",
       "range": {
         "startLine": 37,
         "startChar": 18,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "708cdedf_5178d7c4",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Changed to Io.",
+      "parentUuid": "a026ae76_59c3e5c1",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e584b07_f645b0d5",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-08-01T21:13:33Z",
       "side": 1,
       "message": "Do we need this? It looks like `self.partition_size()` already returns a `u64` directly.",
+      "range": {
+        "startLine": 70,
+        "startChar": 42,
+        "endLine": 70,
+        "endChar": 83
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4942ae8a_0cb0be99",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done. Removed unnecessary map_err.",
+      "parentUuid": "8e584b07_f645b0d5",
       "range": {
         "startLine": 70,
         "startChar": 42,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba3bf00_aec886a9",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done. Needs to keep to compute partial read size.",
+      "parentUuid": "8d915113_ed225173",
+      "range": {
+        "startLine": 72,
+        "startChar": 20,
+        "endLine": 72,
+        "endChar": 34
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "302a2c9a_e6a3db0f",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-08-01T21:13:33Z",
       "side": 1,
       "message": "optional nit: `AVB_IO_RESULT_ERROR_INVALID_VALUE_SIZE` is documented to be used only for persistent named values, so this might be confusing for a developer if they see this error when they aren\u0027t using that feature. Even though it\u0027s less descriptive in this case, we may want to use a generic `Io` error to avoid confusion.",
+      "range": {
+        "startLine": 74,
+        "startChar": 35,
+        "endLine": 74,
+        "endChar": 51
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2978cebd_67ea8400",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done. Changed to Io",
+      "parentUuid": "302a2c9a_e6a3db0f",
       "range": {
         "startLine": 74,
         "startChar": 35,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc2ab72_d90b3322",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done. Added supports and test for partial read.",
+      "parentUuid": "c9193d23_009a60f9",
+      "range": {
+        "startLine": 78,
+        "startChar": 58,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6f93cd4_0a459db3",
@@ -192,6 +360,30 @@
       "writtenOn": "2024-08-01T21:13:33Z",
       "side": 1,
       "message": "We do use persistent values on Sherlock/Nelson, maybe \"Unimplemented until needed\" or something to indicate that Fuchsia might use this in the future but doesn\u0027t need it yet?",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 33
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aacfd4c_97206678",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done. Added note that fuchsia might need this.",
+      "parentUuid": "e6f93cd4_0a459db3",
       "range": {
         "startLine": 134,
         "startChar": 8,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e34fec4_aa93a38b",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bcedc87_e6f8d882",
+      "range": {
+        "startLine": 176,
+        "startChar": 11,
+        "endLine": 176,
+        "endChar": 18
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e481c11c_cc03994b",
@@ -238,6 +454,30 @@
       "writtenOn": "2024-08-01T21:13:33Z",
       "side": 1,
       "message": "I think our version of rustc should support C-string literals, does this work?\n\n```\nSlotIndex::A \u003d\u003e c\"_a\",\n... etc ...\n```",
+      "range": {
+        "startLine": 199,
+        "startChar": 23,
+        "endLine": 199,
+        "endChar": 68
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe2911f_7fd3dd3d",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e481c11c_cc03994b",
       "range": {
         "startLine": 199,
         "startChar": 23,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6ecd9c_8d863434",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done. Always give AVB_HASHTREE_ERROR_MODE_EIO. And commented that it\u0027s dont-care for fuchsia",
+      "parentUuid": "451907db_da81d82c",
+      "range": {
+        "startLine": 218,
+        "startChar": 12,
+        "endLine": 218,
+        "endChar": 62
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71986766_35168f1f",
@@ -284,6 +548,30 @@
       "writtenOn": "2024-08-01T21:13:33Z",
       "side": 1,
       "message": "same re: C-string literals",
+      "range": {
+        "startLine": 233,
+        "startChar": 23,
+        "endLine": 233,
+        "endChar": 72
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20822afd_5ab2db6f",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71986766_35168f1f",
       "range": {
         "startLine": 233,
         "startChar": 23,
@@ -317,6 +605,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b0354a_ea9b2b6c",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27544bad_a9a36aab",
+      "range": {
+        "startLine": 234,
+        "startChar": 47,
+        "endLine": 234,
+        "endChar": 62
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "180cad41_fe509059",
@@ -330,6 +642,30 @@
       "writtenOn": "2024-08-01T21:13:33Z",
       "side": 1,
       "message": "What\u0027s this buffer?",
+      "range": {
+        "startLine": 242,
+        "startChar": 81,
+        "endLine": 242,
+        "endChar": 89
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9326a70a_a35892a4",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done. Corrected to `zbi_kernel`",
+      "parentUuid": "180cad41_fe509059",
       "range": {
         "startLine": 242,
         "startChar": 81,
@@ -363,6 +699,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "614b40eb_a700318f",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "238a6706_12742fa1",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 53
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3a9ae8a_66c2eee3",
@@ -386,6 +746,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d6ce1f_1ac6db1a",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done. Removed. Not needed.",
+      "parentUuid": "b3a9ae8a_66c2eee3",
+      "range": {
+        "startLine": 325,
+        "startChar": 12,
+        "endLine": 325,
+        "endChar": 23
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64e72212_52f54238",
@@ -399,6 +783,30 @@
       "writtenOn": "2024-08-01T21:13:33Z",
       "side": 1,
       "message": "nit: can this just be a free function instead of a trait function, or would someone maybe want to override this implementation?",
+      "range": {
+        "startLine": 213,
+        "startChar": 7,
+        "endLine": 213,
+        "endChar": 19
+      },
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79034ef7_afef8253",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done. Made into free function.",
+      "parentUuid": "64e72212_52f54238",
       "range": {
         "startLine": 213,
         "startChar": 7,
@@ -446,6 +854,30 @@
           ]
         }
       ],
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "501056ca_4f861126",
+        "filename": "gbl/libgbl/testdata/gen_test_data.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T23:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44e79f07_e8caf5e2",
+      "range": {
+        "startLine": 86,
+        "startChar": 45,
+        "endLine": 86,
+        "endChar": 50
+      },
       "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
