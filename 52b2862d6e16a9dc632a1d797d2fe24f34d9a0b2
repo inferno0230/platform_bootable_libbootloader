@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05414235_fa9b3b05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-01T18:02:32Z",
+      "side": 1,
+      "message": "Commit message updated to start review. Patchset 7 is latest",
+      "revId": "52b2862d6e16a9dc632a1d797d2fe24f34d9a0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
