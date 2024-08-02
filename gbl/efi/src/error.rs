@@ -30,13 +30,10 @@ use zbi::ZbiError;
 #[derive(Debug)]
 pub enum EfiAppError {
     ArithmeticOverflow,
-    BufferAlignment,
     BufferTooSmall,
-    InvalidInput,
     InvalidString,
     NoFdt,
     NotFound,
-    NoZbiImage,
     PeerClosed,
     Timeout,
     Unsupported,
@@ -54,6 +51,7 @@ composite_enum! {
         EfiError(EfiError),
         FdtError(FdtError),
         GblOpsError(GblOpsError),
+        GblError(libgbl::IntegrationError),
         ImageError(ImageError),
         ListenError(ListenError),
         RecvError(RecvError),
