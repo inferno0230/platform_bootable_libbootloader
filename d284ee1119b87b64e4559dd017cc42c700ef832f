@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc54f36_66cfa00d",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-02T17:00:06Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 291,
+        "startChar": 99,
+        "endLine": 291,
+        "endChar": 101
+      },
+      "revId": "d284ee1119b87b64e4559dd017cc42c700ef832f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
