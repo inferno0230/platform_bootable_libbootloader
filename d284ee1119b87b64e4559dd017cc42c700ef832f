@@ -56,6 +56,30 @@
       },
       "revId": "d284ee1119b87b64e4559dd017cc42c700ef832f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5185282_167b62d3",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-02T17:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cc54f36_66cfa00d",
+      "range": {
+        "startLine": 291,
+        "startChar": 99,
+        "endLine": 291,
+        "endChar": 101
+      },
+      "revId": "d284ee1119b87b64e4559dd017cc42c700ef832f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
