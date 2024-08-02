@@ -56,27 +56,28 @@ fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -
     // SAFETY: Called only once here upon EFI app entry.
     let entry = unsafe { initialize(image_handle, systab_ptr)? };
 
-    let mut ops = ops::Ops { efi_entry: &entry };
-
     efi_println!(entry, "****Rust EFI Application****");
     if let Ok(v) = loaded_image_path(&entry) {
         efi_println!(entry, "Image path: {}", v);
     }
 
-    match ops.should_stop_in_fastboot() {
-        Ok(true) => {
-            fastboot::fastboot(&entry)?;
-        }
-        Ok(false) => {}
-        Err(e) => {
-            efi_println!(entry, "Warning: error while checking fastboot trigger ({:?})", e);
-            efi_println!(entry, "Ignoring error and continuing with normal boot");
+    {
+        let mut ops = ops::Ops { efi_entry: &entry, blks: None };
+        match ops.should_stop_in_fastboot() {
+            Ok(true) => {
+                fastboot::fastboot(&entry)?;
+            }
+            Ok(false) => {}
+            Err(e) => {
+                efi_println!(entry, "Warning: error while checking fastboot trigger ({:?})", e);
+                efi_println!(entry, "Ignoring error and continuing with normal boot");
+            }
         }
     }
 
     // For simplicity, we pick bootflow based on GPT layout.
     if fuchsia_boot::is_fuchsia_gpt(&entry).is_ok() {
-        fuchsia_boot::fuchsia_boot_demo(entry)?;
+        fuchsia_boot::fuchsia_boot(entry)?;
     } else {
         android_boot::android_boot_demo(entry)?;
     }
