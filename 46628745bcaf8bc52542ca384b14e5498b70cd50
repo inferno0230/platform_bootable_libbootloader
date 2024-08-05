@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9547c8_f9bb3add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-05T17:42:18Z",
+      "side": 1,
+      "message": "The formatting seems to be off. Do you tend to run rustfmt explicitly before posting, or do you have editor integration set up?",
+      "revId": "46628745bcaf8bc52542ca384b14e5498b70cd50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05bd33ce_572d919f",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-05T17:42:18Z",
+      "side": 1,
+      "message": "This feels like an error we should log before panicking on.",
+      "range": {
+        "startLine": 194,
+        "startChar": 50,
+        "endLine": 194,
+        "endChar": 60
+      },
+      "revId": "46628745bcaf8bc52542ca384b14e5498b70cd50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d99d8d5_709b77a4",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-05T17:42:18Z",
+      "side": 1,
+      "message": "Even though it isn\u0027t required, it may be a good idea to move the re-split into the unsafe block. Until the resplit finishes, the mutable alias rules are at least bent if not broken.\n\nAlso, some safety comments before the unsafe block would clear this up.",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 82
+      },
+      "revId": "46628745bcaf8bc52542ca384b14e5498b70cd50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b8ab8d_219afc0c",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-05T17:42:18Z",
+      "side": 1,
+      "message": "What about\n```\nkernel_tail_buffer[..kernel_size].clone_from_slice(decompressed_data);\n```\n?",
+      "range": {
+        "startLine": 204,
+        "startChar": 5,
+        "endLine": 206,
+        "endChar": 6
+      },
+      "revId": "46628745bcaf8bc52542ca384b14e5498b70cd50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
