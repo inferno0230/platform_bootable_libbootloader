@@ -22,6 +22,30 @@
       },
       "revId": "6a4296e7502eef870506a2e8b534c2596a341e9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df1cc8b_3347011a",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-05T18:47:58Z",
+      "side": 1,
+      "message": "It\u0027s likely because we also use the same agent handle (app) to open the protocols too. I think what we can try later is to use and immediately close and see if it still interferes with the driver\u0027s use. Currently, we open protocols such as BLOCK_IO and just hold it until boot. If it\u0027s exclusive, nothing else can use it.",
+      "parentUuid": "72ff8030_9dfb2003",
+      "range": {
+        "startLine": 99,
+        "startChar": 71,
+        "endLine": 100,
+        "endChar": 63
+      },
+      "revId": "6a4296e7502eef870506a2e8b534c2596a341e9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
