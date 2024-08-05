@@ -46,6 +46,30 @@
       },
       "revId": "6a4296e7502eef870506a2e8b534c2596a341e9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78da75d9_3e16df11",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-05T18:49:33Z",
+      "side": 1,
+      "message": "Makes sense, I guess in a real UEFI system the drivers are each their own loaded executable with their own agent handle. Thanks.",
+      "parentUuid": "1df1cc8b_3347011a",
+      "range": {
+        "startLine": 99,
+        "startChar": 71,
+        "endLine": 100,
+        "endChar": 63
+      },
+      "revId": "6a4296e7502eef870506a2e8b534c2596a341e9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
