@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ff8030_9dfb2003",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-05T18:39:19Z",
+      "side": 1,
+      "message": "This seems odd, is this UEFI expected behavior or just a bug in our current u-boot implementation?",
+      "range": {
+        "startLine": 99,
+        "startChar": 71,
+        "endLine": 100,
+        "endChar": 63
+      },
+      "revId": "6a4296e7502eef870506a2e8b534c2596a341e9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
