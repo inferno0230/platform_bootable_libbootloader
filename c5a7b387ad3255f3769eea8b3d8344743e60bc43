@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80a0404_cd5dad56",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-05T18:41:36Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 392,
+        "startChar": 21,
+        "endLine": 392,
+        "endChar": 29
+      },
+      "revId": "c5a7b387ad3255f3769eea8b3d8344743e60bc43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1110a7_9d8a03fa",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-05T18:41:36Z",
+      "side": 1,
+      "message": "nit: can we define these as constants as well? It\u0027s not clear here why 1, 2 is the correct expected value (I assume this is the RBI for the main `vbmeta` image created by our python script?)",
+      "range": {
+        "startLine": 411,
+        "startChar": 17,
+        "endLine": 411,
+        "endChar": 21
+      },
+      "revId": "c5a7b387ad3255f3769eea8b3d8344743e60bc43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b482d4_b65ca2c7",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-05T18:41:36Z",
+      "side": 1,
+      "message": "optional: I\u0027ve found `filter_map()` is a good way to work with descriptors which might help readability slightly here:\n\n```\nfor prop in vbmeta_data.descriptors()?.iter().filter_map(|d| match d {\n  Descriptor::Property(p) \u003d\u003e p,\n  _ \u003d\u003e None\n}) {\n  if prop.key.starts_with(\"zbi\") {\n    desc_container.extend_unaligned(prop.value).unwrap()\n  }\n}\n```\n\nThis splits the descriptor filtering logic out from the logic of what we actually want to do with the descriptor which is kind of nice, but it does require a closure which generally makes readability slightly worse, so totally up to you which way you prefer.",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 28
+      },
+      "revId": "c5a7b387ad3255f3769eea8b3d8344743e60bc43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a551b078_573debe8",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-05T18:41:36Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to panic here if e.g. we overflow the buffer or if the property value is corrupted, can we bubble up an error instead?",
+      "range": {
+        "startLine": 255,
+        "startChar": 73,
+        "endLine": 255,
+        "endChar": 81
+      },
+      "revId": "c5a7b387ad3255f3769eea8b3d8344743e60bc43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd33ae0b_a786a033",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-05T18:41:36Z",
+      "side": 1,
+      "message": "Why do we start a separate container and then merge it back instead of just adding items directly onto the original ZBI?",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 59
+      },
+      "revId": "c5a7b387ad3255f3769eea8b3d8344743e60bc43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57deda8f_a0f904c9",
+        "filename": "gbl/third_party/libzbi/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-05T18:41:36Z",
+      "side": 1,
+      "message": "optional: instead of copying twice, could we have some helper to just read a payload length from a potentially-unaligned header and then only copy the payload data to the right place? I think this would also let us remove the caveat about `other.len()`\n\nOr does this full-ZBI load do some additional verification of data? If that\u0027s the case then it\u0027s probably worth keeping.",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 688,
+        "endChar": 53
+      },
+      "revId": "c5a7b387ad3255f3769eea8b3d8344743e60bc43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
