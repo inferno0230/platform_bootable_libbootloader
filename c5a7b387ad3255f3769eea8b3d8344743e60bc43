@@ -236,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9993cc4_3b482c6c",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-05T20:28:38Z",
+      "side": 1,
+      "message": "Oh yeah, hmm that\u0027s kind of annoying. I guess we\u0027d need some libavb API to tell the `VerifiedData` to drop all references to preloaded data but keep any owned data, probably not worth worrying about for now.",
+      "parentUuid": "569404ff_5441b845",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 59
+      },
+      "revId": "c5a7b387ad3255f3769eea8b3d8344743e60bc43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57deda8f_a0f904c9",
