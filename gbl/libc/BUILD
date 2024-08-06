@@ -21,14 +21,17 @@ package(
 
 rust_library(
     name = "libc",
-    srcs = glob(["**/*.rs"]),
+    srcs = ["src/lib.rs"],
     edition = "2021",
     rustc_flags = ANDROID_RUST_LINTS,
+    deps = ["@gbl//libsafemath"],
 )
 
 cc_library(
     name = "headers",
     hdrs = [
+        "include/debug.h",
+        "include/inttypes.h",
         "include/stdlib.h",
         "include/string.h",
     ],

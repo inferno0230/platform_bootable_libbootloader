@@ -29,6 +29,8 @@ use core::{
     ptr::{null_mut, NonNull},
 };
 
+use safemath::SafeNum;
+
 // Linking compiler built-in intrinsics to expose libc compatible implementations
 // https://cs.android.com/android/platform/superproject/main/+/2e15fc2eadcb7db07bf6656086c50153bbafe7b6:prebuilts/rust/linux-x86/1.78.0/lib/rustlib/src/rust/vendor/compiler_builtins/src/mem/mod.rs;l=22
 extern "C" {
@@ -144,6 +146,26 @@ pub unsafe extern "C" fn strrchr(ptr: *const c_char, ch: c_int) -> *mut c_char {
     null_mut()
 }
 
+/// char *strchr(const char *str, int c);
+///
+/// # Safety
+///
+/// * `str` needs to be a valid null-terminated C string.
+/// * Returns the pointer within `str`, or null if not found.
+#[no_mangle]
+pub unsafe extern "C" fn strchr(ptr: *const c_char, ch: c_int) -> *mut c_char {
+    assert!(!ptr.is_null());
+    // SAFETY: `str` is a valid null terminated string.
+    let bytes = unsafe { CStr::from_ptr(ptr).to_bytes_with_nul() };
+    let target = (ch & 0xff) as u8;
+    for c in bytes.iter() {
+        if *c == target {
+            return c as *const _ as *mut _;
+        }
+    }
+    null_mut()
+}
+
 /// size_t strnlen(const char *s, size_t maxlen);
 ///
 /// # Safety
@@ -181,4 +203,69 @@ pub unsafe extern "C" fn strncmp(s1: *const c_char, s2: *const c_char, n: usize)
     let (lhs, rhs) = unsafe { (CStr::from_ptr(s1 as *const _), CStr::from_ptr(s2 as *const _)) };
     let cmp_size = min(min(lhs.to_bytes().len(), rhs.to_bytes().len()), n);
     Ord::cmp(&lhs.to_bytes()[..cmp_size], &rhs.to_bytes()[..cmp_size]) as i32
+}
+
+/// unsigned long int strtoul(const char *s, char **endptr, int base);
+///
+/// # Safety
+///
+/// * `s` must be valid pointer to null terminated C string.
+/// * `endptr` must be a valid non-null pointer
+#[no_mangle]
+pub unsafe extern "C" fn strtoul(
+    s: *const c_char,
+    endptr: *mut *const c_char,
+    base: c_int,
+) -> c_ulong {
+    assert!(!s.is_null());
+    assert!(!endptr.is_null());
+    assert!(base == 10 || base == 16);
+
+    // SAFETY: endptr is guaranteed to be non null
+    unsafe { *endptr = s };
+
+    // SAFETY: s is a valid null terminated string
+    let bytes = unsafe { CStr::from_ptr(s) }.to_bytes();
+
+    // Skip leading whitespace
+    let mut pos = 0;
+    while pos < bytes.len() && bytes[pos].is_ascii_whitespace() {
+        pos += 1;
+    }
+    // Check for '0x' or '0X' prefix if base is 16
+    if base == 16
+        && pos < bytes.len() - 1
+        && bytes[pos] == b'0'
+        && (bytes[pos + 1] == b'x' || bytes[pos + 1] == b'X')
+    {
+        pos += 2;
+    }
+
+    let mut result: SafeNum = 0.into();
+    let mut found = false;
+    while pos < bytes.len() {
+        let symbol = bytes[pos];
+        let value = match symbol {
+            b'0'..=b'9' => symbol - b'0',
+            b'a'..=b'f' if base == 16 => symbol - b'a' + 10,
+            b'A'..=b'F' if base == 16 => symbol - b'A' + 10,
+            _ => break,
+        };
+        result = result * base + value;
+
+        if c_ulong::try_from(result).is_ok() {
+            found = true;
+        } else {
+            return c_ulong::MAX;
+        }
+
+        pos += 1;
+    }
+
+    if found {
+        // SAFETY: endptr is guaranteed to be non null
+        unsafe { *endptr = s.add(pos) as *mut c_char };
+    }
+
+    c_ulong::try_from(result).unwrap()
 }
