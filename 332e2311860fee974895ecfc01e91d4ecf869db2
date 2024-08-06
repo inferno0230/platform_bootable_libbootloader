@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edc961b_94a04d48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-06T01:59:57Z",
+      "side": 1,
+      "message": "Yechang, I\u0027m starting to add protocol to be used for preloading of partitions. And doing some preparation work.\nThis CL should start using EFI allocations instead of libc one.\nDo you think it looks OK? I probably will need to add feature for conditional allocation in library to make lint happy.",
+      "revId": "332e2311860fee974895ecfc01e91d4ecf869db2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
