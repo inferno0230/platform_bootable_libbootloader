@@ -29,8 +29,17 @@ cc_library(
 
 rust_library(
     name = "sysdeps",
-    srcs = glob(["**/*.rs"]),
+    srcs = glob(["src/lib.rs"]),
     crate_name = "avb_sysdeps",
+    edition = "2021",
+    rustc_flags = ANDROID_RUST_LINTS,
+    deps = ["@gbl//libc"],
+)
+
+rust_library(
+    name = "alloc",
+    srcs = glob(["src/allocate.rs"]),
+    crate_name = "avb_alloc",
     edition = "2021",
     rustc_flags = ANDROID_RUST_LINTS,
     deps = ["@gbl//libc"],

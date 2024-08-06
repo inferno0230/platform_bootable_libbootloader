@@ -109,6 +109,7 @@ rust_test(
     crate = ":libefi",
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
+        "@gbl//libavb:alloc",
         "@gbl//libavb:sysdeps",
         "@gbl//libstorage:libstorage_testlib",
         "@gbl//third_party/libzbi",

@@ -519,6 +519,7 @@ where
 
 #[cfg(test)]
 mod tests {
+    extern crate avb_alloc;
     extern crate avb_sysdeps;
     extern crate avb_test;
     use super::*;

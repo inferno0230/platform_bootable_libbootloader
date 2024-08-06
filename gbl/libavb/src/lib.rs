@@ -20,28 +20,11 @@
 #![allow(missing_docs)]
 
 use core::ffi::{c_char, c_int, c_void};
-use libc::{gbl_free, gbl_malloc, memcmp, memcpy, memset, strcmp, strlen, strncmp};
-
-/// `avb_malloc_()` requires allocation to be word aligned.
-const AVB_MALLOC_ALIGNMENT: usize = 2;
+use libc::{memcmp, memcpy, memset, strcmp, strlen, strncmp};
 
 #[no_mangle]
 pub extern "C" fn avb_abort() -> ! {
     panic!("avb_abort");
-}
-
-#[no_mangle]
-pub extern "C" fn avb_malloc_(size: usize) -> *mut c_void {
-    // SAFETY: libavb calls are compatible with libc counterparts, alignment the same as
-    // avb_free
-    unsafe { gbl_malloc(size, AVB_MALLOC_ALIGNMENT) }
-}
-
-#[no_mangle]
-pub extern "C" fn avb_free(ptr: *mut c_void) {
-    // SAFETY: libavb calls are compatible with libc counterparts, alignment the same as
-    // avb_malloc_
-    unsafe { gbl_free(ptr, AVB_MALLOC_ALIGNMENT) }
 }
 
 #[no_mangle]
