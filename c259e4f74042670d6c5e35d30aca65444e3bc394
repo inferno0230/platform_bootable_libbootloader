@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6daad614_cf0beb9a",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-08-06T15:23:47Z",
+      "side": 1,
+      "message": "Unsafe Rust review: This is not a precondition. Please move it outside of the safety requirements.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 61
+      },
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916cf0a7_08abb0b9",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-08-06T15:23:47Z",
+      "side": 1,
+      "message": "Unsafe Rust review: It probably needs to be valid for writing as well.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 47
+      },
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3082e86_3882020b",
         "filename": "gbl/libc/src/lib.rs",
         "patchSetId": 1
@@ -14,6 +60,52 @@
       "writtenOn": "2024-08-06T15:22:18Z",
       "side": 1,
       "message": "I\u0027m thinking now on replacing this one (and some other libc methods) by implementations imported from bionic? Do you know about any possible concerns about that? @dpursell@google.com @zyecheng@google.com",
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a260ca_24e8de0a",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-08-06T15:23:47Z",
+      "side": 1,
+      "message": "Unsafe Rust review: What you need here is that it\u0027s valid for writing. Non-null is not enough for this unsafe block to be okay.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 54
+      },
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf2d12b_8fac289a",
+        "filename": "gbl/libfdt/deps/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-08-06T15:23:47Z",
+      "side": 1,
+      "message": "Please mark the functions in this file unsafe.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
       "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
