@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ccedae_9fb77ba6",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-06T22:06:40Z",
+      "side": 1,
+      "message": "E820 is very specific. Is it intended? Or maybe we want name it `MemoryMapCallbackError`?",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "c7ff47f559a8b21a1646137749d36f762bb0a39e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
