@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7738305_573dde97",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-06T18:06:29Z",
+      "side": 1,
+      "message": "+1 if it\u0027s a relatively simple import + link it seems fine, but if it requires a significant amount of work in the toolchain logic or makes the checkout a lot larger we probably just want to keep our local implementations.",
+      "parentUuid": "ab5a33f3_b939b177",
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75a260ca_24e8de0a",
         "filename": "gbl/libc/src/lib.rs",
         "patchSetId": 1
@@ -164,6 +182,24 @@
       "writtenOn": "2024-08-06T15:22:18Z",
       "side": 1,
       "message": "Copied it from libufdt, which is originally got it from bionic. Do you think it can be useful to import bionic repo into gbl manifest so we can include it instead of copying? @dpursell@google.com @zyecheng@google.com",
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee1fc46_9816a320",
+        "filename": "gbl/libfdt/deps/sort.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-06T18:06:29Z",
+      "side": 1,
+      "message": "It looks like this code is already available in GBL at `external/libufdt/sysdeps/libufdt_sysdeps_vendor.c`, if we also need it here can we make it a build target to link to instead of copying the code?",
+      "parentUuid": "404c179f_a576c464",
       "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
