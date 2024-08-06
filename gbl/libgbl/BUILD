@@ -81,7 +81,7 @@ rust_test(
         "@avb//:avb_crypto_ops_sha_impl_staticlib",
         "@avb//:avb_test",
         "@gbl//libasync:cyclic_executor",
-        "@gbl//libavb:sysdeps",
+        "@gbl//libavb:sysdeps_alloc",
         "@gbl//libstorage:libstorage_testlib",
         "@itertools",
         "@itertools_noalloc",

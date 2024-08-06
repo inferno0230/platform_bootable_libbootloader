@@ -35,3 +35,13 @@ rust_library(
     rustc_flags = ANDROID_RUST_LINTS,
     deps = ["@gbl//libc"],
 )
+
+rust_library(
+    name = "sysdeps_alloc",
+    srcs = glob(["**/*.rs"]),
+    crate_features = ["gbl_alloc"],
+    crate_name = "avb_sysdeps",
+    edition = "2021",
+    rustc_flags = ANDROID_RUST_LINTS,
+    deps = ["@gbl//libc"],
+)

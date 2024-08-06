@@ -70,6 +70,12 @@ mod allocation;
 #[cfg(not(test))]
 pub use allocation::{efi_free, efi_malloc};
 
+#[cfg(not(test))]
+mod avb_allocation;
+
+#[cfg(not(test))]
+pub use avb_allocation::{avb_free, avb_malloc_};
+
 /// The Android EFI protocol implementation of an A/B slot manager.
 pub mod ab_slots;
 pub mod protocol;
@@ -788,7 +794,6 @@ mod test {
     use std::collections::VecDeque;
     use std::mem::size_of;
     use std::slice::from_raw_parts_mut;
-
     use zerocopy::AsBytes;
 
     /// A structure to store the traces of arguments/outputs for EFI methods.
