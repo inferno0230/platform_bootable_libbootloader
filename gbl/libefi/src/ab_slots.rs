@@ -319,9 +319,8 @@ mod test {
     #[test]
     fn test_manager_flush_on_close() {
         ATOMIC.with(|a| a.store(false, Ordering::Relaxed));
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut ab = GblEfiSlotProtocol { flush: Some(flush), ..Default::default() };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
 
             {
@@ -336,13 +335,12 @@ mod test {
 
     #[test]
     fn test_iterator() {
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut ab = GblEfiSlotProtocol {
                 get_slot_info: Some(get_info),
                 flush: Some(flush),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);
@@ -425,14 +423,13 @@ mod test {
         }
 
         BOOT_REASON.with(|r| r.store(REASON_EMPTY, Ordering::Relaxed));
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut ab = GblEfiSlotProtocol {
                 get_current_slot: Some(get_current_slot),
                 get_boot_reason: Some(get_boot_reason),
                 flush: Some(flush),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);
@@ -464,13 +461,12 @@ mod test {
         }
 
         ATOMIC.with(|a| a.store(false, Ordering::Relaxed));
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut ab = GblEfiSlotProtocol {
                 mark_boot_attempt: Some(mark_boot_attempt),
                 flush: Some(flush),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);
@@ -507,13 +503,12 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut ab = GblEfiSlotProtocol {
                 load_boot_data: Some(load_boot_data),
                 flush: Some(flush),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);
@@ -535,14 +530,13 @@ mod test {
             }
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut ab = GblEfiSlotProtocol {
                 get_slot_info: Some(get_info),
                 set_active_slot: Some(set_active_slot),
                 flush: Some(flush),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);
@@ -575,14 +569,13 @@ mod test {
             }
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut ab = GblEfiSlotProtocol {
                 get_slot_info: Some(get_info),
                 set_slot_unbootable: Some(set_slot_unbootable),
                 flush: Some(flush),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);
@@ -638,14 +631,13 @@ mod test {
         }
 
         BOOT_REASON.with(|r| r.store(REASON_EMPTY, Ordering::Relaxed));
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut ab = GblEfiSlotProtocol {
                 get_boot_reason: Some(get_boot_reason),
                 set_boot_reason: Some(set_boot_reason),
                 flush: Some(flush),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);

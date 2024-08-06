@@ -26,12 +26,12 @@ extern crate alloc;
 use core::fmt::Write;
 
 use efi::defs::EfiSystemTable;
-use efi::{efi_print, efi_println, initialize, panic};
+use efi::{efi_print, efi_println};
+use efi_application::initialize;
 use libgbl::GblOps;
 
 #[macro_use]
 mod utils;
-use core::panic::PanicInfo;
 use error::Result;
 use utils::loaded_image_path;
 
@@ -47,14 +47,9 @@ mod fuchsia_boot;
 mod net;
 mod ops;
 
-#[panic_handler]
-fn handle_panic(p_info: &PanicInfo) -> ! {
-    panic(p_info)
-}
-
 fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -> Result<()> {
-    // SAFETY: Called only once here upon EFI app entry.
-    let entry = unsafe { initialize(image_handle, systab_ptr)? };
+    // SAFETY: Called only once here upon EFI app entry, we do not retain the input arguments.
+    let entry = unsafe { initialize(image_handle, systab_ptr) };
 
     let mut ops = ops::Ops { efi_entry: &entry };
 
