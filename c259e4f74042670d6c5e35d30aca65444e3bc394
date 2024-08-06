@@ -123,6 +123,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f451f8a_5ac00666",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-06T19:12:25Z",
+      "side": 1,
+      "message": "I checked a little more and seems it\u0027s not that easy as I expected. I was checking the old [bionic branch](https://android.googlesource.com/platform/bionic.git/+/eclair-release/libc/stdlib/strtoul.c). The modern one don\u0027t seems that easy to import. So drop this idea for now.",
+      "parentUuid": "d7738305_573dde97",
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc2ce40_a7e1ce58",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-06T19:12:25Z",
+      "side": 1,
+      "message": "Actually I checked a little more on this and it\u0027s not sounds that viable to me anymore.",
+      "parentUuid": "d7738305_573dde97",
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75a260ca_24e8de0a",
@@ -200,6 +236,24 @@
       "side": 1,
       "message": "It looks like this code is already available in GBL at `external/libufdt/sysdeps/libufdt_sysdeps_vendor.c`, if we also need it here can we make it a build target to link to instead of copying the code?",
       "parentUuid": "404c179f_a576c464",
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25caa8b_16704770",
+        "filename": "gbl/libfdt/deps/sort.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-06T19:12:25Z",
+      "side": 1,
+      "message": "I tried to do so, but had some problems to compile default implementation of [dto_print](https://cs.android.com/android/platform/superproject/main/+/main:system/libufdt/sysdeps/libufdt_sysdeps_vendor.c;l\u003d8) which requires VA types and `_dvprintf` implementation. If we add some compilation flag to libufdt to support opting this out, it should works well.\n\nDo you think this is a good idea?",
+      "parentUuid": "2ee1fc46_9816a320",
       "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
