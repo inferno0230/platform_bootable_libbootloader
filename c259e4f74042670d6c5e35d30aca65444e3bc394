@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3082e86_3882020b",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-06T15:22:18Z",
+      "side": 1,
+      "message": "I\u0027m thinking now on replacing this one (and some other libc methods) by implementations imported from bionic? Do you know about any possible concerns about that? @dpursell@google.com @zyecheng@google.com",
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404c179f_a576c464",
+        "filename": "gbl/libfdt/deps/sort.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-06T15:22:18Z",
+      "side": 1,
+      "message": "Copied it from libufdt, which is originally got it from bionic. Do you think it can be useful to import bionic repo into gbl manifest so we can include it instead of copying? @dpursell@google.com @zyecheng@google.com",
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
