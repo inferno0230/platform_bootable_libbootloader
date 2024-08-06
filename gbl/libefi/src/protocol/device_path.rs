@@ -128,8 +128,7 @@ mod test {
 
     #[test]
     fn test_device_path_text_drop() {
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
+        run_test(|efi_entry| {
             let mut data: [u16; 4] = [1, 2, 3, 0];
             {
                 let path = DevicePathText::new(data.as_mut_ptr(), &efi_entry);
@@ -146,8 +145,7 @@ mod test {
 
     #[test]
     fn test_device_path_text_null() {
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
+        run_test(|efi_entry| {
             {
                 assert_eq!(DevicePathText::new(null_mut(), &efi_entry).text(), None);
             }

@@ -59,7 +59,8 @@ impl Protocol<'_, BlockIo2Protocol> {
         let bs = self.efi_entry().system_table().boot_services();
         // UEFI spec requires that NOTIFY_WAIT event be always created with a callback.
         let mut notify_fn = &mut |_| ();
-        let mut notify = EventNotify::new(Tpl::Callback, &mut notify_fn);
+        // SAFETY: the callback uses no UEFI APIs and is panic-free.
+        let mut notify = unsafe { EventNotify::new(Tpl::Callback, &mut notify_fn) };
         let event = bs.create_event(EventType::NotifyWait, Some(&mut notify))?;
         let mut token =
             EfiBlockIo2Token { event: event.efi_event, transaction_status: EFI_STATUS_NOT_READY };
@@ -90,7 +91,8 @@ impl Protocol<'_, BlockIo2Protocol> {
     pub async fn write_blocks_ex(&self, lba: u64, buffer: &mut [u8]) -> EfiResult<()> {
         let bs = self.efi_entry().system_table().boot_services();
         let mut notify_fn = &mut |_| ();
-        let mut notify = EventNotify::new(Tpl::Callback, &mut notify_fn);
+        // SAFETY: the callback uses no UEFI APIs and is panic-free.
+        let mut notify = unsafe { EventNotify::new(Tpl::Callback, &mut notify_fn) };
         let event = bs.create_event(EventType::NotifyWait, Some(&mut notify))?;
         let mut token =
             EfiBlockIo2Token { event: event.efi_event, transaction_status: EFI_STATUS_NOT_READY };
@@ -114,7 +116,8 @@ impl Protocol<'_, BlockIo2Protocol> {
     pub async fn flush_blocks_ex(&self) -> EfiResult<()> {
         let bs = self.efi_entry().system_table().boot_services();
         let mut notify_fn = &mut |_| ();
-        let mut notify = EventNotify::new(Tpl::Callback, &mut notify_fn);
+        // SAFETY: the callback uses no UEFI APIs and is panic-free.
+        let mut notify = unsafe { EventNotify::new(Tpl::Callback, &mut notify_fn) };
         let event = bs.create_event(EventType::NotifyWait, Some(&mut notify))?;
         let mut token =
             EfiBlockIo2Token { event: event.efi_event, transaction_status: EFI_STATUS_NOT_READY };
