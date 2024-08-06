@@ -187,6 +187,7 @@ cc_library(
             "spin",
             features = [
                 "mutex",
+                "rwlock",
                 "spin_mutex",
             ],
             rustc_flags = [

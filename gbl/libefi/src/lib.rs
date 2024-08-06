@@ -53,22 +53,13 @@
 extern crate alloc;
 use alloc::vec::Vec;
 
-use core::ptr::null_mut;
-use core::slice::from_raw_parts;
-#[cfg(not(test))]
-use core::{fmt::Write, panic::PanicInfo};
+use core::{ptr::null_mut, slice::from_raw_parts};
 
 use zerocopy::Ref;
 
 #[rustfmt::skip]
 pub mod defs;
 use defs::*;
-
-#[cfg(not(test))]
-mod allocation;
-
-#[cfg(not(test))]
-pub use allocation::{efi_free, efi_malloc};
 
 /// The Android EFI protocol implementation of an A/B slot manager.
 pub mod ab_slots;
@@ -146,6 +137,7 @@ fn map_efi_err(code: EfiStatus) -> EfiResult<()> {
 pub struct EfiEntry {
     image_handle: EfiHandle,
     systab_ptr: *const EfiSystemTable,
+    return_globals_cb: Option<fn() -> EfiGlobals>,
 }
 
 impl EfiEntry {
@@ -159,6 +151,66 @@ impl EfiEntry {
     pub fn image_handle(&self) -> DeviceHandle {
         DeviceHandle(self.image_handle)
     }
+
+    /// Takes the [EfiGlobals] object.
+    ///
+    /// This provides access to the APIs typically needed for global registration, e.g. allocation
+    /// or panic hooks. The caller must provide a callback to unregister and return the
+    /// [EfiGlobals], which will be called only once at the end of [exit_boot_services] to ensure
+    /// that no global boot services access is attempted after boot services have stopped.
+    ///
+    /// EFI applications generally will not call this directly, and will instead use
+    /// `efi_application::initialize()` which calls this internally.
+    ///
+    /// # Arguments
+    /// `return_globals_cb`: callback function to unregister and return the [EfiGlobals].
+    ///
+    /// # Returns
+    /// The `EfiGlobals`, or `None` if it has already been taken.
+    pub fn take_globals(&mut self, return_globals_cb: fn() -> EfiGlobals) -> Option<EfiGlobals> {
+        if self.return_globals_cb.is_some() {
+            // We've already given out the globals.
+            return None;
+        }
+
+        self.return_globals_cb = Some(return_globals_cb);
+        Some(EfiGlobals {
+            entry: EfiEntry {
+                image_handle: self.image_handle,
+                systab_ptr: self.systab_ptr,
+                return_globals_cb: Some(|| {
+                    // An `EfiGlobals` will never produce a sub-object of its own.
+                    unreachable!();
+                }),
+            },
+        })
+    }
+}
+
+/// Exposes a small subset of EFI APIs necessary for global hooks.
+pub struct EfiGlobals {
+    entry: EfiEntry,
+}
+
+impl EfiGlobals {
+    /// Exposes `EFI_BOOT_SERVICES.AllocatePool()`.
+    pub fn allocate_pool(
+        &self,
+        pool_type: EfiMemoryType,
+        size: usize,
+    ) -> EfiResult<*mut core::ffi::c_void> {
+        self.entry.system_table().boot_services().allocate_pool(pool_type, size)
+    }
+
+    /// Exposes `EFI_BOOT_SERVICES.FreePool()`.
+    pub fn free_pool(&self, ptr: *mut core::ffi::c_void) -> EfiResult<()> {
+        self.entry.system_table().boot_services().free_pool(ptr)
+    }
+
+    /// Exposes `EFI_SYSTEM_TABLE.ConOut`.
+    pub fn con_out(&self) -> EfiResult<Protocol<SimpleTextOutputProtocol>> {
+        self.entry.system_table().con_out()
+    }
 }
 
 /// The vendor GUID for UEFI variables defined by GBL.
@@ -167,29 +219,6 @@ pub const GBL_EFI_VENDOR_GUID: EfiGuid =
 
 /// The name of the UEFI variable that GBL defines to determine the target OS.
 pub const GBL_EFI_OS_BOOT_TARGET_VARNAME: &str = "gbl_os_boot_target";
-
-/// Creates an `EfiEntry` and initialize EFI global allocator.
-///
-/// # Safety
-///
-/// The API modifies internal global state. It should only be called once upon EFI entry to obtain
-/// an instance of `EfiEntry` for accessing other APIs. Calling it again when EFI APIs are already
-/// being used can introduce a risk of race.
-#[cfg(not(test))]
-pub unsafe fn initialize(
-    image_handle: EfiHandle,
-    systab_ptr: *const EfiSystemTable,
-) -> EfiResult<EfiEntry> {
-    let efi_entry = EfiEntry { image_handle, systab_ptr };
-    // SAFETY: By safety requirement of this function, `initialize` is only called once upon
-    // entering EFI application, where there should be no event notify function that can be
-    // triggered.
-    unsafe {
-        // Create another one for internal global allocator.
-        allocation::init_efi_global_alloc(EfiEntry { image_handle, systab_ptr })?;
-    }
-    Ok(efi_entry)
-}
 
 /// A helper for getting a subslice with an aligned address.
 pub fn aligned_subslice(buffer: &mut [u8], alignment: usize) -> Option<&mut [u8]> {
@@ -202,27 +231,62 @@ pub fn aligned_subslice(buffer: &mut [u8], alignment: usize) -> Option<&mut [u8]
     buffer.get_mut(aligned_offset..)
 }
 
+/// Creates an [EfiEntry].
+///
+/// This object provides Rust access to all UEFI APIs.
+///
+/// # Arguments
+/// * `image_handle`: the application's UEFI handle
+/// * `systab_ptr`: the system table
+///
+/// # Returns
+/// The resulting [EfiEntry].
+///
+/// # Safety
+/// `image_handle` and `systab_ptr` must be valid and adhere to the UEFI specification.
+///
+/// This should be treated as passing exclusive ownership of `image_handle` and `systab_ptr`, so
+/// the caller should not retain a copy of either argument.
+pub unsafe fn get_efi_entry(
+    image_handle: EfiHandle,
+    systab_ptr: *const EfiSystemTable,
+) -> EfiEntry {
+    EfiEntry { image_handle, systab_ptr, return_globals_cb: None }
+}
+
 /// Exits boot service and returns the memory map in the given buffer.
 ///
-/// The API takes ownership of the given `entry` and causes it to go out of scope.
-/// This enforces strict compile time check that any reference/borrow in effect will cause compile
-/// errors.
+/// The API takes ownership of the given [EfiEntry] and causes it to go out of scope. This enforces
+/// strict compile time check that any reference/borrow in effect will cause compile errors.
+///
+/// This is more broad than the actual EFI model - in reality many APIs are still available after
+/// exiting boot services, in particular the runtime APIs. But for now we don't need any EFI access
+/// once we exit boot services so this is sufficient.
 ///
 /// Existing heap allocated memories will maintain their states. All system memory including them
-/// will be under onwership of the subsequent OS or OS loader code.
+/// will be under onwership of the subsequent OS or OS loader code. If [EfiEntry::take_globals]
+/// has been called on `entry`, the `return_globals_cb` callback will be called here exactly once
+/// after boot services have finished exiting.
+///
+/// # Arguments
+/// * `entry`: the [EfiEntry] created by `get_efi_entry()`
+/// * `mmap_buffer`: a buffer that must be large enough to hold the finalized memory map.
+///
+/// # Returns
+/// The finalized [EfiMemoryMap] which will be in `mmap_buffer`.
+///
+/// In the current model, errors are mostly unrecoverable since the [EfiEntry] object has been
+/// dropped and cannot safely be re-created. If necessary we could probably hand back the object
+/// on failure, but at the moment there's no need for it.
 pub fn exit_boot_services(entry: EfiEntry, mmap_buffer: &mut [u8]) -> EfiResult<EfiMemoryMap> {
     let aligned = aligned_subslice(mmap_buffer, core::mem::align_of::<EfiMemoryDescriptor>())
         .ok_or_else::<EfiError, _>(|| EFI_STATUS_BUFFER_TOO_SMALL.into())?;
 
     let res = entry.system_table().boot_services().get_memory_map(aligned)?;
     entry.system_table().boot_services().exit_boot_services(&res)?;
-    // SAFETY:
-    // At this point, UEFI has successfully exited boot services and no event/notification can be
-    // triggered.
-    #[cfg(not(test))]
-    unsafe {
-        allocation::exit_efi_global_alloc();
-    }
+    entry.return_globals_cb.inspect(|f| {
+        f();
+    });
     Ok(res)
 }
 
@@ -290,7 +354,6 @@ pub struct BootServices<'a> {
 
 impl<'a> BootServices<'a> {
     /// Wrapper of `EFI_BOOT_SERVICES.AllocatePool()`.
-    #[allow(dead_code)]
     fn allocate_pool(
         &self,
         pool_type: EfiMemoryType,
@@ -573,7 +636,26 @@ pub struct EventNotify<'e> {
 
 impl<'e> EventNotify<'e> {
     /// Creates a new [EventNotify].
-    pub fn new(tpl: Tpl, cb: &'e mut dyn FnMut(EfiEvent)) -> Self {
+    ///
+    /// # Arguments
+    /// * `tpl`: the TPL to run the given notification callback at
+    /// * `cb`: the notification callback function
+    ///
+    /// # Safety
+    /// The provided callback will run in a higher-priority interrupt so must be thread-safe. The
+    /// callback must also adhere to all UEFI reentrancy and TPL requirements; see the UEFI Boot
+    /// Services documentation for specifics.
+    ///
+    /// A particularly tricky corner case is console output and panics. In an EFI environment we
+    /// want our panic handler to log panic information to the console, without which it would be
+    /// very difficult to diagnose and debug errors. However, UEFI console output is not reentrant,
+    /// which means that it is also unsafe to panic inside this callback unless you are certain that
+    /// no code at other TPLs could possibly be concurrently using console output.
+    ///
+    /// The easiest way to satisfy these requirements is to write very simple callbacks that:
+    /// * do not call any UEFI APIs
+    /// * are panic-free
+    pub unsafe fn new(tpl: Tpl, cb: &'e mut (dyn FnMut(EfiEvent) + Send)) -> Self {
         Self { tpl, cb }
     }
 }
@@ -758,25 +840,6 @@ macro_rules! efi_println {
             efi_print!($efi_entry, "\r\n");
         }
     };
-}
-
-/// Provides a builtin panic handler.
-/// In the long term, to improve flexibility, consider allowing application to install a custom
-/// handler into `EfiEntry` to be called here.
-/// Don't set this as the panic handler so that other crates' tests can depend on libefi.
-#[cfg(not(test))]
-pub fn panic(panic: &PanicInfo) -> ! {
-    // If there is a valid internal `efi_entry` from global allocator, print the panic info.
-    let entry = allocation::internal_efi_entry();
-    if let Some(e) = entry {
-        match e.system_table().con_out() {
-            Ok(mut con_out) => {
-                let _ = write!(con_out, "Panics! {}\r\n", panic);
-            }
-            _ => {}
-        }
-    }
-    loop {}
 }
 
 #[cfg(test)]
@@ -1050,7 +1113,7 @@ mod test {
     /// A test wrapper that sets up a system table, image handle and runs a test function like it
     /// is an EFI application.
     /// TODO(300168989): Investigate using procedural macro to generate test that auto calls this.
-    pub fn run_test(func: impl FnOnce(EfiHandle, *mut EfiSystemTable) -> ()) {
+    pub fn run_test(func: impl FnOnce(EfiEntry) -> ()) {
         // Reset all traces
         EFI_CALL_TRACES.with(|trace| {
             *trace.borrow_mut() = Default::default();
@@ -1071,7 +1134,11 @@ mod test {
         systab.boot_services = &mut boot_services as *mut _;
         let image_handle: usize = 1234; // Don't care.
 
-        func(image_handle as EfiHandle, &mut systab as *mut _);
+        func(EfiEntry {
+            image_handle: image_handle as EfiHandle,
+            systab_ptr: &systab as *const _,
+            return_globals_cb: None,
+        });
 
         // Reset all traces
         EFI_CALL_TRACES.with(|trace| {
@@ -1092,8 +1159,7 @@ mod test {
         mut c_interface: P::InterfaceType,
         f: impl FnOnce(&Protocol<P>),
     ) {
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
+        run_test(|efi_entry| {
             // SAFETY:
             // * `c_interface` is a valid C interface for proto `P`
             // * `c_interface` outlives the created `protocol`
@@ -1111,9 +1177,7 @@ mod test {
 
     #[test]
     fn test_open_close_protocol() {
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
-
+        run_test(|efi_entry| {
             // Set up open_protocol trace
             let mut block_io: EfiBlockIoProtocol = Default::default();
             EFI_CALL_TRACES.with(|traces| {
@@ -1139,7 +1203,7 @@ mod test {
                         [(
                             DeviceHandle(as_efi_handle(&mut device_handle)),
                             BlockIoProtocol::GUID,
-                            image_handle
+                            efi_entry.image_handle
                         ),]
                     );
 
@@ -1160,9 +1224,7 @@ mod test {
     #[test]
     fn test_null_efi_method() {
         // Test that wrapper call fails if efi method is None.
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
-
+        run_test(|efi_entry| {
             // Set up open_protocol trace
             let mut block_io: EfiBlockIoProtocol = Default::default();
             EFI_CALL_TRACES.with(|traces| {
@@ -1173,7 +1235,7 @@ mod test {
             // Set the method to None.
             // SAFETY:
             // run_test() guarantees `boot_services` pointer points to valid object.
-            unsafe { (*(*systab_ptr).boot_services).open_protocol = None };
+            unsafe { (*(*efi_entry.systab_ptr).boot_services).open_protocol = None };
 
             let mut device_handle: usize = 0; // Don't care
             assert!(efi_entry
@@ -1187,9 +1249,7 @@ mod test {
     #[test]
     fn test_error_efi_method() {
         // Test that wrapper call fails if efi method returns error.
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
-
+        run_test(|efi_entry| {
             // Set up open_protocol trace.
             let mut block_io: EfiBlockIoProtocol = Default::default();
             EFI_CALL_TRACES.with(|traces| {
@@ -1208,9 +1268,7 @@ mod test {
 
     #[test]
     fn test_locate_handle_buffer_by_protocol() {
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
-
+        run_test(|efi_entry| {
             // Set up locate_handle_buffer_trace trace.
             let mut located_handles: [DeviceHandle; 3] =
                 [DeviceHandle(1 as *mut _), DeviceHandle(2 as *mut _), DeviceHandle(3 as *mut _)];
@@ -1242,9 +1300,7 @@ mod test {
 
     #[test]
     fn test_find_first_and_open() {
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
-
+        run_test(|efi_entry| {
             // Set up locate_handle_buffer_trace trace.
             let mut located_handles: [DeviceHandle; 3] =
                 [DeviceHandle(1 as *mut _), DeviceHandle(2 as *mut _), DeviceHandle(3 as *mut _)];
@@ -1270,7 +1326,7 @@ mod test {
             EFI_CALL_TRACES.with(|traces| {
                 assert_eq!(
                     traces.borrow_mut().open_protocol_trace.inputs,
-                    [(DeviceHandle(1 as *mut _), BlockIoProtocol::GUID, image_handle),]
+                    [(DeviceHandle(1 as *mut _), BlockIoProtocol::GUID, efi_entry.image_handle),]
                 );
             });
         })
@@ -1278,8 +1334,7 @@ mod test {
 
     #[test]
     fn test_exit_boot_services() {
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
+        run_test(|mut efi_entry| {
             // Create a buffer large enough to hold two EfiMemoryDescriptor.
             let mut descriptors: [EfiMemoryDescriptor; 2] = [
                 EfiMemoryDescriptor {
@@ -1315,8 +1370,21 @@ mod test {
                 )
             };
 
+            // Test storing the [EfiGlobals] in global vars like an application would.
+            thread_local! {
+                static EFI_GLOBALS: RefCell<Option<EfiGlobals>> = RefCell::new(None);
+            }
+            let return_globals_cb = || EFI_GLOBALS.with_borrow_mut(|g| g.take().unwrap());
+
+            EFI_GLOBALS.with_borrow_mut(|g| *g = efi_entry.take_globals(return_globals_cb));
+            assert!(EFI_GLOBALS.with_borrow(|g| g.is_some()));
+
             // Test `exit_boot_services`
+            let image_handle = efi_entry.image_handle;
             let desc = super::exit_boot_services(efi_entry, buffer).unwrap();
+
+            // The globals should have been returned via the callback.
+            assert!(EFI_GLOBALS.with_borrow(|g| g.is_none()));
 
             // Validate that UEFI APIs are correctly called.
             EFI_CALL_TRACES.with(|traces| {
@@ -1343,8 +1411,7 @@ mod test {
 
     #[test]
     fn test_exit_boot_services_unaligned_buffer() {
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
+        run_test(|efi_entry| {
             // Create a buffer for 2 EfiMemoryDescriptor.
             let descriptors: [EfiMemoryDescriptor; 2] = [
                 EfiMemoryDescriptor {
@@ -1393,10 +1460,10 @@ mod test {
 
     #[test]
     fn test_create_event_with_notify_fn() {
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
+        run_test(|efi_entry| {
             let mut cb_impl = |_: EfiEvent| {};
-            let mut cb = EventNotify::new(Tpl::Callback, &mut cb_impl);
+            // SAFETY: the callback uses no UEFI APIs and is panic-free.
+            let mut cb = unsafe { EventNotify::new(Tpl::Callback, &mut cb_impl) };
             let event: EfiEvent = 1234usize as _;
             EFI_CALL_TRACES.with(|traces| {
                 traces.borrow_mut().create_event_trace.outputs.push_back(event);
@@ -1428,8 +1495,7 @@ mod test {
 
     #[test]
     fn test_create_event_wo_notify_fn() {
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
+        run_test(|efi_entry| {
             let event: EfiEvent = 1234usize as _;
             EFI_CALL_TRACES.with(|traces| {
                 traces.borrow_mut().create_event_trace.outputs.push_back(event);
@@ -1452,8 +1518,7 @@ mod test {
 
     #[test]
     fn test_check_event() {
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
+        run_test(|efi_entry| {
             let event: EfiEvent = 1234usize as _;
             EFI_CALL_TRACES.with(|traces| {
                 traces.borrow_mut().create_event_trace.outputs.push_back(event);
