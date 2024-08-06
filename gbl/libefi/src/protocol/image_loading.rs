@@ -309,12 +309,11 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut image_loading = EfiImageLoadingProtocol {
                 get_verify_partitions: Some(get_verify_partitions),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -335,12 +334,11 @@ mod test {
             EFI_STATUS_INVALID_PARAMETER
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut image_loading = EfiImageLoadingProtocol {
                 get_verify_partitions: Some(get_verify_partitions),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -377,13 +375,12 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut buffer_utf8 = get_buffer_utf8();
             let mut image_loading = EfiImageLoadingProtocol {
                 get_verify_partitions: Some(get_verify_partitions),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -412,12 +409,11 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut image_loading = EfiImageLoadingProtocol {
                 get_verify_partitions: Some(get_verify_partitions),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -450,13 +446,12 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut buffer_utf8 = get_buffer_utf8();
             let mut image_loading = EfiImageLoadingProtocol {
                 get_verify_partitions: Some(get_verify_partitions),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -504,14 +499,13 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut buffer_utf8 = get_buffer_utf8();
             let printable_str = get_printable_string();
             let mut image_loading = EfiImageLoadingProtocol {
                 get_verify_partitions: Some(get_verify_partitions),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -553,13 +547,12 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut buffer_utf8 = get_buffer_utf8();
             let mut image_loading = EfiImageLoadingProtocol {
                 get_verify_partitions: Some(get_verify_partitions),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -594,12 +587,11 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut image_loading = EfiImageLoadingProtocol {
                 get_verify_partitions: Some(get_verify_partitions),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -621,12 +613,11 @@ mod test {
             EFI_STATUS_BAD_BUFFER_SIZE
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut image_loading = EfiImageLoadingProtocol {
                 get_verify_partitions: Some(get_verify_partitions),
                 ..Default::default()
             };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -650,11 +641,10 @@ mod test {
             EFI_STATUS_INVALID_PARAMETER
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let gbl_image_info: GblImageInfo = Default::default();
             let mut image_loading =
                 EfiImageLoadingProtocol { get_buffer: Some(get_buffer), ..Default::default() };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -683,11 +673,10 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let gbl_image_info: GblImageInfo = Default::default();
             let mut image_loading =
                 EfiImageLoadingProtocol { get_buffer: Some(get_buffer), ..Default::default() };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -721,11 +710,10 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let gbl_image_info: GblImageInfo = Default::default();
             let mut image_loading =
                 EfiImageLoadingProtocol { get_buffer: Some(get_buffer), ..Default::default() };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -759,12 +747,11 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let gbl_image_info: GblImageInfo =
                 GblImageInfo { ImageType: [0; PARTITION_NAME_LEN_U16], SizeBytes: 10 };
             let mut image_loading =
                 EfiImageLoadingProtocol { get_buffer: Some(get_buffer), ..Default::default() };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -796,12 +783,11 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let gbl_image_info: GblImageInfo =
                 GblImageInfo { ImageType: [0; PARTITION_NAME_LEN_U16], SizeBytes: 100 };
             let mut image_loading =
                 EfiImageLoadingProtocol { get_buffer: Some(get_buffer), ..Default::default() };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -844,14 +830,13 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let mut image_type = [0u16; PARTITION_NAME_LEN_U16];
             image_type[..4].copy_from_slice(&IMAGE_TYPE_STR.encode_utf16().collect::<Vec<u16>>());
             let gbl_image_info: GblImageInfo =
                 GblImageInfo { ImageType: image_type, SizeBytes: 100 };
             let mut image_loading =
                 EfiImageLoadingProtocol { get_buffer: Some(get_buffer), ..Default::default() };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -883,12 +868,11 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let gbl_image_info: GblImageInfo =
                 GblImageInfo { ImageType: [0; PARTITION_NAME_LEN_U16], SizeBytes: 100 };
             let mut image_loading =
                 EfiImageLoadingProtocol { get_buffer: Some(get_buffer), ..Default::default() };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -920,12 +904,11 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let gbl_image_info: GblImageInfo =
                 GblImageInfo { ImageType: [0; PARTITION_NAME_LEN_U16], SizeBytes: 100 };
             let mut image_loading =
                 EfiImageLoadingProtocol { get_buffer: Some(get_buffer), ..Default::default() };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
@@ -959,12 +942,11 @@ mod test {
             EFI_STATUS_SUCCESS
         }
 
-        run_test(|image_handle, systab_ptr| {
+        run_test(|efi_entry| {
             let gbl_image_info: GblImageInfo =
                 GblImageInfo { ImageType: [0; PARTITION_NAME_LEN_U16], SizeBytes: 100 };
             let mut image_loading =
                 EfiImageLoadingProtocol { get_buffer: Some(get_buffer), ..Default::default() };
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
             let protocol = generate_protocol::<image_loading::GblImageLoadingProtocol>(
                 &efi_entry,
                 &mut image_loading,
