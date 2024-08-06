@@ -450,7 +450,8 @@ where
     let mut notify_fn = |_: EfiEvent| {
         NETWORK_TIMESTAMP.fetch_add(NETWORK_TIMESTAMP_UPDATE_PERIOD, Ordering::Relaxed);
     };
-    let mut notify = EventNotify::new(Tpl::Callback, &mut notify_fn);
+    // SAFETY: the callback uses no UEFI APIs and is panic-free.
+    let mut notify = unsafe { EventNotify::new(Tpl::Callback, &mut notify_fn) };
     let timer = bs.create_event(EventType::TimerNotifySignal, Some(&mut notify))?;
     bs.set_timer(
         &timer,

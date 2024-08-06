@@ -185,8 +185,7 @@ mod test {
 
     #[test]
     fn test_dont_close_protocol_without_device_handle() {
-        run_test(|image_handle, systab_ptr| {
-            let efi_entry = EfiEntry { image_handle, systab_ptr };
+        run_test(|efi_entry| {
             let mut block_io: EfiBlockIoProtocol = Default::default();
             // SAFETY: `block_io` is a EfiBlockIoProtocol and out lives the created Protocol.
             unsafe {

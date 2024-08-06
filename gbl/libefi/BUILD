@@ -21,7 +21,7 @@ package(
 
 rust_library(
     name = "libefi",
-    srcs = glob(["**/*.rs"]),
+    srcs = glob(["src/**/*.rs"]),
     crate_name = "efi",
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
@@ -45,5 +45,17 @@ rust_test(
         "@gbl//libavb:sysdeps",
         "@gbl//libstorage:libstorage_testlib",
         "@gbl//third_party/libzbi",
+    ],
+)
+
+rust_library(
+    name = "application",
+    srcs = glob(["application/**/*.rs"]),
+    crate_name = "efi_application",
+    rustc_flags = ANDROID_RUST_LINTS,
+    deps = [
+        ":libefi",
+        "@gbl//libefi_types",
+        "@spin",
     ],
 )

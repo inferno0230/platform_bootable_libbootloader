@@ -25,13 +25,13 @@
 extern crate alloc;
 use core::fmt::Write;
 
-use efi::{efi_print, efi_println, initialize, panic};
+use efi::{efi_print, efi_println};
+use efi_application::initialize;
 use efi_types::EfiSystemTable;
 use libgbl::GblOps;
 
 #[macro_use]
 mod utils;
-use core::panic::PanicInfo;
 use error::Result;
 use utils::loaded_image_path;
 
@@ -47,14 +47,16 @@ mod fuchsia_boot;
 mod net;
 mod ops;
 
-#[panic_handler]
-fn handle_panic(p_info: &PanicInfo) -> ! {
-    panic(p_info)
-}
-
-fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -> Result<()> {
-    // SAFETY: Called only once here upon EFI app entry.
-    let entry = unsafe { initialize(image_handle, systab_ptr)? };
+/// Rust entry point for the EFI application.
+///
+/// # Safety
+/// Callers must adhere to the safety requirements of [efi_application::initialize].
+unsafe fn main(
+    image_handle: *mut core::ffi::c_void,
+    systab_ptr: *mut EfiSystemTable,
+) -> Result<()> {
+    // SAFETY: callers are required to adhere to `initialize()` safety requirements.
+    let entry = unsafe { initialize(image_handle, systab_ptr) };
 
     let mut ops = ops::Ops { efi_entry: &entry };
 
@@ -87,6 +89,10 @@ fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -
 /// EFI application entry point. Does not return.
 #[no_mangle]
 pub extern "C" fn efi_main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) {
-    main(image_handle, systab_ptr).unwrap();
+    // SAFETY:
+    // * we're calling this first thing before accessing any UEFI APIs
+    // * `image_handle` and `systab_ptr` are valid as they are provided by UEFI firmware
+    // * we do not retain `image_handle` or `systab_ptr`
+    unsafe { main(image_handle, systab_ptr) }.unwrap();
     loop {}
 }
