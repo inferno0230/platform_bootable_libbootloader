@@ -66,6 +66,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab5a33f3_b939b177",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-06T17:40:18Z",
+      "side": 1,
+      "message": "I\u0027m not very familiar bionic. But if it does not require android specific environment or toolchain, we can give it a try.",
+      "parentUuid": "e3082e86_3882020b",
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0445a42b_8a823bbd",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-06T17:40:18Z",
+      "side": 1,
+      "message": "There are a few str [helpers](https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003d2ddf7f18272864dfab5549f2ae79b0f0) in rust that might help this.",
+      "range": {
+        "startLine": 215,
+        "startChar": 25,
+        "endLine": 215,
+        "endChar": 32
+      },
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75a260ca_24e8de0a",
         "filename": "gbl/libc/src/lib.rs",
         "patchSetId": 1
