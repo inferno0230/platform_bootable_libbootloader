@@ -46,6 +46,30 @@
       },
       "revId": "c7ff47f559a8b21a1646137749d36f762bb0a39e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a727c3_f902285b",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-07T17:27:34Z",
+      "side": 1,
+      "message": "Dealing with annoying branching issues, will fix in the next PR.",
+      "parentUuid": "4f44cfd3_1c5a138c",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "c7ff47f559a8b21a1646137749d36f762bb0a39e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
