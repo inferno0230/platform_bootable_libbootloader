@@ -24,8 +24,9 @@ use efi::{
 use gbl_async::block_on;
 use gbl_storage::{
     check_part_unique, read_unique_gpt_partition, AsAsyncGptDeviceIter, AsyncBlockDevice,
-    AsyncGptDevice, BlockInfo, BlockIoAsync, BlockIoError, GptCache, Partition,
+    AsyncGptDevice, BlockInfo, BlockIoAsync, GptCache, Partition,
 };
+use liberror::Error;
 use safemath::SafeNum;
 
 /// `EfiBlockDeviceIo` wraps a EFI `BlockIoProtocol` or `BlockIo2Protocol` and implements the
@@ -63,24 +64,24 @@ impl BlockIoAsync for EfiBlockDeviceIo<'_> {
         &mut self,
         blk_offset: u64,
         out: &mut [u8],
-    ) -> core::result::Result<(), BlockIoError> {
+    ) -> core::result::Result<(), Error> {
         match self {
             EfiBlockDeviceIo::Sync(v) => v.read_blocks(blk_offset, out),
             EfiBlockDeviceIo::Async(v) => v.read_blocks_ex(blk_offset, out).await,
         }
-        .map_err(|_| BlockIoError::Others(Some("EFI block read error")))
+        .or(Err(Error::BlockIoError))
     }
 
     async fn write_blocks(
         &mut self,
         blk_offset: u64,
         data: &mut [u8],
-    ) -> core::result::Result<(), BlockIoError> {
+    ) -> core::result::Result<(), Error> {
         match self {
             EfiBlockDeviceIo::Sync(v) => v.write_blocks(blk_offset, data),
             EfiBlockDeviceIo::Async(v) => v.write_blocks_ex(blk_offset, data).await,
         }
-        .map_err(|_| BlockIoError::Others(Some("EFI block write error")))
+        .or(Err(Error::BlockIoError))
     }
 }
 
@@ -104,7 +105,7 @@ impl<'a> EfiBlockDevice<'a> {
     pub fn new(mut io: EfiBlockDeviceIo<'a>) -> Result<Self> {
         let scratch_size = SafeNum::from(EfiAsyncBlockDevice::required_scratch_size(&mut io)?);
         let gpt_buffer_size = SafeNum::from(GptCache::required_buffer_size(MAX_GPT_ENTRIES)?);
-        let buffer = vec![0u8; (scratch_size + gpt_buffer_size).try_into()?];
+        let buffer = vec![0u8; (scratch_size + gpt_buffer_size).try_into().map_err(Error::from)?];
         Ok(Self { io, buffer })
     }
 
@@ -144,12 +145,22 @@ impl<'a> AsAsyncGptDeviceIter for EfiMultiBlockDevices<'a> {
 
 impl<'a> EfiMultiBlockDevices<'a> {
     /// Checks uniqueness of and reads from a GPT partition
-    pub async fn read_gpt_partition(&mut self, part: &str, off: u64, out: &mut [u8]) -> Result<()> {
-        Ok(read_unique_gpt_partition(self, part, off, out).await?)
+    pub async fn read_gpt_partition(
+        &mut self,
+        part: &str,
+        off: u64,
+        out: &mut [u8],
+    ) -> core::result::Result<(), Error> {
+        read_unique_gpt_partition(self, part, off, out).await
     }
 
     /// Checks uniqueness of and reads from a GPT partition synchronously.
-    pub fn read_gpt_partition_sync(&mut self, part: &str, off: u64, out: &mut [u8]) -> Result<()> {
+    pub fn read_gpt_partition_sync(
+        &mut self,
+        part: &str,
+        off: u64,
+        out: &mut [u8],
+    ) -> core::result::Result<(), Error> {
         block_on(self.read_gpt_partition(part, off, out))
     }
 
