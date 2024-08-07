@@ -22,6 +22,30 @@
       },
       "revId": "c7ff47f559a8b21a1646137749d36f762bb0a39e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f44cfd3_1c5a138c",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-07T17:24:24Z",
+      "side": 1,
+      "message": "I\u0027m not happy about it either, but that\u0027s a name lifted right from libbootimg. MemoryMapCallbackError is probably better.",
+      "parentUuid": "f9ccedae_9fb77ba6",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "c7ff47f559a8b21a1646137749d36f762bb0a39e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
