@@ -16,8 +16,6 @@
 
 #![cfg_attr(not(test), no_std)]
 
-extern crate libc;
-
 use core::ffi::CStr;
 use core::mem::size_of;
 use core::slice::{from_raw_parts, from_raw_parts_mut};

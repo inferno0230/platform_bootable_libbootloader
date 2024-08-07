@@ -21,16 +21,63 @@ package(
 
 rust_library(
     name = "libc",
-    srcs = glob(["**/*.rs"]),
+    srcs = [
+        "src/lib.rs",
+    ],
+    crate_name = "libc",
     edition = "2021",
     rustc_flags = ANDROID_RUST_LINTS,
+    deps = [
+        ":libc_internal",
+    ] + select({
+        # exposed malloc and free breaks rust testing framework, so not include it for the
+        # host toolchain
+        "@gbl//toolchain:gbl_rust_host_x86_64": [":libc_noop_allocation"],
+        "//conditions:default": [":libc_allocation"],
+    }),
+)
+
+rust_library(
+    name = "libc_allocation",
+    srcs = [
+        "src/allocation.rs",
+    ],
+    edition = "2021",
+    rustc_flags = ANDROID_RUST_LINTS,
+    deps = [
+        ":libc_internal",
+    ],
+)
+
+rust_library(
+    name = "libc_noop_allocation",
+    srcs = [
+        "src/noop_allocation.rs",
+    ],
+    crate_name = "libc_allocation",
+    edition = "2021",
+    rustc_flags = ANDROID_RUST_LINTS,
+)
+
+rust_library(
+    name = "libc_internal",
+    srcs = [
+        "src/libc.rs",
+    ],
+    edition = "2021",
+    rustc_flags = ANDROID_RUST_LINTS,
+    deps = ["@gbl//libsafemath"],
 )
 
 cc_library(
     name = "headers",
     hdrs = [
+        "include/debug.h",
+        "include/inttypes.h",
+        "include/stdio.h",
         "include/stdlib.h",
         "include/string.h",
+        "include/sys/types.h",
     ],
     includes = ["include"],
 )
