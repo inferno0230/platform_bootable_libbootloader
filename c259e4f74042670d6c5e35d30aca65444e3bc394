@@ -310,6 +310,24 @@
       "parentUuid": "3ab0b598_32b96699",
       "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb6943d_8ef724e6",
+        "filename": "gbl/libfdt/deps/sort.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-07T17:25:02Z",
+      "side": 1,
+      "message": "Uploaded libc version which is compatible with `libufdt_sysdeps_vendor`. Exposing `malloc` and `free` turned to be a problem, so I have to workaround that (more informations is [here](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3204319/comment/bc49c337_10077be9/).",
+      "parentUuid": "ce2135da_7126f2f9",
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
