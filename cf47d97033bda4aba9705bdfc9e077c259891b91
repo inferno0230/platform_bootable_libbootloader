@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc49c337_10077be9",
+        "filename": "gbl/libc/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-07T17:20:17Z",
+      "side": 1,
+      "message": "Libufdt [requres](https://cs.android.com/android/platform/superproject/main/+/main:system/libufdt/sysdeps/libufdt_sysdeps_vendor.c;l\u003d183) us to provide `malloc` and `free` which overlap stdlib functions when compiled for x86_64 host. This affects rust_test functionality, so tests cannot start if we have our `malloc` and `free` in the scope.\n\nThis requires me to ensure we\u0027re not providing these implementations for certain toolchain as a workaround. @zyecheng@google.com I suppose there should be a better way that you may be aware of. What is your opinion on this one?",
+      "revId": "cf47d97033bda4aba9705bdfc9e077c259891b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
