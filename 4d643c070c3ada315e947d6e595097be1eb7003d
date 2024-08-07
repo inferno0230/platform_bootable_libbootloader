@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b499d09d_9240bbf0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-07T19:26:21Z",
+      "side": 1,
+      "message": "Are we keeping them or will they be cleaned up in later patches?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 43
+      },
+      "revId": "4d643c070c3ada315e947d6e595097be1eb7003d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4513815_df68d46a",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-07T19:26:21Z",
+      "side": 1,
+      "message": "I think we should make this consistent. Can we keep this and the one below to be `Result\u003c()\u003e`, or change all return types in this file to the new `Result\u003c_, Error\u003e`? It\u0027s a little confusing to have methods returning mixture of `Result\u003c(), Error\u003e` and `Result\u003c()\u003e`",
+      "range": {
+        "startLine": 153,
+        "startChar": 3,
+        "endLine": 153,
+        "endChar": 42
+      },
+      "revId": "4d643c070c3ada315e947d6e595097be1eb7003d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "054742c9_43630fed",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-07T19:26:21Z",
+      "side": 1,
+      "message": "The method distinguishes between failing to read device (`Err()`) and no such partition (`Ok(None)`). So this should still be ` AvbIoError::Io`",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 50
+      },
+      "revId": "4d643c070c3ada315e947d6e595097be1eb7003d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
