@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d3f029_cab3112b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-07T19:48:19Z",
+      "side": 1,
+      "message": "They will be deleted in later patches. This is already a very large change, and I wanted to minimize it to make it easier to review.\n\nSome of the custom error types are gathered into `gbl::error::EfiAppError`, and I wanted to change that as little as possible in this PR. Removing these types and cleaning up the app is going to be the target of the next PR.",
+      "parentUuid": "b499d09d_9240bbf0",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 43
+      },
+      "revId": "4d643c070c3ada315e947d6e595097be1eb7003d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4513815_df68d46a",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a46c775_d171d722",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-07T19:48:19Z",
+      "side": 1,
+      "message": "I\u0027ll change the other return types.",
+      "parentUuid": "e4513815_df68d46a",
+      "range": {
+        "startLine": 153,
+        "startChar": 3,
+        "endLine": 153,
+        "endChar": 42
+      },
+      "revId": "4d643c070c3ada315e947d6e595097be1eb7003d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "054742c9_43630fed",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-08-07T19:26:21Z",
       "side": 1,
       "message": "The method distinguishes between failing to read device (`Err()`) and no such partition (`Ok(None)`). So this should still be ` AvbIoError::Io`",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 50
+      },
+      "revId": "4d643c070c3ada315e947d6e595097be1eb7003d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc27a286_59ac76cc",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-07T19:48:19Z",
+      "side": 1,
+      "message": "Good catch, will fix.",
+      "parentUuid": "054742c9_43630fed",
       "range": {
         "startLine": 51,
         "startChar": 12,
