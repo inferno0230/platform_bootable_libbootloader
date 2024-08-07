@@ -33,6 +33,24 @@
       "message": "Any particular reasons you don\u0027t want to keep this in `libavb_sysdeps`? I\u0027m adding the same methods for `libufdt` here aosp/3204319, so I see the value on keeping libefi agnostic to internals of the libraries we include. What is your opinion?",
       "revId": "70a86f7b69f746f0b34e5181d696dc5721ea93b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad9139fe_3432d77e",
+        "filename": "gbl/libefi/src/avb_allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-07T21:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ba765eb_8739a27c",
+      "revId": "70a86f7b69f746f0b34e5181d696dc5721ea93b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
