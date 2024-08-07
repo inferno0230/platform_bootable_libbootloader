@@ -60,6 +60,7 @@ rust_binary(
         "@gbl//libfastboot",
         "@gbl//libfdt",
         "@gbl//libgbl",
+        "@gbl//liberror",
         "@gbl//libmisc",
         "@gbl//libsafemath",
         "@gbl//libstorage",
