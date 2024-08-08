@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbda27a_92e26a02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-08T00:16:55Z",
+      "side": 1,
+      "message": "This feels like it helps readability quite a bit, thanks!\n\n+1 for now just to give @zyecheng@google.com another day or so to give a final look if he wants, then I\u0027ll bump to +2",
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bdde747_320fb91d",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-08T00:16:55Z",
+      "side": 1,
+      "message": "Do we need this - don\u0027t we have a conversion from safemath error -\u003e our error type defined?",
+      "range": {
+        "startLine": 99,
+        "startChar": 75,
+        "endLine": 99,
+        "endChar": 95
+      },
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9292fb7a_e2435ce3",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-08T00:16:55Z",
+      "side": 1,
+      "message": "Maybe keep the original TODO here (or something similar)?\n\nIt doesn\u0027t have to be part of this immediate effort, but I\u0027d like to continue to investigate ways to potentially tunnel the EFI error code through `Error` so that it doesn\u0027t get lost here, since it could be useful for debugging (and handling EFI errors will be a very common thing we need to do as the rest of this file gets implemented).",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 68
+      },
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8312ea04_ccbeb5aa",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-08T00:16:55Z",
+      "side": 1,
+      "message": "nit: the original overflow error feels more correct here, since we\u0027re not running out of space in the buffer but we just can\u0027t fit the `name` length in the given integer param type.\n\nIf we only support overflow errors via `SafeNum`, maybe we stick `name.len()` into a `SafeNum` here just to get the proper error type?\n\n(Same for other conversion errors below)",
+      "range": {
+        "startLine": 80,
+        "startChar": 48,
+        "endLine": 80,
+        "endChar": 62
+      },
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47694f3_2ff326dd",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-08T00:16:55Z",
+      "side": 1,
+      "message": "Same re: safemath auto-conversion - why can\u0027t the `?` operator convert safemath -\u003e Error here?",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1b74bb_784d2db5",
+        "filename": "gbl/libstorage/src/algorithm.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-08T00:16:55Z",
+      "side": 1,
+      "message": "nit: the other files seem to just `use liberror::Error` directly, can we do the same here for consistency?",
+      "range": {
+        "startLine": 361,
+        "startChar": 34,
+        "endLine": 361,
+        "endChar": 49
+      },
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
