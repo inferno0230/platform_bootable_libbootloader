@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "380afdce_2fac66bd",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-08T03:31:21Z",
+      "side": 1,
+      "message": "Leftover crud from before.",
+      "parentUuid": "4bdde747_320fb91d",
+      "range": {
+        "startLine": 99,
+        "startChar": 75,
+        "endLine": 99,
+        "endChar": 95
+      },
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9292fb7a_e2435ce3",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42eff888_6e455f16",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-08T03:31:21Z",
+      "side": 1,
+      "message": "EFI error codes is a fully intended part of this integration effort. I wanted to deal with the low hanging fruit first to make the integration easier. A TODO might be a good idea to indicate that we aren\u0027t just ignoring the issue.",
+      "parentUuid": "9292fb7a_e2435ce3",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 68
+      },
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8312ea04_ccbeb5aa",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 5
@@ -77,6 +125,30 @@
       "writtenOn": "2024-08-08T00:16:55Z",
       "side": 1,
       "message": "nit: the original overflow error feels more correct here, since we\u0027re not running out of space in the buffer but we just can\u0027t fit the `name` length in the given integer param type.\n\nIf we only support overflow errors via `SafeNum`, maybe we stick `name.len()` into a `SafeNum` here just to get the proper error type?\n\n(Same for other conversion errors below)",
+      "range": {
+        "startLine": 80,
+        "startChar": 48,
+        "endLine": 80,
+        "endChar": 62
+      },
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec5a7b4_20ea1160",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-08T03:31:21Z",
+      "side": 1,
+      "message": "We can cheat if you think the overflow error is more correct, something like\n```\nname.len().try_into().map_err(safemath::Error::from)?\n```\nThat will catch the integer conversion error and package it up.",
+      "parentUuid": "8312ea04_ccbeb5aa",
       "range": {
         "startLine": 80,
         "startChar": 48,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf668099_a768d59e",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-08T03:31:21Z",
+      "side": 1,
+      "message": "This one is a little trickier. Empirically, the `?` operator only does one level of `from/into` automatically, and we need to do multiple levels.\n`TryFromIntError` -\u003e `safemath::Error` -\u003e `liberror::Error` -\u003e `IntegrationError`.\nI\u0027m planning on removing or at least cleaning up `IntegrationError` as the immediate next PR. I figured splitting the transition into substitution and cleanup would make it easier to review and merge. Broad, shallow changes right now and then deeper, more invasive changes in the followup.",
+      "parentUuid": "d47694f3_2ff326dd",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af1b74bb_784d2db5",
         "filename": "gbl/libstorage/src/algorithm.rs",
         "patchSetId": 5
@@ -123,6 +219,30 @@
       "writtenOn": "2024-08-08T00:16:55Z",
       "side": 1,
       "message": "nit: the other files seem to just `use liberror::Error` directly, can we do the same here for consistency?",
+      "range": {
+        "startLine": 361,
+        "startChar": 34,
+        "endLine": 361,
+        "endChar": 49
+      },
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2459e27_5e2eb320",
+        "filename": "gbl/libstorage/src/algorithm.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-08T03:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af1b74bb_784d2db5",
       "range": {
         "startLine": 361,
         "startChar": 34,
