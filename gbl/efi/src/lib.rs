@@ -17,26 +17,20 @@
 //! `android_boot:android_boot_demo()` and `fuchsia_boot:fuchsia_boot_demo()` for
 //! supported/unsupported features at the moment.
 
-#![no_std]
-#![no_main]
+#![cfg_attr(not(test), no_std)]
 
 // For the `vec!` macro
 #[macro_use]
 extern crate alloc;
 use core::fmt::Write;
 
-use efi::defs::EfiSystemTable;
-use efi::{efi_print, efi_println};
-use efi_application::initialize;
+use efi::{efi_print, efi_println, EfiEntry};
 use libgbl::GblOps;
 
 #[macro_use]
 mod utils;
 use error::Result;
 use utils::loaded_image_path;
-
-#[cfg(target_arch = "riscv64")]
-mod riscv64;
 
 mod android_boot;
 mod avb;
@@ -47,10 +41,8 @@ mod fuchsia_boot;
 mod net;
 mod ops;
 
-fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -> Result<()> {
-    // SAFETY: Called only once here upon EFI app entry, we do not retain the input arguments.
-    let entry = unsafe { initialize(image_handle, systab_ptr) };
-
+/// GBL EFI application logic entry point.
+pub fn app_main(entry: EfiEntry) -> Result<()> {
     let mut ops = ops::Ops { efi_entry: &entry };
 
     efi_println!(entry, "****Rust EFI Application****");
@@ -77,11 +69,4 @@ fn main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) -
     }
 
     Ok(())
-}
-
-/// EFI application entry point. Does not return.
-#[no_mangle]
-pub extern "C" fn efi_main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) {
-    main(image_handle, systab_ptr).unwrap();
-    loop {}
 }
