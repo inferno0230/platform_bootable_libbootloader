@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2caf69f_52a939aa",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-08T17:25:42Z",
+      "side": 1,
+      "message": "Perfect thanks!",
+      "parentUuid": "9d6e7416_75905f39",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 68
+      },
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8312ea04_ccbeb5aa",
@@ -183,6 +207,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1776c8_974eb0e4",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-08T17:25:42Z",
+      "side": 1,
+      "message": "Yeah I think that works thanks",
+      "parentUuid": "cec5a7b4_20ea1160",
+      "range": {
+        "startLine": 80,
+        "startChar": 48,
+        "endLine": 80,
+        "endChar": 62
+      },
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d47694f3_2ff326dd",
@@ -220,6 +268,30 @@
       "side": 1,
       "message": "This one is a little trickier. Empirically, the `?` operator only does one level of `from/into` automatically, and we need to do multiple levels.\n`TryFromIntError` -\u003e `safemath::Error` -\u003e `liberror::Error` -\u003e `IntegrationError`.\nI\u0027m planning on removing or at least cleaning up `IntegrationError` as the immediate next PR. I figured splitting the transition into substitution and cleanup would make it easier to review and merge. Broad, shallow changes right now and then deeper, more invasive changes in the followup.",
       "parentUuid": "d47694f3_2ff326dd",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "627173206c30ecf78ff53ef56dede20918dd3dde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04be3c72_acc36055",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-08T17:25:42Z",
+      "side": 1,
+      "message": "Gotcha makes sense thanks.",
+      "parentUuid": "cf668099_a768d59e",
       "range": {
         "startLine": 69,
         "startChar": 8,
