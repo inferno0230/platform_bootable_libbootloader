@@ -86,3 +86,11 @@ impl GblOps for Ops<'_> {
         avb_ops_none()
     }
 }
+
+#[cfg(test)]
+mod test {
+    #[test]
+    fn test() {
+        // For now this is a no-op, it just ensures that this test target compiles and runs.
+    }
+}

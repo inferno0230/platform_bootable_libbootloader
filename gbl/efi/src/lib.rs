@@ -17,26 +17,20 @@
 //! `android_boot:android_boot_demo()` and `fuchsia_boot:fuchsia_boot_demo()` for
 //! supported/unsupported features at the moment.
 
-#![no_std]
-#![no_main]
+#![cfg_attr(not(test), no_std)]
 
 // For the `vec!` macro
 #[macro_use]
 extern crate alloc;
 use core::fmt::Write;
 
-use efi::defs::EfiSystemTable;
-use efi::{efi_print, efi_println};
-use efi_application::initialize;
+use efi::{efi_print, efi_println, EfiEntry};
 use libgbl::GblOps;
 
 #[macro_use]
 mod utils;
 use error::Result;
 use utils::loaded_image_path;
-
-#[cfg(target_arch = "riscv64")]
-mod riscv64;
 
 mod android_boot;
 mod avb;
@@ -47,17 +41,8 @@ mod fuchsia_boot;
 mod net;
 mod ops;
 
-/// Rust entry point for the EFI application.
-///
-/// # Safety
-/// Callers must adhere to the safety requirements of [efi_application::initialize].
-unsafe fn main(
-    image_handle: *mut core::ffi::c_void,
-    systab_ptr: *mut EfiSystemTable,
-) -> Result<()> {
-    // SAFETY: callers are required to adhere to `initialize()` safety requirements.
-    let entry = unsafe { initialize(image_handle, systab_ptr) };
-
+/// GBL EFI application logic entry point.
+pub fn app_main(entry: EfiEntry) -> Result<()> {
     let mut ops = ops::Ops { efi_entry: &entry };
 
     efi_println!(entry, "****Rust EFI Application****");
@@ -84,15 +69,4 @@ unsafe fn main(
     }
 
     Ok(())
-}
-
-/// EFI application entry point. Does not return.
-#[no_mangle]
-pub extern "C" fn efi_main(image_handle: *mut core::ffi::c_void, systab_ptr: *mut EfiSystemTable) {
-    // SAFETY:
-    // * we're calling this first thing before accessing any UEFI APIs
-    // * `image_handle` and `systab_ptr` are valid as they are provided by UEFI firmware
-    // * we do not retain `image_handle` or `systab_ptr`
-    unsafe { main(image_handle, systab_ptr) }.unwrap();
-    loop {}
 }
