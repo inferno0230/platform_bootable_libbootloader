@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3687c903_9438066f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-09T23:32:47Z",
+      "side": 1,
+      "message": "Cleanup pass for error handling.\n\nWrapping EfiError is going to be the immediate followup to this review. My WIP for that is extra large, highly invasive, and broken for frustrating and hard to debug reasons. My takeaway was to make the rest of the surface as polished as possible to make the transition easier.\n\nThere are still more aggressive removals from the composite enums that could be done.\n\n```\nlibgbl::error::IntegrationError{\n        AvbDescriptorError(DescriptorError),\n        AvbIoError(IoError),\n        AvbSlotVerifyError(SlotVerifyError\u003c\u0027static\u003e),\n        ZbiError(zbi::ZbiError),\n}\n```\nand \n```rust\nefi::error::GblEfiError{\n        AvbIoError(IoError),\n        EfiError(EfiError),\n        ListenError(ListenError),\n        RecvError(RecvError),\n        SendError(SendError),\n        SlotVerifyError(SlotVerifyError\u003c\u0027static\u003e),\n        ZbiError(ZbiError),\n}\n```\n\nMapping these to liberror::Error is less ergonomic and more verbose. I don\u0027t want to add a dependency to the crates that define them to liberror, and it\u0027s not possible to add `From` implementations outside of liberror.\n\nTaking a look at the definitions, most of the variants of most of the third party error types map cleanly to liberror variants, and the few that don\u0027t could either be coerced or be granted a new variant. I don\u0027t want to go too crazy with this, however. It would be nice to do away with the composite errors entirely, but only if the end result is clearer and more ergonomic.",
+      "revId": "5c3c40b05565d2ad0bfd8454377c5ae335765fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
