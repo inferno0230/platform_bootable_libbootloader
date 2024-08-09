@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e52693_7c87ad61",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-08-09T12:29:30Z",
+      "side": 1,
+      "message": "I guess this function should also be unsafe, as you\u0027re presumably assuming that `image_handle` and `systab_ptr` are valid.",
+      "revId": "8ec2c256ccfa116ce9c2419da30ea72d0049707b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66cf2c2d_8e825c41",
+        "filename": "gbl/libefi/application/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-08-09T12:29:30Z",
+      "side": 1,
+      "message": "Could you use something with safe interior mutability here rather than a static mut? Maybe https://docs.rs/spin/latest/spin/once/struct.Once.html or https://docs.rs/once_cell/1.19.0/once_cell/race/struct.OnceBox.html.",
+      "revId": "8ec2c256ccfa116ce9c2419da30ea72d0049707b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe238e0_6d06ac9a",
+        "filename": "gbl/libefi/application/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-08-09T12:29:30Z",
+      "side": 1,
+      "message": "This needs a safety comment.",
+      "revId": "8ec2c256ccfa116ce9c2419da30ea72d0049707b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f1d8e3_d859dfa3",
+        "filename": "gbl/libefi/application/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-08-09T12:29:30Z",
+      "side": 1,
+      "message": "I assume \"single-threaded\" means single CPU core? Does Rust code ever run from exception handlers?",
+      "revId": "8ec2c256ccfa116ce9c2419da30ea72d0049707b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
