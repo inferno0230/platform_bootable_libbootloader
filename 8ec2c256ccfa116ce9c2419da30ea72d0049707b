@@ -67,6 +67,52 @@
       "message": "I assume \"single-threaded\" means single CPU core? Does Rust code ever run from exception handlers?",
       "revId": "8ec2c256ccfa116ce9c2419da30ea72d0049707b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a46569e_7173dccb",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-09T18:59:25Z",
+      "side": 1,
+      "message": "Does a normal EFI application need to call this function other than in `initialize()`?",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 167,
+        "endChar": 11
+      },
+      "revId": "8ec2c256ccfa116ce9c2419da30ea72d0049707b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95525dd0_d2b8e7a7",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-09T18:59:25Z",
+      "side": 1,
+      "message": "Will it simplify things if we use call_once() as suggested? So that we don\u0027t need to worry having more than allowed copies.",
+      "range": {
+        "startLine": 168,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 9
+      },
+      "revId": "8ec2c256ccfa116ce9c2419da30ea72d0049707b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
