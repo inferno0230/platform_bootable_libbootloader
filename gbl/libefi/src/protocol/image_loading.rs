@@ -48,6 +48,7 @@ static RETURNED_BUFFERS: Mutex<ArrayVec<usize, MAX_ARRAY_SIZE>> = Mutex::new(Arr
 #[derive(Debug, PartialEq)]
 pub struct ImageBuffer<'a> {
     buffer: &'a mut [u8],
+    used: usize,
 }
 
 impl ImageBuffer<'_> {
@@ -80,7 +81,49 @@ impl ImageBuffer<'_> {
             buffer: unsafe {
                 core::slice::from_raw_parts_mut(gbl_buffer.Memory as *mut u8, gbl_buffer.SizeBytes)
             },
+            used: 0,
         })
+    }
+
+    /// Total buffer capacity.
+    pub fn capacity(&self) -> usize {
+        self.buffer.len()
+    }
+
+    /// Set length of the used part of the buffer.
+    pub fn set_used(&mut self, len: usize) -> Result<()> {
+        if len > self.capacity() {
+            return Err(Error::BufferTooSmall(Some(self.used)));
+        }
+        self.used = len;
+        Ok(())
+    }
+
+    /// Increase used part of the buffer by `len`
+    pub fn add_used(&mut self, len: usize) -> Result<()> {
+        self.used = self.used.checked_add(len).ok_or(Error::BufferTooSmall(Some(self.used)))?;
+        Ok(())
+    }
+
+    /// Return used and tail parts of the buffer
+    pub fn get_split(&mut self) -> (&mut [u8], &mut [u8]) {
+        self.buffer.split_at_mut(self.used)
+    }
+
+    /// Slice of the buffer that is used
+    pub fn used(&mut self) -> &mut [u8] {
+        &mut self.buffer[..self.used]
+    }
+
+    /// Return part of the buffer that is not used
+    pub fn tail(&mut self) -> &mut [u8] {
+        &mut self.buffer[self.used..]
+    }
+}
+
+impl<'a> From<&'a mut [u8]> for ImageBuffer<'a> {
+    fn from(buffer: &'a mut [u8]) -> ImageBuffer<'a> {
+        ImageBuffer { buffer, used: 0 }
     }
 }
 
@@ -118,7 +161,7 @@ impl Protocol<'_, GblImageLoadingProtocol> {
     /// Err(Error::EFI_STATUS_INVALID_PARAMETER) if received buffer is NULL
     /// Err(Error::EFI_STATUS_ALREADY_STARTED) buffer was already returned and is still in use.
     /// Err(err) if `err` occurred
-    pub fn get_buffer(&self, gbl_image_info: &GblImageInfo) -> Result<ImageBuffer> {
+    pub fn get_buffer<'a>(&self, gbl_image_info: &GblImageInfo) -> Result<ImageBuffer<'a>> {
         let mut gbl_buffer: GblImageBuffer = Default::default();
         // SAFETY:
         // `self.interface()?` guarantees self.interface is non-null and points to a valid object
@@ -218,6 +261,7 @@ mod test {
     use super::*;
     use crate::{protocol::image_loading, test::run_test, DeviceHandle, EfiEntry};
     use core::{ffi::c_void, iter::zip, ptr::null_mut};
+    use core::{ffi::c_void, iter::zip, ptr::null_mut};
     use efi_types::{
         EfiStatus, EFI_STATUS_BAD_BUFFER_SIZE, EFI_STATUS_INVALID_PARAMETER, EFI_STATUS_SUCCESS,
     };
@@ -236,6 +280,20 @@ mod test {
 
     fn get_printable_string() -> String {
         String::from_utf8((0x21..0x7e).collect::<Vec<u8>>()).unwrap()
+    }
+
+    impl<const N: usize> From<[u16; N]> for GblPartitionName {
+        fn from(value: [u16; N]) -> Self {
+            value[..].into()
+        }
+    }
+
+    impl From<&[u16]> for GblPartitionName {
+        fn from(value: &[u16]) -> Self {
+            let mut res: GblPartitionName = Default::default();
+            res.StrUtf16[..value.len()].copy_from_slice(value);
+            res
+        }
     }
 
     #[test]
