@@ -23,7 +23,7 @@ use alloc::alloc::{alloc, dealloc};
 use core::{
     alloc::Layout,
     ffi::{c_char, c_int, c_ulong, c_void},
-    mem::size_of,
+    mem::size_of_val,
     ptr::{null_mut, NonNull},
 };
 use safemath::SafeNum;
@@ -52,42 +52,56 @@ extern "C" {
 ///
 /// # Safety
 ///
-/// * `alignment` must be power of 2.
 /// * Returns a valid pointer to a memory block of `size` bytes, aligned to `alignment`, or null
 ///   on failure.
 #[no_mangle]
-pub unsafe extern "C" fn gbl_malloc(size: usize, alignment: usize) -> *mut c_void {
+pub unsafe extern "C" fn gbl_malloc(request_size: usize, alignment: usize) -> *mut c_void {
     (|| {
+        // Prefix data:
+        let mut size = 0usize;
+        let mut offset = 0usize;
+
         // Determine prefix size necessary to store data required for [gbl_free]: size, offset
-        let prefix_size: usize = 2 * size_of::<usize>();
+        let prefix_size: usize = size_of_val(&size) + size_of_val(&offset);
+
         // Determine padding necessary to guarantee alignment. Padding includes prefix data.
         let pad: usize = (SafeNum::from(alignment) + prefix_size).try_into().ok()?;
 
         // Actual size to allocate. It includes padding to guarantee alignment.
-        let size: usize = (SafeNum::from(size) + pad).try_into().ok()?;
+        size = (SafeNum::from(request_size) + pad).try_into().ok()?;
+
         // SAFETY:
         // *  On success, `alloc` guarantees to allocate enough memory.
-        // * `size.to_le_bytes().as_ptr()` is guaranteed valid memory.
-        // * Alignment is 1 for bytes copy.
-        unsafe {
-            let ptr = NonNull::new(alloc(Layout::from_size_align(size, alignment).ok()?))?;
-            // Minimal offset needed for alignment
-            let min_offset = alignment - ptr.as_ptr() as usize % alignment;
-            // Actual offset to provide alignment and be big enough to contain prefix.
-            let offset = if min_offset >= prefix_size {
-                min_offset
-            } else {
-                let d = prefix_size.div_ceil(alignment);
-                min_offset + alignment * d
-            };
+        let ptr = unsafe {
+            // Due to manual aligning, there is no need for specific layout alignment.
+            NonNull::new(alloc(Layout::from_size_align(size, 1).ok()?))?.as_ptr()
+        };
 
-            let prefix_offset = offset - prefix_size;
-            let mut ptr = ptr.as_ptr().add(prefix_offset);
-            ptr.copy_from(size.to_le_bytes().as_ptr(), size_of::<usize>());
-            ptr = ptr.add(size_of::<usize>());
-            ptr.copy_from(offset.to_le_bytes().as_ptr(), size_of::<usize>());
-            ptr = ptr.add(size_of::<usize>());
-            Some(ptr)
+        // Calculate the aligned address to return the caller.
+        let ret_address = (SafeNum::from(ptr as usize) + prefix_size).round_up(alignment);
+
+        // Calculate the offsets from the allocation start.
+        let ret_offset = ret_address - (ptr as usize);
+        let align_offset: usize = (ret_offset - size_of_val(&size)).try_into().ok()?;
+        let size_offset: usize = (align_offset - size_of_val(&offset)).try_into().ok()?;
+        offset = usize::try_from(ret_offset).ok()?;
+
+        // SAFETY:
+        // 'ptr' is guarantied to be valid:
+        // - not NULL; Checked with `NonNull`
+        // - it points to single block of memory big enough to hold size+offset (allocated this
+        // way)
+        // - memory is 1-byte aligned for [u8] slice
+        // - ptr+offset is guarantied to point to the buffer of size 'size' as per allocation that
+        // takes into account padding and prefix.
+        unsafe {
+            // Write metadata and return the caller's pointer.
+            core::slice::from_raw_parts_mut(ptr.add(size_offset), size_of_val(&size))
+                .copy_from_slice(&size.to_ne_bytes());
+            core::slice::from_raw_parts_mut(ptr.add(align_offset), size_of_val(&offset))
+                .copy_from_slice(&offset.to_ne_bytes());
+
+            Some(ptr.add(offset))
         }
     })()
     .unwrap_or(null_mut()) as _
@@ -107,23 +121,41 @@ pub unsafe extern "C" fn gbl_free(ptr: *mut c_void, alignment: usize) {
         return;
     }
     let mut ptr = ptr as *mut u8;
-    let mut usize_buf = [0u8; size_of::<usize>()];
+
+    let mut offset = 0usize;
+    let mut size = 0usize;
+
+    // Calculate offsets for size of align data
+    let align_offset: usize = size_of_val(&size);
+    let size_offset: usize = align_offset + size_of_val(&size);
+
+    // Read size used in allocation from prefix data.
+    offset = usize::from_ne_bytes(
+        // SAFETY:
+        // * `ptr` is allocated by `gbl_malloc` and has enough padding before `ptr` to hold
+        // prefix data. Which consists of align and size values.
+        // * Alignment is 1 for &[u8]
+        unsafe { core::slice::from_raw_parts(ptr.sub(align_offset), size_of_val(&offset)) }
+            .try_into()
+            .unwrap(),
+    );
+
+    // Read offset for unaligned pointer from prefix data.
+    size = usize::from_ne_bytes(
+        // SAFETY:
+        // * `ptr` is allocated by `gbl_malloc` and has enough padding before `ptr` to hold
+        // prefix data. Which consists of align and size values.
+        // * Alignment is 1 for &[u8]
+        unsafe { core::slice::from_raw_parts(ptr.sub(size_offset), size_of_val(&size)) }
+            .try_into()
+            .unwrap(),
+    );
 
     // SAFETY:
-    // * `ptr` is allocated by `gbl_malloc`
-    // * `usize_buf.as_mut_ptr()` is a valid memory location.
-    // * Alignment is 1 for bytes copy.
+    // * `ptr` is allocated by `gbl_malloc` and has enough padding before `ptr` to hold
+    // prefix data. ptr - offset must point to unaligned pointer to buffer, which was returned by
+    // `alloc`, and must be passed to `dealloc`
     unsafe {
-        // Read size used in allocation from prefix data.
-        let mut p = ptr.sub(size_of::<usize>());
-        p.copy_to(usize_buf.as_mut_ptr(), size_of::<usize>());
-        let offset = usize::from_le_bytes(usize_buf);
-
-        // Read offset for unaligned pointer from prefix data.
-        p = p.sub(size_of::<usize>());
-        p.copy_to(usize_buf.as_mut_ptr(), size_of::<usize>());
-        let size = usize::from_le_bytes(usize_buf);
-
         // Calculate unaligned pointer returned by [alloc], which must be used in [dealloc]
         ptr = ptr.sub(offset);
 
