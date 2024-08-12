@@ -16,6 +16,92 @@
       "message": "Cleanup pass for error handling.\n\nWrapping EfiError is going to be the immediate followup to this review. My WIP for that is extra large, highly invasive, and broken for frustrating and hard to debug reasons. My takeaway was to make the rest of the surface as polished as possible to make the transition easier.\n\nThere are still more aggressive removals from the composite enums that could be done.\n\n```\nlibgbl::error::IntegrationError{\n        AvbDescriptorError(DescriptorError),\n        AvbIoError(IoError),\n        AvbSlotVerifyError(SlotVerifyError\u003c\u0027static\u003e),\n        ZbiError(zbi::ZbiError),\n}\n```\nand \n```rust\nefi::error::GblEfiError{\n        AvbIoError(IoError),\n        EfiError(EfiError),\n        ListenError(ListenError),\n        RecvError(RecvError),\n        SendError(SendError),\n        SlotVerifyError(SlotVerifyError\u003c\u0027static\u003e),\n        ZbiError(ZbiError),\n}\n```\n\nMapping these to liberror::Error is less ergonomic and more verbose. I don\u0027t want to add a dependency to the crates that define them to liberror, and it\u0027s not possible to add `From` implementations outside of liberror.\n\nTaking a look at the definitions, most of the variants of most of the third party error types map cleanly to liberror variants, and the few that don\u0027t could either be coerced or be granted a new variant. I don\u0027t want to go too crazy with this, however. It would be nice to do away with the composite errors entirely, but only if the end result is clearer and more ergonomic.",
       "revId": "5c3c40b05565d2ad0bfd8454377c5ae335765fef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2896ef77_7f70f5ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-12T17:52:39Z",
+      "side": 1,
+      "message": "Very nice! Feels much more cohesive",
+      "revId": "5c3c40b05565d2ad0bfd8454377c5ae335765fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "523b6206_dd41ae6f",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-12T17:52:39Z",
+      "side": 1,
+      "message": "optional nit: if we can use `try_into()` here instead and let the compiler figure out the correct destination type it might be a little simpler and more flexible.",
+      "range": {
+        "startLine": 136,
+        "startChar": 12,
+        "endLine": 136,
+        "endChar": 27
+      },
+      "revId": "5c3c40b05565d2ad0bfd8454377c5ae335765fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56f37ab5_baf5a20b",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-12T17:52:39Z",
+      "side": 1,
+      "message": "optional nit: it might help readability slightly to define a second variable instead of using `mut`, e.g.:\n\n```\nlet off \u003d ...;\nlet aligned_off \u003d ...;\n```\n\nThe variable names here provide a little bit of self-documentation so the reader doesn\u0027t have to try and reverse-engineer what\u0027s happening from the math.",
+      "range": {
+        "startLine": 181,
+        "startChar": 12,
+        "endLine": 181,
+        "endChar": 15
+      },
+      "revId": "5c3c40b05565d2ad0bfd8454377c5ae335765fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c1ce15_91006ec1",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-12T17:52:39Z",
+      "side": 1,
+      "message": "optional: this is one of the rough edges of `SafeNum` I was never able to figure out, it does make range expressions a lot more verbose and hard to read. Unfortunately I don\u0027t think we can create `Range\u003cSafeNum\u003e` directly because `Range` requires its generic type to implement `PartialOrd` which we don\u0027t due to the issues with comparisons. But maybe a small local helper function like this?\n\n```\n// Tries to convert SafeNums x and y to a usize Range, Err if can\u0027t\nbuffer[to_range(x, y)?];\n// None could represent an open ended range\nbuffer[to_range(x, None)?];\n```\n\nAlternatively we could write a small macro so we can use the range operator, but this would probably be a bit more work and out of scope for this CL:\n\n```\nbuffer[saferange!(x..y)?];\nbuffer[saferange!(x..)];\n```",
+      "range": {
+        "startLine": 182,
+        "startChar": 20,
+        "endLine": 182,
+        "endChar": 58
+      },
+      "revId": "5c3c40b05565d2ad0bfd8454377c5ae335765fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
