@@ -17,21 +17,23 @@ use core::fmt::Write;
 use core::str::from_utf8;
 
 use bootconfig::BootConfigBuilder;
-use bootimg::{BootImage, VendorImageHeader};
-use efi::{efi_print, efi_println, exit_boot_services, EfiEntry};
+use bootimg::VendorImageHeader;
+use efi::{
+    efi_print, efi_println, exit_boot_services, protocol::image_loading::ImageBuffer, EfiEntry,
+};
 use fdt::Fdt;
 use liberror::Error;
 use libgbl::{IntegrationError, Result};
 use misc::{AndroidBootMode, BootloaderMessage};
 use safemath::SafeNum;
-use zerocopy::{AsBytes, ByteSlice};
+use zerocopy::ByteSlice;
 
 use crate::{
     efi_blocks::{find_block_devices, EfiMultiBlockDevices},
-    utils::{aligned_subslice, cstr_bytes_to_str, get_efi_fdt},
+    utils::{cstr_bytes_to_str, get_efi_fdt},
 };
 
-use crate::avb::GblEfiAvbOps;
+use crate::avb::{GblEfiAvbOps, PAGE_SIZE};
 use avb::{slot_verify, HashtreeErrorMode, Ops, SlotVerifyFlags};
 
 // Linux kernel requires 2MB alignment.
@@ -82,30 +84,6 @@ fn avb_verify_slot<'a, 'b, 'c>(
     Ok(())
 }
 
-/// Helper function to parse common fields from vendor image headers.
-fn vendor_header_elements<B: ByteSlice + PartialEq>(
-    hdr: &VendorImageHeader<B>,
-) -> Result<(usize, usize, &[u8])> {
-    Ok(match hdr {
-        VendorImageHeader::V3(ref hdr) => (
-            hdr.vendor_ramdisk_size as usize,
-            SafeNum::from(hdr.bytes().len())
-                .round_up(hdr.page_size)
-                .try_into()
-                .map_err(Error::from)?,
-            &hdr.cmdline.as_bytes(),
-        ),
-        VendorImageHeader::V4(ref hdr) => (
-            hdr._base.vendor_ramdisk_size as usize,
-            SafeNum::from(hdr.bytes().len())
-                .round_up(hdr._base.page_size)
-                .try_into()
-                .map_err(Error::from)?,
-            &hdr._base.cmdline.as_bytes(),
-        ),
-    })
-}
-
 /// Loads Android images from disk and fixes up bootconfig, commandline, and FDT.
 ///
 /// A number of simplifications are made:
@@ -117,122 +95,85 @@ fn vendor_header_elements<B: ByteSlice + PartialEq>(
 ///
 /// # Returns
 ///
-/// Returns a tuple of 4 slices corresponding to:
-///   (ramdisk load buffer, FDT load buffer, kernel load buffer, unused buffer).
-pub fn load_android_simple<'a>(
+/// Returns a tuple of 3 ImageBuffers corresponding to:
+///   (ramdisk, FDT, kernel).
+pub fn load_android_simple<'a, 'b, 'c>(
     efi_entry: &EfiEntry,
-    load: &'a mut [u8],
-) -> Result<(&'a mut [u8], &'a mut [u8], &'a mut [u8], &'a mut [u8])> {
+) -> Result<(ImageBuffer<'a>, ImageBuffer<'b>, ImageBuffer<'c>)> {
     let mut gpt_devices = find_block_devices(efi_entry)?;
 
-    const PAGE_SIZE: usize = 4096; // V3/V4 image has fixed page size 4096;
-
-    let (bcb_buffer, load) = load.split_at_mut(BootloaderMessage::SIZE_BYTES);
-    gpt_devices.read_gpt_partition_sync("misc", 0, bcb_buffer)?;
-    let bcb = BootloaderMessage::from_bytes_ref(bcb_buffer)?;
+    let mut bcb_buffer = vec![0u8; BootloaderMessage::SIZE_BYTES];
+    gpt_devices.read_gpt_partition_sync("misc", 0, &mut bcb_buffer)?;
+    let bcb = BootloaderMessage::from_bytes_ref(&bcb_buffer)?;
     let boot_mode = bcb.boot_mode()?;
     efi_println!(efi_entry, "boot mode from BCB: {}", boot_mode);
 
+    // Get RamDisk image buffer
+    let ramdisk_size: usize = ["init_boot_a", "vendor_boot_a"]
+        .iter()
+        .map(|partition| match gpt_devices.find_partition(partition).map(|v| v.size()) {
+            Ok(Ok(sz)) => sz.try_into().unwrap(),
+            _ => {
+                efi_println!(efi_entry, "errore getting part size");
+                0
+            }
+        })
+        .sum();
+    efi_println!(efi_entry, "ramdisk: {ramdisk_size}");
+    let ramdisk_img = GblEfiAvbOps::get_image_buffer(&efi_entry, "ramdisk", ramdisk_size)?;
+
     // Parse boot header.
-    let (boot_header_buffer, load) = load.split_at_mut(PAGE_SIZE);
-    gpt_devices.read_gpt_partition_sync("boot_a", 0, boot_header_buffer)?;
-    let boot_header = BootImage::parse(boot_header_buffer).map_err(Error::from)?;
-    let (kernel_size, cmdline, kernel_hdr_size) = match boot_header {
-        BootImage::V3(ref hdr) => (hdr.kernel_size as usize, &hdr.cmdline[..], PAGE_SIZE),
-        BootImage::V4(ref hdr) => {
-            (hdr._base.kernel_size as usize, &hdr._base.cmdline[..], PAGE_SIZE)
-        }
-        _ => {
-            efi_println!(efi_entry, "V0/V1/V2 images are not supported");
-            return Err(Error::UnsupportedVersion.into());
-        }
-    };
-    efi_println!(efi_entry, "boot image size: {}", kernel_size);
+    let mut img_hdr_buf_boot = vec![0u8; PAGE_SIZE];
+    let (mut kernel_img, cmdline) = GblEfiAvbOps::preload_partition(
+        efi_entry,
+        "boot_a",
+        img_hdr_buf_boot
+            .first_chunk_mut::<PAGE_SIZE>()
+            .ok_or(Error::Other(Some("boot_a first chunk")))?,
+        None,
+    )?;
+    assert_eq!(kernel_img.as_ref().as_ptr() as usize % KERNEL_ALIGNMENT, 0);
+    efi_println!(efi_entry, "boot image size: {}", kernel_img.as_ref().len());
     efi_println!(efi_entry, "boot image cmdline: \"{}\"", from_utf8(cmdline).unwrap());
 
     // Parse vendor boot header.
-    let (vendor_boot_header_buffer, load) = load.split_at_mut(PAGE_SIZE);
-    gpt_devices.read_gpt_partition_sync("vendor_boot_a", 0, vendor_boot_header_buffer)?;
-    let vendor_boot_header =
-        VendorImageHeader::parse(vendor_boot_header_buffer).map_err(Error::from)?;
-    let (vendor_ramdisk_size, vendor_hdr_size, vendor_cmdline) =
-        vendor_header_elements(&vendor_boot_header)?;
-    efi_println!(efi_entry, "vendor ramdisk size: {}", vendor_ramdisk_size);
+    let mut img_hdr_buf_vendor_boot = vec![0u8; PAGE_SIZE];
+    let (mut ramdisk_img, vendor_cmdline) = GblEfiAvbOps::preload_partition(
+        efi_entry,
+        "vendor_boot_a",
+        img_hdr_buf_vendor_boot
+            .first_chunk_mut::<PAGE_SIZE>()
+            .ok_or(Error::Other(Some("vendor_boot first chunk")))?,
+        Some(ramdisk_img),
+    )?;
+    let vendor_boot_size = ramdisk_img.used().len();
+    efi_println!(efi_entry, "vendor ramdisk size: {}", vendor_boot_size);
     efi_println!(efi_entry, "vendor cmdline: \"{}\"", from_utf8(vendor_cmdline).unwrap());
 
     // Parse init_boot header
-    let init_boot_header_buffer = &mut load[..PAGE_SIZE];
-    let (generic_ramdisk_size, init_boot_hdr_size) =
-        match gpt_devices.find_partition("init_boot_a").map(|v| v.size()) {
-            Ok(Ok(_sz)) => {
-                gpt_devices.read_gpt_partition_sync("init_boot_a", 0, init_boot_header_buffer)?;
-                let init_boot_header =
-                    BootImage::parse(init_boot_header_buffer).map_err(Error::from)?;
-                match init_boot_header {
-                    BootImage::V3(ref hdr) => (hdr.ramdisk_size as usize, PAGE_SIZE),
-                    BootImage::V4(ref hdr) => (hdr._base.ramdisk_size as usize, PAGE_SIZE),
-                    _ => {
-                        efi_println!(efi_entry, "V0/V1/V2 images are not supported");
-                        return Err(Error::UnsupportedVersion.into());
-                    }
-                }
-            }
-            _ => (0, 0),
-        };
-    efi_println!(efi_entry, "init_boot image size: {}", generic_ramdisk_size);
-
-    // Load and prepare various images.
-    let images_buffer = aligned_subslice(load, KERNEL_ALIGNMENT)?;
-    let load = &mut images_buffer[..];
-
-    // Load kernel
-    // Kernel may need to reserve additional memory after itself. To avoid the risk of this
-    // memory overlapping with ramdisk. We place kernel after ramdisk. We first load it to the tail
-    // of the buffer and move it forward as much as possible after ramdisk and fdt are loaded,
-    // fixed-up and finalized.
-    let kernel_load_offset: usize = {
-        let off = SafeNum::from(load.len()) - kernel_size;
-        let off_idx: usize = off.try_into().map_err(Error::from)?;
-        let aligned_off = off - (&load[off_idx] as *const _ as usize % KERNEL_ALIGNMENT);
-        aligned_off.try_into().map_err(Error::from)?
-    };
-    let (load, kernel_tail_buffer) = load.split_at_mut(kernel_load_offset);
-    gpt_devices.read_gpt_partition_sync(
-        "boot_a",
-        kernel_hdr_size.try_into().unwrap(),
-        &mut kernel_tail_buffer[..kernel_size],
+    let img_hdr_buf_init_boot = vec![0u8; PAGE_SIZE];
+    let (mut ramdisk_img, _) = GblEfiAvbOps::preload_partition(
+        efi_entry,
+        "init_boot_a",
+        &mut img_hdr_buf_init_boot[..PAGE_SIZE].try_into().or(Err(Error::Other(None)))?,
+        Some(ramdisk_img),
     )?;
+    efi_println!(
+        efi_entry,
+        "init_boot image size: {}",
+        ramdisk_img.used().len() - vendor_boot_size
+    );
 
-    // Load vendor ramdisk
-    let mut ramdisk_load_curr = SafeNum::ZERO;
-    gpt_devices.read_gpt_partition_sync(
-        "vendor_boot_a",
-        u64::try_from(vendor_hdr_size).map_err(Error::from)?,
-        &mut load[ramdisk_load_curr.try_into().map_err(Error::from)?..][..vendor_ramdisk_size],
-    )?;
-    ramdisk_load_curr += vendor_ramdisk_size;
-
-    // Load generic ramdisk
-    if generic_ramdisk_size > 0 {
-        gpt_devices.read_gpt_partition_sync(
-            "init_boot_a",
-            init_boot_hdr_size.try_into().unwrap(),
-            &mut load[ramdisk_load_curr.try_into().map_err(Error::from)?..][..generic_ramdisk_size],
-        )?;
-        ramdisk_load_curr += generic_ramdisk_size;
-    }
-
-    // Prepare partition data for avb verification
-    let (vendor_boot_load_buffer, remains) = load.split_at_mut(vendor_ramdisk_size);
-    let (init_boot_load_buffer, remains) = remains.split_at_mut(generic_ramdisk_size);
     // Prepare a BootConfigBuilder to add avb generated bootconfig.
-    let mut bootconfig_builder = BootConfigBuilder::new(remains)?;
+    let (boot_buf, tail) = ramdisk_img.get_split();
+    let (vendor_boot_buf, init_boot_buf) = boot_buf.split_at(vendor_boot_size);
+    let mut bootconfig_builder = BootConfigBuilder::new(tail)?;
     // Perform avb verification.
     avb_verify_slot(
         &mut gpt_devices,
-        kernel_tail_buffer,
-        vendor_boot_load_buffer,
-        init_boot_load_buffer,
+        kernel_img.used(),
+        vendor_boot_buf,
+        init_boot_buf,
         &mut bootconfig_builder,
     )?;
 
@@ -250,21 +191,29 @@ pub fn load_android_simple<'a>(
     }
 
     // V4 image has vendor bootconfig.
-    if let VendorImageHeader::V4(ref hdr) = vendor_boot_header {
-        let mut bootconfig_offset = SafeNum::from(vendor_hdr_size);
-        for image_size in
-            [hdr._base.vendor_ramdisk_size, hdr._base.dtb_size, hdr.vendor_ramdisk_table_size]
-        {
-            bootconfig_offset += SafeNum::from(image_size).round_up(hdr._base.page_size);
+    {
+        let mut image_header_buffer = vec![0u8; PAGE_SIZE];
+        gpt_devices.read_gpt_partition_sync("vendor_boot_a", 0, &mut image_header_buffer)?;
+
+        let vendor_boot_header =
+            VendorImageHeader::parse(&image_header_buffer[..]).map_err(Error::from)?;
+
+        if let VendorImageHeader::V4(ref hdr) = vendor_boot_header {
+            let bootconfig_offset =
+                [hdr._base.vendor_ramdisk_size, hdr._base.dtb_size, hdr.vendor_ramdisk_table_size]
+                    .into_iter()
+                    .map(|image_size| SafeNum::from(image_size).round_up(hdr._base.page_size))
+                    .fold(SafeNum::from(PAGE_SIZE /* vendor_hdr_size */), |acc, sz| acc + sz);
+
+            bootconfig_builder.add_with(|out| {
+                gpt_devices.read_gpt_partition_sync(
+                    "vendor_boot_a",
+                    bootconfig_offset.try_into()?,
+                    &mut out[..hdr.bootconfig_size as usize],
+                )?;
+                Ok(hdr.bootconfig_size as usize)
+            })?;
         }
-        bootconfig_builder.add_with(|out| {
-            gpt_devices.read_gpt_partition_sync(
-                "vendor_boot_a",
-                bootconfig_offset.try_into()?,
-                &mut out[..hdr.bootconfig_size as usize],
-            )?;
-            Ok(hdr.bootconfig_size as usize)
-        })?;
     }
     // Check if there is a device specific bootconfig partition.
     match gpt_devices.find_partition("bootconfig").map(|v| v.size()) {
@@ -285,9 +234,10 @@ pub fn load_android_simple<'a>(
         }
         _ => {}
     }
-    efi_println!(efi_entry, "final bootconfig: \"{}\"", bootconfig_builder);
-
-    ramdisk_load_curr += bootconfig_builder.config_bytes().len();
+    efi_println!(efi_entry, "final bootconfig: \"{bootconfig_builder}\"");
+    let bootconfig_len = bootconfig_builder.config_bytes().len();
+    efi_println!(efi_entry, "bootconfig size: \"{bootconfig_len}\"");
+    ramdisk_img.add_used(bootconfig_len)?;
 
     // Prepare FDT.
 
@@ -297,18 +247,26 @@ pub fn load_android_simple<'a>(
     let fdt_origin = Fdt::new(fdt_bytes)?;
 
     // Use the remaining load buffer for updating FDT.
-    let (ramdisk_load_buffer, load) =
-        load.split_at_mut(ramdisk_load_curr.try_into().map_err(Error::from)?);
-    let load = aligned_subslice(load, FDT_ALIGNMENT)?;
-    let mut fdt = Fdt::new_from_init(&mut load[..], fdt_bytes)?;
+    let mut fdt_img =
+        GblEfiAvbOps::get_image_buffer(&efi_entry, "fdt", fdt_bytes.len() + 128 * 1024)?;
+    assert_eq!(fdt_img.as_ref().as_ptr() as usize % FDT_ALIGNMENT, 0);
+    let mut fdt = Fdt::new_from_init(fdt_img.as_mut(), fdt_bytes)?;
 
     // Add ramdisk range to FDT
     let ramdisk_addr: u64 =
-        (ramdisk_load_buffer.as_ptr() as usize).try_into().map_err(Error::from)?;
+        (ramdisk_img.as_ref().as_ptr() as usize).try_into().map_err(Error::from)?;
     let ramdisk_end: u64 =
-        ramdisk_addr + u64::try_from(ramdisk_load_buffer.len()).map_err(Error::from)?;
-    fdt.set_property("chosen", c"linux,initrd-start", &ramdisk_addr.to_be_bytes())?;
-    fdt.set_property("chosen", c"linux,initrd-end", &ramdisk_end.to_be_bytes())?;
+        ramdisk_addr + u64::try_from(ramdisk_img.used().len()).map_err(Error::from)?;
+    fdt.set_property(
+        "chosen",
+        CStr::from_bytes_with_nul(b"linux,initrd-start\0").unwrap(),
+        &ramdisk_addr.to_be_bytes(),
+    )?;
+    fdt.set_property(
+        "chosen",
+        CStr::from_bytes_with_nul(b"linux,initrd-end\0").unwrap(),
+        &ramdisk_end.to_be_bytes(),
+    )?;
     efi_println!(&efi_entry, "linux,initrd-start: {:#x}", ramdisk_addr);
     efi_println!(&efi_entry, "linux,initrd-end: {:#x}", ramdisk_end);
 
@@ -334,24 +292,11 @@ pub fn load_android_simple<'a>(
 
     // Finalize FDT to actual used size.
     fdt.shrink_to_fit()?;
+    let fdt_size = fdt.header_ref()?.actual_size();
+    efi_println!(&efi_entry, "FDT size: \"{fdt_size}\"");
+    fdt_img.set_used(fdt_size)?;
 
-    // Move the kernel backward as much as possible to preserve more space after it. This is
-    // necessary in case the input buffer is at the end of address space.
-    let kernel_tail_buffer_size = kernel_tail_buffer.len();
-    let ramdisk_load_buffer_size = ramdisk_load_buffer.len();
-    let fdt_len = fdt.header_ref()?.actual_size();
-    // Split out the ramdisk.
-    let (ramdisk, remains) = images_buffer.split_at_mut(ramdisk_load_buffer_size);
-    // Split out the fdt.
-    let (fdt, kernel) = aligned_subslice(remains, FDT_ALIGNMENT)?.split_at_mut(fdt_len);
-    // Move the kernel backward as much as possible.
-    let kernel = aligned_subslice(kernel, KERNEL_ALIGNMENT)?;
-    let kernel_start = kernel.len().checked_sub(kernel_tail_buffer_size).unwrap();
-    kernel.copy_within(kernel_start..kernel_start.checked_add(kernel_size).unwrap(), 0);
-    // Split out the remaining buffer.
-    let (kernel, remains) = kernel.split_at_mut(kernel_size);
-
-    Ok((ramdisk, fdt, kernel, remains))
+    Ok((ramdisk_img, fdt_img, kernel_img))
 }
 
 // The following implements a demo for booting Android from disk. It can be run from
@@ -370,37 +315,38 @@ pub fn load_android_simple<'a>(
 pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
     efi_println!(entry, "Try booting as Android");
 
-    // Allocate buffer for load.
-    let mut load_buffer = vec![0u8; 128 * 1024 * 1024]; // 128MB
-
-    let (ramdisk, fdt, kernel, remains) = load_android_simple(&entry, &mut load_buffer[..])?;
+    let (mut ramdisk, mut fdt, mut kernel) = load_android_simple(&entry)?;
 
     efi_println!(&entry, "");
     efi_println!(
         &entry,
         "Booting kernel @ {:#x}, ramdisk @ {:#x}, fdt @ {:#x}",
-        kernel.as_ptr() as usize,
-        ramdisk.as_ptr() as usize,
-        fdt.as_ptr() as usize
+        kernel.used().as_ptr() as usize,
+        ramdisk.used().as_ptr() as usize,
+        fdt.used().as_ptr() as usize
     );
     efi_println!(&entry, "");
 
+    // Allocate buffer for mmap.
+    let mut mmap_buffer = vec![0u8; 64 * 1024];
     #[cfg(target_arch = "aarch64")]
     {
-        let _ = exit_boot_services(entry, remains)?;
+        let _ = exit_boot_services(entry, &mut mmap_buffer)?;
         // SAFETY: We currently targets at Cuttlefish emulator where images are provided valid.
-        unsafe { boot::aarch64::jump_linux_el2_or_lower(kernel, ramdisk, fdt) };
+        unsafe {
+            boot::aarch64::jump_linux_el2_or_lower(kernel.used(), ramdisk.used(), fdt.used())
+        };
     }
 
     #[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
     {
-        let fdt = fdt::Fdt::new(&fdt[..])?;
-        let efi_mmap = exit_boot_services(entry, remains)?;
+        let fdt = fdt::Fdt::new(fdt.as_ref())?;
+        let efi_mmap = exit_boot_services(entry, &mut mmap_buffer)?;
         // SAFETY: We currently target at Cuttlefish emulator where images are provided valid.
         unsafe {
             boot::x86::boot_linux_bzimage(
-                kernel,
-                ramdisk,
+                kernel.used(),
+                ramdisk.used(),
                 fdt.get_property(
                     "chosen",
                     core::ffi::CStr::from_bytes_with_nul(b"bootargs\0").unwrap(),
@@ -434,8 +380,8 @@ pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
             .find_first_and_open::<efi::protocol::riscv::RiscvBootProtocol>()?
             .get_boot_hartid()?;
         efi_println!(entry, "riscv boot_hart_id: {}", boot_hart_id);
-        let _ = exit_boot_services(entry, remains)?;
+        let _ = exit_boot_services(entry, &mut mmap_buffer)?;
         // SAFETY: We currently target at Cuttlefish emulator where images are provided valid.
-        unsafe { boot::riscv64::jump_linux(kernel, boot_hart_id, fdt) };
+        unsafe { boot::riscv64::jump_linux(kernel.used(), boot_hart_id, fdt.used()) };
     }
 }
