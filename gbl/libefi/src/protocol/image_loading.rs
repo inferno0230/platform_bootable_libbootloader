@@ -14,6 +14,9 @@
 
 //! Rust wrapper for `EFI_IMAGE_LOADING_PROTOCOL`.
 
+// TODO(sergiip)
+#![allow(missing_docs)]
+
 use crate::defs::{
     EfiGuid, EfiImageLoadingProtocol, GblImageBuffer, GblImageInfo, GblPartitionName,
     PARTITION_NAME_LEN_U16,
@@ -26,7 +29,11 @@ use crate::{
 use arrayvec::ArrayVec;
 use core::mem::size_of;
 use core::ptr::null_mut;
+use liberror::Error;
 use spin::Mutex;
+
+/// TODO(sergiip) remove after error CL merged
+pub type NewResult<T> = core::result::Result<T, liberror::Error>;
 
 /// GBL_IMAGE_LOADING_PROTOCOL
 pub struct GblImageLoadingProtocol;
@@ -81,6 +88,7 @@ static RETURNED_BUFFERS: Mutex<ArrayVec<usize, MAX_ARRAY_SIZE>> = Mutex::new(Arr
 #[derive(Debug, PartialEq)]
 pub struct ImageBuffer<'a> {
     buffer: &'a mut [u8],
+    used: usize,
 }
 
 impl ImageBuffer<'_> {
@@ -113,7 +121,37 @@ impl ImageBuffer<'_> {
             buffer: unsafe {
                 core::slice::from_raw_parts_mut(gbl_buffer.Memory as *mut u8, gbl_buffer.SizeBytes)
             },
+            used: 0,
         })
+    }
+
+    pub fn capacity(&self) -> usize {
+        self.buffer.len()
+    }
+
+    pub fn set_used(&mut self, len: usize) -> NewResult<()> {
+        if len > self.capacity() {
+            return Err(Error::BufferTooSmall(Some(self.used)));
+        }
+        self.used = len;
+        Ok(())
+    }
+
+    pub fn add_used(&mut self, len: usize) -> NewResult<()> {
+        self.used = self.used.checked_add(len).ok_or(Error::BufferTooSmall(Some(self.used)))?;
+        Ok(())
+    }
+
+    pub fn get_split(&mut self) -> (&mut [u8], &mut [u8]) {
+        self.buffer.split_at_mut(self.used)
+    }
+
+    pub fn used(&mut self) -> &mut [u8] {
+        &mut self.buffer[..self.used]
+    }
+
+    pub fn tail(&mut self) -> &mut [u8] {
+        &mut self.buffer[self.used..]
     }
 }
 
@@ -151,7 +189,7 @@ impl Protocol<'_, GblImageLoadingProtocol> {
     /// Err(EfiError::EFI_STATUS_INVALID_PARAMETER) if received buffer is NULL
     /// Err(EfiError::EFI_STATUS_ALREADY_STARTED) buffer was already returned and is still in use.
     /// Err(err) if `err` occurred
-    pub fn get_buffer(&self, gbl_image_info: &GblImageInfo) -> EfiResult<ImageBuffer> {
+    pub fn get_buffer<'a>(&self, gbl_image_info: &GblImageInfo) -> EfiResult<ImageBuffer<'a>> {
         let mut gbl_buffer: GblImageBuffer = Default::default();
         // SAFETY:
         // `self.interface()?` guarantees self.interface is non-null and points to a valid object
