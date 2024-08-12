@@ -16,10 +16,29 @@
 // is mainly for use by the boot demo. Eventually, these backends will be implemented from the
 // `GblOps` interface in libgbl, where EFI services will be one level lower as its backend instead.
 
-use crate::efi_blocks::EfiMultiBlockDevices;
+// TODO sergiip
+#![allow(dead_code)]
+#![allow(unused_variables)]
+#![allow(unused_imports)]
+
+use crate::efi_blocks::{find_block_devices, EfiMultiBlockDevices};
 use avb::{IoError, IoResult, Ops, PublicKeyForPartitionInfo};
+use bootimg::{BootImage, VendorImageHeader};
 use core::ffi::CStr;
+use core::fmt::Write;
+use core::str::from_utf8;
+use efi::{
+    efi_print, efi_println,
+    protocol::image_loading::{GblImageLoadingProtocol, ImageBuffer},
+    EfiEntry,
+};
+use efi_types::{GblImageBuffer, GblImageInfo, PARTITION_NAME_LEN_U16};
+use liberror::{Error, Result};
+use safemath::SafeNum;
 use uuid::Uuid;
+
+/// TODO(sergiip) remove after error CL merged
+pub type NewResult<T> = core::result::Result<T, liberror::Error>;
 
 extern crate avb_sysdeps;
 
@@ -45,10 +64,128 @@ impl<'a, 'b> GblEfiAvbOps<'a, 'b> {
             .size()
             .map_err(|_| IoError::NoSuchPartition)?)
     }
+
+    /// Return buffer for partition loading and verification.
+    pub fn get_image_buffer(
+        efi_entry: &EfiEntry,
+        image_name: &str,
+        size: usize,
+    ) -> NewResult<ImageBuffer<'a>> {
+        let mut image_type = [0u16; PARTITION_NAME_LEN_U16];
+        image_type.iter_mut().zip(image_name.encode_utf16()).for_each(|(dst, src)| {
+            *dst = src;
+        });
+        let image_info = GblImageInfo { ImageType: image_type, SizeBytes: size };
+        efi_entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<GblImageLoadingProtocol>()?
+            .get_buffer(&image_info)
+            .or(Err(Error::Other(Some("failed to get buffer"))))
+    }
+
+    /// Return buffer for partition loading and verification. Using EFI allocation.
+    pub fn allocate_image_buffer(
+        _image_name: &str,
+        size: usize,
+    ) -> NewResult<ImageBuffer<'static>> {
+        unimplemented!();
+        // let mem = Box::new([0u8; size]);
+        // Ok(ImageBuffer::from(mem.leak()))
+    }
+
+    /// Helper to allocate buffer and load partition into it.
+    ///
+    /// # Arguments
+    /// * `efi_entry`: EFI entry point
+    /// * `partition`: name of the partition to preload
+    /// * `image_header_buffer`: buffer to load image header, that contains image information.
+    ///
+    /// # Return
+    /// * Ok(image_buffer, cmdline): `image_buffer` where partition was loaded, `cmdline` related
+    /// to image (retrieved from image_header)
+    /// * Err(_): on error
+    // TODO(sergiip) &[u8] -> &str?
+    // TODO(sergiip) add helper function to extract header information
+    pub fn preload_partition(
+        efi_entry: &EfiEntry,
+        partition: &str,
+        image_header_buffer: &'b mut [u8; PAGE_SIZE],
+    ) -> Result<(ImageBuffer<'a>, &'b [u8])> {
+        let mut gpt_devices = find_block_devices(efi_entry)?;
+        gpt_devices.read_gpt_partition_sync(partition, 0, image_header_buffer)?;
+
+        let (image_size, image_hdr_size, cmdline) = if partition.len() == 6
+            && partition.starts_with("boot_")
+            || partition.len() == 10 && partition.starts_with("init_boot_")
+        {
+            let image_header = BootImage::parse(&image_header_buffer[..])?;
+            let (image_size, cmdline, image_hdr_size) = match image_header {
+                BootImage::V3(hdr) => {
+                    (hdr.kernel_size as usize, &hdr.into_ref().cmdline[..], PAGE_SIZE)
+                }
+                BootImage::V4(hdr) => {
+                    (hdr._base.kernel_size as usize, &hdr.into_ref()._base.cmdline[..], PAGE_SIZE)
+                }
+                _ => {
+                    efi_println!(efi_entry, "V0/V1/V2 images are not supported");
+                    return Err(Error::Unsupported);
+                }
+            };
+            efi_println!(efi_entry, "image size: {}", image_size);
+            efi_println!(efi_entry, "image cmdline: \"{}\"", from_utf8(cmdline).unwrap());
+            (image_size, image_hdr_size, cmdline)
+        } else if partition.len() == 12 && partition.starts_with("vendor_boot_") {
+            let vendor_boot_header = VendorImageHeader::parse(&image_header_buffer[..])?;
+            let (image_size, cmdline, image_hdr_size) = match vendor_boot_header {
+                VendorImageHeader::V3(hdr) => {
+                    let img_size = hdr.vendor_ramdisk_size as usize;
+                    let hdr_size = SafeNum::from(hdr.bytes().len())
+                        .round_up(hdr.page_size)
+                        .try_into()
+                        .map_err(Error::from)?;
+                    (img_size, &hdr.into_ref().cmdline[..], hdr_size)
+                }
+                VendorImageHeader::V4(hdr) => {
+                    let img_size = hdr._base.vendor_ramdisk_size as usize;
+                    let hdr_size = SafeNum::from(hdr.bytes().len())
+                        .round_up(hdr._base.page_size)
+                        .try_into()
+                        .map_err(Error::from)?;
+                    (img_size, &hdr.into_ref()._base.cmdline[..], hdr_size)
+                }
+            };
+            efi_println!(efi_entry, "vendor ramdisk size: {}", image_size);
+            efi_println!(efi_entry, "vendor cmdline: \"{}\"", from_utf8(cmdline).unwrap());
+            (image_size, image_hdr_size, cmdline)
+        } else {
+            return Err(Error::Unsupported);
+        };
+
+        let mut image_buffer = GblEfiAvbOps::get_image_buffer(efi_entry, partition, image_size)
+            .or(GblEfiAvbOps::allocate_image_buffer(partition, image_size))?;
+        image_buffer.set_used(image_hdr_size.try_into().unwrap())?;
+        gpt_devices.read_gpt_partition_sync(
+            partition,
+            image_hdr_size.try_into().unwrap(),
+            image_buffer.used(),
+        )?;
+
+        Ok((image_buffer, cmdline))
+    }
 }
 
+const PAGE_SIZE: usize = 4096; // V3/V4 image has fixed page size 4096;
+
+struct ImageInfo<'a> {
+    image_size: usize,
+    cmdline: &'a [u8],
+    hdr_size: usize,
+}
+
+use core::result;
 /// A helper function for converting CStr to str
-fn cstr_to_str<E>(s: &CStr, err: E) -> Result<&str, E> {
+fn cstr_to_str<E>(s: &CStr, err: E) -> result::Result<&str, E> {
     Ok(s.to_str().map_err(|_| err)?)
 }
 
