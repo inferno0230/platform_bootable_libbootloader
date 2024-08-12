@@ -75,6 +75,8 @@ pub enum Error {
     NotFound,
     /// The default implementation for a trait method has not been overridden.
     NotImplemented,
+    /// Operation is not ready to be performed.
+    NotReady,
     /// The provided name does not uniquely describe a partition.
     NotUnique,
     /// Generic permissions failure.
