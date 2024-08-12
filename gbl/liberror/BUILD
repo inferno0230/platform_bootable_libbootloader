@@ -25,6 +25,7 @@ rust_library(
     visibility = ["//visibility:public"],
     deps = [
         "@gbl//libsafemath",
+        "@gbl//libefi_types",
     ],
 )
 
