@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d70fcad_a1fd3bef",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-12T19:02:29Z",
+      "side": 1,
+      "message": "If we can flatten the error hierarchy, that lets us remove basically all the `.map_err(Error::from)` calls because then there is only one conversion for the `?` operator to handle.\n\nI\u0027d like to add EfiError wrapping first, but I think we can remove the remaining variants in `libgbl::error::IntegrationError` and `efi::error::GblEfiError` and either map the third party errors to reasonable variant choices in `liberror::Error` or, particularly for AVB, add new variants that handle those cases.\nThat\u0027s a more aggressive and verbose change, however, and I wanted to move it to a separate PR for two reasons:\n1) This PR is already large and verbose, and I wanted to make it easier to review.\n2) People might feel that the benefits of fully flattening/removing the composite errors do not outweigh the the necessary boilerplate of the conversion code.\n\nAs of this review, removing all the `.map_err(..)` calls feels like a good enough reason to flatten errors. What do you think?",
+      "parentUuid": "538d71d1_a5bce6cb",
+      "range": {
+        "startLine": 114,
+        "startChar": 57,
+        "endLine": 114,
+        "endChar": 81
+      },
+      "revId": "5c3c40b05565d2ad0bfd8454377c5ae335765fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "523b6206_dd41ae6f",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2024-08-12T17:52:39Z",
       "side": 1,
       "message": "optional nit: if we can use `try_into()` here instead and let the compiler figure out the correct destination type it might be a little simpler and more flexible.",
+      "range": {
+        "startLine": 136,
+        "startChar": 12,
+        "endLine": 136,
+        "endChar": 27
+      },
+      "revId": "5c3c40b05565d2ad0bfd8454377c5ae335765fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8a4f8f_cf7d6690",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-12T19:02:29Z",
+      "side": 1,
+      "message": "Type inference tends to get confused if there are too many chained `into`/`try_into` calls, particularly if there are multiple paths or the end type is somehow ambiguous.\nI\u0027ll try to clean up all the explicit `T::from` that got added, but some of them are necessary to help the type inferer.",
+      "parentUuid": "523b6206_dd41ae6f",
       "range": {
         "startLine": 136,
         "startChar": 12,
@@ -94,6 +142,30 @@
       "writtenOn": "2024-08-12T17:52:39Z",
       "side": 1,
       "message": "optional nit: it might help readability slightly to define a second variable instead of using `mut`, e.g.:\n\n```\nlet off \u003d ...;\nlet aligned_off \u003d ...;\n```\n\nThe variable names here provide a little bit of self-documentation so the reader doesn\u0027t have to try and reverse-engineer what\u0027s happening from the math.",
+      "range": {
+        "startLine": 181,
+        "startChar": 12,
+        "endLine": 181,
+        "endChar": 15
+      },
+      "revId": "5c3c40b05565d2ad0bfd8454377c5ae335765fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dccbb668_1a11073c",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-12T19:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56f37ab5_baf5a20b",
       "range": {
         "startLine": 181,
         "startChar": 12,
@@ -129,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0a9f120_7d0487c4",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-12T19:02:29Z",
+      "side": 1,
+      "message": "I\u0027ll try a few things and see what works well. It is definitely unfortunate that `SafeNum` isn\u0027t `PartialOrd`, but I think it\u0027s the correct decision. The foot guns are too hard to avoid.\n\nIn this particular instance we can bypass the issue by refactoring the offset with\n```\n\u0026load[off.try_into().map_err(Error::from)?] as *const _ as usize % KERNEL_ALIGNMENT\n```",
+      "parentUuid": "62c1ce15_91006ec1",
+      "range": {
+        "startLine": 182,
+        "startChar": 20,
+        "endLine": 182,
+        "endChar": 58
+      },
+      "revId": "5c3c40b05565d2ad0bfd8454377c5ae335765fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58c25cd6_a2782a20",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 1
@@ -140,6 +236,30 @@
       "writtenOn": "2024-08-12T18:02:11Z",
       "side": 1,
       "message": "Let\u0027s use `c\"linux,initrd-start\"` here",
+      "range": {
+        "startLine": 298,
+        "startChar": 8,
+        "endLine": 298,
+        "endChar": 81
+      },
+      "revId": "5c3c40b05565d2ad0bfd8454377c5ae335765fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b580b8a_846ec25e",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-12T19:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58c25cd6_a2782a20",
       "range": {
         "startLine": 298,
         "startChar": 8,
