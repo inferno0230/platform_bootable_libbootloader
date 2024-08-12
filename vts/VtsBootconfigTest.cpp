@@ -22,11 +22,29 @@
 class VtsBootconfigTest : public testing::Test {};
 
 TEST_F(VtsBootconfigTest, ProcCmdlineAndroidbootTest) {
+<<<<<<< HEAD   (6e3710 [automerger skipped] Empty merge of sc-v2-dev-plus-aosp-with)
   // This test only applies to devices launching with S(or greater) AND with
   // kernel version 5.10(or greater)
   bool kernel_support = android::bpf::isAtLeastKernelVersion(5, 10, 0);
   if (std::stoi(android::base::GetProperty("ro.product.first_api_level", "0"))
     < __ANDROID_API_S__ || !kernel_support) {
+||||||| BASE
+  // This was supported in Android S with kernel version 5.10+, but really only
+  // required by Android T because Android still needs to support
+  // Android S devices that launched with 4.19 for as long as it supports
+  // Android S.
+  if (android::base::GetIntProperty("ro.vendor.api_level", 0)
+      < __ANDROID_API_T__) {
+=======
+  // This was supported in Android S with kernel version 5.10+, but really only
+  // required by Android T because Android still needs to support
+  // Android S devices that launched with 4.19 for as long as it supports
+  // Android S.
+  int first_api_level = android::base::GetIntProperty(
+        "ro.board.first_api_level",
+        android::base::GetIntProperty("ro.vendor.api_level", 1000000));
+  if (first_api_level < __ANDROID_API_T__) {
+>>>>>>> CHANGE (679a42 Skip bootconfig requirement based on ro.board.first_api_leve)
     GTEST_SKIP() << "Bootconfig requirements do not apply";
   }
 
