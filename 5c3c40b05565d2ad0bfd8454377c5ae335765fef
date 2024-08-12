@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f938e83_67d29b7d",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-12T19:15:20Z",
+      "side": 1,
+      "message": "Sounds good. Let\u0027s revisit this later. This is just a demo and should eventually move to libgbl, where I think some of these will be naturally handled.",
+      "parentUuid": "2d70fcad_a1fd3bef",
+      "range": {
+        "startLine": 114,
+        "startChar": 57,
+        "endLine": 114,
+        "endChar": 81
+      },
+      "revId": "5c3c40b05565d2ad0bfd8454377c5ae335765fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "523b6206_dd41ae6f",
