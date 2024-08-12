@@ -151,7 +151,7 @@ impl Protocol<'_, GblImageLoadingProtocol> {
     /// Err(EfiError::EFI_STATUS_INVALID_PARAMETER) if received buffer is NULL
     /// Err(EfiError::EFI_STATUS_ALREADY_STARTED) buffer was already returned and is still in use.
     /// Err(err) if `err` occurred
-    pub fn get_buffer(&self, gbl_image_info: &GblImageInfo) -> EfiResult<ImageBuffer> {
+    pub fn get_buffer<'a>(&self, gbl_image_info: &GblImageInfo) -> EfiResult<ImageBuffer<'a>> {
         let mut gbl_buffer: GblImageBuffer = Default::default();
         // SAFETY:
         // `self.interface()?` guarantees self.interface is non-null and points to a valid object
