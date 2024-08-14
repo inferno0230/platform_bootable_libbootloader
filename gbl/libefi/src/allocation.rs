@@ -127,14 +127,22 @@ unsafe impl GlobalAlloc for EfiAllocator {
 }
 
 /// API for allocating raw memory via EFI_BOOT_SERVICES
-pub fn efi_malloc(size: usize) -> *mut u8 {
+///
+/// # Safety
+///
+/// * `return value` pointing buffer must be used withing provided `size`
+pub unsafe fn efi_malloc(size: usize) -> *mut u8 {
     // SAFETY: See SAFETY of `internal_efi_entry()`.
     unsafe { EFI_GLOBAL_ALLOCATOR.allocate(size) }
 }
 
 /// API for deallocating raw memory previously allocated by `efi_malloc()`. Passing invalid
 /// pointer will cause the function to panic.
-pub fn efi_free(ptr: *mut u8) {
+///
+/// # Safety
+///
+/// * `ptr` must be a non-null pointer allocated by `efi_malloc`
+pub unsafe fn efi_free(ptr: *mut u8) {
     // SAFETY: See SAFETY of `internal_efi_entry()`.
     unsafe { EFI_GLOBAL_ALLOCATOR.deallocate(ptr) }
 }

@@ -22,6 +22,8 @@ package(
     default_visibility = ["//visibility:public"],
 )
 
+exports_files(glob(["**/*"]))
+
 rust_bindgen(
     name = "libfdt_c_bindgen",
     bindgen_flags = [
@@ -79,6 +81,7 @@ rust_library(
     deps = [
         ":libfdt_c_def",
         ":libfdt_c_static",
+        ":libufdt_c_static",
         "@gbl//libc",
         "@gbl//liberror",
         "@gbl//libsafemath",
@@ -96,4 +99,9 @@ rust_test(
 link_static_cc_library(
     name = "libfdt_c_static",
     cc_library = "@libfdt_c",
+)
+
+link_static_cc_library(
+    name = "libufdt_c_static",
+    cc_library = "@libufdt_c",
 )

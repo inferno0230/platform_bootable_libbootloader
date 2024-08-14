@@ -72,6 +72,7 @@ pub use allocation::{efi_free, efi_malloc};
 
 /// The Android EFI protocol implementation of an A/B slot manager.
 pub mod ab_slots;
+pub mod libc;
 pub mod protocol;
 pub mod utils;
 
