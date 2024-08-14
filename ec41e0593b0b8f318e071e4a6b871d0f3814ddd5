@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cbaa27b_56958dec",
+        "filename": "gbl/libgbl/src/fastboot/sparse.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-14T21:08:17Z",
+      "side": 1,
+      "message": "nit: may be useful to clarify whether this total includes the header bytes or just the data.",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbea3bfa_11979a9e",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-14T21:08:17Z",
+      "side": 1,
+      "message": "Could a raw partition potentially start at non-zero, e.g. for NAND devices how we just have to hardcode the partition map within a disk?\n\nIf it\u0027s a pain to support we don\u0027t have to now, I\u0027m *really* hoping we never have any raw NAND again, but exactly what we consider a \"raw\" partition in this file should be documented somewhere, maybe on the enum variant declaration.",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a853caf3_0302c140",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-14T21:08:17Z",
+      "side": 1,
+      "message": "It\u0027s a bit confusing to have two enums that are so similar - could we unify them somehow, or maybe just add a bit more documentation about what the difference is or when to use one over the other?",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9bb700_984569ac",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-14T21:08:17Z",
+      "side": 1,
+      "message": "Multiple mutexes like this can be dangerous, as every possible code path has to be sure to always lock them in the same order and then unlock them in reverse order or else you can deadlock.\n\nCould we wrap all the state that requires locking behind a single `Mutex` to make it easier to use correctly, even if it might be slightly less efficient? Or maybe we could just make this a raw object and it\u0027s up to the user to wrap the whole thing in a `Mutex` if they need to share it?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1cf5c50_de281e63",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-14T21:08:17Z",
+      "side": 1,
+      "message": "optional: I find nested `match` statements somewhat hard to read, in some cases it\u0027s the best option but here it may help slightly to handle the simple case separately:\n\n```\nif part.is_none() {\n  return Ok(Partition::Raw(...));\n}\n\nmatch part.unwrap() {\n  ...\n}\n```",
+      "range": {
+        "startLine": 114,
+        "startChar": 26,
+        "endLine": 114,
+        "endChar": 31
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e41eab_87be4f8c",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-14T21:08:17Z",
+      "side": 1,
+      "message": "Same here re: locking, this feels a bit strange to require a `MutexGuard` in an API that itself doesn\u0027t really have anything to do with concurrency.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 48
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c02ece7_b7a32fb7",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-14T21:08:17Z",
+      "side": 1,
+      "message": "optional nit: this is also a bit hard to read, it\u0027s difficult for a reader to easily check logic when having to reverse-engineer what it\u0027s doing based on the math. Assigning intermediate variables can really help here since the names provide a bit of self-documentation e.g. something like:\n\n```\nlet abs_offset \u003d SafeNum::from(self.part_start) + off;\nu64::try_from(SafeNum::from(self.part_end) - (abs_offset + size))?;\nOk(abs_offset.try_into()?);\n```\n\nOr if that seems worse to you, just a comment indicating what this line is calculating might be helpful.",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 91
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f70690_c0af4436",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-14T21:08:17Z",
+      "side": 1,
+      "message": "nit: since we\u0027re just forwarding on the error case, could we `map` instead of `match` here?",
+      "range": {
+        "startLine": 165,
+        "startChar": 12,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb4675b4_97187296",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-14T21:08:17Z",
+      "side": 1,
+      "message": "nit: since we do this a couple times let\u0027s define a const `GPT_NAME_LEN_U8`",
+      "range": {
+        "startLine": 161,
+        "startChar": 31,
+        "endLine": 161,
+        "endChar": 51
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4082146_dd1c43c9",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-14T21:08:17Z",
+      "side": 1,
+      "message": "nit: could this be a single `map` call?",
+      "range": {
+        "startLine": 168,
+        "startChar": 59,
+        "endLine": 168,
+        "endChar": 93
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
