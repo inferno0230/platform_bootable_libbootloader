@@ -64,7 +64,7 @@ if [ ! -z "${DOCLESS_PROTOCOLS}" ]; then
 fi
 
 UNUSED_PROTOCOLS=""
-README_PROTOCOLS=($(grep -P " ?.*?Protocol$" ${README} | awk '{print $NF}' | sort | uniq))
+README_PROTOCOLS=($(grep -P " ?.*[^ ]Protocol$" ${README} | awk '{print $NF}' | sort | uniq))
 for P in ${README_PROTOCOLS[@]}
 do
   grep -qhE "impl ProtocolInfo for $P" ${ALL_INPUTS} || UNUSED_PROTOCOLS+="\n\t$P"
