@@ -93,6 +93,30 @@
       },
       "revId": "f70ad8c6843dd05259647ba1d3c159a23e7e7b8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40253792_cc11c67c",
+        "filename": "gbl/readme.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-14T23:53:29Z",
+      "side": 1,
+      "message": "Oh my mistake, I didn\u0027t see that there were still `### UpperCamelProtocol` section headers, and that\u0027s what the grep is matching on.\n\nI\u0027m not sure I understand what the `[^ ]` is doing though. Were you running into problems with the previous regex?",
+      "parentUuid": "c3765e26_b987cc5d",
+      "range": {
+        "startLine": 67,
+        "startChar": 30,
+        "endLine": 67,
+        "endChar": 45
+      },
+      "revId": "f70ad8c6843dd05259647ba1d3c159a23e7e7b8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
