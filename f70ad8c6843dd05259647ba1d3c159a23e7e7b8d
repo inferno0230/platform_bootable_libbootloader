@@ -117,6 +117,30 @@
       },
       "revId": "f70ad8c6843dd05259647ba1d3c159a23e7e7b8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2357e07d_3308faef",
+        "filename": "gbl/readme.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-15T15:44:18Z",
+      "side": 1,
+      "message": "Yeah it was matching the word \"Protocol\" by itself which is now used informally in the docs but doesn\u0027t refer to an actual protocol we need to match in the source.\n\nRequiring a non-space before the P seemed like the easiest way to get around this, but lmk if there\u0027s a better way to do this in regex. Will also add a comment, since it\u0027s not obvious",
+      "parentUuid": "40253792_cc11c67c",
+      "range": {
+        "startLine": 67,
+        "startChar": 30,
+        "endLine": 67,
+        "endChar": 45
+      },
+      "revId": "f70ad8c6843dd05259647ba1d3c159a23e7e7b8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
