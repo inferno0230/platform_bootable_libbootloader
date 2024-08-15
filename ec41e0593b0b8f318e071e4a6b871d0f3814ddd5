@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e576218_be7bc0e7",
+        "filename": "gbl/libgbl/src/fastboot/sparse.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-15T21:48:11Z",
+      "side": 1,
+      "message": "Done. Clarified it\u0027s the size of the raw data.",
+      "parentUuid": "3cbaa27b_56958dec",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbea3bfa_11979a9e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-14T21:08:17Z",
       "side": 1,
       "message": "Could a raw partition potentially start at non-zero, e.g. for NAND devices how we just have to hardcode the partition map within a disk?\n\nIf it\u0027s a pain to support we don\u0027t have to now, I\u0027m *really* hoping we never have any raw NAND again, but exactly what we consider a \"raw\" partition in this file should be documented somewhere, maybe on the enum variant declaration.",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90eb18e1_48bd78dd",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-15T21:48:11Z",
+      "side": 1,
+      "message": "For that usage, I think the EFI or the backend should create logical block device for those ranges, GBL will just treat all of them as raw partition device, so that it doesn\u0027t have to do another layer of partitioning.",
+      "parentUuid": "cbea3bfa_11979a9e",
       "range": {
         "startLine": 51,
         "startChar": 40,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94a2f1a_8aa5c741",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-15T21:48:11Z",
+      "side": 1,
+      "message": "Done. Renamed to PartitionTable and added more doc.",
+      "parentUuid": "a853caf3_0302c140",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df9bb700_984569ac",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-08-14T21:08:17Z",
       "side": 1,
       "message": "Multiple mutexes like this can be dangerous, as every possible code path has to be sure to always lock them in the same order and then unlock them in reverse order or else you can deadlock.\n\nCould we wrap all the state that requires locking behind a single `Mutex` to make it easier to use correctly, even if it might be slightly less efficient? Or maybe we could just make this a raw object and it\u0027s up to the user to wrap the whole thing in a `Mutex` if they need to share it?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c974aa9c_ad09f630",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-15T21:48:11Z",
+      "side": 1,
+      "message": "I put the `blk` and `last_err` into the same mutex and remove the mutex for `partitions`. I was originally thinking about supporting flashing/re-syncing gpt in one fastboot session, which then might need the partition table to be shareable too. But we might just require user to reboot to start from a clean state as well, in which case we probably won\u0027t need it. Let\u0027s revisit that use case later.",
+      "parentUuid": "df9bb700_984569ac",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4594cb6e_2d99de5b",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-15T21:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1cf5c50_de281e63",
+      "range": {
+        "startLine": 114,
+        "startChar": 26,
+        "endLine": 114,
+        "endChar": 31
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37e41eab_87be4f8c",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-08-14T21:08:17Z",
       "side": 1,
       "message": "Same here re: locking, this feels a bit strange to require a `MutexGuard` in an API that itself doesn\u0027t really have anything to do with concurrency.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 48
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56fbe500_da18d8a2",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-15T21:48:11Z",
+      "side": 1,
+      "message": "The MutexGuard is the result of locking, it represents an acquired lock and will unlock the original mutex once out of scope. I take advantage of this type to avoid writing another wrapper with a Drop/Deref/DerefMut implementation.",
+      "parentUuid": "37e41eab_87be4f8c",
       "range": {
         "startLine": 143,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be36df9_10c95bdf",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-15T21:48:11Z",
+      "side": 1,
+      "message": "Done. Added comment to explain what the computation is for.",
+      "parentUuid": "8c02ece7_b7a32fb7",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 91
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50f70690_c0af4436",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-08-14T21:08:17Z",
       "side": 1,
       "message": "nit: since we\u0027re just forwarding on the error case, could we `map` instead of `match` here?",
+      "range": {
+        "startLine": 165,
+        "startChar": 12,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "622a1793_b202e57f",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-15T21:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50f70690_c0af4436",
       "range": {
         "startLine": 165,
         "startChar": 12,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a866d6a4_267d44a6",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-15T21:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb4675b4_97187296",
+      "range": {
+        "startLine": 161,
+        "startChar": 31,
+        "endLine": 161,
+        "endChar": 51
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4082146_dd1c43c9",
@@ -221,6 +437,30 @@
       "writtenOn": "2024-08-14T21:08:17Z",
       "side": 1,
       "message": "nit: could this be a single `map` call?",
+      "range": {
+        "startLine": 168,
+        "startChar": 59,
+        "endLine": 168,
+        "endChar": 93
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c5a4ee_99ae37c2",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-15T21:48:11Z",
+      "side": 1,
+      "message": "Done. The first map() is in a context that stills borrow `buf` and therefore I\u0027m not able to put `buf` inside. I\u0027ve change the second one into a match clause to make things clearer.",
+      "parentUuid": "c4082146_dd1c43c9",
       "range": {
         "startLine": 168,
         "startChar": 59,
