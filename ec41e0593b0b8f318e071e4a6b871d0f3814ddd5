@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08defa85_0ff788f4",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-15T22:05:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "90eb18e1_48bd78dd",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "ec41e0593b0b8f318e071e4a6b871d0f3814ddd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a853caf3_0302c140",

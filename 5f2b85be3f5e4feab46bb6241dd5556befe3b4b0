@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6dc414_e15424bf",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-15T22:05:17Z",
+      "side": 1,
+      "message": "nit: let\u0027s add a quick doc about what these items are, in particular this `Result` isn\u0027t obvious at first glance what it does.",
+      "range": {
+        "startLine": 64,
+        "startChar": 41,
+        "endLine": 64,
+        "endChar": 59
+      },
+      "revId": "5f2b85be3f5e4feab46bb6241dd5556befe3b4b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
