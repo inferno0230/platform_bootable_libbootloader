@@ -16,6 +16,46 @@
       "message": "This is the last big error related PR. There will likely be one more as a cleanup pass.\n\nIn particular, I\u0027m not entirely happy with the inout macro variant, but there are limitations in the macro pattern matching rules that seem to prevent an inline annotation for a size parameter.",
       "revId": "4e12e2c031b2b91ab380a131164dc8d439e40099",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d001e25_e63fc697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-15T07:18:47Z",
+      "side": 1,
+      "message": "Really cool `@inout` pattern in macro.",
+      "revId": "4e12e2c031b2b91ab380a131164dc8d439e40099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5809ad8e_a27d9242",
+        "filename": "gbl/efi/src/error.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-15T07:18:47Z",
+      "side": 1,
+      "message": "Should this be `From`\\`Into` trait implementations?\nIf we need to explicitly call them in `efi_call` macro we can do `From::\u003cRecvErro\u003e(Error)`\nOr is there something that breaks when using the trait?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "4e12e2c031b2b91ab380a131164dc8d439e40099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
