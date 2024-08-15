@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed5577d_6dffde94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-15T21:55:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b3764d1_5e80783c",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "c09d2b2eac8ab4275a48a9c87645dd854137ce8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fc8fa0d_f021b675",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-15T20:26:42Z",
       "side": 1,
       "message": "What is supposed to go in these bits that we\u0027re dropping here? If this is just a short-term fix but we do eventually want to figure out how to recover this data let\u0027s mark a TODO with a bug so we don\u0027t forget.",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 59
+      },
+      "revId": "c09d2b2eac8ab4275a48a9c87645dd854137ce8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "519e4cf8_44b74721",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-15T21:55:51Z",
+      "side": 1,
+      "message": "For fields in zero page [struct boot_param](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:common/arch/x86/include/uapi/asm/bootparam.h;drc\u003d2e2bc42c8381d2c0e9604b59e49264821da29368;l\u003d116), I think all fields need to be set explicitly according to the board. If not applicable they should be zeroed. In the bzImage they are all 0xff and the kernel seems to be affected by it. The rest of the buffer are for real-mode kernel which we don\u0027t need in 32bit boot protocol. This is following the u-boot\u0027s behavior.",
+      "parentUuid": "9fc8fa0d_f021b675",
       "range": {
         "startLine": 219,
         "startChar": 4,
