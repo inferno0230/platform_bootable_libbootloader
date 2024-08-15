@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0074278e_b0fe5b3c",
+        "filename": "gbl/efi/src/error.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-15T17:20:46Z",
+      "side": 1,
+      "message": "Ideally yes, but we are limited by the orphan rule: \"...only allowed to implement a trait on a type if either the trait or the type are local to our crate.\"\nThe normal workaround is to use the newtype pattern, but in this case it seemed easier to add fewer types.",
+      "parentUuid": "5809ad8e_a27d9242",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "4e12e2c031b2b91ab380a131164dc8d439e40099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aebe1650_40672350",
         "filename": "gbl/libefi/src/protocol.rs",
         "patchSetId": 2
