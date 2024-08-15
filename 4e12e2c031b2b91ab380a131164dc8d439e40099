@@ -335,6 +335,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "791d98c7_8a83eaac",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot_usb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-15T18:03:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a8487c3a_3d705ab5",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 10
+      },
+      "revId": "4e12e2c031b2b91ab380a131164dc8d439e40099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d029338a_417c655e",
