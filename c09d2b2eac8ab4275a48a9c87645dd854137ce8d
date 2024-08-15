@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3764d1_5e80783c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-15T20:26:42Z",
+      "side": 1,
+      "message": "Is this also http://b/342636227? If so let\u0027s tag them both here.",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "c09d2b2eac8ab4275a48a9c87645dd854137ce8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc8fa0d_f021b675",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-15T20:26:42Z",
+      "side": 1,
+      "message": "What is supposed to go in these bits that we\u0027re dropping here? If this is just a short-term fix but we do eventually want to figure out how to recover this data let\u0027s mark a TODO with a bug so we don\u0027t forget.",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 59
+      },
+      "revId": "c09d2b2eac8ab4275a48a9c87645dd854137ce8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
