@@ -100,6 +100,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69e619e_12ebc45f",
+        "filename": "gbl/efi/src/error.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-15T18:04:58Z",
+      "side": 1,
+      "message": "Leaving as is to minimize boilerplate code associated with newtype pattern.",
+      "parentUuid": "0074278e_b0fe5b3c",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "4e12e2c031b2b91ab380a131164dc8d439e40099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aebe1650_40672350",
