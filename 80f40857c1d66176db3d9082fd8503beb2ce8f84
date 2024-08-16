@@ -22,6 +22,30 @@
       },
       "revId": "80f40857c1d66176db3d9082fd8503beb2ce8f84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ddbfdf3_82b2585d",
+        "filename": "gbl/bazel.MODULE.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-08-16T01:02:30Z",
+      "side": 1,
+      "message": "and you won\u0027t need the common/build.config.constants symlink any more; just define your version directly below prebuilts/clang/host/linux-x86/gbl or some custom directory",
+      "parentUuid": "004c4a21_fc16ab46",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "80f40857c1d66176db3d9082fd8503beb2ce8f84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
