@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1b4d6c_6419d7cb",
+        "filename": "gbl/libc/src/strchr.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-16T16:42:24Z",
+      "side": 1,
+      "message": "nit: this line should either go above the safety section or in a separate `# Returns` section, since if we ever publish these docs as markdown (which would probably be helpful at some point), leaving it here will format it to be part of the `# Safety` section.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 11
+      },
+      "revId": "8e6d2d051de6cc06c19e3e7f566e4dabc398a135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c01acd_eff11d17",
+        "filename": "gbl/libc/src/strchr.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-16T16:42:24Z",
+      "side": 1,
+      "message": "nit: even in unittests we should add `// SAFETY:` docs to `unsafe` blocks, though they can generally be less rigorous than in real code.",
+      "range": {
+        "startLine": 73,
+        "startChar": 21,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "8e6d2d051de6cc06c19e3e7f566e4dabc398a135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d2bcf5_308a7236",
+        "filename": "gbl/libc/src/strchr.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-16T16:42:24Z",
+      "side": 1,
+      "message": "optional: according to http://go/cppref/c/string/byte/strchr, searching for `\\0` is also valid. I believe your code handles this correctly but it\u0027s probably worth adding unittests since this could be a slightly tricky corner case.",
+      "revId": "8e6d2d051de6cc06c19e3e7f566e4dabc398a135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c58e55_4139e484",
+        "filename": "gbl/libc/src/strcmp.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-16T16:42:24Z",
+      "side": 1,
+      "message": "`strncmp` must work on non-terminated strings as well, one of the main use cases is to check only a certain number of characters in case the string might not be properly-terminated.\n\nBecause of this I don\u0027t think we can use `CStr` here, to do this properly in Rust we\u0027ll probably have to `unsafe`-convert bytes one-by-one until we reach `n` or hit a `\\0`, since that\u0027s the limit of where these arrays are required to be valid.",
+      "range": {
+        "startLine": 40,
+        "startChar": 39,
+        "endLine": 40,
+        "endChar": 62
+      },
+      "revId": "8e6d2d051de6cc06c19e3e7f566e4dabc398a135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d674f71_0bcb9fb2",
+        "filename": "gbl/libc/src/strtoul.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-16T16:42:24Z",
+      "side": 1,
+      "message": "This is allowed to be null, in which case this function just should skip trying to set it (http://go/cppref/c/string/byte/strtoul)",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 77
+      },
+      "revId": "8e6d2d051de6cc06c19e3e7f566e4dabc398a135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a18b7be_294e0f4a",
+        "filename": "gbl/libc/src/strtoul.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-16T16:42:24Z",
+      "side": 1,
+      "message": "Base 0 (auto-detect) is a pretty common use case, I\u0027m a little worried that there will be some corner case that tries to use this that we don\u0027t catch in testing but causes a panic on real devices.\n\nIf we don\u0027t want to worry about it right now, maybe file a bug and mark a TODO here so we come back to it?",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "8e6d2d051de6cc06c19e3e7f566e4dabc398a135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
