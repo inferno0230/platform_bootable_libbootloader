@@ -456,18 +456,37 @@ impl<'a> RuntimeServices<'a> {
         // SAFETY:
         // * `&mut size` and `&mut out` are input/output params only and will not be retained
         // * `&mut size` and `&mut out` are valid pointers and outlive the call
-        match unsafe {
+        unsafe {
             efi_call!(
+                @bufsize size,
                 self.runtime_services.get_variable,
                 name_utf16.as_ptr(),
                 guid,
                 null_mut(),
                 &mut size,
                 out.as_mut_ptr() as *mut core::ffi::c_void
+            )?;
+        }
+        Ok(size)
+    }
+
+    /// Wrapper of `EFI_RUNTIME_SERVICES.SetVariable()`.
+    pub fn set_variable(&self, guid: &EfiGuid, name: &str, data: &[u8]) -> Result<()> {
+        let mut name_utf16: Vec<u16> = name.encode_utf16().collect();
+        name_utf16.push(0); // null-terminator
+
+        // SAFETY:
+        // * `data.as_mut_ptr()` and `name_utf16.as_ptr()` are valid pointers,
+        // * outlive the call, and are not retained.
+        unsafe {
+            efi_call!(
+                self.runtime_services.set_variable,
+                name_utf16.as_ptr(),
+                guid,
+                0,
+                data.len(),
+                data.as_ptr() as *const core::ffi::c_void
             )
-        } {
-            Ok(()) => Ok(size),
-            Err(e) => Err(e),
         }
     }
 }
