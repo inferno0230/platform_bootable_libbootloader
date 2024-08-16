@@ -34,6 +34,24 @@
       "parentUuid": "bc49c337_10077be9",
       "revId": "cf47d97033bda4aba9705bdfc9e077c259891b91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8939b3e8_408de00c",
+        "filename": "gbl/libc/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-16T15:57:45Z",
+      "side": 1,
+      "message": "Actually it\u0027s a good option, but I guess the main problem with that we wouldn\u0027t be able to verify this implementation using unittests. I believe that\u0027s why we\u0027re not proceeding with [this one](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3206515). I modified `libufdt`, so now we can can keep the general gbl libc allocation implementation. Please take a look.",
+      "parentUuid": "2d02fb95_b4dba888",
+      "revId": "cf47d97033bda4aba9705bdfc9e077c259891b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

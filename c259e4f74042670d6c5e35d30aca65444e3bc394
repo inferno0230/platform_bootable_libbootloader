@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33e75b9_82816020",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-16T15:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6daad614_cf0beb9a",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 61
+      },
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "916cf0a7_08abb0b9",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-06T15:23:47Z",
       "side": 1,
       "message": "Unsafe Rust review: It probably needs to be valid for writing as well.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 47
+      },
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbef64b2_28ebcfab",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-16T15:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "916cf0a7_08abb0b9",
       "range": {
         "startLine": 213,
         "startChar": 0,
@@ -179,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75aedb4f_d8566d9d",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-16T15:57:45Z",
+      "side": 1,
+      "message": "I tried to do so, but `strtoul`\u0027s `end_ptr` out argument requires us to know the place we stopped processing the input string which is annoying to implement with `from_str_radix`.\n\nAnother problem is `strtoul` can do a prefix conversion, like `\"123abc\" -\u003e 123` which isn\u0027t supported by `from_str_radix`. We can have a workaround for all of that problems, but I think implementation wouldn\u0027t be that efficient. \n\nAdded some tests to demonstrate that cases, also updated implementation. What do you think?",
+      "parentUuid": "0445a42b_8a823bbd",
+      "range": {
+        "startLine": 215,
+        "startChar": 25,
+        "endLine": 215,
+        "endChar": 32
+      },
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75a260ca_24e8de0a",
         "filename": "gbl/libc/src/lib.rs",
         "patchSetId": 1
@@ -190,6 +262,30 @@
       "writtenOn": "2024-08-06T15:23:47Z",
       "side": 1,
       "message": "Unsafe Rust review: What you need here is that it\u0027s valid for writing. Non-null is not enough for this unsafe block to be okay.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 54
+      },
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c90f95_9a1e93ce",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-16T15:57:45Z",
+      "side": 1,
+      "message": "Implementation is in `strtoul.rs` with fixed safety comements.",
+      "parentUuid": "75a260ca_24e8de0a",
       "range": {
         "startLine": 266,
         "startChar": 0,
@@ -213,6 +309,30 @@
       "writtenOn": "2024-08-06T15:23:47Z",
       "side": 1,
       "message": "Please mark the functions in this file unsafe.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aebd6b7_d0b97700",
+        "filename": "gbl/libfdt/deps/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-16T15:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf2d12b_8fac289a",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -326,6 +446,24 @@
       "side": 1,
       "message": "Uploaded libc version which is compatible with `libufdt_sysdeps_vendor`. Exposing `malloc` and `free` turned to be a problem, so I have to workaround that (more informations is [here](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3204319/comment/bc49c337_10077be9/).",
       "parentUuid": "ce2135da_7126f2f9",
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a52238_0c1b28f8",
+        "filename": "gbl/libfdt/deps/sort.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-16T15:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bb6943d_8ef724e6",
       "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
