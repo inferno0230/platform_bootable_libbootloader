@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "004c4a21_fc16ab46",
+        "filename": "gbl/bazel.MODULE.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-08-16T00:58:44Z",
+      "side": 1,
+      "message": "The only cc rule in this repository is libelf. Maybe we should provide a stripped down version of clang toolchain from //prebuilts/clang so we don\u0027t have to pull so many dependencies (like //build/kernel)?\n\n@zyecheng@google.com WDYT?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "80f40857c1d66176db3d9082fd8503beb2ce8f84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
