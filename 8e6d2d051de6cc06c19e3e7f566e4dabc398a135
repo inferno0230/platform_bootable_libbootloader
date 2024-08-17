@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3d34a7_12021c0f",
+        "filename": "gbl/libc/src/strchr.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-17T23:18:28Z",
+      "side": 1,
+      "message": "Added spec link to the file header, remove logic comments.",
+      "parentUuid": "3f1b4d6c_6419d7cb",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 11
+      },
+      "revId": "8e6d2d051de6cc06c19e3e7f566e4dabc398a135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3c01acd_eff11d17",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-16T16:42:24Z",
       "side": 1,
       "message": "nit: even in unittests we should add `// SAFETY:` docs to `unsafe` blocks, though they can generally be less rigorous than in real code.",
+      "range": {
+        "startLine": 73,
+        "startChar": 21,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "8e6d2d051de6cc06c19e3e7f566e4dabc398a135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3812ed6_fd4ddc1c",
+        "filename": "gbl/libc/src/strchr.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-17T23:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3c01acd_eff11d17",
       "range": {
         "startLine": 73,
         "startChar": 21,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46247e2_514f20c3",
+        "filename": "gbl/libc/src/strchr.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-17T23:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18d2bcf5_308a7236",
+      "revId": "8e6d2d051de6cc06c19e3e7f566e4dabc398a135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94c58e55_4139e484",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-08-16T16:42:24Z",
       "side": 1,
       "message": "`strncmp` must work on non-terminated strings as well, one of the main use cases is to check only a certain number of characters in case the string might not be properly-terminated.\n\nBecause of this I don\u0027t think we can use `CStr` here, to do this properly in Rust we\u0027ll probably have to `unsafe`-convert bytes one-by-one until we reach `n` or hit a `\\0`, since that\u0027s the limit of where these arrays are required to be valid.",
+      "range": {
+        "startLine": 40,
+        "startChar": 39,
+        "endLine": 40,
+        "endChar": 62
+      },
+      "revId": "8e6d2d051de6cc06c19e3e7f566e4dabc398a135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cdf0e8e_296e8577",
+        "filename": "gbl/libc/src/strcmp.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-17T23:18:28Z",
+      "side": 1,
+      "message": "Thank you, very useful comment. Now implementation is cleaner. Covered it with tests.",
+      "parentUuid": "94c58e55_4139e484",
       "range": {
         "startLine": 40,
         "startChar": 39,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b825653c_50cfc2e3",
+        "filename": "gbl/libc/src/strtoul.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-17T23:18:28Z",
+      "side": 1,
+      "message": "Thank you! Fixed and covered by unittests",
+      "parentUuid": "0d674f71_0bcb9fb2",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 77
+      },
+      "revId": "8e6d2d051de6cc06c19e3e7f566e4dabc398a135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a18b7be_294e0f4a",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-08-16T16:42:24Z",
       "side": 1,
       "message": "Base 0 (auto-detect) is a pretty common use case, I\u0027m a little worried that there will be some corner case that tries to use this that we don\u0027t catch in testing but causes a panic on real devices.\n\nIf we don\u0027t want to worry about it right now, maybe file a bug and mark a TODO here so we come back to it?",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "8e6d2d051de6cc06c19e3e7f566e4dabc398a135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6c0de2_e5c9dd53",
+        "filename": "gbl/libc/src/strtoul.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-17T23:18:28Z",
+      "side": 1,
+      "message": "Agree it\u0027s better to support it now. Implemented autodetection and \u0027+\u0027/\u0027-\u0027 prefixes. Covered everything using unittests. Please take a look.",
+      "parentUuid": "2a18b7be_294e0f4a",
       "range": {
         "startLine": 34,
         "startChar": 12,
