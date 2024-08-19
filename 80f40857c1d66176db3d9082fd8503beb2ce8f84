@@ -70,6 +70,30 @@
       },
       "revId": "80f40857c1d66176db3d9082fd8503beb2ce8f84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71999045_a9735538",
+        "filename": "gbl/bazel.MODULE.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2024-08-19T19:46:09Z",
+      "side": 1,
+      "message": "That\u0027s great!  Do you use kernel_toolchain_info? If not, I think we can drop this completely!",
+      "parentUuid": "d768ed83_46166ac1",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "80f40857c1d66176db3d9082fd8503beb2ce8f84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
