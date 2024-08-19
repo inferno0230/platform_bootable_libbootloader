@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70b279a5_b8c8bd7e",
+        "filename": "gbl/libefi/application/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-19T19:26:05Z",
+      "side": 1,
+      "message": "Thanks Yecheng, that\u0027s the conclusion I\u0027ve been coming to as well - I think we\u0027re pretty much forced to just have a global singleton here if we want to really obey Rust safety rules and not just rely on EFI runtime specifics to hand-wave around it like I\u0027ve been trying to do :)\n\nAnd thanks Andrew for all the help here, it is hugely appreciated!\n\nI\u0027ll try playing around with a global singleton a bit and see what it looks like.",
+      "parentUuid": "c6995e14_c67d85cb",
+      "revId": "d797442c5588c98b5676f8fda578f86fc0846e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc323da1_800e0f3e",
         "filename": "gbl/libefi/application/lib.rs",
         "patchSetId": 7
@@ -83,6 +101,24 @@
       "writtenOn": "2024-08-19T15:56:42Z",
       "side": 1,
       "message": "Could you avoid this issue by masking interrupts while accessing the globals? https://docs.rs/percore/latest/percore/struct.ExceptionLock.html might be useful if so.",
+      "revId": "d797442c5588c98b5676f8fda578f86fc0846e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ccc24d_fc03ab36",
+        "filename": "gbl/libefi/application/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-19T19:26:05Z",
+      "side": 1,
+      "message": "Hmm that\u0027s a cool idea, there is an API to mask interrupts in a limited fashion, but it also restricts the other APIs you are allowed to execute while in this state. I\u0027ll look into it more and see if that would be usable thanks!",
+      "parentUuid": "dc323da1_800e0f3e",
       "revId": "d797442c5588c98b5676f8fda578f86fc0846e49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
