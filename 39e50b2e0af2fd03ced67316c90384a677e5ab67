@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de554d3_93d7ba0d",
+        "filename": "gbl/libc/src/strcmp.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-19T20:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b9f561_d3846c9f",
+      "range": {
+        "startLine": 48,
+        "startChar": 44,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "39e50b2e0af2fd03ced67316c90384a677e5ab67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "482b9424_adcf4aae",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-19T16:47:12Z",
       "side": 1,
       "message": "optional: rather than an index here, it may be a little more idiomatic to use an iterator over `bytes`. The advantage is that the programmer no longer has to manually remember to check `if pos \u003c bytes.len()` before using `pos`; instead the compiler forces you to, since `iter.next()` will return an `Option\u003cc_char\u003e` that you have to check before you can access the contents. So it just provides a bit more compile-time validation.\n\nThough it may make lookahead slightly more complicated (e.g. checking for `0x` prefix) so if it seems more complicated than helpful, the current approach works just fine.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "39e50b2e0af2fd03ced67316c90384a677e5ab67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e98c6f_c497f421",
+        "filename": "gbl/libc/src/strtoul.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-19T20:13:50Z",
+      "side": 1,
+      "message": "Tried to do so, but haven\u0027t found any clear way to look forward multiple symbols without moving the iterator forward. There is a `peekable()` iterator but it allows to look only 1 symbol forward. Itertools::multipeek depends on alloc, so not really useful. Cloning iterators to look forward doesn\u0027t seem to me like a clear way.\n\nDo you think I\u0027m missing anything obvious?",
+      "parentUuid": "482b9424_adcf4aae",
       "range": {
         "startLine": 36,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0919ad_c055a02d",
+        "filename": "gbl/libc/src/strtoul.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-19T20:13:50Z",
+      "side": 1,
+      "message": "Useful one, thank you",
+      "parentUuid": "07cab1f8_3be62aaf",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 61
+      },
+      "revId": "39e50b2e0af2fd03ced67316c90384a677e5ab67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fec865d0_a8d8e6be",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-08-19T16:47:12Z",
       "side": 1,
       "message": "optional: do you think it\u0027s worth exposing an `errno` value that we set to `ERANGE` on overflow for full compliance? I\u0027m doubtful that any users are actually checking for this - I guess if this compiles it probably means that nobody is actually using `errno` (since otherwise it would fail to link) so we can skip it right?",
+      "range": {
+        "startLine": 100,
+        "startChar": 13,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "39e50b2e0af2fd03ced67316c90384a677e5ab67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0863d56f_083134bc",
+        "filename": "gbl/libc/src/strtoul.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-19T20:13:50Z",
+      "side": 1,
+      "message": "Yes, seems like we don\u0027t have any external code using this for now. I create b/360911144, so we aware of the limitation. Would skip it for now, not sure we will ever need it.",
+      "parentUuid": "fec865d0_a8d8e6be",
       "range": {
         "startLine": 100,
         "startChar": 13,
