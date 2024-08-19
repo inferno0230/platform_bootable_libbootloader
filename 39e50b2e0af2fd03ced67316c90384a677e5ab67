@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "938d25b8_f544a051",
+        "filename": "gbl/libc/src/strtoul.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-19T21:26:37Z",
+      "side": 1,
+      "message": "Hmm yeah I think you\u0027re right, I don\u0027t see a great way to peek twice either. OK let\u0027s just keep it as-is then, thanks for checking anyway!",
+      "parentUuid": "b3e98c6f_c497f421",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "39e50b2e0af2fd03ced67316c90384a677e5ab67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07cab1f8_3be62aaf",
