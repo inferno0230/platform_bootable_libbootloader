@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6995e14_c67d85cb",
+        "filename": "gbl/libefi/application/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-19T19:08:33Z",
+      "side": 1,
+      "message": "I think it might be very difficult to prove that `EfiEntry` is sync because most boot service functions in general can\u0027t be assumed reentry safe. But it looks like if we replace `RwLock` with `Mutex`, we only need to prove that `EfiEntry` is `Send`, which seems possible. IIUC, to establish that we only need to prove that `EfiEnty` is non copyable (already the case) and uniquely owns the pointer memory location of `EfiHandle` and `*const EfiSystemTable`, (essentially equivalent to a `Box`). We can\u0027t in the current implementation because we create two copies of `EfiEntry` upon initialization, one internally for alloc and one for main application. Perhaps one possible approach is to only keep a global `Mutex\u003cEfiEntry\u003e` and pass a `\u0026Mutext\u003cEfiEntry\u003e` to the main application to open/use protocols instead.",
+      "parentUuid": "b936b54e_29b8c848",
+      "revId": "d797442c5588c98b5676f8fda578f86fc0846e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc323da1_800e0f3e",
         "filename": "gbl/libefi/application/lib.rs",
         "patchSetId": 7
