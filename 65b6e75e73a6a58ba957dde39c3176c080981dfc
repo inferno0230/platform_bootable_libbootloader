@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9503eb14_c7d10440",
+        "filename": "gbl/bazel.MODULE.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-19T16:52:34Z",
+      "side": 0,
+      "message": "From my local test, it looks like this can be removed as well.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "65b6e75e73a6a58ba957dde39c3176c080981dfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
