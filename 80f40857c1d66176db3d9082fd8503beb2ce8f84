@@ -46,6 +46,30 @@
       },
       "revId": "80f40857c1d66176db3d9082fd8503beb2ce8f84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d768ed83_46166ac1",
+        "filename": "gbl/bazel.MODULE.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-19T16:51:46Z",
+      "side": 1,
+      "message": "Ah I see. Make sense. We actually write up our custom [rule](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/toolchain/gbl_toolchain.bzl;drc\u003da557eb63c911e6fe5bc6b03bd5e95389307da0da;l\u003d136) for clang toolchain, which uses the binary path of clang binaries directly. We should be able to avoid the kleaf toolchain dependencies as well. I will look into moving the CLANG_VERSION to other places other than `build.config.constant` then we probably can reduce more of the kleaf stuff.",
+      "parentUuid": "3ddbfdf3_82b2585d",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "80f40857c1d66176db3d9082fd8503beb2ce8f84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
