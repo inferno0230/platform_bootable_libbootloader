@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2501f642_235812df",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-19T14:05:27Z",
+      "side": 1,
+      "message": "We already have `kernel_hdr_size`, `kernel_size`, so it may be not necessary to check BootImage version here again.",
+      "revId": "65ea0b3638d8135cc80b64ae9638f5e75f397c61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
