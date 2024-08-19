@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0d2507_f63ae3f5",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-08-19T15:56:42Z",
+      "side": 1,
+      "message": "This should also be unsafe, for the same reason as `main`. Also, if the caller expects it never to return, maybe its return type should be `!`?",
+      "revId": "d797442c5588c98b5676f8fda578f86fc0846e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c2b7d7f_10b61415",
+        "filename": "gbl/libefi/application/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-08-19T15:56:42Z",
+      "side": 1,
+      "message": "This doesn\u0027t really explain why it\u0027s safe to send `Globals` between threads. I suggest you move the `Send` implementation to `EfiEntry` instead, as that\u0027s the reason why `Globals` isn\u0027t automatically `Send`. The safety comment there should then explain why `EfiHandle` and `*const EfiSystemTable` are safe to pass between threads, i.e. why it doesn\u0027t matter which thread they are used from.",
+      "revId": "d797442c5588c98b5676f8fda578f86fc0846e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b936b54e_29b8c848",
+        "filename": "gbl/libefi/application/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-08-19T15:56:42Z",
+      "side": 1,
+      "message": "Again, I suggest you implement `Sync` for `EfiEntry` instead, and make sure the safety comment actually explains why it\u0027s safe to pass an `\u0026EfiEntry` between threads. If it\u0027s not, and you\u0027re relying on how it\u0027s used, then this shouldn\u0027t be `Sync`.",
+      "revId": "d797442c5588c98b5676f8fda578f86fc0846e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc323da1_800e0f3e",
+        "filename": "gbl/libefi/application/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-08-19T15:56:42Z",
+      "side": 1,
+      "message": "Could you avoid this issue by masking interrupts while accessing the globals? https://docs.rs/percore/latest/percore/struct.ExceptionLock.html might be useful if so.",
+      "revId": "d797442c5588c98b5676f8fda578f86fc0846e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e47f394_e5c0c049",
+        "filename": "gbl/libefi/application/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-08-19T15:56:42Z",
+      "side": 1,
+      "message": "Is this equivalent to `align \u003e 8`? Note that alignments are guaranteed to be a power of 2.",
+      "revId": "d797442c5588c98b5676f8fda578f86fc0846e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3aec3c6_00bcba98",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-08-19T15:56:42Z",
+      "side": 1,
+      "message": "Is this safe to call simultaneously on multiple cores, or exception contexts? If not, it should probably take `\u0026mut self`. Likewise `free_pool` below.",
+      "revId": "d797442c5588c98b5676f8fda578f86fc0846e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

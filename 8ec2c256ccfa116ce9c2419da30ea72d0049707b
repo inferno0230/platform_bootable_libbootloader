@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cf1cf77_33e4e80e",
+        "filename": "gbl/libefi/application/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-08-19T15:56:42Z",
+      "side": 1,
+      "message": "This looks like a step in the right direction, but see my other comments around `Send`, `Sync` and `\u0026self` vs. `\u0026mut self`.",
+      "parentUuid": "2b9f625f_50bff43a",
+      "revId": "8ec2c256ccfa116ce9c2419da30ea72d0049707b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fe238e0_6d06ac9a",
         "filename": "gbl/libefi/application/lib.rs",
         "patchSetId": 3
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "\u003e I assume \"single-threaded\" means single CPU core?\n\nYeah single-core, IIRC there are some non-standard UEFI multi-processor extensions some vendors have implemented but it\u0027s unlikely we\u0027ll ever use them.\n\n\u003e Does Rust code ever run from exception handlers?\n\nNo, AFAIK UEFI doesn\u0027t expose any way to hook into exception handlers, control will always drop back to the UEFI firmware which will kill our app without allowing any more code to run.",
       "parentUuid": "d4f1d8e3_d859dfa3",
+      "revId": "8ec2c256ccfa116ce9c2419da30ea72d0049707b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bddb34e1_765ed21a",
+        "filename": "gbl/libefi/application/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-08-19T15:56:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "24553487_915b1b13",
       "revId": "8ec2c256ccfa116ce9c2419da30ea72d0049707b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
