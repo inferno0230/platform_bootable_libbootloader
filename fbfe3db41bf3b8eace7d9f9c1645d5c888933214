@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1831b213_dcba1c5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-08-19T07:40:14Z",
+      "side": 1,
+      "message": "Unsafe Rust review: LGTM.",
+      "revId": "fbfe3db41bf3b8eace7d9f9c1645d5c888933214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cba354e_7f8fc2fc",
+        "filename": "gbl/libc/src/strchr.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-08-19T07:40:14Z",
+      "side": 1,
+      "message": "Nit: You can move the `.to_bytes_with_nul()` call outside the unsafe block.\n```suggestion\n    let bytes \u003d unsafe { CStr::from_ptr(ptr) }.to_bytes_with_nul();\n```\nThere are several instances of this in this file.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 67
+      },
+      "revId": "fbfe3db41bf3b8eace7d9f9c1645d5c888933214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86aa1c04_d454017c",
+        "filename": "gbl/libc/src/strcmp.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-08-19T07:40:14Z",
+      "side": 1,
+      "message": "Nit: In this case it would be more idiomatic to write `s1.cast()` to perform the cast.",
+      "range": {
+        "startLine": 30,
+        "startChar": 31,
+        "endLine": 30,
+        "endChar": 61
+      },
+      "revId": "fbfe3db41bf3b8eace7d9f9c1645d5c888933214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e7707f1_b3bc82c6",
+        "filename": "gbl/libc/src/strcmp.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-08-19T07:40:14Z",
+      "side": 1,
+      "message": "Is `c_char` signed or unsigned in your build? Are you sure this comparison does the thing you expect for characters \u003e127?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 1
+      },
+      "revId": "fbfe3db41bf3b8eace7d9f9c1645d5c888933214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3f9708_aab4af67",
+        "filename": "gbl/libc/src/strtoul.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-08-19T07:40:14Z",
+      "side": 1,
+      "message": "Nit: Technically one of the preconditions in play here is that `s.add(pos)` is in-bounds of the allocation that `s` is part of. So you should mention why the addition doesn\u0027t go out of bounds in the safety comment.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 55
+      },
+      "revId": "fbfe3db41bf3b8eace7d9f9c1645d5c888933214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
