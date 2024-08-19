@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b9f561_d3846c9f",
+        "filename": "gbl/libc/src/strcmp.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-19T16:47:12Z",
+      "side": 1,
+      "message": "optional nit: checking `r` here has no effect since by the time we get to this term we know that `l \u003d\u003d r` and `l !\u003d 0` so `r` cannot be 0.\n\nBut the performance impact will almost certainly be unnoticeable since nobody is going to be calling this repeatedly in a tight loop, so if you think including this check helps readability then let\u0027s keep it",
+      "range": {
+        "startLine": 48,
+        "startChar": 44,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "39e50b2e0af2fd03ced67316c90384a677e5ab67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482b9424_adcf4aae",
+        "filename": "gbl/libc/src/strtoul.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-19T16:47:12Z",
+      "side": 1,
+      "message": "optional: rather than an index here, it may be a little more idiomatic to use an iterator over `bytes`. The advantage is that the programmer no longer has to manually remember to check `if pos \u003c bytes.len()` before using `pos`; instead the compiler forces you to, since `iter.next()` will return an `Option\u003cc_char\u003e` that you have to check before you can access the contents. So it just provides a bit more compile-time validation.\n\nThough it may make lookahead slightly more complicated (e.g. checking for `0x` prefix) so if it seems more complicated than helpful, the current approach works just fine.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "39e50b2e0af2fd03ced67316c90384a677e5ab67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07cab1f8_3be62aaf",
+        "filename": "gbl/libc/src/strtoul.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-19T16:47:12Z",
+      "side": 1,
+      "message": "optional: looks like we might be able to use `overflowing_neg()` to simplify slightly:\n\n```\nOk(result) if negative \u003d\u003e result.overflowing_neg().0\n```",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 61
+      },
+      "revId": "39e50b2e0af2fd03ced67316c90384a677e5ab67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec865d0_a8d8e6be",
+        "filename": "gbl/libc/src/strtoul.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-19T16:47:12Z",
+      "side": 1,
+      "message": "optional: do you think it\u0027s worth exposing an `errno` value that we set to `ERANGE` on overflow for full compliance? I\u0027m doubtful that any users are actually checking for this - I guess if this compiles it probably means that nobody is actually using `errno` (since otherwise it would fail to link) so we can skip it right?",
+      "range": {
+        "startLine": 100,
+        "startChar": 13,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "39e50b2e0af2fd03ced67316c90384a677e5ab67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
