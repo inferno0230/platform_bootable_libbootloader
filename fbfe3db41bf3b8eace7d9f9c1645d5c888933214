@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67cd67c9_3a34d516",
+        "filename": "gbl/libc/src/strchr.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-19T15:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cba354e_7f8fc2fc",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 67
+      },
+      "revId": "fbfe3db41bf3b8eace7d9f9c1645d5c888933214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86aa1c04_d454017c",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-19T07:40:14Z",
       "side": 1,
       "message": "Nit: In this case it would be more idiomatic to write `s1.cast()` to perform the cast.",
+      "range": {
+        "startLine": 30,
+        "startChar": 31,
+        "endLine": 30,
+        "endChar": 61
+      },
+      "revId": "fbfe3db41bf3b8eace7d9f9c1645d5c888933214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32834030_5d1420ba",
+        "filename": "gbl/libc/src/strcmp.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-19T15:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86aa1c04_d454017c",
       "range": {
         "startLine": 30,
         "startChar": 31,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca1ba04_4db8b5e4",
+        "filename": "gbl/libc/src/strcmp.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-19T15:20:05Z",
+      "side": 1,
+      "message": "`с_char` is equivalent of C `char` which is signed (`c_uchar` is unsigned [doc](https://doc.rust-lang.org/nightly/core/ffi/index.html)).\n\nLibc works with ASCII strings, so we shouldn\u0027t expect getting \u003e 127. Comparing char by char is something [other embedded libc implementations](https://android.googlesource.com/kernel/lk/+/main/lib/libc/string/strcmp.c) do as well.",
+      "parentUuid": "6e7707f1_b3bc82c6",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 1
+      },
+      "revId": "fbfe3db41bf3b8eace7d9f9c1645d5c888933214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f3f9708_aab4af67",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-08-19T07:40:14Z",
       "side": 1,
       "message": "Nit: Technically one of the preconditions in play here is that `s.add(pos)` is in-bounds of the allocation that `s` is part of. So you should mention why the addition doesn\u0027t go out of bounds in the safety comment.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 55
+      },
+      "revId": "fbfe3db41bf3b8eace7d9f9c1645d5c888933214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8133b149_27ba71d3",
+        "filename": "gbl/libc/src/strtoul.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-19T15:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f3f9708_aab4af67",
       "range": {
         "startLine": 91,
         "startChar": 0,
