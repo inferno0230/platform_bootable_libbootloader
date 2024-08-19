@@ -249,6 +249,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ba4cd0_985d7ed6",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-19T16:17:34Z",
+      "side": 1,
+      "message": "Ah I see. Then let\u0027s keep with the current implementation.",
+      "parentUuid": "75aedb4f_d8566d9d",
+      "range": {
+        "startLine": 215,
+        "startChar": 25,
+        "endLine": 215,
+        "endChar": 32
+      },
+      "revId": "c259e4f74042670d6c5e35d30aca65444e3bc394",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75a260ca_24e8de0a",
