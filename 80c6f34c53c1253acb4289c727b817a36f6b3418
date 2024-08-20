@@ -91,6 +91,30 @@
       },
       "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1101e86a_7e859791",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-20T16:54:22Z",
+      "side": 1,
+      "message": "Yecheng beat me to it :) Closing this one and we can discuss on the other comment",
+      "parentUuid": "a75e4b46_380ed305",
+      "range": {
+        "startLine": 246,
+        "startChar": 9,
+        "endLine": 246,
+        "endChar": 34
+      },
+      "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
