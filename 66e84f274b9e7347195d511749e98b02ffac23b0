@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1a8c46_e56ab13a",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-20T17:38:40Z",
+      "side": 1,
+      "message": "nit: docs should mention what these return values are.",
+      "range": {
+        "startLine": 229,
+        "startChar": 12,
+        "endLine": 229,
+        "endChar": 34
+      },
+      "revId": "66e84f274b9e7347195d511749e98b02ffac23b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4394d3e4_db83d283",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-20T17:38:40Z",
+      "side": 1,
+      "message": "optional: I find this logic just a little hard to follow, is it possible/simpler to use iterators and filters to just explicitly check for 2 matches, e.g. something like:\n\n```\nlet iter \u003d devs.iter().enumerate().filter(... something? ...);\nmatch (iter.next(), iter.next()) {\n  Some(p), None \u003d\u003e Ok(p),\n  Some(_), Some(_) \u003d\u003e Err(Error::NotUnique),\n  None, _ \u003d\u003e Err(Error::NotFound)\n}\n```\n\nIf that doesn\u0027t work due to lifetimes or the filter expression is really complicated though, the current approach is fine as well.",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 45
+      },
+      "revId": "66e84f274b9e7347195d511749e98b02ffac23b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ba1e61_43f1868d",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-20T17:38:40Z",
+      "side": 1,
+      "message": "optional: I think this is the line that\u0027s a little hard to follow mentally, since you kind of have to go back and look up the possible return values of `find_partition()` to grasp what\u0027s going on here.\n\nIf we do keep the loop, splitting this into two match arms might help readability slightly?\n\n```\nres \u003d match ... {\n  Ok(p) if res.is_err() \u003d\u003e Ok(p),\n  Ok(_) if res.is_ok() \u003d\u003e return Err(Error::NotUnique),\n  _ \u003d\u003e res\n}\n```",
+      "range": {
+        "startLine": 234,
+        "startChar": 12,
+        "endLine": 234,
+        "endChar": 26
+      },
+      "revId": "66e84f274b9e7347195d511749e98b02ffac23b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
