@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e780ad_13768cb5",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-20T17:09:43Z",
+      "side": 1,
+      "message": "I think we might be able to avoid this unsafe by using the original `images_buffer` here to split. Since you are done with the old `load` and `kernel_tail_buffer`, the borrow checker should let you do this. i.e\n```\nlet (load, kernel_tail_buffer) \u003d\n                images_buffer.split_at_mut(images_buffer.len() - kernel_size);\n```",
+      "range": {
+        "startLine": 225,
+        "startChar": 44,
+        "endLine": 225,
+        "endChar": 53
+      },
+      "revId": "fe11f0acead173d615f1370b196ac0ff65fabd37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
