@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dec66bee_bd578050",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-20T17:15:17Z",
+      "side": 1,
+      "message": "Would it be feasible to move this logic out to a helper function in the `arch/` directory? https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/efi/arch/",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 51
+      },
+      "revId": "fe11f0acead173d615f1370b196ac0ff65fabd37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8333839_eda261fa",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-20T17:15:17Z",
+      "side": 1,
+      "message": "optional: looks like `DecodeErrorStatus` implements `Debug`, it might be useful to log the error here (but not the partial data since it might be very large)",
+      "range": {
+        "startLine": 217,
+        "startChar": 64,
+        "endLine": 217,
+        "endChar": 65
+      },
+      "revId": "fe11f0acead173d615f1370b196ac0ff65fabd37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7d4c82_0e2483ea",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-20T17:15:17Z",
+      "side": 1,
+      "message": "Could we delay splitting the buffer until after this decompression so we don\u0027t have to add unsafe code here?",
+      "range": {
+        "startLine": 223,
+        "startChar": 12,
+        "endLine": 223,
+        "endChar": 77
+      },
+      "revId": "fe11f0acead173d615f1370b196ac0ff65fabd37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57e780ad_13768cb5",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 9
@@ -19,6 +88,52 @@
         "startChar": 44,
         "endLine": 225,
         "endChar": 53
+      },
+      "revId": "fe11f0acead173d615f1370b196ac0ff65fabd37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06a08a9_d8e37290",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-20T17:15:17Z",
+      "side": 1,
+      "message": "Unsafe blocks need to be documented in a specific format for certain lints - it looks for the text `UNSAFE:` in a comment block immediately preceding the code, and this block must explain how we\u0027re meeting the safety requirements of the function. e.g. here something like:\n\n```\n// UNSAFE: we split `load` and `kernel_tail_buffer` from a single buffer so\n// we know the contents are valid and part of the same allocation, and we are\n// overwriting the old references to the split buffers so there are no other\n// aliases to the returned buffer.\n```",
+      "range": {
+        "startLine": 225,
+        "startChar": 45,
+        "endLine": 225,
+        "endChar": 51
+      },
+      "revId": "fe11f0acead173d615f1370b196ac0ff65fabd37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3944e2ff_9d31a624",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-20T17:15:17Z",
+      "side": 1,
+      "message": "I think we need to snap this down to the next `KERNEL_ALIGNMENT` address like we did in the first split above.",
+      "range": {
+        "startLine": 231,
+        "startChar": 47,
+        "endLine": 231,
+        "endChar": 58
       },
       "revId": "fe11f0acead173d615f1370b196ac0ff65fabd37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
