@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3603ce96_f7823481",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-20T21:43:37Z",
+      "side": 1,
+      "message": "Real testing is a work in progress. I\u0027m fighting with QEMU to make some readable/writable UEFI variables.",
+      "revId": "f03a8e2240a099f0bf6a68d561d760609ee47353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
