@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde253d4_776c4284",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-20T17:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d1a8c46_e56ab13a",
+      "range": {
+        "startLine": 229,
+        "startChar": 12,
+        "endLine": 229,
+        "endChar": 34
+      },
+      "revId": "66e84f274b9e7347195d511749e98b02ffac23b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4394d3e4_db83d283",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad90f4ed_80d6efba",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-20T17:57:28Z",
+      "side": 1,
+      "message": "Done. Good idea.",
+      "parentUuid": "4394d3e4_db83d283",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 45
+      },
+      "revId": "66e84f274b9e7347195d511749e98b02ffac23b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5ba1e61_43f1868d",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-08-20T17:38:40Z",
       "side": 1,
       "message": "optional: I think this is the line that\u0027s a little hard to follow mentally, since you kind of have to go back and look up the possible return values of `find_partition()` to grasp what\u0027s going on here.\n\nIf we do keep the loop, splitting this into two match arms might help readability slightly?\n\n```\nres \u003d match ... {\n  Ok(p) if res.is_err() \u003d\u003e Ok(p),\n  Ok(_) if res.is_ok() \u003d\u003e return Err(Error::NotUnique),\n  _ \u003d\u003e res\n}\n```",
+      "range": {
+        "startLine": 234,
+        "startChar": 12,
+        "endLine": 234,
+        "endChar": 26
+      },
+      "revId": "66e84f274b9e7347195d511749e98b02ffac23b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "807da30d_2b965723",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-20T17:57:28Z",
+      "side": 1,
+      "message": "Done. Used the filter iterator approach",
+      "parentUuid": "f5ba1e61_43f1868d",
       "range": {
         "startLine": 234,
         "startChar": 12,
