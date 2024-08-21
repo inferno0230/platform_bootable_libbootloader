@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1e2372_53299890",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-21T17:31:42Z",
+      "side": 1,
+      "message": "optional: would it be possible/helpful to try to pull all the buffers into a single class? I\u0027m thinking something that internally tracks whether the `\u0027static` buffers are provided by the caller or dynamically allocated, which in both cases should allow us to omit the lifetime, so that from this perspective it looks something like:\n\n```\npub fn load_android_simple(efi_entry: \u0026EfiEntry) -\u003e Result\u003cImageBuffers\u003e {\n  let mut image_buffers \u003d ImageBuffers::new();\n  \n  let mut foo_buffer \u003d image_buffers.get_mut(\"foo\")?;\n  gpt_devices.read_gpt_partition_sync(\"foo\", 0, \u0026foo_buffer)?;\n  \n  ...\n}\n```\n\nThen when we return, the caller can just access whatever buffers they need by either specific functions or specially-defined names:\n\n```\nlet image_buffers \u003d load_android_simple(efi_entry);\nlet kernel_buffer \u003d image_buffers.get(ImageBuffers::KERNEL); // or .get_kernel()\n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 63
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "448fa42f_323f5d89",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-21T17:31:42Z",
+      "side": 1,
+      "message": "Why do we always allocate for some of these buffers instead of using `get_image_buffer()` everywhere?",
+      "range": {
+        "startLine": 105,
+        "startChar": 25,
+        "endLine": 105,
+        "endChar": 65
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d255a805_98335cd9",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-21T17:31:42Z",
+      "side": 1,
+      "message": "nit: typo (and it may be useful to log the partition name here as well)",
+      "range": {
+        "startLine": 117,
+        "startChar": 41,
+        "endLine": 117,
+        "endChar": 47
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9aec44f_3225ce34",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-21T17:31:42Z",
+      "side": 1,
+      "message": "nit: none of these new functions seem to be tied to `GblEfiAvbOps` objects, would it be simpler to either put them in the `ImageBuffer` class or a separate module isntead?",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3039e250_e71ca79e",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-21T17:31:42Z",
+      "side": 1,
+      "message": "Leaking memory here is a bit strange, especially in tests. Could we just pass ownership of this memory into `ImageBuffer`?",
+      "range": {
+        "startLine": 138,
+        "startChar": 34,
+        "endLine": 138,
+        "endChar": 43
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe247e7_51ce12ed",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-21T17:31:42Z",
+      "side": 1,
+      "message": "These functions that just deal with Android boot headers also feel out-of-place in this module, can they either go in an Android-specific source file or their own separate image parsing module?",
+      "range": {
+        "startLine": 207,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 22
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a48a9ac_59f0c0d3",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-21T17:31:42Z",
+      "side": 1,
+      "message": "Should this be `\u0027static`? IIUC the compiler will just assign some artibrary lifetime here anyway since we\u0027re converting from a pointer, and this function only works if the implementation provides us with a pointer that lasts for the entire lifetime of our application so from our perspective it is `\u0027static`.",
+      "range": {
+        "startLine": 170,
+        "startChar": 85,
+        "endLine": 170,
+        "endChar": 89
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
