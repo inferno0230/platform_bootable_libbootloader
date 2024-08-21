@@ -16,6 +16,121 @@
       "message": "dpur",
       "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b676fd8_2b9ec7de",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-21T20:23:07Z",
+      "side": 1,
+      "message": "Is the issue here that there\u0027s only one enum variant so this always works? Does it work to just omit the `else` clause for now instead, and then come back and add it once we have another enum variant?\n\nMy thinking is that with the `allow`, I don\u0027t know if the Rust compiler will tell us once it become unnecessary, so it might result in this somewhat confusing leftover even after we add the next variant.\n\nBut if Rust does error on this once another variant is added then it\u0027s fine.",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 42
+      },
+      "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10e3ad2_a9858634",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-21T20:23:07Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e0c990c_5ad4719a",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-21T20:23:07Z",
+      "side": 1,
+      "message": "nit: repeated period",
+      "range": {
+        "startLine": 45,
+        "startChar": 56,
+        "endLine": 45,
+        "endChar": 58
+      },
+      "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393c6e51_81174e9b",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-21T20:23:07Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 475,
+        "startChar": 51,
+        "endLine": 475,
+        "endChar": 59
+      },
+      "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca66dee_ee604d49",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-21T20:23:07Z",
+      "side": 1,
+      "message": "Do we still need `\u0027a`, or would the compiler allow lifetime elision here? e.g.\n\n```\npub fn check_part_unique\u003c\u0027a\u003e(\n    devs: \u0026[PartitionBlockDevice\u003c\u0027a, impl BlockIoAsync\u003e],\n    part: \u0026str,\n) -\u003e Result\u003c(usize, Partition\u003c\u0027a\u003e), Error\u003e {\n```",
+      "range": {
+        "startLine": 233,
+        "startChar": 11,
+        "endLine": 233,
+        "endChar": 14
+      },
+      "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
