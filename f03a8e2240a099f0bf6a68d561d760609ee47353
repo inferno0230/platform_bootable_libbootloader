@@ -16,6 +16,29 @@
       "message": "Real testing is a work in progress. I\u0027m fighting with QEMU to make some readable/writable UEFI variables.",
       "revId": "f03a8e2240a099f0bf6a68d561d760609ee47353",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e3af38_583e0908",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-21T16:11:54Z",
+      "side": 1,
+      "message": "Is the value of this variable don\u0027t care? that as long as the variable exists it means fuchsia?",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 99
+      },
+      "revId": "f03a8e2240a099f0bf6a68d561d760609ee47353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
