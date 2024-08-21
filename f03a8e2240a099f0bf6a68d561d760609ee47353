@@ -39,6 +39,30 @@
       },
       "revId": "f03a8e2240a099f0bf6a68d561d760609ee47353",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da5c3b5_0e153e2a",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-21T17:46:13Z",
+      "side": 1,
+      "message": "That\u0027s the intention. We want to make Android an easy, reasonable default for vendors.\n\nDavid pointed out in a recent review that UEFI command line arguments only exist for applications started from the shell. We can\u0027t make the presence or absence of any GBL custom protocol the test, and the filesystem/partition checks don\u0027t handle all cases (e.g. the GPT is corrupted). This test is a hack, but it\u0027s the least bad fallback check I can think of.",
+      "parentUuid": "11e3af38_583e0908",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 99
+      },
+      "revId": "f03a8e2240a099f0bf6a68d561d760609ee47353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
