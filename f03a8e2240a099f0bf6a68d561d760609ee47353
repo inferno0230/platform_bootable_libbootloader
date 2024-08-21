@@ -63,6 +63,30 @@
       },
       "revId": "f03a8e2240a099f0bf6a68d561d760609ee47353",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6fd0f7b_649507bb",
+        "filename": "gbl/efi/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-21T19:37:14Z",
+      "side": 1,
+      "message": "I see. In that case `GBL_EFI_OS_BOOT_TARGET_VARNAME` should probably be named `gbl_os_boot_fuchsia` and be documented. But it\u0027s ok to do that later too.",
+      "parentUuid": "3da5c3b5_0e153e2a",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 99
+      },
+      "revId": "f03a8e2240a099f0bf6a68d561d760609ee47353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
