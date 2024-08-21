@@ -163,6 +163,29 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20909e3_984b4dc0",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-21T18:23:16Z",
+      "side": 1,
+      "message": "This is really nifty, didn\u0027t know rust allowed this!",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 67
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a48a9ac_59f0c0d3",
