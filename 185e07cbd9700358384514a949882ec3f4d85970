@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5966e90c_65f55f26",
+        "filename": "gbl/efi/arch/riscv64/riscv64_efi_header.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-22T18:56:34Z",
+      "side": 1,
+      "message": "According to https://riscv.org/wp-content/uploads/2015/01/riscv-calling.pdf we need to return these registers to their initial state before returning, can we push copies onto the stack before we modify them and then restore them before returning?",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 7
+      },
+      "revId": "185e07cbd9700358384514a949882ec3f4d85970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
