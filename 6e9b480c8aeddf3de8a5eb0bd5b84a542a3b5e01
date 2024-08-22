@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2801cda8_7b0a92e1",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-22T22:51:59Z",
+      "side": 1,
+      "message": "Hey @dpursell@google.com, I need your advice here. I\u0027m trying to figure out the best type to use for passing overlays into a C function that expects a `void**` param.\n\nUsing `\u0026[\u0026[u8]]` seems like a reasonable option, but it requires allocating a vector to put the raw pointers. The only way I can think of to avoid this would be to expect a pointer type like `\u0026[*const u8]`, but this doesn\u0027t really align with Rust\u0027s idioms and will require us to mark this method `unsafe`.\n\nWhat is your opinion on these 2 options? Do you think I\u0027m missing something obvious?",
+      "revId": "6e9b480c8aeddf3de8a5eb0bd5b84a542a3b5e01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
