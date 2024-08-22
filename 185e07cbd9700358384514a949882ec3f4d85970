@@ -46,6 +46,30 @@
       },
       "revId": "185e07cbd9700358384514a949882ec3f4d85970",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cdb8edd_5d221250",
+        "filename": "gbl/efi/arch/riscv64/riscv64_efi_header.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-22T20:25:21Z",
+      "side": 1,
+      "message": "Oh oops you\u0027re right sorry I misread the code, thanks!",
+      "parentUuid": "934809cb_f18ce431",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 7
+      },
+      "revId": "185e07cbd9700358384514a949882ec3f4d85970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
