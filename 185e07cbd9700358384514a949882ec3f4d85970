@@ -22,6 +22,30 @@
       },
       "revId": "185e07cbd9700358384514a949882ec3f4d85970",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934809cb_f18ce431",
+        "filename": "gbl/efi/arch/riscv64/riscv64_efi_header.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-22T19:15:34Z",
+      "side": 1,
+      "message": "Yes, the code currently stores these two registers on stack and pop them before return:\n```\n  // Behave like a function call.\n  addi sp, sp, -8*3\n  sd ra, 0(sp)\n  sd s0, 8(sp)\n  sd s1, 16(sp)\n  \n  ...\n  \n  // Prepare to return.\n  ld ra, 0(sp)\n  ld s0, 8(sp)\n  ld s1, 16(sp)\n  add sp, sp, 8*3\n```\n\nI think this should be what it is asking for?",
+      "parentUuid": "5966e90c_65f55f26",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 7
+      },
+      "revId": "185e07cbd9700358384514a949882ec3f4d85970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
