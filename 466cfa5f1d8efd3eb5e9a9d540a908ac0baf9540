@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "493226a6_cb68983c",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-22T23:23:40Z",
+      "side": 1,
+      "message": "Done. Thanks for the pointers. Removing the else clause works.",
+      "parentUuid": "02339578_652c477a",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 42
+      },
+      "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b10e3ad2_a9858634",
@@ -106,6 +130,54 @@
         "startChar": 56,
         "endLine": 45,
         "endChar": 58
+      },
+      "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801db102_ec004115",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-22T23:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e0c990c_5ad4719a",
+      "range": {
+        "startLine": 45,
+        "startChar": 56,
+        "endLine": 45,
+        "endChar": 58
+      },
+      "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e42e6524_c776eff0",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-22T23:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b10e3ad2_a9858634",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 19
       },
       "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -157,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec39d83_41b48238",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-22T23:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "393c6e51_81174e9b",
+      "range": {
+        "startLine": 475,
+        "startChar": 51,
+        "endLine": 475,
+        "endChar": 59
+      },
+      "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aca66dee_ee604d49",
@@ -170,6 +266,30 @@
       "writtenOn": "2024-08-21T20:23:07Z",
       "side": 1,
       "message": "Do we still need `\u0027a`, or would the compiler allow lifetime elision here? e.g.\n\n```\npub fn check_part_unique\u003c\u0027a\u003e(\n    devs: \u0026[PartitionBlockDevice\u003c\u0027a, impl BlockIoAsync\u003e],\n    part: \u0026str,\n) -\u003e Result\u003c(usize, Partition\u003c\u0027a\u003e), Error\u003e {\n```",
+      "range": {
+        "startLine": 233,
+        "startChar": 11,
+        "endLine": 233,
+        "endChar": 14
+      },
+      "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d465fe6d_2ce8f20e",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-22T23:23:40Z",
+      "side": 1,
+      "message": "Done. Removed.",
+      "parentUuid": "aca66dee_ee604d49",
       "range": {
         "startLine": 233,
         "startChar": 11,
