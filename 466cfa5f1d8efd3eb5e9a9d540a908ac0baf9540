@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02339578_652c477a",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-08-22T12:25:21Z",
+      "side": 1,
+      "message": "This may be related to [what is discussed here](https://rust-lang.zulipchat.com/#narrow/stream/x/topic/x/near/464100662).",
+      "parentUuid": "1b676fd8_2b9ec7de",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 42
+      },
+      "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b10e3ad2_a9858634",
         "filename": "gbl/efi/src/fuchsia_boot.rs",
         "patchSetId": 1
@@ -82,6 +106,29 @@
         "startChar": 56,
         "endLine": 45,
         "endChar": 58
+      },
+      "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05775b2b_3ca5f344",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-08-22T12:25:21Z",
+      "side": 1,
+      "message": "Unsafe Rust review: It looks like this is the only unsafe in this CL. I am okay with this. Voting +1 for unsafe Rust.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 80
       },
       "revId": "466cfa5f1d8efd3eb5e9a9d540a908ac0baf9540",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
