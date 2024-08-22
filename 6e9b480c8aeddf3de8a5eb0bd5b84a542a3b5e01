@@ -16,6 +16,24 @@
       "message": "Hey @dpursell@google.com, I need your advice here. I\u0027m trying to figure out the best type to use for passing overlays into a C function that expects a `void**` param.\n\nUsing `\u0026[\u0026[u8]]` seems like a reasonable option, but it requires allocating a vector to put the raw pointers. The only way I can think of to avoid this would be to expect a pointer type like `\u0026[*const u8]`, but this doesn\u0027t really align with Rust\u0027s idioms and will require us to mark this method `unsafe`.\n\nWhat is your opinion on these 2 options? Do you think I\u0027m missing something obvious?",
       "revId": "6e9b480c8aeddf3de8a5eb0bd5b84a542a3b5e01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9772fb10_1fff6d9c",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-22T23:48:14Z",
+      "side": 1,
+      "message": "Yeah I\u0027ve run into similar things before as well, unfortunately I don\u0027t have an answer I\u0027m super happy with :/\n\nIn libavb I occasionally just hardcoded a max length and [used a raw array](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/rust/src/verify.rs;l\u003d420), but I\u0027m not sure if that works well here, it\u0027s possible that some vendors might choose to have a large number of small overlays and they might enable many of them at a time, so I\u0027d be hesitant to try to set an upper bound.\n\nI think allocating is OK in this case. Though we do want to minimize allocation when we can, IIUC `ufdt_apply_multioverlay` itself is already going to internally allocate a bunch of memory in order to convert the FDT to a UFDT, so us allocating an extra handful of pointers here probably won\u0027t make a significant difference.\n\nAnother option which is safe but makes the API much worse is to require the caller to pass in the buffer space:\n\n```\npub fn multioverlay_apply(\u0026mut self, overlays: \u0026[\u0026[u8]], storage: \u0026mut [*const u8])\n```\n\nThis way it can still be a safe function (since we\u0027re creating the pointers ourselves so we know they are valid) and we don\u0027t have to allocate since the caller will give us the space for the pointers. This is a bit awkward but things like this are much more common in nostd Rust so it wouldn\u0027t be the worst thing.\n\nI think whichever of those approaches you prefer would be fine with me.",
+      "parentUuid": "2801cda8_7b0a92e1",
+      "revId": "6e9b480c8aeddf3de8a5eb0bd5b84a542a3b5e01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
