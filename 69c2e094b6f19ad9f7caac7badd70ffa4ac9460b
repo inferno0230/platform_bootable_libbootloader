@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac16bd53_c69afe51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-22T23:30:18Z",
+      "side": 1,
+      "message": "@zyecheng@google.com do you think moving this logic to libgbl will be a pretty complete re-write or more of a port?\n\nI was hoping that if we add this in directly now, all we\u0027ll have to do when switching to libgbl is make these buffer queries functions in the `Ops` class, and then the EFI implementation uses this protocol to implement the ops callbacks, so most of this work will still be reusable.\n\nBut you\u0027re more familiar with this code than I am, maybe that\u0027s not very feasible and will require a full re-write anyway.",
+      "parentUuid": "fa8e0a43_76a1dc3b",
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1e2372_53299890",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 13
