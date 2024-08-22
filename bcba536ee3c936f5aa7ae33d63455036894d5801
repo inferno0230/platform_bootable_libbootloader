@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae547ca3_664cd191",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-22T00:06:14Z",
+      "side": 0,
+      "message": "Is the new code aware of this issue? How is it handled now?",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 30
+      },
+      "revId": "bcba536ee3c936f5aa7ae33d63455036894d5801",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

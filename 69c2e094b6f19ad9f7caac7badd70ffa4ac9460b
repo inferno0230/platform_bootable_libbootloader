@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa8e0a43_76a1dc3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-22T00:06:14Z",
+      "side": 1,
+      "message": "I feel a little concerned about making big changes to the demo code at this point. Most of the code here will probably be deprecated soon and needs to be rewritten in libgbl without the details of EFI or dynamic allocation. Besides we currently have a few folks from android who are relying on the demo for their investigation (i.e. pineapple board, [ramdisk in boot](https://r.android.com/3184323), [kernel dceompression](https://r.android.com/3184324) AFAIK). I\u0027m little worried that we\u0027ll end up affecting on each other due to changes for this short-lived code.\n\nWould it be possible that for now we keep `load_android_simple` as it is and only do a post copy as a way of testing this protocol? something like\n```\nlet (ramdisk, fdt, kernel, remains) \u003d load_android_simple(\u0026entry, \u0026mut load_buffer[..])?;\n\nmatch efi_entry\n        .system_table()\n        .boot_services()\n        .find_first_and_open::\u003cGblImageLoadingProtocol\u003e(){\n  Ok(protocol) \u003d\u003e {\n      // Copies the loaded ramdisk, kernel, fdt to vendor provided buffers and boot from there\n  }\n  _ \u003d\u003e {\n     // continue boot using the old buffer.\n  }\n}\n```\n\nFor the actual integration, we can investigate it in parallel and possibly combining it with the effort of [efi-use-libgbl](http://b/349829690) so that all logic integrate seamlessly into final production code. WDYT?",
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1e2372_53299890",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 13
@@ -96,6 +113,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48f14aa5_b0e4e35a",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-22T00:06:14Z",
+      "side": 1,
+      "message": "Is this necessary? Because `img_hdr_buf_boot` is by definition `PAGE_SIZE` len.",
+      "range": {
+        "startLine": 131,
+        "startChar": 11,
+        "endLine": 132,
+        "endChar": 62
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a85d3a_b2448c97",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-22T00:06:14Z",
+      "side": 1,
+      "message": "can we keep the use of `aligned_subslice` to fix it if it\u0027s not aligned?",
+      "range": {
+        "startLine": 252,
+        "startChar": 3,
+        "endLine": 252,
+        "endChar": 70
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63423d31_f0e0ea53",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-22T00:06:14Z",
+      "side": 1,
+      "message": "Does the original `c\"\"` not work?",
+      "range": {
+        "startLine": 262,
+        "startChar": 7,
+        "endLine": 262,
+        "endChar": 68
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9aec44f_3225ce34",
         "filename": "gbl/efi/src/avb.rs",
         "patchSetId": 13
@@ -112,6 +198,29 @@
         "startChar": 11,
         "endLine": 74,
         "endChar": 27
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d25b60_62bc2e46",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-22T00:06:14Z",
+      "side": 1,
+      "message": "It\u0027s probably safer to make ramdisk buffer aligned to `KERNEL_ALIGNMENT` as well.",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 128,
+        "endChar": 59
       },
       "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -158,6 +267,29 @@
         "startChar": 3,
         "endLine": 207,
         "endChar": 22
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c5e472_fb015eeb",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-22T00:06:14Z",
+      "side": 1,
+      "message": "I think we can be more precise and stricter about his i.e. `name \u003d\u003d \"boot_a\" || name \u003d\u003d \"boot_b\"`",
+      "range": {
+        "startLine": 400,
+        "startChar": 4,
+        "endLine": 400,
+        "endChar": 48
       },
       "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
