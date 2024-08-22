@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f66926f8_5d5b7ded",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-22T00:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "448fa42f_323f5d89",
+      "range": {
+        "startLine": 105,
+        "startChar": 25,
+        "endLine": 105,
+        "endChar": 65
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d255a805_98335cd9",
@@ -101,6 +125,30 @@
       "side": 1,
       "message": "And possibly the error itself.",
       "parentUuid": "d255a805_98335cd9",
+      "range": {
+        "startLine": 117,
+        "startChar": 41,
+        "endLine": 117,
+        "endChar": 47
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "324c5e7d_746bcd88",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-22T00:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02d4747b_ad428b9f",
       "range": {
         "startLine": 117,
         "startChar": 41,
