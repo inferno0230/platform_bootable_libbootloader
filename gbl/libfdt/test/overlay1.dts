@@ -1,0 +1,13 @@
+/dts-v1/;
+/plugin/;
+
+// re-generate and push test artifacts using ./gen_test_dtb.sh after change in this file
+/ {
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            info = "test device overlay";
+            info_overlay = "test device overlay";
+        };
+    };
+};
