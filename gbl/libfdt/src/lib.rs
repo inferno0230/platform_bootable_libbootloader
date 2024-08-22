@@ -22,6 +22,9 @@ use core::ffi::CStr;
 use core::mem::size_of;
 use core::slice::{from_raw_parts, from_raw_parts_mut};
 
+extern crate alloc;
+use alloc::vec::Vec;
+
 use libfdt_c_def::{
     fdt_add_subnode_namelen, fdt_del_node, fdt_header, fdt_setprop, fdt_setprop_placeholder,
     fdt_strerror, fdt_subnode_offset_namelen,
@@ -30,6 +33,16 @@ use libfdt_c_def::{
 use liberror::Error;
 
 use zerocopy::{AsBytes, FromBytes, FromZeroes, Ref};
+
+extern "C" {
+    /// TODO: use rustbindgen
+    pub fn ufdt_apply_multioverlay(
+        main_fdt_header: *const fdt_header,
+        main_fdt_available_space: usize,
+        overlays: *const *const core::ffi::c_void,
+        overlays_count: usize,
+    ) -> core::ffi::c_int;
+}
 
 /// libfdt error type.
 #[derive(Debug)]
@@ -46,7 +59,7 @@ pub enum FdtError {
 pub type Result<T> = core::result::Result<T, Error>;
 
 /// Convert libfdt_c error code to Result
-fn map_result(code: core::ffi::c_int) -> Result<core::ffi::c_int> {
+fn map_result_libfdt(code: core::ffi::c_int) -> Result<core::ffi::c_int> {
     match code {
         // SAFETY: Static null terminated string returned from libfdt_c API.
         v if v < 0 => Err(Error::Other(Some(unsafe {
@@ -56,9 +69,17 @@ fn map_result(code: core::ffi::c_int) -> Result<core::ffi::c_int> {
     }
 }
 
+/// Convert libufdt_c error code to Result
+fn map_result_libufdt(code: core::ffi::c_int) -> Result<core::ffi::c_int> {
+    match code {
+        v if v < 0 => Err(Error::Other(Some("Failed to execute libufdt call"))),
+        v => Ok(v),
+    }
+}
+
 /// Check header and verified that totalsize does not exceed buffer size.
 fn fdt_check_header(fdt: &[u8]) -> Result<()> {
-    map_result(unsafe { libfdt_c_def::fdt_check_header(fdt.as_ptr() as *const _) })?;
+    map_result_libfdt(unsafe { libfdt_c_def::fdt_check_header(fdt.as_ptr() as *const _) })?;
     match FdtHeader::from_bytes_ref(fdt)?.totalsize() <= fdt.len() {
         true => Ok(()),
         _ => Err(Error::InvalidInput),
@@ -72,7 +93,7 @@ fn fdt_add_subnode(
     name: &str,
 ) -> Result<core::ffi::c_int> {
     // SAFETY: API from libfdt_c.
-    map_result(unsafe {
+    map_result_libfdt(unsafe {
         fdt_add_subnode_namelen(
             fdt.as_mut_ptr() as *mut _,
             parent,
@@ -89,7 +110,7 @@ fn fdt_subnode_offset(
     name: &str,
 ) -> Result<core::ffi::c_int> {
     // SAFETY: API from libfdt_c.
-    map_result(unsafe {
+    map_result_libfdt(unsafe {
         fdt_subnode_offset_namelen(
             fdt.as_ptr() as *const _,
             parent,
@@ -147,7 +168,7 @@ impl FdtHeader {
         // SAFETY: By safety requirement of this function, `ptr` points to a valid FDT and remains
         // valid when in use.
         unsafe {
-            map_result(libfdt_c_def::fdt_check_header(ptr as *const _))?;
+            map_result_libfdt(libfdt_c_def::fdt_check_header(ptr as *const _))?;
             let header_bytes = from_raw_parts(ptr, size_of::<FdtHeader>());
             let header = Self::from_bytes_ref(header_bytes)?;
             Ok((header, from_raw_parts(ptr, header.totalsize())))
@@ -198,7 +219,7 @@ impl<T: AsRef<[u8]>> Fdt<T> {
                     u32::from_be(v.len).try_into().or(Err(Error::Other(None)))?,
                 )
             }),
-            _ => Err(map_result(len).unwrap_err()),
+            _ => Err(map_result_libfdt(len).unwrap_err()),
         }
     }
 
@@ -221,7 +242,7 @@ impl<T: AsMut<[u8]> + AsRef<[u8]>> Fdt<T> {
     pub fn new_from_init(mut fdt: T, init: &[u8]) -> Result<Self> {
         fdt_check_header(init)?;
         // SAFETY: API from libfdt_c.
-        map_result(unsafe {
+        map_result_libfdt(unsafe {
             libfdt_c_def::fdt_move(
                 init.as_ptr() as *const _,
                 fdt.as_mut().as_ptr() as *mut _,
@@ -255,7 +276,7 @@ impl<T: AsMut<[u8]> + AsRef<[u8]>> Fdt<T> {
         // SAFETY:
         // * `self.0` is guaranteed to be a proper fdt header reference
         // * `node` is offset of the node to delete within `self.0` fdt buffer
-        map_result(unsafe { fdt_del_node(self.0.as_mut().as_mut_ptr() as *mut _, node) })?;
+        map_result_libfdt(unsafe { fdt_del_node(self.0.as_mut().as_mut_ptr() as *mut _, node) })?;
         Ok(())
     }
 
@@ -263,7 +284,7 @@ impl<T: AsMut<[u8]> + AsRef<[u8]>> Fdt<T> {
     pub fn set_property(&mut self, path: &str, name: &CStr, val: &[u8]) -> Result<()> {
         let node = self.find_or_add_node(path)?;
         // SAFETY: API from libfdt_c.
-        map_result(unsafe {
+        map_result_libfdt(unsafe {
             fdt_setprop(
                 self.0.as_mut().as_mut_ptr() as *mut _,
                 node,
@@ -287,7 +308,7 @@ impl<T: AsMut<[u8]> + AsRef<[u8]>> Fdt<T> {
         let node = self.find_or_add_node(path)?;
         let mut out_ptr: *mut u8 = core::ptr::null_mut();
         // SAFETY: API from libfdt_c.
-        map_result(unsafe {
+        map_result_libfdt(unsafe {
             fdt_setprop_placeholder(
                 self.0.as_mut().as_mut_ptr() as *mut _,
                 node,
@@ -299,6 +320,26 @@ impl<T: AsMut<[u8]> + AsRef<[u8]>> Fdt<T> {
         assert!(!out_ptr.is_null());
         // SAFETY: Buffer returned by API from libfdt_c.
         Ok(unsafe { from_raw_parts_mut(out_ptr, len) })
+    }
+
+    /// Wrapper/equivalent of ufdt_apply_multioverlay.
+    /// It extend current FDT by applying
+    pub fn multioverlay_apply(&mut self, overlays: &[&[u8]]) -> Result<()> {
+        self.shrink_to_fit()?;
+
+        let pointers: Vec<_> = overlays.iter().map(|&slice| slice.as_ptr()).collect();
+
+        // TODO: safety comment
+        map_result_libufdt(unsafe {
+            ufdt_apply_multioverlay(
+                self.0.as_mut().as_mut_ptr() as *mut _,
+                self.0.as_ref().len(),
+                pointers.as_ptr().cast(),
+                overlays.len(),
+            )
+        })?;
+
+        Ok(())
     }
 
     /// Find the offset of a node by a given node path. Add if node does not exist.
@@ -328,7 +369,7 @@ mod test {
 
     #[test]
     fn test_new_from_invalid_fdt() {
-        let mut init = include_bytes!("../test/test.dtb").to_vec();
+        let mut init = include_bytes!("../test/base.dtb").to_vec();
         let mut fdt_buf = vec![0u8; init.len()];
         // Invalid total size
         assert!(Fdt::new_from_init(&mut fdt_buf[..], &init[..init.len() - 1]).is_err());
@@ -339,7 +380,7 @@ mod test {
 
     #[test]
     fn test_get_property() {
-        let init = include_bytes!("../test/test.dtb").to_vec();
+        let init = include_bytes!("../test/base.dtb").to_vec();
         let mut fdt_buf = vec![0u8; init.len()];
         let fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
 
@@ -366,7 +407,7 @@ mod test {
 
     #[test]
     fn test_set_property() {
-        let init = include_bytes!("../test/test.dtb").to_vec();
+        let init = include_bytes!("../test/base.dtb").to_vec();
         let mut fdt_buf = vec![0u8; init.len() + 512];
         let mut fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
         let data = vec![0x11u8, 0x22u8, 0x33u8];
@@ -376,7 +417,7 @@ mod test {
 
     #[test]
     fn test_delete_node() {
-        let init = include_bytes!("../test/test.dtb").to_vec();
+        let init = include_bytes!("../test/base.dtb").to_vec();
         let mut fdt_buf = vec![0u8; init.len()];
         let mut fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
 
@@ -400,7 +441,7 @@ mod test {
 
     #[test]
     fn test_delete_nost_existed_node_is_failed() {
-        let init = include_bytes!("../test/test.dtb").to_vec();
+        let init = include_bytes!("../test/base.dtb").to_vec();
         let mut fdt_buf = vec![0u8; init.len()];
         let mut fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
 
@@ -412,7 +453,7 @@ mod test {
 
     #[test]
     fn test_set_property_placeholder() {
-        let init = include_bytes!("../test/test.dtb").to_vec();
+        let init = include_bytes!("../test/base.dtb").to_vec();
         let mut fdt_buf = vec![0u8; init.len() + 512];
         let mut fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
         let data = vec![0x11u8, 0x22u8, 0x33u8, 0x44u8, 0x55u8];
@@ -424,7 +465,7 @@ mod test {
 
     #[test]
     fn test_header_from_raw() {
-        let init = include_bytes!("../test/test.dtb").to_vec();
+        let init = include_bytes!("../test/base.dtb").to_vec();
         // Pointer points to `init`
         let (header, bytes) = unsafe { FdtHeader::from_raw(init.as_ptr()).unwrap() };
         assert_eq!(header.totalsize(), init.len());
@@ -433,7 +474,7 @@ mod test {
 
     #[test]
     fn test_header_from_raw_invalid() {
-        let mut init = include_bytes!("../test/test.dtb").to_vec();
+        let mut init = include_bytes!("../test/base.dtb").to_vec();
         init[..4].fill(0);
         // Pointer points to `init`
         assert!(unsafe { FdtHeader::from_raw(init.as_ptr()).is_err() });
@@ -441,12 +482,71 @@ mod test {
 
     #[test]
     fn test_fdt_shrink_to_fit() {
-        let init = include_bytes!("../test/test.dtb").to_vec();
+        let init = include_bytes!("../test/base.dtb").to_vec();
         let mut fdt_buf = vec![0u8; init.len() + 512];
         let fdt_buf_len = fdt_buf.len();
         let mut fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
         assert_eq!(fdt.size().unwrap(), fdt_buf_len);
         fdt.shrink_to_fit().unwrap();
         assert_eq!(fdt.size().unwrap(), init.len());
+    }
+
+    #[test]
+    fn test_fdt_multioverlay_apply() {
+        let base = include_bytes!("../test/base.dtb").to_vec();
+        let overlay1 = include_bytes!("../test/overlay1.dtbo").to_vec();
+        let overlay2 = include_bytes!("../test/overlay2.dtbo").to_vec();
+
+        let mut fdt_buf = vec![0u8; base.len() + overlay1.len() + overlay2.len()];
+        let mut fdt = Fdt::new_from_init(&mut fdt_buf[..], &base[..]).unwrap();
+
+        fdt.multioverlay_apply(&[&overlay1[..] as _, &overlay2[..] as _]).unwrap();
+        fdt.shrink_to_fit().unwrap();
+
+        // check overlay1 is applied
+        assert_eq!(
+            CStr::from_bytes_with_nul(fdt.get_property("/", &to_cstr("info")).unwrap())
+                .unwrap()
+                .to_str()
+                .unwrap(),
+            "test device overlay"
+        );
+        assert_eq!(
+            CStr::from_bytes_with_nul(fdt.get_property("/", &to_cstr("info_overlay")).unwrap())
+                .unwrap()
+                .to_str()
+                .unwrap(),
+            "test device overlay"
+        );
+        // check overlay2 is applied
+        assert_eq!(
+            CStr::from_bytes_with_nul(
+                fdt.get_property("/dev-1", &to_cstr("new-property")).unwrap()
+            )
+            .unwrap()
+            .to_str()
+            .unwrap(),
+            "overlay2-new-porperty"
+        );
+        assert_eq!(
+            CStr::from_bytes_with_nul(
+                fdt.get_property("/dev-2/dev-2.2/dev-2.2.1", &to_cstr("property-1")).unwrap()
+            )
+            .unwrap()
+            .to_str()
+            .unwrap(),
+            "overlay2-dev-2.2.1-property-1"
+        );
+    }
+
+    #[test]
+    fn test_fdt_multioverlay_apply_not_enough_space() {
+        let init = include_bytes!("../test/base.dtb").to_vec();
+        let overlay1 = include_bytes!("../test/overlay1.dtbo").to_vec();
+
+        let mut fdt_buf = vec![0u8; init.len()];
+        let mut fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
+
+        assert!(fdt.multioverlay_apply(&[&overlay1[..]]).is_err());
     }
 }

@@ -1,0 +1,23 @@
+/dts-v1/;
+/plugin/;
+
+// re-generate and push test artifacts using ./gen_test_dtb.sh after change in this file
+/ {
+    fragment@0 {
+        target-path = "/dev-1";
+        __overlay__ {
+            new-property = "overlay2-new-porperty";
+        };
+    };
+
+    fragment@1 {
+        target-path = "/dev-2";
+        __overlay__ {
+            dev-2.2 {
+                dev-2.2.1 {
+                    property-1 = "overlay2-dev-2.2.1-property-1";
+                };
+            };
+        };
+    };
+};
