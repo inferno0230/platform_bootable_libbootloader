@@ -106,7 +106,11 @@ rust_library(
 
 rust_test(
     name = "libfdt_test",
-    compile_data = ["@gbl//libfdt/test:test.dtb"],
+    compile_data = [
+        "@gbl//libfdt/test:base.dtb",
+        "@gbl//libfdt/test:overlay1.dtbo",
+        "@gbl//libfdt/test:overlay2.dtbo",
+    ],
     crate = ":libfdt",
     rustc_flags = ANDROID_RUST_LINTS,
 )
