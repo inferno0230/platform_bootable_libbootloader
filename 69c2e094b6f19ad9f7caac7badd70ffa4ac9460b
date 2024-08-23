@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2321cd61_765fc9d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-23T17:40:14Z",
+      "side": 1,
+      "message": "I think most of the parsing/loading logic will need to be broken up and move to libgbl. I haven\u0027t really looked into how it should be done so not totally sure. Maybe it will just be trivial.\n\nThe thing I\u0027m mostly nervous with is that we seems to have various other bringup efforts that are relying more and more heavily on this PoC, which might not be a good thing. If possible, I think it might be good to avoid the possibility of breaking them and getting additional maintenance burden over code that we are going to migrate away, unless this is urgently needed by them. Ideally, we should probably focus on libgbl as much as possible and get it ready before this PoC goes too far in usage.\n\nBut this is only my opinion and libgbl might be a little far behind for integration. If this change can better prepare us for migration and we already have idea how to re-use much of the logic here, we can surely proceed as well. I\u0027ll defer this upto you.",
+      "parentUuid": "ac16bd53_c69afe51",
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1e2372_53299890",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 13
