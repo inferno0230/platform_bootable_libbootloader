@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9714e73d_b47dba88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-23T07:00:07Z",
+      "side": 1,
+      "message": "Is this lint formatting error correct? I thought rust sorts uses alphabetically. And rustfmt should handle formatting.",
+      "revId": "ac21dd38fc097eec0818cb21ac96b374f7e5ca69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
