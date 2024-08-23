@@ -47,6 +47,53 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23369de3_a4ed25e1",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-23T19:20:04Z",
+      "side": 1,
+      "message": "For Gigaboot IIRC we were trying to allocate \u003e1GiB with `AllocatePool()` and on some device it was taking way too long, like 10s of seconds. I think a reasonable initial guess might be any allocation larger than maybe 2-4 pages (8-16KiB) should use `AllocatePages()` instead?",
+      "parentUuid": "d8ec51eb_73946047",
+      "range": {
+        "startLine": 122,
+        "startChar": 10,
+        "endLine": 123,
+        "endChar": 48
+      },
+      "revId": "d9e7bb1b568fee9b16d1776fb42970d8bae4111f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc27f8d_3bcd218f",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-23T19:20:04Z",
+      "side": 1,
+      "message": "UEFI spec guarantees `AllocatePool()` will be 8-byte aligned which will be sufficient for the majority of usage, could we special-case alignment \u003c\u003d 8 to omit the metadata so that our common small allocations don\u0027t all incur this potentially significant overhead?",
+      "range": {
+        "startLine": 124,
+        "startChar": 32,
+        "endLine": 124,
+        "endChar": 52
+      },
+      "revId": "d9e7bb1b568fee9b16d1776fb42970d8bae4111f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe9c2a1f_4b0a8306",
