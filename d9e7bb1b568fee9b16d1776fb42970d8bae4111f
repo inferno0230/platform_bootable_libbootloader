@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8774e24c_becf0799",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-23T18:29:44Z",
+      "side": 1,
+      "message": "Stylistic choice, feel free to ignore.\n\nIt\u0027s possible to do multiple arithmetic steps on a SafeNum before turning it back into a primitive.\n\n```\nlet extra_size \u003d SafeNum::from(align) + size_of::\u003cusize\u003e();\nlet size \u003d extra_size + layout.size();\n\nlet unaligned_ptr \u003d self.allocate(size.try_into()?);\n```\n\nFeel free to ignore if you think it\u0027s clearer to immediately convert to usize.",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 86
+      },
+      "revId": "d9e7bb1b568fee9b16d1776fb42970d8bae4111f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ec51eb_73946047",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-23T18:29:44Z",
+      "side": 1,
+      "message": "Do we know what the threshold size for \"slow\" allocation is?",
+      "range": {
+        "startLine": 122,
+        "startChar": 10,
+        "endLine": 123,
+        "endChar": 48
+      },
+      "revId": "d9e7bb1b568fee9b16d1776fb42970d8bae4111f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9c2a1f_4b0a8306",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-23T18:29:44Z",
+      "side": 1,
+      "message": "Nit: can you add parentheses to make the order of operations more explicit?",
+      "range": {
+        "startLine": 125,
+        "startChar": 25,
+        "endLine": 125,
+        "endChar": 63
+      },
+      "revId": "d9e7bb1b568fee9b16d1776fb42970d8bae4111f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
