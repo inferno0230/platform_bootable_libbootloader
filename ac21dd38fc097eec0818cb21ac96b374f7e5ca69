@@ -16,6 +16,24 @@
       "message": "Is this lint formatting error correct? I thought rust sorts uses alphabetically. And rustfmt should handle formatting.",
       "revId": "ac21dd38fc097eec0818cb21ac96b374f7e5ca69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb2a98f_9846832e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-23T19:09:06Z",
+      "side": 1,
+      "message": "Yeah the `use` sorting algorithm seems to be broken, it was doing this for some other CLs as well. Haven\u0027t had a chance to look into it yet, but we can maybe just ignore it for now (if it will let us submit still)",
+      "parentUuid": "9714e73d_b47dba88",
+      "revId": "ac21dd38fc097eec0818cb21ac96b374f7e5ca69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e8fdfa_dafcb377",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-23T19:09:06Z",
+      "side": 1,
+      "message": "I don\u0027t think this is a safety requirement, just a normal function documentation, since `Layout::from_size_align()` will error out if it\u0027s not power-of-2 without triggering any undefined behavior.",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 37
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559a149c_32d8e3b1",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-23T19:09:06Z",
+      "side": 1,
+      "message": "nit: `size_of_val()` is a little safer since it will automatically update if the types change, but I can\u0027t imagine this ever not using `usize` so it\u0027s probably fine either way.",
+      "range": {
+        "startLine": 62,
+        "startChar": 37,
+        "endLine": 62,
+        "endChar": 44
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27378e1b_7b5beb87",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-23T19:09:06Z",
+      "side": 1,
+      "message": "This was obviously pre-existing, but this unsafe block is too large. If you can break it up without too much pain into a few smaller blocks just targeting the actual unsafe calls, that would be cleaner, but if it\u0027s a giant pain we can leave it as-is.",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b8bd11_f82775af",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-23T19:09:06Z",
+      "side": 1,
+      "message": "I think we might be double-padding the allocations here - we\u0027re requesting an additional `pad` bytes which includes space for alignment, but `alloc()` here also takes alignment into request right? Could the alignment we pass into `alloc` just be 1 since we\u0027re doing it all manually here and don\u0027t need it to do any additional alignment internally?",
+      "range": {
+        "startLine": 73,
+        "startChar": 35,
+        "endLine": 73,
+        "endChar": 40
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1981920e_3ca03fde",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-23T19:09:06Z",
+      "side": 1,
+      "message": "This math is a little hard to follow, maybe some additional comments or a small diagram might help?\n\nAlternatively, refactoring the calculations to collect all the math together may simplify - does something like this work?\n\n```\n// Calculate the aligned address to return the caller.\nlet ret_address \u003d (SafeNum::from(ptr as usize) + prefix_size).round_up(alignment);\n\n// Calculate the offsets from the allocation start.\nlet ret_offset \u003d ret_address - (ptr as usize);\nlet align_offset \u003d ret_offset - size_of::\u003cusize\u003e();\nlet size_offset \u003d align_offset - size_of::\u003cusize\u003e();\n\n// Write metadata and return the caller\u0027s pointer.\nptr.add(size_offset).copy_from(...size...);\nptr.add(align_offset).copy_from(...align...);\nSome(ptr.add(ret_offset));\n```",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 50
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b509357f_bd9be927",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-23T19:09:06Z",
+      "side": 1,
+      "message": "Since this is all in RAM on the same machine I don\u0027t think we need to force a certain endianness, would this work?\n\n```\nptr.copy_from(\u0026size, size_of_val(\u0026size));\n```",
+      "range": {
+        "startLine": 86,
+        "startChar": 26,
+        "endLine": 86,
+        "endChar": 53
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "885042a3_be84f63f",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-23T19:09:06Z",
+      "side": 1,
+      "message": "Same re: endianness, could we just copy directly into a `\u0026usize` and not worry about an intermediate byte buffer?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 53
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
