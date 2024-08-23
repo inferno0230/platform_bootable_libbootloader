@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c169940_6589c8d9",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-08-23T08:11:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60585144_b634944a",
+      "range": {
+        "startLine": 233,
+        "startChar": 12,
+        "endLine": 233,
+        "endChar": 97
+      },
+      "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "560e895b_89e5d123",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-20T16:53:33Z",
       "side": 1,
       "message": "nit: I don\u0027t think we need to convert to an intermediate here since we\u0027re just converting it again below - can we omit this line and convert directly?\n\n```\nlet boot_ramdisk_offset \u003d SafeNum::from(...);\ngpt_devices.read_gpt_partition_sync(\n    ...\n    boot_ramdisk_offset.try_into().map_err(Error::from)?,\n    ...\n)?;\n```",
+      "range": {
+        "startLine": 234,
+        "startChar": 7,
+        "endLine": 234,
+        "endChar": 94
+      },
+      "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729fe52e_9c7936ef",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-08-23T08:11:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "560e895b_89e5d123",
       "range": {
         "startLine": 234,
         "startChar": 7,
@@ -112,6 +160,30 @@
         "startChar": 9,
         "endLine": 246,
         "endChar": 34
+      },
+      "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa74735_c6fc80da",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-08-23T08:11:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aed2de11_40aa7920",
+      "range": {
+        "startLine": 246,
+        "startChar": 68,
+        "endLine": 246,
+        "endChar": 85
       },
       "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
