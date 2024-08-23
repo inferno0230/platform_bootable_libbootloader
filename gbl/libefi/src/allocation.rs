@@ -16,8 +16,10 @@ use crate::EfiEntry;
 use efi_types::EFI_MEMORY_TYPE_LOADER_DATA;
 
 use core::alloc::{GlobalAlloc, Layout};
+use core::mem::size_of;
 use core::ptr::null_mut;
 use liberror::{Error, Result};
+use safemath::SafeNum;
 
 /// Implement a global allocator using `EFI_BOOT_SERVICES.AllocatePool()/FreePool()`
 pub enum EfiAllocator {
@@ -112,18 +114,34 @@ impl EfiAllocator {
 
 unsafe impl GlobalAlloc for EfiAllocator {
     unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
-        let size = layout.size();
-        let align = layout.align();
-        // TODO(300168989): `EFI_BOOT_SERVICES.AllocatePool()` is only 8-byte aligned. Add support
-        // for arbitrary alignment.
-        // `AllocatePool()` can be slow for allocating large buffers. In this case,
-        // `AllocatePages()` is recommended.
-        assert_eq!(8usize.checked_rem(align).unwrap(), 0);
-        self.allocate(size)
+        (|| -> Result<*mut u8> {
+            let align = layout.align();
+            let extra_size: usize = (SafeNum::from(align) + size_of::<usize>()).try_into()?;
+            let size: usize = (SafeNum::from(layout.size()) + extra_size).try_into()?;
+            // TODO(300168989):
+            // `AllocatePool()` can be slow for allocating large buffers. In this case,
+            // `AllocatePages()` is recommended.
+            let unaligned_ptr = self.allocate(size);
+            let offset = align - unaligned_ptr as usize % align;
+            unsafe {
+                let ptr = unaligned_ptr.add(offset);
+                let tail = ptr.add(layout.size());
+                tail.copy_from(offset.to_le_bytes().as_ptr(), size_of::<usize>());
+                Ok(ptr)
+            }
+        })()
+        .unwrap_or(null_mut()) as _
     }
 
-    unsafe fn dealloc(&self, ptr: *mut u8, _layout: Layout) {
-        self.deallocate(ptr);
+    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
+        let mut offset_bytes = [0u8; size_of::<usize>()];
+        let real_start_ptr = unsafe {
+            let tail = ptr.add(layout.size());
+            tail.copy_to(offset_bytes.as_mut_ptr(), size_of::<usize>());
+            let offset = usize::from_le_bytes(offset_bytes);
+            ptr.sub(offset)
+        };
+        self.deallocate(real_start_ptr);
     }
 }
 
