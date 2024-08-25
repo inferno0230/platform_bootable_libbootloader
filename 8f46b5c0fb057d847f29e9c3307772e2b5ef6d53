@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b258801b_c3936941",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-08-25T11:57:41Z",
+      "side": 1,
+      "message": "OOO next week. Moving David and Dov to reviewers.",
+      "revId": "8f46b5c0fb057d847f29e9c3307772e2b5ef6d53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
