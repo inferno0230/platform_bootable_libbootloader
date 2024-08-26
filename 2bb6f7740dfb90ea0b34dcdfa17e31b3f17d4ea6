@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f5650c_01c256ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-26T16:44:44Z",
+      "side": 1,
+      "message": "Patchset 3 looks to be the same as 2, did you intend to upload a new one?",
+      "revId": "2bb6f7740dfb90ea0b34dcdfa17e31b3f17d4ea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
