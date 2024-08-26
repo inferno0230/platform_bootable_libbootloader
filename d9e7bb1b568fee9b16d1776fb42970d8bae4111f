@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "26a9e134_025549b1",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-26T01:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8774e24c_becf0799",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 86
+      },
+      "revId": "d9e7bb1b568fee9b16d1776fb42970d8bae4111f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d8ec51eb_73946047",
         "filename": "gbl/libefi/src/allocation.rs",
         "patchSetId": 2
@@ -94,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "439f6043_0c2e9a95",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-26T01:11:51Z",
+      "side": 1,
+      "message": "I thought about it. But decided to keep it as simple as possible.\nBut now that you mention it, I\u0027ll add this \u003c\u003d 8 alignment special case.",
+      "parentUuid": "fcc27f8d_3bcd218f",
+      "range": {
+        "startLine": 124,
+        "startChar": 32,
+        "endLine": 124,
+        "endChar": 52
+      },
+      "revId": "d9e7bb1b568fee9b16d1776fb42970d8bae4111f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe9c2a1f_4b0a8306",
@@ -107,6 +155,30 @@
       "writtenOn": "2024-08-23T18:29:44Z",
       "side": 1,
       "message": "Nit: can you add parentheses to make the order of operations more explicit?",
+      "range": {
+        "startLine": 125,
+        "startChar": 25,
+        "endLine": 125,
+        "endChar": 63
+      },
+      "revId": "d9e7bb1b568fee9b16d1776fb42970d8bae4111f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3616cf2_ddfc69e6",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-26T01:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe9c2a1f_4b0a8306",
       "range": {
         "startLine": 125,
         "startChar": 25,
