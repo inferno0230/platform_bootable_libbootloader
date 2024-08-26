@@ -86,3 +86,12 @@ impl GblOps for Ops<'_> {
         avb_ops_none()
     }
 }
+
+#[cfg(test)]
+mod test {
+    #[test]
+    fn test() {
+        // TODO: add real tests. For now this no-op test ensures that we can run host-side tests
+        // without dragging in the UEFI-specific global hooks.
+    }
+}
