@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+use core::cmp::max;
 use core::ffi::CStr;
 use core::fmt::Write;
 use core::str::from_utf8;
@@ -149,24 +150,38 @@ pub fn load_android_simple<'a>(
     let (boot_header_buffer, load) = load.split_at_mut(PAGE_SIZE);
     gpt_devices.read_gpt_partition_sync("boot_a", 0, boot_header_buffer)?;
     let boot_header = BootImage::parse(boot_header_buffer).map_err(Error::from)?;
-    let (kernel_size, cmdline, kernel_hdr_size, boot_ramdisk_size) = match boot_header {
-        BootImage::V3(ref hdr) => {
-            (hdr.kernel_size as usize, &hdr.cmdline[..], PAGE_SIZE, hdr.ramdisk_size as usize)
-        }
-        BootImage::V4(ref hdr) => (
-            hdr._base.kernel_size as usize,
-            &hdr._base.cmdline[..],
-            PAGE_SIZE,
-            hdr._base.ramdisk_size as usize,
-        ),
-        _ => {
-            efi_println!(efi_entry, "V0/V1/V2 images are not supported");
-            return Err(Error::UnsupportedVersion.into());
-        }
-    };
+    let (kernel_size, cmdline, kernel_hdr_size, boot_ramdisk_size, boot_dtb_size) =
+        match boot_header {
+            BootImage::V2(ref hdr) => {
+                let kernel_size = hdr._base._base.kernel_size as usize;
+                let page_size = hdr._base._base.page_size as usize;
+                let ramdisk_size = hdr._base._base.ramdisk_size as usize;
+                let dtb_size = hdr.dtb_size as usize;
+                (kernel_size, &hdr._base._base.cmdline[..], page_size, ramdisk_size, dtb_size)
+            }
+            BootImage::V3(ref hdr) => (
+                hdr.kernel_size as usize,
+                &hdr.cmdline[..],
+                PAGE_SIZE,
+                hdr.ramdisk_size as usize,
+                0,
+            ),
+            BootImage::V4(ref hdr) => (
+                hdr._base.kernel_size as usize,
+                &hdr._base.cmdline[..],
+                PAGE_SIZE,
+                hdr._base.ramdisk_size as usize,
+                0,
+            ),
+            _ => {
+                efi_println!(efi_entry, "V0/V1 images are not supported");
+                return Err(Error::UnsupportedVersion.into());
+            }
+        };
     efi_println!(efi_entry, "boot image size: {}", kernel_size);
     efi_println!(efi_entry, "boot image cmdline: \"{}\"", from_utf8(cmdline).unwrap());
     efi_println!(efi_entry, "boot ramdisk size: {}", boot_ramdisk_size);
+    efi_println!(efi_entry, "boot dtb size: {}", boot_dtb_size);
 
     // Parse vendor boot header.
     let (vendor_boot_header_buffer, load) = load.split_at_mut(PAGE_SIZE);
@@ -341,7 +356,7 @@ pub fn load_android_simple<'a>(
 
     // For cuttlefish, FDT comes from EFI vendor configuration table installed by u-boot. In real
     // product, it may come from vendor boot image.
-    let mut fdt_bytes_buffer = vec![0u8; vendor_dtb_size];
+    let mut fdt_bytes_buffer = vec![0u8; max(vendor_dtb_size, boot_dtb_size)];
     let fdt_bytes_buffer = &mut fdt_bytes_buffer[..];
     let fdt_bytes = match get_efi_fdt(&efi_entry) {
         Some((_, fdt_bytes)) => fdt_bytes,
@@ -361,6 +376,26 @@ pub fn load_android_simple<'a>(
             gpt_devices.read_gpt_partition_sync(
                 "vendor_boot_a",
                 vendor_dtb_offset.try_into().unwrap(),
+                fdt_bytes,
+            )?;
+            fdt_bytes
+        }
+        None if boot_dtb_size > 0 => {
+            let second_size = match boot_header {
+                BootImage::V2(ref hdr) => hdr._base._base.second_size,
+                _ => {
+                    efi_println!(efi_entry, "dtb can be only in V2 boot images");
+                    return Err(Error::UnsupportedVersion.into());
+                }
+            };
+            let mut boot_dtb_offset = SafeNum::from(kernel_hdr_size);
+            for image_size in [kernel_size, boot_ramdisk_size, second_size as usize] {
+                boot_dtb_offset += SafeNum::from(image_size).round_up(kernel_hdr_size);
+            }
+            let fdt_bytes = &mut fdt_bytes_buffer[..boot_dtb_size.try_into().unwrap()];
+            gpt_devices.read_gpt_partition_sync(
+                "boot_a",
+                boot_dtb_offset.try_into().unwrap(),
                 fdt_bytes,
             )?;
             fdt_bytes
