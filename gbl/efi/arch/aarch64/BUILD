@@ -27,6 +27,7 @@ rust_library(
     deps = [
         "@gbl//libefi",
         "@gbl//liberror",
+        "@lz4_flex",
         "@zune_inflate",
     ],
 )

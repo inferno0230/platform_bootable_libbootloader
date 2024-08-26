@@ -21,6 +21,7 @@ extern crate alloc;
 use core::fmt::Write;
 use efi::{efi_print, efi_println, EfiEntry};
 use liberror::{Error, Result};
+use lz4_flex::decompress_into;
 use zune_inflate::DeflateDecoder;
 
 /// Decompresses the given kernel if necessary
@@ -49,6 +50,34 @@ pub fn decompress_kernel(
         let kernel_start = buffer.len() - decompressed_data.len();
         // Move decompressed data to slice.
         buffer[kernel_start..].clone_from_slice(&decompressed_data);
+        Ok(kernel_start)
+    } else if buffer[kernel_start..kernel_start + 4] == [0x02, 0x21, 0x4c, 0x18] {
+        efi_println!(efi_entry, "kernel is lz4 compressed");
+        let (_, kernel_tail_buffer) = buffer.split_at(kernel_start);
+        let (_magic_number, blocks) = kernel_tail_buffer.split_at(4);
+        let mut idx: usize = 0;
+        let mut decompressed_kernel = alloc::vec::Vec::new();
+        loop {
+            if idx + 4 > blocks.len() {
+                break;
+            }
+            let block_size: usize = blocks[idx] as usize
+                + blocks[idx + 1] as usize * 256
+                + blocks[idx + 2] as usize * 256 * 256
+                + blocks[idx + 3] as usize * 256 * 256 * 256;
+            let block = &blocks[idx + 4..idx + block_size + 4];
+            let mut decompressed_data = alloc::vec![0u8; 8 * 1024 * 1024];
+            let decompressed_data_size =
+                decompress_into(&block, &mut decompressed_data[..]).unwrap();
+            let decompressed_data = &decompressed_data[..decompressed_data_size];
+            decompressed_kernel.append(&mut decompressed_data.to_vec());
+            idx = idx + 4;
+            idx = idx + block_size;
+        }
+        efi_println!(efi_entry, "kernel decompressed size {}", decompressed_kernel.len());
+        let kernel_start = buffer.len() - decompressed_kernel.len();
+        // Move decompressed data to slice
+        buffer[kernel_start..].clone_from_slice(&decompressed_kernel);
         Ok(kernel_start)
     } else {
         Ok(kernel_start)
