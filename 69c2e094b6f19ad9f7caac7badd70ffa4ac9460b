@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d6a9e0e_ef1706a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-26T17:52:41Z",
+      "side": 1,
+      "message": "Hmm yeah I can see advantages to both approaches.\n\n@dimorinny@google.com how often do you rebase your PoC code? Do we need to keep things relatively stable for your purposes, or are you pretty much just working on your own branch and don\u0027t need to rebase against ToT?\n\n@sergiip@google.com if we do want to keep this stable, is there useful work you could do to add this functionality to libgbl for now (the Ops callbacks at least?), or is adding it to the EFI app really the only reasonable next step?",
+      "parentUuid": "d4eee85c_183449f5",
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1e2372_53299890",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 13
