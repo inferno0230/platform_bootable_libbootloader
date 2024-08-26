@@ -82,3 +82,62 @@ pub async fn with_timeout<F: Future<Output = R>, R>(
         _ => Ok(res),
     }
 }
+
+/// A quick and dirty null-terminated array.
+#[derive(Copy, Clone, Debug)]
+// We could do something with MaybeUninit, but that seems like overkill
+pub struct TerminatedArray<T: Sized + Default + Copy, const N: usize> {
+    end: usize,
+    backing: [T; N],
+}
+
+impl<T: Sized + Default + Copy, const N: usize> TerminatedArray<T, N> {
+    /// Returns a new, 'empty' array with default elements.
+    pub fn new() -> Self {
+        Self { end: 0, backing: [Default::default(); N] }
+    }
+
+    /// Returns the underlying storage as a mutable slice.
+    pub fn as_storage(&mut self) -> &mut [T] {
+        &mut self.backing
+    }
+
+    /// Adjusts the terminal position of the array.
+    pub fn resize(&mut self, len: usize) {
+        self.end = core::cmp::min(len, N)
+    }
+}
+
+use core::ops::{Deref, DerefMut};
+
+impl<T: Sized + Default + Copy, const N: usize> Deref for TerminatedArray<T, N> {
+    type Target = [T];
+
+    fn deref(&self) -> &[T] {
+        &self.backing[..self.end]
+    }
+}
+
+impl<T: Sized + Default + Copy, const N: usize> DerefMut for TerminatedArray<T, N> {
+    fn deref_mut(&mut self) -> &mut [T] {
+        &mut self.backing[..self.end]
+    }
+}
+
+impl<T: Sized + Default + Copy, const N: usize> From<&[T]> for TerminatedArray<T, N> {
+    fn from(val: &[T]) -> Self {
+        let mut s: Self = Self::new();
+        let num_elts = core::cmp::min(val.len(), N);
+        s.backing.as_mut_slice()[..num_elts].copy_from_slice(&val[..num_elts]);
+        s.end = num_elts;
+        s
+    }
+}
+
+impl<T: Sized + Default + Copy, const N: usize, const M: usize> From<[T; M]>
+    for TerminatedArray<T, N>
+{
+    fn from(val: [T; M]) -> Self {
+        val.as_slice().into()
+    }
+}
