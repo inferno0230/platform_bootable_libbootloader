@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4a7e86_76db2999",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-26T06:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e8fdfa_dafcb377",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 37
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "559a149c_32d8e3b1",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-23T19:09:06Z",
       "side": 1,
       "message": "nit: `size_of_val()` is a little safer since it will automatically update if the types change, but I can\u0027t imagine this ever not using `usize` so it\u0027s probably fine either way.",
+      "range": {
+        "startLine": 62,
+        "startChar": 37,
+        "endLine": 62,
+        "endChar": 44
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c88d97_5ef17ffa",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-26T06:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "559a149c_32d8e3b1",
       "range": {
         "startLine": 62,
         "startChar": 37,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "130a8e08_84915a59",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-26T06:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27378e1b_7b5beb87",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47b8bd11_f82775af",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-08-23T19:09:06Z",
       "side": 1,
       "message": "I think we might be double-padding the allocations here - we\u0027re requesting an additional `pad` bytes which includes space for alignment, but `alloc()` here also takes alignment into request right? Could the alignment we pass into `alloc` just be 1 since we\u0027re doing it all manually here and don\u0027t need it to do any additional alignment internally?",
+      "range": {
+        "startLine": 73,
+        "startChar": 35,
+        "endLine": 73,
+        "endChar": 40
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5318687a_0c6ee51f",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-26T06:25:23Z",
+      "side": 1,
+      "message": "That\u0027s a good point. We don\u0027t care about alignment in this alloc call.",
+      "parentUuid": "47b8bd11_f82775af",
       "range": {
         "startLine": 73,
         "startChar": 35,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38bb4f6b_be3e7ee0",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-26T06:25:23Z",
+      "side": 1,
+      "message": "Looks much cleaner, thanks!",
+      "parentUuid": "1981920e_3ca03fde",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 50
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b509357f_bd9be927",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f7db5e_5e72bccb",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-26T06:25:23Z",
+      "side": 1,
+      "message": "Rust doesn\u0027t like *u8 \u003c\u003d\u003e *usize casting. But I found a way to remove buffer, buy creating slice from ptr, and using it for `to/from_ne_bytes()`.",
+      "parentUuid": "b509357f_bd9be927",
+      "range": {
+        "startLine": 86,
+        "startChar": 26,
+        "endLine": 86,
+        "endChar": 53
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "885042a3_be84f63f",
@@ -169,6 +313,30 @@
       "writtenOn": "2024-08-23T19:09:06Z",
       "side": 1,
       "message": "Same re: endianness, could we just copy directly into a `\u0026usize` and not worry about an intermediate byte buffer?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 53
+      },
+      "revId": "1d2fe982579a1293ea6bec9a256497e94a6ddec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaed4291_16c6526d",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-26T06:25:23Z",
+      "side": 1,
+      "message": "Removed buffer, switched to using `to/from_ne_bytes`.",
+      "parentUuid": "885042a3_be84f63f",
       "range": {
         "startLine": 119,
         "startChar": 0,
