@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4eee85c_183449f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-26T06:04:02Z",
+      "side": 1,
+      "message": "If bringup relies on PoC implementation, maybe it is worth to create something like `gbl_boot.rs` and use feature to switch between 2 implementations.\nOr maybe create a branch for the demo/bringup?",
+      "parentUuid": "2321cd61_765fc9d5",
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1e2372_53299890",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 13
