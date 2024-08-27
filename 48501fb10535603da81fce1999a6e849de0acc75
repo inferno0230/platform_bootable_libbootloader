@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbf990e1_b7d6ddbe",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-08-27T08:34:25Z",
+      "side": 1,
+      "message": "LGTM, but you don\u0027t need to mark that comment with \"SAFETY:\".",
+      "parentUuid": "b2ac66fa_cae6359e",
+      "revId": "48501fb10535603da81fce1999a6e849de0acc75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f5583d2_d6eaa494",
         "filename": "gbl/efi/src/avb.rs",
         "patchSetId": 16
