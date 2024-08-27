@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09ca597_2bd5b4de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-27T01:17:43Z",
+      "side": 1,
+      "message": "Also changed to using `from/to_ne_bytes` as in `gbl_malloc/free`. And similar logic to avoid additional buffers, by using slices from raw pointer.",
+      "revId": "89cf8681c36b9ad32ffe29fec7e25c91ed27258c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6c29f9_f9cf242d",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-27T01:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eee3f1fc_e1bc404e",
+      "range": {
+        "startLine": 115,
+        "startChar": 13,
+        "endLine": 115,
+        "endChar": 23
+      },
+      "revId": "4940040ed6a08a10302e6a20f07ecf31c05999c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ec1c80f_3b1f2f91",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-26T17:05:03Z",
       "side": 1,
       "message": "Needs `// SAFETY:` documentation",
+      "range": {
+        "startLine": 140,
+        "startChar": 12,
+        "endLine": 140,
+        "endChar": 18
+      },
+      "revId": "4940040ed6a08a10302e6a20f07ecf31c05999c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b2d0a2_b2e91100",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-27T01:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ec1c80f_3b1f2f91",
       "range": {
         "startLine": 140,
         "startChar": 12,
