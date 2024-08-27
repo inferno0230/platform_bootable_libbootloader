@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f3bbc9_4ae7c17b",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-27T22:53:16Z",
+      "side": 1,
+      "message": "optional nit: since we\u0027re using this type more than once it may be worth `use`\u0027ing at the top of the file",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "aa13acd22e28f610a027e9c7540702e3859fbc8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53dc4e1_a5302489",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-27T22:53:16Z",
+      "side": 1,
+      "message": "This seems to have already been the case before this CL, but we need a `// SAFETY:` comment here. (The `ANDROID_RUST_LINTS` in the BUILD file should complain about this, I\u0027ll have to check why it\u0027s not working here)",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "aa13acd22e28f610a027e9c7540702e3859fbc8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b51695_ae0df15f",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-27T22:53:16Z",
+      "side": 1,
+      "message": "Our Rust compiler should support c-string literals now, does `c\"property-1\"` work here?",
+      "range": {
+        "startLine": 355,
+        "startChar": 61,
+        "endLine": 355,
+        "endChar": 83
+      },
+      "revId": "aa13acd22e28f610a027e9c7540702e3859fbc8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
