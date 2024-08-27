@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28815b85_bdaf60ed",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-27T18:37:25Z",
+      "side": 1,
+      "message": "According to rustfmt, imports should be alphabetically ordered. When I copy this change to my editor, imports are getting re-oredered back when I run the formatter.",
+      "revId": "214f7c8391fe0ca1360e2b6b05f3cfd0dbefe33b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

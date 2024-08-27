@@ -187,6 +187,30 @@
       },
       "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9baf9b58_170f697e",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-27T18:37:25Z",
+      "side": 1,
+      "message": "Actually, this is something I wanted to ask about. How the partial avb verification works at the firs place? I was expecting that since the whole partition is getting signed during the Android build, we should verify the whole partition as well otherwise I cannot understand how does it work.\n\nCurrently we expose some part (for example without header) of the partition as a `preloaded` to the `libavb`, and this isn\u0027t something partners implementations usually do. Shouldn\u0027t we just load the whole partition data first, then verify it and work with slices instead?",
+      "parentUuid": "1101e86a_7e859791",
+      "range": {
+        "startLine": 246,
+        "startChar": 9,
+        "endLine": 246,
+        "endChar": 34
+      },
+      "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
