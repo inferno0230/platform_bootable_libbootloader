@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db4602c_b3b1b34b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-27T22:56:46Z",
+      "side": 1,
+      "message": "This is much, much better than the status quo, i.e. not testing. Thanks!",
+      "revId": "f342571f446f7f14765f2b26dd03dd10976229d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803e5ed2_7d5f3ed5",
+        "filename": "gbl/efi/src/mock_efi.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-27T22:56:46Z",
+      "side": 1,
+      "message": "This module is going to get very large as we mock out additional protocols. Would it be better to split it out into its own file now, or do you think we should wait?",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 17
+      },
+      "revId": "f342571f446f7f14765f2b26dd03dd10976229d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
