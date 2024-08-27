@@ -133,6 +133,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24b54027_dec58ab3",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-27T08:30:28Z",
+      "side": 1,
+      "message": "It will work in efi app, but when we move this logic to GBL since container will require allocation. Unless we have some fixed array and limit container size.",
+      "parentUuid": "fa1e2372_53299890",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 63
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "448fa42f_323f5d89",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 13
@@ -274,6 +298,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9d63163_03023a5b",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-27T08:30:28Z",
+      "side": 1,
+      "message": "Yes, it is guaranteed to be of correct length. I couldn\u0027t find other way to pass it to the function. But looks like just `try_inot().unwrap()` works.\nI think it should be ok to panic here if size is less.",
+      "parentUuid": "48f14aa5_b0e4e35a",
+      "range": {
+        "startLine": 131,
+        "startChar": 11,
+        "endLine": 132,
+        "endChar": 62
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1a85d3a_b2448c97",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 13
@@ -297,6 +345,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "225ef1ee_28d97b9f",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-27T08:30:28Z",
+      "side": 1,
+      "message": "The expectation is that it should always be true. If we use `aligned_subslice` it makes it more tricky to use ImageBuffer. We\u0027ll need to add some ignored prefix.\n\nThis assert is more for catching errors.",
+      "parentUuid": "c1a85d3a_b2448c97",
+      "range": {
+        "startLine": 252,
+        "startChar": 3,
+        "endLine": 252,
+        "endChar": 70
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63423d31_f0e0ea53",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 13
@@ -308,6 +380,30 @@
       "writtenOn": "2024-08-22T00:06:14Z",
       "side": 1,
       "message": "Does the original `c\"\"` not work?",
+      "range": {
+        "startLine": 262,
+        "startChar": 7,
+        "endLine": 262,
+        "endChar": 68
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a62e0143_aef5876d",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-27T08:30:28Z",
+      "side": 1,
+      "message": "Yes it works. I just kept previous implementation. Changing to `c\"\"`",
+      "parentUuid": "63423d31_f0e0ea53",
       "range": {
         "startLine": 262,
         "startChar": 7,
@@ -354,6 +450,30 @@
       "writtenOn": "2024-08-22T00:06:14Z",
       "side": 1,
       "message": "It\u0027s probably safer to make ramdisk buffer aligned to `KERNEL_ALIGNMENT` as well.",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 128,
+        "endChar": 59
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac03a1a3_11ee2c7f",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-27T08:30:28Z",
+      "side": 1,
+      "message": "I couldn\u0027t find any alignment requirements for ramdisk. 2MB is rather big alignment requirement to have just in case.\n\nBut regardless this allocation is used only if vendor doesn\u0027t provide buffer for ramdisk specific for the platform.",
+      "parentUuid": "d7d25b60_62bc2e46",
       "range": {
         "startLine": 128,
         "startChar": 12,
@@ -433,6 +553,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8674ff5_6c668d9d",
+        "filename": "gbl/efi/src/avb.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-27T08:30:28Z",
+      "side": 1,
+      "message": "I think this function doesn\u0027t care about how many slots are supported. Current logic seems to be good generic check that doesn\u0027t know slot details.",
+      "parentUuid": "02c5e472_fb015eeb",
+      "range": {
+        "startLine": 400,
+        "startChar": 4,
+        "endLine": 400,
+        "endChar": 48
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f20909e3_984b4dc0",
@@ -469,6 +613,30 @@
       "writtenOn": "2024-08-21T17:31:42Z",
       "side": 1,
       "message": "Should this be `\u0027static`? IIUC the compiler will just assign some artibrary lifetime here anyway since we\u0027re converting from a pointer, and this function only works if the implementation provides us with a pointer that lasts for the entire lifetime of our application so from our perspective it is `\u0027static`.",
+      "range": {
+        "startLine": 170,
+        "startChar": 85,
+        "endLine": 170,
+        "endChar": 89
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abea9214_42567970",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-27T08:30:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a48a9ac_59f0c0d3",
       "range": {
         "startLine": 170,
         "startChar": 85,
