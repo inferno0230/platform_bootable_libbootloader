@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "988f5c96_4f1fa95c",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-27T20:53:18Z",
+      "side": 1,
+      "message": "The most common usage will be as you say to pre-allocate fixed-location buffers for the major pieces like the kernel, fdt, etc.\n\nHowever, since libavb gives the flexibility to pre-allocate any partition buffer and we already have support for it, it seemed worth exposing the same capabilities for any allocation. Ideally, I\u0027d like it to be possible for implementations to use zero dynamic allocation if they want to pre-define everything, though we probably won\u0027t be able to take it that far in practice.\n\nBut I expect that, at least initially, nobody will actually try to pre-allocate these smaller buffers and they will just be dynamically allocated.\n\nI suppose though in this particular case where we have a fixed-size 4096-byte header, it would also be reasonable just to set aside a static `[u8; PAGE_SIZE]` buffer in this function and re-use it for the various headers.",
+      "parentUuid": "8df86517_e4d4c7a9",
+      "revId": "ea3dae9c4367fd3db4957bc2e9c89e8ef779cb2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b24aac3_16069517",
         "filename": "gbl/efi/src/avb.rs",
         "patchSetId": 23

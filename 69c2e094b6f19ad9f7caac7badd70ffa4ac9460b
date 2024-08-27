@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b48098d6_04920ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-27T20:53:18Z",
+      "side": 1,
+      "message": "Ack thanks that\u0027s helpful, I\u0027ll sync up with Sergii and discuss, and if we do end up landing this we will try to ensure this is the last large-scale change before the final libgbl refactor",
+      "parentUuid": "bb0d155a_9d281bf9",
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1e2372_53299890",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 13
@@ -163,6 +181,30 @@
       "side": 1,
       "message": "It will work in efi app, but when we move this logic to GBL since container will require allocation. Unless we have some fixed array and limit container size.",
       "parentUuid": "fa1e2372_53299890",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 63
+      },
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76290bc1_ce5908d9",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-27T20:53:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "24b54027_dec58ab3",
       "range": {
         "startLine": 102,
         "startChar": 12,
