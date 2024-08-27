@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8df86517_e4d4c7a9",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-27T18:02:18Z",
+      "side": 1,
+      "message": "I was expecting that `ImageLoadingProtocol` gonna be used only to provide proper buffers to put final (kernel, device tree, ramdisk) to make sure these buffers are valid after exit of UEFI boot services.\n\nAccording to what I see here, we use it as a replacement for regular efi allocator but with the random tags like `fdt` or `boot_image_header` and expect the implementation side to manage the proper alignment per tag. I don\u0027t think that any FW would ever want to customize behaviour for buffers like `boot_image_header` or `vendor_boot_image_header`.\n\nWhy do we need this protocol for temporary buffers like this? Can\u0027t we use regular efi allocator to do so?",
+      "revId": "ea3dae9c4367fd3db4957bc2e9c89e8ef779cb2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b24aac3_16069517",
         "filename": "gbl/efi/src/avb.rs",
         "patchSetId": 23

@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb0d155a_9d281bf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-27T18:02:18Z",
+      "side": 1,
+      "message": "\u003e how often do you rebase your PoC code?\n\nI always do so (like weekly) for the local development but not releasing it to QCOM unless I have some significant improvements to share (was going to do it after libufdt work done), so for the majority of timeline they have a wrong patch, but they seems ok with that ATM.\n\nFor the main point, I\u0027m agree with Yecheng. It\u0027s ok to make some changes here, but I would prefer not to have global changes like this unless we do a final migration to new GBL libraries/protocols. It\u0027s painful to adopt our local board-specific changes to something like this knowing we will need to do it again soon for some other global change.",
+      "parentUuid": "79cdac55_8449eae5",
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1e2372_53299890",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 13
