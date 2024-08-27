@@ -34,6 +34,24 @@
       "parentUuid": "2801cda8_7b0a92e1",
       "revId": "6e9b480c8aeddf3de8a5eb0bd5b84a542a3b5e01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24fe1d0_0dce9c9a",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-27T19:30:33Z",
+      "side": 1,
+      "message": "Thank you David, very useful comment and link. Leave it as-is and added quick comment.",
+      "parentUuid": "9772fb10_1fff6d9c",
+      "revId": "6e9b480c8aeddf3de8a5eb0bd5b84a542a3b5e01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
