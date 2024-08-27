@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79cdac55_8449eae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-27T01:23:21Z",
+      "side": 1,
+      "message": "The idea was to make preliminary work in EFI app to avoid overlap with other refactoring and other efforts to use libgbl in the app.\n\nAnd then move the logic to Ops and GBL.\n\nSo I can try moving it to GBL. It\u0027s just it will not be as well tested/verified. This CL was very helpful to find a lot of issues since I was able to test run the app and see if it works.",
+      "parentUuid": "6d6a9e0e_ef1706a0",
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1e2372_53299890",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 13
