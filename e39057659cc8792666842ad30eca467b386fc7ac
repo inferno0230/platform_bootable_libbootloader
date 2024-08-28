@@ -46,6 +46,30 @@
       },
       "revId": "e39057659cc8792666842ad30eca467b386fc7ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5231f498_b039d184",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-28T23:41:03Z",
+      "side": 1,
+      "message": "I would be surprised if it were unsafe. It\u0027s just tricky to eyeball parse and (superficially) looks like it\u0027s duplicating the Some/None check.",
+      "parentUuid": "fb82102a_60504a84",
+      "range": {
+        "startLine": 406,
+        "startChar": 49,
+        "endLine": 406,
+        "endChar": 95
+      },
+      "revId": "e39057659cc8792666842ad30eca467b386fc7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
