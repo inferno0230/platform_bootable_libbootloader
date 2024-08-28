@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532f4288_0409883c",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-28T22:47:40Z",
+      "side": 1,
+      "message": "Seeing the actual usage helps clarify things a lot.\n\nDo you think this would be cleaner lifted into the `match cb`?",
+      "range": {
+        "startLine": 406,
+        "startChar": 49,
+        "endLine": 406,
+        "endChar": 95
+      },
+      "revId": "e39057659cc8792666842ad30eca467b386fc7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

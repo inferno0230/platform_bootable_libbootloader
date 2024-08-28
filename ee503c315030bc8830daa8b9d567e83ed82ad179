@@ -128,6 +128,30 @@
       },
       "revId": "ee503c315030bc8830daa8b9d567e83ed82ad179",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a236cd_03ba2b54",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-28T22:47:40Z",
+      "side": 1,
+      "message": "Let\u0027s keep the `PhantomData`. I _think_ I understand what\u0027s going on now.",
+      "parentUuid": "9c758330_99e7cd70",
+      "range": {
+        "startLine": 572,
+        "startChar": 2,
+        "endLine": 572,
+        "endChar": 45
+      },
+      "revId": "ee503c315030bc8830daa8b9d567e83ed82ad179",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
