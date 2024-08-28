@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841d91a1_3001d8d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-28T21:56:41Z",
+      "side": 1,
+      "message": "Whooo this is tricky. Looks good, but I want to make sure I really understand what\u0027s going on before approving.",
+      "revId": "ee503c315030bc8830daa8b9d567e83ed82ad179",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9bddc95_0233ac35",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-28T21:56:41Z",
+      "side": 1,
+      "message": "Should this entry be made non-optional to disambiguate `new` and `new_unowned`?",
+      "range": {
+        "startLine": 570,
+        "startChar": 19,
+        "endLine": 570,
+        "endChar": 40
+      },
+      "revId": "ee503c315030bc8830daa8b9d567e83ed82ad179",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711dc100_70ef820b",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-28T21:56:41Z",
+      "side": 1,
+      "message": "Can this parameter be removed if the callback is passed via the `EventNotify`? Or is it necessary to establish the lifetime constraints?",
+      "range": {
+        "startLine": 572,
+        "startChar": 2,
+        "endLine": 572,
+        "endChar": 45
+      },
+      "revId": "ee503c315030bc8830daa8b9d567e83ed82ad179",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
