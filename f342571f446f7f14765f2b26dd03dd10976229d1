@@ -39,6 +39,30 @@
       },
       "revId": "f342571f446f7f14765f2b26dd03dd10976229d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55e1191_eaf58b83",
+        "filename": "gbl/efi/src/mock_efi.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-28T00:11:15Z",
+      "side": 1,
+      "message": "Good point, I think let\u0027s go ahead and do it now, but since we now have multiple files it feels like this should be its own little helper library rather than part of the EFI application code (which arguably maybe it should have been in the first place). I\u0027ll split it off, thanks.",
+      "parentUuid": "803e5ed2_7d5f3ed5",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 17
+      },
+      "revId": "f342571f446f7f14765f2b26dd03dd10976229d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
