@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fefd049_370135d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-28T23:37:15Z",
+      "side": 1,
+      "message": "We discussed this with David and looks like it\u0027s rather risky to bring such a big change and continue dev as we planned in the app now.\nI\u0027ll abandon this CL and open separate bug to add at least some logic to libgbl and libefi.",
+      "parentUuid": "b48098d6_04920ea4",
+      "revId": "69c2e094b6f19ad9f7caac7badd70ffa4ac9460b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1e2372_53299890",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 13
