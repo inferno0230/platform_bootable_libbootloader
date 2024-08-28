@@ -259,6 +259,30 @@
       },
       "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef5dea3_f0be723b",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-28T14:29:49Z",
+      "side": 1,
+      "message": "Definitely don\u0027t want to block Paul on this conversation since it\u0027s not directly related. Just found David\u0027s comment which is in the context of the problem I\u0027m thinking about and would like to clarify for myself.\n\n\u003e In the code above - the boot image piece segmeent requested is fully loaded into memory by read_gpt_partition_sync and then the kernel and the ramdisk from this image is read out into their respective locations.\n\nI cannot see we ever load/verify the whole `boot` image into/from the memory. According to the code from above we:\n\n1. Load `boot` image header separately using:\n\n```\nlet (boot_header_buffer, load) \u003d load.split_at_mut(PAGE_SIZE);\ngpt_devices.read_gpt_partition_sync(\"boot_a\", 0, boot_header_buffer)?;\n```\n\n2. Then we load kernel and ramdisk to the separate buffer:\n\n```\nlet (load, boot_img_buffer) \u003d load.split_at_mut(boot_img_load_offset);\ngpt_devices.read_gpt_partition_sync(\n    \"boot_a\",\n    kernel_hdr_size.try_into().unwrap(),\n    \u0026mut boot_img_buffer[..kernel_size + boot_ramdisk_size],\n)?;\n```\n\n3. And as a result use it as a preloaded `boot` for AVB, so verifications is executed against `boot` partition without header:\n\n```\navb_verify_slot(\n    \u0026mut gpt_devices,\n    boot_img_buffer,         // \u003c----- here\n    vendor_boot_load_buffer,\n    init_boot_load_buffer,\n    \u0026mut bootconfig_builder,\n)?;\n```\n\n```\nfn avb_verify_slot\u003c\u0027a, \u0027b, \u0027c\u003e(\n    gpt_dev: \u0026\u0027b mut EfiMultiBlockDevices,\n    kernel: \u0026\u0027b [u8],                      // \u003c----- here\n    vendor_boot: \u0026\u0027b [u8],\n    init_boot: \u0026\u0027b [u8],\n    bootconfig_builder: \u0026\u0027b mut BootConfigBuilder\u003c\u0027c\u003e,\n) -\u003e Result\u003c()\u003e {\n    let preloaded \u003d [(\"boot\", kernel), (\"vendor_boot\", vendor_boot), (\"init_boot\", init_boot)];                // \u003c----- here\n    let mut avb_ops \u003d GblEfiAvbOps::new(gpt_dev, Some(\u0026preloaded));\n    let res \u003d slot_verify(\n        \u0026mut avb_ops,\n        ...\n    );\n    // ...\n}\n```\n\n\u003e However verification still has succeeded per the boot tests running so the avb hashes from the verify must get injected into the bootconfig.\n\nIf the verifiable content is incorrect, we have a wrong digest which isn\u0027t blocking our boot due to `orange` state of the device.",
+      "parentUuid": "70eceae2_fdd3805a",
+      "range": {
+        "startLine": 246,
+        "startChar": 9,
+        "endLine": 246,
+        "endChar": 34
+      },
+      "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
