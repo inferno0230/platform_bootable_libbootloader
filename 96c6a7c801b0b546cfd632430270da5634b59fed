@@ -34,6 +34,24 @@
       "parentUuid": "7d7fdd25_27e22f48",
       "revId": "96c6a7c801b0b546cfd632430270da5634b59fed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d66763d_f168cc90",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-08-28T21:24:34Z",
+      "side": 1,
+      "message": "Unsafe LGTM",
+      "parentUuid": "600f9751_d6279e1c",
+      "revId": "96c6a7c801b0b546cfd632430270da5634b59fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
