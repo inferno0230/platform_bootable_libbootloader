@@ -211,6 +211,30 @@
       },
       "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e4deb1_c50d8a4d",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-08-28T11:46:55Z",
+      "side": 1,
+      "message": "Is there some reference implementation of libavb? I\u0027m not familiar with it. But if there is some reference implementation then I can implement it again in GBL by rust.",
+      "parentUuid": "9baf9b58_170f697e",
+      "range": {
+        "startLine": 246,
+        "startChar": 9,
+        "endLine": 246,
+        "endChar": 34
+      },
+      "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
