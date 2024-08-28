@@ -16,6 +16,24 @@
       "message": "This is potentially invalid if `self.allocate()` returns `null_mut()`, e.g. due to OOM.\n\nI think you could just bail early as an `Err` here?\n\nIt would probably be even cleaner if you made `fn allocate` return a `Result` and used `?`, because while the low-alignment case is safe (because you flatten errors to null pointers on the way out anyways, and no slice is constructed), it\u0027d be more obvious if we just reported an `allocate` failure as a failure.",
       "revId": "96c6a7c801b0b546cfd632430270da5634b59fed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600f9751_d6279e1c",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-08-28T00:51:18Z",
+      "side": 1,
+      "message": "Good catch. I\u0027ve added check for null after allocation since any logic afterwards doesn\u0027t make sense with `NULL`.",
+      "parentUuid": "7d7fdd25_27e22f48",
+      "revId": "96c6a7c801b0b546cfd632430270da5634b59fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
