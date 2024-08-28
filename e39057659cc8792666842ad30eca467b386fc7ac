@@ -70,6 +70,30 @@
       },
       "revId": "e39057659cc8792666842ad30eca467b386fc7ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3bdd2c_7bfc323d",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-28T23:42:24Z",
+      "side": 1,
+      "message": "Agreed. If I have time later on I\u0027ll play around with it some more, it\u0027s an interesting little bit of code. Thanks!",
+      "parentUuid": "5231f498_b039d184",
+      "range": {
+        "startLine": 406,
+        "startChar": 49,
+        "endLine": 406,
+        "endChar": 95
+      },
+      "revId": "e39057659cc8792666842ad30eca467b386fc7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
