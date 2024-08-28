@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "444cb812_f747db73",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-28T22:31:57Z",
+      "side": 1,
+      "message": "optional nit: I don\u0027t think we need this `[..kernel_size]` slice, since we just created `kernel_tail_buffer` to be the right size, so this should be the same as just calling `kernel_tail_buffer.clone_from_slice(\u0026decompressed_data)`.",
+      "range": {
+        "startLine": 337,
+        "startChar": 31,
+        "endLine": 337,
+        "endChar": 44
+      },
+      "revId": "0338e6b1de3947a4490b0de340c15435b9815f68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
