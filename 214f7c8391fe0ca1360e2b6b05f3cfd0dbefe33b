@@ -34,6 +34,24 @@
       "parentUuid": "28815b85_bdaf60ed",
       "revId": "214f7c8391fe0ca1360e2b6b05f3cfd0dbefe33b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a4ae49d_93420ced",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-08-28T12:41:10Z",
+      "side": 1,
+      "message": "@dimorinny@google.com - let\u0027s leave this one for now.\n\nSeems like there\u0027s a difference between what the android-review formatter and rustfmt run. Myself or Paul will fix it on a subsequent change since its not the primary issue here.",
+      "parentUuid": "3ada0e05_eacccb28",
+      "revId": "214f7c8391fe0ca1360e2b6b05f3cfd0dbefe33b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

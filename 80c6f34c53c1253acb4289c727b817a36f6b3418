@@ -235,6 +235,30 @@
       },
       "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70eceae2_fdd3805a",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-08-28T12:41:10Z",
+      "side": 1,
+      "message": "\u003e How the partial avb verification works at the firs place?\n\nIn the code above - the boot image piece segmeent requested is fully loaded into memory by [read_gpt_partition_sync](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/efi/src/efi_blocks.rs;l\u003d168;drc\u003dcae218e3bd39903eca34e4e1dc9837a952e7e332) and then the kernel and the ramdisk from this image is read out into their respective locations.\n\nNow refer to [1]. AVB verification works on a partition basis and by default (as called here) verifies the boot image and reads it out into boot_img_buffer and the same for the vendor boot image and init_boot image. This verification executes on avb_verify_slot which triggers an error if the verification at the partition level fails. This function presumably means to overwrites the data in `boot_img_buffer` but likely does not since the boot is able to continue and the header from the beginning of the offset would make kernel entry fail.\n\nHowever verification still has succeeded per the boot tests running so the avb  hashes from the verify must get injected into the bootconfig.\n\n@dpursell@google.com - can you confirm my understanding?\n\nAssuming I\u0027m correct\n1. we are likely leaving some optimizations on the table wrt extraneous memory reads but we can deal with that later. \n2. let\u0027s resolve this comment and one of us (me or Paul) will deal with that follow up change later. I want to be able to land this so Paul can move on to other things.\n[1] https://cs.android.com/android/platform/superproject/main/+/main:external/avb/rust/src/verify.rs;drc\u003d7011a40954480701e666d092742e2a91e68d4611",
+      "parentUuid": "56e4deb1_c50d8a4d",
+      "range": {
+        "startLine": 246,
+        "startChar": 9,
+        "endLine": 246,
+        "endChar": 34
+      },
+      "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
