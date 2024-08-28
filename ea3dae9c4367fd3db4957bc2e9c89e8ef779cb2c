@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9921ac2_bf20f5f0",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-28T00:24:09Z",
+      "side": 1,
+      "message": "I see. I got a bit confused because it\u0027s part of `GblEfiAvbOps`.\n\nI\u0027m now thinking about a practical scenario, such as loading the `dtbo` partition in my case. First, I need to pre-load the entire partition to perform the `avb` verification. After that, I\u0027ll also need to allocate another buffer to ensure that the device trees we provide through the OS configuration protocol are 8-byte aligned. So, in the end, I\u0027ll need to request two buffers, named something like `dtbo` and `dtbo_content_aligned`. Is my understanding correct?\n\n\u003e Ideally, I\u0027d like it to be possible for implementations to use zero dynamic allocation if they want to pre-define everything\n\nI assume it would be challenging to predict the amount of memory GBL will require. So, if partners want to fully support this approach, it\u0027s possible they have to implement something similar to dynamic allocation on top of their static buffers. Do we expect that?",
+      "parentUuid": "988f5c96_4f1fa95c",
+      "revId": "ea3dae9c4367fd3db4957bc2e9c89e8ef779cb2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b24aac3_16069517",
         "filename": "gbl/efi/src/avb.rs",
         "patchSetId": 23
