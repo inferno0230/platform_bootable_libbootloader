@@ -283,6 +283,30 @@
       },
       "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1543168e_ebca3c9f",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2024-08-28T15:58:36Z",
+      "side": 1,
+      "message": "I do want to confirm there\u0027s no errors with my logic. However - didn\u0027t realize we were booting orange.\n\nJust to confirm - I assumed `avb_verify_slot` to `slot_verify` calls into a libavb which I assumed finds the boot, init_boot, and vendor_boot partitions itself and then verifies against the vbmeta in the partition table. Not sure how the slot information is passed into the avb calls thought.\n\nChecking with David offline,",
+      "parentUuid": "fef5dea3_f0be723b",
+      "range": {
+        "startLine": 246,
+        "startChar": 9,
+        "endLine": 246,
+        "endChar": 34
+      },
+      "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
