@@ -22,6 +22,30 @@
       },
       "revId": "e39057659cc8792666842ad30eca467b386fc7ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb82102a_60504a84",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-28T23:36:38Z",
+      "side": 1,
+      "message": "I\u0027ve played around with it a bit and can\u0027t quite crack it unfortunately :/ I think the trick is that the current `match` is only copying out data by value, whereas here we would need to copy out a reference, which doesn\u0027t work because it requires dropping the `EventNotify` object (since we can\u0027t handle multiple `\u0026mut` pointing to the callback closure) but that\u0027s what we\u0027re trying to keep alive for the callback.\n\nI also tried modifying `Event` to track a full `EventNotify` rather than just the `EventNotifyCallback`, but got tangled up in the additional lifetime tracking 😞\n\nAt this point I think it\u0027s best just to leave it for now (unless you suspect this might actually be unsafe)",
+      "parentUuid": "532f4288_0409883c",
+      "range": {
+        "startLine": 406,
+        "startChar": 49,
+        "endLine": 406,
+        "endChar": 95
+      },
+      "revId": "e39057659cc8792666842ad30eca467b386fc7ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
