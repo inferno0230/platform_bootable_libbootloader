@@ -307,6 +307,30 @@
       },
       "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8347fd_2a516f43",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-28T16:08:11Z",
+      "side": 1,
+      "message": "In case I\u0027m correct and problem actually exist, it\u0027s not something introduced by Paul\u0027s change here and even not specific to `boot` image in particular.",
+      "parentUuid": "1543168e_ebca3c9f",
+      "range": {
+        "startLine": 246,
+        "startChar": 9,
+        "endLine": 246,
+        "endChar": 34
+      },
+      "revId": "80c6f34c53c1253acb4289c727b817a36f6b3418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
