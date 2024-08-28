@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa10161f_52de11c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-28T22:16:35Z",
+      "side": 1,
+      "message": "Haha yeah this is the result of several days of staring at the code and reading the Send/Sync docs about a hundred times lol. And I\u0027m still not super confident about it, but I think even if it\u0027s not exactly correct it\u0027s still safer than the current implementation.",
+      "parentUuid": "841d91a1_3001d8d9",
+      "revId": "ee503c315030bc8830daa8b9d567e83ed82ad179",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9bddc95_0233ac35",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3d7a4a_44f9daa2",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-28T22:16:35Z",
+      "side": 1,
+      "message": "Good catch, that makes more sense.",
+      "parentUuid": "d9bddc95_0233ac35",
+      "range": {
+        "startLine": 570,
+        "startChar": 19,
+        "endLine": 570,
+        "endChar": 40
+      },
+      "revId": "ee503c315030bc8830daa8b9d567e83ed82ad179",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "711dc100_70ef820b",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-08-28T21:56:41Z",
       "side": 1,
       "message": "Can this parameter be removed if the callback is passed via the `EventNotify`? Or is it necessary to establish the lifetime constraints?",
+      "range": {
+        "startLine": 572,
+        "startChar": 2,
+        "endLine": 572,
+        "endChar": 45
+      },
+      "revId": "ee503c315030bc8830daa8b9d567e83ed82ad179",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c758330_99e7cd70",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-28T22:16:35Z",
+      "side": 1,
+      "message": "I was a bit confused by this one myself, [create_event()] is doing some lifetime trickery that I don\u0027t fully understand.\n\nI think it would work equally well to take an `EventNotify` or `EventNotifyCallback` here, but we do need to take one of them here in order to ensure that the callback closure outlives this `Event` object, so I don\u0027t think there\u0027s a way to safely remove the parameter entirely.\n\n(If you think `PhantomData` makes things more complicated here I can also go back to the previous approach, it\u0027s sort of a minor optimization I threw in while I was here but it\u0027s not necessary, it just makes the `Event` objects slightly smaller. The addition of `Sync` is the important part of this CL and we can do that with or without `PhantomData`)",
+      "parentUuid": "711dc100_70ef820b",
       "range": {
         "startLine": 572,
         "startChar": 2,
