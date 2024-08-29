@@ -16,6 +16,24 @@
       "message": "What if it\u0027s null, does `gbl_free` already handle that?",
       "revId": "897061a9e8bc4fab72fc9ce59cfae35b0d0ab6bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "816ea6c7_6641a491",
+        "filename": "gbl/libfdt/deps/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-29T15:31:08Z",
+      "side": 1,
+      "message": "Yes, according to the libc spec, `free` do nothing on `null` input. Added explicit comment about that to `gbl_free`. Safety comment here doesn\u0027t need to be updated since we already refer to the spec.",
+      "parentUuid": "11e15636_7130efd0",
+      "revId": "897061a9e8bc4fab72fc9ce59cfae35b0d0ab6bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
