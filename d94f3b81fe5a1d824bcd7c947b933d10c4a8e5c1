@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d6238c_65deb5cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-29T18:23:21Z",
+      "side": 1,
+      "message": "Yeah I was wondering if there was a better way to do it, but creating the callback itself is totally safe and can\u0027t trigger UB, it\u0027s just actually passing it into UEFI when the UB can happen if the user doesn\u0027t obey the safety docs. So it seemed better to put the `unsafe` on the event creation function, even though it is a few lines removed from the actual callback implementation.",
+      "parentUuid": "6faa953f_e77ef72a",
+      "revId": "d94f3b81fe5a1d824bcd7c947b933d10c4a8e5c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "086dfe32_8db8b237",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-08-29T18:02:38Z",
       "side": 1,
       "message": "Is it important that it also doesn\u0027t invoke any other boot services or call methods on any protocols?",
+      "range": {
+        "startLine": 454,
+        "startChar": 4,
+        "endLine": 454,
+        "endChar": 81
+      },
+      "revId": "d94f3b81fe5a1d824bcd7c947b933d10c4a8e5c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e143da9_8a2e0d38",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-29T18:23:21Z",
+      "side": 1,
+      "message": "This is already handled by the compiler - the notification callback requires `Sync` which means the compiler won\u0027t let you capture the raw (non-Sync) UEFI objects.\n\nIf the caller wanted to make any UEFI calls from the notification they would have to apply some sort of `Sync` wrapper themselves, in which case it is safe since accesses are now synchronized between the main application and any callbacks.\n\nWe could potentially just remove the `Sync` and leave it entirely up to the caller to make sure UEFI is only accessed from one thread at a time, since this is already `unsafe` anyway, it just seemed useful to have a bit of compile-time enforcement as well for the potentially common case of thinking it\u0027s safe to pass a raw [EfiEntry] into a callback.",
+      "parentUuid": "086dfe32_8db8b237",
       "range": {
         "startLine": 454,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d603243b_5c754c57",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-29T18:23:21Z",
+      "side": 1,
+      "message": "Oops thanks updated.",
+      "parentUuid": "ad9f1315_c62f29f4",
+      "range": {
+        "startLine": 405,
+        "startChar": 8,
+        "endLine": 406,
+        "endChar": 83
+      },
+      "revId": "d94f3b81fe5a1d824bcd7c947b933d10c4a8e5c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44606a6a_21490b4c",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-08-29T18:02:38Z",
       "side": 1,
       "message": "In the previews CL you indicated that reentrance was also unsafe. Is that not the case, or is it more complicated, or does that need to be added?",
+      "range": {
+        "startLine": 415,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 8
+      },
+      "revId": "d94f3b81fe5a1d824bcd7c947b933d10c4a8e5c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4b1eb7_d44b4ae3",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-08-29T18:23:21Z",
+      "side": 1,
+      "message": "The compiler handles the rest of it via `Sync` requirements, it\u0027s just our globals that need to be manually avoided by the user. Updated the comments a bit to hopefully clarify this.",
+      "parentUuid": "44606a6a_21490b4c",
       "range": {
         "startLine": 415,
         "startChar": 6,
