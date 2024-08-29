@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6faa953f_e77ef72a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-29T18:02:38Z",
+      "side": 1,
+      "message": "Something that may help casual readers is to have a safety comment before the callback functions as well as before calls to `create_event_with_notification`. That may clutter the code more than it would help. On the other hand, it\u0027s a little awkward to read the comment and follow the chain back to the callback function to double check.",
+      "revId": "d94f3b81fe5a1d824bcd7c947b933d10c4a8e5c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086dfe32_8db8b237",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-29T18:02:38Z",
+      "side": 1,
+      "message": "Is it important that it also doesn\u0027t invoke any other boot services or call methods on any protocols?",
+      "range": {
+        "startLine": 454,
+        "startChar": 4,
+        "endLine": 454,
+        "endChar": 81
+      },
+      "revId": "d94f3b81fe5a1d824bcd7c947b933d10c4a8e5c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9f1315_c62f29f4",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-29T18:02:38Z",
+      "side": 1,
+      "message": "This is out of date with the new parameters.",
+      "range": {
+        "startLine": 405,
+        "startChar": 8,
+        "endLine": 406,
+        "endChar": 83
+      },
+      "revId": "d94f3b81fe5a1d824bcd7c947b933d10c4a8e5c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44606a6a_21490b4c",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-08-29T18:02:38Z",
+      "side": 1,
+      "message": "In the previews CL you indicated that reentrance was also unsafe. Is that not the case, or is it more complicated, or does that need to be added?",
+      "range": {
+        "startLine": 415,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 8
+      },
+      "revId": "d94f3b81fe5a1d824bcd7c947b933d10c4a8e5c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
