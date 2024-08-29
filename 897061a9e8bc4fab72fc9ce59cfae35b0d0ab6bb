@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e15636_7130efd0",
+        "filename": "gbl/libfdt/deps/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-08-29T14:28:56Z",
+      "side": 1,
+      "message": "What if it\u0027s null, does `gbl_free` already handle that?",
+      "revId": "897061a9e8bc4fab72fc9ce59cfae35b0d0ab6bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
