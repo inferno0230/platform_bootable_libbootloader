@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1843a29c_818b0e64",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-29T11:05:47Z",
+      "side": 1,
+      "message": "nit: optional: you can use GZIP constants [provided](https://github.com/etemesi254/zune-image/blob/dev/crates/zune-inflate/src/gzip_constants.rs#L2-L3) by `zune_inflate`",
+      "revId": "0338e6b1de3947a4490b0de340c15435b9815f68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "444cb812_f747db73",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 10
