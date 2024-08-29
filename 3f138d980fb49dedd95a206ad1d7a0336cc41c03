@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02c7147d_a3cddf1c",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-29T11:37:52Z",
+      "side": 1,
+      "message": "nit: another option is to cut 8 bytes aligned buffer from the main `load` buffer as we do for all other buffers here. The annoying part about that is we need to be careful to properly skip this buffer in the end of the function in that case.\n\nSince the whole demo code isn\u0027t really final, I\u0027m ok with additional allocation option.",
+      "parentUuid": "fc760b6d_4322ff18",
+      "range": {
+        "startLine": 323,
+        "startChar": 41,
+        "endLine": 323,
+        "endChar": 56
+      },
+      "revId": "3f138d980fb49dedd95a206ad1d7a0336cc41c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22ae69ac_185ce010",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2024-08-28T23:54:10Z",
       "side": 1,
       "message": "It looks like this field is the only difference between v3 and v4 headers? If so could we extract this to a variable to avoid repeating code, e.g. something like:\n\n```\nlet page_size \u003d match vendor_boot_header {\n  VendorImageHeader::V3(ref hdr) \u003d\u003e hdr.page_size,\n  VendorImageHeader::V4(ref hdr) \u003d\u003e hdr._base.page_size,\n};\n(SafeNum::from(vendor_hdr_size) + vendor_ramdisk_size).round_up(page_size)\n```",
+      "range": {
+        "startLine": 339,
+        "startChar": 30,
+        "endLine": 339,
+        "endChar": 49
+      },
+      "revId": "3f138d980fb49dedd95a206ad1d7a0336cc41c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df414035_8be8f813",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-08-29T11:37:52Z",
+      "side": 1,
+      "message": "nit: We could extend `vendor_header_elements` a little more to return `page_size` as well, so we don\u0027t need to touch `vendor_boot_header` anywhere else. I assume this should make it even easier.",
+      "parentUuid": "22ae69ac_185ce010",
       "range": {
         "startLine": 339,
         "startChar": 30,
