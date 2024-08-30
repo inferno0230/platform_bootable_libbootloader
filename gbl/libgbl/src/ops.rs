@@ -192,10 +192,94 @@ pub trait GblOps {
         boot_token: slots::BootToken,
     ) -> GblResult<slots::Cursor<'a, B>>;
 
+    /// Get buffer for specific image of requested size.
+    fn get_image_buffer<'a>(&mut self, image_name: &str, size: usize)
+        -> GblResult<ImageBuffer<'a>>;
+
     /// Returns an implementation of `GblAvbOps`
     ///
     /// Users that don't need verified boot can return `avb_ops_none()`.
     fn avb_ops(&mut self) -> Option<impl GblAvbOps>;
+}
+
+// TODO(sergiip) separate file?
+/// Wrapper class for buffer received with [get_buffer] function.
+///
+/// Helps to keep track of allocated memory and avoid getting same buffer more than once.
+#[derive(Debug, PartialEq)]
+pub struct ImageBuffer<'a> {
+    buffer: &'a mut [u8],
+    used_bytes: usize,
+}
+
+impl ImageBuffer<'_> {
+    /// Create new ImageBuffer from buffer and used_bytes
+    pub fn new(buffer: &'static mut [u8], used_bytes: usize) -> liberror::Result<ImageBuffer> {
+        if buffer.len() < used_bytes {
+            Err(Error::BufferTooSmall(Some(used_bytes)))
+        } else {
+            Ok(ImageBuffer { buffer, used_bytes })
+        }
+    }
+
+    /// Total buffer capacity.
+    pub fn capacity(&self) -> usize {
+        self.buffer.len()
+    }
+
+    /// Set length of the used part of the buffer.
+    pub fn set_used(&mut self, len: usize) -> liberror::Result<()> {
+        if len > self.capacity() {
+            return Err(Error::BufferTooSmall(Some(len)));
+        }
+        self.used_bytes = len;
+        Ok(())
+    }
+
+    /// Increase used part of the buffer by `len`
+    pub fn add_used(&mut self, len: usize) -> liberror::Result<()> {
+        let Some(new_len) = self.used_bytes.checked_add(len) else {
+            return Err(Error::Other(Some("Used bytes overflow")));
+        };
+        if new_len > self.buffer.len() {
+            return Err(Error::BufferTooSmall(Some(new_len)));
+        }
+        self.used_bytes = new_len;
+        Ok(())
+    }
+
+    /// Return used and tail parts of the buffer
+    pub fn get_split(&mut self) -> (&mut [u8], &mut [u8]) {
+        self.buffer.split_at_mut(self.used_bytes)
+    }
+
+    /// Slice of the buffer that is used
+    pub fn used(&mut self) -> &mut [u8] {
+        &mut self.buffer[..self.used_bytes]
+    }
+
+    /// Return part of the buffer that is not used
+    pub fn tail(&mut self) -> &mut [u8] {
+        &mut self.buffer[self.used_bytes..]
+    }
+}
+
+impl<'a> From<&'a mut [u8]> for ImageBuffer<'a> {
+    fn from(buffer: &'a mut [u8]) -> ImageBuffer<'a> {
+        ImageBuffer { buffer, used_bytes: 0 }
+    }
+}
+
+impl AsRef<[u8]> for ImageBuffer<'_> {
+    fn as_ref(&self) -> &[u8] {
+        &self.buffer
+    }
+}
+
+impl AsMut<[u8]> for ImageBuffer<'_> {
+    fn as_mut(&mut self) -> &mut [u8] {
+        &mut self.buffer
+    }
 }
 
 /// Returns a `None` instance of `Option<impl GblAvbOps>`.
@@ -265,6 +349,14 @@ impl GblOps for DefaultGblOps {
         boot_token: slots::BootToken,
     ) -> GblResult<slots::Cursor<'a, B>> {
         unimplemented!();
+    }
+
+    fn get_image_buffer<'a>(
+        &mut self,
+        image_name: &str,
+        size: usize,
+    ) -> GblResult<ImageBuffer<'a>> {
+        Err(Error::Unsupported.into())
     }
 
     fn avb_ops(&mut self) -> Option<impl GblAvbOps> {

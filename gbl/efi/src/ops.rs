@@ -19,12 +19,14 @@ use crate::{
     efi_blocks::EfiBlockDeviceIo,
     utils::{get_efi_fdt, wait_key_stroke},
 };
-use core::{ffi::CStr, fmt::Write};
-use efi::{efi_print, efi_println, EfiEntry};
+use alloc::alloc::{alloc, handle_alloc_error, Layout};
+use core::{ffi::CStr, fmt::Write, slice::from_raw_parts_mut};
+use efi::{efi_print, efi_println, protocol::image_loading::GblImageLoadingProtocol, EfiEntry};
+use efi_types::{GblImageInfo, PARTITION_NAME_LEN_U16};
 use fdt::Fdt;
 use liberror::Error;
 use libgbl::{
-    ops::{AvbIoError, AvbIoResult, CertPermanentAttributes, SHA256_DIGEST_SIZE},
+    ops::{AvbIoError, AvbIoResult, CertPermanentAttributes, ImageBuffer, SHA256_DIGEST_SIZE},
     partition::{
         check_part_unique, read_unique_partition, write_unique_partition, PartitionBlockDevice,
     },
@@ -47,6 +49,102 @@ impl<'a> Ops<'a, '_> {
         let (_, fdt_bytes) = get_efi_fdt(&self.efi_entry)?;
         let fdt = Fdt::new(fdt_bytes).ok()?;
         fdt.get_property(path, prop).ok()
+    }
+
+    /// Get buffer for partition loading and verification.
+    /// Uses GBL EFI ImageLoading protocol.
+    ///
+    /// # Arguments
+    /// * `image_name` - image name to differentiate the buffer properties
+    /// * `size` - requested buffer size
+    ///
+    /// # Return
+    /// * Ok(ImageBuffer) - Return buffer for partition loading and verification.
+    /// * Err(_) - on error
+    fn get_buffer_image_loading<'c>(
+        &mut self,
+        image_name: &str,
+        size: usize,
+    ) -> GblResult<ImageBuffer<'c>> {
+        let mut image_type = [0u16; PARTITION_NAME_LEN_U16];
+        image_type.iter_mut().zip(image_name.encode_utf16()).for_each(|(dst, src)| {
+            *dst = src;
+        });
+        let image_info = GblImageInfo { ImageType: image_type, SizeBytes: size };
+        let efi_image_buffer = self
+            .efi_entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<GblImageLoadingProtocol>()?
+            .get_buffer(&image_info)
+            .or(Err(Error::Other(Some("failed to get buffer"))))?;
+
+        // EfiImageBuffer -> ImageBuffer
+        // Make sure not to drop efi_image_buffer since we transfered ownership to ImageBuffer
+        let (buffer, used) = efi_image_buffer.extract();
+        Ok(ImageBuffer::new(buffer, used)?)
+    }
+
+    /// Get buffer for partition loading and verification.
+    /// Uses provided allocator.
+    ///
+    /// # Arguments
+    /// * `efi_entry` - EFI entry
+    /// * `image_name` - image name to differentiate the buffer properties
+    /// * `size` - requested buffer size
+    ///
+    /// # Return
+    /// * Ok(ImageBuffer) - Return buffer for partition loading and verification.
+    /// * Err(_) - on error
+    // SAFETY:
+    // Allocated buffer is leaked intentionaly. ImageBuffer is assumed to reference static memory.
+    // ImageBuffer is not expected to be released, and is allocated to hold data necessary for next
+    // boot stage (kernel boot). All allocated buffers are expected to be used by kernel.
+    fn allocate_image_buffer<'c>(
+        image_name: &str,
+        size: usize,
+    ) -> liberror::Result<ImageBuffer<'c>> {
+        const KERNEL_ALIGNMENT: usize = 2 * 1024 * 1024;
+        const FDT_ALIGNMENT: usize = 8;
+        const BOOTCMD_SIZE: usize = 16 * 1024;
+        let size = match image_name {
+            "boot" => size,
+            "ramdisk" => size + BOOTCMD_SIZE, // Add extra space for bootcmd
+            _ => size,
+        };
+        let align = match image_name {
+            "boot" => KERNEL_ALIGNMENT,
+            "fdt" => FDT_ALIGNMENT,
+            _ => 1,
+        };
+
+        if size == 0 {
+            return Err(Error::Other(Some("allocate_image_buffer() expects non zero size")));
+        }
+
+        let layout = Layout::from_size_align(size, align)
+            .or(Err(Error::Other(Some("Layout creation failed"))))?;
+        // SAFETY:
+        // `layout.size()` is checked to be not zero.
+        let ptr = unsafe { alloc(layout) };
+        if ptr.is_null() {
+            handle_alloc_error(layout);
+        }
+
+        // SAFETY:
+        // `ptr` - must be valid pointer to start of memory region of `size`-bytes.
+        // `size` - valid size of the memory region
+        //
+        // `ptr` is checked not to be Null, otherwise panic occurs. If [alloc] failed to get region
+        // of memory of valid size we would get Null and catch it before.
+        //
+        // # Return
+        // `buf` - mut slice of buffer - &mut [u8; size] at allocated memory region. Buffer is not
+        // initialized, which is fine since we use it as buffer to read into. There is no
+        // expectation of content to be zeroed.
+        let buf = unsafe { from_raw_parts_mut(ptr, size) };
+
+        Ok(ImageBuffer::from(buf))
     }
 }
 
@@ -126,6 +224,16 @@ impl GblOps for Ops<'_, '_> {
         _: BootToken,
     ) -> GblResult<Cursor<'a, B>> {
         unimplemented!();
+    }
+
+    fn get_image_buffer<'a>(
+        &mut self,
+        image_name: &str,
+        size: usize,
+    ) -> GblResult<ImageBuffer<'a>> {
+        self.get_buffer_image_loading(image_name, size)
+            .or(Self::allocate_image_buffer(image_name, size)
+                .map_err(|e| libgbl::IntegrationError::UnificationError(e)))
     }
 
     fn avb_ops(&mut self) -> Option<impl GblAvbOps> {

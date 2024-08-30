@@ -219,7 +219,7 @@ pub fn zircon_load_verify_abr<'a>(
 mod test {
     use super::*;
     use crate::{
-        ops::{AvbIoResult, CertPermanentAttributes, GblAvbOps, SHA256_DIGEST_SIZE},
+        ops::{AvbIoResult, CertPermanentAttributes, GblAvbOps, ImageBuffer, SHA256_DIGEST_SIZE},
         slots, BootImages,
     };
     use abr::{mark_slot_active, mark_slot_unbootable, ABR_MAX_TRIES_REMAINING};
@@ -352,6 +352,14 @@ mod test {
             block_device: &'a mut B,
             boot_token: slots::BootToken,
         ) -> GblResult<slots::Cursor<'a, B>> {
+            unimplemented!();
+        }
+
+        fn get_image_buffer<'a>(
+            &mut self,
+            image_name: &str,
+            size: usize,
+        ) -> GblResult<ImageBuffer<'a>> {
             unimplemented!();
         }
 
