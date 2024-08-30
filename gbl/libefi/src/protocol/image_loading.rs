@@ -46,12 +46,12 @@ static RETURNED_BUFFERS: Mutex<ArrayVec<usize, MAX_ARRAY_SIZE>> = Mutex::new(Arr
 ///
 /// Helps to keep track of allocated memory and avoid getting same buffer more than once.
 #[derive(Debug, PartialEq)]
-pub struct ImageBuffer<'a> {
-    buffer: &'a mut [u8],
+pub struct ImageBuffer {
+    buffer: Option<&'static mut [u8]>,
     used_bytes: usize,
 }
 
-impl ImageBuffer<'_> {
+impl ImageBuffer {
     // SAFETY:
     // `gbl_buffer` must represent valid buffer.
     // If `gbl_buffer.Memory` is NULL function will return None.
@@ -61,7 +61,7 @@ impl ImageBuffer<'_> {
     // Err(EFI_STATUS_ALREADY_STARTED) - Requested buffer was already returned and is still in use.
     // Err(err) - on error
     // Ok(_) - on success
-    unsafe fn new(gbl_buffer: GblImageBuffer) -> Result<ImageBuffer<'static>> {
+    unsafe fn new(gbl_buffer: GblImageBuffer) -> Result<ImageBuffer> {
         if gbl_buffer.Memory.is_null() {
             return Err(Error::InvalidInput);
         }
@@ -78,16 +78,16 @@ impl ImageBuffer<'_> {
         // This code is relying on EFI protocol implementation to provide valid buffer pointer
         // to memory region of size `gbl_buffer.SizeBytes`.
         Ok(ImageBuffer {
-            buffer: unsafe {
+            buffer: Some(unsafe {
                 core::slice::from_raw_parts_mut(gbl_buffer.Memory as *mut u8, gbl_buffer.SizeBytes)
-            },
+            }),
             used_bytes: 0,
         })
     }
 
     /// Total buffer capacity.
     pub fn capacity(&self) -> usize {
-        self.buffer.len()
+        self.buffer.as_ref().unwrap().len()
     }
 
     /// Set length of the used part of the buffer.
@@ -104,7 +104,7 @@ impl ImageBuffer<'_> {
         let Some(new_len) = self.used_bytes.checked_add(len) else {
             return Err(Error::Other(Some("Used bytes overflow")));
         };
-        if new_len > self.buffer.len() {
+        if new_len > self.capacity() {
             return Err(Error::BufferTooSmall(Some(new_len)));
         }
         self.used_bytes = new_len;
@@ -113,43 +113,62 @@ impl ImageBuffer<'_> {
 
     /// Return used and tail parts of the buffer
     pub fn get_split(&mut self) -> (&mut [u8], &mut [u8]) {
-        self.buffer.split_at_mut(self.used_bytes)
+        self.buffer.as_mut().unwrap().split_at_mut(self.used_bytes)
     }
 
     /// Slice of the buffer that is used
     pub fn used(&mut self) -> &mut [u8] {
-        &mut self.buffer[..self.used_bytes]
+        &mut self.buffer.as_mut().unwrap()[..self.used_bytes]
     }
 
     /// Return part of the buffer that is not used
     pub fn tail(&mut self) -> &mut [u8] {
-        &mut self.buffer[self.used_bytes..]
+        &mut self.buffer.as_mut().unwrap()[self.used_bytes..]
+    }
+
+    /// Move buffer ownership out of ImageBuffer, and consume it.
+    pub fn extract(mut self) -> (&'static mut [u8], usize) {
+        (self.buffer.take().unwrap(), self.used_bytes)
     }
 }
 
-impl<'a> From<&'a mut [u8]> for ImageBuffer<'a> {
-    fn from(buffer: &'a mut [u8]) -> ImageBuffer<'a> {
-        ImageBuffer { buffer, used_bytes: 0 }
+impl From<&'static mut [u8]> for ImageBuffer {
+    fn from(buf: &'static mut [u8]) -> ImageBuffer {
+        ImageBuffer { buffer: Some(buf), used_bytes: 0 }
     }
 }
 
-impl AsRef<[u8]> for ImageBuffer<'_> {
+// TODO
+/*
+impl From<Vec<u8>> for ImageBuffer {
+    fn from(buf: Vec<u8>) -> ImageBuffer {
+        ImageBuffer { buffer: Some(buf), used_bytes: 0 }
+    }
+}
+*/
+
+impl AsRef<[u8]> for ImageBuffer {
     fn as_ref(&self) -> &[u8] {
-        &self.buffer
+        self.buffer.as_ref().unwrap()
     }
 }
 
-impl AsMut<[u8]> for ImageBuffer<'_> {
+impl AsMut<[u8]> for ImageBuffer {
     fn as_mut(&mut self) -> &mut [u8] {
-        &mut self.buffer
+        self.buffer.as_mut().unwrap()
     }
 }
 
-impl Drop for ImageBuffer<'_> {
+impl Drop for ImageBuffer {
     fn drop(&mut self) {
+        if self.buffer.is_none() {
+            return;
+        }
+
         let mut returned_buffers = RETURNED_BUFFERS.lock();
-        if let Some(pos) =
-            returned_buffers.iter().position(|&val| val == self.buffer.as_ptr() as usize)
+        if let Some(pos) = returned_buffers
+            .iter()
+            .position(|&val| val == (*self.buffer.as_ref().unwrap()).as_ptr() as usize)
         {
             returned_buffers.swap_remove(pos);
         }
@@ -167,7 +186,7 @@ impl Protocol<'_, GblImageLoadingProtocol> {
     /// Err(Error::EFI_STATUS_INVALID_PARAMETER) if received buffer is NULL
     /// Err(Error::EFI_STATUS_ALREADY_STARTED) buffer was already returned and is still in use.
     /// Err(err) if `err` occurred
-    pub fn get_buffer(&self, gbl_image_info: &GblImageInfo) -> Result<ImageBuffer<'static>> {
+    pub fn get_buffer(&self, gbl_image_info: &GblImageInfo) -> Result<ImageBuffer> {
         let mut gbl_buffer: GblImageBuffer = Default::default();
         // SAFETY:
         // `self.interface()?` guarantees self.interface is non-null and points to a valid object
