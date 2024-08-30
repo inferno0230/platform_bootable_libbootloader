@@ -179,10 +179,12 @@ mod test {
         BootImages, Gbl, GblOps, Result as GblResult,
     };
     use gbl_storage_testlib::TestBlockDevice;
+    use libgbl::ops::ImageBuffer;
     // TODO(b/350526796): use ptr.is_aligned() when Rust 1.79 is in Android
     use std::{
         fmt::Write,
         mem::align_of,
+        num::NonZeroUsize,
         sync::atomic::{AtomicBool, AtomicU32, Ordering},
     };
     use zbi::ZbiContainer;
@@ -282,6 +284,14 @@ mod test {
         ) -> GblResult<Cursor<'a, B>> {
             self.manager.boot_token = Some(boot_token);
             Ok(Cursor { ctx: &mut self.manager, block_dev })
+        }
+
+        fn get_image_buffer<'a>(
+            &mut self,
+            _image_name: &str,
+            _size: NonZeroUsize,
+        ) -> GblResult<ImageBuffer<'a>> {
+            unimplemented!();
         }
 
         fn avb_ops(&mut self) -> Option<impl GblAvbOps> {

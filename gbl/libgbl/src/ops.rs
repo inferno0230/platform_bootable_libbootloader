@@ -18,10 +18,12 @@
 extern crate alloc;
 
 use crate::error::Result as GblResult;
+pub use crate::image_buffer::ImageBuffer;
 #[cfg(feature = "alloc")]
 use alloc::ffi::CString;
 use core::{
     fmt::{Debug, Write},
+    num::NonZeroUsize,
     result::Result,
 };
 use gbl_async::block_on;
@@ -192,6 +194,13 @@ pub trait GblOps {
         boot_token: slots::BootToken,
     ) -> GblResult<slots::Cursor<'a, B>>;
 
+    /// Get buffer for specific image of requested size.
+    fn get_image_buffer<'a>(
+        &mut self,
+        image_name: &str,
+        size: NonZeroUsize,
+    ) -> GblResult<ImageBuffer<'a>>;
+
     /// Returns an implementation of `GblAvbOps`
     ///
     /// Users that don't need verified boot can return `avb_ops_none()`.
@@ -265,6 +274,14 @@ impl GblOps for DefaultGblOps {
         boot_token: slots::BootToken,
     ) -> GblResult<slots::Cursor<'a, B>> {
         unimplemented!();
+    }
+
+    fn get_image_buffer<'a>(
+        &mut self,
+        image_name: &str,
+        size: NonZeroUsize,
+    ) -> GblResult<ImageBuffer<'a>> {
+        Err(Error::Unsupported.into())
     }
 
     fn avb_ops(&mut self) -> Option<impl GblAvbOps> {
