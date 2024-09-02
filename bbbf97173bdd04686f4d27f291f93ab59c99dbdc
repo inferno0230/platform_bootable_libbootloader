@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50900f43_1201c2e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-02T01:38:33Z",
+      "side": 1,
+      "message": "Thanks for good review points, Andrew!",
+      "revId": "bbbf97173bdd04686f4d27f291f93ab59c99dbdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3e20770_5cc8f0b1",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-08-30T10:23:19Z",
       "side": 1,
       "message": "Please fix this ERROR reported by Common Typos: Common typo found: \"transfered\" -- should it be \"transferred\"?\n\nAnalyzer Description: Linter for catching common typos motivated by go/todo-fail and go/lol-codesearch. Shared with google3 common typos library go/common-typos.\nOwner: ayeaye-team@google.com\n\nCommon typo found: \"transfered\" -- should it be \"transferred\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 83,
+        "startChar": 59,
+        "endLine": 83,
+        "endChar": 69
+      },
+      "revId": "bbbf97173bdd04686f4d27f291f93ab59c99dbdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674ea955_14ee51d4",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-02T01:38:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3e20770_5cc8f0b1",
       "range": {
         "startLine": 83,
         "startChar": 59,
@@ -47,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9315828a_56b4fe5f",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-02T01:38:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d654af05_b275ceff",
+      "range": {
+        "startLine": 100,
+        "startChar": 34,
+        "endLine": 100,
+        "endChar": 46
+      },
+      "revId": "bbbf97173bdd04686f4d27f291f93ab59c99dbdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f150c9a_0d088274",
@@ -60,6 +125,24 @@
       "writtenOn": "2024-08-30T10:23:19Z",
       "side": 1,
       "message": "If you know that this will reference static memory, then should its lifetime be `\u0027static`?",
+      "revId": "bbbf97173bdd04686f4d27f291f93ab59c99dbdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "814118c2_030a228d",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-02T01:38:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f150c9a_0d088274",
       "revId": "bbbf97173bdd04686f4d27f291f93ab59c99dbdc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -81,6 +164,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba003df_a443d004",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-02T01:38:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a099bf8_bbf819bd",
+      "revId": "bbbf97173bdd04686f4d27f291f93ab59c99dbdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba31a19d_232c02ab",
@@ -94,6 +195,30 @@
       "writtenOn": "2024-08-30T10:23:19Z",
       "side": 1,
       "message": "Unfortunately this is not fine. The safety documentation of [from_raw_parts](https://doc.rust-lang.org/stable/std/slice/fn.from_raw_parts_mut.html) says \"data must point to len consecutive properly initialized values of type T.\"\n\nSo you either need to initialise it first (such as by using `alloc_zeroed` above rather than `alloc`), or using `MaybeUninit`. I recommend the former if possible, as `MaybeUninit` is easy to get wrong.",
+      "range": {
+        "startLine": 143,
+        "startChar": 24,
+        "endLine": 143,
+        "endChar": 37
+      },
+      "revId": "bbbf97173bdd04686f4d27f291f93ab59c99dbdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb38f1db_fbcbee6d",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-02T01:38:33Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t realize it\u0027s an issue.\n\nI\u0027m intentionaly want to avoid initialization since the intent of this buffers is to contain partitions. And they can be rather big. The logic is that we read partition first into the buffer, and use after.\n\nBut I see your point. Looks like `MaybeUninit` is good description of what we are doing. And the whole `ImageBuffer` is similar to [tokio::io::ReadBuf](https://docs.rs/tokio/latest/tokio/io/struct.ReadBuf.html)\n\nIt would require some refactoring to address.",
+      "parentUuid": "ba31a19d_232c02ab",
       "range": {
         "startLine": 143,
         "startChar": 24,
@@ -127,6 +252,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "857bb5fe_91250b8c",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-02T01:38:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e243c654_3a64361a",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 8
+      },
+      "revId": "bbbf97173bdd04686f4d27f291f93ab59c99dbdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31756749_598949d8",
@@ -140,6 +289,30 @@
       "writtenOn": "2024-08-30T10:23:19Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 8
+      },
+      "revId": "bbbf97173bdd04686f4d27f291f93ab59c99dbdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "855a7a56_e09e45a7",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-02T01:38:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31756749_598949d8",
       "range": {
         "startLine": 141,
         "startChar": 4,
