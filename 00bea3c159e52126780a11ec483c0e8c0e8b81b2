@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ee7299_bed7f6da",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-03T19:50:08Z",
+      "side": 1,
+      "message": "nit: I can\u0027t remember why I left a newline here, while we\u0027re here let\u0027s just push the `use` block together so it can be properly sorted.",
+      "revId": "00bea3c159e52126780a11ec483c0e8c0e8b81b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a784bc_31c7237f",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-03T19:50:08Z",
+      "side": 1,
+      "message": "optional: now that we have support for buffer size errors, we may want to remove this and properly handle buffer size errors in `get_verify_partitions()` so we don\u0027t have to add this mock and then remove it later.",
+      "range": {
+        "startLine": 139,
+        "startChar": 19,
+        "endLine": 139,
+        "endChar": 46
+      },
+      "revId": "00bea3c159e52126780a11ec483c0e8c0e8b81b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
