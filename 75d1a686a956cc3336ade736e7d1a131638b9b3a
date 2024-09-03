@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c11f26c_fdbab72c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-03T21:39:07Z",
+      "side": 1,
+      "message": "Note: unit tests only verify get_var, start_var_iterator, and get_next_var_args. The other protocol methods are mostly simple wrappers around an efi call.\n\nI am not at all sanguine about all the unsafe blocks in the unit test method implementations. Those need attention from someone good with unsafe blocks.",
+      "revId": "75d1a686a956cc3336ade736e7d1a131638b9b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
