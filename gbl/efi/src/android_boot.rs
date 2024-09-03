@@ -12,30 +12,30 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use core::str::from_utf8;
 use core::ffi::CStr;
 use core::fmt::Write;
+use core::str::from_utf8;
 
 use bootconfig::BootConfigBuilder;
+use bootimg::{BootImage, VendorImageHeader};
+use efi::{efi_print, efi_println, exit_boot_services, EfiEntry};
 use fdt::Fdt;
 use liberror::Error;
-use safemath::SafeNum;
-use efi::{efi_print, efi_println, exit_boot_services, EfiEntry};
-use bootimg::{BootImage, VendorImageHeader};
 use libgbl::{IntegrationError, Result};
 use misc::{AndroidBootMode, BootloaderMessage};
+use safemath::SafeNum;
 use zerocopy::{AsBytes, ByteSlice};
 
 use crate::{
-    utils::{aligned_subslice, cstr_bytes_to_str, get_efi_fdt},
     efi_blocks::{find_block_devices, EfiMultiBlockDevices},
+    utils::{aligned_subslice, cstr_bytes_to_str, get_efi_fdt},
 };
 
 use crate::avb::GblEfiAvbOps;
 use avb::{slot_verify, HashtreeErrorMode, Ops, SlotVerifyFlags};
 
 #[cfg(target_arch = "aarch64")]
-use zune_inflate::DeflateDecoder;
+use gbl_efi_aarch64::decompress_kernel;
 
 // Linux kernel requires 2MB alignment.
 const KERNEL_ALIGNMENT: usize = 2 * 1024 * 1024;
@@ -254,7 +254,7 @@ pub fn load_android_simple<'a>(
     )?;
 
     // Move kernel to end of the boot image buffer
-    let (_boot_img_buffer, kernel_tail_buffer) = {
+    let (_, kernel_tail_buffer) = {
         let off = SafeNum::from(boot_img_buffer.len()) - kernel_size;
         let off_idx: usize = off.try_into().map_err(Error::from)?;
         let aligned_off = off - (&boot_img_buffer[off_idx] as *const _ as usize % KERNEL_ALIGNMENT);
@@ -316,29 +316,18 @@ pub fn load_android_simple<'a>(
 
     ramdisk_load_curr += bootconfig_builder.config_bytes().len();
 
+    // On ARM, we may need to decompress the kernel and re-split the buffer to the new kernel size.
     #[cfg(target_arch = "aarch64")]
     let (load, kernel_size, kernel_tail_buffer) = {
-        if kernel_tail_buffer[0] == 0x1f && kernel_tail_buffer[1] == 0x8b {
-            efi_println!(efi_entry, "kernel is gzip compressed");
-            let mut decoder = DeflateDecoder::new(&kernel_tail_buffer);
-            let decompressed_data = match decoder.decode_gzip() {
-                Ok(decompressed_data) => decompressed_data,
-                _ => {
-                    efi_println!(efi_entry, "decompression error");
-                    return Err(Error::InvalidInput.into());
-                }
-            };
-            efi_println!(efi_entry, "kernel decompressed size {}", decompressed_data.len());
-            let kernel_size = decompressed_data.len();
-            // Resplit the buffer so that we can put the decompressed data.
-            let (load, kernel_tail_buffer) =
-                images_buffer.split_at_mut(images_buffer.len() - kernel_size);
-            // Move decompressed data to slice.
-            kernel_tail_buffer[..kernel_size].clone_from_slice(&decompressed_data);
-            (load, kernel_size, kernel_tail_buffer)
-        } else {
-            (load, kernel_size, kernel_tail_buffer)
-        }
+        let kernel_size = kernel_tail_buffer.len();
+        // Note: untested proof-of-concept code only, I'm not sure `boot_img_buffer` is the right
+        // buffer to use. The goal was to use the buffer that contains the unused tail bytes plus
+        // the kernel, so that we don't accidentally clobber any of the previous buffer splits.
+        let compressed_kernel_offset = boot_img_buffer.len() - kernel_size;
+        let decompressed_kernel_offset =
+            decompress_kernel(efi_entry, boot_img_buffer, compressed_kernel_offset)?;
+        let (load, kernel_tail_buffer) = boot_img_buffer.split_at_mut(decompressed_kernel_offset);
+        (load, kernel_tail_buffer.len(), kernel_tail_buffer)
     };
 
     // Prepare FDT.
