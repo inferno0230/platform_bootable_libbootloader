@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1236e33_6c6b62c2",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-03T18:00:58Z",
+      "side": 1,
+      "message": "Following up on this, I made a small proof-of-concept at https://r.android.com/3248581.\n\nI\u0027m not 100% convinced it\u0027s worth the extra complication, the API I have isn\u0027t very good, so it may be better just to leave this as-is for now and we can re-visit when we generalize the load buffer logic in an upcoming change. Up to you what you think works better.",
+      "parentUuid": "dec66bee_bd578050",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 51
+      },
+      "revId": "fe11f0acead173d615f1370b196ac0ff65fabd37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8333839_eda261fa",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 9
