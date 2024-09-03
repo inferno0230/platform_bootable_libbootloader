@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be68cb4c_b75387b9",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-03T17:40:02Z",
+      "side": 1,
+      "message": "Do we need to transform the error, or can we just do `.get_buffer(\u0026image_info)?;` ?",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 64
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c211abb4_21125b1b",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-03T17:40:02Z",
+      "side": 1,
+      "message": "Should this also check that `size + BOOTCMD_SIZE` doesn\u0027t overflow?",
+      "range": {
+        "startLine": 108,
+        "startChar": 16,
+        "endLine": 108,
+        "endChar": 53
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5a3c75_bce1a4e5",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-03T17:40:02Z",
+      "side": 1,
+      "message": "Can we enforce this with types and make the `size` parameter a `NonZeroUsize`?",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 9
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e7b8ef_6b88f897",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-03T17:40:02Z",
+      "side": 1,
+      "message": "Would `Error::InvalidAlignment` be more clear here?",
+      "range": {
+        "startLine": 128,
+        "startChar": 27,
+        "endLine": 128,
+        "endChar": 64
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
