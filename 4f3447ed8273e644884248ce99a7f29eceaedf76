@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "951dacd3_106a28aa",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-03T22:01:22Z",
+      "side": 1,
+      "message": "Can this be `\u0027static` also?",
+      "range": {
+        "startLine": 68,
+        "startChar": 31,
+        "endLine": 68,
+        "endChar": 33
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98bd9f96_f3f7d4ab",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-03T22:01:22Z",
+      "side": 1,
+      "message": "nit: IIUC this will stop when the first iter returns `None`, which means if `image_name` is too long it will be truncated. This should either be documented above, or we should add code to check and error out in this case.",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be68cb4c_b75387b9",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 7
@@ -88,6 +134,52 @@
         "startChar": 27,
         "endLine": 128,
         "endChar": 64
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4572ab2e_64bc703c",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-03T22:01:22Z",
+      "side": 1,
+      "message": "optional nit: `take()` is a bit more Rust idiomatic for this kind of operation, but if you want to distinguish it then this is fine too.",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 18
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5794dcd7_e53a13c6",
+        "filename": "gbl/libgbl/src/image_buffer.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-03T22:01:22Z",
+      "side": 1,
+      "message": "nit: this type isn\u0027t in scope here so I don\u0027t think it would link properly if/when we generate these docs. It would probably work if we manually link it e.g. `[ReadBuf](https://docs.rs/tokio/latest/tokio/io/struct.ReadBuf.html)`",
+      "range": {
+        "startLine": 18,
+        "startChar": 15,
+        "endLine": 18,
+        "endChar": 24
       },
       "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
