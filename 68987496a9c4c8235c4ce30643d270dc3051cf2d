@@ -1,0 +1,160 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d612a49c_e714b0cf",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-03T23:54:14Z",
+      "side": 1,
+      "message": "nit: I would label these \"oem commands\" since that\u0027s the fastboot standard naming (unless this encompasses oem + something else)",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0b2fe9d4_62484ac6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/efi_protocols.md",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "* OEM commands\n"
+            }
+          ]
+        }
+      ],
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48def72_21a359f9",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-03T23:54:14Z",
+      "side": 1,
+      "message": "optional: I tend to group things a bit when it\u0027s all the same reasoning, e.g. \"all parameters are not retained and outlive the call\". But it\u0027s up to you, being specific is fine too",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 95
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba1b7c75_172b1f77",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-03T23:54:14Z",
+      "side": 1,
+      "message": "IIUC the `unchecked` version is just an optimization, can we just use `from_utf8` here and not require `unsafe`?",
+      "range": {
+        "startLine": 376,
+        "startChar": 23,
+        "endLine": 376,
+        "endChar": 42
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c6afeb0_fd17e2f9",
+        "filename": "gbl/libefi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-03T23:54:14Z",
+      "side": 1,
+      "message": "I\u0027m having a bit of trouble understanding how this array is \"null-terminated\", this just looks like a stack-allocated vector which we already have with `arrayvec`. Is it possible to use `arrayvec` instead of a new class here?",
+      "range": {
+        "startLine": 86,
+        "startChar": 22,
+        "endLine": 86,
+        "endChar": 37
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3ec81d_ae2d625d",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-03T23:54:14Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of this double-definition vs using the bitshift values here directly?",
+      "range": {
+        "startLine": 51,
+        "startChar": 17,
+        "endLine": 51,
+        "endChar": 48
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70bda7c_21f89110",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-03T23:54:14Z",
+      "side": 1,
+      "message": "Since C flattens enums into the global namespace, we should use a long-form name here - it makes Rust a bit more awkward, but will be useful for UEFI implementations that pull this file in directly. (Same for other enums below)",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
