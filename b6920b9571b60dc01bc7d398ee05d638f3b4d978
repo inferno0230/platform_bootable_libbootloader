@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b8ac8f_527723a4",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-04T15:30:39Z",
+      "side": 1,
+      "message": "Doesn\u0027t this tag automatically do the `BufferTooSmall` handling for us on failure? I didn\u0027t think we would need any manual checking.",
+      "range": {
+        "startLine": 260,
+        "startChar": 16,
+        "endLine": 260,
+        "endChar": 24
+      },
+      "revId": "b6920b9571b60dc01bc7d398ee05d638f3b4d978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
