@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e863178_c83f052d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-04T01:57:48Z",
+      "side": 1,
+      "message": "Added unit tests for EfiImageBuffer.",
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "951dacd3_106a28aa",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-09-03T22:01:22Z",
       "side": 1,
       "message": "Can this be `\u0027static` also?",
+      "range": {
+        "startLine": 68,
+        "startChar": 31,
+        "endLine": 68,
+        "endChar": 33
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667103c5_27f7d364",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-04T01:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "951dacd3_106a28aa",
       "range": {
         "startLine": 68,
         "startChar": 31,
@@ -47,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c024b30_dc62bcac",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-04T01:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98bd9f96_f3f7d4ab",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be68cb4c_b75387b9",
@@ -60,6 +125,30 @@
       "writtenOn": "2024-09-03T17:40:02Z",
       "side": 1,
       "message": "Do we need to transform the error, or can we just do `.get_buffer(\u0026image_info)?;` ?",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 64
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fefa5326_2843acda",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-04T01:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be68cb4c_b75387b9",
       "range": {
         "startLine": 80,
         "startChar": 12,
@@ -93,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "389336f3_ee1825de",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-04T01:57:48Z",
+      "side": 1,
+      "message": "Good point, moved assert after match.",
+      "parentUuid": "c211abb4_21125b1b",
+      "range": {
+        "startLine": 108,
+        "startChar": 16,
+        "endLine": 108,
+        "endChar": 53
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af5a3c75_bce1a4e5",
@@ -106,6 +219,30 @@
       "writtenOn": "2024-09-03T17:40:02Z",
       "side": 1,
       "message": "Can we enforce this with types and make the `size` parameter a `NonZeroUsize`?",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 9
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d12bc5_da6bc4ce",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-04T01:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af5a3c75_bce1a4e5",
       "range": {
         "startLine": 122,
         "startChar": 0,
@@ -139,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6a80b5_2d9f3575",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-04T01:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3e7b8ef_6b88f897",
+      "range": {
+        "startLine": 128,
+        "startChar": 27,
+        "endLine": 128,
+        "endChar": 64
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4572ab2e_64bc703c",
@@ -162,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2cc073_cf66fb5b",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-04T01:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4572ab2e_64bc703c",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 18
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5794dcd7_e53a13c6",
@@ -175,6 +360,30 @@
       "writtenOn": "2024-09-03T22:01:22Z",
       "side": 1,
       "message": "nit: this type isn\u0027t in scope here so I don\u0027t think it would link properly if/when we generate these docs. It would probably work if we manually link it e.g. `[ReadBuf](https://docs.rs/tokio/latest/tokio/io/struct.ReadBuf.html)`",
+      "range": {
+        "startLine": 18,
+        "startChar": 15,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "4f3447ed8273e644884248ce99a7f29eceaedf76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe501ae_548d6b56",
+        "filename": "gbl/libgbl/src/image_buffer.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-04T01:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5794dcd7_e53a13c6",
       "range": {
         "startLine": 18,
         "startChar": 15,
