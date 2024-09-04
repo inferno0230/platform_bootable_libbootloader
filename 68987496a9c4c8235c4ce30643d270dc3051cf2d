@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ee0dec0_dcc0521e",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-04T18:47:35Z",
+      "side": 1,
+      "message": "It\u0027s ok to set a limit. But if the value is something the vendor needs to be aware of when implementing, it\u0027s better to push it into the protocol definition.",
+      "parentUuid": "f7161468_314d2b78",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a48def72_21a359f9",
         "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
         "patchSetId": 2
@@ -197,6 +221,30 @@
       "side": 1,
       "message": "I ran into problems trying to return references to iterator-owned structures in `next`. AFAICT, it is not possible due to the signature of `next` not having the correct slots to specify the lifetimes. This means the var value buffer would need to be copied out each time, and it means the iterator is responsible for picking a good buffer size for all variables.\n\nIf you think the copying and default buffer size is a reasonable tradeoff, then I\u0027ll change the signature to return the var args and value and keep the token internal to the iterator.",
       "parentUuid": "08bc106f_4b7ed50c",
+      "range": {
+        "startLine": 266,
+        "startChar": 4,
+        "endLine": 266,
+        "endChar": 70
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2fabcd_8b8a55e5",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-04T18:47:35Z",
+      "side": 1,
+      "message": "I see. You are right. We\u0027ll need the caller to take care of those..",
+      "parentUuid": "d0c1d6e3_28ff066e",
       "range": {
         "startLine": 266,
         "startChar": 4,
