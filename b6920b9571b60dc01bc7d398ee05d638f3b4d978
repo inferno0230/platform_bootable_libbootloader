@@ -22,6 +22,30 @@
       },
       "revId": "b6920b9571b60dc01bc7d398ee05d638f3b4d978",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce374a1_c132c316",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-04T17:31:01Z",
+      "side": 1,
+      "message": "Only if the protocol method updates the buffer size parameter and returns `BUFFER_TOO_SMALL`. If we want to bypass the call to `get_verify_partitions`, or if the call doesn\u0027t have enough information to correctly percolate the `BufferTooSmall`, then there may be a need to handle it manually.",
+      "parentUuid": "57b8ac8f_527723a4",
+      "range": {
+        "startLine": 260,
+        "startChar": 16,
+        "endLine": 260,
+        "endChar": 24
+      },
+      "revId": "b6920b9571b60dc01bc7d398ee05d638f3b4d978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
