@@ -22,6 +22,30 @@
       },
       "revId": "978f6269bc9216e1df5375bc422ecd19fa6527f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19588524_6680ddf9",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-04T21:25:35Z",
+      "side": 1,
+      "message": "Yeah, the compiler complains\n```\nerror[E0658]: anonymous lifetimes in `impl Trait` are unstable\n```\nIt could be enabled by `#![feature(anonymous_lifetime_in_impl_trait)]`. But since this isn\u0027t yet causing too much inconvenience, I simply provide an explicit lifetime.",
+      "parentUuid": "64f90576_0799d482",
+      "range": {
+        "startLine": 149,
+        "startChar": 25,
+        "endLine": 149,
+        "endChar": 29
+      },
+      "revId": "978f6269bc9216e1df5375bc422ecd19fa6527f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
