@@ -137,6 +137,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5d9ab2_6784a70e",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-04T20:41:56Z",
+      "side": 1,
+      "message": "Boosting the value of `MAX_ARGS` to 16 and updating the doc.",
+      "parentUuid": "3ee0dec0_dcc0521e",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a48def72_21a359f9",
