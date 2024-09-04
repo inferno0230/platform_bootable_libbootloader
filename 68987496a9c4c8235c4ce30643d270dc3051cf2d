@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bac7420_0c4f07e2",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-04T18:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d612a49c_e714b0cf",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 22
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b596c542_3d5cccc0",
@@ -67,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7161468_314d2b78",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-04T18:23:56Z",
+      "side": 1,
+      "message": "No, this is an arbitrary internal limit based on guessing. For the fixed sized buffer in the iterator and in the conversion logic of `get_var_with_hint`, 8 seemed like a reasonable guess with a margin of safety.",
+      "parentUuid": "b596c542_3d5cccc0",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a48def72_21a359f9",
         "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
         "patchSetId": 2
@@ -78,6 +126,30 @@
       "writtenOn": "2024-09-03T23:54:14Z",
       "side": 1,
       "message": "optional: I tend to group things a bit when it\u0027s all the same reasoning, e.g. \"all parameters are not retained and outlive the call\". But it\u0027s up to you, being specific is fine too",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 95
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b85f9fc4_362de840",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-04T18:23:56Z",
+      "side": 1,
+      "message": "This was written on autopilot. I\u0027ll condense a little.",
+      "parentUuid": "a48def72_21a359f9",
       "range": {
         "startLine": 81,
         "startChar": 0,
@@ -113,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0c1d6e3_28ff066e",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-04T18:23:56Z",
+      "side": 1,
+      "message": "I ran into problems trying to return references to iterator-owned structures in `next`. AFAICT, it is not possible due to the signature of `next` not having the correct slots to specify the lifetimes. This means the var value buffer would need to be copied out each time, and it means the iterator is responsible for picking a good buffer size for all variables.\n\nIf you think the copying and default buffer size is a reasonable tradeoff, then I\u0027ll change the signature to return the var args and value and keep the token internal to the iterator.",
+      "parentUuid": "08bc106f_4b7ed50c",
+      "range": {
+        "startLine": 266,
+        "startChar": 4,
+        "endLine": 266,
+        "endChar": 70
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba1b7c75_172b1f77",
         "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
         "patchSetId": 2
@@ -124,6 +220,30 @@
       "writtenOn": "2024-09-03T23:54:14Z",
       "side": 1,
       "message": "IIUC the `unchecked` version is just an optimization, can we just use `from_utf8` here and not require `unsafe`?",
+      "range": {
+        "startLine": 376,
+        "startChar": 23,
+        "endLine": 376,
+        "endChar": 42
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78defc66_e9b59156",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-04T18:23:56Z",
+      "side": 1,
+      "message": "No reason we can\u0027t use `from_utf8`, but the `from_raw_parts` call forces the `unsafe` block anyway.",
+      "parentUuid": "ba1b7c75_172b1f77",
       "range": {
         "startLine": 376,
         "startChar": 23,
@@ -159,6 +279,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3f8b644_a776f735",
+        "filename": "gbl/libefi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-04T18:23:56Z",
+      "side": 1,
+      "message": "There are two catches that make me hesitant to use `arrayvec` due to uninitialized memory.\n\nThe relevant arrayvec implementation would look like this:\n```\nimpl\u003c\u0027a\u003e Iterator for VarIterator\u003c\u0027a\u003e {\n    type Item \u003d (ArrayVec\u003cGblEfiFastbootArg, MAX_ARGS\u003e, Token);\n    fn next(\u0026mut self) -\u003e Option\u003cSelf::Item\u003e {\n        let mut args \u003d ArrayVec::\u003cGblEfiFastbootArg, MAX_ARGS\u003e::new();\n        unsafe { args.set_len(MAX_ARGS) };\n        ...\n        let (len, token) \u003d self.protocol.get_next_var_args(args.as_mut_slice(), self.token).ok()?;\n        args.truncate(len);\n        ...\n```\n\n* It\u0027s not clear if it\u0027s safe or valid to force the max length of the arrayvec so we can get the correctly sized slice as an outparam. I would imagine yes because the elements are trivially constructible, but I\u0027m not certain.\n* Similarly with the call to truncate: it\u0027s not clear if it\u0027s safe or valid to implicitly call the destructor on MAX_ARGS - len array elements that have not been properly initialized. I would imagine it is because the type of the elements are trivially destructible, but again I\u0027m not certain.\n\nThe `TerminatedArray` deliberatly requires `Default` elements so that those two caveats are bypassed. It\u0027s not an elegant solution, but the number of elements and the fact that they are trivially constructible/destructible means that it shouldn\u0027t be problematic.\n\nAs far as the name is concerned, it\u0027s not a great name; my initial implementation used a predicate to dynamically determine the end of the array, something like this:\n```\ntrait Terminable: Sized + Default + Copy {\n  fn is_terminus(\u0026self) -\u003e bool;\n}\n\nimpl\u003cT: Terminable, const N: usize\u003e TerminatedArray\u003cT, N\u003e {\n  fn as_slice(\u0026self) -\u003e \u0026[T] {\n    let end \u003d self.storage.iter().position(T::is_terminus).or(N);\n    self.storage[..end]\n  }  \n}\n```\nBut I decided against it.\n\nOne thing I tried to do initially is return a slice on an iterator owned array. It turns out this is not possible because the necessary lifetime parameters are not part of the signature of `next`. Therefore, we need something that owns the values and can be returned by value while also pretending to be dynamically sized.",
+      "parentUuid": "0c6afeb0_fd17e2f9",
+      "range": {
+        "startLine": 86,
+        "startChar": 22,
+        "endLine": 86,
+        "endChar": 37
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6423e6e_d2f9caf1",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
         "patchSetId": 2
@@ -170,6 +314,24 @@
       "writtenOn": "2024-09-04T17:02:03Z",
       "side": 1,
       "message": "Let\u0027s run a clang-format on the file.",
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4f1832_a53adbe9",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-04T18:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6423e6e_d2f9caf1",
       "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -215,6 +377,54 @@
         "startChar": 2,
         "endLine": 51,
         "endChar": 14
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d47cdaa_f280751f",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-04T18:23:56Z",
+      "side": 1,
+      "message": "And any bindgen name ugliness is easily fixable with a quick\n``\nuse ... as GBL_PARTITION_READ;\n```",
+      "parentUuid": "f70bda7c_21f89110",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a17b312_98dfe4aa",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-04T18:23:56Z",
+      "side": 1,
+      "message": "This was a workaround for limitations in bindgen and requirements for UEFI definitions.\n\nBindgen does not create constants for `#define` definitions, and there is not a way to force it to. My guess is because `#define` is strictly more flexible, and trying to make a heuristic for the simple constants case runs into caveats very quickly.\nPutting the definitions into enum variants creates constants in the generated rust surface.\n\nI remember reading that enum parameters were discouraged by the UEFI protocol style guide, but cannot find the reference anywhere. Since C lets us cheat and just cast enum values to uint64_t, I\u0027ll remove the definitions and just have the enum.",
+      "parentUuid": "8a3ec81d_ae2d625d",
+      "range": {
+        "startLine": 51,
+        "startChar": 17,
+        "endLine": 51,
+        "endChar": 48
       },
       "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
