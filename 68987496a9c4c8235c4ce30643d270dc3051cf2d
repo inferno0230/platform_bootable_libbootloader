@@ -44,6 +44,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b596c542_3d5cccc0",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-04T17:02:03Z",
+      "side": 1,
+      "message": "I might have missed. Is this a constraint we enforce for of our protocol?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a48def72_21a359f9",
         "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
         "patchSetId": 2
@@ -60,6 +83,29 @@
         "startChar": 0,
         "endLine": 85,
         "endChar": 95
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08bc106f_4b7ed50c",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-04T17:02:03Z",
+      "side": 1,
+      "message": "Let\u0027s output the value here as well so that caller don\u0027t have to bother passing a `hint` correctly",
+      "range": {
+        "startLine": 266,
+        "startChar": 4,
+        "endLine": 266,
+        "endChar": 70
       },
       "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -107,6 +153,23 @@
         "endLine": 86,
         "endChar": 37
       },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6423e6e_d2f9caf1",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-04T17:02:03Z",
+      "side": 1,
+      "message": "Let\u0027s run a clang-format on the file.",
       "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
