@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76199b92_07b21043",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-04T17:56:07Z",
+      "side": 1,
+      "message": "Code looks good, but the failing test might indicate that Cuttlefish has both a vendor DTB and a UEFI DTB, and needs to prefer the UEFI one?\n\nWe\u0027re working on some UEFI protocols to let the firmware select which DT to use when there\u0027s multiple to choose from, but for now we might need a short-term workaround. Maybe prefer the UEFI table if both exist, would that solve your use case?",
+      "revId": "2f5db0095654cf5580fd4216f1c6796dac42bde1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
