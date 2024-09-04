@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0e0af0_650f72d6",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-04T08:36:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06ee7299_bed7f6da",
+      "revId": "00bea3c159e52126780a11ec483c0e8c0e8b81b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3a784bc_31c7237f",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-03T19:50:08Z",
       "side": 1,
       "message": "optional: now that we have support for buffer size errors, we may want to remove this and properly handle buffer size errors in `get_verify_partitions()` so we don\u0027t have to add this mock and then remove it later.",
+      "range": {
+        "startLine": 139,
+        "startChar": 19,
+        "endLine": 139,
+        "endChar": 46
+      },
+      "revId": "00bea3c159e52126780a11ec483c0e8c0e8b81b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1828b10c_19776cc8",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-04T08:36:04Z",
+      "side": 1,
+      "message": "Did small refactor in \nChange-Id: I44445c206a85ae7dc51b41e84358985ed1cd68a9\n\n(previous CL in this chain)\nIt also would benefit from refactoring and using mocks in test. Will add them if changes are fine.",
+      "parentUuid": "d3a784bc_31c7237f",
       "range": {
         "startLine": 139,
         "startChar": 19,
