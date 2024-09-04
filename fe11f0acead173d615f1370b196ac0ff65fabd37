@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e58ef64_74f187b9",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-04T13:34:24Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ve merged the changes.",
+      "parentUuid": "d1236e33_6c6b62c2",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 51
+      },
+      "revId": "fe11f0acead173d615f1370b196ac0ff65fabd37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8333839_eda261fa",
@@ -61,6 +85,30 @@
       "writtenOn": "2024-08-20T17:15:17Z",
       "side": 1,
       "message": "optional: looks like `DecodeErrorStatus` implements `Debug`, it might be useful to log the error here (but not the partial data since it might be very large)",
+      "range": {
+        "startLine": 217,
+        "startChar": 64,
+        "endLine": 217,
+        "endChar": 65
+      },
+      "revId": "fe11f0acead173d615f1370b196ac0ff65fabd37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1feaa61_d09da8d5",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-04T13:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8333839_eda261fa",
       "range": {
         "startLine": 217,
         "startChar": 64,
@@ -188,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1c50c9_0b9f94e2",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-04T13:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f06a08a9_d8e37290",
+      "range": {
+        "startLine": 225,
+        "startChar": 45,
+        "endLine": 225,
+        "endChar": 51
+      },
+      "revId": "fe11f0acead173d615f1370b196ac0ff65fabd37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3944e2ff_9d31a624",
@@ -201,6 +273,30 @@
       "writtenOn": "2024-08-20T17:15:17Z",
       "side": 1,
       "message": "I think we need to snap this down to the next `KERNEL_ALIGNMENT` address like we did in the first split above.",
+      "range": {
+        "startLine": 231,
+        "startChar": 47,
+        "endLine": 231,
+        "endChar": 58
+      },
+      "revId": "fe11f0acead173d615f1370b196ac0ff65fabd37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "589ada5f_68eee3cd",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-04T13:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3944e2ff_9d31a624",
       "range": {
         "startLine": 231,
         "startChar": 47,
