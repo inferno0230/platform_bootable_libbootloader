@@ -209,7 +209,7 @@ impl Protocol<'_, GblImageLoadingProtocol> {
     /// Err(err) - if error occurred.
     /// Ok(len) - will return maximum number of `GblPartitionName`s that will copied in
     /// [get_verify_partitions]. Indicating expected GblPartitionName slice size.
-    pub fn get_verify_partitions_count(&self) -> Result<usize> {
+    fn get_verify_partitions_count(&self) -> Result<usize> {
         let mut partition_count = 0usize;
 
         // SAFETY:
@@ -236,11 +236,18 @@ impl Protocol<'_, GblImageLoadingProtocol> {
     /// [get_verify_partitions_count] can be used to get expected length for partition_names.
     ///
     /// # Result
+    /// Err(BufferTooSmall(Some(size))) - when provided `partition_names` is less than expected
+    /// `size`
     /// Err(err) - if error occurred.
     /// Ok(len) - will return number of `GblPartitionName`s copied to `partition_names` slice.
     pub fn get_verify_partitions(&self, partition_names: &mut [GblPartitionName]) -> Result<usize> {
         let partition_count_in: usize = partition_names.len();
         let mut partition_count: usize = partition_count_in;
+
+        let expected_count = self.get_verify_partitions_count()?;
+        if expected_count > partition_count {
+            return Err(Error::BufferTooSmall(Some(expected_count)));
+        }
 
         // SAFETY:
         // `self.interface()?` guarantees self.interface is non-null and points to a valid object
@@ -448,6 +455,7 @@ mod test {
     }
     #[test]
     fn test_proto_get_partitions_zero_len() {
+        const EXPECTED_PARTITIONS_NUM: usize = 1;
         unsafe extern "C" fn get_verify_partitions(
             _: *mut EfiImageLoadingProtocol,
             number_of_partitions: *mut usize,
@@ -457,7 +465,7 @@ mod test {
             // `number_of_partitions` must be valid pointer to usize
             let number_of_partitions = unsafe { number_of_partitions.as_mut() }.unwrap();
             assert_eq!(*number_of_partitions, 0);
-            *number_of_partitions = 1;
+            *number_of_partitions = EXPECTED_PARTITIONS_NUM;
             EFI_STATUS_SUCCESS
         }
 
@@ -473,8 +481,11 @@ mod test {
             );
             let mut partitions: [GblPartitionName; 0] = Default::default();
 
-            let verify_partitions_len = protocol.get_verify_partitions(&mut partitions).unwrap();
-            assert_eq!(verify_partitions_len, 1);
+            let verify_partitions_res = protocol.get_verify_partitions(&mut partitions);
+            assert_eq!(
+                verify_partitions_res.unwrap_err(),
+                Error::BufferTooSmall(Some(EXPECTED_PARTITIONS_NUM))
+            );
         });
     }
 
@@ -485,11 +496,19 @@ mod test {
             number_of_partitions: *mut usize,
             partitions: *mut GblPartitionName,
         ) -> EfiStatus {
-            assert!(!partitions.is_null());
             // SAFETY
             // `number_of_partitions` must be valid pointer to usize
             let number_of_partitions = unsafe { number_of_partitions.as_mut() }.unwrap();
+
+            // First call is to check expect partitions number
+            if partitions.is_null() && *number_of_partitions == 0usize {
+                *number_of_partitions = 1;
+                return EFI_STATUS_SUCCESS;
+            }
+
+            assert!(!partitions.is_null());
             assert!(*number_of_partitions > 0);
+
             // SAFETY
             // `partitions` must be valid array of size `number_of_partitions`
             let partitions =
@@ -526,11 +545,19 @@ mod test {
             partitions: *mut GblPartitionName,
         ) -> EfiStatus {
             let printable_utf16 = get_printable_utf16();
-            assert!(!partitions.is_null());
             // SAFETY
             // `number_of_partitions` must be valid pointer to usize
             let number_of_partitions = unsafe { number_of_partitions.as_mut() }.unwrap();
+
+            // First call is to check expect partitions number
+            if partitions.is_null() && *number_of_partitions == 0usize {
+                *number_of_partitions = PARTITIONS_MAX;
+                return EFI_STATUS_SUCCESS;
+            }
+
+            assert!(!partitions.is_null());
             assert!(*number_of_partitions > 0);
+
             // SAFETY
             // `partitions` must be valid array of size `number_of_partitions`
             let partitions =
@@ -587,11 +614,19 @@ mod test {
             number_of_partitions: *mut usize,
             partitions: *mut GblPartitionName,
         ) -> EfiStatus {
-            assert!(!partitions.is_null());
             // SAFETY
             // `number_of_partitions` must be valid pointer to usize
             let number_of_partitions = unsafe { number_of_partitions.as_mut() }.unwrap();
+
+            // First call is to check expect partitions number
+            if partitions.is_null() && *number_of_partitions == 0usize {
+                *number_of_partitions = 2;
+                return EFI_STATUS_SUCCESS;
+            }
+
+            assert!(!partitions.is_null());
             assert!(*number_of_partitions > 0);
+
             // SAFETY
             // `partitions` must be valid array of size `number_of_partitions`
             let partitions =
@@ -634,10 +669,17 @@ mod test {
             number_of_partitions: *mut usize,
             partitions: *mut GblPartitionName,
         ) -> EfiStatus {
-            assert!(!partitions.is_null());
             // SAFETY
             // `number_of_partitions` must be valid pointer to usize
             let number_of_partitions = unsafe { number_of_partitions.as_mut() }.unwrap();
+
+            // First call is to check expect partitions number
+            if partitions.is_null() && *number_of_partitions == 0usize {
+                *number_of_partitions = 0;
+                return 0;
+            }
+
+            assert!(!partitions.is_null());
             assert!(*number_of_partitions > 0);
             *number_of_partitions = 0;
             EFI_STATUS_SUCCESS
