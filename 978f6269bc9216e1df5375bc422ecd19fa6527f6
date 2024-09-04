@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f90576_0799d482",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-04T21:01:48Z",
+      "side": 1,
+      "message": "nit: you probably tried this, but could this either be omitted or use `\u0027_` since we don\u0027t seem to actually use this lifetime anywhere?",
+      "range": {
+        "startLine": 149,
+        "startChar": 25,
+        "endLine": 149,
+        "endChar": 29
+      },
+      "revId": "978f6269bc9216e1df5375bc422ecd19fa6527f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
