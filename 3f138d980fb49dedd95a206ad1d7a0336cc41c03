@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a28255_96def6fa",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-04T16:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6997d291_8db6e4aa",
+      "range": {
+        "startLine": 88,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "3f138d980fb49dedd95a206ad1d7a0336cc41c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc760b6d_4322ff18",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "nit: another option is to cut 8 bytes aligned buffer from the main `load` buffer as we do for all other buffers here. The annoying part about that is we need to be careful to properly skip this buffer in the end of the function in that case.\n\nSince the whole demo code isn\u0027t really final, I\u0027m ok with additional allocation option.",
       "parentUuid": "fc760b6d_4322ff18",
+      "range": {
+        "startLine": 323,
+        "startChar": 41,
+        "endLine": 323,
+        "endChar": 56
+      },
+      "revId": "3f138d980fb49dedd95a206ad1d7a0336cc41c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e34637d_6098e347",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-04T16:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02c7147d_a3cddf1c",
       "range": {
         "startLine": 323,
         "startChar": 41,
@@ -118,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9fd4f47_070ce115",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-04T16:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df414035_8be8f813",
+      "range": {
+        "startLine": 339,
+        "startChar": 30,
+        "endLine": 339,
+        "endChar": 49
+      },
+      "revId": "3f138d980fb49dedd95a206ad1d7a0336cc41c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbe75910_44ed70ad",
@@ -131,6 +203,30 @@
       "writtenOn": "2024-08-28T23:54:10Z",
       "side": 1,
       "message": "nit: if you only care about half of the split it\u0027s cleaner to just use the slice notation:\n\n```\nlet fdt_bytes \u003d fdt_bytes_buffer[..vendor_dtb_size.try_into().unwrap()];\n```",
+      "range": {
+        "startLine": 351,
+        "startChar": 33,
+        "endLine": 351,
+        "endChar": 100
+      },
+      "revId": "3f138d980fb49dedd95a206ad1d7a0336cc41c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f41424_125913b5",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-04T16:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbe75910_44ed70ad",
       "range": {
         "startLine": 351,
         "startChar": 33,
