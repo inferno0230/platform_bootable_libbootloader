@@ -21,11 +21,11 @@
  * defining the magled symbols that simply jump to the correct target.
  */
 
-.global ___chkstk
+/*.global ___chkstk
 .global __alloca
 
 ___chkstk:
     jmp ____chkstk
 
 __alloca:
-    jmp ___alloca
+    jmp ___alloca*/
