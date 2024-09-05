@@ -34,6 +34,24 @@
       "parentUuid": "76199b92_07b21043",
       "revId": "2f5db0095654cf5580fd4216f1c6796dac42bde1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05997a29_1a010cec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-05T15:56:29Z",
+      "side": 1,
+      "message": "Hmm yeah that definitely doesn\u0027t sound like a real DTB - @dimorinny@google.com do you know why the RISC-V vendor boot image might contain a bogus DTB section? I\u0027m not sure where/how these images get assembled.\n\nIn this case if it\u0027s just garbage, another workaround option could be to try to call `Fdt::new()` on the vendor contents first, and the automatically fallback to the EFI devicetree if it doesn\u0027t look valid.",
+      "parentUuid": "dd78fcc6_22ab737a",
+      "revId": "2f5db0095654cf5580fd4216f1c6796dac42bde1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
