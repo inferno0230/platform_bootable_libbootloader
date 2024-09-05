@@ -180,7 +180,7 @@ impl<B: BlockIoAsync> PartitionIo<'_, '_, B> {
 
     /// A helper to do sparse write for simplifying error handling.
     async fn do_write_sparse(&mut self, off: u64, img: &mut [u8]) -> Result<(), Error> {
-        self.check_rw_range(
+        let off = self.check_rw_range(
             off,
             is_sparse_image(img).map_err(|_| Error::InvalidInput)?.data_size(),
         )?;
@@ -489,12 +489,20 @@ mod test {
     fn test_write_sparse() {
         let sparse_raw = include_bytes!("../testdata/sparse_test_raw.bin");
         let mut sparse = include_bytes!("../testdata/sparse_test.bin").to_vec();
-        let mut raw = (&vec![0u8; sparse_raw.len() + 512][..]).into();
-        let raw = as_raw_part(&mut raw, "raw");
-        block_on(raw.partition_io(Some("raw")).unwrap().write_sparse(1, &mut sparse)).unwrap();
-        let mut expected = vec![0u8; sparse_raw.len() + 512];
-        expected[1..][..sparse_raw.len()].clone_from_slice(sparse_raw);
-        test_part_read(&raw, Some("raw"), &expected, 1, sparse_raw.len().try_into().unwrap());
+        let raw = &vec![0u8; sparse_raw.len() + 512][..];
+        let mut blk = raw.into();
+        let blk = as_raw_part(&mut blk, "raw");
+        block_on(
+            blk.partition_io(Some("raw"))
+                .unwrap()
+                .sub(1, u64::try_from(raw.len() - 1).unwrap())
+                .unwrap()
+                .write_sparse(1, &mut sparse),
+        )
+        .unwrap();
+        let mut expected = vec![0u8; raw.len()];
+        expected[1 + 1..][..sparse_raw.len()].clone_from_slice(sparse_raw);
+        test_part_read(&blk, Some("raw"), &expected, 1, sparse_raw.len().try_into().unwrap());
     }
 
     #[test]
