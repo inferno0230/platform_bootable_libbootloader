@@ -596,6 +596,30 @@
       },
       "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e562184b_d954f162",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-05T17:34:23Z",
+      "side": 1,
+      "message": "That\u0027s my take as well: yes as isolated params, no as struct fields.",
+      "parentUuid": "841f3751_6faa6905",
+      "range": {
+        "startLine": 51,
+        "startChar": 17,
+        "endLine": 51,
+        "endChar": 48
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

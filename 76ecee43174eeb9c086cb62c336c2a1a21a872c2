@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30b8413_dce2f6ba",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-05T17:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68137b22_809b1878",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "76ecee43174eeb9c086cb62c336c2a1a21a872c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5faedefd_bae855bd",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-05T16:24:59Z",
       "side": 1,
       "message": "same re: UpperCamelCase",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 40
+      },
+      "revId": "76ecee43174eeb9c086cb62c336c2a1a21a872c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0b9654_1f9a9f43",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-05T17:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5faedefd_bae855bd",
       "range": {
         "startLine": 52,
         "startChar": 13,
