@@ -326,6 +326,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36fed3b_aaff1256",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-05T16:24:59Z",
+      "side": 1,
+      "message": "Oh right yeah seems fine either way then.",
+      "parentUuid": "78defc66_e9b59156",
+      "range": {
+        "startLine": 376,
+        "startChar": 23,
+        "endLine": 376,
+        "endChar": 42
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c6afeb0_fd17e2f9",
@@ -387,6 +411,30 @@
       "side": 1,
       "message": "Nevermind, this works fine by making a regular array and then constructing an `ArrayVec` from that directly and truncating the size.",
       "parentUuid": "c3f8b644_a776f735",
+      "range": {
+        "startLine": 86,
+        "startChar": 22,
+        "endLine": 86,
+        "endChar": 37
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e240a3f6_6334bb2d",
+        "filename": "gbl/libefi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-05T16:24:59Z",
+      "side": 1,
+      "message": "Perfect, thanks!",
+      "parentUuid": "c1d0b247_6b396941",
       "range": {
         "startLine": 86,
         "startChar": 22,
@@ -516,6 +564,30 @@
       "side": 1,
       "message": "This was a workaround for limitations in bindgen and requirements for UEFI definitions.\n\nBindgen does not create constants for `#define` definitions, and there is not a way to force it to. My guess is because `#define` is strictly more flexible, and trying to make a heuristic for the simple constants case runs into caveats very quickly.\nPutting the definitions into enum variants creates constants in the generated rust surface.\n\nI remember reading that enum parameters were discouraged by the UEFI protocol style guide, but cannot find the reference anywhere. Since C lets us cheat and just cast enum values to uint64_t, I\u0027ll remove the definitions and just have the enum.",
       "parentUuid": "8a3ec81d_ae2d625d",
+      "range": {
+        "startLine": 51,
+        "startChar": 17,
+        "endLine": 51,
+        "endChar": 48
+      },
+      "revId": "68987496a9c4c8235c4ce30643d270dc3051cf2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841f3751_6faa6905",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-05T16:24:59Z",
+      "side": 1,
+      "message": "Ah right I think it was in https://uefi.org/specs/UEFI/2.10/02_Overview.html#data-types:\n\n\u003e ANSI C does not define the size of sign of an enum so they should never be used in structures. ANSI C integer promotion rules make INT32 or UINT32 interchangeable when passed as an argument to a function.\n\nSo if I\u0027m reading that correctly it sounds like it\u0027s OK to use enums for function params, but not in structs?",
+      "parentUuid": "4a17b312_98dfe4aa",
       "range": {
         "startLine": 51,
         "startChar": 17,
