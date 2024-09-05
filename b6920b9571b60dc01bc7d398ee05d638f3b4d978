@@ -46,6 +46,30 @@
       },
       "revId": "b6920b9571b60dc01bc7d398ee05d638f3b4d978",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba61d1b_ebb92e54",
+        "filename": "gbl/libefi/src/protocol/image_loading.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-05T01:18:33Z",
+      "side": 1,
+      "message": "I forgot about this.\nNow I can remove \u0027get_partition_names_count()\u0027 helper.\nChanged it to use size from error.",
+      "parentUuid": "2ce374a1_c132c316",
+      "range": {
+        "startLine": 260,
+        "startChar": 16,
+        "endLine": 260,
+        "endChar": 24
+      },
+      "revId": "b6920b9571b60dc01bc7d398ee05d638f3b4d978",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
