@@ -16,6 +16,24 @@
       "message": "Code looks good, but the failing test might indicate that Cuttlefish has both a vendor DTB and a UEFI DTB, and needs to prefer the UEFI one?\n\nWe\u0027re working on some UEFI protocols to let the firmware select which DT to use when there\u0027s multiple to choose from, but for now we might need a short-term workaround. Maybe prefer the UEFI table if both exist, would that solve your use case?",
       "revId": "2f5db0095654cf5580fd4216f1c6796dac42bde1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd78fcc6_22ab737a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-05T01:25:31Z",
+      "side": 1,
+      "message": "OK. I\u0027m ok with it. I will modify the code. But I tried to look into the failure. That failure is weird. It says the vendor image contains a DTB with 11 bytes. But it is not a DTB, because the magic number doesn\u0027t match. I\u0027m wondering if the test data has some problems. 11 bytes doesn\u0027t sound to me.",
+      "parentUuid": "76199b92_07b21043",
+      "revId": "2f5db0095654cf5580fd4216f1c6796dac42bde1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
