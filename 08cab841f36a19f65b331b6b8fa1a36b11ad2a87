@@ -16,6 +16,24 @@
       "message": "@zyecheng@google.com This still is failing (even with the upgrade of zerocopy that you can fetch from https://android-review.git.corp.google.com/c/platform/external/rust/crates/zerocopy/+/3255562) because of https://github.com/rust-lang/compiler-builtins/commit/d32d5eeeb565c3c6f4288976e4bc07d82d9694fd which has also removed the `chkstk` implementation from the x86_64.rs file. Do you know what else might need to be changed on your side? The error I\u0027m seeing from my build is:\n\n```\n          lld: error: undefined symbol: ___chkstk\n          \u003e\u003e\u003e referenced by _efi_arch_deps_x86_64.lib(deps.o):(__chkstk)\n```",
       "revId": "08cab841f36a19f65b331b6b8fa1a36b11ad2a87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e586236_88db69eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2024-09-06T06:57:24Z",
+      "side": 1,
+      "message": "I tried removing the expected superfluous `__chkstk` from the x86_64/deps.S file but then it claims that nobody has implemented this function, even though you should be getting it via compiler_builtins. I suspect that https://github.com/rust-lang/compiler-builtins/commit/d32d5eeeb565c3c6f4288976e4bc07d82d9694fd accidentally removed too much (by dropping these symbols entirely, rather than keeping their Rust reimplementations of it).",
+      "parentUuid": "b3531f12_af56c8e7",
+      "revId": "08cab841f36a19f65b331b6b8fa1a36b11ad2a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
