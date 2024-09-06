@@ -34,6 +34,24 @@
       "parentUuid": "b3531f12_af56c8e7",
       "revId": "08cab841f36a19f65b331b6b8fa1a36b11ad2a87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2c6089_2985d687",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2024-09-06T07:04:09Z",
+      "side": 1,
+      "message": "Alright I realized that I also needed to fix something related to x86/deps.S as well, and that allowed things to build. This patch feels extremely hacky, but if you can help me understand if I\u0027m on the right track tomorrow, I\u0027d like to clean it up.",
+      "parentUuid": "5e586236_88db69eb",
+      "revId": "08cab841f36a19f65b331b6b8fa1a36b11ad2a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
