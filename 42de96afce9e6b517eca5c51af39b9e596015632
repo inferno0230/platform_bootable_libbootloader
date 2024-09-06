@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b21667_27fb4854",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-06T22:03:48Z",
+      "side": 1,
+      "message": "A new file BUILD.avb.bazel is modified for moving the compiler option. Might need a code review vote again.",
+      "revId": "42de96afce9e6b517eca5c51af39b9e596015632",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

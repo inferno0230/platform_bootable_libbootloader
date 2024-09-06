@@ -54,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "13a58f27_63cd4389",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-06T22:03:48Z",
+      "side": 1,
+      "message": "Good idea. Moved into BUILD.avb.bazel.",
+      "parentUuid": "8fe32600_c6bafbe8",
+      "revId": "b03bb27b39aca6042bbef2eaa8c66b1f115a8fd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8c4748fc_1b7c2fb0",
         "filename": "gbl/toolchain/gbl_workspace_util.bzl",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2024-09-06T18:59:52Z",
       "side": 1,
       "message": "Nit: We can separate this out if that makes it easier for you to test too.",
+      "revId": "b03bb27b39aca6042bbef2eaa8c66b1f115a8fd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8978540e_21ab097c",
+        "filename": "gbl/toolchain/gbl_workspace_util.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-06T22:03:48Z",
+      "side": 1,
+      "message": "Looks like all presubmit tests can pass. Let\u0027s make the switch here together.",
+      "parentUuid": "8c4748fc_1b7c2fb0",
       "revId": "b03bb27b39aca6042bbef2eaa8c66b1f115a8fd4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
