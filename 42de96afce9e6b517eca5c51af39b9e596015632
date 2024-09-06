@@ -16,6 +16,23 @@
       "message": "A new file BUILD.avb.bazel is modified for moving the compiler option. Might need a code review vote again.",
       "revId": "42de96afce9e6b517eca5c51af39b9e596015632",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbc24b3_0e63a3fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2024-09-06T22:20:35Z",
+      "side": 1,
+      "message": "Thank you so much for cleaning this up and making sure that it can be upgraded!",
+      "revId": "42de96afce9e6b517eca5c51af39b9e596015632",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
