@@ -183,7 +183,11 @@ cc_flags_common = [
 # x86_64 UEFI targets
 gbl_clang_cc_toolchain(
     name = "x86_64_uefi_clang_cc_toolchain",
-    cc_flags = cc_flags_common,
+    cc_flags = cc_flags_common + [
+        # libavb uses more than 4K of stack space. This prevents the compiler from inserting
+        # _chkstk()
+        "-mstack-probe-size=8192",
+    ],
     target_cpu = "x86_64",
     target_system_triple = "x86_64-unknown-windows-msvc",
 )
@@ -205,6 +209,9 @@ gbl_clang_cc_toolchain(
         # "movsd (%esp),%xmm0" which likely isn't enabled during the bootloader stage and causes
         # crash as a result.
         "-march=i686",
+        # libavb uses more than 4K of stack space. This prevents the compiler from inserting
+        # _chkstk()
+        "-mstack-probe-size=8192",
     ],
     # Safe Exception Handlers is not applicable to EFI systems.
     ld_flags = ["/SAFESEH:no"],
