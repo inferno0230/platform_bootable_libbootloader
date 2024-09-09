@@ -106,6 +106,24 @@
       "parentUuid": "d00d4d01_c683a4fa",
       "revId": "2f5db0095654cf5580fd4216f1c6796dac42bde1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd65427_dfe9eb58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-09T17:47:13Z",
+      "side": 1,
+      "message": "OK. I\u0027ve modified the code. EFI will be prior to the vendorboot image.",
+      "parentUuid": "0849aff0_120bb5d9",
+      "revId": "2f5db0095654cf5580fd4216f1c6796dac42bde1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
