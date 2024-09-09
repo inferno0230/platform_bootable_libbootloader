@@ -88,6 +88,24 @@
       "parentUuid": "51df8079_896980da",
       "revId": "2f5db0095654cf5580fd4216f1c6796dac42bde1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0849aff0_120bb5d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-09T17:13:26Z",
+      "side": 1,
+      "message": "fyi: this problem isn\u0027t riscv specific and should be reproducible on arm64 cf as well. working on enabling arm64 cf checks back here: b/365538301",
+      "parentUuid": "d00d4d01_c683a4fa",
+      "revId": "2f5db0095654cf5580fd4216f1c6796dac42bde1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
