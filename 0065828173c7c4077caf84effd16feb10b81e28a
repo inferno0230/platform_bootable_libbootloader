@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c6d614_a2d22286",
+        "filename": "gbl/efi/arch/aarch64/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-09T21:43:47Z",
+      "side": 1,
+      "message": "nit: if you only care about one of the split parts, it\u0027s slightly more readable to use slice notation instead:\n\n```\nlet kernel_tail_buffer \u003d buffer[kernel_start..]\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 68
+      },
+      "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc871f93_a0bea741",
+        "filename": "gbl/efi/arch/aarch64/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-09T21:43:47Z",
+      "side": 1,
+      "message": "nit: `blocks` makes it sound like each entry will be a block of data, but this is still just byte data. I would maybe name this something like `data` or `contents` for clarity",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2334de95_93c59cd1",
+        "filename": "gbl/efi/arch/aarch64/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-09T21:43:47Z",
+      "side": 1,
+      "message": "optional: it tends to be a little cleaner and easier in Rust to just keep slicing up the buffer rather than tracking an index, so that the next chunk we\u0027re looking at will always be at index 0. If it turns out to be more complicated though, this is OK too.",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 31
+      },
+      "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5a7590_1ad93789",
+        "filename": "gbl/efi/arch/aarch64/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-09T21:43:47Z",
+      "side": 1,
+      "message": "optional: should we do anything if there are an unexpected \u003c4 blocks leftover here? Maybe just log a warning with `efi_println!()`? We probably don\u0027t need to error out but might be useful to warn for debug purposes.",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95c82ef_8226d8d1",
+        "filename": "gbl/efi/arch/aarch64/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-09T21:43:47Z",
+      "side": 1,
+      "message": "Number types like [`u32`](https://doc.rust-lang.org/std/primitive.u32.html) contain some nice helpers to do this kind of thing for you. Here I think it would be something like:\n\n```\nlet block_size \u003d u32::from_le_bytes(blocks[idx..idx+4]).try_into().unwrap();\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 61
+      },
+      "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d07ceaa_ecafc1a8",
+        "filename": "gbl/efi/arch/aarch64/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-09T21:43:47Z",
+      "side": 1,
+      "message": "optional: can we use `get_maximum_output_size()` here to make sure we have the right sized buffer? (https://docs.rs/lz4_flex/latest/lz4_flex/block/fn.get_maximum_output_size.html)\n\nOr is the theoretic maximum really large and we\u0027re going lower here?",
+      "range": {
+        "startLine": 69,
+        "startChar": 52,
+        "endLine": 69,
+        "endChar": 72
+      },
+      "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2301b170_53516ec8",
+        "filename": "gbl/efi/arch/aarch64/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-09T21:43:47Z",
+      "side": 1,
+      "message": "We\u0027re doing quite a bit of allocating any copying here. AFAICT each loop has:\n\n1. initial 8MiB vector allocation\n2. sub-vector allocation and copy with `to_vec()`\n3. main vector growth (likely requiring re-allocation and copy) and an additional sub-vector copy with `append()`\n\nCan we instead use `resize()` to grow the main vector so that it has enough buffer at the end, and then decompress directly into it?\n\n(Eventually we may want to optimize further by pre-allocating a larger main vector to try to reduce the number of re-allocations for growth, but we probably don\u0027t have to worry about that initially)",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 72
+      },
+      "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96939dc4_1ebb2a6e",
+        "filename": "gbl/efi/arch/aarch64/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-09T21:43:47Z",
+      "side": 1,
+      "message": "Let\u0027s add a few unittests here as well, we just recently enabled testing the EFI code by mocking out the EFI entry point. I think something like this should work, let me know if you have any problems:\n\n```\n#[cfg(test)]\nmod test {\n    use super::*;\n    // You\u0027ll need to add a test dependency on \"@gbl//libefi:mocks\"\n    use efi_mocks::MockEfi;\n\n    #[test]\n    fn ops_write_trait() {\n        let mut mock_efi \u003d MockEfi::new();\n        let installed \u003d mock_efi.install();\n        \n        let original_data \u003d ...;\n        let compressed_data \u003d compress(original_data);\n        \n        let buffer \u003d vec![...];\n        // Copy compressed data somewhere in buffer.\n        \n        let offset \u003d decompress_kernel(installed.entry(), ...));\n        assert_eq!(buffer[offset..], original_data);\n    }\n}\n```",
+      "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
