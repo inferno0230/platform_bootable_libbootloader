@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea07a4d_cf985214",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-09T18:08:23Z",
+      "side": 1,
+      "message": "nit: it\u0027s slightly more compact to fold small conditions like this into the match statement:\n\n```\nlet fdt_bytes \u003d match ... {\n  Some(...) \u003d\u003e ...,\n  None if vendor_dtb_size \u003e 0 \u003d\u003e ...,\n  None \u003d\u003e ...\n}\n```\n\nThis just lets us avoid one more level of indentation so helps readability a bit.",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 36
+      },
+      "revId": "8e43ddf503d0b649494cc91a4ba959837dc8773d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1569e63d_5eee1022",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-09T18:08:23Z",
+      "side": 1,
+      "message": "optional nit: if possible it might be a little cleaner to just use `\u0026mut []` here, to make it clearer that we aren\u0027t actually pulling DT data from anywhere.",
+      "range": {
+        "startLine": 369,
+        "startChar": 16,
+        "endLine": 369,
+        "endChar": 42
+      },
+      "revId": "8e43ddf503d0b649494cc91a4ba959837dc8773d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
