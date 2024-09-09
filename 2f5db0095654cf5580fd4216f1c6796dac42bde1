@@ -70,6 +70,24 @@
       "parentUuid": "05997a29_1a010cec",
       "revId": "2f5db0095654cf5580fd4216f1c6796dac42bde1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00d4d01_c683a4fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-09T14:21:38Z",
+      "side": 1,
+      "message": "I tried to quickly work around this issue with aosp/3259951, but it doesn\u0027t work right away. I don\u0027t want to block you, so either workaround (prioritizing EFI FDT or pre-checking the FDT header) works for me",
+      "parentUuid": "51df8079_896980da",
+      "revId": "2f5db0095654cf5580fd4216f1c6796dac42bde1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
