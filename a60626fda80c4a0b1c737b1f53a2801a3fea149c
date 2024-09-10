@@ -16,6 +16,29 @@
       "message": "Can be useful to move it to the separate method (such as `boot_header_elements`) the same way it\u0027s been done for the `vendor_boot`.",
       "revId": "a60626fda80c4a0b1c737b1f53a2801a3fea149c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa5378e_0fe981df",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-10T15:52:49Z",
+      "side": 1,
+      "message": "optional: it might be cleaner to just extract this value along with the other stuff when we parse the headers above, so we don\u0027t have to re-match on the header version here.",
+      "range": {
+        "startLine": 384,
+        "startChar": 12,
+        "endLine": 384,
+        "endChar": 47
+      },
+      "revId": "a60626fda80c4a0b1c737b1f53a2801a3fea149c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
