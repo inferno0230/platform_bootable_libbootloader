@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee2351f0_db883ce8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-10T20:18:09Z",
+      "side": 1,
+      "message": "+cc a bunch of folks who might be impacted here - we\u0027re going to be transitioning some EFI code into libgbl, please LMK if anything seems too disruptive to any of your CLs and we can try to find ways to avoid stepping on each others\u0027 toes",
+      "revId": "1a9f3a6a1093b11ad35c6506554f995a1c153fcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
