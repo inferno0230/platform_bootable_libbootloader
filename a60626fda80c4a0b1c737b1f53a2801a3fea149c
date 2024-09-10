@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "403b441f_64083fde",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-10T13:26:35Z",
+      "side": 1,
+      "message": "Can be useful to move it to the separate method (such as `boot_header_elements`) the same way it\u0027s been done for the `vendor_boot`.",
+      "revId": "a60626fda80c4a0b1c737b1f53a2801a3fea149c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
