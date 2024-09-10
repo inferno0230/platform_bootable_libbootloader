@@ -283,6 +283,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41105b2_d09151e6",
+        "filename": "gbl/efi/arch/aarch64/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-10T14:52:01Z",
+      "side": 1,
+      "message": "Oops I misread those docs, thanks for the explanation.",
+      "parentUuid": "c8b86cb7_8be7db9d",
+      "range": {
+        "startLine": 69,
+        "startChar": 52,
+        "endLine": 69,
+        "endChar": 72
+      },
+      "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2301b170_53516ec8",
@@ -332,6 +356,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14a4744b_59825a0f",
+        "filename": "gbl/efi/arch/aarch64/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-10T14:52:01Z",
+      "side": 1,
+      "message": "\u003e resize the vector to original_size + 8MB, and decompress onto the extended part, and then resize (reduce) it back to original_size + uncompressed_size?\n\nYeah that\u0027s what I was thinking, that way we avoid a bunch of these extra sub-allocations and copies.\n\nAn alternative could be to allocate the 8MiB sub-buffer at the beginning of the function rather than re-allocate in each loop, and then we can just extend and copy the exact number of decompressed bytes into the kernel buffer. But in this case we\u0027d want to avoid the extra `to_vec()` call, since that just allocates a very short-lived vector which is immediately copied then dropped.",
+      "parentUuid": "5ba4d13a_bd11fbf9",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 72
+      },
+      "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96939dc4_1ebb2a6e",
         "filename": "gbl/efi/arch/aarch64/src/lib.rs",
         "patchSetId": 1
@@ -361,6 +409,24 @@
       "side": 1,
       "message": "Is there a way to run the test locally?",
       "parentUuid": "96939dc4_1ebb2a6e",
+      "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030829e0_e8781589",
+        "filename": "gbl/efi/arch/aarch64/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-10T14:52:01Z",
+      "side": 1,
+      "message": "Yeah the top-level readme has some instructions (https://android.googlesource.com/platform/bootable/libbootloader/+/1b66a4a6f21b4b0cb27b552074d33f0143e84b3d/gbl/README.md#get-source-tree-and-build):\n\n```\n$ ./tools/bazel test @gbl//tests --extra_toolchains\u003d@gbl//toolchain:all\n```\n\nI think that command has to be run from the GBL root directory `bootable/libbootloader/gbl`? At least that\u0027s where I always run it from.",
+      "parentUuid": "65d191db_37479afd",
       "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
