@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8b4833_2b280c5c",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-11T14:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "403b441f_64083fde",
+      "revId": "a60626fda80c4a0b1c737b1f53a2801a3fea149c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8aa5378e_0fe981df",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-10T15:52:49Z",
       "side": 1,
       "message": "optional: it might be cleaner to just extract this value along with the other stuff when we parse the headers above, so we don\u0027t have to re-match on the header version here.",
+      "range": {
+        "startLine": 384,
+        "startChar": 12,
+        "endLine": 384,
+        "endChar": 47
+      },
+      "revId": "a60626fda80c4a0b1c737b1f53a2801a3fea149c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a526c193_0ef63cb8",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-11T14:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aa5378e_0fe981df",
       "range": {
         "startLine": 384,
         "startChar": 12,
