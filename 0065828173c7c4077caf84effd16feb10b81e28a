@@ -378,6 +378,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a400084_db261e7a",
+        "filename": "gbl/efi/arch/aarch64/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-11T14:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14a4744b_59825a0f",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 72
+      },
+      "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96939dc4_1ebb2a6e",
@@ -427,6 +451,24 @@
       "side": 1,
       "message": "Yeah the top-level readme has some instructions (https://android.googlesource.com/platform/bootable/libbootloader/+/1b66a4a6f21b4b0cb27b552074d33f0143e84b3d/gbl/README.md#get-source-tree-and-build):\n\n```\n$ ./tools/bazel test @gbl//tests --extra_toolchains\u003d@gbl//toolchain:all\n```\n\nI think that command has to be run from the GBL root directory `bootable/libbootloader/gbl`? At least that\u0027s where I always run it from.",
       "parentUuid": "65d191db_37479afd",
+      "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc826ae_faba9ba2",
+        "filename": "gbl/efi/arch/aarch64/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-11T14:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "030829e0_e8781589",
       "revId": "0065828173c7c4077caf84effd16feb10b81e28a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
