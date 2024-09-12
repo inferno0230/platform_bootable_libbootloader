@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8902b9_59b71531",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-12T16:47:13Z",
+      "side": 1,
+      "message": "We can also mention that we need to derive and append MEM_CONFIG items from efi memory map outputed by `exit_boot_services`",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "revId": "8e23dc54dc55d31d4e3420d796daccad26e8111e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9241c839_6fb5cbc0",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-12T16:47:13Z",
+      "side": 1,
+      "message": "ZBI",
+      "range": {
+        "startLine": 279,
+        "startChar": 78,
+        "endLine": 279,
+        "endChar": 83
+      },
+      "revId": "8e23dc54dc55d31d4e3420d796daccad26e8111e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ee2ba4_acfa3e1b",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-12T16:47:13Z",
+      "side": 1,
+      "message": "ZBI",
+      "range": {
+        "startLine": 292,
+        "startChar": 78,
+        "endLine": 292,
+        "endChar": 83
+      },
+      "revId": "8e23dc54dc55d31d4e3420d796daccad26e8111e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711707c9_2617f9e3",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-12T16:47:13Z",
+      "side": 1,
+      "message": "This is an aarch64 specific thing. For x86* arch we can omit them.",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 1
+      },
+      "revId": "8e23dc54dc55d31d4e3420d796daccad26e8111e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

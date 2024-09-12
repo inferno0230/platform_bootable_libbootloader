@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b038ef2b_dd11a387",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-12T16:47:13Z",
+      "side": 0,
+      "message": "Is this because of the alternate \"misc\" naming on legacy boards?",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "df39887d5610f34b7b32b5e3ae6ac9c9e3972b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
