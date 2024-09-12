@@ -24,14 +24,13 @@ use libgbl::{
 /// Check if the disk GPT layout is a Fuchsia device layout.
 pub fn is_fuchsia_gpt(efi_entry: &EfiEntry) -> Result<()> {
     let mut gpt_devices = find_block_devices(&efi_entry)?;
-    let partitions: [&[&str]; 8] = [
+    let partitions: [&[&str]; 7] = [
         &["zircon_a"],
         &["zircon_b"],
         &["zircon_r"],
         &["vbmeta_a"],
         &["vbmeta_b"],
         &["vbmeta_r"],
-        &["durable_boot"],
         &["fvm"],
     ];
     for partition in partitions {
@@ -72,7 +71,11 @@ pub fn fuchsia_boot_demo(efi_entry: EfiEntry) -> Result<()> {
 
     #[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
     {
-        unimplemented!();
+        // TODO(sergii) copy paste from aarch64
+        let item_size = zbi::ZbiContainer::parse(&mut _zbi_items[..])?.container_size();
+        let (_, remains) = _zbi_items.split_at_mut(item_size);
+        let _ = efi::exit_boot_services(efi_entry, remains).unwrap();
+        unsafe { boot::x86::zbi_boot(_kernel, _zbi_items) };
     }
 
     #[cfg(target_arch = "riscv64")]

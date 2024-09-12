@@ -123,6 +123,7 @@ pub unsafe fn jump_linux_el2_or_lower(kernel: &[u8], ramdisk: &[u8], fdt: &[u8])
 /// Caller must ensure that `zbi_kernel` contains a valid zircon kernel ZBI item.
 pub unsafe fn jump_zircon_el2_or_lower(kernel: &[u8], zbi_item: &[u8]) -> ! {
     assert_ne!(current_el(), ExceptionLevel::EL3);
+    // TODO(sergiip) should we parse kernel for entry offset?
     let (entry, _) =
         ZbiContainer::parse(zbi_item).unwrap().get_kernel_entry_and_reserved_memory_size().unwrap();
     flush_dcache_buffer(kernel);
