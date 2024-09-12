@@ -20,7 +20,9 @@ use crate::{
 };
 use arrayvec::ArrayVec;
 use core::str::{from_utf8, Split};
-use efi_types::{EfiGuid, GblEfiFastbootArg, GblEfiFastbootPolicy, GblEfiFastbootProtocol};
+use efi_types::{
+    EfiGuid, GblEfiFastbootArg, GblEfiFastbootPolicy, GblEfiFastbootProtocol, GblEfiFastbootToken,
+};
 use liberror::{Error, Result};
 
 /// GBL_EFI_FASTBOOT_PROTOCOL
@@ -44,7 +46,7 @@ impl ProtocolInfo for GblFastbootProtocol {
 /// They can also be passed in get_var() to give the backend a hint
 /// on where to find a variable entry.
 #[derive(Copy, Clone, Debug)]
-pub struct Token(*const core::ffi::c_void);
+pub struct Token(GblEfiFastbootToken);
 
 impl Token {
     const fn new() -> Self {
@@ -386,7 +388,7 @@ mod test {
         args_len: usize,
         buffer: *mut u8,
         bufsize: *mut usize,
-        _token: *const c_void,
+        _token: GblEfiFastbootToken,
     ) -> EfiStatus {
         if args.is_null() || buffer.is_null() || bufsize.is_null() {
             return EFI_STATUS_INVALID_PARAMETER;
@@ -429,7 +431,7 @@ mod test {
 
     unsafe extern "C" fn start_var_iterator(
         _: *mut GblEfiFastbootProtocol,
-        token: *mut *const c_void,
+        token: *mut GblEfiFastbootToken,
     ) -> EfiStatus {
         if token.is_null() {
             return EFI_STATUS_INVALID_PARAMETER;
@@ -448,7 +450,7 @@ mod test {
         _: *mut GblEfiFastbootProtocol,
         args: *mut GblEfiFastbootArg,
         args_len: *mut usize,
-        token: *mut *const c_void,
+        token: *mut GblEfiFastbootToken,
     ) -> EfiStatus {
         if args.is_null() || args_len.is_null() || token.is_null() {
             return EFI_STATUS_INVALID_PARAMETER;
