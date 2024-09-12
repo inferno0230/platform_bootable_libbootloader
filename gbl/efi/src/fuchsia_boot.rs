@@ -20,6 +20,10 @@ use libgbl::{
     fuchsia_boot::{zircon_load_verify_abr, zircon_part_name},
     Result,
 };
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+use zbi::{ZbiContainer, ZbiFlags, ZbiType};
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+use zerocopy::ByteSliceMut;
 
 /// Check if the disk GPT layout is a Fuchsia device layout.
 pub fn is_fuchsia_gpt(efi_entry: &EfiEntry) -> Result<()> {
@@ -31,14 +35,16 @@ pub fn is_fuchsia_gpt(efi_entry: &EfiEntry) -> Result<()> {
         &["vbmeta_a"],
         &["vbmeta_b"],
         &["vbmeta_r"],
-        &["durable_boot"],
         &["fvm"],
+        &["misc", "durable_boot"],
     ];
-    for partition in partitions {
-        if !partition.iter().any(|v| gpt_devices.find_partition(*v).is_ok()) {
-            return Err(Error::NotFound.into());
-        }
+    if !partitions
+        .iter()
+        .all(|&partition| partition.iter().any(|v| gpt_devices.find_partition(*v).is_ok()))
+    {
+        return Err(Error::NotFound.into());
     }
+
     Ok(())
 }
 
@@ -72,11 +78,58 @@ pub fn fuchsia_boot_demo(efi_entry: EfiEntry) -> Result<()> {
 
     #[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
     {
-        unimplemented!();
+        let mut zbi_items = zbi::ZbiContainer::parse(&mut _zbi_items[..])?;
+        add_memory_items(&efi_entry, &mut zbi_items)?;
+        let items_size = zbi_items.container_size();
+        let (_, remains) = _zbi_items.split_at_mut(items_size);
+        // `exit_boot_service` returnes EFI memory map that is used to derive and append MEM_CONFIG
+        // items.
+        let _ = efi::exit_boot_services(efi_entry, remains).unwrap();
+        // SAFETY: The kernel has passed libavb verification or device is unlocked, in which case we
+        // assume the caller has addressed all safety and security concerns.
+        unsafe { boot::x86::zbi_boot(_kernel, _zbi_items) };
     }
 
     #[cfg(target_arch = "riscv64")]
     {
         unimplemented!();
     }
+}
+
+// TODO(sergii) correct place? part of some class?
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+fn add_memory_items<B>(efi_entry: &EfiEntry, zbi_items: &mut ZbiContainer<B>) -> Result<()>
+where
+    B: ByteSliceMut + PartialEq,
+{
+    const BUFFER_SIZE: usize = 32 * 1024 / 2;
+    let mut buf = [0u8; BUFFER_SIZE];
+    let _efi_mem_map = efi_entry.system_table().boot_services().get_memory_map(&mut buf)?;
+
+    // TODO add uart and gic_driver
+    let _payload = zbi_items.get_next_payload()?;
+
+    zbi_items.create_entry(ZbiType::MemConfig, 0, ZbiFlags::default(), 0 /*payload len*/)?;
+    Ok(())
+}
+
+// TODO(sergiip) this is from new ZBI bindgen
+#[allow(non_camel_case_types)]
+#[allow(dead_code)]
+type zbi_mem_type_t = u32;
+#[allow(dead_code)]
+const ZBI_MEM_TYPE_RAM: zbi_mem_type_t = 1;
+#[allow(dead_code)]
+const ZBI_MEM_TYPE_PERIPHERAL: zbi_mem_type_t = 2;
+#[allow(dead_code)]
+const ZBI_MEM_TYPE_RESERVED: zbi_mem_type_t = 3;
+#[repr(C)]
+#[derive(Debug, Default, Copy, Clone, PartialEq)]
+#[allow(non_camel_case_types)]
+#[allow(dead_code)]
+struct zbi_mem_range_t {
+    pub paddr: u64,
+    pub length: u64,
+    pub type_: zbi_mem_type_t,
+    pub reserved: u32,
 }
