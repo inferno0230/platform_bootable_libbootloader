@@ -22,6 +22,47 @@
       },
       "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b19909_2e50b3d4",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-13T15:43:31Z",
+      "side": 1,
+      "message": "I forgot if we discussed this, should the `should_stop_in_fastboot` interface be added to this protocol?",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5364421c_0449d79d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "\n  // Misc methods\n  EfiStatus (*should_stop_in_fastboot)(struct GblEfiFastbootProtocol* this,\n                                       bool* should_stop);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
