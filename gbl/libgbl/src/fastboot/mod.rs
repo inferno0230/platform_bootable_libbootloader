@@ -261,114 +261,19 @@ impl<'b, T: TasksExecutor<'b>, G: GblOps<'b>> FastbootImplementation for GblFast
 mod test {
     use super::*;
     use crate::{
-        error::Result as GblResult,
-        ops::{
-            AvbIoResult, BootImages, CertPermanentAttributes, ImageBuffer, ZbiContainer,
-            SHA256_DIGEST_SIZE,
-        },
+        ops::test::FakeGblOps,
         partition::{
             sync_gpt,
             test::{as_gpt_part, as_raw_part},
             PartitionBlockDevice,
         },
-        slots::{BootToken, Cursor},
     };
-    use core::{cmp::max, future::Future, num::NonZeroUsize, pin::pin};
+    use core::{cmp::max, future::Future, pin::pin};
     use fastboot::{test_utils::TestUploadBuilder, MAX_RESPONSE_SIZE};
     use gbl_async::{block_on, poll};
     use gbl_cyclic_executor::CyclicExecutor;
     use gbl_storage_testlib::{BackingStore, TestBlockDevice, TestBlockDeviceBuilder, TestBlockIo};
     use liberror::Error;
-
-    /// Implementation of GblOps for Fastboot tests.
-    struct FbTestGblOps<'a> {
-        partitions: &'a [PartitionBlockDevice<'a, &'a mut TestBlockIo>],
-    }
-
-    impl<'a> GblOps<'a> for FbTestGblOps<'a>
-    where
-        Self: 'a,
-    {
-        type PartitionBlockIo = &'a mut TestBlockIo;
-
-        fn console_out(&mut self) -> Option<&mut dyn Write> {
-            unimplemented!();
-        }
-
-        fn should_stop_in_fastboot(&mut self) -> Result<bool, Error> {
-            unimplemented!();
-        }
-
-        fn preboot(&mut self, boot_images: BootImages) -> Result<(), Error> {
-            unimplemented!();
-        }
-
-        /// Returns the list of partition block devices.
-        fn partitions(
-            &self,
-        ) -> Result<&'a [PartitionBlockDevice<'a, Self::PartitionBlockIo>], Error> {
-            Ok(self.partitions)
-        }
-
-        fn zircon_add_device_zbi_items(
-            &mut self,
-            container: &mut ZbiContainer<&mut [u8]>,
-        ) -> Result<(), Error> {
-            unimplemented!();
-        }
-
-        fn do_fastboot<B: gbl_storage::AsBlockDevice>(
-            &self,
-            cursor: &mut Cursor<B>,
-        ) -> GblResult<()> {
-            unimplemented!();
-        }
-
-        fn load_slot_interface<'b, B: gbl_storage::AsBlockDevice>(
-            &'b mut self,
-            block_device: &'b mut B,
-            boot_token: BootToken,
-        ) -> GblResult<Cursor<'b, B>> {
-            unimplemented!();
-        }
-
-        fn avb_read_is_device_unlocked(&mut self) -> AvbIoResult<bool> {
-            unimplemented!();
-        }
-
-        fn avb_read_rollback_index(&mut self, _rollback_index_location: usize) -> AvbIoResult<u64> {
-            unimplemented!();
-        }
-
-        fn avb_write_rollback_index(
-            &mut self,
-            _rollback_index_location: usize,
-            _index: u64,
-        ) -> AvbIoResult<()> {
-            unimplemented!();
-        }
-
-        fn avb_cert_read_permanent_attributes(
-            &mut self,
-            _attributes: &mut CertPermanentAttributes,
-        ) -> AvbIoResult<()> {
-            unimplemented!();
-        }
-
-        fn avb_cert_read_permanent_attributes_hash(
-            &mut self,
-        ) -> AvbIoResult<[u8; SHA256_DIGEST_SIZE]> {
-            unimplemented!();
-        }
-
-        fn get_image_buffer<'c>(
-            &mut self,
-            image_name: &str,
-            size: NonZeroUsize,
-        ) -> GblResult<ImageBuffer<'c>> {
-            Err(Error::Unsupported.into())
-        }
-    }
 
     /// A test implementation of FastbootUtils.
     #[derive(Default)]
@@ -386,7 +291,7 @@ mod test {
         }
     }
 
-    type TestGblFastboot<'a, 'b> = GblFastboot<'a, 'b, TestGblFbExecutor<'b>, FbTestGblOps<'b>>;
+    type TestGblFastboot<'a, 'b> = GblFastboot<'a, 'b, TestGblFbExecutor<'b>, FakeGblOps<'b>>;
 
     /// Helper to test fastboot variable value.
     fn check_var(gbl_fb: &mut TestGblFastboot, var: &str, args: &str, expected: &str) {
@@ -462,7 +367,7 @@ mod test {
         test_data.add_raw("raw_0", [0xaau8; 4 * 1024]);
         test_data.add_raw("raw_1", [0x55u8; 8 * 1024]);
         let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FbTestGblOps { partitions: &partitions };
+        let mut gbl_ops = FakeGblOps { partitions: &partitions };
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
 
@@ -513,7 +418,7 @@ mod test {
         test_data.add_raw("raw_0", [0xaau8; 4 * 1024]);
         test_data.add_raw("raw_1", [0x55u8; 8 * 1024]);
         let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FbTestGblOps { partitions: &partitions };
+        let mut gbl_ops = FakeGblOps { partitions: &partitions };
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
 
@@ -576,7 +481,7 @@ mod test {
         test_data.add_gpt(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
         test_data.add_gpt(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
         let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FbTestGblOps { partitions: &partitions };
+        let mut gbl_ops = FakeGblOps { partitions: &partitions };
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
 
@@ -618,7 +523,7 @@ mod test {
         test_data.add_gpt(disk_0);
         test_data.add_gpt(disk_1);
         let (parts, dl_buffers) = test_data.get();
-        let mut gbl_ops = FbTestGblOps { partitions: &parts };
+        let mut gbl_ops = FakeGblOps { partitions: &parts };
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
 
@@ -658,7 +563,7 @@ mod test {
         test_data.add_raw("raw_0", [0xaau8; 4 * 1024]);
         test_data.add_raw("raw_1", [0x55u8; 8 * 1024]);
         let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FbTestGblOps { partitions: &partitions };
+        let mut gbl_ops = FakeGblOps { partitions: &partitions };
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
 
@@ -718,7 +623,7 @@ mod test {
         test_data.add_raw("raw_0", [0xaau8; 4 * 1024]);
         test_data.add_raw("raw_1", [0x55u8; 8 * 1024]);
         let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FbTestGblOps { partitions: &partitions };
+        let mut gbl_ops = FakeGblOps { partitions: &partitions };
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
 
@@ -747,7 +652,7 @@ mod test {
         let mut test_data = TestData::new(128 * 1024, 1);
         test_data.add_raw("raw", vec![0u8; raw.len()]);
         let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FbTestGblOps { partitions: &partitions };
+        let mut gbl_ops = FakeGblOps { partitions: &partitions };
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
 
@@ -783,7 +688,7 @@ mod test {
         test_data.add_gpt(dev_sparse.io.storage);
         test_data.add_gpt(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FbTestGblOps { partitions: &partitions };
+        let mut gbl_ops = FakeGblOps { partitions: &partitions };
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
         let mut utils: TestFastbootUtils = Default::default();
@@ -842,7 +747,7 @@ mod test {
         test_data.add_gpt(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         test_data.add_gpt(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
         let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FbTestGblOps { partitions: &partitions };
+        let mut gbl_ops = FakeGblOps { partitions: &partitions };
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
         let mut utils: TestFastbootUtils = Default::default();
@@ -894,7 +799,7 @@ mod test {
         let mut test_data = TestData::new(128 * 1024, 2);
         test_data.add_gpt(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FbTestGblOps { partitions: &partitions };
+        let mut gbl_ops = FakeGblOps { partitions: &partitions };
         // Injects an error.
         partitions[0].partition_io(None).unwrap().dev().io().errors =
             [liberror::Error::Other(None)].into();
