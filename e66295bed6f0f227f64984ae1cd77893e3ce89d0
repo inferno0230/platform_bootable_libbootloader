@@ -487,6 +487,30 @@
       },
       "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74aafba_c0971f29",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-13T18:34:09Z",
+      "side": 1,
+      "message": "It looks like the boot mode protocol is currently folded into the slot protocol. So it will be added there in the current state.\n\nI was thinking this interface is more like a boot interception and independent to boot mode. For example, pressing the f key will intercept the boot into fastboot but it probably shouldn\u0027t affect the boot mode after we `fastboot continue`.",
+      "parentUuid": "43af4f8c_5864e5ad",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
