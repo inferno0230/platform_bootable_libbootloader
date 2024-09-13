@@ -619,6 +619,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b482cb_24b15d96",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T22:06:18Z",
+      "side": 1,
+      "message": "\u003e would it be sufficient to say if BufSize is unchanged then we don\u0027t sent any message?\n\nThat\u0027s tricky because it overlaps the case where the output string exactly fills the output buffer size.\n\nIt seems unlikely that _no_ oem functions within a single implementation produce output relevant for the client.\n\nOn the one hand, the API designer in me is leaning towards leaving it to the callee. On the other hand, you are completely right in that there is one expected caller and multiple expected callees. On the other hand again, there\u0027s a tradeoff between mandatory boilerplate in the callee and more branching options in the design doc.\n\nI\u0027ll add a note that it is the caller\u0027s responsibility to set the first byte to `0` and that the caller is also responsible for reading no further than the first Null terminator or `BufSize`, whichever comes first. That way if the vendor makes a mistake or deliberately decides to remove the boilerplate it will still be within the bounds of the doc.",
+      "parentUuid": "74fd27ea_c78cd0a9",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 30
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13ffd386_a171afeb",

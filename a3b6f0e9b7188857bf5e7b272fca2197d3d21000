@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "042de918_baaf7d51",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T22:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0402645_e42bdcda",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 68
+      },
+      "revId": "a3b6f0e9b7188857bf5e7b272fca2197d3d21000",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb2f89ba_23d181c9",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-13T20:56:29Z",
       "side": 1,
       "message": "Should we add `EFI_UNSUPPORTED` as a possible status code for this case?",
+      "range": {
+        "startLine": 695,
+        "startChar": 12,
+        "endLine": 695,
+        "endChar": 46
+      },
+      "revId": "a3b6f0e9b7188857bf5e7b272fca2197d3d21000",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc6a866_0bd27799",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T22:06:18Z",
+      "side": 1,
+      "message": "Sure, seems reasonable.",
+      "parentUuid": "cb2f89ba_23d181c9",
       "range": {
         "startLine": 695,
         "startChar": 12,
