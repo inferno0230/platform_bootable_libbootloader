@@ -511,6 +511,30 @@
       },
       "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee52cb8e_26118044",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:39:22Z",
+      "side": 1,
+      "message": "\u003e It looks like the boot mode protocol is currently folded into the slot protocol. So it will be added there in the current state.\n\nThat works too, slot protocol makes sense for \"what should we boot\" APIs.\n\n\u003e I was thinking this interface is more like a boot interception and independent to boot mode. For example, pressing the f key will intercept the boot into fastboot but it probably shouldn\u0027t affect the boot mode after we fastboot continue.\n\nYeah that\u0027s true we do have to be careful of that case, I was thinking more of the hardware keys e.g. on smart displays how Vol- and Vol+ trigger recovery or fastboot, that feels like it should be part of the same API, but then it would be weird if `f` trigger lived in a different place than Vol+ trigger and had different effects.\n\nCould we just check once using the slot protocol before entering fastboot, and then we don\u0027t check again after fastboot? To avoid accidentally looping into fastboot repeatedly",
+      "parentUuid": "f74aafba_c0971f29",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
