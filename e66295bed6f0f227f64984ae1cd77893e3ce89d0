@@ -271,6 +271,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "119bf6c8_43d3e448",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T20:56:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fedf6134_c6d63764",
+      "range": {
+        "startLine": 247,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 45
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7012c1cc_ad0930bc",
@@ -561,6 +585,30 @@
       "side": 1,
       "message": "I think it\u0027s more reasonable for the callee to just set `BufSize` to `0` if they don\u0027t care about output. Zeroing requirements on the caller are easy to forget for everyone.",
       "parentUuid": "50484c6e_9cd18a2a",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 30
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74fd27ea_c78cd0a9",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T20:56:29Z",
+      "side": 1,
+      "message": "In most cases I agree with you, but GBL is a bit odd where we control the only expected caller while there are many unknown callee implementations, so we want to make the implementation side as fool-proof and simple as possible.\n\nIn this case while it\u0027s not that hard for all implementations to do something like this first thing, it is a bit of extra boilerplate and easy to forget:\n\n```\nefi_status DoRunOemFunction(..., size_t* buf_size) {\n  size_t original_buf_size \u003d *buf_size;\n  *buf_size \u003d 0;\n  \n  ...\n}\n```\n\nMaybe we don\u0027t need to scan for the terminator though, would it be sufficient to say if `BufSize` is unchanged then we don\u0027t sent any message? Since we require it to be nul-terminated it would be invalid to have a message of `BufSize` bytes.",
+      "parentUuid": "90217c51_c9ea70db",
       "range": {
         "startLine": 447,
         "startChar": 0,

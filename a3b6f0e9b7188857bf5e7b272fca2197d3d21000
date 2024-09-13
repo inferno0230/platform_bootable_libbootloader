@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0402645_e42bdcda",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T20:56:29Z",
+      "side": 1,
+      "message": "Oh oops I apologize, I misread this, I had thought that the callee (i.e. the protocol) was the one that owned `args` which is why I thought it would be useful to mention lifetimes. Since it\u0027s the caller instead, we can probably omit this sentence after all as it\u0027s obvious what the lifetimes should be (but also feel free to keep it if you think it\u0027s useful).",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 68
+      },
+      "revId": "a3b6f0e9b7188857bf5e7b272fca2197d3d21000",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2f89ba_23d181c9",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T20:56:29Z",
+      "side": 1,
+      "message": "Should we add `EFI_UNSUPPORTED` as a possible status code for this case?",
+      "range": {
+        "startLine": 695,
+        "startChar": 12,
+        "endLine": 695,
+        "endChar": 46
+      },
+      "revId": "a3b6f0e9b7188857bf5e7b272fca2197d3d21000",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
