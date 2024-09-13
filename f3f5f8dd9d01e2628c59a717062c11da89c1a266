@@ -16,6 +16,24 @@
       "message": "optional: even though it creates a bit more boilerplate, I generally try to separate test cases into separate functions, mainly for better after-the-fact diagnosis - when running tests locally it\u0027s not as big a deal, but when looking at test logs from a build server, it\u0027s often helpful to know exactly which test cases fail, and when we lump them together like this it stops after the first failure without trying the rest.",
       "revId": "f3f5f8dd9d01e2628c59a717062c11da89c1a266",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3398687b_f5e294b6",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T22:47:18Z",
+      "side": 1,
+      "message": "That\u0027s a fair point.\nWhat I really want is table driven tests, but the `run_test` overhead and the fact we have to use macros to simulate them makes it tedious.",
+      "parentUuid": "202c984f_f8656ae9",
+      "revId": "f3f5f8dd9d01e2628c59a717062c11da89c1a266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
