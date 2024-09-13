@@ -535,6 +535,30 @@
       },
       "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5b8a05_eb9b6f8b",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-13T19:04:55Z",
+      "side": 1,
+      "message": "I see. Yeah the Vol+/- key mechanism should definitely go into bootmode protocols as it is suppose to change the boot mode. Now it seems the serial key trigger should probably be in its own code path, similar to the smart display bootloader where the `f` key is simply an autoboot abort and won\u0027t be triggered before or after if reboot mode is already fastboot. Let\u0027s not worry about this interface for now.",
+      "parentUuid": "ee52cb8e_26118044",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
