@@ -111,6 +111,30 @@
       },
       "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2031bb90_bbc26b47",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-13T18:07:50Z",
+      "side": 1,
+      "message": "The AI suggested one seems reasonable. Let\u0027s see if other folks spot anything missing. But we can always come back and change.",
+      "parentUuid": "9ea57f1b_723591f2",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
