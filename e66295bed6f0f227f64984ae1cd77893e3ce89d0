@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "308854e6_b1a5bd2f",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "I\u0027m a bit wary about providing UI tweaks here, I would want to keep all our markdown files in sync if we do but that seems like a lot of boilerplate and annoyance. Additionally I generally trust the markdown renderer to provide better UI configuration than we will :)\n\nIs there something in this doc in particular that requires a specific style?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a6b1566_ea5c1590",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 5
@@ -43,6 +66,311 @@
         "startChar": 0,
         "endLine": 64,
         "endChar": 23
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bce470b_2c0fc448",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "I would add a small section here describing why we require both nul-termination and the length field, if I was implementing this protocol I would be confused why we have both and an explanation would help.",
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a7f441_67845d97",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "optional: may be useful to indicate here that the input is split on `:` to form these fragments",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 76
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e6901b_1dd5aa8f",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "optional nit: typically I see 80-column wrap for markdown source, but it\u0027s also fine to be shorter if you prefer.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 26
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e45a5e_5def5ff4",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "In what case might this occur with GBL?",
+      "range": {
+        "startLine": 247,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 45
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7012c1cc_ad0930bc",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "This open-source linter is way too aggressive with common English words lol. When I\u0027ve hit this in the past I just switch to a synonym to get around it, e.g. maybe \"Hint matches Args\"",
+      "range": {
+        "startLine": 249,
+        "startChar": 20,
+        "endLine": 249,
+        "endChar": 26
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b78b333_021c4858",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 259,
+        "startChar": 75,
+        "endLine": 259,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ee496a09_74c6f663",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_protocol.md",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "| `EFI_NOT_FOUND`         | The first element of *Args* does not contain a known variable.                                                                                                            |\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cdbaabe_1551e55f",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "For \"should\" items, it\u0027s helpful to describe why e.g. what are the consequences of not doing this?",
+      "range": {
+        "startLine": 314,
+        "startChar": 31,
+        "endLine": 314,
+        "endChar": 41
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47008f3_b0e38e90",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "We should mention how long this needs to live, e.g. when can the caller deallocate or reuse it?",
+      "range": {
+        "startLine": 364,
+        "startChar": 31,
+        "endLine": 364,
+        "endChar": 53
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a6e127_866392bc",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "optional: may be worth being explicit that this will be sent after OEM command completion as an INFO message on success, FAIL message on error, if that is the case. Returning data in out-params on failure is also somewhat unusual, if that is the case we should definitely call this out explicitly.",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 43
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50484c6e_9cd18a2a",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "What if the implementation doesn\u0027t want to provide an error message? It\u0027s a bit awkward to force them to set this parameter in all cases even if they don\u0027t care about output - could we e.g. guarantee `Buf[0]` is initialized to `\\0` and then on return the string is taken as the shorter of `BufSize` and the first `\\0`?",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 30
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ffd386_a171afeb",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "optional: I would add a little more emphasis somewhere that this only sets lock bits and does not clear 0s, just because it would be an easy mistake to make if an implementer isn\u0027t reading carefully.",
+      "range": {
+        "startLine": 579,
+        "startChar": 12,
+        "endLine": 579,
+        "endChar": 29
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f968b341_43151d23",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "Is there any reasonable default we could implement if the device doesn\u0027t have any particular preference? e.g. maybe nothing is allowed when locked and anything is allowed when unlocked by default?",
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a93557d_efa01aa0",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "nit: 80-col line max",
+      "range": {
+        "startLine": 722,
+        "startChar": 99,
+        "endLine": 722,
+        "endChar": 104
       },
       "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -127,6 +455,30 @@
       "side": 1,
       "message": "The AI suggested one seems reasonable. Let\u0027s see if other folks spot anything missing. But we can always come back and change.",
       "parentUuid": "9ea57f1b_723591f2",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43af4f8c_5864e5ad",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T18:20:48Z",
+      "side": 1,
+      "message": "I think we may want a dedicated protocol for this e.g. http://b/337847693. Reason being that we will also want to ask if the device wants to boot into recovery, and it would be awkward if the boot-to-fastboot vs boot-to-recovery logic was in totally separate protocols.",
+      "parentUuid": "2031bb90_bbc26b47",
       "range": {
         "startLine": 61,
         "startChar": 15,
