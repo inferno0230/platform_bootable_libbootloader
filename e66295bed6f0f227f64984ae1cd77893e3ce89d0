@@ -406,6 +406,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a5d94eb_b2eb8faa",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:48:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cdbaabe_1551e55f",
+      "range": {
+        "startLine": 314,
+        "startChar": 31,
+        "endLine": 314,
+        "endChar": 41
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d47008f3_b0e38e90",
@@ -419,6 +443,30 @@
       "writtenOn": "2024-09-13T18:20:48Z",
       "side": 1,
       "message": "We should mention how long this needs to live, e.g. when can the caller deallocate or reuse it?",
+      "range": {
+        "startLine": 364,
+        "startChar": 31,
+        "endLine": 364,
+        "endChar": 53
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "776e5908_3e589a79",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:48:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d47008f3_b0e38e90",
       "range": {
         "startLine": 364,
         "startChar": 31,
