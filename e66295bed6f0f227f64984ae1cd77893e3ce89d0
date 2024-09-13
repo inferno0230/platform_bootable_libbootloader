@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "722556c7_f042d1c9",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:32:07Z",
+      "side": 1,
+      "message": "There are two things that were making it difficult to eyeball parse.\n\nTables by default have no internal or external borders: it is difficult to distinguish between the table and the rest of the doc and between two cells.\n\nSecond, code sections are difficult to distinguish from the prose of the doc. I think github\u0027s rendering adds some CSS to fix those, but it is difficult to read and edit normally. There is nominally a way to force syntax highlighting using `pandoc`, but I can\u0027t make that work either.\n\nI\u0027ll remove the `\u003cstyle\u003e` block.",
+      "parentUuid": "308854e6_b1a5bd2f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a6b1566_ea5c1590",
@@ -88,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e802ffd_0c131e31",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:32:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bce470b_2c0fc448",
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19a7f441_67845d97",
@@ -111,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7570dab_0c385cfc",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:32:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19a7f441_67845d97",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 76
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5e6901b_1dd5aa8f",
@@ -124,6 +190,30 @@
       "writtenOn": "2024-09-13T18:20:48Z",
       "side": 1,
       "message": "optional nit: typically I see 80-column wrap for markdown source, but it\u0027s also fine to be shorter if you prefer.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 26
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c7156c_23d0eb5d",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:32:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5e6901b_1dd5aa8f",
       "range": {
         "startLine": 197,
         "startChar": 0,
@@ -159,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fedf6134_c6d63764",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:32:07Z",
+      "side": 1,
+      "message": "There isn\u0027t a case where it would occur within GBL unless the protocol implementation has bugs. I made the choice not to expose `start_var_iterator` or `get_next_var_args` publically within the Rust wrapper and to instead hide them behind a custom iterator type, which reduces the chance for mistakes in GBL. It still seemed like a good thing to highlight in the docs.",
+      "parentUuid": "d3e45a5e_5def5ff4",
+      "range": {
+        "startLine": 247,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 45
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7012c1cc_ad0930bc",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 5
@@ -170,6 +284,30 @@
       "writtenOn": "2024-09-13T18:20:48Z",
       "side": 1,
       "message": "This open-source linter is way too aggressive with common English words lol. When I\u0027ve hit this in the past I just switch to a synonym to get around it, e.g. maybe \"Hint matches Args\"",
+      "range": {
+        "startLine": 249,
+        "startChar": 20,
+        "endLine": 249,
+        "endChar": 26
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7343edd4_4e699bf3",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:32:07Z",
+      "side": 1,
+      "message": "Lol that was bugging me. Could not figure out what the magic word or phrase was.",
+      "parentUuid": "7012c1cc_ad0930bc",
       "range": {
         "startLine": 249,
         "startChar": 20,
@@ -217,6 +355,30 @@
           ]
         }
       ],
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bce2502_56076b0e",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:32:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b78b333_021c4858",
+      "range": {
+        "startLine": 259,
+        "startChar": 75,
+        "endLine": 259,
+        "endChar": 79
+      },
       "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -290,6 +452,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ffe1b3_f6823a49",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:32:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79a6e127_866392bc",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 43
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50484c6e_9cd18a2a",
@@ -303,6 +489,30 @@
       "writtenOn": "2024-09-13T18:20:48Z",
       "side": 1,
       "message": "What if the implementation doesn\u0027t want to provide an error message? It\u0027s a bit awkward to force them to set this parameter in all cases even if they don\u0027t care about output - could we e.g. guarantee `Buf[0]` is initialized to `\\0` and then on return the string is taken as the shorter of `BufSize` and the first `\\0`?",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 30
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90217c51_c9ea70db",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:32:07Z",
+      "side": 1,
+      "message": "I think it\u0027s more reasonable for the callee to just set `BufSize` to `0` if they don\u0027t care about output. Zeroing requirements on the caller are easy to forget for everyone.",
+      "parentUuid": "50484c6e_9cd18a2a",
       "range": {
         "startLine": 447,
         "startChar": 0,
@@ -336,6 +546,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "268c7fbc_214a393a",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:32:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13ffd386_a171afeb",
+      "range": {
+        "startLine": 579,
+        "startChar": 12,
+        "endLine": 579,
+        "endChar": 29
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f968b341_43151d23",
@@ -353,6 +587,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b247a46_e6c7bada",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:32:07Z",
+      "side": 1,
+      "message": "That seems reasonable.",
+      "parentUuid": "f968b341_43151d23",
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a93557d_efa01aa0",
@@ -366,6 +618,30 @@
       "writtenOn": "2024-09-13T18:20:48Z",
       "side": 1,
       "message": "nit: 80-col line max",
+      "range": {
+        "startLine": 722,
+        "startChar": 99,
+        "endLine": 722,
+        "endChar": 104
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9d74dc_b1c5e1dd",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:32:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a93557d_efa01aa0",
       "range": {
         "startLine": 722,
         "startChar": 99,
@@ -550,6 +826,30 @@
       "writtenOn": "2024-09-13T19:04:55Z",
       "side": 1,
       "message": "I see. Yeah the Vol+/- key mechanism should definitely go into bootmode protocols as it is suppose to change the boot mode. Now it seems the serial key trigger should probably be in its own code path, similar to the smart display bootloader where the `f` key is simply an autoboot abort and won\u0027t be triggered before or after if reboot mode is already fastboot. Let\u0027s not worry about this interface for now.",
+      "parentUuid": "ee52cb8e_26118044",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5913212_da187243",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T19:32:07Z",
+      "side": 1,
+      "message": "\u003e Could we just check once using the slot protocol before entering fastboot, and then we don\u0027t check again after fastboot?\n\nIt seems reasonable to make it the user\u0027s responsibility to handle the (rare) case of wanting to exit and then reenter fastboot by making them restart the device.\n\nI\u0027ll remove the method and documentation here and file a quick bug to add the functionality to the Slot protocol.",
       "parentUuid": "ee52cb8e_26118044",
       "range": {
         "startLine": 61,
