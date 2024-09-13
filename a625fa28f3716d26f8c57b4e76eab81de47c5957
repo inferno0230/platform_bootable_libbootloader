@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1aeeef9_4f0df783",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-13T23:56:01Z",
+      "side": 0,
+      "message": "I removed this one because it seems like we have all the allocation hooks we need, but LMK if we should keep it still",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "a625fa28f3716d26f8c57b4e76eab81de47c5957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
