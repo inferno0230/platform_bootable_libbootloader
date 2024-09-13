@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8668be1_d2e310d6",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T18:00:42Z",
+      "side": 1,
+      "message": "That\u0027s my mistake, I\u0027ve been staring at this doc for too long.",
+      "parentUuid": "2a6b1566_ea5c1590",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88b19909_2e50b3d4",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea57f1b_723591f2",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-13T18:00:42Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s been discussed anywhere, or at least I can\u0027t find it in doc comments or code review comments.\n\nIt seems like a good idea, and no better protocol comes to mind. Is there a doc anywhere that discusses signature/semantics, or is it really just as simple as the AI-suggested signature?",
+      "parentUuid": "88b19909_2e50b3d4",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 37
+      },
       "revId": "e66295bed6f0f227f64984ae1cd77893e3ce89d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
