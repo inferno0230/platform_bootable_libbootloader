@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "982e920e_77dc2760",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-15T23:11:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae8902b9_59b71531",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "revId": "8e23dc54dc55d31d4e3420d796daccad26e8111e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9241c839_6fb5cbc0",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-12T16:47:13Z",
       "side": 1,
       "message": "ZBI",
+      "range": {
+        "startLine": 279,
+        "startChar": 78,
+        "endLine": 279,
+        "endChar": 83
+      },
+      "revId": "8e23dc54dc55d31d4e3420d796daccad26e8111e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ed52ae_79e874f9",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-15T23:11:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9241c839_6fb5cbc0",
       "range": {
         "startLine": 279,
         "startChar": 78,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c8f80a_e709ba73",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-15T23:11:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ee2ba4_acfa3e1b",
+      "range": {
+        "startLine": 292,
+        "startChar": 78,
+        "endLine": 292,
+        "endChar": 83
+      },
+      "revId": "8e23dc54dc55d31d4e3420d796daccad26e8111e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "711707c9_2617f9e3",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-09-12T16:47:13Z",
       "side": 1,
       "message": "This is an aarch64 specific thing. For x86* arch we can omit them.",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 1
+      },
+      "revId": "8e23dc54dc55d31d4e3420d796daccad26e8111e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19862c6d_f155dad9",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-15T23:11:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "711707c9_2617f9e3",
       "range": {
         "startLine": 326,
         "startChar": 0,

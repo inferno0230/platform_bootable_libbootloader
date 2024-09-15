@@ -22,6 +22,30 @@
       },
       "revId": "df39887d5610f34b7b32b5e3ae6ac9c9e3972b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d1b9af_8d224f61",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-15T23:11:45Z",
+      "side": 0,
+      "message": "Yes. This is legacy partition naming. Actual line should be `\u0026[\"durable_boot\", \"misc\"],`",
+      "parentUuid": "b038ef2b_dd11a387",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "df39887d5610f34b7b32b5e3ae6ac9c9e3972b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

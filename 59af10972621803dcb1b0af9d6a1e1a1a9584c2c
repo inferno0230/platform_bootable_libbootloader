@@ -22,6 +22,30 @@
       },
       "revId": "59af10972621803dcb1b0af9d6a1e1a1a9584c2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe21ef1c_84116b9e",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-15T23:11:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2062ae5f_598b4988",
+      "range": {
+        "startLine": 317,
+        "startChar": 8,
+        "endLine": 317,
+        "endChar": 101
+      },
+      "revId": "59af10972621803dcb1b0af9d6a1e1a1a9584c2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
