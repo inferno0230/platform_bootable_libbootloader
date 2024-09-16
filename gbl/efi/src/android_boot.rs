@@ -23,6 +23,7 @@ use bootconfig::BootConfigBuilder;
 use bootimg::{BootImage, VendorImageHeader};
 use core::cmp::max;
 use core::{ffi::CStr, fmt::Write, str::from_utf8};
+use dttable::DtTableImage;
 use efi::{exit_boot_services, EfiEntry};
 use fdt::Fdt;
 use liberror::Error;
@@ -52,9 +53,19 @@ fn avb_verify_slot<'a, 'b, 'c>(
     kernel: &'b [u8],
     vendor_boot: &'b [u8],
     init_boot: &'b [u8],
+    dtbo: Option<&'b [u8]>,
     bootconfig_builder: &'b mut BootConfigBuilder<'c>,
 ) -> Result<()> {
-    let preloaded = [("boot", kernel), ("vendor_boot", vendor_boot), ("init_boot", init_boot)];
+    let mut partitions =
+        vec![cstr_literal!("boot"), cstr_literal!("vendor_boot"), cstr_literal!("init_boot")];
+    let mut preloaded =
+        vec![("boot", kernel), ("vendor_boot", vendor_boot), ("init_boot", init_boot)];
+
+    if let Some(dtbo) = dtbo {
+        partitions.push(cstr_literal!("dtbo"));
+        preloaded.push(("dtbo", dtbo));
+    }
+
     let mut avb_ops = GblEfiAvbOps::new(gpt_dev, Some(&preloaded));
     let avb_state = match avb_ops.read_is_device_unlocked()? {
         true => "orange",
@@ -63,7 +74,7 @@ fn avb_verify_slot<'a, 'b, 'c>(
 
     let res = slot_verify(
         &mut avb_ops,
-        &[cstr_literal!("boot"), cstr_literal!("vendor_boot"), cstr_literal!("init_boot")],
+        &partitions,
         Some(cstr_literal!("_a")),
         SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE,
         // For demo, we use the same setting as Cuttlefish u-boot.
@@ -212,6 +223,16 @@ pub fn load_android_simple<'a, 'b>(
     gbl_println!(ops, "vendor cmdline: \"{}\"", from_utf8(vendor_cmdline).unwrap());
     gbl_println!(ops, "vendor dtb size: {}", vendor_dtb_size);
 
+    let (dtbo_buffer, load) = match gpt_devices.find_partition("dtbo_a").map(|v| v.size()) {
+        Ok(Ok(sz)) => {
+            let (dtbo_buffer, load) =
+                aligned_subslice(load, FDT_ALIGNMENT)?.split_at_mut(sz.try_into().unwrap());
+            gpt_devices.read_gpt_partition_sync("dtbo_a", 0, dtbo_buffer)?;
+            (Some(dtbo_buffer), load)
+        }
+        _ => (None, load),
+    };
+
     // Parse init_boot header
     let init_boot_header_buffer = &mut load[..PAGE_SIZE];
     let (generic_ramdisk_size, init_boot_hdr_size) =
@@ -293,6 +314,7 @@ pub fn load_android_simple<'a, 'b>(
         boot_img_buffer,
         vendor_boot_load_buffer,
         init_boot_load_buffer,
+        dtbo_buffer.as_deref(),
         &mut bootconfig_builder,
     )?;
 
