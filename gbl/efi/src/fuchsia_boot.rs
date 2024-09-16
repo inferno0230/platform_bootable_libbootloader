@@ -15,11 +15,27 @@
 use crate::{efi_blocks::find_block_devices, ops::Ops};
 use core::fmt::Write;
 use efi::{efi_print, efi_println, EfiEntry};
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+use efi_types::{
+    EfiMemoryAttributesTableHeader, EfiMemoryDescriptor, EFI_MEMORY_ATTRIBUTE_EMA_RUNTIME,
+};
 use liberror::Error;
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+use liberror::Error::BufferTooSmall;
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+use libgbl::IntegrationError::UnificationError;
 use libgbl::{
     fuchsia_boot::{zircon_load_verify_abr, zircon_part_name},
     Result,
 };
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+use safemath::SafeNum;
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+use zbi::zbi_format::{zbi_mem_range_t, zbi_mem_type_t};
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+use zbi::{ZbiContainer, ZbiFlags, ZbiType};
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+use zerocopy::{ByteSliceMut, Ref};
 
 /// Check if the disk GPT layout is a Fuchsia device layout.
 pub fn is_fuchsia_gpt(efi_entry: &EfiEntry) -> Result<()> {
@@ -74,7 +90,9 @@ pub fn fuchsia_boot_demo(efi_entry: EfiEntry) -> Result<()> {
 
     #[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
     {
-        let items_size = zbi::ZbiContainer::parse(&mut _zbi_items[..])?.container_size()?;
+        let mut zbi_items = zbi::ZbiContainer::parse(&mut _zbi_items[..])?;
+        add_memory_items(&efi_entry, &mut zbi_items)?;
+        let items_size = zbi_items.container_size()?;
         let (_, remains) = _zbi_items.split_at_mut(items_size);
         // `exit_boot_service` returnes EFI memory map that is used to derive and append MEM_CONFIG
         // items.
@@ -88,4 +106,66 @@ pub fn fuchsia_boot_demo(efi_entry: EfiEntry) -> Result<()> {
     {
         unimplemented!();
     }
+}
+
+// TODO(sergii) correct place? part of some class?
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+fn add_memory_items<B>(efi_entry: &EfiEntry, zbi_items: &mut ZbiContainer<B>) -> Result<()>
+where
+    B: ByteSliceMut + PartialEq,
+{
+    const PAGE_SIZE: usize = 4096;
+    const BUFFER_SIZE: usize = 32 * 1024 / 2;
+    let mut buf = [0u8; BUFFER_SIZE];
+    let efi_mem_map = efi_entry.system_table().boot_services().get_memory_map(&mut buf)?;
+
+    // TODO: generate_efi_memory_attributes_table_item
+    // start
+    let payload = zbi_items.get_next_payload()?;
+    let provided_payload_size = payload.len();
+    let (mut header, mut tail) =
+        Ref::<&mut [u8], EfiMemoryAttributesTableHeader>::new_from_prefix(payload)
+            .ok_or(Error::BadBufferSize)?;
+
+    let mut items_count = 0u32;
+    for efi_mem_desc in efi_mem_map.into_iter() {
+        if efi_mem_desc.attributes & EFI_MEMORY_ATTRIBUTE_EMA_RUNTIME == 0 {
+            continue;
+        }
+
+        let base = efi_mem_desc.physical_start;
+        let size: usize = (SafeNum::from(efi_mem_desc.number_of_pages) * PAGE_SIZE)
+            .try_into()
+            .map_err(Error::from)?;
+
+        // TODO
+
+        if size != 0 {
+            let tail_len = tail.len();
+            let mut generated_item: Ref<&mut [u8], EfiMemoryDescriptor>;
+            (generated_item, tail) = Ref::new_from_prefix(tail)
+                .ok_or(UnificationError(BufferTooSmall(Some(tail_len))))?;
+
+            generated_item.physical_start = base;
+            generated_item.number_of_pages =
+                (SafeNum::from(size) / PAGE_SIZE).try_into().map_err(Error::from)?;
+            generated_item.virtual_start = 0;
+            generated_item.attributes = EFI_MEMORY_ATTRIBUTE_EMA_RUNTIME;
+            generated_item.memory_type = efi_mem_desc.memory_type;
+            items_count += 1;
+        }
+    }
+
+    efi_println!(efi_entry, "efi_mem_map len: {}", efi_mem_map.len());
+
+    let used_payload = provided_payload_size - tail.len();
+    header.descriptor_size = size_of::<EfiMemoryDescriptor>().try_into().map_err(Error::from)?;
+    header.number_of_entries = items_count;
+    header.reserved = 0;
+    header.version = 1;
+    // TODO: generate_efi_memory_attributes_table_item
+    // end
+
+    zbi_items.create_entry(ZbiType::MemConfig, 0, ZbiFlags::default(), used_payload)?;
+    Ok(())
 }
