@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7529ed43_1b49acc3",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-16T17:49:53Z",
+      "side": 1,
+      "message": "nit: might as well switch these over to the cleaner `c\"boot\"` syntax as long as we\u0027re touching them.",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "c8198f4ef2cf4f78b8b7daf34748ed8bf54ca6aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
