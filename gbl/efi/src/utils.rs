@@ -14,6 +14,8 @@
 
 use crate::efi;
 use core::ffi::CStr;
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+use efi::EfiMemoryAttributesTable;
 use efi::{
     protocol::{
         device_path::{DevicePathProtocol, DevicePathText, DevicePathToTextProtocol},
@@ -31,6 +33,11 @@ use safemath::SafeNum;
 
 pub const EFI_DTB_TABLE_GUID: EfiGuid =
     EfiGuid::new(0xb1b621d5, 0xf19c, 0x41a5, [0x83, 0x0b, 0xd9, 0x15, 0x2c, 0x69, 0xaa, 0xe0]);
+
+/// GUID for UEFI Memory Attributes Table
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+pub const EFI_MEMORY_ATTRIBUTES_GUID: EfiGuid =
+    EfiGuid::new(0xdcfa911d, 0x26eb, 0x469f, [0xa2, 0x20, 0x38, 0xb7, 0xdc, 0x46, 0x12, 0x20]);
 
 /// Gets a subslice of the given slice with aligned address according to `alignment`
 pub fn aligned_subslice(
@@ -145,4 +152,30 @@ pub fn wait_key_stroke(efi_entry: &EfiEntry, expected: char, timeout_ms: u64) ->
         }
     })?
     .unwrap_or(Ok(false))
+}
+
+// Converts an EFI memory type to a zbi_mem_range_t type.
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+pub fn efi_to_zbi_mem_range_type(efi_mem_type: u32) -> u32 {
+    match efi_mem_type {
+        efi_types::EFI_MEMORY_TYPE_LOADER_CODE
+        | efi_types::EFI_MEMORY_TYPE_LOADER_DATA
+        | efi_types::EFI_MEMORY_TYPE_BOOT_SERVICES_CODE
+        | efi_types::EFI_MEMORY_TYPE_BOOT_SERVICES_DATA
+        | efi_types::EFI_MEMORY_TYPE_CONVENTIONAL_MEMORY => zbi::defs::ZBI_MEM_TYPE_RAM,
+        _ => zbi::defs::ZBI_MEM_TYPE_RESERVED,
+    }
+}
+
+/// Find Memory attributes from EFI configuration_table
+#[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
+pub fn get_efi_mem_attr<'a>(entry: &'a EfiEntry) -> Option<EfiMemoryAttributesTable<'static>> {
+    entry.system_table().configuration_table().and_then(|config_tables| {
+        config_tables.iter().find(|table| table.vendor_guid == EFI_MEMORY_ATTRIBUTES_GUID).and_then(
+            |table| 
+            // SAFETY:
+            // `table.vendor_table` is valid MemoryAttributes table provided by EFI
+            unsafe { EfiMemoryAttributesTable::new(table.vendor_table as *const u8) }.ok(),
+        )
+    })
 }

@@ -49,6 +49,8 @@
 //! ```
 
 #![cfg_attr(not(test), no_std)]
+// TODO remove
+#![allow(dead_code)]
 
 extern crate alloc;
 use alloc::vec::Vec;
@@ -69,9 +71,10 @@ use core::{fmt::Write, panic::PanicInfo};
 
 use core::{marker::PhantomData, ptr::null_mut, slice::from_raw_parts};
 use efi_types::{
-    EfiBootService, EfiConfigurationTable, EfiEvent, EfiGuid, EfiHandle, EfiMemoryDescriptor,
-    EfiMemoryType, EfiRuntimeService, EfiSystemTable, EfiTimerDelay, EFI_EVENT_TYPE_NOTIFY_SIGNAL,
-    EFI_EVENT_TYPE_NOTIFY_WAIT, EFI_EVENT_TYPE_RUNTIME, EFI_EVENT_TYPE_SIGNAL_EXIT_BOOT_SERVICES,
+    EfiBootService, EfiConfigurationTable, EfiEvent, EfiGuid, EfiHandle,
+    EfiMemoryAttributesTableHeader, EfiMemoryDescriptor, EfiMemoryType, EfiRuntimeService,
+    EfiSystemTable, EfiTimerDelay, EFI_EVENT_TYPE_NOTIFY_SIGNAL, EFI_EVENT_TYPE_NOTIFY_WAIT,
+    EFI_EVENT_TYPE_RUNTIME, EFI_EVENT_TYPE_SIGNAL_EXIT_BOOT_SERVICES,
     EFI_EVENT_TYPE_SIGNAL_VIRTUAL_ADDRESS_CHANGE, EFI_EVENT_TYPE_TIMER,
     EFI_LOCATE_HANDLE_SEARCH_TYPE_BY_PROTOCOL, EFI_OPEN_PROTOCOL_ATTRIBUTE_BY_HANDLE_PROTOCOL,
 };
@@ -80,7 +83,7 @@ use protocol::{
     simple_text_output::SimpleTextOutputProtocol,
     {Protocol, ProtocolInfo},
 };
-use zerocopy::Ref;
+use zerocopy::{FromBytes, Ref};
 
 /// `EfiEntry` stores the EFI system table pointer and image handle passed from the entry point.
 /// It's the root data structure that derives all other wrapper APIs and structures.
@@ -710,6 +713,79 @@ impl<'a: 'b, 'b> IntoIterator for &'b EfiMemoryMap<'a> {
 
     fn into_iter(self) -> Self::IntoIter {
         EfiMemoryMapIter { memory_map: self, offset: 0 }
+    }
+}
+
+/// A type for accessing Memory attributes table
+pub struct EfiMemoryAttributesTable<'a> {
+    /// EfiMemoryAttributesTable header
+    pub header: &'a EfiMemoryAttributesTableHeader,
+    tail: &'a [u8],
+}
+
+/// Iterator for traversing `EfiMemoryAttributesTable` descriptors.
+pub struct EfiMemoryAttributesTableIter<'a> {
+    descriptor_size: usize,
+    tail: &'a [u8],
+}
+
+impl<'a> Iterator for EfiMemoryAttributesTableIter<'a> {
+    type Item = &'a EfiMemoryDescriptor;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        // Descriptor size can be greater than `EfiMemoryDescriptor`, so we potentially slice off
+        // pieces greater than struct size. Thus can't just convert buffer to slice of
+        // corresponding type.
+        if let Some((desc_bytes, tail_new)) = self.tail.split_at_checked(self.descriptor_size) {
+            let desc =
+                Ref::<_, EfiMemoryDescriptor>::new_from_prefix(desc_bytes).unwrap().0.into_ref();
+            self.tail = tail_new;
+            Some(desc)
+        } else {
+            None
+        }
+    }
+}
+
+impl<'a> EfiMemoryAttributesTable<'a> {
+    /// Creates a new instance with the given parameters obtained from `get_memory_map()`.
+    // SAFETY:
+    // `buf` must contain valid EFI Memory Attributes tabel.
+    // `buf` must be big enough to hold `EfiMemoryAttributesTable` and
+    // `EfiMemoryAttributesTableHeader.number_of_entries' descriptors of size
+    // `EfiMemoryAttributesTableHeader.descriptor_size`.
+    // Note: `descriptor_size` may be bigger than `EfiMemoryDescriptor`.
+    pub unsafe fn new(buf: *const u8) -> Result<EfiMemoryAttributesTable<'a>> {
+        // SAFETY: Buffer provided by EFI configuration table.
+        let header = unsafe {
+            let header_bytes =
+                from_raw_parts(buf as *const u8, size_of::<EfiMemoryAttributesTableHeader>());
+            EfiMemoryAttributesTableHeader::ref_from(header_bytes).ok_or(Error::InvalidInput)?
+        };
+
+        let descriptor_size: usize = header.descriptor_size.try_into().unwrap_or(0);
+        let descriptors_count: usize = header.number_of_entries.try_into().unwrap_or(0);
+
+        // SAFETY: Buffer provided by EFI configuration table.
+        let tail = unsafe {
+            from_raw_parts(
+                (buf as *const u8).add(core::mem::size_of_val(header)),
+                descriptors_count * descriptor_size,
+            )
+        };
+
+        Ok(Self { header, tail })
+    }
+}
+
+impl<'a> IntoIterator for &EfiMemoryAttributesTable<'a> {
+    type Item = &'a EfiMemoryDescriptor;
+    type IntoIter = EfiMemoryAttributesTableIter<'a>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        let descriptor_size = usize::try_from(self.header.descriptor_size).unwrap();
+        let tail = &self.tail[..];
+        EfiMemoryAttributesTableIter { descriptor_size, tail }
     }
 }
 
