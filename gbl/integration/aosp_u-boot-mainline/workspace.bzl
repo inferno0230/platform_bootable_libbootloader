@@ -384,6 +384,19 @@ cc_library(
         ),
     )
 
+    native.new_local_repository(
+        name = "zbi_format",
+        path = "prebuilts/fuchsia_sdk/pkg/zbi-format",
+        build_file_content = """exports_files(glob(["**/*"]))
+cc_library(
+    name = "zbi_format_include",
+    hdrs = glob(["include/**/*.h"]),
+    includes = [ "include" ],
+    visibility = ["//visibility:public"],
+)
+""",
+    )
+
     # Following are third party rust crates dependencies which already contain a
     # BUILD file that we can use as-is without any modification.
 
