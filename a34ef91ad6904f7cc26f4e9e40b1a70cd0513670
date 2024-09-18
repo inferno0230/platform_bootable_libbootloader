@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e4992fd_b5f42fbd",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-18T04:23:27Z",
+      "side": 1,
+      "message": "I think you mentioned this name is deprecated, and used only in few cases. Should we have `misc` here instead?",
+      "range": {
+        "startLine": 283,
+        "startChar": 39,
+        "endLine": 283,
+        "endChar": 51
+      },
+      "revId": "a34ef91ad6904f7cc26f4e9e40b1a70cd0513670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fb3f9f1_8ad10094",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 1
