@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5dd2038_1b089225",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-18T15:41:37Z",
+      "side": 1,
+      "message": "Good thinking, but `durable_boot` is actually the new name we\u0027re trying to move towards, `misc` is the old one",
+      "parentUuid": "6e4992fd_b5f42fbd",
+      "range": {
+        "startLine": 283,
+        "startChar": 39,
+        "endLine": 283,
+        "endChar": 51
+      },
+      "revId": "a34ef91ad6904f7cc26f4e9e40b1a70cd0513670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fb3f9f1_8ad10094",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-18T03:51:25Z",
       "side": 1,
       "message": "nit: Panics",
+      "range": {
+        "startLine": 365,
+        "startChar": 12,
+        "endLine": 365,
+        "endChar": 19
+      },
+      "revId": "a34ef91ad6904f7cc26f4e9e40b1a70cd0513670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b147034_7a46cd5e",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-18T15:41:37Z",
+      "side": 1,
+      "message": "Oops thanks :)",
+      "parentUuid": "0fb3f9f1_8ad10094",
       "range": {
         "startLine": 365,
         "startChar": 12,
