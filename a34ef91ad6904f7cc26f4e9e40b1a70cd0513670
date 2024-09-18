@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb3f9f1_8ad10094",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-18T03:51:25Z",
+      "side": 1,
+      "message": "nit: Panics",
+      "range": {
+        "startLine": 365,
+        "startChar": 12,
+        "endLine": 365,
+        "endChar": 19
+      },
+      "revId": "a34ef91ad6904f7cc26f4e9e40b1a70cd0513670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
