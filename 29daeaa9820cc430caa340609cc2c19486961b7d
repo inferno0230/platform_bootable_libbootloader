@@ -1,0 +1,166 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28bb7c69_75d7687b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-18T23:33:35Z",
+      "side": 1,
+      "message": "nit: tag b/359946695",
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e70c33_c005e26c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-18T23:33:35Z",
+      "side": 1,
+      "message": "Looks good thanks!",
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09cc777_cb6e4d83",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-18T23:33:35Z",
+      "side": 1,
+      "message": "Typo? Or does duplicate `typedef struct` do some magic here?",
+      "range": {
+        "startLine": 57,
+        "startChar": 15,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "89155ad4_c481818e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "typedef struct _GBL_EFI_AB_SLOT_PROTOCOL {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d83674c_ee5dc3d8",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-18T23:33:35Z",
+      "side": 1,
+      "message": "nit: \"might not\" could be a little clearer, \"may not\" sounds like they are not allowed to do this.",
+      "range": {
+        "startLine": 178,
+        "startChar": 31,
+        "endLine": 178,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "da702cad_e5cfb627",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "In particular, implementations might not store persistent metadata detailing why\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8191df59_177173ed",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-18T23:33:35Z",
+      "side": 1,
+      "message": "Can\u0027t remember if we discussed this before, but it looks like this is a global field rather than per-slot (https://android.googlesource.com/platform/hardware/interfaces/+/refs/heads/main/boot/1.1/IBootControl.hal). Would it be possible to push it up to a higher-level call somewhere? (Doesn\u0027t necessarily have to be part of this CL)\n\nWe also may want to point to some sort of Android documentation on what the merge status is; maybe https://source.android.com/docs/core/ota/virtual_ab/implement?",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 23
+      },
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29722551_35216ba3",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-18T23:33:35Z",
+      "side": 1,
+      "message": "Could we require this behavior for consistency, or are there use cases where devices might need to retain the successful state?",
+      "range": {
+        "startLine": 363,
+        "startChar": 12,
+        "endLine": 363,
+        "endChar": 54
+      },
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
