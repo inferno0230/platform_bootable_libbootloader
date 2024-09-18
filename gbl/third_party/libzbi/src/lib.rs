@@ -1,4 +1,4 @@
-// Copyright 2024, The Android Open Source Project
+// Copyright 2023, The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -43,13 +43,13 @@
 //! assert_eq!(it.next(), None);
 //! ```
 
-mod zbi_format;
+pub mod defs;
 
 use bitflags::bitflags;
 use core::fmt::{Debug, Display, Formatter};
 use core::mem::{size_of, take};
 use core::ops::DerefMut;
-use zbi_format::*;
+use defs::*;
 use zerocopy::{AsBytes, ByteSlice, ByteSliceMut, Ref};
 
 type ZbiResult<T> = Result<T, ZbiError>;
@@ -302,8 +302,8 @@ impl<B: ByteSlice> ZbiContainer<B> {
     }
 
     /// Returns the total size including the ZBI container header, payload length after padding.
-    pub fn container_size(&self) -> usize {
-        self.get_payload_length_usize() + size_of::<ZbiHeader>()
+    pub fn container_size(&self) -> ZbiResult<usize> {
+        self.get_payload_length_usize().checked_add(size_of::<ZbiHeader>()).ok_or(ZbiError::TooBig)
     }
 
     /// Immutable iterator over ZBI elements. First element is first ZBI element after
@@ -315,7 +315,8 @@ impl<B: ByteSlice> ZbiContainer<B> {
         }
     }
 
-    /// Validates if ZBI is bootable for the target platform.
+    /// Validates if ZBI is bootable for the target platform. And returns ZBI item kernel on
+    /// success.
     ///
     /// # Returns
     ///
@@ -323,7 +324,7 @@ impl<B: ByteSlice> ZbiContainer<B> {
     /// * Err([`ZbiError::IncompleteKernel`]) - if first element in container has type not bootable
     ///                                         on target platform.
     /// * Err([`ZbiError::Truncated`]) - if container is empty
-    pub fn is_bootable(
+    pub fn get_bootable_kernel_item(
         &self,
     ) -> ZbiResult<ZbiItem<impl ByteSlice + Default + Debug + PartialEq + '_>> {
         let hdr = &self.header;
@@ -346,12 +347,10 @@ impl<B: ByteSlice> ZbiContainer<B> {
     /// * Returns `Ok((entry, reserved_memory_size))` on success.
     /// * Returns `Err` if container is not a bootable ZBI kernel or is truncated.
     pub fn get_kernel_entry_and_reserved_memory_size(&self) -> ZbiResult<(u64, u64)> {
-        let kernel = self.is_bootable()?;
-        let vals = Ref::<_, [u64]>::new_slice_from_prefix(kernel.payload, 2)
-            .ok_or(ZbiError::IncompleteKernel)?
-            .0
-            .into_slice();
-        Ok((vals[0], vals[1]))
+        let kernel = self.get_bootable_kernel_item()?;
+        let (header, _) = Ref::<_, zbi_kernel_t>::new_from_prefix(kernel.payload)
+            .ok_or(ZbiError::IncompleteKernel)?;
+        Ok((header.entry, header.reserve_memory_size))
     }
 
     /// Computes the required buffer size needed for relocating this ZBI kernel.
@@ -361,7 +360,7 @@ impl<B: ByteSlice> ZbiContainer<B> {
     /// * Returns `Ok(size)` on success.
     /// * Returns `Err` if container is not a valid bootable ZBI kernel.
     pub fn get_buffer_size_for_kernel_relocation(&self) -> ZbiResult<usize> {
-        let kernel = self.is_bootable()?;
+        let kernel = self.get_bootable_kernel_item()?;
         let (_, reserve_memory_size) = self.get_kernel_entry_and_reserved_memory_size()?;
         let kernel_size = 2 * size_of::<ZbiHeader>() + kernel.payload.as_bytes().len();
         let reserve_memory_size =
@@ -811,7 +810,7 @@ pub enum ZbiType {
 
     /// Device-specific factory data, stored in BOOTFS format.
     //
-    // TODO(fxbug.dev/42109921): This should not use the "STORAGE" infix.
+    // TODO(https://fxbug.dev/42109921): This should not use the "STORAGE" infix.
     //
     // 'BFSF'
     StorageBootFsFactory = ZBI_TYPE_STORAGE_BOOTFS_FACTORY,
@@ -1261,7 +1260,7 @@ fn is_zbi_aligned(buffer: &impl ByteSlice) -> ZbiResult<()> {
 /// Merges two ZBI containers stored on the same buffer.
 ///
 /// A typical use scenario is when the caller wants to append ZBI items that need to borrow the
-/// existing container in order to be created, but wants to resuse the unused buffer for memory
+/// existing container in order to be created, but wants to reuse the unused buffer for memory
 /// optimization. The caller can split out the unused buffer, borrow the existing container,
 /// creates a new container in the unused buffer, and then use this API to merge them together.
 ///
@@ -1276,7 +1275,7 @@ fn is_zbi_aligned(buffer: &impl ByteSlice) -> ZbiResult<()> {
 ///
 /// * On success returns an instance of `ZbiContainer` representing the merged container.
 pub fn merge_within(buffer: &mut [u8], second_start: usize) -> ZbiResult<ZbiContainer<&mut [u8]>> {
-    let first_container_size = ZbiContainer::parse(&mut buffer[..])?.container_size();
+    let first_container_size = ZbiContainer::parse(&mut buffer[..])?.container_size()?;
     if first_container_size > second_start {
         return Err(ZbiError::Error);
     }
@@ -1398,13 +1397,13 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_align_overflow() {
+    fn zbi_align_overflow() {
         assert!(usize::MAX > ZBI_ALIGNMENT.try_into().unwrap());
         assert_eq!(u32::try_from(ZBI_ALIGNMENT_USIZE).unwrap(), ZBI_ALIGNMENT);
     }
 
     #[test]
-    fn test_zbi_item_new() {
+    fn zbi_item_new() {
         let mut buffer = ZbiAligned::default();
         let expect = get_test_zbi_headers(1)[0];
 
@@ -1432,7 +1431,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_item_new_too_small() {
+    fn zbi_item_new_too_small() {
         let mut buffer = ZbiAligned::default();
 
         assert_eq!(
@@ -1448,7 +1447,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_item_new_not_aligned() {
+    fn zbi_item_new_not_aligned() {
         let mut buffer = ZbiAligned::default();
         for offset in [1, 2, 4] {
             assert_eq!(
@@ -1465,7 +1464,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_item_parse() {
+    fn zbi_item_parse() {
         let mut buffer = ZbiAligned::default();
         let buffer = TestZbiBuilder::new(&mut buffer.0[..]).container_hdr(0).build();
         let buffer_hdr_extra_expected =
@@ -1477,7 +1476,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_item_edit() {
+    fn zbi_item_edit() {
         let mut buffer = ZbiAligned::default();
         let buffer_build = TestZbiBuilder::new(&mut buffer.0[..]).container_hdr(0).build();
         let buffer_hdr_type =
@@ -1492,7 +1491,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_new() {
+    fn zbi_container_new() {
         let mut buffer = ZbiAligned::default();
         let _container = ZbiContainer::new(&mut buffer.0[..]).unwrap();
         let expect_hdr = ZbiHeader {
@@ -1511,13 +1510,13 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_new_too_small() {
+    fn zbi_container_new_too_small() {
         let mut buffer = ZbiAligned::default();
         assert_eq!(ZbiContainer::new(&mut buffer.0[..ZBI_HEADER_SIZE - 1]), Err(ZbiError::TooBig));
     }
 
     #[test]
-    fn test_zbi_container_new_unaligned() {
+    fn zbi_container_new_unaligned() {
         let mut buffer = ZbiAligned::default();
         for offset in [1, 2, 3, 4, 5, 6, 7] {
             assert_eq!(
@@ -1528,7 +1527,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_empty() {
+    fn zbi_container_parse_empty() {
         let mut buffer = ZbiAligned::default();
         let _container = ZbiContainer::new(&mut buffer.0[..]).unwrap();
         let expect_hdr = ZbiHeader {
@@ -1548,7 +1547,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_bad_type() {
+    fn zbi_container_parse_bad_type() {
         let mut buffer = ZbiAligned::default();
         let _ = TestZbiBuilder::new(&mut buffer.0[..])
             .item(
@@ -1569,7 +1568,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_bad_magic() {
+    fn zbi_container_parse_bad_magic() {
         let mut buffer = ZbiAligned::default();
         let _ = TestZbiBuilder::new(&mut buffer.0[..])
             .item(
@@ -1590,7 +1589,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_bad_version() {
+    fn zbi_container_parse_bad_version() {
         let mut buffer = ZbiAligned::default();
         let _ = TestZbiBuilder::new(&mut buffer.0[..])
             .item(
@@ -1611,7 +1610,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_bad_crc32() {
+    fn zbi_container_parse_bad_crc32() {
         let mut buffer = ZbiAligned::default();
         let _ = TestZbiBuilder::new(&mut buffer.0[..])
             .item(
@@ -1632,7 +1631,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_entries_bad_magic() {
+    fn zbi_container_parse_entries_bad_magic() {
         let mut buffer = ZbiAligned::default();
         let _ = TestZbiBuilder::new(&mut buffer.0[..])
             .item(
@@ -1653,7 +1652,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse() {
+    fn zbi_container_parse() {
         let expected_payloads: [&[u8]; 9] = [
             &[1],
             &[1, 2],
@@ -1693,7 +1692,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_unaligned() {
+    fn zbi_container_parse_unaligned() {
         let buffer = ZbiAligned::default();
         for offset in [1, 2, 3, 4, 5, 6, 7] {
             assert_eq!(ZbiContainer::parse(&buffer.0[offset..]), Err(ZbiError::BadAlignment));
@@ -1701,7 +1700,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_without_last_padding_fail_truncated() {
+    fn zbi_container_parse_without_last_padding_fail_truncated() {
         let mut buffer = ZbiAligned::default();
         let buffer = TestZbiBuilder::new(&mut buffer.0[..])
             .container_hdr(0)
@@ -1716,7 +1715,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_error_payload_truncated() {
+    fn zbi_container_parse_error_payload_truncated() {
         let mut buffer = ZbiAligned::default();
         let buffer = TestZbiBuilder::new(&mut buffer.0[..])
             .container_hdr(0)
@@ -1728,7 +1727,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_error_truncated() {
+    fn zbi_container_parse_error_truncated() {
         let mut buffer = ZbiAligned::default();
         let buffer = TestZbiBuilder::new(&mut buffer.0[..])
             .container_hdr(0)
@@ -1740,7 +1739,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_bad_first_entry_marked() {
+    fn zbi_container_parse_bad_first_entry_marked() {
         let mut buffer = get_test_creference_buffer();
         let mut container = ZbiContainer::parse(&mut buffer.0[..]).unwrap();
 
@@ -1755,7 +1754,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_bad_entry_magic() {
+    fn zbi_container_parse_bad_entry_magic() {
         let mut buffer = get_test_creference_buffer();
         let mut container = ZbiContainer::parse(&mut buffer.0[..]).unwrap();
 
@@ -1768,7 +1767,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_bad_entry_version() {
+    fn zbi_container_parse_bad_entry_version() {
         let mut buffer = get_test_creference_buffer();
         let mut container = ZbiContainer::parse(&mut buffer.0[..]).unwrap();
 
@@ -1781,7 +1780,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_bad_entry_crc() {
+    fn zbi_container_parse_bad_entry_crc() {
         let mut buffer = get_test_creference_buffer();
         let mut container = ZbiContainer::parse(&mut buffer.0[..]).unwrap();
 
@@ -1796,7 +1795,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_new_entry() {
+    fn zbi_container_new_entry() {
         let mut buffer = ZbiAligned::default();
         let new_entries = get_test_entries_all();
 
@@ -1813,7 +1812,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_new_entry_crc32_not_supported() {
+    fn zbi_container_new_entry_crc32_not_supported() {
         let mut buffer = ZbiAligned::default();
         let (new_entry, payload) = get_test_entry_nonempty_payload();
         let mut container = ZbiContainer::new(&mut buffer.0[..]).unwrap();
@@ -1829,7 +1828,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_new_entry_no_space_left() {
+    fn zbi_container_new_entry_no_space_left() {
         let mut buffer = ZbiAligned::default();
         let new_entry = get_test_entry_empty_payload().0;
 
@@ -1859,7 +1858,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_new_entry_no_space_for_header() {
+    fn zbi_container_new_entry_no_space_for_header() {
         let mut buffer = ZbiAligned::default();
         let new_entry = get_test_entry_empty_payload().0;
 
@@ -1879,7 +1878,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_new_entry_no_space_for_payload() {
+    fn zbi_container_new_entry_no_space_for_payload() {
         let mut buffer = ZbiAligned::default();
         let (new_entry, payload) = get_test_entry_nonempty_payload();
 
@@ -1899,7 +1898,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_new_entry_with_payload_just_enough_to_fit_no_align() {
+    fn zbi_container_new_entry_with_payload_just_enough_to_fit_no_align() {
         let mut buffer = ZbiAligned::default();
         let (new_entry, _payload) = get_test_entry_empty_payload();
         let payload = [0; ZBI_ALIGNMENT_USIZE];
@@ -1918,7 +1917,7 @@ mod tests {
         );
     }
     #[test]
-    fn test_zbi_container_new_entry_with_payload_just_enough_to_fit_with_alignment() {
+    fn zbi_container_new_entry_with_payload_just_enough_to_fit_with_alignment() {
         let mut buffer = ZbiAligned::default();
         let (new_entry, payload) = get_test_entry_nonempty_payload();
         let buf_len = 2 * core::mem::size_of::<ZbiHeader>()
@@ -1937,7 +1936,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_new_entry_payload_too_big() {
+    fn zbi_container_new_entry_payload_too_big() {
         let mut buffer = ZbiAligned::default();
         let (new_entry, _payload) = get_test_entry_nonempty_payload();
         let mut container = ZbiContainer::new(&mut buffer.0[..]).unwrap();
@@ -1953,7 +1952,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_new_entry_no_space_left_unaligned() {
+    fn zbi_container_new_entry_no_space_left_unaligned() {
         let mut buffer = ZbiAligned::default();
         let new_entry = get_test_entry_empty_payload().0;
 
@@ -1983,7 +1982,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_extend_new() {
+    fn zbi_container_extend_new() {
         let mut buffer = ZbiAligned::default();
         let buffer = TestZbiBuilder::new(&mut buffer.0[..])
             .container_hdr(0)
@@ -2019,13 +2018,13 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_extend_unaligned() {
+    fn zbi_container_extend_unaligned() {
         let mut buffer_0 = ZbiAligned::default();
         let mut container_0 = ZbiContainer::new(&mut buffer_0.0[..]).unwrap();
         container_0
             .create_entry_with_payload(ZbiType::CmdLine, 0, ZbiFlags::default(), b"0")
             .unwrap();
-        let container_size_0 = container_0.container_size();
+        let container_size_0 = container_0.container_size().unwrap();
         // Copies to unaligned address.
         let mut unaligned_0 = ZbiAligned::default();
         let unaligned_0 = &mut unaligned_0.0[1..][..container_size_0];
@@ -2036,7 +2035,7 @@ mod tests {
         container_1
             .create_entry_with_payload(ZbiType::CmdLine, 0, ZbiFlags::default(), b"1")
             .unwrap();
-        let container_size_1 = container_1.container_size();
+        let container_size_1 = container_1.container_size().unwrap();
         // Copies to unaligned address.
         let mut unaligned_1 = ZbiAligned::default();
         let unaligned_1 = &mut unaligned_1.0[1..][..container_size_1];
@@ -2055,13 +2054,13 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_extend_unaligned_too_big() {
+    fn zbi_container_extend_unaligned_too_big() {
         let mut buffer = ZbiAligned::default();
         let buffer_len = buffer.0.len();
         let mut container = ZbiContainer::new(&mut buffer.0[..]).unwrap();
-        let remains = buffer_len - container.container_size();
+        let remains = buffer_len - container.container_size().unwrap();
         let mut extend = ZbiAligned::default();
-        ZbiContainer::new(&mut extend.0[..]).unwrap();
+        let _ = ZbiContainer::new(&mut extend.0[..]).unwrap();
         container.extend_unaligned(&extend.0[..remains]).unwrap();
         // Should fail since there is not enough space to copy the incoming buffer first, despite
         // that the container to extend has zero payload.
@@ -2069,16 +2068,16 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_extend_unaligned_invalid_container() {
+    fn zbi_container_extend_unaligned_invalid_container() {
         let mut buffer = ZbiAligned::default();
         let buffer_len = buffer.0.len();
         let mut container = ZbiContainer::new(&mut buffer.0[..]).unwrap();
-        let remains = buffer_len - container.container_size();
+        let remains = buffer_len - container.container_size().unwrap();
         assert!(container.extend_unaligned(&vec![0u8; remains][..]).is_err());
     }
 
     #[test]
-    fn test_zbi_container_extend_with_empty() {
+    fn zbi_container_extend_with_empty() {
         let mut buffer = ZbiAligned::default();
         let buffer = TestZbiBuilder::new(&mut buffer.0[..])
             .container_hdr(0)
@@ -2098,7 +2097,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_extend_full() {
+    fn zbi_container_extend_full() {
         let mut buffer = ZbiAligned::default();
         let buffer = TestZbiBuilder::new(&mut buffer.0[..])
             .container_hdr(0)
@@ -2120,7 +2119,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_extend_1_byte_short() {
+    fn zbi_container_extend_1_byte_short() {
         let mut buffer = ZbiAligned::default();
         let _ = TestZbiBuilder::new(&mut buffer.0[..])
             .container_hdr(0)
@@ -2144,7 +2143,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_extend_use_all_buffer() {
+    fn zbi_container_extend_use_all_buffer() {
         let mut buffer = ZbiAligned::default();
         let _ = TestZbiBuilder::new(&mut buffer.0[..])
             .container_hdr(0)
@@ -2169,7 +2168,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_new_entry_with_payload() {
+    fn zbi_container_new_entry_with_payload() {
         let mut buffer = ZbiAligned::default();
         let new_entries = get_test_entries_all();
 
@@ -2209,7 +2208,7 @@ mod tests {
                     .sum::<usize>()
         );
         assert_eq!(
-            container.container_size(),
+            container.container_size().unwrap(),
             container.get_payload_length_usize() + size_of::<ZbiHeader>()
         );
 
@@ -2224,7 +2223,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_get_next_paylad() {
+    fn zbi_container_get_next_paylad() {
         let mut buffer = ZbiAligned::default();
         let new_entries = get_test_entries_all();
 
@@ -2243,7 +2242,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_get_next_paylad_length() {
+    fn zbi_container_get_next_paylad_length() {
         let mut buffer = ZbiAligned::default();
         // Expected payload length is same as buffer - container header - item header
         let expected_payload_len = buffer.0.len() - 2 * core::mem::size_of::<ZbiHeader>();
@@ -2255,7 +2254,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_get_next_paylad_only_header_can_fit() {
+    fn zbi_container_get_next_paylad_only_header_can_fit() {
         let mut buffer = ZbiAligned::default();
         // Buffer length that only fits container and item header.
         let len = 2 * core::mem::size_of::<ZbiHeader>();
@@ -2267,7 +2266,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_get_next_paylad_header_cant_fit() {
+    fn zbi_container_get_next_paylad_header_cant_fit() {
         let mut buffer = ZbiAligned::default();
         // Buffer length that only fits container but not item header.
         let len = 2 * core::mem::size_of::<ZbiHeader>() - 1;
@@ -2277,7 +2276,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_get_next_paylad_length_overflow() {
+    fn zbi_container_get_next_paylad_length_overflow() {
         let mut buffer = ZbiAligned::default();
         // Buffer length that only fits container but not item header.
         let len = 2 * core::mem::size_of::<ZbiHeader>() - 1;
@@ -2316,7 +2315,7 @@ mod tests {
      * +}
      */
     #[test]
-    fn test_zbi_container_parse_c_reference() {
+    fn zbi_container_parse_c_reference() {
         let ref_buffer = get_test_creference_buffer_vec();
         let expected_container_hdr = ZbiHeader {
             type_: ZBI_TYPE_CONTAINER,
@@ -2340,7 +2339,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_new_entry_iterate() {
+    fn zbi_container_new_entry_iterate() {
         let mut buffer = ZbiAligned::default();
         let new_entry = get_test_entry_nonempty_payload();
 
@@ -2359,7 +2358,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_new_entry_mut_iterate() {
+    fn zbi_container_new_entry_mut_iterate() {
         let mut buffer = ZbiAligned::default();
         let new_entry = get_test_entry_nonempty_payload();
 
@@ -2381,7 +2380,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_parse_new_entry_mut_iterate() {
+    fn zbi_container_parse_new_entry_mut_iterate() {
         let mut buffer = ZbiAligned::default();
         let _ = TestZbiBuilder::new(&mut buffer.0[..])
             .container_hdr(0)
@@ -2410,7 +2409,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_iterate_empty() {
+    fn zbi_container_iterate_empty() {
         let mut buffer = ZbiAligned::default();
         let _ = TestZbiBuilder::new(&mut buffer.0[..]).container_hdr(0).build();
 
@@ -2425,7 +2424,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_iterate_ref() {
+    fn zbi_container_iterate_ref() {
         let mut buffer = get_test_creference_buffer();
         let container = ZbiContainer::parse(&mut buffer.0[..]).unwrap();
 
@@ -2436,7 +2435,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_iterate_modify() {
+    fn zbi_container_iterate_modify() {
         let mut buffer = ZbiAligned::default();
         let _ = TestZbiBuilder::new(&mut buffer.0[..])
             .container_hdr(0)
@@ -2457,7 +2456,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_bad_type() {
+    fn zbi_bad_type() {
         assert_eq!(ZbiType::try_from(0), Err(ZbiError::BadType));
     }
 
@@ -2514,12 +2513,12 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_type_is_kernel() {
+    fn zbi_type_is_kernel() {
         assert!(get_kernel_zbi_types().iter().all(|t| t.is_kernel()))
     }
 
     #[test]
-    fn test_zbi_type_is_not_kernel() {
+    fn zbi_type_is_not_kernel() {
         assert!(get_all_zbi_type_values()
             .iter()
             .filter(|v| !get_kernel_zbi_types().contains(v))
@@ -2527,12 +2526,12 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_type_is_driver_metadata() {
+    fn zbi_type_is_driver_metadata() {
         assert!(get_metadata_zbi_types().iter().all(|t| t.is_driver_metadata()));
     }
 
     #[test]
-    fn test_zbi_type_is_not_driver_metadata() {
+    fn zbi_type_is_not_driver_metadata() {
         assert!(get_all_zbi_type_values()
             .iter()
             .filter(|v| !get_metadata_zbi_types().contains(v))
@@ -2540,12 +2539,12 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_default_type_has_version() {
+    fn zbi_default_type_has_version() {
         assert!(ZbiFlags::default().contains(ZbiFlags::VERSION));
     }
 
     #[test]
-    fn test_zbi_is_bootable() {
+    fn zbi_get_bootable_kernel_item() {
         let mut buffer = ZbiAligned::default();
         let mut container = ZbiContainer::new(&mut buffer.0[..]).unwrap();
 
@@ -2553,28 +2552,28 @@ mod tests {
             .create_entry_with_payload(ZBI_ARCH_KERNEL_TYPE, 0, ZbiFlags::default(), &[])
             .unwrap();
 
-        assert!(container.is_bootable().is_ok());
+        assert!(container.get_bootable_kernel_item().is_ok());
     }
 
     #[cfg(target_arch = "x86_64")]
     #[test]
-    fn test_zbi_is_bootable_reference() {
+    fn zbi_iget_bootable_kernel_item_reference() {
         let ref_buffer = get_test_creference_buffer_vec();
         let mut buffer = ZbiAligned::default();
         buffer.0[..ref_buffer.len()].clone_from_slice(&ref_buffer);
         let container = ZbiContainer::parse(&buffer.0[..]).unwrap();
-        assert!(container.is_bootable().is_ok());
+        assert!(container.get_bootable_kernel_item().is_ok());
     }
 
     #[test]
-    fn test_zbi_is_bootable_empty_container() {
+    fn zbi_get_bootable_kernel_item_empty_container() {
         let mut buffer = ZbiAligned::default();
         let container = ZbiContainer::new(&mut buffer.0[..]).unwrap();
-        assert_eq!(container.is_bootable(), Err(ZbiError::Truncated));
+        assert_eq!(container.get_bootable_kernel_item(), Err(ZbiError::Truncated));
     }
 
     #[test]
-    fn test_zbi_is_bootable_wrong_arch() {
+    fn zbi_get_bootable_kernel_item_wrong_arch() {
         let mut buffer = ZbiAligned::default();
         let _ = TestZbiBuilder::new(&mut buffer.0[..])
             .container_hdr(0)
@@ -2584,11 +2583,11 @@ mod tests {
             .update_container_length()
             .build();
         let container = ZbiContainer::parse(&mut buffer.0[..]).unwrap();
-        assert_eq!(container.is_bootable(), Err(ZbiError::IncompleteKernel));
+        assert_eq!(container.get_bootable_kernel_item(), Err(ZbiError::IncompleteKernel));
     }
 
     #[test]
-    fn test_zbi_is_bootable_not_first_item_fail() {
+    fn zbi_get_bootable_kernel_item_not_first_item_fail() {
         let mut buffer = ZbiAligned::default();
         let mut container = ZbiContainer::new(&mut buffer.0[..]).unwrap();
 
@@ -2599,11 +2598,11 @@ mod tests {
             .create_entry_with_payload(ZBI_ARCH_KERNEL_TYPE, 0, ZbiFlags::default(), &[])
             .unwrap();
 
-        assert_eq!(container.is_bootable(), Err(ZbiError::IncompleteKernel));
+        assert_eq!(container.get_bootable_kernel_item(), Err(ZbiError::IncompleteKernel));
     }
 
     #[test]
-    fn test_zbi_get_kernel_entry_and_reserved_memory_size() {
+    fn zbi_get_kernel_entry_and_reserved_memory_size() {
         let mut buffer = ZbiAligned::default();
         let mut container = ZbiContainer::new(&mut buffer.0[..]).unwrap();
         let bytes = [1u64.to_le_bytes(), 2u64.to_le_bytes()].concat();
@@ -2614,7 +2613,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_get_kernel_entry_and_reserved_memory_size_truncated() {
+    fn zbi_get_kernel_entry_and_reserved_memory_size_truncated() {
         let mut buffer = ZbiAligned::default();
         let mut container = ZbiContainer::new(&mut buffer.0[..]).unwrap();
         container
@@ -2633,12 +2632,12 @@ mod tests {
             .unwrap();
         assert_eq!(
             container.get_buffer_size_for_kernel_relocation().unwrap(),
-            container.container_size() + 1024
+            container.container_size().unwrap() + 1024
         );
     }
 
     #[test]
-    fn test_zbi_header_alignment() {
+    fn zbi_header_alignment() {
         assert_eq!(core::mem::size_of::<ZbiHeader>() & ZBI_ALIGNMENT_USIZE, 0);
     }
 
@@ -2795,14 +2794,14 @@ mod tests {
     }
 
     #[test]
-    fn test_creference_buffer_generation() {
+    fn creference_buffer_generation() {
         let ref_buffer = get_test_creference_buffer_vec();
         let buffer = get_test_creference_buffer();
         assert_eq!(&ref_buffer[..ref_buffer.len()], &buffer.0[..ref_buffer.len()]);
     }
 
     #[test]
-    fn test_zbi_zbi_error() {
+    fn zbi_zbi_error() {
         let e = ZbiError::Error;
         println!("{e}");
         println!("{e:?}");
@@ -2810,7 +2809,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_align_buffer() {
+    fn zbi_container_align_buffer() {
         let buffer = ZbiAligned::default();
         let original_len = buffer.0.len();
         let buffer = align_buffer(&buffer.0[1..]).unwrap();
@@ -2819,7 +2818,7 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_align_buffer_empty() {
+    fn zbi_container_align_buffer_empty() {
         let buffer = ZbiAligned::default();
         let buffer = align_buffer(&buffer.0[..0]).unwrap();
         assert_eq!(buffer.as_ptr() as usize % ZBI_ALIGNMENT_USIZE, 0);
@@ -2827,13 +2826,13 @@ mod tests {
     }
 
     #[test]
-    fn test_zbi_container_align_buffer_too_short() {
+    fn zbi_container_align_buffer_too_short() {
         let buffer = ZbiAligned::default();
         assert_eq!(align_buffer(&buffer.0[1..ZBI_ALIGNMENT_USIZE - 1]), Err(ZbiError::TooBig));
     }
 
     #[test]
-    fn test_zbi_container_align_buffer_just_enough() {
+    fn zbi_container_align_buffer_just_enough() {
         let buffer = ZbiAligned::default();
         let buffer = align_buffer(&buffer.0[1..ZBI_ALIGNMENT_USIZE]).unwrap();
         assert_eq!(buffer.as_ptr() as usize % ZBI_ALIGNMENT_USIZE, 0);
@@ -2841,7 +2840,7 @@ mod tests {
     }
 
     #[test]
-    fn test_merge_within() {
+    fn merge_within_good() {
         let mut buffer = vec![0u8; 1024];
         let buffer = align_buffer(&mut buffer[..]).unwrap();
 
@@ -2849,7 +2848,7 @@ mod tests {
         container_0
             .create_entry_with_payload(ZbiType::CmdLine, 0, ZbiFlags::default(), b"0")
             .unwrap();
-        let container_size_0 = container_0.container_size();
+        let container_size_0 = container_0.container_size().unwrap();
         let mut container_1 = ZbiContainer::new(&mut buffer[container_size_0..]).unwrap();
         container_1
             .create_entry_with_payload(ZbiType::CmdLine, 0, ZbiFlags::default(), b"1")
@@ -2869,24 +2868,33 @@ mod tests {
     }
 
     #[test]
-    fn test_merge_within_invalid_second_start() {
+    fn merge_within_invalid_second_start() {
         let mut buffer = ZbiAligned::default();
-        ZbiContainer::new(&mut buffer.0[..]).unwrap();
+        let _ = ZbiContainer::new(&mut buffer.0[..]).unwrap();
         assert!(merge_within(&mut buffer.0[..], 0).is_err());
     }
 
     #[test]
-    fn test_merge_within_invalid_first_container() {
+    fn merge_within_invalid_first_container() {
         let mut buffer = ZbiAligned::default();
-        ZbiContainer::new(&mut buffer.0[2 * ZBI_ALIGNMENT_USIZE..]).unwrap();
+        let _ = ZbiContainer::new(&mut buffer.0[2 * ZBI_ALIGNMENT_USIZE..]).unwrap();
         assert!(merge_within(&mut buffer.0[..], 2 * ZBI_ALIGNMENT_USIZE).is_err());
     }
 
     #[test]
-    fn test_merge_within_invalid_second_container() {
+    fn merge_within_invalid_second_container() {
         let mut buffer = ZbiAligned::default();
         let first = ZbiContainer::new(&mut buffer.0[..]).unwrap();
-        let first_sz = first.container_size();
+        let first_sz = first.container_size().unwrap();
         assert!(merge_within(&mut buffer.0[..], first_sz).is_err());
+    }
+
+    #[test]
+    fn container_size_overflow() {
+        let mut buffer = ZbiAligned::default();
+        let mut zbi_container = ZbiContainer::new(&mut buffer.0[..]).unwrap();
+        zbi_container.payload_length = usize::MAX;
+        let res = zbi_container.container_size();
+        assert_eq!(res, Err(ZbiError::TooBig));
     }
 }

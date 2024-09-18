@@ -16,10 +16,7 @@ load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
 
 rust_library(
     name = "libzbi",
-    srcs = [
-        "src/lib.rs",
-        "src/zbi_format.rs",
-    ],
+    srcs = glob(["**/*.rs"]),
     crate_name = "zbi",
     edition = "2021",
     visibility = ["//visibility:public"],
