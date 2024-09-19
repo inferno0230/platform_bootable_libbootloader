@@ -295,6 +295,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc0aa75_7d68bb87",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-19T17:01:21Z",
+      "side": 1,
+      "message": "Tracked by b/368339375",
+      "parentUuid": "a2ca74aa_db0cc0e2",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 23
+      },
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29722551_35216ba3",
