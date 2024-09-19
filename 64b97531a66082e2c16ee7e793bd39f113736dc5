@@ -70,6 +70,30 @@
       },
       "revId": "64b97531a66082e2c16ee7e793bd39f113736dc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feedc4cc_24b546fd",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-19T22:37:55Z",
+      "side": 1,
+      "message": "Wait, I\u0027m confused: what ref to a mutable structure is there? The merge status is an enum code, and the `GblEfiSlotMetadataBlock` is just a structured query. It\u0027s caller allocated and passed in to be populated. If I\u0027m reading the tooling changes correctly, the only permitted action is to cancel the merge.",
+      "parentUuid": "de96662e_c6574256",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "64b97531a66082e2c16ee7e793bd39f113736dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
