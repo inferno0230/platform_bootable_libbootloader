@@ -78,6 +78,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6c34331_36544d94",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-19T05:12:20Z",
+      "side": 1,
+      "message": "nit: this probably should have `GBL_EFI` prefix instead of `EFI_GBL`.",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "42a87f41_7bc776d7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "typedef struct _GBL_EFI_SLOT_METADATA_BLOCK {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d83674c_ee5dc3d8",
         "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
         "patchSetId": 1
