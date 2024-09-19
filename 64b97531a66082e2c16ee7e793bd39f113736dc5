@@ -94,6 +94,30 @@
       },
       "revId": "64b97531a66082e2c16ee7e793bd39f113736dc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66aa0b19_e8c78411",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-19T22:43:54Z",
+      "side": 1,
+      "message": "Ah oops I am indeed completely misreading! For some reason I thought that `GblEfiSlotMetadataBlock` was embedded into the protocol struct i.e. we get a pointer to it when we open the protocol and then it would get updated in-place. But yes you\u0027re right if we query it fresh every time then this makes much more sense.\n\nSorry for the runaround, thanks for sticking with me!",
+      "parentUuid": "feedc4cc_24b546fd",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "64b97531a66082e2c16ee7e793bd39f113736dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
