@@ -46,6 +46,30 @@
       },
       "revId": "64b97531a66082e2c16ee7e793bd39f113736dc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de96662e_c6574256",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-19T21:49:58Z",
+      "side": 1,
+      "message": "Agreed this does make a cleaner API surface, but there will be a few sharp edges in this case, since we\u0027re now holding a ref to a structure that might be modified, violating the Rust aliasing rules.\n\nHowever I think we can still make this safe, if we:\n\n1. add documentation that this struct may not be modified asynchronously, but only during UEFI protocol calls\n2. in Rust, mark this struct as `!Sync` since it\u0027s now unsafe to use from notification callbacks (as it could potentially be modified concurrently on the main thread, creating a data race)\n3. not as sure about this one, but we might need to re-read from the raw pointer on each usage? I\u0027m worried that if we don\u0027t, Rust might try to put this value in a cache/register, assuming that since we hold a ref it\u0027s immutable, so that we might get out of sync if the underlying memory does change\n\n#2 and #3 don\u0027t matter right now since we\u0027re not actually using this anywhere in GBL, but fastboot will probably need it eventually so we would need to be sure not to forget about it.",
+      "parentUuid": "ef67c4de_543c2852",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "64b97531a66082e2c16ee7e793bd39f113736dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
