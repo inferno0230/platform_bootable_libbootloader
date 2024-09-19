@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9ae5504_60ad186a",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-19T20:06:49Z",
+      "side": 1,
+      "message": "It looks like this might be expected to change at runtime for a few fastboot commands: https://source.android.com/docs/core/ota/virtual_ab/implement#fastboot-tooling-changes. IIRC this struct is expected to be constant, in which case we might need to just make a separate API to query the merge status?",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "64b97531a66082e2c16ee7e793bd39f113736dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
