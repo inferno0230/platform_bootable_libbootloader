@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "291eece6_ccdbcc9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-19T16:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28bb7c69_75d7687b",
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "33e70c33_c005e26c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -76,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baea942d_20cf1eb7",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-19T16:56:05Z",
+      "side": 1,
+      "message": "Nope, it\u0027s a regular ol\u0027 typo.",
+      "parentUuid": "e09cc777_cb6e4d83",
+      "range": {
+        "startLine": 57,
+        "startChar": 15,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6c34331_36544d94",
@@ -113,6 +155,30 @@
           ]
         }
       ],
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "600c3594_de15a4a8",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-19T16:56:05Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "f6c34331_36544d94",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 30
+      },
       "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -158,6 +224,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5f5621_ffda14b1",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-19T16:56:05Z",
+      "side": 1,
+      "message": "Good catch, will change.",
+      "parentUuid": "2d83674c_ee5dc3d8",
+      "range": {
+        "startLine": 178,
+        "startChar": 31,
+        "endLine": 178,
+        "endChar": 39
+      },
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8191df59_177173ed",
@@ -183,6 +273,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2ca74aa_db0cc0e2",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-19T16:56:05Z",
+      "side": 1,
+      "message": "I don\u0027t recall that coming up before. I\u0027ll make the changes and add a link as a followup.",
+      "parentUuid": "8191df59_177173ed",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 23
+      },
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29722551_35216ba3",
         "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
         "patchSetId": 1
@@ -194,6 +308,30 @@
       "writtenOn": "2024-09-18T23:33:35Z",
       "side": 1,
       "message": "Could we require this behavior for consistency, or are there use cases where devices might need to retain the successful state?",
+      "range": {
+        "startLine": 363,
+        "startChar": 12,
+        "endLine": 363,
+        "endChar": 54
+      },
+      "revId": "29daeaa9820cc430caa340609cc2c19486961b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef374651_b50bd7d1",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-19T16:56:05Z",
+      "side": 1,
+      "message": "I can\u0027t think of any particular reason to either clear or preserve the flag; if the previous semantics are to clear it, it seems reasonable to carry that forward.",
+      "parentUuid": "29722551_35216ba3",
       "range": {
         "startLine": 363,
         "startChar": 12,
