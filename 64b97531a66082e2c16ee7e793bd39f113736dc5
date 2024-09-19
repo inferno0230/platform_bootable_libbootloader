@@ -22,6 +22,30 @@
       },
       "revId": "64b97531a66082e2c16ee7e793bd39f113736dc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef67c4de_543c2852",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-19T21:07:42Z",
+      "side": 1,
+      "message": "The struct is only expected to be constant because the other three fields are compile-time constants. IMO it\u0027s better to have fewer methods, combining the metadata into a single struct, than to preserve a somewhat arbitrary recommendation.",
+      "parentUuid": "b9ae5504_60ad186a",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "64b97531a66082e2c16ee7e793bd39f113736dc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
