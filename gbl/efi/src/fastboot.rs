@@ -305,7 +305,7 @@ pub fn fastboot(efi_entry: &EfiEntry) -> Result<()> {
         download_buffers.iter_mut().map(|v| v.as_mut_slice().into()).collect::<Vec<_>>();
     let mut blks = find_block_devices(efi_entry)?;
     let partitions = &blks.as_gbl_parts()?;
-    let mut gbl_ops = Ops { efi_entry: &efi_entry, partitions };
+    let mut gbl_ops = Ops::new(&efi_entry, partitions);
     let blk_io_executor: EfiFbTaskExecutor = Default::default();
     let gbl_fb = &mut GblFastboot::new(&blk_io_executor, &mut gbl_ops, &download_buffers);
 

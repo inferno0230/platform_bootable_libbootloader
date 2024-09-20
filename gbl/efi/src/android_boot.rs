@@ -508,7 +508,7 @@ pub fn load_android_simple<'a, 'b>(
 pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
     let mut blks = find_block_devices(&entry)?;
     let partitions = &blks.as_gbl_parts()?;
-    let mut ops = Ops { efi_entry: &entry, partitions };
+    let mut ops = Ops::new(&entry, partitions);
 
     gbl_println!(ops, "Try booting as Android");
 
@@ -529,6 +529,7 @@ pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
 
     #[cfg(target_arch = "aarch64")]
     {
+        drop(ops);
         drop(blks); // Drop `blks` to release the borrow on `entry`.
         let _ = exit_boot_services(entry, remains)?;
         // SAFETY: We currently targets at Cuttlefish emulator where images are provided valid.
@@ -538,6 +539,7 @@ pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
     #[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
     {
         let fdt = fdt::Fdt::new(&fdt[..])?;
+        drop(ops);
         drop(blks); // Drop `blks` to release the borrow on `entry`.
         let efi_mmap = exit_boot_services(entry, remains)?;
         // SAFETY: We currently target at Cuttlefish emulator where images are provided valid.
@@ -578,6 +580,7 @@ pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
             .find_first_and_open::<efi::protocol::riscv::RiscvBootProtocol>()?
             .get_boot_hartid()?;
         gbl_println!(ops, "riscv boot_hart_id: {}", boot_hart_id);
+        drop(ops);
         drop(blks); // Drop `blks` to release the borrow on `entry`.
         let _ = exit_boot_services(entry, remains)?;
         // SAFETY: We currently target at Cuttlefish emulator where images are provided valid.

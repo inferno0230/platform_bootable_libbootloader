@@ -29,6 +29,8 @@ mod ops;
 #[macro_use]
 mod utils;
 
+use ops::TargetOs;
+
 // Currently un-testable modules.
 //
 // The libefi API surface is large and complex; rather than trying to mock it all out at once, we
@@ -59,32 +61,10 @@ use {
     utils::loaded_image_path,
 };
 
-#[cfg(not(test))]
-enum TargetOs {
-    Android,
-    Fuchsia,
-}
-
-#[cfg(not(test))]
-fn get_target_os(entry: &EfiEntry) -> TargetOs {
-    let mut buf = [0u8; 1];
-    if fuchsia_boot::is_fuchsia_gpt(&entry).is_ok()
-        || entry
-            .system_table()
-            .runtime_services()
-            .get_variable(&efi::GBL_EFI_VENDOR_GUID, efi::GBL_EFI_OS_BOOT_TARGET_VARNAME, &mut buf)
-            .is_ok()
-    {
-        TargetOs::Fuchsia
-    } else {
-        TargetOs::Android
-    }
-}
-
 /// GBL EFI application logic entry point.
 #[cfg(not(test))]
 pub fn app_main(entry: EfiEntry) -> Result<()> {
-    let mut ops = ops::Ops { efi_entry: &entry, partitions: &[] };
+    let mut ops = ops::Ops::new(&entry, &[]);
 
     efi_println!(entry, "****Rust EFI Application****");
     if let Ok(v) = loaded_image_path(&entry) {
@@ -102,7 +82,10 @@ pub fn app_main(entry: EfiEntry) -> Result<()> {
         }
     }
 
-    match get_target_os(&entry) {
+    let target = ops.get_target_os();
+    drop(ops);
+
+    match target {
         TargetOs::Fuchsia => fuchsia_boot::fuchsia_boot_demo(entry)?,
         TargetOs::Android => android_boot::android_boot_demo(entry)?,
     }

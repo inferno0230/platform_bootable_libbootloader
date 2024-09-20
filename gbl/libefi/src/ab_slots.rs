@@ -28,21 +28,26 @@ use efi_types::{
     GBL_EFI_BOOT_REASON_GBL_EFI_RECOVERY as REASON_RECOVERY,
 };
 
-use crate::protocol::{gbl_efi_ab_slot as ab_slot, Protocol};
+pub use crate::protocol::{gbl_efi_ab_slot::GblSlotProtocol, Protocol};
 
 const SUBREASON_BUF_LEN: usize = 64;
 
 /// Implementation for A/B slot manager based on custom EFI protocol.
 pub struct ABManager<'a> {
-    protocol: Protocol<'a, ab_slot::GblSlotProtocol>,
+    protocol: Protocol<'a, GblSlotProtocol>,
     boot_token: Option<BootToken>,
     last_set_active_idx: Option<u8>,
 }
 
 impl<'a> ABManager<'a> {
     #[cfg(test)]
-    fn new_without_token(protocol: Protocol<'a, ab_slot::GblSlotProtocol>) -> Self {
+    fn new_without_token(protocol: Protocol<'a, GblSlotProtocol>) -> Self {
         Self { protocol, boot_token: None, last_set_active_idx: None }
+    }
+
+    /// Create a new ABManager with a valid boot token.
+    pub fn new(protocol: Protocol<'a, GblSlotProtocol>, boot_token: BootToken) -> Self {
+        Self { protocol, boot_token: Some(boot_token), last_set_active_idx: None }
     }
 }
 
@@ -238,7 +243,7 @@ mod test {
     }
 
     impl<'a> TestGblOps<'a> {
-        fn new(protocol: Protocol<'a, ab_slot::GblSlotProtocol>) -> Self {
+        fn new(protocol: Protocol<'a, GblSlotProtocol>) -> Self {
             Self { manager: ABManager::new_without_token(protocol) }
         }
     }
@@ -328,7 +333,7 @@ mod test {
         run_test(|image_handle, systab_ptr| {
             let mut ab = GblEfiABSlotProtocol { flush: Some(flush), ..Default::default() };
             let efi_entry = EfiEntry { image_handle, systab_ptr };
-            let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
+            let protocol = generate_protocol::<GblSlotProtocol>(&efi_entry, &mut ab);
 
             {
                 let mut block_device: TestBlockDevice = Default::default();
@@ -349,7 +354,7 @@ mod test {
                 ..Default::default()
             };
             let efi_entry = EfiEntry { image_handle, systab_ptr };
-            let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
+            let protocol = generate_protocol::<GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);
             let mut gbl = Gbl::<TestGblOps>::new(&mut test_ops);
@@ -438,7 +443,7 @@ mod test {
                 ..Default::default()
             };
             let efi_entry = EfiEntry { image_handle, systab_ptr };
-            let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
+            let protocol = generate_protocol::<GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);
             let mut gbl = Gbl::<TestGblOps>::new(&mut test_ops);
@@ -476,7 +481,7 @@ mod test {
                 ..Default::default()
             };
             let efi_entry = EfiEntry { image_handle, systab_ptr };
-            let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
+            let protocol = generate_protocol::<GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);
             let mut gbl = Gbl::<TestGblOps>::new(&mut test_ops);
@@ -520,7 +525,7 @@ mod test {
                 ..Default::default()
             };
             let efi_entry = EfiEntry { image_handle, systab_ptr };
-            let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
+            let protocol = generate_protocol::<GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);
             let mut gbl = Gbl::<TestGblOps>::new(&mut test_ops);
@@ -549,7 +554,7 @@ mod test {
                 ..Default::default()
             };
             let efi_entry = EfiEntry { image_handle, systab_ptr };
-            let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
+            let protocol = generate_protocol::<GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);
             let mut gbl = Gbl::<TestGblOps>::new(&mut test_ops);
@@ -589,7 +594,7 @@ mod test {
                 ..Default::default()
             };
             let efi_entry = EfiEntry { image_handle, systab_ptr };
-            let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
+            let protocol = generate_protocol::<GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);
             let mut gbl = Gbl::<TestGblOps>::new(&mut test_ops);
@@ -646,7 +651,7 @@ mod test {
                 ..Default::default()
             };
             let efi_entry = EfiEntry { image_handle, systab_ptr };
-            let protocol = generate_protocol::<ab_slot::GblSlotProtocol>(&efi_entry, &mut ab);
+            let protocol = generate_protocol::<GblSlotProtocol>(&efi_entry, &mut ab);
             let mut block_device: TestBlockDevice = Default::default();
             let mut test_ops = TestGblOps::new(protocol);
             let mut gbl = Gbl::<TestGblOps>::new(&mut test_ops);

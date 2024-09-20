@@ -25,7 +25,7 @@ use core::ops::{BitAnd, BitOr, Not, Shl, Shr};
 use crc32fast::Hasher;
 use liberror::Error;
 use zerocopy::byteorder::little_endian::U32 as LittleEndianU32;
-use zerocopy::{AsBytes, ByteSlice, FromBytes, FromZeroes, Ref};
+use zerocopy::{AsBytes, FromBytes, FromZeroes};
 
 extern crate static_assertions;
 
@@ -238,11 +238,7 @@ impl Default for BootloaderControl {
 }
 
 impl MetadataBytes for BootloaderControl {
-    fn validate<B: ByteSlice>(buffer: B) -> Result<Ref<B, Self>, Error> {
-        let boot_control_data = Ref::<B, Self>::new_from_prefix(buffer)
-            .ok_or(Error::BufferTooSmall(Some(size_of::<BootloaderControl>())))?
-            .0;
-
+    fn validate(boot_control_data: Self) -> Result<Self, Error> {
         if boot_control_data.magic != BOOT_CTRL_MAGIC {
             return Err(Error::BadMagic);
         }
@@ -434,36 +430,21 @@ mod test {
     #[test]
     fn test_slot_block_parse() {
         let boot_ctrl: BootloaderControl = Default::default();
-        assert_eq!(
-            BootloaderControl::validate(boot_ctrl.as_bytes()),
-            Ok(Ref::new(boot_ctrl.as_bytes()).unwrap())
-        );
-    }
-
-    #[test]
-    fn test_slot_block_parse_buffer_too_small() {
-        let buffer: [u8; 0] = Default::default();
-        assert_eq!(
-            BootloaderControl::validate(buffer.as_slice()),
-            Err(Error::BufferTooSmall(Some(size_of::<BootloaderControl>())))
-        );
+        assert_eq!(BootloaderControl::validate(boot_ctrl), Ok(boot_ctrl));
     }
 
     #[test]
     fn test_slot_block_parse_bad_magic() {
         let mut boot_ctrl: BootloaderControl = Default::default();
         boot_ctrl.magic += 1;
-        assert_eq!(BootloaderControl::validate(boot_ctrl.as_bytes()), Err(Error::BadMagic));
+        assert_eq!(BootloaderControl::validate(boot_ctrl), Err(Error::BadMagic));
     }
 
     #[test]
     fn test_slot_block_parse_bad_version() {
         let mut boot_ctrl: BootloaderControl = Default::default();
         boot_ctrl.version = 15;
-        assert_eq!(
-            BootloaderControl::validate(boot_ctrl.as_bytes()),
-            Err(Error::UnsupportedVersion)
-        );
+        assert_eq!(BootloaderControl::validate(boot_ctrl), Err(Error::UnsupportedVersion));
     }
 
     #[test]
@@ -471,7 +452,7 @@ mod test {
         let mut boot_ctrl: BootloaderControl = Default::default();
         let bad_crc = boot_ctrl.crc32.get() ^ LittleEndianU32::MAX_VALUE.get();
         boot_ctrl.crc32 = bad_crc.into();
-        assert_eq!(BootloaderControl::validate(boot_ctrl.as_bytes()), Err(Error::BadChecksum));
+        assert_eq!(BootloaderControl::validate(boot_ctrl), Err(Error::BadChecksum));
     }
 
     #[test]

@@ -21,6 +21,9 @@ pub mod android;
 /// Generic functionality for partition backed ABR schemes
 pub mod partition;
 
+/// Type alias for Fuchsia A/B slot implementation.
+pub type FuchsiaSlots = partition::SlotBlock<'static, fuchsia::AbrData>;
+
 use core::mem::size_of;
 use liberror::Error;
 
