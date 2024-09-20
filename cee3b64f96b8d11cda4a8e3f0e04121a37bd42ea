@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afbca411_ebcfa961",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1943701
+      },
+      "writtenOn": "2024-09-20T09:37:50Z",
+      "side": 1,
+      "message": "Just a question: does your `efi_println!` macro perhaps support inline arguments the same way as `println!` does? If so, you could consider using `\"... {e:?}. ...\"` as the format string.\n\nMy impression is that Rust projects generally move in that direction.",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 0
+      },
+      "revId": "cee3b64f96b8d11cda4a8e3f0e04121a37bd42ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09504f9_60ff0853",
+        "filename": "gbl/libefi/src/protocol/simple_network.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1943701
+      },
+      "writtenOn": "2024-09-20T09:37:50Z",
+      "side": 1,
+      "message": "I traced `efi_call!` to [`protocol.rs`](https://android.googlesource.com/platform/bootable/libbootloader/+/refs/heads/main/gbl/libefi/src/protocol.rs#150), but it\u0027s hard to see what is unsafe there.\n\nI guess the `f` in the `Some(f)` branch is the problem. In this case, I believe you end up calling this function: [`simple_network_protocol.h`](https://android.googlesource.com/platform/bootable/libbootloader/+/refs/heads/main/gbl/libefi_types/defs/protocols/simple_network_protocol.h#109)?\n\nWhat are the safety requirements for it? Being C/C++, it is hard to tell 😊\n\nA question: do you need `mcast_filter_count` as input to this method or can you use `mcast_filter.len()` below? I\u0027m guessing they should be the same based on the caller below that uses `0` and `\u0026mut []`.",
+      "revId": "cee3b64f96b8d11cda4a8e3f0e04121a37bd42ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
