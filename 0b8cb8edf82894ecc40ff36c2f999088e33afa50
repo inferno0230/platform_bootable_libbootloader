@@ -34,6 +34,24 @@
       "parentUuid": "16336015_1dc01048",
       "revId": "0b8cb8edf82894ecc40ff36c2f999088e33afa50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d36c23_3f0ecf78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-20T17:43:52Z",
+      "side": 1,
+      "message": "That is a good question about licensing. Filed b/368612280 to ask if it\u0027s OK for us to re-license",
+      "parentUuid": "7dc921b5_8a75b55b",
+      "revId": "0b8cb8edf82894ecc40ff36c2f999088e33afa50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
