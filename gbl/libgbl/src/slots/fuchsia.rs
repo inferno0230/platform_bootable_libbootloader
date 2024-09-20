@@ -27,7 +27,7 @@ use core::mem::size_of;
 use crc32fast::Hasher;
 use liberror::Error;
 use zerocopy::byteorder::big_endian::U32 as BigEndianU32;
-use zerocopy::{AsBytes, ByteSlice, FromBytes, FromZeroes, Ref};
+use zerocopy::{AsBytes, FromBytes, FromZeroes};
 
 const DEFAULT_PRIORITY: u8 = 15;
 const DEFAULT_RETRIES: u8 = 7;
@@ -95,9 +95,10 @@ const ABR_MAGIC: &[u8; 4] = b"\0AB0";
 const ABR_VERSION_MAJOR: u8 = 2;
 const ABR_VERSION_MINOR: u8 = 3;
 
+/// Byte layout for Fuchsia AB metadata.
 #[repr(C, packed)]
 #[derive(Copy, Clone, Debug, PartialEq, Eq, AsBytes, FromBytes, FromZeroes)]
-struct AbrData {
+pub struct AbrData {
     magic: [u8; 4],
     version_major: u8,
     version_minor: u8,
@@ -119,11 +120,7 @@ impl AbrData {
 }
 
 impl MetadataBytes for AbrData {
-    fn validate<B: ByteSlice>(buffer: B) -> Result<Ref<B, AbrData>, Error> {
-        let abr_data = Ref::<B, AbrData>::new_from_prefix(buffer)
-            .ok_or(Error::BufferTooSmall(Some(size_of::<AbrData>())))?
-            .0;
-
+    fn validate(abr_data: Self) -> Result<Self, Error> {
         if abr_data.magic != *ABR_MAGIC {
             return Err(Error::BadMagic);
         }
@@ -335,30 +332,21 @@ mod test {
     #[test]
     fn test_slot_block_parse() {
         let abr: AbrData = Default::default();
-        assert_eq!(AbrData::validate(abr.as_bytes()), Ok(Ref::new(abr.as_bytes()).unwrap()));
-    }
-
-    #[test]
-    fn test_slot_block_parse_buffer_too_small() {
-        let buffer: [u8; 0] = Default::default();
-        assert_eq!(
-            AbrData::validate(&buffer[..]),
-            Err(Error::BufferTooSmall(Some(size_of::<AbrData>()))),
-        );
+        assert_eq!(AbrData::validate(abr), Ok(abr));
     }
 
     #[test]
     fn test_slot_block_parse_bad_magic() {
         let mut abr: AbrData = Default::default();
         abr.magic[0] += 1;
-        assert_eq!(AbrData::validate(abr.as_bytes()), Err(Error::BadMagic));
+        assert_eq!(AbrData::validate(abr), Err(Error::BadMagic));
     }
 
     #[test]
     fn test_slot_block_parse_bad_version_major() {
         let mut abr: AbrData = Default::default();
         abr.version_major = 15;
-        assert_eq!(AbrData::validate(abr.as_bytes()), Err(Error::UnsupportedVersion));
+        assert_eq!(AbrData::validate(abr), Err(Error::UnsupportedVersion));
     }
 
     #[test]
@@ -366,7 +354,7 @@ mod test {
         let mut abr: AbrData = Default::default();
         let bad_crc = abr.crc32.get() ^ BigEndianU32::MAX_VALUE.get();
         abr.crc32 = bad_crc.into();
-        assert_eq!(AbrData::validate(abr.as_bytes()), Err(Error::BadChecksum));
+        assert_eq!(AbrData::validate(abr), Err(Error::BadChecksum));
     }
 
     #[test]
@@ -578,12 +566,7 @@ mod test {
         // and lets us verify that the deserialized slot block
         // uses defaulted backing bytes instead of the provided bytes.
         abr_data.slot_data[0].successful = 1;
-        let sb = SlotBlock::<AbrData>::deserialize(
-            abr_data.as_bytes(),
-            "partition_moniker",
-            0,
-            BootToken(()),
-        );
+        let sb = SlotBlock::<AbrData>::deserialize(abr_data, "partition_moniker", 0, BootToken(()));
         assert_eq!(sb.cache_status(), CacheStatus::Dirty);
         assert_eq!(
             sb.slots_iter().next().unwrap().bootability,
@@ -599,12 +582,7 @@ mod test {
         // that just means we have a metadata block that stores
         // relevant, non-default information.
         abr_data.crc32.set(abr_data.calculate_crc32());
-        let sb = SlotBlock::<AbrData>::deserialize(
-            abr_data.as_bytes(),
-            "partition_moniker",
-            0,
-            BootToken(()),
-        );
+        let sb = SlotBlock::<AbrData>::deserialize(abr_data, "partition_moniker", 0, BootToken(()));
         assert_eq!(sb.cache_status(), CacheStatus::Clean);
         assert_eq!(sb.slots_iter().next().unwrap().bootability, Bootability::Successful);
     }
@@ -636,7 +614,7 @@ mod test {
         sb.write_back(&mut block_dev);
         let res = block_dev.read_gpt_partition(PARTITION, OFFSET, &mut read_buffer);
         assert!(res.is_ok());
-        assert_eq!(read_buffer, sb.get_data().as_bytes());
+        assert_eq!(read_buffer.as_bytes(), sb.get_data().as_bytes());
         assert_eq!(sb.cache_status(), CacheStatus::Clean);
     }
 
@@ -661,6 +639,6 @@ mod test {
 
         let res = block_dev.read_gpt_partition(PARTITION, OFFSET, &mut read_buffer);
         assert!(res.is_ok());
-        assert_eq!(read_buffer, sb.get_data().as_bytes());
+        assert_eq!(read_buffer.as_bytes(), sb.get_data().as_bytes());
     }
 }

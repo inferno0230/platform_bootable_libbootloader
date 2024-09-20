@@ -169,7 +169,7 @@ impl<'a, B: BlockIoAsync> PartitionBlockDevice<'a, B> {
     /// Finds a partition.
     ///
     /// * If `part` is none, the method returns an unnamed `Partition` that represents the whole
-    //    raw storage.
+    ///   raw storage.
     pub fn find_partition(&self, part: Option<&str>) -> Result<Partition<'a>, Error> {
         let Some(part) = part else {
             return Ok(Partition::Raw("", self.info_cache.total_size()?));

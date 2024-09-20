@@ -13,7 +13,7 @@
 // limitations under the License.
 
 use super::BootToken;
-use zerocopy::{AsBytes, ByteSlice, FromBytes, FromZeroes, Ref};
+use zerocopy::{AsBytes, FromBytes, FromZeroes};
 
 use liberror::Error;
 
@@ -35,7 +35,7 @@ pub trait MetadataBytes: Copy + AsBytes + FromBytes + FromZeroes + Default {
     /// e.g. checksums, magic numbers, and version numbers.
     ///
     /// Returns Err if the buffer does not represent a valid structure.
-    fn validate<B: ByteSlice>(buffer: B) -> Result<Ref<B, Self>, Error>;
+    fn validate(buffer: Self) -> Result<Self, Error>;
 
     /// Called right before writing metadata back to disk.
     /// Implementors should restore invariants,
@@ -94,8 +94,8 @@ impl<'a, MB: MetadataBytes> SlotBlock<'a, MB> {
     ///                 if there was an internal error.
     ///
     ///                 TODO(b/329116902): errors are logged
-    pub fn deserialize<B: ByteSlice>(
-        buffer: B,
+    pub fn deserialize(
+        buffer: MB,
         partition: &'a str,
         partition_offset: u64,
         boot_token: BootToken,
@@ -106,7 +106,7 @@ impl<'a, MB: MetadataBytes> SlotBlock<'a, MB> {
         //     eprintln!("ABR metadata failed verification, using metadata defaults: {e}")
         // })
         let (data, cache_status) = match MB::validate(buffer) {
-            Ok(data) => (*data, CacheStatus::Clean),
+            Ok(data) => (data, CacheStatus::Clean),
             Err(_) => (Default::default(), CacheStatus::Dirty),
         };
 

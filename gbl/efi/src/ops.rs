@@ -26,23 +26,78 @@ use efi::{
 };
 use efi_types::{GblEfiImageInfo, PARTITION_NAME_LEN_U16};
 use fdt::Fdt;
+use gbl_async::block_on;
 use liberror::Error;
 use libgbl::{
     ops::{AvbIoError, AvbIoResult, CertPermanentAttributes, ImageBuffer, SHA256_DIGEST_SIZE},
-    partition::PartitionBlockDevice,
-    slots::{BootToken, Cursor},
+    partition::{read_unique_partition, PartitionBlockDevice},
+    slots::{fuchsia::AbrData, BootToken, Cursor, FuchsiaSlots, Manager},
     BootImages, GblOps, Result as GblResult,
 };
 use safemath::SafeNum;
 use zbi::ZbiContainer;
-use zerocopy::AsBytes;
+use zerocopy::{AsBytes, FromZeroes};
+
+#[cfg(not(test))]
+use crate::fuchsia_boot;
+
+pub(crate) enum TargetOs {
+    Android,
+    Fuchsia,
+}
+
+enum SlotImpl<'a> {
+    Fuchsia(FuchsiaSlots),
+    Android(efi::ab_slots::ABManager<'a>),
+}
+
+// TODO:
+// This won't compile because the lifetime checker thinks the return lifetime
+// should be 'static, and it's not clear why.
+impl AsMut<dyn Manager> for SlotImpl<'_> {
+    fn as_mut(&mut self) -> &mut (dyn Manager) {
+        match self {
+            Self::Fuchsia(ref mut slots) => slots,
+            Self::Android(ref mut slots) => slots,
+        }
+    }
+}
 
 pub struct Ops<'a, 'b> {
     pub efi_entry: &'a EfiEntry,
     pub partitions: &'b [PartitionBlockDevice<'b, &'b mut EfiBlockDeviceIo<'a>>],
+    #[allow(dead_code)]
+    slot_impl: Option<SlotImpl<'a>>,
 }
 
-impl<'a> Ops<'a, '_> {
+impl<'a, 'b> Ops<'a, 'b> {
+    pub fn new(
+        efi_entry: &'a EfiEntry,
+        partitions: &'b [PartitionBlockDevice<'b, &'b mut EfiBlockDeviceIo<'a>>],
+    ) -> Self {
+        Self { efi_entry, partitions, slot_impl: None }
+    }
+
+    pub fn get_target_os(&self) -> TargetOs {
+        let mut buf = [0u8; 1];
+        if fuchsia_boot::is_fuchsia_gpt(&self.efi_entry).is_ok()
+            || self
+                .efi_entry
+                .system_table()
+                .runtime_services()
+                .get_variable(
+                    &efi::GBL_EFI_VENDOR_GUID,
+                    efi::GBL_EFI_OS_BOOT_TARGET_VARNAME,
+                    &mut buf,
+                )
+                .is_ok()
+        {
+            TargetOs::Fuchsia
+        } else {
+            TargetOs::Android
+        }
+    }
+
     /// Gets the property of an FDT node from EFI FDT.
     ///
     /// Returns `None` if fail to get the node
@@ -216,10 +271,38 @@ where
 
     fn load_slot_interface<'c, B: gbl_storage::AsBlockDevice>(
         &'c mut self,
-        _: &'c mut B,
-        _: BootToken,
+        // TODO: use the more appropriate block device API.
+        block_dev: &'c mut B,
+        token: BootToken,
     ) -> GblResult<Cursor<'c, B>> {
-        unimplemented!();
+        let ctx: &mut dyn Manager = self
+            .slot_impl
+            .insert(match self.get_target_os() {
+                TargetOs::Fuchsia => {
+                    let (part_name, offset) = ("durable_boot", 0);
+
+                    let mut buffer = AbrData::new_zeroed();
+                    block_on(read_unique_partition(
+                        self.partitions()?,
+                        part_name,
+                        offset,
+                        buffer.as_bytes_mut(),
+                    ))?;
+                    let mgr = FuchsiaSlots::deserialize(buffer, part_name, offset, token);
+                    SlotImpl::Fuchsia(mgr)
+                }
+                TargetOs::Android => {
+                    let ab_protocol = self
+                        .efi_entry
+                        .system_table()
+                        .boot_services()
+                        .find_first_and_open::<efi::ab_slots::GblSlotProtocol>()?;
+                    let mgr = efi::ab_slots::ABManager::new(ab_protocol, token);
+                    SlotImpl::Android(mgr)
+                }
+            })
+            .as_mut();
+        Ok(Cursor { ctx, block_dev })
     }
 
     fn avb_read_is_device_unlocked(&mut self) -> AvbIoResult<bool> {
@@ -292,7 +375,7 @@ mod test {
         mock_efi.con_out.expect_write_str().with(eq("foo bar")).return_const(Ok(()));
         let installed = mock_efi.install();
 
-        let mut ops = Ops { efi_entry: installed.entry(), partitions: &[] };
+        let mut ops = Ops::new(installed.entry(), &[]);
 
         assert!(write!(&mut ops, "{} {}", "foo", "bar").is_ok());
     }
