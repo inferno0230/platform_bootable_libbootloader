@@ -16,6 +16,24 @@
       "message": "Hmm the failures are weird - do you think it\u0027s because we\u0027re only including a copy of bindgen for a particular arch, which then fails when used for other archs? I wonder if we need to copy over the raw C files and run bindgen locally?\n\nBut if that\u0027s the case I don\u0027t know why this wouldn\u0027t have been a problem before.",
       "revId": "0b8cb8edf82894ecc40ff36c2f999088e33afa50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc921b5_8a75b55b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-20T09:10:12Z",
+      "side": 1,
+      "message": "Bindgen locally works. There are few things though:\n1. `Android.bp` and tests has to be removed. I guess is was last Android build file left.\n2. Header files has fuchsia licence, can we relicense it? or need to go through some process to include it.",
+      "parentUuid": "16336015_1dc01048",
+      "revId": "0b8cb8edf82894ecc40ff36c2f999088e33afa50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
