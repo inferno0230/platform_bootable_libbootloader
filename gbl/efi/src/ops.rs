@@ -270,6 +270,10 @@ where
             .or(Self::allocate_image_buffer(image_name, size)
                 .map_err(|e| libgbl::IntegrationError::UnificationError(e)))
     }
+
+    fn get_custom_device_tree(&mut self) -> Option<&'a [u8]> {
+        Some(get_efi_fdt(&self.efi_entry)?.1)
+    }
 }
 
 #[cfg(test)]
