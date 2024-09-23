@@ -81,6 +81,24 @@
       "parentUuid": "e09504f9_60ff0853",
       "revId": "cee3b64f96b8d11cda4a8e3f0e04121a37bd42ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d05cc5a6_292d4744",
+        "filename": "gbl/libefi/src/protocol/simple_network.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1943701
+      },
+      "writtenOn": "2024-09-23T07:23:54Z",
+      "side": 1,
+      "message": "Excellent, I\u0027m glad my intuition worked here 😊 Thanks for the explanations!",
+      "parentUuid": "8822a6b9_b6816c8c",
+      "revId": "cee3b64f96b8d11cda4a8e3f0e04121a37bd42ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
