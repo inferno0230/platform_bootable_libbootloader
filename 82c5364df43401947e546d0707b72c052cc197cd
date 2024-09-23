@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835df7ad_1680617f",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-23T17:29:14Z",
+      "side": 1,
+      "message": "optional: might be helpful to set `fixup[0] \u003d b\u00270\u0027` here before calling the protocol, so that the implementation doesn\u0027t have do anything except return if they don\u0027t want any fixups.",
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8990bb26_57c78026",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-23T17:29:14Z",
+      "side": 1,
+      "message": "optional: maybe just to mirror `fixup_kernel_commandline()` a little more closely this should return `fixup[..fixup_size]`?",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4736069_f26b7781",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-23T17:29:14Z",
+      "side": 1,
+      "message": "These are really helpful comments, but I think we should move them into the [markdown file](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/docs/gbl_os_configuration_protocol.md) instead, so there\u0027s a single source-of-truth for documentation on these APIs. These C headers can just be raw code with little or no comments other than to refer to the documentation.\n\nI\u0027ve added some comments here anyway so that they can be taken into consideration when translating to the markdown text.",
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84578a5b_5fc750b4",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-23T17:29:14Z",
+      "side": 1,
+      "message": "nit: I think \"guarantied\" is typically a financial term having to do with loans or something like that. In this context it would be \"guaranteed\"",
+      "range": {
+        "startLine": 43,
+        "startChar": 49,
+        "endLine": 43,
+        "endChar": 59
+      },
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf333274_8ee5e589",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-23T17:29:14Z",
+      "side": 1,
+      "message": "`GblDeviceTreeSource` already provides a way to differentiate DTBs from DTBOs, WDYT about just providing a single array here containing both?",
+      "range": {
+        "startLine": 122,
+        "startChar": 33,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d735e1_e3dda3df",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-23T17:29:14Z",
+      "side": 1,
+      "message": "One awkward thing here is that this could leave the devicetree in a half-updated state, which might be difficult for the protocol implementation to handle.\n\nI think what we\u0027ll probably have to do is internally make a copy of the DT before fixups, then if fixups fail we reset back to the original but with a larger buffer, to guarantee that the protocol can just use the same logic.\n\nAn alternative could be to make `device_tree` a double-pointer, and if the protocol runs out of space it\u0027s up to them to re-allocate and give the new pointer back to GBL. This makes memory management and lifetimes a bit trickier but I think should still be doable, and doesn\u0027t incur the extra allocation \u0026 copying overhead of keeping a backup copy.\n\nI guess a third option could be that if we run out of space we go all the way back to `build_device_tree()` and generate it from scratch but in a larger buffer - this was is more expensive if we do have to re-allocate, but zero-overhead if we don\u0027t.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
