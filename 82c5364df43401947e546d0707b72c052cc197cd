@@ -125,6 +125,30 @@
       },
       "revId": "82c5364df43401947e546d0707b72c052cc197cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097edd25_3f31c4a2",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-23T19:45:09Z",
+      "side": 1,
+      "message": "Yes, thought about this case and I really want to avoid double pointer API here for the simplicity. My main idea was to simply do a full copy on the GBL side before giving it to FW.\n\nCouple of other random ideas:\n\n1. Maybe communicate in the documentation that EFI_BUFFER_TOO_SMALL can be only returned in case `device_tree` hasn\u0027t been modified. I think it could work since FW have some idea about required amount of space for their fixups. Behaviour is undefined in other cases. That\u0027s how we can have 0 overhead for the success case (which are 99% cases I guess).\n\n2. Similar to the previous one but introduce separate method for this particular purpose.\n\nTaking into account we will need to do verification (maybe get a full diff for VTS) anyway, so it seems to me we\u0027re doomed to make a full copy before the call anyway (I don\u0027t think it\u0027s a big deal personally), so I would move forward with this approach at least for now. What is your opinion?",
+      "parentUuid": "32d735e1_e3dda3df",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
