@@ -149,6 +149,30 @@
       },
       "revId": "82c5364df43401947e546d0707b72c052cc197cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae864386_ad00d86a",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-23T20:21:45Z",
+      "side": 1,
+      "message": "\u003e EFI_BUFFER_TOO_SMALL can be only returned in case device_tree hasn\u0027t been modified\n\nI think this will be too difficult for the protocol, it\u0027s hard to predict exactly how much space the changes will take up.\n\n\u003e I would move forward with this approach at least for now\n\nThat works thanks, let\u0027s just assume we\u0027ll make a copy internally for now. But we should document that for the `EFI_BUFFER_TOO_SMALL` case the caller will discard any modifications and repeat the call with the original devicetree contents",
+      "parentUuid": "097edd25_3f31c4a2",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
