@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ba7360_a44651eb",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-24T16:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "835df7ad_1680617f",
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8990bb26_57c78026",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-23T17:29:14Z",
       "side": 1,
       "message": "optional: maybe just to mirror `fixup_kernel_commandline()` a little more closely this should return `fixup[..fixup_size]`?",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa82c72a_8a064e1e",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-24T16:21:44Z",
+      "side": 1,
+      "message": "Good idea. Implemented it and covered with the test.",
+      "parentUuid": "8990bb26_57c78026",
       "range": {
         "startLine": 84,
         "startChar": 11,
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea2f78de_c496875c",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-24T16:21:44Z",
+      "side": 1,
+      "message": "Ah, missed the fact we already have a doc for that, my bad. Updated documentation, keep only high level comments in the header. Please take a look.\n\n\u003e I\u0027ve added some comments here anyway so that they can be taken into consideration when translating to the markdown text.\n\nWhat is your opinion on migrating to the detailed comments in the header, so the code would be a single source-of-truth and we can generate documentation from it (i.e run some bazel task and commit)? Currently we have to maintain it synced since we also provide signatures in the doc to make it more clear.\n\nNote: Not planning to do so in this change. If you OK with that I can fill a bug and migrate GBL protocols to this approach in the future.",
+      "parentUuid": "f4736069_f26b7781",
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84578a5b_5fc750b4",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
         "patchSetId": 1
@@ -71,6 +131,30 @@
       "writtenOn": "2024-09-23T17:29:14Z",
       "side": 1,
       "message": "nit: I think \"guarantied\" is typically a financial term having to do with loans or something like that. In this context it would be \"guaranteed\"",
+      "range": {
+        "startLine": 43,
+        "startChar": 49,
+        "endLine": 43,
+        "endChar": 59
+      },
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e710c561_5350f4db",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-24T16:21:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84578a5b_5fc750b4",
       "range": {
         "startLine": 43,
         "startChar": 49,
@@ -94,6 +178,30 @@
       "writtenOn": "2024-09-23T17:29:14Z",
       "side": 1,
       "message": "`GblDeviceTreeSource` already provides a way to differentiate DTBs from DTBOs, WDYT about just providing a single array here containing both?",
+      "range": {
+        "startLine": 122,
+        "startChar": 33,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a689287_90bba1c1",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-24T16:21:44Z",
+      "side": 1,
+      "message": "Good idea, thank you!",
+      "parentUuid": "cf333274_8ee5e589",
       "range": {
         "startLine": 122,
         "startChar": 33,
