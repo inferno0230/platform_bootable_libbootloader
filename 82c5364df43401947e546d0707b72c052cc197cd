@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b371a65_a7dfc1c0",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-24T17:08:50Z",
+      "side": 1,
+      "message": "Let\u0027s file a bug for discussion, I do agree it would be nice to have a single source of truth, but UEFI itself uses markdown rather than source code and we thought there was some value in mirroring that as closely as we could. Markdown does also give us nicer formatting options e.g. headers, tables, etc which can help readability, so I\u0027m a bit on the fence.",
+      "parentUuid": "ea2f78de_c496875c",
+      "revId": "82c5364df43401947e546d0707b72c052cc197cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84578a5b_5fc750b4",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
         "patchSetId": 1

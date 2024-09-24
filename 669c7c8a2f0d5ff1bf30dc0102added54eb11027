@@ -1,0 +1,166 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "797f5c44_d02f8a10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-24T17:08:50Z",
+      "side": 1,
+      "message": "Thanks for doing this! Really appreciate all your work on this protocol",
+      "revId": "669c7c8a2f0d5ff1bf30dc0102added54eb11027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd65d343_e2632d6d",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-24T17:08:50Z",
+      "side": 1,
+      "message": "Our prefix should be `GBL_EFI_*`, it sounds like the `EFI_*` prefix should be reserved for official upstream UEFI protocols and definitions (same for the rest of the file)",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "669c7c8a2f0d5ff1bf30dc0102added54eb11027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "403c7019_c8546330",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-24T17:08:50Z",
+      "side": 1,
+      "message": "optional: since this seems to be the only place we use `EFI_GBL_DEVICE_TREE_METADATA`, we could potentially flatten the values into the `EFI_GBL_VERIFIED_DEVICE_TREE` struct directly to simplify the type hierarchy a bit. But if you think it\u0027s clearer to keep them separate this is fine too.",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 39
+      },
+      "revId": "669c7c8a2f0d5ff1bf30dc0102added54eb11027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca2a169c_d7834444",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-24T17:08:50Z",
+      "side": 1,
+      "message": "I think we need to add another `uint32` \"reserved\" item before this, to ensure that the pointer is always 8-byte aligned, since the metadata currently is only 4-byte aligned. Alternatively, we could add the reserved field to the metadata structure to make it 8-byte aligned in size.",
+      "range": {
+        "startLine": 268,
+        "startChar": 1,
+        "endLine": 268,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a1d3fdf2_a3574930",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_os_configuration_protocol.md",
+              "range": {
+                "startLine": 267,
+                "startChar": 0,
+                "endLine": 267,
+                "endChar": 0
+              },
+              "replacement": "  // Reserved to ensure the following pointer is 8-byte aligned\n  UINT32 Reserved;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "669c7c8a2f0d5ff1bf30dc0102added54eb11027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5273bac_73c1b5c5",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-24T17:08:50Z",
+      "side": 1,
+      "message": "We should add a quick sentence or two about the `Chosen` field since it\u0027s a bit unusual, in particular how normally this will just be set to the `DeviceTree` pointer to activate the item, but if a non-standard DT format is used it can also point internal to the provided data, and trying to point outside the provided data will be rejected.",
+      "revId": "669c7c8a2f0d5ff1bf30dc0102added54eb11027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8877de68_d4569132",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-24T17:08:50Z",
+      "side": 1,
+      "message": "nit: I think just \"size\" here, \"buffer size\" makes it sound like the buffer itself might be reallocated and resized but it\u0027s just the DT contents.",
+      "range": {
+        "startLine": 350,
+        "startChar": 58,
+        "endLine": 350,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3d8b9f21_8c445b20",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_os_configuration_protocol.md",
+              "range": {
+                "startLine": 350,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": "  `totalsize` field to let GBL identify a new device tree size.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "669c7c8a2f0d5ff1bf30dc0102added54eb11027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
