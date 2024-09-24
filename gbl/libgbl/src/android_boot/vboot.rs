@@ -16,12 +16,10 @@
 // is mainly for use by the boot demo. Eventually, these backends will be implemented from the
 // `GblOps` interface in libgbl, where EFI services will be one level lower as its backend instead.
 
+use crate::GblOps;
 use avb::{IoError, IoResult, Ops as AvbOps, PublicKeyForPartitionInfo};
 use core::ffi::CStr;
-use libgbl::GblOps;
 use uuid::Uuid;
-
-extern crate avb_sysdeps;
 
 /// [AvbOps] implementation for [GblOps].
 // TODO(b/363074091): this code is now platform-independent; move it into libgbl.

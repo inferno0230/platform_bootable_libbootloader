@@ -13,7 +13,6 @@
 // limitations under the License.
 
 use crate::efi;
-use core::ffi::CStr;
 use efi::{
     protocol::{
         device_path::{DevicePathProtocol, DevicePathText, DevicePathToTextProtocol},
@@ -25,22 +24,10 @@ use efi::{
 };
 use efi_types::{EfiGuid, EfiInputKey};
 use fdt::FdtHeader;
-use liberror::Error;
 use libgbl::Result;
-use safemath::SafeNum;
 
 pub const EFI_DTB_TABLE_GUID: EfiGuid =
     EfiGuid::new(0xb1b621d5, 0xf19c, 0x41a5, [0x83, 0x0b, 0xd9, 0x15, 0x2c, 0x69, 0xaa, 0xe0]);
-
-/// Gets a subslice of the given slice with aligned address according to `alignment`
-pub fn aligned_subslice(
-    bytes: &mut [u8],
-    alignment: usize,
-) -> core::result::Result<&mut [u8], Error> {
-    let addr = bytes.as_ptr() as usize;
-    let aligned_start = SafeNum::from(addr).round_up(alignment) - addr;
-    Ok(&mut bytes[aligned_start.try_into()?..])
-}
 
 /// Helper function to get the `DevicePathText` from a `DeviceHandle`.
 pub fn get_device_path<'a>(
@@ -98,11 +85,6 @@ pub fn efi_to_e820_mem_type(efi_mem_type: u32) -> u32 {
         efi_types::EFI_MEMORY_TYPE_PERSISTENT_MEMORY => boot::x86::E820_ADDRESS_TYPE_PMEM,
         v => panic!("Unmapped EFI memory type {v}"),
     }
-}
-
-/// A helper to convert a bytes slice containing a null-terminated string to `str`
-pub fn cstr_bytes_to_str(data: &[u8]) -> core::result::Result<&str, Error> {
-    Ok(CStr::from_bytes_until_nul(data)?.to_str()?)
 }
 
 /// Repetitively runs a closure until it signals completion or timeout.

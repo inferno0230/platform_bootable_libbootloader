@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+//! A/B slot utilities.
+
 /// Export the default implementation
 pub mod fuchsia;
 

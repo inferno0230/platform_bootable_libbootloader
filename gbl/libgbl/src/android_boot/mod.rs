@@ -12,27 +12,26 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::{
-    avb::GblEfiAvbOps,
-    efi_blocks::find_block_devices,
-    ops::Ops,
-    utils::{aligned_subslice, cstr_bytes_to_str},
-};
+//! Android boot flow backend.
+
+mod decompress;
+mod vboot;
+
+use crate::{gbl_print, gbl_println, utils::aligned_subslice, GblOps, IntegrationError, Result};
+use arrayvec::ArrayVec;
 use avb::{slot_verify, HashtreeErrorMode, Ops as _, SlotVerifyFlags};
 use bootconfig::BootConfigBuilder;
 use bootimg::{BootImage, VendorImageHeader};
-use core::cmp::max;
 use core::{ffi::CStr, fmt::Write, str::from_utf8};
-use efi::{exit_boot_services, EfiEntry};
 use fdt::Fdt;
 use liberror::Error;
-use libgbl::{gbl_print, gbl_println, GblOps, IntegrationError, Result};
 use misc::{AndroidBootMode, BootloaderMessage};
 use safemath::SafeNum;
+use vboot::GblEfiAvbOps;
 use zerocopy::{AsBytes, ByteSlice};
 
 #[cfg(target_arch = "aarch64")]
-use gbl_efi_aarch64::decompress_kernel;
+use decompress::decompress_kernel;
 
 // Linux kernel requires 2MB alignment.
 const KERNEL_ALIGNMENT: usize = 2 * 1024 * 1024;
@@ -63,16 +62,22 @@ fn avb_verify_slot<'a>(
     dtbo: Option<&[u8]>,
     bootconfig_builder: &mut BootConfigBuilder,
 ) -> Result<()> {
-    let mut partitions = vec![c"boot", c"vendor_boot", c"init_boot"];
-    let mut preloaded =
-        vec![("boot", kernel), ("vendor_boot", vendor_boot), ("init_boot", init_boot)];
+    let mut partitions = ArrayVec::<_, 4>::new();
+    let mut preloaded = ArrayVec::<_, 4>::new();
 
-    if let Some(dtbo) = dtbo {
-        partitions.push(c"dtbo");
-        preloaded.push(("dtbo", dtbo));
+    for (c_name, image) in [
+        (c"boot", Some(kernel)),
+        (c"vendor_boot", Some(vendor_boot)),
+        (c"init_boot", Some(init_boot)),
+        (c"dtbo", dtbo),
+    ] {
+        if let Some(image) = image {
+            partitions.push(c_name);
+            preloaded.push((c_name.to_str().unwrap(), image));
+        }
     }
 
-    let mut avb_ops = GblEfiAvbOps::new(ops, Some(&preloaded));
+    let mut avb_ops = GblEfiAvbOps::new(ops, Some(&preloaded[..]));
     let avb_state = match avb_ops.read_is_device_unlocked()? {
         true => "orange",
         _ => "green",
@@ -80,7 +85,7 @@ fn avb_verify_slot<'a>(
 
     let res = slot_verify(
         &mut avb_ops,
-        &partitions,
+        &partitions[..],
         Some(c"_a"),
         SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE,
         // For demo, we use the same setting as Cuttlefish u-boot.
@@ -393,52 +398,42 @@ pub fn load_android_simple<'a, 'b>(
         (load, kernel_tail_buffer.len(), kernel_tail_buffer)
     };
 
-    // Prepare FDT.
-
-    // For cuttlefish, FDT comes from EFI vendor configuration table installed by u-boot. In real
-    // product, it may come from vendor boot image.
-    let mut fdt_bytes_buffer = vec![0u8; max(vendor_dtb_size, boot_dtb_size)];
-    let fdt_bytes_buffer = &mut fdt_bytes_buffer[..];
-    let fdt_bytes = match ops.get_custom_device_tree() {
-        Some(fdt_bytes) => fdt_bytes,
-        None if vendor_dtb_size > 0 => {
-            let vendor_dtb_offset: usize = (SafeNum::from(vendor_hdr_size)
-                + SafeNum::from(vendor_ramdisk_size))
-            .round_up(vendor_page_size)
-            .try_into()
-            .map_err(Error::from)?;
-            gbl_println!(
-                ops,
-                "Loading vendor_boot dtb size {} at {}",
-                vendor_dtb_size,
-                vendor_dtb_offset
-            );
-            let fdt_bytes = &mut fdt_bytes_buffer[..vendor_dtb_size.try_into().unwrap()];
-            ops.read_from_partition_sync(
-                "vendor_boot_a",
-                vendor_dtb_offset.try_into().unwrap(),
-                fdt_bytes,
-            )?;
-            fdt_bytes
-        }
-        None if boot_dtb_size > 0 => {
-            let mut boot_dtb_offset = SafeNum::from(kernel_hdr_size);
-            for image_size in [kernel_size, boot_ramdisk_size, boot_second_size] {
-                boot_dtb_offset += SafeNum::from(image_size).round_up(kernel_hdr_size);
-            }
-            let fdt_bytes = &mut fdt_bytes_buffer[..boot_dtb_size.try_into().unwrap()];
-            ops.read_from_partition_sync("boot_a", boot_dtb_offset.try_into().unwrap(), fdt_bytes)?;
-            fdt_bytes
-        }
-        None => &mut [],
-    };
-    let fdt_origin = Fdt::new(fdt_bytes)?;
-
     // Use the remaining load buffer for updating FDT.
     let (ramdisk_load_buffer, load) =
         load.split_at_mut(ramdisk_load_curr.try_into().map_err(Error::from)?);
-    let load = aligned_subslice(load, FDT_ALIGNMENT)?;
-    let mut fdt = Fdt::new_from_init(&mut load[..], fdt_bytes)?;
+    let fdt_buffer = aligned_subslice(load, FDT_ALIGNMENT)?;
+
+    match ops.get_custom_device_tree() {
+        // First: custom FDT.
+        Some(custom_fdt) => {
+            gbl_println!(ops, "Using custom FDT");
+            fdt_buffer[..custom_fdt.len()].copy_from_slice(custom_fdt);
+        }
+        None => {
+            // Second: "vendor_boot" FDT.
+            let (part, offset, size) = if vendor_dtb_size > 0 {
+                let offset = (SafeNum::from(vendor_hdr_size) + SafeNum::from(vendor_ramdisk_size))
+                    .round_up(vendor_page_size)
+                    .try_into()
+                    .map_err(Error::from)?;
+                ("vendor_boot_a", offset, vendor_dtb_size)
+            // Third: "boot" FDT.
+            } else if boot_dtb_size > 0 {
+                let mut offset = SafeNum::from(kernel_hdr_size);
+                for image_size in [kernel_size, boot_ramdisk_size, boot_second_size] {
+                    offset += SafeNum::from(image_size).round_up(kernel_hdr_size);
+                }
+                ("boot_a", offset.try_into().map_err(Error::from)?, boot_dtb_size)
+            } else {
+                return Err(Error::NoFdt.into());
+            };
+
+            gbl_println!(ops, "Using FDT from {} (offset = {}, size = {})", part, offset, size);
+            ops.read_from_partition_sync(part, offset, &mut fdt_buffer[..size])?;
+        }
+    };
+
+    let mut fdt = Fdt::new(fdt_buffer)?;
 
     // Add ramdisk range to FDT
     let ramdisk_addr: u64 =
@@ -450,21 +445,21 @@ pub fn load_android_simple<'a, 'b>(
     gbl_println!(ops, "linux,initrd-start: {:#x}", ramdisk_addr);
     gbl_println!(ops, "linux,initrd-end: {:#x}", ramdisk_end);
 
-    // Concatenate kernel commandline and add it to FDT.
-    let bootargs_prop = CStr::from_bytes_with_nul(b"bootargs\0").unwrap();
-    let all_cmdline = [
-        cstr_bytes_to_str(fdt_origin.get_property("chosen", bootargs_prop).unwrap_or(&[0]))?,
+    // Concatenate additional kernel commandline args in the FDT.
+    const BOOTARGS_PROP: &CStr = c"bootargs";
+    let base_cmdline_len = fdt.get_property("chosen", BOOTARGS_PROP).unwrap_or(&[]).len();
+    let extra_cmdline = [
         " ",
-        cstr_bytes_to_str(cmdline)?,
+        from_utf8(cmdline).map_err(Error::from)?,
         " ",
-        cstr_bytes_to_str(vendor_cmdline)?,
+        from_utf8(vendor_cmdline).map_err(Error::from)?,
         "\0",
     ];
-    let mut all_cmdline_len = 0;
-    all_cmdline.iter().for_each(|v| all_cmdline_len += v.len());
-    let cmdline_payload = fdt.set_property_placeholder("chosen", bootargs_prop, all_cmdline_len)?;
-    let mut cmdline_payload_off: usize = 0;
-    for ele in all_cmdline {
+    let mut all_cmdline_len = base_cmdline_len;
+    extra_cmdline.iter().for_each(|v| all_cmdline_len += v.len());
+    let cmdline_payload = fdt.set_property_placeholder("chosen", BOOTARGS_PROP, all_cmdline_len)?;
+    let mut cmdline_payload_off: usize = base_cmdline_len;
+    for ele in extra_cmdline {
         cmdline_payload[cmdline_payload_off..][..ele.len()].clone_from_slice(ele.as_bytes());
         cmdline_payload_off += ele.len();
     }

@@ -12,24 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::{
-    avb::GblEfiAvbOps,
-    efi_blocks::find_block_devices,
-    ops::Ops,
-    utils::{aligned_subslice, cstr_bytes_to_str},
-};
-use avb::{slot_verify, HashtreeErrorMode, Ops as _, SlotVerifyFlags};
-use bootconfig::BootConfigBuilder;
-use bootimg::{BootImage, VendorImageHeader};
-use core::cmp::max;
-use core::{ffi::CStr, fmt::Write, str::from_utf8};
+use crate::{efi_blocks::find_block_devices, ops::Ops};
 use efi::{exit_boot_services, EfiEntry};
-use fdt::Fdt;
-use liberror::Error;
-use libgbl::{gbl_print, gbl_println, GblOps, IntegrationError, Result};
-use misc::{AndroidBootMode, BootloaderMessage};
-use safemath::SafeNum;
-use zerocopy::{AsBytes, ByteSlice};
+use libgbl::{android_boot::load_android_simple, gbl_print, gbl_println, GblOps, Result};
+use zerocopy::ByteSlice;
 
 // The following implements a demo for booting Android from disk. It can be run from
 // Cuttlefish by adding `--android_efi_loader=<path of this EFI binary>` to the command line.
@@ -92,7 +78,7 @@ pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
                 |e820_entries| {
                     // Convert EFI memory type to e820 memory type.
                     if efi_mmap.len() > e820_entries.len() {
-                        return Err(Error::MemoryMapCallbackError(-1));
+                        return Err(liberror::Error::MemoryMapCallbackError(-1));
                     }
                     for (idx, mem) in efi_mmap.into_iter().enumerate() {
                         e820_entries[idx] = boot::x86::e820entry {
