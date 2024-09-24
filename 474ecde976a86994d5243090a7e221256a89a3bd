@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a38b09_a2fed069",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-24T18:16:03Z",
+      "side": 1,
+      "message": "I\u0027m afraid this may not be sound. Until `exit_boot_service` is called, we may have to assume that EFI memory map can change anytime and the items added here may become incorrect later. In fact, it was previous observed in gigaboot that even [printing](https://cs.opensource.google/fuchsia/fuchsia/+/main:src/firmware/gigaboot/cpp/boot_zbi_items.cc;l\u003d363-364) can cause memory map change and result in random crashes in CI/CQ.\n\nIs it possible to have the memory attributes table returned by `efi::exit_boot_services` and add these items afterwards? This makes sure memory map won\u0027t change anymore. Otherwise we may need to make `add_memory_items` unsafe and ask the caller to justify that there will be nothing afterwards that can cause memory map change.",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 54
+      },
+      "revId": "474ecde976a86994d5243090a7e221256a89a3bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af770e68_49bc2a08",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-24T18:16:03Z",
+      "side": 1,
+      "message": "It\u0027s a little awkward that we need so many of such attributes. Since this logic applies to all archs, does it make sense to temporarily use a `#[allow(dead_code)]` on `fn add_memory_items()` instead?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 56
+      },
+      "revId": "495e8e9eb1211973ba8612ccc36b569592282b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
