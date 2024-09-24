@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e0a842_6ffe9709",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-24T21:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd65d343_e2632d6d",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "669c7c8a2f0d5ff1bf30dc0102added54eb11027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "403c7019_c8546330",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-09-24T17:08:50Z",
       "side": 1,
       "message": "optional: since this seems to be the only place we use `EFI_GBL_DEVICE_TREE_METADATA`, we could potentially flatten the values into the `EFI_GBL_VERIFIED_DEVICE_TREE` struct directly to simplify the type hierarchy a bit. But if you think it\u0027s clearer to keep them separate this is fine too.",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 39
+      },
+      "revId": "669c7c8a2f0d5ff1bf30dc0102added54eb11027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7480405_1efaef33",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-24T21:26:31Z",
+      "side": 1,
+      "message": "Metadata content may be not presented for some of the sources, so I think it\u0027s better to keep them together to make this dependency clear.",
+      "parentUuid": "403c7019_c8546330",
       "range": {
         "startLine": 266,
         "startChar": 2,
@@ -105,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "088c676b_6f634e35",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-24T21:26:31Z",
+      "side": 1,
+      "message": "Very useful comment, thank you!\n\nAs been discussed added reserved field to the metadata struct to control the padding in a useful way.",
+      "parentUuid": "ca2a169c_d7834444",
+      "range": {
+        "startLine": 268,
+        "startChar": 1,
+        "endLine": 268,
+        "endChar": 25
+      },
+      "revId": "669c7c8a2f0d5ff1bf30dc0102added54eb11027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5273bac_73c1b5c5",
@@ -118,6 +190,24 @@
       "writtenOn": "2024-09-24T17:08:50Z",
       "side": 1,
       "message": "We should add a quick sentence or two about the `Chosen` field since it\u0027s a bit unusual, in particular how normally this will just be set to the `DeviceTree` pointer to activate the item, but if a non-standard DT format is used it can also point internal to the provided data, and trying to point outside the provided data will be rejected.",
+      "revId": "669c7c8a2f0d5ff1bf30dc0102added54eb11027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e8f869_5bd3400c",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-24T21:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5273bac_73c1b5c5",
       "revId": "669c7c8a2f0d5ff1bf30dc0102added54eb11027",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -159,6 +249,30 @@
           ]
         }
       ],
+      "revId": "669c7c8a2f0d5ff1bf30dc0102added54eb11027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3fbb070_236224ee",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-24T21:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8877de68_d4569132",
+      "range": {
+        "startLine": 350,
+        "startChar": 58,
+        "endLine": 350,
+        "endChar": 69
+      },
       "revId": "669c7c8a2f0d5ff1bf30dc0102added54eb11027",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
