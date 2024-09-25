@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f044947f_f892fa20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944206
+      },
+      "writtenOn": "2024-09-25T20:17:31Z",
+      "side": 1,
+      "message": "Rust Unsafe Review: one nit, otherwise LGTM",
+      "revId": "f10e0e8c0a207c5827cb694aee7ba7428c0e971c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be052044_f4031b2c",
@@ -65,6 +82,29 @@
         "startChar": 59,
         "endLine": 176,
         "endChar": 73
+      },
+      "revId": "f10e0e8c0a207c5827cb694aee7ba7428c0e971c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "054edb73_c404601b",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1944206
+      },
+      "writtenOn": "2024-09-25T20:17:31Z",
+      "side": 1,
+      "message": "nit: would it be possible for `EfiMemoryAttributesTable::new` to accept something more specific than a `*const u8`?  Even if it\u0027s actually just a raw pointer under the hood, that would clear to caller(s) that the function expects a `MemoryAttributes` table and not just any random pointer.",
+      "range": {
+        "startLine": 176,
+        "startChar": 51,
+        "endLine": 176,
+        "endChar": 82
       },
       "revId": "f10e0e8c0a207c5827cb694aee7ba7428c0e971c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
