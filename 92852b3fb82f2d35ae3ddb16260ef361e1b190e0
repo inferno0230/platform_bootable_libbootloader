@@ -22,6 +22,30 @@
       },
       "revId": "92852b3fb82f2d35ae3ddb16260ef361e1b190e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4d7d80_28cdee8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-25T18:46:48Z",
+      "side": 1,
+      "message": "I tried to use the dtb file from boot.img. For example, if I copy the code of using dtb from boot.img and replace the code that use EFI dtb, then the error will occured.",
+      "parentUuid": "528f1aca_722262e3",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "92852b3fb82f2d35ae3ddb16260ef361e1b190e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
