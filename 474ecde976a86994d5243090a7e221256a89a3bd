@@ -22,6 +22,30 @@
       },
       "revId": "474ecde976a86994d5243090a7e221256a89a3bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "093bf736_c7129901",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-25T01:38:10Z",
+      "side": 1,
+      "message": "I changed logic to use `exit_boot_services` memory map. But it kind of have the same issue.\n\n```\nlet efi_mem_map \u003d efi::exit_boot_services(efi_entry, \u0026mut mem_map_buf).unwrap();\nadd_memory_items(\u0026efi_mem_map, \u0026efi_memory_attribut_table, \u0026mut zbi_items)?;\nunsafe { boot::x86::zbi_boot(_kernel, _zbi_items) };\n```\n`add_memory_items` must not use any allocations. And we should not use any before passing control to OS.",
+      "parentUuid": "22a38b09_a2fed069",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 54
+      },
+      "revId": "474ecde976a86994d5243090a7e221256a89a3bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
