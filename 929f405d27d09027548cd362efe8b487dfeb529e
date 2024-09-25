@@ -79,6 +79,30 @@
       },
       "revId": "929f405d27d09027548cd362efe8b487dfeb529e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3582f201_aedb25df",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-09-25T18:51:09Z",
+      "side": 1,
+      "message": "In line 380, the code tried to match V4 headers (only V4) again.",
+      "parentUuid": "e5113e12_5757c6d8",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 94
+      },
+      "revId": "929f405d27d09027548cd362efe8b487dfeb529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
