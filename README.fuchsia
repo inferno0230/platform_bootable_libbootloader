@@ -1,0 +1,7 @@
+Name: Android Bootloader Libraries
+Upstream git: https://android.googlesource.com/platform/bootable/libbootloader/
+License: Apache 2.0
+License File: LICENSE
+Description:
+
+Contains Android bootloader helper libraries and the Generic Bootloader project.
