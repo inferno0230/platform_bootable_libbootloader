@@ -203,11 +203,47 @@ pub fn load_android_simple<'a, 'b>(
 
     // Parse vendor boot header.
     let (vendor_boot_header_buffer, load) = load.split_at_mut(PAGE_SIZE);
-    gpt_devices.read_gpt_partition_sync("vendor_boot_a", 0, vendor_boot_header_buffer)?;
-    let vendor_boot_header =
-        VendorImageHeader::parse(vendor_boot_header_buffer).map_err(Error::from)?;
+    let vendor_boot_header;
     let (vendor_ramdisk_size, vendor_hdr_size, vendor_cmdline, vendor_page_size, vendor_dtb_size) =
-        vendor_header_elements(&vendor_boot_header)?;
+        match gpt_devices.find_partition("vendor_boot_a").map(|v| v.size()) {
+            Ok(Ok(_sz)) => {
+                gpt_devices.read_gpt_partition_sync(
+                    "vendor_boot_a",
+                    0,
+                    vendor_boot_header_buffer,
+                )?;
+                vendor_boot_header =
+                    VendorImageHeader::parse(vendor_boot_header_buffer).map_err(Error::from)?;
+                let (
+                    vendor_ramdisk_size,
+                    vendor_hdr_size,
+                    vendor_cmdline,
+                    vendor_page_size,
+                    vendor_dtb_size,
+                ) = vendor_header_elements(&vendor_boot_header)?;
+                (
+                    vendor_ramdisk_size,
+                    vendor_hdr_size,
+                    vendor_cmdline,
+                    vendor_page_size,
+                    vendor_dtb_size,
+                )
+            }
+            _ => {
+                // null vendor boot image header
+                vendor_boot_header_buffer[..24].copy_from_slice(
+                    [
+                        b'V', b'N', b'D', b'R', b'B', b'O', b'O', b'T', 3, 0, 0, 0, 0, 0, 0, 0, 0,
+                        0, 0, 0, 0, 0, 0, 0,
+                    ]
+                    .as_bytes(),
+                );
+                vendor_boot_header =
+                    VendorImageHeader::parse(vendor_boot_header_buffer).map_err(Error::from)?;
+                (0 as usize, 0 as usize, b"".as_bytes(), 0 as usize, 0 as usize)
+            }
+        };
+
     gbl_println!(ops, "vendor ramdisk size: {}", vendor_ramdisk_size);
     gbl_println!(ops, "vendor cmdline: \"{}\"", from_utf8(vendor_cmdline).unwrap());
     gbl_println!(ops, "vendor dtb size: {}", vendor_dtb_size);
@@ -257,11 +293,13 @@ pub fn load_android_simple<'a, 'b>(
 
     // Load vendor ramdisk
     let mut ramdisk_load_curr = SafeNum::ZERO;
-    gpt_devices.read_gpt_partition_sync(
-        "vendor_boot_a",
-        u64::try_from(vendor_hdr_size).map_err(Error::from)?,
-        &mut load[ramdisk_load_curr.try_into().map_err(Error::from)?..][..vendor_ramdisk_size],
-    )?;
+    if vendor_ramdisk_size > 0 {
+        gpt_devices.read_gpt_partition_sync(
+            "vendor_boot_a",
+            u64::try_from(vendor_hdr_size).map_err(Error::from)?,
+            &mut load[ramdisk_load_curr.try_into().map_err(Error::from)?..][..vendor_ramdisk_size],
+        )?;
+    }
     ramdisk_load_curr += vendor_ramdisk_size;
 
     // Load generic ramdisk
@@ -438,7 +476,7 @@ pub fn load_android_simple<'a, 'b>(
         " ",
         cstr_bytes_to_str(cmdline)?,
         " ",
-        cstr_bytes_to_str(vendor_cmdline)?,
+        if vendor_cmdline.len() > 0 { cstr_bytes_to_str(vendor_cmdline)? } else { "" },
         "\0",
     ];
     let mut all_cmdline_len = 0;
