@@ -46,6 +46,53 @@
       },
       "revId": "92852b3fb82f2d35ae3ddb16260ef361e1b190e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cf942a_5b73f011",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-25T22:21:53Z",
+      "side": 1,
+      "message": "I see. Interesting. So because the first EFI FDT match branch returns \u0026[u8].It forces all other branches to be converted into `\u0026[u8]`.",
+      "parentUuid": "cf4d7d80_28cdee8d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "92852b3fb82f2d35ae3ddb16260ef361e1b190e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db22dfa4_b00ce79b",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-25T22:21:53Z",
+      "side": 1,
+      "message": "Optional: I think you can also annotate the type explicitly here i.e. `let fdt_bytes: \u0026[u8] \u003d ...`",
+      "range": {
+        "startLine": 402,
+        "startChar": 4,
+        "endLine": 402,
+        "endChar": 20
+      },
+      "revId": "92852b3fb82f2d35ae3ddb16260ef361e1b190e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
