@@ -419,7 +419,7 @@ pub fn load_android_simple<'a, 'b>(
                 vendor_dtb_offset.try_into().unwrap(),
                 fdt_bytes,
             )?;
-            fdt_bytes
+            &*fdt_bytes
         }
         None if boot_dtb_size > 0 => {
             let mut boot_dtb_offset = SafeNum::from(kernel_hdr_size);
@@ -428,7 +428,7 @@ pub fn load_android_simple<'a, 'b>(
             }
             let fdt_bytes = &mut fdt_bytes_buffer[..boot_dtb_size.try_into().unwrap()];
             ops.read_from_partition_sync("boot_a", boot_dtb_offset.try_into().unwrap(), fdt_bytes)?;
-            fdt_bytes
+            &*fdt_bytes
         }
         None => &mut [],
     };
