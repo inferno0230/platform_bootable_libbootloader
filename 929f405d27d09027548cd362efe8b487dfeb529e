@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a1c1598_c794cbc8",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-25T17:44:18Z",
+      "side": 1,
+      "message": "Do you think it\u0027s possible to do the `load` cut only for the case when `vendor_boot` partition presented (inside the `match` branch below)? This buffer seems unused in case it\u0027s not the case.",
+      "revId": "929f405d27d09027548cd362efe8b487dfeb529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dcecc77_ca4941ba",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-25T17:44:18Z",
+      "side": 1,
+      "message": "nit: it may be useful to have `Optional\u003c(...)\u003e` instead of zeroed values to make it clear that header/data isn\u0027t presented. What do you think?",
+      "revId": "929f405d27d09027548cd362efe8b487dfeb529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5798246_1490263b",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 2
