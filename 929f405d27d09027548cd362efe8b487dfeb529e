@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5798246_1490263b",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-25T17:02:32Z",
+      "side": 1,
+      "message": "Can this just be \n```\nvendor_header_elements(\u0026vendor_boot_header)?\n```",
+      "range": {
+        "startLine": 226,
+        "startChar": 16,
+        "endLine": 239,
+        "endChar": 17
+      },
+      "revId": "929f405d27d09027548cd362efe8b487dfeb529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5113e12_5757c6d8",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-25T17:02:32Z",
+      "side": 1,
+      "message": "What\u0027s the use of this NULL header? looks like we are just returning all zeroes.",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 94
+      },
+      "revId": "929f405d27d09027548cd362efe8b487dfeb529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
