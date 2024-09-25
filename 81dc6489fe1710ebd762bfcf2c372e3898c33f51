@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c96fe1bb_9e4e50e1",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-25T19:43:20Z",
+      "side": 1,
+      "message": "This is getting awkward and error-prone if we are depending on the Drop destructor logic. Can we refactor the above load code  to be scoped? We probably need to move or remove the line `gbl_println!(ops, \"riscv boot_hart_id: {}\", boot_hart_id);` below which uses `ops`.",
+      "range": {
+        "startLine": 532,
+        "startChar": 0,
+        "endLine": 533,
+        "endChar": 20
+      },
+      "revId": "81dc6489fe1710ebd762bfcf2c372e3898c33f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c86f47ff_1e992c13",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 2
