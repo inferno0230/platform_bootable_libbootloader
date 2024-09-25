@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be052044_f4031b2c",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-25T18:13:35Z",
+      "side": 1,
+      "message": "I think this is guaranteed because `exit_boot_services`  consumes the only `efi_entry` and disables the global allocator internally.",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 54
+      },
+      "revId": "f10e0e8c0a207c5827cb694aee7ba7428c0e971c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb019a0d_43069511",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-25T18:13:35Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 170,
+        "startChar": 98,
+        "endLine": 170,
+        "endChar": 102
+      },
+      "revId": "f10e0e8c0a207c5827cb694aee7ba7428c0e971c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f14ee0_fbe984ee",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-25T18:13:35Z",
+      "side": 1,
+      "message": "Should this be none? The field seems to be the minimum required size.",
+      "range": {
+        "startLine": 176,
+        "startChar": 59,
+        "endLine": 176,
+        "endChar": 73
+      },
+      "revId": "f10e0e8c0a207c5827cb694aee7ba7428c0e971c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b116b4_9399f6cc",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-25T18:13:35Z",
+      "side": 1,
+      "message": "nit: bug number",
+      "range": {
+        "startLine": 652,
+        "startChar": 4,
+        "endLine": 652,
+        "endChar": 12
+      },
+      "revId": "f10e0e8c0a207c5827cb694aee7ba7428c0e971c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc906aa_940c4c1f",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-25T18:13:35Z",
+      "side": 1,
+      "message": "Should we panic here instead of silently skipping the table? Because the table contains memory protection attributes that could affect security. The bad value could be caused by transient system error or bug in the UEFI firmware, in which case I think it would be dangerous to proceed and we should probably panic verbosely.",
+      "range": {
+        "startLine": 769,
+        "startChar": 70,
+        "endLine": 769,
+        "endChar": 84
+      },
+      "revId": "f10e0e8c0a207c5827cb694aee7ba7428c0e971c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

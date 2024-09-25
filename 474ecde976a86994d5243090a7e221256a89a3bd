@@ -46,6 +46,30 @@
       },
       "revId": "474ecde976a86994d5243090a7e221256a89a3bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3a546f_11f2b9f4",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-25T18:13:35Z",
+      "side": 1,
+      "message": "Thanks. That should be fine. Because efi_entry now goes out of scope and UEFI `ExitBootServices` disables all boot services APIs, consoles. Any attempt of memory allocation or print will fail from now .",
+      "parentUuid": "093bf736_c7129901",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 54
+      },
+      "revId": "474ecde976a86994d5243090a7e221256a89a3bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
