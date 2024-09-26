@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6043aaa_14829de7",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-26T17:00:29Z",
+      "side": 1,
+      "message": "Read the other comments below and now see why it isn\u0027t possible.",
+      "parentUuid": "9a1c1598_c794cbc8",
+      "revId": "929f405d27d09027548cd362efe8b487dfeb529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dcecc77_ca4941ba",
