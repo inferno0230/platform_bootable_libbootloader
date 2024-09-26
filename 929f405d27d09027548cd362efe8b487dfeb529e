@@ -103,6 +103,30 @@
       },
       "revId": "929f405d27d09027548cd362efe8b487dfeb529e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24a6863_e90702fc",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-26T16:28:41Z",
+      "side": 1,
+      "message": "I see. This function was originally only intended for V3/V4 image where we assume vendor_boot is mandatory. This case seems to be V2 specific? We probably should add V2 support properly and check image existence according to image version. But this might require larger refactor. I would put a TODO note here for it.",
+      "parentUuid": "3582f201_aedb25df",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 94
+      },
+      "revId": "929f405d27d09027548cd362efe8b487dfeb529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
