@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef289ee2_80431dcf",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-26T17:58:43Z",
+      "side": 1,
+      "message": "I\u0027m not sure how it will be done. Because it seems to require moving/consuming an `EfiEntry` and `GblOps` while the latter is borrowing the entry. Maybe try a few different things. If it makes the code very ugly, let\u0027s leave it as it is for now.",
+      "parentUuid": "be93db7e_233ba111",
+      "range": {
+        "startLine": 532,
+        "startChar": 0,
+        "endLine": 533,
+        "endChar": 20
+      },
+      "revId": "81dc6489fe1710ebd762bfcf2c372e3898c33f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c86f47ff_1e992c13",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "If we always use the protocol based implementation that makes `load_slot_interface` a lot simpler.\nDoes this mean you think we should abandon direct manipulation of the A/B/R logic in GBL?",
       "parentUuid": "c86f47ff_1e992c13",
+      "range": {
+        "startLine": 272,
+        "startChar": 8,
+        "endLine": 272,
+        "endChar": 62
+      },
+      "revId": "81dc6489fe1710ebd762bfcf2c372e3898c33f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ad8529_a43dc77b",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-26T17:58:43Z",
+      "side": 1,
+      "message": "I\u0027m thinking of moving the standard A/B/R manipulation out of GblOps and higher up into the fuchsia bootflow API. So the fuchsia bootflow API will only look at `GBL_AB_SLOT.get_reboot_reason()` for boot mode override, but for the rest part it will still assume standard A/B/R+durable_boot partition for slot logic. It will be largely like\n```\nfn fuchsia_boot(ops: \u0026mut impl GblOps) {\n  // Query if there is a platform custom bootmode\n  match ops-\u003eload_slot_interface().get_reboot_reason() {\n    // Override boot mode and boot\n  }\n  \n  // Otherwise do normal A/B/R booting ourselves\n  // according to standard A/B/R+durable_boot partition\n  ops.read_from_partition_sync(\"durable_boot\");\n  // Select A/B/R slot and boots\n  ...\n\n}\n```\nBasically, because Fuchsia A/B/R is a standard, GblOps backends shouldn\u0027t need to know about it or be able to override the behavior. But the bootflow sill need an interface for UEFI firmware to pass custom bootmode. In the curerent design, it seems that it can only be the `GBL_AB_SLOT.get_boot_reason()` interface.",
+      "parentUuid": "22012ae0_85a231b8",
       "range": {
         "startLine": 272,
         "startChar": 8,
