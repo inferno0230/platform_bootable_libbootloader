@@ -220,7 +220,7 @@ mod test {
     use super::*;
     use crate::{
         ops::{
-            test::{FakeGblOps, FakeGblOpsStorage},
+            test::{FakeGblOps, FakeGblOpsStorage, NoopGblConsoleOps},
             CertPermanentAttributes,
         },
         partition::PartitionBlockDevice,
@@ -288,6 +288,7 @@ mod test {
         partitions: &'a [PartitionBlockDevice<'a, &'a mut TestBlockIo>],
     ) -> FakeGblOps<'a> {
         let mut ops = FakeGblOps::new(&partitions);
+        ops.console_delegate = Some(Box::new(NoopGblConsoleOps::default()));
         ops.avb_ops.unlock_state = Ok(false);
         ops.avb_ops.rollbacks = HashMap::from([
             (TEST_ROLLBACK_INDEX_LOCATION, 0),
