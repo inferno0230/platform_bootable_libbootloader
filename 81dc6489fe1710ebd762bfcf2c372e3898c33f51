@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be93db7e_233ba111",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-26T16:45:36Z",
+      "side": 1,
+      "message": "It should work if we make `exit_boot_services` consume ops and blocks by value. That has the same scoping effect, but it enforces it by call signature instead of by borrow checker, and it\u0027s not a very invasive change. It can maybe made a little more idiomatic or made a little safer if `exit_boot_services` also returns a necessary parameter for boot_linux_bzimage/jump_linux_el2_or_lower/jump_linux. WDYT?",
+      "parentUuid": "c96fe1bb_9e4e50e1",
+      "range": {
+        "startLine": 532,
+        "startChar": 0,
+        "endLine": 533,
+        "endChar": 20
+      },
+      "revId": "81dc6489fe1710ebd762bfcf2c372e3898c33f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c86f47ff_1e992c13",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-25T19:28:15Z",
       "side": 1,
       "message": "I think this probably need to always return the `efi::ab_slots::GblSlotProtocol` implementation. Because fuchsia still needs the interfaces `get_current_slot`/`get_boot_reason`/`set_boot_reason` from it in case the platform has its own custom channel in carrying these information. For example, in gigaboot we recently added [logic](https://cs.opensource.google/fuchsia/fuchsia/+/main:src/firmware/gigaboot/cpp/main.cc;drc\u003df0532c0659323f8d13fae62d827b48e0cd160495;l\u003d99) to store reboot mode via commandline file. For smart devices, reboot mode is stored in in Amlogic specific registers set via smc call.\n\nI\u0027m thinking of keeping the A/B/R slot logic built-in into the `zircon_load_verify_abr` API. It will still query `get_boot_reason()` from this method once available and override bootmode, but all other methods will be ignored. WDYT?",
+      "range": {
+        "startLine": 272,
+        "startChar": 8,
+        "endLine": 272,
+        "endChar": 62
+      },
+      "revId": "81dc6489fe1710ebd762bfcf2c372e3898c33f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22012ae0_85a231b8",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2024-09-26T16:45:36Z",
+      "side": 1,
+      "message": "If we always use the protocol based implementation that makes `load_slot_interface` a lot simpler.\nDoes this mean you think we should abandon direct manipulation of the A/B/R logic in GBL?",
+      "parentUuid": "c86f47ff_1e992c13",
       "range": {
         "startLine": 272,
         "startChar": 8,
