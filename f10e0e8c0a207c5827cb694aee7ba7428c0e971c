@@ -185,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "893b9bbb_8a30279a",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-26T20:45:11Z",
+      "side": 1,
+      "message": "Yeah I think the value here should be something like `Some(size_of::\u003cEfiMemoryDescriptor\u003e())`?\n\nThat only considers the current `tail` size in this iteration of the loop so still maybe not super useful regarding the total required buffer size, but it\u0027s probably not worth doing anything more complicated.",
+      "parentUuid": "d58bebef_a29ee59b",
+      "range": {
+        "startLine": 176,
+        "startChar": 59,
+        "endLine": 176,
+        "endChar": 73
+      },
+      "revId": "f10e0e8c0a207c5827cb694aee7ba7428c0e971c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "054edb73_c404601b",
         "filename": "gbl/efi/src/utils.rs",
         "patchSetId": 10

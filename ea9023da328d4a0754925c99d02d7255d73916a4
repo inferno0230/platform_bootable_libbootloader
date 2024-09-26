@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e545f6e_864b2964",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-26T20:45:11Z",
+      "side": 1,
+      "message": "optional: it may be overkill here, but we could pull these functions into a small helper library under `gbl/efi/` that\u0027s pure nostd without alloc so we get compile-time assurance that we never try to allocate. That may be more complexity than benefit though.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 40
+      },
+      "revId": "ea9023da328d4a0754925c99d02d7255d73916a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66947dea_f2dd2318",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-26T20:45:11Z",
+      "side": 1,
+      "message": "nit: we should try to be consistent to either use \"mem\" or \"memory\" when possible, at least when names are declared right next to each other like this.",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 11
+      },
+      "revId": "ea9023da328d4a0754925c99d02d7255d73916a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cce859a_10cc39d1",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-26T20:45:11Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 116,
+        "startChar": 15,
+        "endLine": 116,
+        "endChar": 23
+      },
+      "revId": "ea9023da328d4a0754925c99d02d7255d73916a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e77a514_fb3dd034",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-26T20:45:11Z",
+      "side": 1,
+      "message": "Is the `reserved` field already guaranteed to be 0 here? If not we should set it explicitly so it\u0027s not random garbage if the field gets used later on.",
+      "revId": "ea9023da328d4a0754925c99d02d7255d73916a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
