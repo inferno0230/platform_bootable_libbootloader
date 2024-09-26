@@ -16,6 +16,24 @@
       "message": "Yeah we\u0027ve been back and forth on these two patterns for a few times. As a library user who needs to implement the trait methods, I might find it easier if all required methods stay in one trait and all generated docs lives on one page. But as a library developer who needs to write APIs on top of it, I certainly hope that traits are smaller and more focused, which as you said, makes code organization and tests easier.\n\nI think user experience probably matters more at the end of the day. But since we already decide to introduce a number of separate GBL EFI protocols, it\u0027s probably not too bad to consider doing the same for the trait as well.",
       "revId": "aeabd091147c2a41359b795c895ff1541ca9cbc3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f871625_9410ff8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-26T23:59:20Z",
+      "side": 1,
+      "message": "There are definitely pros and cons to both. Rust seems to generally prefer smaller more focused traits, so this would be a bit more idiomatic. But as Yecheng says, it can be frustrating for developers to have to navigate many traits and determine exactly which ones to implement, especially when in the common case like bootloaders it\u0027s just going to be \"all of them\".\n\nAnd while I agree that mocking this trait e.g. with `mockall` is extremely difficult (I tried and failed), the `FakeGblOps` fixture is actually fairly straightforward and can provide common backends for traits that may overlap - for example the avb ops and storage ops overlap heavily. However this is internal to libgbl only so admittedly we need something better if we\u0027re going to be commonly needing a fixture like this outside of libgbl.\n\nThat said, if we want to attempt to split off some of the less core pieces, such as console I/O here, I\u0027m not opposed to giving it a shot and seeing how it goes. But it does seem to me like the bulk of these APIs will still be consolidated into a fairly large core trait.\n\nMaybe before we make any changes here, would you be willing to sketch up a very quick 1-pager of what you think the different traits would look like? So we can do some assessment before we start in on a refactor.",
+      "parentUuid": "e82422c1_971e0975",
+      "revId": "aeabd091147c2a41359b795c895ff1541ca9cbc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
