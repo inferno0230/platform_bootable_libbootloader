@@ -65,23 +65,8 @@ pub enum BootImages<'a> {
     Fuchsia(FuchsiaBootImages<'a>),
 }
 
-// https://stackoverflow.com/questions/41081240/idiomatic-callbacks-in-rust
-// should we use traits for this? or optional/box FnMut?
-//
-/* TODO: b/312612203 - needed callbacks:
-missing:
-- validate_public_key_for_partition: None,
-- key management => atx extension in callback =>  atx_ops: ptr::null_mut(), // support optional ATX.
-*/
-/// Trait that defines callbacks that can be provided to Gbl.
-pub trait GblOps<'a>
-where
-    Self: 'a,
-{
-    /// Type that implements `BlockIoAsync` for the array of `PartitionBlockDevice` returned by]
-    /// `partitions()`.
-    type PartitionBlockIo: BlockIoAsync = BlockIoNull;
-
+/// Trait that defines console related callbacks that can be provided to Gbl.
+pub trait GblConsoleOps {
     /// Gets a console for logging messages.
     fn console_out(&mut self) -> Option<&mut dyn Write>;
 
@@ -91,6 +76,24 @@ where
     fn console_newline(&self) -> &'static str {
         "\n"
     }
+}
+
+// https://stackoverflow.com/questions/41081240/idiomatic-callbacks-in-rust
+// should we use traits for this? or optional/box FnMut?
+//
+/* TODO: b/312612203 - needed callbacks:
+missing:
+- validate_public_key_for_partition: None,
+- key management => atx extension in callback =>  atx_ops: ptr::null_mut(), // support optional ATX.
+*/
+/// Trait that defines callbacks that can be provided to Gbl.
+pub trait GblOps<'a>: GblConsoleOps
+where
+    Self: 'a,
+{
+    /// Type that implements `BlockIoAsync` for the array of `PartitionBlockDevice` returned by]
+    /// `partitions()`.
+    type PartitionBlockIo: BlockIoAsync = BlockIoNull;
 
     /// This method can be used to implement platform specific mechanism for deciding whether boot
     /// should abort and enter Fastboot mode.
@@ -333,9 +336,27 @@ pub(crate) mod test {
         }
     }
 
+    /// Noop [ConsoleGblOps] implementation for testing.
+    #[derive(Default)]
+    pub(crate) struct NoopGblConsoleOps {}
+
+    /// Print `console_out` output for tests.
+    impl Write for NoopGblConsoleOps {
+        fn write_str(&mut self, s: &str) -> Result<(), std::fmt::Error> {
+            Ok(print!("{s}"))
+        }
+    }
+
+    impl<'a> GblConsoleOps for NoopGblConsoleOps {
+        fn console_out(&mut self) -> Option<&mut dyn Write> {
+            Some(self)
+        }
+    }
+
     /// Fake [GblOps] implementation for testing.
     #[derive(Default)]
     pub(crate) struct FakeGblOps<'a> {
+        pub console_delegate: Option<Box<dyn GblConsoleOps>>,
         /// Partition data to expose.
         pub partitions: &'a [PartitionBlockDevice<'a, &'a mut TestBlockIo>],
 
@@ -345,13 +366,6 @@ pub(crate) mod test {
         /// is provided by `partitions` and our custom storage APIs rather than the [AvbTestOps]
         /// fake storage, so that we can more accurately test our storage implementation.
         pub avb_ops: AvbTestOps<'static>,
-    }
-
-    /// Print `console_out` output, which can be useful for debugging.
-    impl Write for FakeGblOps<'_> {
-        fn write_str(&mut self, s: &str) -> Result<(), std::fmt::Error> {
-            Ok(print!("{s}"))
-        }
     }
 
     impl<'a> FakeGblOps<'a> {
@@ -378,15 +392,29 @@ pub(crate) mod test {
         }
     }
 
+    impl<'a> GblConsoleOps for FakeGblOps<'a> {
+        fn console_out(&mut self) -> Option<&mut dyn Write> {
+            if let Some(delegate) = self.console_delegate.as_mut() {
+                delegate.console_out()
+            } else {
+                unimplemented!()
+            }
+        }
+
+        fn console_newline(&self) -> &'static str {
+            if let Some(delegate) = self.console_delegate.as_ref() {
+                delegate.console_newline()
+            } else {
+                unimplemented!()
+            }
+        }
+    }
+
     impl<'a> GblOps<'a> for FakeGblOps<'a>
     where
         Self: 'a,
     {
         type PartitionBlockIo = &'a mut TestBlockIo;
-
-        fn console_out(&mut self) -> Option<&mut dyn Write> {
-            Some(self)
-        }
 
         fn should_stop_in_fastboot(&mut self) -> Result<bool, Error> {
             unimplemented!();

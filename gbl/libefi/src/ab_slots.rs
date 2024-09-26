@@ -176,7 +176,7 @@ mod test {
         ops::{AvbIoResult, CertPermanentAttributes, SHA256_DIGEST_SIZE},
         partition::PartitionBlockDevice,
         slots::{Bootability, Cursor, RecoveryTarget, UnbootableReason},
-        BootImages, Gbl, GblOps, Result as GblResult,
+        BootImages, Gbl, GblConsoleOps, GblOps, Result as GblResult,
     };
     use gbl_storage_testlib::TestBlockDevice;
     use libgbl::ops::ImageBuffer;
@@ -243,14 +243,16 @@ mod test {
         }
     }
 
+    impl GblConsoleOps for TestGblOps<'_> {
+        fn console_out(&mut self) -> Option<&mut dyn Write> {
+            unimplemented!();
+        }
+    }
+
     impl<'a> GblOps<'a> for TestGblOps<'_>
     where
         Self: 'a,
     {
-        fn console_out(&mut self) -> Option<&mut dyn Write> {
-            unimplemented!();
-        }
-
         fn should_stop_in_fastboot(&mut self) -> Result<bool> {
             unimplemented!();
         }

@@ -31,7 +31,7 @@ use libgbl::{
     ops::{AvbIoError, AvbIoResult, CertPermanentAttributes, ImageBuffer, SHA256_DIGEST_SIZE},
     partition::PartitionBlockDevice,
     slots::{BootToken, Cursor},
-    BootImages, GblOps, Result as GblResult,
+    BootImages, GblConsoleOps, GblOps, Result as GblResult,
 };
 use safemath::SafeNum;
 use zbi::ZbiContainer;
@@ -159,12 +159,7 @@ impl Write for Ops<'_, '_> {
     }
 }
 
-impl<'a, 'b> GblOps<'b> for Ops<'a, 'b>
-where
-    Self: 'b,
-{
-    type PartitionBlockIo = &'b mut EfiBlockDeviceIo<'a>;
-
+impl<'a, 'b> GblConsoleOps for Ops<'a, 'b> {
     fn console_out(&mut self) -> Option<&mut dyn Write> {
         Some(self)
     }
@@ -173,6 +168,13 @@ where
     fn console_newline(&self) -> &'static str {
         "\r\n"
     }
+}
+
+impl<'a, 'b> GblOps<'b> for Ops<'a, 'b>
+where
+    Self: 'b,
+{
+    type PartitionBlockIo = &'b mut EfiBlockDeviceIo<'a>;
 
     fn should_stop_in_fastboot(&mut self) -> Result<bool, Error> {
         // TODO(b/349829690): also query GblSlotProtocol.get_boot_reason() for board-specific
