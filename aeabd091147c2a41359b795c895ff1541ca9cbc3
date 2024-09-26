@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82422c1_971e0975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-26T20:44:56Z",
+      "side": 1,
+      "message": "Yeah we\u0027ve been back and forth on these two patterns for a few times. As a library user who needs to implement the trait methods, I might find it easier if all required methods stay in one trait and all generated docs lives on one page. But as a library developer who needs to write APIs on top of it, I certainly hope that traits are smaller and more focused, which as you said, makes code organization and tests easier.\n\nI think user experience probably matters more at the end of the day. But since we already decide to introduce a number of separate GBL EFI protocols, it\u0027s probably not too bad to consider doing the same for the trait as well.",
+      "revId": "aeabd091147c2a41359b795c895ff1541ca9cbc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
