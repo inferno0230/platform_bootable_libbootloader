@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66cb1f6c_4ae90f62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-09-27T16:42:17Z",
+      "side": 1,
+      "message": "If you need per-target bindgen, is there a reason you don\u0027t use our builtin `rust_bindgen` module on the headers instead?\n\nThis also appears to delete your Soong support entirely, was this intentional?",
+      "revId": "434071e29eb9cd63879e5a9b23f563618d32128b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
