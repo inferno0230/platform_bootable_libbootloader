@@ -207,6 +207,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0e9369_30f2b24c",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-27T02:35:15Z",
+      "side": 1,
+      "message": "Oh I see. Changed it to `size_of` value.",
+      "parentUuid": "893b9bbb_8a30279a",
+      "range": {
+        "startLine": 176,
+        "startChar": 59,
+        "endLine": 176,
+        "endChar": 73
+      },
+      "revId": "f10e0e8c0a207c5827cb694aee7ba7428c0e971c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "054edb73_c404601b",
