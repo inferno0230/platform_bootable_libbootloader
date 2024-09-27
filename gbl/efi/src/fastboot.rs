@@ -18,7 +18,6 @@
 // supported/unsupported features at the moment.
 
 use crate::{
-    efi_blocks::find_block_devices,
     net::{with_efi_network, EfiTcpSocket},
     ops::Ops,
 };
@@ -255,9 +254,9 @@ async fn fastboot_tcp(
 }
 
 /// Spawns and runs Fastboot tasks.
-fn run_fastboot<'a>(
+fn run_fastboot<'a, 'b: 'd, 'c: 'd, 'd>(
     efi_entry: &EfiEntry,
-    gbl_fb: &mut GblFastboot<'_, 'a, EfiFbTaskExecutor<'a>, impl GblOps<'a>>,
+    gbl_fb: &mut GblFastboot<'a, 'b, 'c, 'd, EfiFbTaskExecutor<'d>, impl GblOps<'b>>,
     socket: Option<&mut EfiTcpSocket>,
     usb: Option<&mut UsbTransport>,
 ) -> Result<()> {
@@ -298,16 +297,15 @@ fn run_fastboot<'a>(
 }
 
 /// Runs Fastboot.
-pub fn fastboot(efi_entry: &EfiEntry) -> Result<()> {
+pub fn fastboot(efi_gbl_ops: &mut Ops) -> Result<()> {
+    let efi_entry = efi_gbl_ops.efi_entry;
+    efi_println!(efi_entry, "Entering fastboot mode...");
     // TODO(b/328786603): Figure out where to get download buffer size.
     let mut download_buffers = vec![vec![0u8; 512 * 1024 * 1024]; 2];
     let download_buffers =
         download_buffers.iter_mut().map(|v| v.as_mut_slice().into()).collect::<Vec<_>>();
-    let mut blks = find_block_devices(efi_entry)?;
-    let partitions = &blks.as_gbl_parts()?;
-    let mut gbl_ops = Ops { efi_entry: &efi_entry, partitions };
     let blk_io_executor: EfiFbTaskExecutor = Default::default();
-    let gbl_fb = &mut GblFastboot::new(&blk_io_executor, &mut gbl_ops, &download_buffers);
+    let gbl_fb = &mut GblFastboot::new(&blk_io_executor, efi_gbl_ops, &download_buffers);
 
     let mut usb = match init_usb(efi_entry) {
         Ok(v) => Some(v),

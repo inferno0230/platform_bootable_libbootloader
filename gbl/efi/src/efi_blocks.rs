@@ -146,6 +146,7 @@ pub fn find_block_devices(efi_entry: &EfiEntry) -> Result<EfiMultiBlockDevices, 
     let bs = efi_entry.system_table().boot_services();
     let block_dev_handles = bs.locate_handle_buffer_by_protocol::<BlockIoProtocol>()?;
     let mut block_devices = Vec::<EfiBlockDevice>::new();
+
     for (idx, handle) in block_dev_handles.handles().iter().enumerate() {
         // Prioritizes `BlockIo2Protocol`.
         let blk_io = match bs.open_protocol::<BlockIo2Protocol>(*handle) {
