@@ -15,11 +15,12 @@
 use crate::{
     avb::GblEfiAvbOps, efi_blocks::find_block_devices, ops::Ops, utils::cstr_bytes_to_str,
 };
+use alloc::vec::Vec;
 use avb::{slot_verify, HashtreeErrorMode, Ops as _, SlotVerifyFlags};
 use bootconfig::BootConfigBuilder;
 use bootimg::{BootImage, VendorImageHeader};
 use core::cmp::max;
-use core::{ffi::CStr, fmt::Write, str::from_utf8};
+use core::{ffi::CStr, fmt::Write};
 use efi::{exit_boot_services, EfiEntry};
 use fdt::Fdt;
 use liberror::Error;
@@ -105,30 +106,28 @@ fn avb_verify_slot<'a>(
 /// (kernel_size, cmdline, page_size, ramdisk_size, second_size, dtb_size)
 fn boot_header_elements<B: ByteSlice + PartialEq>(
     hdr: &BootImage<B>,
-) -> Result<(usize, &[u8], usize, usize, usize, usize)> {
+) -> Result<(usize, &str, usize, usize, usize, usize)> {
     const PAGE_SIZE: usize = 4096; // V3/V4 image has fixed page size 4096;
     Ok(match hdr {
-        BootImage::V2(ref hdr) => {
-            let kernel_size = hdr._base._base.kernel_size as usize;
-            let page_size = hdr._base._base.page_size as usize;
-            let ramdisk_size = hdr._base._base.ramdisk_size as usize;
-            let second_size = hdr._base._base.second_size as usize;
-            let dtb_size = hdr.dtb_size as usize;
-            (
-                kernel_size,
-                &hdr._base._base.cmdline[..],
-                page_size,
-                ramdisk_size,
-                second_size,
-                dtb_size,
-            )
-        }
-        BootImage::V3(ref hdr) => {
-            (hdr.kernel_size as usize, &hdr.cmdline[..], PAGE_SIZE, hdr.ramdisk_size as usize, 0, 0)
-        }
+        BootImage::V2(ref hdr) => (
+            hdr._base._base.kernel_size as usize,
+            cstr_bytes_to_str(&hdr._base._base.cmdline[..])?,
+            hdr._base._base.page_size as usize,
+            hdr._base._base.ramdisk_size as usize,
+            hdr._base._base.second_size as usize,
+            hdr.dtb_size as usize,
+        ),
+        BootImage::V3(ref hdr) => (
+            hdr.kernel_size as usize,
+            cstr_bytes_to_str(&hdr.cmdline[..])?,
+            PAGE_SIZE,
+            hdr.ramdisk_size as usize,
+            0,
+            0,
+        ),
         BootImage::V4(ref hdr) => (
             hdr._base.kernel_size as usize,
-            &hdr._base.cmdline[..],
+            cstr_bytes_to_str(&hdr._base.cmdline[..])?,
             PAGE_SIZE,
             hdr._base.ramdisk_size as usize,
             0,
@@ -148,7 +147,7 @@ fn boot_header_elements<B: ByteSlice + PartialEq>(
 /// (vendor_ramdisk_size, hdr_size, cmdline, page_size, dtb_size, vendor_bootconfig_size, vendor_ramdisk_table_size)
 fn vendor_header_elements<B: ByteSlice + PartialEq>(
     hdr: &VendorImageHeader<B>,
-) -> Result<(usize, usize, &[u8], usize, usize, usize, usize)> {
+) -> Result<(usize, usize, &str, usize, usize, usize, usize)> {
     Ok(match hdr {
         VendorImageHeader::V3(ref hdr) => (
             hdr.vendor_ramdisk_size as usize,
@@ -156,7 +155,7 @@ fn vendor_header_elements<B: ByteSlice + PartialEq>(
                 .round_up(hdr.page_size)
                 .try_into()
                 .map_err(Error::from)?,
-            &hdr.cmdline.as_bytes(),
+            cstr_bytes_to_str(&hdr.cmdline.as_bytes())?,
             hdr.page_size as usize,
             hdr.dtb_size as usize,
             0,
@@ -168,7 +167,7 @@ fn vendor_header_elements<B: ByteSlice + PartialEq>(
                 .round_up(hdr._base.page_size)
                 .try_into()
                 .map_err(Error::from)?,
-            &hdr._base.cmdline.as_bytes(),
+            cstr_bytes_to_str(&hdr._base.cmdline.as_bytes())?,
             hdr._base.page_size as usize,
             hdr._base.dtb_size as usize,
             hdr.bootconfig_size as usize,
@@ -209,10 +208,16 @@ pub fn load_android_simple<'a, 'b>(
     let (boot_header_buffer, load) = load.split_at_mut(PAGE_SIZE);
     ops.read_from_partition_sync("boot_a", 0, boot_header_buffer)?;
     let boot_header = BootImage::parse(boot_header_buffer).map_err(Error::from)?;
-    let (kernel_size, cmdline, kernel_hdr_size, boot_ramdisk_size, boot_second_size, boot_dtb_size) =
-        boot_header_elements(&boot_header)?;
+    let (
+        kernel_size,
+        boot_cmdline,
+        kernel_hdr_size,
+        boot_ramdisk_size,
+        boot_second_size,
+        boot_dtb_size,
+    ) = boot_header_elements(&boot_header)?;
     gbl_println!(ops, "boot image size: {}", kernel_size);
-    gbl_println!(ops, "boot image cmdline: \"{}\"", from_utf8(cmdline).unwrap());
+    gbl_println!(ops, "boot image cmdline: \"{}\"", boot_cmdline);
     gbl_println!(ops, "boot ramdisk size: {}", boot_ramdisk_size);
     gbl_println!(ops, "boot dtb size: {}", boot_dtb_size);
 
@@ -234,11 +239,11 @@ pub fn load_android_simple<'a, 'b>(
                 VendorImageHeader::parse(vendor_boot_header_buffer).map_err(Error::from)?;
             vendor_header_elements(&vendor_boot_header)?
         }
-        _ => (0 as usize, 0 as usize, b"".as_bytes(), 0 as usize, 0 as usize, 0 as usize, 0),
+        _ => (0 as usize, 0 as usize, "", 0 as usize, 0 as usize, 0 as usize, 0),
     };
 
     gbl_println!(ops, "vendor ramdisk size: {}", vendor_ramdisk_size);
-    gbl_println!(ops, "vendor cmdline: \"{}\"", from_utf8(vendor_cmdline).unwrap());
+    gbl_println!(ops, "vendor cmdline: \"{}\"", vendor_cmdline);
     gbl_println!(ops, "vendor dtb size: {}", vendor_dtb_size);
 
     let (dtbo_buffer, load) = match ops.partition_size("dtbo_a") {
@@ -466,25 +471,47 @@ pub fn load_android_simple<'a, 'b>(
     gbl_println!(ops, "linux,initrd-start: {:#x}", ramdisk_addr);
     gbl_println!(ops, "linux,initrd-end: {:#x}", ramdisk_end);
 
-    // Concatenate kernel commandline and add it to FDT.
-    let bootargs_prop = CStr::from_bytes_with_nul(b"bootargs\0").unwrap();
-    let all_cmdline = [
-        cstr_bytes_to_str(fdt_origin.get_property("chosen", bootargs_prop).unwrap_or(&[0]))?,
-        " ",
-        cstr_bytes_to_str(cmdline)?,
-        " ",
-        if vendor_cmdline.len() > 0 { cstr_bytes_to_str(vendor_cmdline)? } else { "" },
-        "\0",
-    ];
-    let mut all_cmdline_len = 0;
-    all_cmdline.iter().for_each(|v| all_cmdline_len += v.len());
-    let cmdline_payload = fdt.set_property_placeholder("chosen", bootargs_prop, all_cmdline_len)?;
-    let mut cmdline_payload_off: usize = 0;
-    for ele in all_cmdline {
-        cmdline_payload[cmdline_payload_off..][..ele.len()].clone_from_slice(ele.as_bytes());
-        cmdline_payload_off += ele.len();
-    }
-    gbl_println!(ops, "final cmdline: \"{}\"", from_utf8(cmdline_payload).unwrap());
+    let bootargs_prop = c"bootargs";
+    // TODO(b/353272981): Introduce libcommandline to provide command line interface
+    // on top of pre-allocated buffer and friendly API for verification
+    let gbl_commandline_buffer: Vec<u8> =
+        cstr_bytes_to_str(fdt_origin.get_property("chosen", bootargs_prop)?)?
+            .as_bytes()
+            .iter()
+            .chain(b" ".iter())
+            .chain(boot_cmdline.as_bytes().iter())
+            .chain(b" ".iter())
+            .chain(vendor_cmdline.as_bytes().iter())
+            .chain(b"\0".iter())
+            .copied()
+            .collect();
+    let gbl_commandline =
+        CStr::from_bytes_until_nul(&gbl_commandline_buffer[..]).map_err(Error::from)?;
+
+    // TODO(b/353272981): Handle "fixup buffer is too small" error
+    let mut fixup_commandline_biffer: [u8; 512] = [0; 512];
+    let fixup_commandline =
+        ops.fixup_os_commandline(gbl_commandline, &mut fixup_commandline_biffer[..])?.unwrap_or("");
+
+    let gbl_commandline_len = gbl_commandline.to_bytes().len();
+    let fixup_commandline_len = fixup_commandline.as_bytes().len();
+    let cmdline_payload = fdt.set_property_placeholder(
+        "chosen",
+        bootargs_prop,
+        gbl_commandline_len + fixup_commandline_len + 1,
+    )?;
+    // TODO(b/353272981): Perform command line verification
+    // Concat gbl command line and fixup command line
+    cmdline_payload[..gbl_commandline_len].copy_from_slice(gbl_commandline.to_bytes());
+    cmdline_payload[gbl_commandline_len..gbl_commandline_len + fixup_commandline_len]
+        .copy_from_slice(fixup_commandline.as_bytes());
+    cmdline_payload[gbl_commandline_len + fixup_commandline_len] = 0;
+
+    let final_commandline = CStr::from_bytes_until_nul(&cmdline_payload[..])
+        .map_err(Error::from)?
+        .to_str()
+        .map_err(Error::from)?;
+    gbl_println!(ops, "final cmdline: \"{}\"", final_commandline);
 
     // Finalize FDT to actual used size.
     fdt.shrink_to_fit()?;
