@@ -52,6 +52,24 @@
       "parentUuid": "7dc921b5_8a75b55b",
       "revId": "0b8cb8edf82894ecc40ff36c2f999088e33afa50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3a7921_a2d8ffe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-27T07:54:04Z",
+      "side": 1,
+      "message": "The decision is to use `fuchsia_sdk` when available in AOSP. For now adding manual definitions in `defs.rs`",
+      "parentUuid": "e7d36c23_3f0ecf78",
+      "revId": "0b8cb8edf82894ecc40ff36c2f999088e33afa50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
