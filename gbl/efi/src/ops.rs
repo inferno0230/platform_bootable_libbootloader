@@ -22,7 +22,8 @@ use crate::{
 use alloc::alloc::{alloc, handle_alloc_error, Layout};
 use core::{ffi::CStr, fmt::Write, mem::MaybeUninit, num::NonZeroUsize, slice::from_raw_parts_mut};
 use efi::{
-    efi_print, efi_println, protocol::gbl_efi_image_loading::GblImageLoadingProtocol, EfiEntry,
+    efi_print, efi_println, protocol::gbl_efi_image_loading::GblImageLoadingProtocol,
+    protocol::gbl_efi_os_configuration::GblOsConfigurationProtocol, EfiEntry,
 };
 use efi_types::{GblEfiImageInfo, PARTITION_NAME_LEN_U16};
 use fdt::Fdt;
@@ -276,6 +277,32 @@ where
         // TODO(b/353272981): once we've settled on the device tree UEFI protocol, use that
         // instead to provide a Cuttlefish-specific backend.
         Some(get_efi_fdt(&self.efi_entry)?.1)
+    }
+
+    fn fixup_os_commandline<'c>(
+        &mut self,
+        commandline: &CStr,
+        fixup_buffer: &'c mut [u8],
+    ) -> GblResult<Option<&'c str>> {
+        Ok(
+            match self
+                .efi_entry
+                .system_table()
+                .boot_services()
+                .find_first_and_open::<GblOsConfigurationProtocol>()
+            {
+                Ok(protocol) => Some(protocol.fixup_kernel_commandline(commandline, fixup_buffer)?),
+                _ => None,
+            },
+        )
+    }
+
+    fn fixup_bootconfig<'c>(
+        &mut self,
+        _bootconfig: &[u8],
+        _fixup_buffer: &'c mut [u8],
+    ) -> GblResult<Option<&'c [u8]>> {
+        unimplemented!();
     }
 }
 

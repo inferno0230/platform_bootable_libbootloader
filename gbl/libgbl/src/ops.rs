@@ -26,6 +26,7 @@ use crate::{
 };
 #[cfg(feature = "alloc")]
 use alloc::ffi::CString;
+use core::ffi::CStr;
 use core::{fmt::Write, num::NonZeroUsize, result::Result};
 use gbl_async::block_on;
 use gbl_storage::{BlockIoAsync, BlockIoNull};
@@ -234,6 +235,28 @@ where
     /// currently needed for Cuttlefish, but should not be used in production devices because this
     /// data cannot be verified with libavb.
     fn get_custom_device_tree(&mut self) -> Option<&'a [u8]>;
+
+    /// Requests an OS command line to be used alongside the one built by GBL.
+    ///
+    /// The returned command line will be verified and appended on top of the command line
+    /// built by GBL. Refer to the behavior specified for the corresponding UEFI interface:
+    /// https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/docs/gbl_os_configuration_protocol.md
+    fn fixup_os_commandline<'c>(
+        &mut self,
+        commandline: &CStr,
+        fixup_buffer: &'c mut [u8],
+    ) -> GblResult<Option<&'c str>>;
+
+    /// Requests an OS bootconfig to be used alongside the one built by GBL.
+    ///
+    /// The returned bootconfig will be verified and appended on top of the bootconfig
+    /// built by GBL. Refer to the behavior specified for the corresponding UEFI interface:
+    /// https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/docs/gbl_os_configuration_protocol.md
+    fn fixup_bootconfig<'c>(
+        &mut self,
+        bootconfig: &[u8],
+        fixup_buffer: &'c mut [u8],
+    ) -> GblResult<Option<&'c [u8]>>;
 }
 
 /// Prints with `GblOps::console_out()`.
@@ -471,6 +494,22 @@ pub(crate) mod test {
 
         fn get_custom_device_tree(&mut self) -> Option<&'static [u8]> {
             None
+        }
+
+        fn fixup_os_commandline<'c>(
+            &mut self,
+            _commandline: &CStr,
+            _fixup_buffer: &'c mut [u8],
+        ) -> GblResult<Option<&'c str>> {
+            unimplemented!();
+        }
+
+        fn fixup_bootconfig<'c>(
+            &mut self,
+            _bootconfig: &[u8],
+            _fixup_buffer: &'c mut [u8],
+        ) -> GblResult<Option<&'c [u8]>> {
+            unimplemented!();
         }
     }
 }
