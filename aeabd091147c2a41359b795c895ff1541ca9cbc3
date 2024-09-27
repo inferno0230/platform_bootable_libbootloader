@@ -34,6 +34,24 @@
       "parentUuid": "e82422c1_971e0975",
       "revId": "aeabd091147c2a41359b795c895ff1541ca9cbc3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e3854a_0ab03ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-27T08:32:22Z",
+      "side": 1,
+      "message": "Thank you both for your feedback, very helpful context. I initially started working on this based on a slightly outdated branch (due to specific changes on my end), where the issue of duplication in tests hadn\u0027t been addressed yet. This led me to see more value in approaching the problem this way.\n\n\u003e But it does seem to me like the bulk of these APIs will still be consolidated into a fairly large core trait.\n\n\u003e Maybe before we make any changes here, would you be willing to sketch up a very quick 1-pager of what you think the different traits would look like?\n\nGood points. If I give it another try, I\u0027ll start with larger components rather than focusing on simple, console-related cases, which may not fully highlight the key benefits and trade-offs.",
+      "parentUuid": "0f871625_9410ff8d",
+      "revId": "aeabd091147c2a41359b795c895ff1541ca9cbc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
