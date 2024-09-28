@@ -201,6 +201,19 @@ impl<T: Display> From<T> for CommandError {
 /// Type alias for Result that wraps a CommandError
 pub type CommandResult<T> = core::result::Result<T, CommandError>;
 
+/// Fastboot reboot mode
+#[derive(Debug, Copy, Clone, PartialEq)]
+pub enum RebootMode {
+    /// "fastboot reboot". Normal reboot.
+    Normal,
+    /// "fastboot reboot-bootloader". Reboot to bootloader.
+    Bootloader,
+    /// "fastboot reboot-bootloader". Reboot to userspace fastboot.
+    Fastboot,
+    /// "fastboot reboot-recovery". Reboot to recovery.
+    Recovery,
+}
+
 /// Implementation for Fastboot command backends.
 pub trait FastbootImplementation {
     /// Backend for `fastboot getvar ...`
@@ -215,7 +228,7 @@ pub trait FastbootImplementation {
     /// * `var`: Name of the variable.
     /// * `args`: Additional arguments.
     /// * `out`: Output buffer for storing the variable value.
-    /// * `utils`: A mutable reference to an instance of `FastbootUtils`.
+    /// * `info_sender`: A mutable reference to an instance of `InfoSender`.
     ///
     /// TODO(b/322540167): Figure out other reserved variables.
     async fn get_var(
@@ -223,7 +236,7 @@ pub trait FastbootImplementation {
         var: &str,
         args: Split<char>,
         out: &mut [u8],
-        utils: &mut impl FastbootUtils,
+        info_sender: impl InfoSender,
     ) -> CommandResult<usize>;
 
     /// A helper API for getting the value of a fastboot variable and decoding it into string.
@@ -232,9 +245,9 @@ pub trait FastbootImplementation {
         var: &str,
         args: Split<'_, char>,
         out: &'s mut [u8],
-        utils: &mut impl FastbootUtils,
+        info_sender: impl InfoSender,
     ) -> CommandResult<&'s str> {
-        let size = self.get_var(var, args, out, utils).await?;
+        let size = self.get_var(var, args, out, info_sender).await?;
         Ok(from_utf8(out.get(..size).ok_or("Invalid variable size")?)
             .map_err(|_| "Value is not string")?)
     }
@@ -250,7 +263,7 @@ pub trait FastbootImplementation {
     ///   all combinations of Fastboot variable/argument/value that needs to be included in the
     ///   response to `fastboot getvarl all`:
     ///
-    ///   async fn get_var_all(&mut self, f: F, utils: &mut impl FastbootUtils)
+    ///   async fn get_var_all(&mut self, f: F, info_sender: &mut impl VarSender)
     ///     -> CommandResult<()> {
     ///       sender.send("partition-size", &["boot_a"], /* size of boot_a */).await?;
     ///       sender.send("partition-size", &["boot_b"], /* size of boot_b */).await?;
@@ -268,15 +281,11 @@ pub trait FastbootImplementation {
     ///   (bootloader) partition-size:init_boot_b: <size of init_boot_b>
     ///   ...
     ///
-    /// * `utils`: A mutable reference to an instance of `FastbootUtils`.
+    /// * `info_sender`: A mutable reference to an instance of `InfoSender`.
     ///
     /// TODO(b/322540167): This and `get_var()` contain duplicated logic. Investigate if there can
     /// be better solutions for doing the combination traversal.
-    async fn get_var_all(
-        &mut self,
-        sender: &mut impl VarSender,
-        utils: &mut impl FastbootUtils,
-    ) -> CommandResult<()>;
+    async fn get_var_all(&mut self, sender: &mut impl VarSender) -> CommandResult<()>;
 
     /// Backend for getting download buffer
     async fn get_download_buffer(&mut self) -> &mut [u8];
@@ -289,8 +298,8 @@ pub trait FastbootImplementation {
     /// # Args
     ///
     /// * `part`: Name of the partition.
-    /// * `utils`: A mutable reference to an instance of `FastbootUtils`.
-    async fn flash(&mut self, part: &str, utils: &mut impl FastbootUtils) -> CommandResult<()>;
+    /// * `info_sender`: A mutable reference to an instance of `InfoSender`.
+    async fn flash(&mut self, part: &str, info_sender: impl InfoSender) -> CommandResult<()>;
 
     /// Backend for `fastboot get_staged ...`
     ///
@@ -303,26 +312,20 @@ pub trait FastbootImplementation {
     ///   async fn upload(
     ///       &mut self,
     ///       upload_builder: UploadBuilder,
-    ///       utils: &mut impl FastbootUtils,
     ///   ) -> CommandResult<()> {
+    ///       let data = ..;
     ///       // Sends a total of 1024 bytes data.
     ///       let mut uploader = upload_builder.start(1024).await?;
     ///       // Can upload in multiple batches.
-    ///       uploader.upload(&utils.download_buffer[..512]).await?;
-    ///       uploader.upload(&utils.download_buffer[512..]).await?;
+    ///       uploader.upload(&data[..512]).await?;
+    ///       uploader.upload(&data[512..]).await?;
     ///       Ok(())
     ///   }
     ///   ```
     ///
     ///   If implementation fails to upload enough, or attempts to upload more than expected data
     ///   with `Uploader::upload()`, an error will be returned.
-    ///
-    /// * `utils`: A mutable reference to an instance of `FastbootUtils`.
-    async fn upload(
-        &mut self,
-        upload_builder: impl UploadBuilder,
-        utils: &mut impl FastbootUtils,
-    ) -> CommandResult<()>;
+    async fn upload(&mut self, upload_builder: impl UploadBuilder) -> CommandResult<()>;
 
     /// Backend for `fastboot fetch ...`
     ///
@@ -332,22 +335,40 @@ pub trait FastbootImplementation {
     /// * `offset`: The offset into the partition for upload.
     /// * `size`: The number of bytes to upload.
     /// * `upload_builder`: An instance of `UploadBuilder` for initiating and uploading data.
-    /// * `utils`: A mutable reference to an instance of `FastbootUtils`.
+    /// * `info_sender`: A mutable reference to an instance of `InfoSender`.
     async fn fetch(
         &mut self,
         part: &str,
         offset: u64,
         size: u64,
         upload_builder: impl UploadBuilder,
-        utils: &mut impl FastbootUtils,
     ) -> CommandResult<()>;
+
+    /// Backend for `fastboot reboot/reboot-bootloader/reboot-fastboot/reboot-recovery`
+    ///
+    /// # Args
+    ///
+    /// * `mode`: An instance of `RebootMode` specifying the reboot mode.
+    /// * `info_sender`: An instance of `InfoSender + OkaySender`. Implementation should call
+    ///   `info_okay_sender.send_okay("")` right before reboot to notify the remote host that
+    ///   opertaion is successful.
+    ///
+    /// # Returns
+    ///
+    /// * The method is not expected to return if reboot is successful.
+    /// * Returns `Err(e)` on error.
+    async fn reboot(
+        &mut self,
+        mode: RebootMode,
+        info_okay_sender: impl InfoSender + OkaySender,
+    ) -> CommandError;
 
     /// Backend for `fastboot oem ...`.
     ///
     /// # Args
     ///
     /// * `cmd`: The OEM command string that comes after "oem ".
-    /// * `utils`: A mutable reference to an instance of `FastbootUtils`.
+    /// * `info_sender`: A mutable reference to an instance of `InfoSender`.
     /// * `res`: The response buffer. Upon success, implementation can use the buffer to
     ///   construct a valid UTF8 string which will be sent as "OKAY<string>"
     ///
@@ -357,7 +378,7 @@ pub trait FastbootImplementation {
     async fn oem<'a>(
         &mut self,
         cmd: &str,
-        utils: &mut impl FastbootUtils,
+        info_sender: impl InfoSender,
         res: &'a mut [u8],
     ) -> CommandResult<&'a [u8]>;
 
@@ -422,34 +443,27 @@ impl<'a, T: Transport> VarSender for FbVarSender<'a, T> {
     }
 }
 
-/// `FastbootUtil` provides utilities APIs for getting the current downloaded data size and sending
-/// fastboot INFO messages.
-pub trait FastbootUtils {
+/// Provides APIs for sending fastboot INFO messages
+pub trait InfoSender {
     /// Sends a Fastboot "INFO<`msg`>" packet.
     async fn send_info(&mut self, msg: &str) -> CommandResult<()>;
-
-    /// Returns transport errors if there are any.
-    fn transport_error(&self) -> Result<()>;
 }
 
-/// `FastbootUtilData` implements the FastbootUtil trait for user backend to use.
-struct FastbootUtilData<'a, T: Transport> {
+/// Provides APIs for sending a fastboot OKAY message.
+pub trait OkaySender {
+    /// Sends a fastboot OKAY<msg> packets. `Self` is consumed.
+    async fn send_okay(self, msg: &str) -> CommandResult<()>;
+}
+
+/// `FastbootResponseUtils` implements the FastbootResponseUtils trait for user backend to use.
+struct FastbootResponseUtils<'a, T: Transport> {
     transport: &'a mut T,
     transport_error: Result<()>,
 }
 
-impl<'a, T: Transport> FastbootUtilData<'a, T> {
+impl<'a, T: Transport> FastbootResponseUtils<'a, T> {
     fn new(transport: &'a mut T) -> Self {
         Self { transport, transport_error: Ok(()) }
-    }
-}
-
-impl<T: Transport> FastbootUtils for FastbootUtilData<'_, T> {
-    async fn send_info(&mut self, msg: &str) -> CommandResult<()> {
-        self.transport_error?;
-        let mut res = [0u8; MAX_RESPONSE_SIZE];
-        self.transport_error = self.transport.send_packet(fastboot_info!(res, "{}", msg)).await;
-        Ok(self.transport_error?)
     }
 
     /// Returns the `Self:;transport_error`.
@@ -458,16 +472,23 @@ impl<T: Transport> FastbootUtils for FastbootUtilData<'_, T> {
     }
 }
 
-/// A noop Transport to pass to `FastbootUtilData` when info send is not allowed.
-struct NoopTransport {}
-
-impl Transport for NoopTransport {
-    async fn receive_packet(&mut self, _: &mut [u8]) -> Result<usize> {
-        Ok(0)
+impl<T: Transport> InfoSender for &mut FastbootResponseUtils<'_, T> {
+    async fn send_info(&mut self, msg: &str) -> CommandResult<()> {
+        (*self).transport_error?;
+        let mut res = [0u8; MAX_RESPONSE_SIZE];
+        (*self).transport_error =
+            (*self).transport.send_packet(fastboot_info!(res, "{}", msg)).await;
+        Ok((*self).transport_error?)
     }
+}
 
-    async fn send_packet(&mut self, _: &[u8]) -> Result<()> {
-        Ok(())
+impl<T: Transport> OkaySender for &mut FastbootResponseUtils<'_, T> {
+    async fn send_okay(self, msg: &str) -> CommandResult<()> {
+        (*self).transport_error?;
+        let mut res = [0u8; MAX_RESPONSE_SIZE];
+        (*self).transport_error =
+            (*self).transport.send_packet(fastboot_okay!(res, "{}", msg)).await;
+        Ok((*self).transport_error?)
     }
 }
 
@@ -555,7 +576,7 @@ async fn get_var_str<'s>(
     transport: &mut impl Transport,
     fb_impl: &mut impl FastbootImplementation,
 ) -> CommandResult<&'s str> {
-    let mut utils = FastbootUtilData::new(transport);
+    let mut utils = FastbootResponseUtils::new(transport);
     fb_impl.get_var_as_str(var, args, out, &mut utils).await
 }
 
@@ -596,7 +617,7 @@ async fn get_var_all_with_native(
     let size_str = snprintf!(size_str, "{:#x}", fb_impl.get_download_buffer().await.len());
     sender.send(MAX_DOWNLOAD_SIZE_NAME, &[], size_str).await?;
     // Don't allow other custom INFO messages because variable values are sent as INFO messages.
-    fb_impl.get_var_all(sender, &mut FastbootUtilData::new(&mut NoopTransport {})).await
+    fb_impl.get_var_all(sender).await
 }
 
 /// Method for handling "fastboot getvar all"
@@ -669,7 +690,7 @@ async fn flash(
     let mut res = [0u8; MAX_RESPONSE_SIZE];
     let flash_res =
         match cmd.strip_prefix("flash:").ok_or::<CommandError>("Missing partition".into()) {
-            Ok(part) => fb_impl.flash(part, &mut FastbootUtilData::new(transport)).await,
+            Ok(part) => fb_impl.flash(part, &mut FastbootResponseUtils::new(transport)).await,
             Err(e) => Err(e),
         };
     match flash_res {
@@ -684,14 +705,11 @@ async fn upload(
     fb_impl: &mut impl FastbootImplementation,
 ) -> Result<()> {
     let mut res = [0u8; MAX_RESPONSE_SIZE];
-    // No INFO message should be sent during upload.
-    let noop_transport = &mut NoopTransport {};
-    let mut utils = FastbootUtilData::new(noop_transport);
     let mut upload_error = Ok(());
     let mut remaining = 0;
     let upload_builder =
         FbUploadBuilder { transport, error: &mut upload_error, remaining: &mut remaining };
-    let upload_res = fb_impl.upload(upload_builder, &mut utils).await;
+    let upload_res = fb_impl.upload(upload_builder).await;
     upload_error?;
     match remaining > 0 {
         true => return Err(Error::InvalidInput),
@@ -725,10 +743,7 @@ async fn fetch(
         let sz = next_arg(&mut rev, Err("Invalid argument".into()))?;
         let off = next_arg(&mut rev, Err("Invalid argument".into()))?;
         let part = &cmd[..cmd.len() - (off.len() + sz.len() + 2)];
-        // No INFO message should be sent during upload.
-        let noop_transport = &mut NoopTransport {};
-        let mut utils = FastbootUtilData::new(noop_transport);
-        fb_impl.fetch(part, hex_to_u64(off)?, hex_to_u64(sz)?, upload_builder, &mut utils).await
+        fb_impl.fetch(part, hex_to_u64(off)?, hex_to_u64(sz)?, upload_builder).await
     }
     .await;
     upload_error?;
@@ -741,13 +756,26 @@ async fn fetch(
     }
 }
 
+// Handles `fastboot reboot*`
+async fn reboot(
+    mode: RebootMode,
+    transport: &mut impl Transport,
+    fb_impl: &mut impl FastbootImplementation,
+) -> Result<()> {
+    let mut utils = FastbootResponseUtils::new(transport);
+    let mut res = [0u8; MAX_RESPONSE_SIZE];
+    let e = fb_impl.reboot(mode, &mut utils).await;
+    utils.transport_error()?;
+    transport.send_packet(fastboot_fail!(res, "{}", e.to_str())).await
+}
+
 /// Helper for handling "fastboot oem ...".
 async fn oem(
     cmd: &str,
     transport: &mut impl Transport,
     fb_impl: &mut impl FastbootImplementation,
 ) -> Result<()> {
-    let mut utils = FastbootUtilData::new(transport);
+    let mut utils = FastbootResponseUtils::new(transport);
     let mut oem_out = [0u8; MAX_RESPONSE_SIZE - 4];
     let oem_res = fb_impl.oem(cmd, &mut utils, &mut oem_out[..]).await;
     utils.transport_error()?;
@@ -787,6 +815,10 @@ pub async fn process_next_command(
         "flash" => flash(cmd_str, transport, fb_impl).await,
         "upload" => upload(transport, fb_impl).await,
         "fetch" => fetch(cmd_str, args, transport, fb_impl).await,
+        "reboot" => reboot(RebootMode::Normal, transport, fb_impl).await,
+        "reboot-bootloader" => reboot(RebootMode::Bootloader, transport, fb_impl).await,
+        "reboot-fastboot" => reboot(RebootMode::Fastboot, transport, fb_impl).await,
+        "reboot-recovery" => reboot(RebootMode::Recovery, transport, fb_impl).await,
         _ if cmd_str.starts_with("oem ") => oem(&cmd_str[4..], transport, fb_impl).await,
         _ => transport.send_packet(fastboot_fail!(res, "Command not found")).await,
     }
@@ -923,6 +955,7 @@ mod test {
         oem_command: String,
         download_buffer: Vec<u8>,
         downloaded_size: usize,
+        reboot_mode: Option<RebootMode>,
     }
 
     impl FastbootImplementation for FastbootTest {
@@ -931,7 +964,7 @@ mod test {
             var: &str,
             args: Split<'_, char>,
             out: &mut [u8],
-            _: &mut impl FastbootUtils,
+            _: impl InfoSender,
         ) -> CommandResult<usize> {
             let args = args.collect::<Vec<_>>();
             match self.vars.get(&(var, &args[..])) {
@@ -943,11 +976,7 @@ mod test {
             }
         }
 
-        async fn get_var_all(
-            &mut self,
-            sender: &mut impl VarSender,
-            _: &mut impl FastbootUtils,
-        ) -> CommandResult<()> {
+        async fn get_var_all(&mut self, sender: &mut impl VarSender) -> CommandResult<()> {
             for ((var, config), value) in &self.vars {
                 sender.send(var, config, value).await?;
             }
@@ -963,16 +992,12 @@ mod test {
             Ok(())
         }
 
-        async fn flash(&mut self, part: &str, _: &mut impl FastbootUtils) -> CommandResult<()> {
+        async fn flash(&mut self, part: &str, _: impl InfoSender) -> CommandResult<()> {
             self.flash_partition = part.into();
             Ok(())
         }
 
-        async fn upload(
-            &mut self,
-            upload_builder: impl UploadBuilder,
-            _utils: &mut impl FastbootUtils,
-        ) -> CommandResult<()> {
+        async fn upload(&mut self, upload_builder: impl UploadBuilder) -> CommandResult<()> {
             let (size, batches) = &self.upload_config;
             let mut uploader = upload_builder.start(*size).await?;
             for ele in batches {
@@ -987,23 +1012,32 @@ mod test {
             offset: u64,
             size: u64,
             upload_builder: impl UploadBuilder,
-            _utils: &mut impl FastbootUtils,
         ) -> CommandResult<()> {
             let (size_override, data) = self.fetch_data.get(part).ok_or("Not Found")?;
             let mut uploader = upload_builder.start(*size_override).await?;
             uploader.upload(&data[offset.try_into().unwrap()..][..size.try_into().unwrap()]).await
         }
 
+        async fn reboot(
+            &mut self,
+            mode: RebootMode,
+            info_okay_sender: impl InfoSender + OkaySender,
+        ) -> CommandError {
+            info_okay_sender.send_okay("").await.unwrap();
+            self.reboot_mode = Some(mode);
+            "reboot-return".into()
+        }
+
         async fn oem<'b>(
             &mut self,
             cmd: &str,
-            utils: &mut impl FastbootUtils,
+            mut info_sender: impl InfoSender,
             res: &'b mut [u8],
         ) -> CommandResult<&'b [u8]> {
             let (res_str, infos) = &mut self.oem_output;
             self.oem_command = cmd.into();
             for ele in infos {
-                utils.send_info(ele.as_str()).await?;
+                info_sender.send_info(ele.as_str()).await?;
             }
             Ok(snprintf!(res, "{}", *res_str).as_bytes())
         }
@@ -1346,7 +1380,7 @@ mod test {
         fastboot_impl
             .fetch_data
             .insert("boot_a:0::", (0x400, vec![vec![0u8; 0x200], vec![1u8; 0x400]].concat()));
-        let _ = block_on(run(&mut transport, &mut fastboot_impl));
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
         assert_eq!(
             transport.out_queue,
             VecDeque::<Vec<u8>>::from([
@@ -1366,8 +1400,7 @@ mod test {
         fastboot_impl
             .fetch_data
             .insert("boot_a:0::", (0x400 - 1, vec![vec![0u8; 0x200], vec![1u8; 0x400]].concat()));
-        let _ = block_on(run(&mut transport, &mut fastboot_impl));
-        assert!(block_on(run(&mut transport, &mut fastboot_impl)).is_err());
+        assert!(block_on(process_next_command(&mut transport, &mut fastboot_impl)).is_err());
     }
 
     #[test]
@@ -1379,8 +1412,7 @@ mod test {
         fastboot_impl
             .fetch_data
             .insert("boot_a:0::", (0x400 + 1, vec![vec![0u8; 0x200], vec![1u8; 0x400]].concat()));
-        let _ = block_on(run(&mut transport, &mut fastboot_impl));
-        assert!(block_on(run(&mut transport, &mut fastboot_impl)).is_err());
+        assert!(block_on(process_next_command(&mut transport, &mut fastboot_impl)).is_err());
     }
 
     #[test]
@@ -1448,5 +1480,53 @@ mod test {
             block_on(run_tcp_session(&mut tcp_stream, &mut fastboot_impl)).unwrap_err(),
             Error::InvalidInput
         );
+    }
+
+    #[test]
+    fn test_reboot() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        fastboot_impl.download_buffer = vec![0u8; 2048];
+        let mut transport = TestTransport::new();
+        transport.add_input(b"reboot");
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
+        assert_eq!(fastboot_impl.reboot_mode, Some(RebootMode::Normal));
+        assert_eq!(transport.out_queue[0], b"OKAY");
+        assert!(transport.out_queue[1].starts_with(b"FAIL"));
+    }
+
+    #[test]
+    fn test_reboot_bootloader() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        fastboot_impl.download_buffer = vec![0u8; 2048];
+        let mut transport = TestTransport::new();
+        transport.add_input(b"reboot-bootloader");
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
+        assert_eq!(fastboot_impl.reboot_mode, Some(RebootMode::Bootloader));
+        assert_eq!(transport.out_queue[0], b"OKAY");
+        assert!(transport.out_queue[1].starts_with(b"FAIL"));
+    }
+
+    #[test]
+    fn test_reboot_fastboot() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        fastboot_impl.download_buffer = vec![0u8; 2048];
+        let mut transport = TestTransport::new();
+        transport.add_input(b"reboot-fastboot");
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
+        assert_eq!(fastboot_impl.reboot_mode, Some(RebootMode::Fastboot));
+        assert_eq!(transport.out_queue[0], b"OKAY");
+        assert!(transport.out_queue[1].starts_with(b"FAIL"));
+    }
+
+    #[test]
+    fn test_reboot_recovery() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        fastboot_impl.download_buffer = vec![0u8; 2048];
+        let mut transport = TestTransport::new();
+        transport.add_input(b"reboot-recovery");
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
+        assert_eq!(fastboot_impl.reboot_mode, Some(RebootMode::Recovery));
+        assert_eq!(transport.out_queue[0], b"OKAY");
+        assert!(transport.out_queue[1].starts_with(b"FAIL"));
     }
 }

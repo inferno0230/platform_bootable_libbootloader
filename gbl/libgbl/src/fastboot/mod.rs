@@ -24,8 +24,8 @@ use core::{
     str::{from_utf8, Split},
 };
 use fastboot::{
-    next_arg, next_arg_u64, snprintf, CommandResult, FastbootImplementation, FastbootUtils,
-    FormattedBytes, UploadBuilder, Uploader, VarSender,
+    next_arg, next_arg_u64, snprintf, CommandError, CommandResult, FastbootImplementation,
+    FormattedBytes, InfoSender, OkaySender, RebootMode, UploadBuilder, Uploader, VarSender,
 };
 use gbl_async::yield_now;
 use safemath::SafeNum;
@@ -143,7 +143,7 @@ impl<'a, 'b, 'c, T, G: GblOps<'b>> GblFastboot<'a, 'b, 'c, '_, T, G> {
     /// Implementation for "fastboot oem gbl-sync-blocks".
     async fn oem_sync_blocks<'s>(
         &self,
-        utils: &mut impl FastbootUtils,
+        mut info_sender: impl InfoSender,
         res: &'s mut [u8],
     ) -> CommandResult<&'s [u8]> {
         self.sync_all_blocks().await?;
@@ -154,7 +154,7 @@ impl<'a, 'b, 'c, T, G: GblOps<'b>> GblFastboot<'a, 'b, 'c, '_, T, G> {
                 Ok(_) => {}
                 Err(e) => {
                     has_error = true;
-                    utils.send_info(snprintf!(res, "Block #{} error: {:?}.", i, e)).await?;
+                    info_sender.send_info(snprintf!(res, "Block #{} error: {:?}.", i, e)).await?;
                 }
             }
         }
@@ -162,6 +162,23 @@ impl<'a, 'b, 'c, T, G: GblOps<'b>> GblFastboot<'a, 'b, 'c, '_, T, G> {
             true => Err("Errors during async block IO. Please reset device.".into()),
             _ => Ok(b""),
         }
+    }
+
+    /// Helper to sync all storage and reboot.
+    async fn sync_block_and_reboot(
+        &mut self,
+        mode: RebootMode,
+        info_okay_sender: impl InfoSender + OkaySender,
+    ) -> CommandResult<()> {
+        self.sync_all_blocks().await?;
+        match mode {
+            RebootMode::Normal => {
+                info_okay_sender.send_okay("").await?;
+                self.gbl_ops.reboot();
+            }
+            _ => return Err("Unsupported".into()),
+        }
+        Ok(())
     }
 }
 
@@ -173,17 +190,13 @@ impl<'b: 'd, 'c: 'd, 'd, T: TasksExecutor<'d>, G: GblOps<'b>> FastbootImplementa
         var: &str,
         args: Split<'_, char>,
         out: &mut [u8],
-        _utils: &mut impl FastbootUtils,
+        _info_sender: impl InfoSender,
     ) -> CommandResult<usize> {
         Ok(fb_vars_get(self, var, args, out).await?.ok_or("No such variable")?)
     }
 
-    async fn get_var_all(
-        &mut self,
-        var_logger: &mut impl VarSender,
-        _utils: &mut impl FastbootUtils,
-    ) -> CommandResult<()> {
-        fb_vars_get_all(self, var_logger).await
+    async fn get_var_all(&mut self, var_sender: &mut impl VarSender) -> CommandResult<()> {
+        fb_vars_get_all(self, var_sender).await
     }
 
     async fn get_download_buffer(&mut self) -> &mut [u8] {
@@ -195,7 +208,7 @@ impl<'b: 'd, 'c: 'd, 'd, T: TasksExecutor<'d>, G: GblOps<'b>> FastbootImplementa
         Ok(())
     }
 
-    async fn flash(&mut self, part: &str, utils: &mut impl FastbootUtils) -> CommandResult<()> {
+    async fn flash(&mut self, part: &str, mut info_sender: impl InfoSender) -> CommandResult<()> {
         let (part, blk_idx, start, sz) = self.parse_partition(part)?;
         let partitions = self.gbl_ops.partitions()?;
         let mut part_io = partitions[blk_idx].wait_partition_io(part).await?.sub(start, sz)?;
@@ -212,7 +225,7 @@ impl<'b: 'd, 'c: 'd, 'd, T: TasksExecutor<'d>, G: GblOps<'b>> FastbootImplementa
             true => {
                 self.blk_io_executor.spawn_task(write_task)?;
                 let info = "An IO task is launched. To sync manually, run \"oem gbl-sync-blocks\".";
-                utils.send_info(info).await?
+                info_sender.send_info(info).await?
             }
             _ => write_task.await,
         };
@@ -224,11 +237,7 @@ impl<'b: 'd, 'c: 'd, 'd, T: TasksExecutor<'d>, G: GblOps<'b>> FastbootImplementa
         }
     }
 
-    async fn upload(
-        &mut self,
-        _: impl UploadBuilder,
-        _: &mut impl FastbootUtils,
-    ) -> CommandResult<()> {
+    async fn upload(&mut self, _: impl UploadBuilder) -> CommandResult<()> {
         Err("Unimplemented".into())
     }
 
@@ -238,7 +247,6 @@ impl<'b: 'd, 'c: 'd, 'd, T: TasksExecutor<'d>, G: GblOps<'b>> FastbootImplementa
         offset: u64,
         size: u64,
         upload_builder: impl UploadBuilder,
-        utils: &mut impl FastbootUtils,
     ) -> CommandResult<()> {
         let (part, blk_idx, start, sz) = self.parse_partition(part)?;
         let partitions = self.gbl_ops.partitions()?;
@@ -257,14 +265,25 @@ impl<'b: 'd, 'c: 'd, 'd, T: TasksExecutor<'d>, G: GblOps<'b>> FastbootImplementa
         Ok(())
     }
 
+    async fn reboot(
+        &mut self,
+        mode: RebootMode,
+        info_okay_sender: impl InfoSender + OkaySender,
+    ) -> CommandError {
+        match self.sync_block_and_reboot(mode, info_okay_sender).await {
+            Err(e) => e,
+            _ => "Unkonwn".into(),
+        }
+    }
+
     async fn oem<'s>(
         &mut self,
         cmd: &str,
-        utils: &mut impl FastbootUtils,
+        info_sender: impl InfoSender,
         res: &'s mut [u8],
     ) -> CommandResult<&'s [u8]> {
         match cmd {
-            "gbl-sync-blocks" => self.oem_sync_blocks(utils, res).await,
+            "gbl-sync-blocks" => self.oem_sync_blocks(info_sender, res).await,
             "gbl-enable-async-block-io" => {
                 self.enable_async_block_io = true;
                 Ok(b"")
@@ -296,25 +315,30 @@ mod test {
         ops::test::{FakeGblOps, FakeGblOpsStorage},
         partition::PartitionBlockDevice,
     };
-    use core::{cmp::max, future::Future, pin::pin};
+    use core::{cmp::max, pin::pin};
     use fastboot::{test_utils::TestUploadBuilder, MAX_RESPONSE_SIZE};
     use gbl_async::{block_on, poll};
     use gbl_cyclic_executor::CyclicExecutor;
     use gbl_storage_testlib::{BackingStore, TestBlockDeviceBuilder, TestBlockIo};
-    use liberror::Error;
+    use spin::Mutex;
 
     /// A test implementation of FastbootUtils.
     #[derive(Default)]
-    struct TestFastbootUtils {}
+    struct TestFastbootUtils {
+        okay_sent: Mutex<bool>,
+    }
 
-    impl FastbootUtils for TestFastbootUtils {
+    impl InfoSender for &TestFastbootUtils {
         /// Sends a Fastboot "INFO<`msg`>" packet.
         async fn send_info(&mut self, _: &str) -> CommandResult<()> {
             Ok(())
         }
+    }
 
-        /// Returns transport errors if there are any.
-        fn transport_error(&self) -> Result<(), Error> {
+    impl OkaySender for &TestFastbootUtils {
+        /// Sends a Fastboot "INFO<`msg`>" packet.
+        async fn send_okay(self, _: &str) -> CommandResult<()> {
+            *self.okay_sent.try_lock().unwrap() = true;
             Ok(())
         }
     }
@@ -324,10 +348,10 @@ mod test {
 
     /// Helper to test fastboot variable value.
     fn check_var(gbl_fb: &mut TestGblFastboot<'_, '_>, var: &str, args: &str, expected: &str) {
-        let mut utils: TestFastbootUtils = Default::default();
+        let utils: TestFastbootUtils = Default::default();
         let mut out = vec![0u8; MAX_RESPONSE_SIZE];
-        let val = block_on(gbl_fb.get_var_as_str(var, args.split(':'), &mut out[..], &mut utils))
-            .unwrap();
+        let val =
+            block_on(gbl_fb.get_var_as_str(var, args.split(':'), &mut out[..], &utils)).unwrap();
         assert_eq!(val, expected, "var {}:{} = {} != {}", var, args, val, expected,);
     }
 
@@ -404,13 +428,13 @@ mod test {
         check_var(&mut gbl_fb, "partition-size", "raw_0", "0x1000");
         check_var(&mut gbl_fb, "partition-size", "raw_1", "0x2000");
 
-        let mut utils: TestFastbootUtils = Default::default();
+        let utils: TestFastbootUtils = Default::default();
         let mut out = vec![0u8; MAX_RESPONSE_SIZE];
         assert!(block_on(gbl_fb.get_var_as_str(
             "partition",
             "non-existent".split(':'),
             &mut out[..],
-            &mut utils
+            &utils
         ))
         .is_err());
     }
@@ -437,9 +461,8 @@ mod test {
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
 
-        let mut utils: TestFastbootUtils = Default::default();
         let mut logger = TestVarSender(vec![]);
-        block_on(gbl_fb.get_var_all(&mut logger, &mut utils)).unwrap();
+        block_on(gbl_fb.get_var_all(&mut logger)).unwrap();
         assert_eq!(
             logger.0,
             [
@@ -485,10 +508,9 @@ mod test {
         let size = size.try_into().unwrap();
         // Forces upload in two batches for testing.
         let download_buffer = vec![0u8; max(1, usize::try_from(size).unwrap() / 2usize)];
-        let mut utils: TestFastbootUtils = Default::default();
         let mut upload_out = vec![0u8; usize::try_from(size).unwrap()];
         let test_uploader = TestUploadBuilder(&mut upload_out[..]);
-        block_on(fb.fetch(part.as_str(), off, size, test_uploader, &mut utils))?;
+        block_on(fb.fetch(part.as_str(), off, size, test_uploader))?;
         Ok(upload_out)
     }
 
@@ -619,9 +641,9 @@ mod test {
         // Prepare a download buffer.
         let dl_size = data.len();
         let download = data.to_vec();
-        let mut utils: TestFastbootUtils = Default::default();
+        let utils: TestFastbootUtils = Default::default();
         set_download(fb, &download[..]);
-        block_on(fb.flash(part, &mut utils)).unwrap();
+        block_on(fb.flash(part, &utils)).unwrap();
         assert_eq!(fetch(fb, part.into(), 0, dl_size).unwrap(), download);
     }
 
@@ -676,9 +698,9 @@ mod test {
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
 
         let download = sparse.to_vec();
-        let mut utils: TestFastbootUtils = Default::default();
+        let utils: TestFastbootUtils = Default::default();
         set_download(&mut gbl_fb, &download[..]);
-        block_on(gbl_fb.flash("/0", &mut utils)).unwrap();
+        block_on(gbl_fb.flash("/0", &utils)).unwrap();
         assert_eq!(fetch(&mut gbl_fb, "/0".into(), 0, raw.len()).unwrap(), raw);
     }
 
@@ -688,10 +710,10 @@ mod test {
     async fn oem(
         fb: &mut TestGblFastboot<'_, '_>,
         oem_cmd: &str,
-        utils: &mut impl FastbootUtils,
+        info_sender: impl InfoSender,
     ) -> CommandResult<String> {
         let mut res = [0u8; MAX_RESPONSE_SIZE];
-        fb.oem(oem_cmd, utils, &mut res[..]).await?;
+        fb.oem(oem_cmd, info_sender, &mut res[..]).await?;
         Ok(from_utf8(&mut res[..]).unwrap().into())
     }
 
@@ -710,23 +732,23 @@ mod test {
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
-        let mut utils: TestFastbootUtils = Default::default();
+        let utils: TestFastbootUtils = Default::default();
 
         // "oem gbl-sync-blocks" should return immediately when there is no pending IOs.
-        assert!(poll(&mut pin!(oem(&mut gbl_fb, "gbl-sync-blocks", &mut utils))).unwrap().is_ok());
+        assert!(poll(&mut pin!(oem(&mut gbl_fb, "gbl-sync-blocks", &utils))).unwrap().is_ok());
         // Enable async IO.
-        assert!(poll(&mut pin!(oem(&mut gbl_fb, "gbl-enable-async-block-io", &mut utils)))
+        assert!(poll(&mut pin!(oem(&mut gbl_fb, "gbl-enable-async-block-io", &utils)))
             .unwrap()
             .is_ok());
 
         // Flashes "boot_a".
         let expect_boot_a = flipped_bits(include_bytes!("../../../libstorage/test/boot_a.bin"));
         set_download(&mut gbl_fb, expect_boot_a.as_slice());
-        block_on(gbl_fb.flash("boot_a", &mut utils)).unwrap();
+        block_on(gbl_fb.flash("boot_a", &utils)).unwrap();
 
         // Flashes the "sparse" partition on the different block device.
         set_download(&mut gbl_fb, sparse);
-        block_on(gbl_fb.flash("sparse", &mut utils)).unwrap();
+        block_on(gbl_fb.flash("sparse", &utils)).unwrap();
 
         // The two blocks should be in the pending state.
         check_var(&mut gbl_fb, "block-device", "0:status", "IO pending");
@@ -736,7 +758,7 @@ mod test {
         assert_eq!(blk_io_executor.0.try_lock().unwrap().num_tasks(), 2);
         {
             // "oem gbl-sync-blocks" should block.
-            let oem_sync_blk_fut = &mut pin!(oem(&mut gbl_fb, "gbl-sync-blocks", &mut utils));
+            let oem_sync_blk_fut = &mut pin!(oem(&mut gbl_fb, "gbl-sync-blocks", &utils));
             assert!(poll(oem_sync_blk_fut).is_none());
             // Schedules the disk IO tasks to completion.
             blk_io_executor.0.try_lock().unwrap().run();
@@ -765,23 +787,23 @@ mod test {
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
-        let mut utils: TestFastbootUtils = Default::default();
+        let utils: TestFastbootUtils = Default::default();
 
         // Enable async IO.
-        assert!(poll(&mut pin!(oem(&mut gbl_fb, "gbl-enable-async-block-io", &mut utils)))
+        assert!(poll(&mut pin!(oem(&mut gbl_fb, "gbl-enable-async-block-io", &utils)))
             .unwrap()
             .is_ok());
 
         // Flashes boot_a partition.
         let expect_boot_a = flipped_bits(include_bytes!("../../../libstorage/test/boot_a.bin"));
         set_download(&mut gbl_fb, expect_boot_a.as_slice());
-        block_on(gbl_fb.flash("boot_a", &mut utils)).unwrap();
+        block_on(gbl_fb.flash("boot_a", &utils)).unwrap();
 
         // Flashes boot_b partition.
         let expect_boot_b = flipped_bits(include_bytes!("../../../libstorage/test/boot_b.bin"));
         set_download(&mut gbl_fb, expect_boot_b.as_slice());
         {
-            let flash_boot_b_fut = &mut pin!(gbl_fb.flash("boot_b", &mut utils));
+            let flash_boot_b_fut = &mut pin!(gbl_fb.flash("boot_b", &utils));
             // Previous IO has not completed. Block is busy.
             assert!(poll(flash_boot_b_fut).is_none());
             // There should only be the previous disk IO task for "boot_a".
@@ -818,23 +840,23 @@ mod test {
             [liberror::Error::Other(None)].into();
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
-        let mut utils: TestFastbootUtils = Default::default();
+        let utils: TestFastbootUtils = Default::default();
 
         // Enable async IO.
-        assert!(poll(&mut pin!(oem(&mut gbl_fb, "gbl-enable-async-block-io", &mut utils)))
+        assert!(poll(&mut pin!(oem(&mut gbl_fb, "gbl-enable-async-block-io", &utils)))
             .unwrap()
             .is_ok());
         // Flashes boot_a partition.
         let expect_boot_a = flipped_bits(include_bytes!("../../../libstorage/test/boot_a.bin"));
         set_download(&mut gbl_fb, expect_boot_a.as_slice());
-        block_on(gbl_fb.flash("boot_a", &mut utils)).unwrap();
+        block_on(gbl_fb.flash("boot_a", &utils)).unwrap();
         // Schedules the disk IO tasks to completion.
         blk_io_executor.0.try_lock().unwrap().run();
         // New flash to "boot_a" should fail due to previous error
         set_download(&mut gbl_fb, expect_boot_a.as_slice());
-        assert!(block_on(gbl_fb.flash("boot_a", &mut utils)).is_err());
+        assert!(block_on(gbl_fb.flash("boot_a", &utils)).is_err());
         // "oem gbl-sync-blocks" should fail.
-        assert!(block_on(oem(&mut gbl_fb, "gbl-sync-blocks", &mut utils)).is_err());
+        assert!(block_on(oem(&mut gbl_fb, "gbl-sync-blocks", &utils)).is_err());
     }
 
     #[test]
@@ -852,7 +874,7 @@ mod test {
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
-        let mut utils: TestFastbootUtils = Default::default();
+        let utils: TestFastbootUtils = Default::default();
 
         let boot_a = include_bytes!("../../../libstorage/test/boot_a.bin");
         // Flips the bits on partition "vendor_boot_a" on block device #2 to make it different from
@@ -866,13 +888,13 @@ mod test {
 
         check_var(&mut gbl_fb, "gbl-default-block", "", "None");
         // Sets default block to #2
-        block_on(oem(&mut gbl_fb, "gbl-set-default-block 2", &mut utils)).unwrap();
+        block_on(oem(&mut gbl_fb, "gbl-set-default-block 2", &utils)).unwrap();
         check_var(&mut gbl_fb, "gbl-default-block", "", "0x2");
         // The following fetch should succeed and fetch from "vendor_boot_a" on block 2.
         check_part_upload(&mut gbl_fb, "vendor_boot_a", off, size, None, &vendor_boot_a);
 
         // Sets default block to #4 (raw_b)
-        block_on(oem(&mut gbl_fb, "gbl-set-default-block 4", &mut utils)).unwrap();
+        block_on(oem(&mut gbl_fb, "gbl-set-default-block 4", &utils)).unwrap();
         check_var(&mut gbl_fb, "gbl-default-block", "", "0x4");
         // The following fetch should succeed and fetch from "raw" on block 4.
         check_part_upload(&mut gbl_fb, "raw", off, size, None, &raw_b);
@@ -886,13 +908,13 @@ mod test {
         assert!(fetch(&mut gbl_fb, "boot_a".into(), 0, boot_a.len()).is_err());
 
         // Sets default block to #1 (unmodified `disk_dup`)
-        block_on(oem(&mut gbl_fb, "gbl-set-default-block 1", &mut utils)).unwrap();
+        block_on(oem(&mut gbl_fb, "gbl-set-default-block 1", &utils)).unwrap();
         check_var(&mut gbl_fb, "gbl-default-block", "", "0x1");
         // Fetches whole raw block but without block ID should use the default block.
         check_part_upload(&mut gbl_fb, "", off, size, None, disk_dup);
 
         // Unset default block
-        block_on(oem(&mut gbl_fb, "gbl-unset-default-block", &mut utils)).unwrap();
+        block_on(oem(&mut gbl_fb, "gbl-unset-default-block", &utils)).unwrap();
         check_var(&mut gbl_fb, "gbl-default-block", "", "None");
         // Fetching non-unique partitions should now fail.
         assert!(fetch(&mut gbl_fb, "raw".into(), 0, raw_a.len()).is_err());
@@ -907,10 +929,40 @@ mod test {
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let blk_io_executor: TestGblFbExecutor = Default::default();
         let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
-        let mut utils: TestFastbootUtils = Default::default();
+        let utils: TestFastbootUtils = Default::default();
         // Missing block device ID.
-        assert!(block_on(oem(&mut gbl_fb, "gbl-set-default-block ", &mut utils)).is_err());
+        assert!(block_on(oem(&mut gbl_fb, "gbl-set-default-block ", &utils)).is_err());
         // Invalid block device ID.
-        assert!(block_on(oem(&mut gbl_fb, "gbl-set-default-block zzz", &mut utils)).is_err());
+        assert!(block_on(oem(&mut gbl_fb, "gbl-set-default-block zzz", &utils)).is_err());
+    }
+
+    #[test]
+    fn test_reboot_sync_all_blocks() {
+        let mut test_data = TestData::new(128 * 1024, 2);
+        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        let (partitions, dl_buffers) = test_data.get();
+        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let blk_io_executor: TestGblFbExecutor = Default::default();
+        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let utils: TestFastbootUtils = Default::default();
+
+        block_on(oem(&mut gbl_fb, "gbl-enable-async-block-io", &utils)).unwrap();
+
+        // Flashes "boot_a".
+        let expect_boot_a = flipped_bits(include_bytes!("../../../libstorage/test/boot_a.bin"));
+        set_download(&mut gbl_fb, expect_boot_a.as_slice());
+        block_on(gbl_fb.flash("boot_a", &utils)).unwrap();
+
+        assert!(!(*utils.okay_sent.try_lock().unwrap()));
+        // Performs a reboot.
+        let mut reboot_fut = pin!(gbl_fb.reboot(RebootMode::Normal, &utils));
+        // There is a pending flash task. Reboot should wait.
+        assert!(poll(&mut reboot_fut).is_none());
+        assert!(!(*utils.okay_sent.try_lock().unwrap()));
+        // Schedules the disk IO tasks to completion.
+        blk_io_executor.0.try_lock().unwrap().run();
+        // The reboot can now complete.
+        assert!(poll(&mut reboot_fut).is_some());
+        assert!((*utils.okay_sent.try_lock().unwrap()));
     }
 }

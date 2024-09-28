@@ -94,6 +94,9 @@ where
     /// Platform specific processing of boot images before booting.
     fn preboot(&mut self, boot_images: BootImages) -> Result<(), Error>;
 
+    /// Reboots the system into the last set boot mode.
+    fn reboot(&mut self);
+
     /// Returns the list of partition block devices.
     ///
     /// Notes that the return slice doesn't capture the life time of `&self`, meaning that the slice
@@ -393,6 +396,8 @@ pub(crate) mod test {
         fn preboot(&mut self, boot_images: BootImages) -> Result<(), Error> {
             unimplemented!();
         }
+
+        fn reboot(&mut self) {}
 
         fn partitions(
             &self,
