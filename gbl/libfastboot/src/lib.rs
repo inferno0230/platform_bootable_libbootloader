@@ -201,6 +201,19 @@ impl<T: Display> From<T> for CommandError {
 /// Type alias for Result that wraps a CommandError
 pub type CommandResult<T> = core::result::Result<T, CommandError>;
 
+/// Fastboot reboot mode
+#[derive(Debug, Copy, Clone, PartialEq)]
+pub enum RebootMode {
+    /// "fastboot reboot". Normal reboot.
+    Normal,
+    /// "fastboot reboot-bootloader". Reboot to bootloader.
+    Bootloader,
+    /// "fastboot reboot-bootloader". Reboot to user space fastboot.
+    Fastboot,
+    /// "fastboot reboot-recovery". Reboot to recovery.
+    Recovery,
+}
+
 /// Implementation for Fastboot command backends.
 pub trait FastbootImplementation {
     /// Backend for `fastboot getvar ...`
@@ -341,6 +354,25 @@ pub trait FastbootImplementation {
         upload_builder: impl UploadBuilder,
         utils: &mut impl FastbootUtils,
     ) -> CommandResult<()>;
+
+    /// Backend for `fastboot reboot/reboot-bootloader/reboot-fastboot/reboot-recovery`
+    ///
+    /// # Args
+    ///
+    /// * `mode`: An instance of `RebootMode` specifying the reboot mode.
+    /// * `notify_reboot_success`: A closure for notifying the remote host that reboot is successful. It sends a OK message to the host. Implementation should call this right before rebooting the system.
+    /// * `utils`: An instance of `FastbootUtils`.
+    ///
+    /// # Returns
+    ///
+    /// * The method is not expected to return if reboot is successful.
+    /// * Returns `Err(e)` on error.
+    async fn reboot(
+        &mut self,
+        mode: RebootMode,
+        notify_reboot_success: impl FnOnce(),
+        utils: &mut impl FastbootUtils,
+    ) -> CommandError;
 
     /// Backend for `fastboot oem ...`.
     ///
@@ -741,6 +773,27 @@ async fn fetch(
     }
 }
 
+// Handles `fastboot reboot*`
+async fn reboot(
+    mode: RebootMode,
+    transport: &mut impl Transport,
+    fb_impl: &mut impl FastbootImplementation,
+) -> Result<()> {
+    let mut res = [0u8; MAX_RESPONSE_SIZE];
+    let noop_transport = &mut NoopTransport {};
+    let mut utils = FastbootUtilData::new(noop_transport);
+    let e = fb_impl
+        .reboot(
+            mode,
+            || {
+                let _ = block_on(transport.send_packet(fastboot_okay!(res, "")));
+            },
+            &mut utils,
+        )
+        .await;
+    transport.send_packet(fastboot_fail!(res, "{}", e.to_str())).await
+}
+
 /// Helper for handling "fastboot oem ...".
 async fn oem(
     cmd: &str,
@@ -787,6 +840,10 @@ pub async fn process_next_command(
         "flash" => flash(cmd_str, transport, fb_impl).await,
         "upload" => upload(transport, fb_impl).await,
         "fetch" => fetch(cmd_str, args, transport, fb_impl).await,
+        "reboot" => reboot(RebootMode::Normal, transport, fb_impl).await,
+        "reboot-bootloader" => reboot(RebootMode::Bootloader, transport, fb_impl).await,
+        "reboot-fastboot" => reboot(RebootMode::Fastboot, transport, fb_impl).await,
+        "reboot-recovery" => reboot(RebootMode::Recovery, transport, fb_impl).await,
         _ if cmd_str.starts_with("oem ") => oem(&cmd_str[4..], transport, fb_impl).await,
         _ => transport.send_packet(fastboot_fail!(res, "Command not found")).await,
     }
@@ -923,6 +980,7 @@ mod test {
         oem_command: String,
         download_buffer: Vec<u8>,
         downloaded_size: usize,
+        reboot_mode: Option<RebootMode>,
     }
 
     impl FastbootImplementation for FastbootTest {
@@ -992,6 +1050,17 @@ mod test {
             let (size_override, data) = self.fetch_data.get(part).ok_or("Not Found")?;
             let mut uploader = upload_builder.start(*size_override).await?;
             uploader.upload(&data[offset.try_into().unwrap()..][..size.try_into().unwrap()]).await
+        }
+
+        async fn reboot(
+            &mut self,
+            mode: RebootMode,
+            notify_reboot_success: impl FnOnce(),
+            _utils: &mut impl FastbootUtils,
+        ) -> CommandError {
+            notify_reboot_success();
+            self.reboot_mode = Some(mode);
+            "reboot-return".into()
         }
 
         async fn oem<'b>(
@@ -1346,7 +1415,7 @@ mod test {
         fastboot_impl
             .fetch_data
             .insert("boot_a:0::", (0x400, vec![vec![0u8; 0x200], vec![1u8; 0x400]].concat()));
-        let _ = block_on(run(&mut transport, &mut fastboot_impl));
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
         assert_eq!(
             transport.out_queue,
             VecDeque::<Vec<u8>>::from([
@@ -1366,8 +1435,7 @@ mod test {
         fastboot_impl
             .fetch_data
             .insert("boot_a:0::", (0x400 - 1, vec![vec![0u8; 0x200], vec![1u8; 0x400]].concat()));
-        let _ = block_on(run(&mut transport, &mut fastboot_impl));
-        assert!(block_on(run(&mut transport, &mut fastboot_impl)).is_err());
+        assert!(block_on(process_next_command(&mut transport, &mut fastboot_impl)).is_err());
     }
 
     #[test]
@@ -1379,8 +1447,7 @@ mod test {
         fastboot_impl
             .fetch_data
             .insert("boot_a:0::", (0x400 + 1, vec![vec![0u8; 0x200], vec![1u8; 0x400]].concat()));
-        let _ = block_on(run(&mut transport, &mut fastboot_impl));
-        assert!(block_on(run(&mut transport, &mut fastboot_impl)).is_err());
+        assert!(block_on(process_next_command(&mut transport, &mut fastboot_impl)).is_err());
     }
 
     #[test]
@@ -1448,5 +1515,53 @@ mod test {
             block_on(run_tcp_session(&mut tcp_stream, &mut fastboot_impl)).unwrap_err(),
             Error::InvalidInput
         );
+    }
+
+    #[test]
+    fn test_reboot() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        fastboot_impl.download_buffer = vec![0u8; 2048];
+        let mut transport = TestTransport::new();
+        transport.add_input(b"reboot");
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
+        assert_eq!(fastboot_impl.reboot_mode, Some(RebootMode::Normal));
+        assert_eq!(transport.out_queue[0], b"OKAY");
+        assert!(transport.out_queue[1].starts_with(b"FAIL"));
+    }
+
+    #[test]
+    fn test_reboot_bootloader() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        fastboot_impl.download_buffer = vec![0u8; 2048];
+        let mut transport = TestTransport::new();
+        transport.add_input(b"reboot-bootloader");
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
+        assert_eq!(fastboot_impl.reboot_mode, Some(RebootMode::Bootloader));
+        assert_eq!(transport.out_queue[0], b"OKAY");
+        assert!(transport.out_queue[1].starts_with(b"FAIL"));
+    }
+
+    #[test]
+    fn test_reboot_fastboot() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        fastboot_impl.download_buffer = vec![0u8; 2048];
+        let mut transport = TestTransport::new();
+        transport.add_input(b"reboot-fastboot");
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
+        assert_eq!(fastboot_impl.reboot_mode, Some(RebootMode::Fastboot));
+        assert_eq!(transport.out_queue[0], b"OKAY");
+        assert!(transport.out_queue[1].starts_with(b"FAIL"));
+    }
+
+    #[test]
+    fn test_reboot_recovery() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        fastboot_impl.download_buffer = vec![0u8; 2048];
+        let mut transport = TestTransport::new();
+        transport.add_input(b"reboot-recovery");
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
+        assert_eq!(fastboot_impl.reboot_mode, Some(RebootMode::Recovery));
+        assert_eq!(transport.out_queue[0], b"OKAY");
+        assert!(transport.out_queue[1].starts_with(b"FAIL"));
     }
 }

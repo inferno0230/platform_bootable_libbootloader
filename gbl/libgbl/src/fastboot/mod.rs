@@ -23,8 +23,8 @@ use core::{
     str::{from_utf8, Split},
 };
 use fastboot::{
-    next_arg, next_arg_u64, snprintf, CommandResult, FastbootImplementation, FastbootUtils,
-    FormattedBytes, UploadBuilder, Uploader, VarSender,
+    next_arg, next_arg_u64, snprintf, CommandError, CommandResult, FastbootImplementation,
+    FastbootUtils, FormattedBytes, RebootMode, UploadBuilder, Uploader, VarSender,
 };
 use gbl_async::yield_now;
 use safemath::SafeNum;
@@ -148,6 +148,24 @@ impl<'a, 'b, T: TasksExecutor<'b>, G: GblOps<'b>> GblFastboot<'a, 'b, T, G> {
             _ => Ok(b""),
         }
     }
+
+    /// Helper to sync all storage and reboot.
+    async fn sync_block_and_reboot(
+        &mut self,
+        mode: RebootMode,
+        notify_reboot_success: impl FnOnce(),
+        utils: &mut impl FastbootUtils,
+    ) -> CommandResult<()> {
+        self.sync_all_blocks().await?;
+        match mode {
+            RebootMode::Normal => {
+                notify_reboot_success();
+                self.gbl_ops.reboot();
+            }
+            _ => return Err("Unsupported".into()),
+        }
+        Ok(())
+    }
 }
 
 impl<'b, T: TasksExecutor<'b>, G: GblOps<'b>> FastbootImplementation for GblFastboot<'_, 'b, T, G> {
@@ -240,6 +258,18 @@ impl<'b, T: TasksExecutor<'b>, G: GblOps<'b>> FastbootImplementation for GblFast
         Ok(())
     }
 
+    async fn reboot(
+        &mut self,
+        mode: RebootMode,
+        notify_reboot_success: impl FnOnce(),
+        utils: &mut impl FastbootUtils,
+    ) -> CommandError {
+        match self.sync_block_and_reboot(mode, notify_reboot_success, utils).await {
+            Err(e) => e,
+            _ => "Unkonwn".into(),
+        }
+    }
+
     async fn oem<'a>(
         &mut self,
         cmd: &str,
@@ -279,7 +309,7 @@ mod test {
         ops::test::{FakeGblOps, FakeGblOpsStorage},
         partition::PartitionBlockDevice,
     };
-    use core::{cmp::max, future::Future, pin::pin};
+    use core::{cmp::max, pin::pin};
     use fastboot::{test_utils::TestUploadBuilder, MAX_RESPONSE_SIZE};
     use gbl_async::{block_on, poll};
     use gbl_cyclic_executor::CyclicExecutor;
@@ -894,5 +924,42 @@ mod test {
         assert!(block_on(oem(&mut gbl_fb, "gbl-set-default-block ", &mut utils)).is_err());
         // Invalid block device ID.
         assert!(block_on(oem(&mut gbl_fb, "gbl-set-default-block zzz", &mut utils)).is_err());
+    }
+
+    #[test]
+    fn test_reboot_sync_all_blocks() {
+        let mut test_data = TestData::new(128 * 1024, 2);
+        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        let (partitions, dl_buffers) = test_data.get();
+        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let blk_io_executor: TestGblFbExecutor = Default::default();
+        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let mut utils: TestFastbootUtils = Default::default();
+
+        block_on(oem(&mut gbl_fb, "gbl-enable-async-block-io", &mut utils)).unwrap();
+
+        // Flashes "boot_a".
+        let expect_boot_a = flipped_bits(include_bytes!("../../../libstorage/test/boot_a.bin"));
+        set_download(&mut gbl_fb, expect_boot_a.as_slice());
+        block_on(gbl_fb.flash("boot_a", &mut utils)).unwrap();
+
+        let mut notified = false;
+        {
+            // Performs a reboot.
+            let mut reboot_fut = pin!(gbl_fb.reboot(
+                RebootMode::Normal,
+                || {
+                    notified = true;
+                },
+                &mut utils
+            ));
+            // There is a pending flash task. Reboot should wait.
+            assert!(poll(&mut reboot_fut).is_none());
+            // Schedules the disk IO tasks to completion.
+            blk_io_executor.0.try_lock().unwrap().run();
+            // The reboot can now complete.
+            assert!(poll(&mut reboot_fut).is_some());
+        }
+        assert!(notified);
     }
 }
