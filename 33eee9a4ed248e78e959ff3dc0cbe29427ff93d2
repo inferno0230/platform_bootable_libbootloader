@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34bdcd40_24dabc7e",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-28T16:29:14Z",
+      "side": 1,
+      "message": "@dpursell@google.com\n\nI feel I got stuck here. Mockall has a limitation that it doesn\u0027t support non-static argument\u0027s lifetime. But using static lifetime isn\u0027t always suitable (please see the test compilation error in this CL).\n\nFor now I see 2 main options to move forward here:\n\n1. Return `String` instead of `\u0026str` in the gbl ops code, so we don\u0027t care about the lifetime (simple, but redundant allocation / ugly code and it doesn\u0027t address the fundamental problem).\n2. Invest into providing test `Protocol` (probably, without using `mockall`) so I could construct test implementation of `GblConfigurationProtocol` without `mockall` as well.\n\nDo you think I\u0027m missing something obvious?",
+      "revId": "33eee9a4ed248e78e959ff3dc0cbe29427ff93d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
