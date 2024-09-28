@@ -36,7 +36,7 @@ pub(crate) trait Variable {
     async fn get_all<'b, T>(
         &self,
         gbl_fb: &mut GblFastboot<'_, 'b, '_, '_, T, impl GblOps<'b>>,
-        sender: &mut impl VarSender,
+        response: &mut impl VarSender,
     ) -> Result<(), CommandError>;
 }
 
@@ -55,9 +55,9 @@ impl Variable for (&'static str, &'static str) {
     async fn get_all<'b, T>(
         &self,
         _: &mut GblFastboot<'_, 'b, '_, '_, T, impl GblOps<'b>>,
-        sender: &mut impl VarSender,
+        response: &mut impl VarSender,
     ) -> Result<(), CommandError> {
-        sender.send(self.0, &[], self.1).await
+        response.send(self.0, &[], self.1).await
     }
 }
 
@@ -88,7 +88,7 @@ impl Variable for Partition {
     async fn get_all<'b, T>(
         &self,
         gbl_fb: &mut GblFastboot<'_, 'b, '_, '_, T, impl GblOps<'b>>,
-        sender: &mut impl VarSender,
+        response: &mut impl VarSender,
     ) -> Result<(), CommandError> {
         // Though any sub range of a GPT partition or raw block counts as a partition in GBL
         // Fastboot, for "getvar all" we only enumerate whole range GPT partitions.
@@ -101,9 +101,9 @@ impl Variable for Partition {
                 // Assumes max partition name length of 72 plus max u64 hex string length 18.
                 let mut part_id_buf = [0u8; 128];
                 let part = snprintf!(part_id_buf, "{}/{:x}", part, idx);
-                sender.send(PARTITION_SIZE, &[part], snprintf!(size_str, "{:#x}", sz)).await?;
+                response.send(PARTITION_SIZE, &[part], snprintf!(size_str, "{:#x}", sz)).await?;
                 // Image type is not supported yet.
-                sender.send(PARTITION_TYPE, &[part], snprintf!(size_str, "raw")).await?;
+                response.send(PARTITION_TYPE, &[part], snprintf!(size_str, "raw")).await?;
             }
         }
         Ok(())
@@ -155,20 +155,20 @@ impl Variable for BlockDevice {
     async fn get_all<'b, T>(
         &self,
         gbl_fb: &mut GblFastboot<'_, 'b, '_, '_, T, impl GblOps<'b>>,
-        sender: &mut impl VarSender,
+        response: &mut impl VarSender,
     ) -> Result<(), CommandError> {
         let mut val = [0u8; 32];
         for (idx, blk) in gbl_fb.gbl_ops.partitions()?.iter().enumerate() {
             let mut id_str = [0u8; 32];
             let id = snprintf!(id_str, "{:x}", idx);
             let info = blk.block_info();
-            sender
+            response
                 .send(BLOCK_DEVICE, &[id, TOTAL_BLOCKS], snprintf!(val, "{:#x}", info.num_blocks))
                 .await?;
-            sender
+            response
                 .send(BLOCK_DEVICE, &[id, BLOCK_SIZE], snprintf!(val, "{:#x}", info.block_size))
                 .await?;
-            sender
+            response
                 .send(
                     BLOCK_DEVICE,
                     &[id, BLOCK_DEVICE_STATUS],
@@ -210,12 +210,12 @@ impl Variable for DefaultBlock {
     async fn get_all<'b, T>(
         &self,
         gbl_fb: &mut GblFastboot<'_, 'b, '_, '_, T, impl GblOps<'b>>,
-        sender: &mut impl VarSender,
+        response: &mut impl VarSender,
     ) -> Result<(), CommandError> {
         let mut val = [0u8; 32];
         match gbl_fb.default_block {
-            Some(v) => sender.send(DEFAULT_BLOCK, &[], snprintf!(val, "{:#x}", v)).await,
-            _ => sender.send(DEFAULT_BLOCK, &[], snprintf!(val, "None")).await,
+            Some(v) => response.send(DEFAULT_BLOCK, &[], snprintf!(val, "{:#x}", v)).await,
+            _ => response.send(DEFAULT_BLOCK, &[], snprintf!(val, "None")).await,
         }
     }
 }
@@ -262,19 +262,19 @@ macro_rules! fb_vars_api {
         ///
         ///   pub(crate) async fn fb_vars_get_all<'b, T>(
         ///       gbl_fb: &mut GblFastboot<...>,
-        ///       sender: &mut impl VarSender,
+        ///       response: &mut impl VarSender,
         ///   ) -> Result<(), CommandError> {
-        ///       ("version-bootloader", "1.0").get_all(gbl_fb, sender).await?;
-        ///       ("max-fetch-size", "0xffffffffffffffff").get_all(gbl_fb, sender).await?;
-        ///       BlockDevice {}.get_all(gbl_fb, sender).await?;
-        ///       Partition {}.get_all(gbl_fb, sender).await?;
+        ///       ("version-bootloader", "1.0").get_all(gbl_fb, response).await?;
+        ///       ("max-fetch-size", "0xffffffffffffffff").get_all(gbl_fb, response).await?;
+        ///       BlockDevice {}.get_all(gbl_fb, response).await?;
+        ///       Partition {}.get_all(gbl_fb, response).await?;
         ///       Ok(())
         ///   }
         pub(crate) async fn fb_vars_get_all<'b, T>(
             gbl_fb: &mut GblFastboot<'_, 'b, '_, '_, T, impl GblOps<'b>>,
-            sender: &mut impl VarSender,
+            response: &mut impl VarSender,
         ) -> Result<(), CommandError> {
-            fb_vars_get_all_body!(gbl_fb, sender, $($vars),*);
+            fb_vars_get_all_body!(gbl_fb, response, $($vars),*);
             Ok(())
         }
     }
@@ -296,12 +296,12 @@ macro_rules! fb_vars_get_body {
 
 // `fb_vars_get_all_body` generates the body for `fn fb_vars_get_all()`
 macro_rules! fb_vars_get_all_body {
-    ($gbl_fb:expr, $sender:expr, $var:expr) => {
-        $var.get_all($gbl_fb, $sender).await?
+    ($gbl_fb:expr, $response:expr, $var:expr) => {
+        $var.get_all($gbl_fb, $response).await?
     };
-    ($gbl_fb:expr, $sender:expr, $var:expr, $($remains:expr),+ $(,)?) => {
-        fb_vars_get_all_body!($gbl_fb, $sender, $var);
-        fb_vars_get_all_body!($gbl_fb, $sender, $($remains),*)
+    ($gbl_fb:expr, $response:expr, $var:expr, $($remains:expr),+ $(,)?) => {
+        fb_vars_get_all_body!($gbl_fb, $response, $var);
+        fb_vars_get_all_body!($gbl_fb, $response, $($remains),*)
     };
 }
 
