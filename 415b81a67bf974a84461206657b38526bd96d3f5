@@ -16,6 +16,24 @@
       "message": "Is the dynamic bindgen causing any problem? We did this on purpose in order to make bootimg/bootimg.h the only source of truth.",
       "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9032cff7_b532b90b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-29T23:13:28Z",
+      "side": 1,
+      "message": "\u003e Is the dynamic bindgen causing any problem?\n\nNot any particular one besides complexity and duplication in the BUILD file.\n\n\u003e We did this on purpose in order to make bootimg/bootimg.h the only source of truth.\n\nThe comments in the BUILD file mention existing approach as a workaround, which I was going to address (mainly for learning purpose). Also, I see the value on doing that (besides performance and getting rid of the complexity) to make sure AOSP `bootimg.rs \u003c- bootimg_priv.rs` dependency we have in the AOSP is used in the GBL for verification purpose.\n\nIf we really want to have `bootimg/bootimg.h` as a source of truth, we should probably avoid using rust wrappers from AOSP repo, and implement our implementation on top of C header in the GBL. Right now it\u0027s like 50/50 approach.\n\nI\u0027m not really strong about this change, so please let me know what do you think.",
+      "parentUuid": "78286be5_a52cd87b",
+      "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
