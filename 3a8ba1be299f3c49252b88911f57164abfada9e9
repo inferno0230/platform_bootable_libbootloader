@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b01a6e7_9a932771",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-30T18:56:51Z",
+      "side": 1,
+      "message": "@liupa@google.com FYI, my apologies on this, I had thought making the library ARM-only made sense at the time but it turns out we weren\u0027t running the unit tests since they weren\u0027t plumbed in and it can get a bit awkward running an ARM-only library on other arch hosts.\n\nIn this case since there isn\u0027t actually any ARM-specific code, I\u0027m moving it back to be arch-independent. Sorry for the runaround!",
+      "range": {
+        "startLine": 16,
+        "startChar": 31,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "3a8ba1be299f3c49252b88911f57164abfada9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
