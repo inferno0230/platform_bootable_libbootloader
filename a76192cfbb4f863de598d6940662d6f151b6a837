@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d72ad301_1aa3d482",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-30T22:05:05Z",
+      "side": 1,
+      "message": "I just realize that it can be changed into a hidden type `\u0026mut impl FastbootImplementation` if `blk_io_executor` is passed separately. This should make the signature simpler.\n\nFor the `\u0027a` issue, it\u0027s mainly because `impl FastbootImplementation for GblFastboot` doesn\u0027t have any logical constraint on `\u0027a` with other lifetimes. Thus it can be any and made anonymous.",
+      "parentUuid": "3877a648_21163b2a",
+      "range": {
+        "startLine": 257,
+        "startChar": 16,
+        "endLine": 257,
+        "endChar": 34
+      },
+      "revId": "a76192cfbb4f863de598d6940662d6f151b6a837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47d173e1_cc3ced1c",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-30T18:11:40Z",
       "side": 1,
       "message": "nit: it looks like this calls `load_metadata` again right away which I assume will cause an unnecessary second read from disk, WDYT about inlining this logic like `get_and_clear_one_shot_flag()` does? It\u0027s a bit of code duplication but seems worth it to avoid disk I/O.",
+      "range": {
+        "startLine": 657,
+        "startChar": 4,
+        "endLine": 657,
+        "endChar": 27
+      },
+      "revId": "a76192cfbb4f863de598d6940662d6f151b6a837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13569917_c26b700b",
+        "filename": "gbl/libabr/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-30T22:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47d173e1_cc3ced1c",
       "range": {
         "startLine": 657,
         "startChar": 4,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e55da0fa_4b229c73",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-30T22:05:05Z",
+      "side": 1,
+      "message": "I\u0027m trying to decouple the lifetime `\u0026\u0027a G` from what will appear in `GblOps\u003c\u0027b\u003e` in the implementation block. Simply writing `G: GblOps\u003c\u0027b\u003e` in the parameter list plus `gbl_ops: \u0026\u0027a mut G` doesn\u0027t work as compiler complains unused lifetime \u0027b.\n\nRegarding the reason of doing this, it\u0027s mainly for being future-proof and more flexible. The concern is that `\u0026\u0027b mut GblOps\u003c\u0027b\u003e`, or any definition of form `\u0026\u0027a mut T\u003c\u0027a\u003e` where `T` is invariant over `\u0027a`,  basically enforces that the instance have the same lifetime as any internal data it borrows . It can be too strict and prevent valid uses. I crafted a minimal [example](https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2021\u0026gist\u003d17ea635ca9fb340f4f5688073cc836a3) while studying this. In our case I think we only want `\u0026\u0027a GblOps\u003c\u0027b\u003e` where `\u0027b: \u0027a` which would give maximum flexibility.",
+      "parentUuid": "de7a90b4_7b1454a9",
+      "range": {
+        "startLine": 65,
+        "startChar": 41,
+        "endLine": 65,
+        "endChar": 46
+      },
+      "revId": "a76192cfbb4f863de598d6940662d6f151b6a837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cceb4077_0adbaabb",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 3
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4a6968e_d97099cd",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-30T22:05:05Z",
+      "side": 1,
+      "message": "Yes this is intended in a certain sense. Because methods in this implementation block don\u0027t rely on `\u0027b: \u0027d, \u0027c: \u0027d` for being safe. It\u0027s technically safe to construct an `GblFastboot` for inputs that do not meet the condition as long as it only calls methods from this implementation block.\n\nHowever for code that attempts to call methods from the `impl FastbootImplementation for GblFastboot` block, the instance must additionally satisfies ``\u0027b: \u0027d, \u0027c: \u0027d`` as expressed in that block. If not, compiler will give errors.\n\nSo essentially, rust compiler allows a type to have different implementations blocks with different prerequisites. Sometimes this is necessary as compiler can give `unbounded liftime` error if the implementation block doesn\u0027t really have any logic that constrains it.",
+      "parentUuid": "cceb4077_0adbaabb",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 45
+      },
+      "revId": "a76192cfbb4f863de598d6940662d6f151b6a837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61ffdfd1_0214f821",
         "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
         "patchSetId": 3
@@ -106,6 +202,30 @@
       "writtenOn": "2024-09-30T18:11:40Z",
       "side": 1,
       "message": "I wonder if we should check this first - if a user issues `reboot bootloader` but then also e.g. sends `f` over serial, I think the natural expectation would be that entering fastboot satisfies the oneshot condition and should clear the flag. WDYT?",
+      "range": {
+        "startLine": 230,
+        "startChar": 10,
+        "endLine": 230,
+        "endChar": 43
+      },
+      "revId": "a76192cfbb4f863de598d6940662d6f151b6a837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4b7d4d_bdcc2a40",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-30T22:05:05Z",
+      "side": 1,
+      "message": "Make sense. Swapped order and added test.",
+      "parentUuid": "61ffdfd1_0214f821",
       "range": {
         "startLine": 230,
         "startChar": 10,
