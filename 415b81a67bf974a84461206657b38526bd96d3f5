@@ -34,6 +34,24 @@
       "parentUuid": "78286be5_a52cd87b",
       "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1776b37_1ad090e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-09-30T09:56:57Z",
+      "side": 1,
+      "message": "A little bit more context.\n\nI\u0027m planning to add API to represent a full boot/vendor_boot image (not only header) to avoid offset calculations logic on the caller\u0027 side. I\u0027m assuming something like this may work:\n\n```\nimpl\u003cB: ByteSlice + PartialEq\u003e BootImage\u003cB\u003e {\n    pub fn parse(buffer: B) -\u003e BootResult\u003cSelf\u003e {...}\n    pub fn header(\u0026self) -\u003e BootResult\u003cBootImageHeader\u003cB\u003e\u003e {...}\n    pub fn kernel(\u0026self) -\u003e BootResult\u003cB\u003e {...}\n    pub fn ramdisk(\u0026self) -\u003e BootResult\u003cB\u003e {...}\n    pub fn second_stage(\u0026self) -\u003e BootResult\u003cOption\u003cB\u003e\u003e {...}\n    pub fn recovery_dtbo(\u0026self) -\u003e BootResult\u003cOption\u003cB\u003e\u003e {...}\n    pub fn signature(\u0026self) -\u003e BootResult\u003cOption\u003cB\u003e\u003e {...}\n}\n```\n\nI see the value on adding this to the `mkbootimg` bindings (not GBL only) which will make `bootimg.rs \u003c- bootimg_priv.rs` dependency I mentioned before even stronger. So I see more value on making sure the same bindings are used across both main AOSP tree and GBL tree.",
+      "parentUuid": "9032cff7_b532b90b",
+      "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
