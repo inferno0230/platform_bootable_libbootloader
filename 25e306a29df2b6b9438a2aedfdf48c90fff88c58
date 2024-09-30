@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e2cce1_7479be02",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-30T21:40:34Z",
+      "side": 1,
+      "message": "I have a complicated feeling about this. We\u0027ve been trying very hard to make `libgbl` as a library allocless. Though libavb requires allocation, it doesn\u0027t really depend on the `alloc` crate but rather the extern C function `avb_malloc/free`. We provide a backend `avb_sysdeps` based on `alloc` but libgbl itself is not tied to it. I\u0027m not sure if this is necessarily bad. But I find it a little discouraging when thinking that this might start making the library end up crawling with causal uses of `vec![..]` everywhere. But perhaps this is just inevitable as complexity goes. Let\u0027s see what this will lead us to.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "25e306a29df2b6b9438a2aedfdf48c90fff88c58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
