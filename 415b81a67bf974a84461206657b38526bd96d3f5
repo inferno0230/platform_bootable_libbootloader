@@ -52,6 +52,24 @@
       "parentUuid": "9032cff7_b532b90b",
       "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e4b9cf_d5af86b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-09-30T17:26:24Z",
+      "side": 1,
+      "message": "I see. Thanks for the context. Actually I think `bootimg_priv.rs` was the workaround IIRC the context(https://r.android.com/c/platform/system/tools/mkbootimg/+/2721974/comment/3b9c0848_10e1b5b1/)).  GBL bazel was not fully set up that time and we ran into some limitation on AOSP bindgen rule. But we have ever since migrated to use bazel bindgen instead.\n\nIMO if we want to keep the AOSP target, we should start addressing the AOSP bindgen issue to avoid the temporary copy, otherwise I probably lean toward taking the target off AOSP build for now until we figured out. I don\u0027t think the AOSP target is being used anywhere or in CI/CQ test. But on the other hand, the unittest is already being run as part of GBL tests and covered in CI/CQ, so we don\u0027t need to worry about regression.\n\nLonger term, we can also consider moving the `gbl/libbootimg/BUILD` to upstream which might make changes easier.\n\n@dpursell@google.com for more input.",
+      "parentUuid": "a1776b37_1ad090e0",
+      "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
