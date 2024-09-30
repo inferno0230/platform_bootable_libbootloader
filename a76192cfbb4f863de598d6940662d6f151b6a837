@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc79cfb_05dec3c8",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-30T22:12:11Z",
+      "side": 1,
+      "message": "Interesting, thanks for the example and breaking it down, very helpful.",
+      "parentUuid": "e55da0fa_4b229c73",
+      "range": {
+        "startLine": 65,
+        "startChar": 41,
+        "endLine": 65,
+        "endChar": 46
+      },
+      "revId": "a76192cfbb4f863de598d6940662d6f151b6a837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cceb4077_0adbaabb",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Yes this is intended in a certain sense. Because methods in this implementation block don\u0027t rely on `\u0027b: \u0027d, \u0027c: \u0027d` for being safe. It\u0027s technically safe to construct an `GblFastboot` for inputs that do not meet the condition as long as it only calls methods from this implementation block.\n\nHowever for code that attempts to call methods from the `impl FastbootImplementation for GblFastboot` block, the instance must additionally satisfies ``\u0027b: \u0027d, \u0027c: \u0027d`` as expressed in that block. If not, compiler will give errors.\n\nSo essentially, rust compiler allows a type to have different implementations blocks with different prerequisites. Sometimes this is necessary as compiler can give `unbounded liftime` error if the implementation block doesn\u0027t really have any logic that constrains it.",
       "parentUuid": "cceb4077_0adbaabb",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 45
+      },
+      "revId": "a76192cfbb4f863de598d6940662d6f151b6a837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f3e35f_e6d58488",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-30T22:12:11Z",
+      "side": 1,
+      "message": "Ah got it, thank you",
+      "parentUuid": "a4a6968e_d97099cd",
       "range": {
         "startLine": 85,
         "startChar": 12,
