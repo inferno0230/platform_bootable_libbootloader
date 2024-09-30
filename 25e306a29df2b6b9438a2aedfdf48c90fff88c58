@@ -22,6 +22,30 @@
       },
       "revId": "25e306a29df2b6b9438a2aedfdf48c90fff88c58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3511b941_b00e4508",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-30T21:46:51Z",
+      "side": 1,
+      "message": "I totally agree, but it doesn\u0027t look like gzip compression has any non-alloc options in the library we use so this seemed like the best approach short-term.\n\nAnd unfortunately libavb Rust does have some small uses of alloc, e.g. https://cs.android.com/android/platform/superproject/main/+/main:external/avb/rust/src/descriptor/mod.rs;l\u003d162. I was trying to avoid it, but in some reviews the feedback was to use vectors so there are 2-3 instances.\n\nI\u0027ll file a bug to track this though, I do think that ideally the core libgbl would be no-alloc and it\u0027s up to the `GblOps` implementation whether to bring it in or not.",
+      "parentUuid": "d8e2cce1_7479be02",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "25e306a29df2b6b9438a2aedfdf48c90fff88c58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
