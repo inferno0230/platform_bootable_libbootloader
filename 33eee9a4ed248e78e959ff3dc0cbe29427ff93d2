@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cd8158a_7166dba6",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-30T17:22:26Z",
+      "side": 1,
+      "message": "Would it be possible to stick with the stack-allocated list-of-slices approach? Seems like this incurs an extra copy of the data that we don\u0027t really need, and I\u0027m just recently discovering that things might work better if we don\u0027t require heap allocation in the main boot logic.\n\nFor context, this code will move into libgbl before too long so that the `efi/` code is just a thin wrapper creating the `GblOps` with an EFI backend. The advantage here is that all the logic remains platform agnostic, which might be useful for a few cases such as the potential multi-stage boot flow we\u0027ve been thinking about.",
+      "range": {
+        "startLine": 477,
+        "startChar": 32,
+        "endLine": 477,
+        "endChar": 39
+      },
+      "revId": "33eee9a4ed248e78e959ff3dc0cbe29427ff93d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34bdcd40_24dabc7e",
         "filename": "gbl/libefi/mocks/protocol.rs",
         "patchSetId": 3
@@ -14,6 +37,24 @@
       "writtenOn": "2024-09-28T16:29:14Z",
       "side": 1,
       "message": "@dpursell@google.com\n\nI feel I got stuck here. Mockall has a limitation that it doesn\u0027t support non-static argument\u0027s lifetime. But using static lifetime isn\u0027t always suitable (please see the test compilation error in this CL).\n\nFor now I see 2 main options to move forward here:\n\n1. Return `String` instead of `\u0026str` in the gbl ops code, so we don\u0027t care about the lifetime (simple, but redundant allocation / ugly code and it doesn\u0027t address the fundamental problem).\n2. Invest into providing test `Protocol` (probably, without using `mockall`) so I could construct test implementation of `GblConfigurationProtocol` without `mockall` as well.\n\nDo you think I\u0027m missing something obvious?",
+      "revId": "33eee9a4ed248e78e959ff3dc0cbe29427ff93d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44df1a83_b44f3573",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-30T17:22:26Z",
+      "side": 1,
+      "message": "Yeah `mockall` has unfortunately proven to be not quite as flexible as I\u0027d like, so it\u0027s possible at some point we\u0027ll need to switch over to using custom fakes rather than mocks :( But I was hoping to avoid the extra work that would require if we can manage.\n\nIn this case, I think maybe we could re-structure the `GblOps` API to be a little less tightly mirrored to the EFI APIs. This will also hopefully make it easier to evolve the EFI APIs if needed without having to modify the `GblOps` interface.\n\nWould something like this work better for mocking?\n\n```\n/// On input, buffer is the base nul-terminated commandline.\n/// Out output, buffer is the fixed up nul-terminated commandline.\nfn fixup_kernel_commandline(\u0026mut self, buffer: \u0026mut [u8]) -\u003e Result\u003c()\u003e;\n```\n\nInternally, the EFI backend might still split `buffer` into the base and fixup sections, or do whatever it needs to, but all the `GblOps` API really cares about is getting the needed modifications right?\n\nAlternatively, we might be able to still specify separate buffers if you think it\u0027s important, but just require nul-termination rather than returning a `\u0026str`? That way there\u0027s no output lifetime we have to mock which is usually the hard part:\n\n```\nfn fixup_kernel_commandline(\u0026mut self, commandline: \u0026[u8], fixup: \u0026mut [u8]) -\u003e Result\u003c()\u003e;\n```",
+      "parentUuid": "34bdcd40_24dabc7e",
       "revId": "33eee9a4ed248e78e959ff3dc0cbe29427ff93d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
