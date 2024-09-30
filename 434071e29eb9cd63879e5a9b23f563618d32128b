@@ -16,6 +16,24 @@
       "message": "If you need per-target bindgen, is there a reason you don\u0027t use our builtin `rust_bindgen` module on the headers instead?\n\nThis also appears to delete your Soong support entirely, was this intentional?",
       "revId": "434071e29eb9cd63879e5a9b23f563618d32128b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf78f348_ffc74883",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-09-30T23:54:38Z",
+      "side": 1,
+      "message": "\u003e\u003e If you need per-target bindgen, is there a reason you don\u0027t use our builtin rust_bindgen module on the headers instead?\nI\u0027ve reverted hardcoded bindgen. And rolled back to using `rust_bindgen` target. It still required some header editing to generate correct code.\n\n\u003e\u003e This also appears to delete your Soong support entirely, was this intentional?\nIt was initially, but I\u0027ve reverted it after we brought fuchsia_sdk, and generate \nrust bindings from headers now.",
+      "parentUuid": "66cb1f6c_4ae90f62",
+      "revId": "434071e29eb9cd63879e5a9b23f563618d32128b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
