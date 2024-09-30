@@ -70,6 +70,24 @@
       "parentUuid": "a1776b37_1ad090e0",
       "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d98df06_806ab6d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-09-30T17:46:45Z",
+      "side": 1,
+      "message": "My ideal setup would be to do all bootimg work in main and just import it into GBL:\n\n* C files in main are the source-of-truth\n* main has both .bp and BUILD files to auto-run Bindgen to create the raw internal lib (BUILD file unused on main, but used for gbl)\n* main has a public Rust lib that wraps the internals to expose a safe \u0026 idiomatic Rust API\n\nHowever, Dov wasn\u0027t able to find a good way to run bindgen on main with Soong, so that ideal might be out of scope for us. I think if that\u0027s the case, then I agree we should probably just do our own Bindgen from the C source-of-truth in the gbl Bazel build and write all the Rust library code in gbl, rather than trying to manually keep AOSP main up-to-date with a Bindgen shell script.",
+      "parentUuid": "b2e4b9cf_d5af86b4",
+      "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
