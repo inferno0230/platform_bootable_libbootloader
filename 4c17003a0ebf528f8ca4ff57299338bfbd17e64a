@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d18dc25_8b42ae5a",
+        "filename": "gbl/third_party/libzbi/README.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-01T21:16:58Z",
+      "side": 1,
+      "message": "nit: it doesn\u0027t matter that much, but I try to keep markdown files to 80-column max to make it easier to edit and read in code reviews.",
+      "range": {
+        "startLine": 10,
+        "startChar": 149,
+        "endLine": 10,
+        "endChar": 248
+      },
+      "revId": "4c17003a0ebf528f8ca4ff57299338bfbd17e64a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058bb342_301f993a",
+        "filename": "gbl/third_party/libzbi/README.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-01T21:16:58Z",
+      "side": 1,
+      "message": "Ah shoot I forgot we still had to do this for the Rust code.\n\nWe should probably copy this code into `platform/prebuilts/fuchsia_sdk` instead, so that all code coming from fuchsia.git can be pulled in from the same place and we don\u0027t have to do any re-licensing. If you want to give it a shot feel free, or LMK if you would rather I do it.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 3
+      },
+      "revId": "4c17003a0ebf528f8ca4ff57299338bfbd17e64a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
