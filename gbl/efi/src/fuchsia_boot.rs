@@ -29,7 +29,7 @@ use libgbl::{
     Result,
 };
 use safemath::SafeNum;
-use zbi::{defs::zbi_mem_range_t, ZbiContainer, ZbiFlags, ZbiType};
+use zbi::{zbi_format::zbi_mem_range_t, ZbiContainer, ZbiFlags, ZbiType};
 use zerocopy::{ByteSliceMut, Ref};
 
 const PAGE_SIZE: u64 = 4096;

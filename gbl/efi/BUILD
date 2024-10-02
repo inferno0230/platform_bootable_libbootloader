@@ -44,10 +44,10 @@ rust_library(
         "@gbl//libsafemath",
         "@gbl//libstorage",
         "@gbl//libutils",
-        "@gbl//third_party/libzbi",
         "@smoltcp",
         "@spin",
         "@uuid",
+        "@zbi",
         "@zerocopy",
     ],
 )
