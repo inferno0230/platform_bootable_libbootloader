@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6697d30_66fab3d3",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-02T18:20:39Z",
+      "side": 1,
+      "message": "According to the comments in the headers (i.e [this one](https://cs.android.com/android/platform/superproject/main/+/main:system/tools/mkbootimg/include/bootimg/bootimg.h;l\u003d234)) it shouldn\u0027t be the case. Therefore, I don’t think we need to worry about it.\n\nHowever, I wouldn’t be surprised if we encounter this with some device one day.",
+      "parentUuid": "c88d943f_49a862da",
+      "range": {
+        "startLine": 430,
+        "startChar": 38,
+        "endLine": 430,
+        "endChar": 63
+      },
+      "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0a26eb39_b77463b6",
