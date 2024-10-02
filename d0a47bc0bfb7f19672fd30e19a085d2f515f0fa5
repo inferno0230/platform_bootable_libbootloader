@@ -57,6 +57,23 @@
       },
       "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a26eb39_b77463b6",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-02T18:04:45Z",
+      "side": 1,
+      "message": "nit: \"choosen\" potentially may not be fully used (so have 0 bytes or some not-related data). Converting to the string in the previous approach handled this problem. I\u0027m revisiting it here: aosp/3285717 so may leave it as is for now in case it works well for CF.",
+      "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
