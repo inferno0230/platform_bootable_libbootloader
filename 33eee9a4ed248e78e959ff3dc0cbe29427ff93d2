@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88915040_d8b83e5b",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-02T22:32:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "176d3c7e_5fb97142",
+      "range": {
+        "startLine": 477,
+        "startChar": 32,
+        "endLine": 477,
+        "endChar": 39
+      },
+      "revId": "33eee9a4ed248e78e959ff3dc0cbe29427ff93d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34bdcd40_24dabc7e",
