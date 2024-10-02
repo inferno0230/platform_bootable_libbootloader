@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "176d3c7e_5fb97142",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-02T17:45:23Z",
+      "side": 1,
+      "message": "Yes, I was developing `libcommandline`, which turned out to be slightly more complicated than I expected due to the requirement to provide null-terminated data along with a writable buffer (the separator logic is particularly annoying in this case). So, I added it as a TODO above. Now that I\u0027m mostly done with that, please take a look.\n\nI expand the FDT property buffer to build the final command line there without any allocation or copying. Using a stack-allocated list of slices (similar to bootconfig) isn\u0027t convenient because it\u0027s already borrowed to modify the FDT (we need to apply overlays before determining the final command line).",
+      "parentUuid": "6cd8158a_7166dba6",
+      "range": {
+        "startLine": 477,
+        "startChar": 32,
+        "endLine": 477,
+        "endChar": 39
+      },
+      "revId": "33eee9a4ed248e78e959ff3dc0cbe29427ff93d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34bdcd40_24dabc7e",
         "filename": "gbl/libefi/mocks/protocol.rs",
         "patchSetId": 3
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "Yeah `mockall` has unfortunately proven to be not quite as flexible as I\u0027d like, so it\u0027s possible at some point we\u0027ll need to switch over to using custom fakes rather than mocks :( But I was hoping to avoid the extra work that would require if we can manage.\n\nIn this case, I think maybe we could re-structure the `GblOps` API to be a little less tightly mirrored to the EFI APIs. This will also hopefully make it easier to evolve the EFI APIs if needed without having to modify the `GblOps` interface.\n\nWould something like this work better for mocking?\n\n```\n/// On input, buffer is the base nul-terminated commandline.\n/// Out output, buffer is the fixed up nul-terminated commandline.\nfn fixup_kernel_commandline(\u0026mut self, buffer: \u0026mut [u8]) -\u003e Result\u003c()\u003e;\n```\n\nInternally, the EFI backend might still split `buffer` into the base and fixup sections, or do whatever it needs to, but all the `GblOps` API really cares about is getting the needed modifications right?\n\nAlternatively, we might be able to still specify separate buffers if you think it\u0027s important, but just require nul-termination rather than returning a `\u0026str`? That way there\u0027s no output lifetime we have to mock which is usually the hard part:\n\n```\nfn fixup_kernel_commandline(\u0026mut self, commandline: \u0026[u8], fixup: \u0026mut [u8]) -\u003e Result\u003c()\u003e;\n```",
       "parentUuid": "34bdcd40_24dabc7e",
+      "revId": "33eee9a4ed248e78e959ff3dc0cbe29427ff93d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b98ee61_578af7ba",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-02T17:45:23Z",
+      "side": 1,
+      "message": "Thank you it works! Fortunately the mocking problem is related to the protocol wrapper (not `GblOps`), so we can keep comprehensive and strict API for the `GblOps` clients.\n\nI think having 1 buffer may be not convenient for the client to understand which particular part of the command line is built by GBL and which one is appended as a fixup, so it will make verification more complicated.",
+      "parentUuid": "44df1a83_b44f3573",
       "revId": "33eee9a4ed248e78e959ff3dc0cbe29427ff93d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
