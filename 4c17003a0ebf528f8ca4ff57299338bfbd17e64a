@@ -93,6 +93,30 @@
       },
       "revId": "4c17003a0ebf528f8ca4ff57299338bfbd17e64a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b1b4c9e_d0ceb463",
+        "filename": "gbl/third_party/libzbi/README.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-02T03:20:07Z",
+      "side": 1,
+      "message": "Yeah we won\u0027t be able to add it to the published SDK artifacts I don\u0027t think because we don\u0027t want to make it part of the stable API or anything like that, but we can manually copy it and add some notes about the process to the README there. It\u0027ll be a little ugly, but at least that way we can ensure that the Rust files come from the exact same git revision as the SDK artifacts so we know they will agree and can be updated at the same time.",
+      "parentUuid": "fae61936_cb25fc4f",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 3
+      },
+      "revId": "4c17003a0ebf528f8ca4ff57299338bfbd17e64a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
