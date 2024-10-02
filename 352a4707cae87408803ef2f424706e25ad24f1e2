@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce6e9f9_2fef72d6",
+        "filename": "gbl/libcommandline/src/lib.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-02T17:51:40Z",
+      "side": 1,
+      "message": "TODO(dimorinny): more tests after hearing feedback on the proposed implementation.",
+      "revId": "352a4707cae87408803ef2f424706e25ad24f1e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
