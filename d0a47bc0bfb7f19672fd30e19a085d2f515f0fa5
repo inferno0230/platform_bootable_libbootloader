@@ -16,6 +16,24 @@
       "message": "+liupa and +dimorinny FYI - I\u0027m hoping this will be a no-op for your setups and things will continue to function as-is but LMK if this seems like it will break something",
       "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436ce5a1_3e8b1ad1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-02T17:45:00Z",
+      "side": 1,
+      "message": "(dimorinny this will also conflict with https://r.android.com/3285717, I can wait until you land that and rebase mine if that\u0027s easier)",
+      "parentUuid": "6e241838_53d3ff12",
+      "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
