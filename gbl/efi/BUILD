@@ -32,6 +32,7 @@ rust_library(
         "@gbl//libasync:cyclic_executor",
         "@gbl//libboot",
         "@gbl//libbootconfig",
+        "@gbl//libcommandline",
         "@gbl//libbootimg",
         "@gbl//libdttable",
         "@gbl//libefi",
