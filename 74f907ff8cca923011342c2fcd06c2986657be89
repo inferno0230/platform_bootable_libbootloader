@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7ff6aa_a645704a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-02T03:41:17Z",
+      "side": 1,
+      "message": "Done. Moved to `get_var_all`",
+      "parentUuid": "ddaf9978_fee263fb",
+      "range": {
+        "startLine": 664,
+        "startChar": 4,
+        "endLine": 664,
+        "endChar": 96
+      },
+      "revId": "74f907ff8cca923011342c2fcd06c2986657be89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a690ed39_28a7e6eb",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-02T00:14:49Z",
       "side": 1,
       "message": "optional: it may be worth commenting here that we expect failure because returning from the reboot commands automatically generates a fastboot failure packet, just because otherwise on initial reading it seems like we\u0027re testing a failure case.",
+      "range": {
+        "startLine": 1523,
+        "startChar": 8,
+        "endLine": 1523,
+        "endChar": 61
+      },
+      "revId": "74f907ff8cca923011342c2fcd06c2986657be89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a922381a_174f914e",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-02T03:41:17Z",
+      "side": 1,
+      "message": "Done. Added explanation.",
+      "parentUuid": "a690ed39_28a7e6eb",
       "range": {
         "startLine": 1523,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1eabc7_df2675c3",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-02T03:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cadd2fa_8ce724e5",
+      "range": {
+        "startLine": 284,
+        "startChar": 18,
+        "endLine": 284,
+        "endChar": 25
+      },
+      "revId": "74f907ff8cca923011342c2fcd06c2986657be89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecf88e19_6d474b69",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6bb096_74c17760",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-02T03:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecf88e19_6d474b69",
+      "range": {
+        "startLine": 334,
+        "startChar": 33,
+        "endLine": 334,
+        "endChar": 46
+      },
+      "revId": "74f907ff8cca923011342c2fcd06c2986657be89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15f375cf_f4aecd5e",
@@ -123,6 +219,24 @@
       "writtenOn": "2024-10-02T00:14:49Z",
       "side": 1,
       "message": "We should document the expected return behavior, e.g. this function should not return on success. Also on failure should the implementation panic or is it up to the caller to handle this case?",
+      "revId": "74f907ff8cca923011342c2fcd06c2986657be89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5da6c50_3614fa1f",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-02T03:41:17Z",
+      "side": 1,
+      "message": "Done. Added additional explanation. GBL will not expect it to return. In most cases reboot should be unconditional, as user can always power cycle anyway. But implementation may choose to hang and verbosely log internal error for user to notice.",
+      "parentUuid": "15f375cf_f4aecd5e",
       "revId": "74f907ff8cca923011342c2fcd06c2986657be89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
