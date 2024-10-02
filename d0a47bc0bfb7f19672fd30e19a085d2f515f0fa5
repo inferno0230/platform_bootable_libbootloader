@@ -34,6 +34,29 @@
       "parentUuid": "6e241838_53d3ff12",
       "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88d943f_49a862da",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-02T17:58:41Z",
+      "side": 1,
+      "message": "Does android allow pairing different versions of boot/vendor_boot image? boot image FDT is V2 only. vendor_boot image starts from V3. Should we concern about the scenario where there is a boot V2 image but a vendor_boot v3/v4 image where both containing a DTB?",
+      "range": {
+        "startLine": 430,
+        "startChar": 38,
+        "endLine": 430,
+        "endChar": 63
+      },
+      "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
