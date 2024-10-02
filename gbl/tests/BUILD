@@ -23,6 +23,7 @@ test_suite(
         "@gbl//libbootconfig:libbootconfig_test",
         "@gbl//libbootimg:libbootimg_test",
         "@gbl//libc:libc_test",
+        "@gbl//libcommandline:test",
         "@gbl//libdttable:libdttable_test",
         "@gbl//libefi:libefi_test",
         "@gbl//libefi:mocks_test",
