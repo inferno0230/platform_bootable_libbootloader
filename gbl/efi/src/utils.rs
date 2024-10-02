@@ -145,8 +145,8 @@ pub fn efi_to_zbi_mem_range_type(efi_mem_type: u32) -> u32 {
         | efi_types::EFI_MEMORY_TYPE_LOADER_DATA
         | efi_types::EFI_MEMORY_TYPE_BOOT_SERVICES_CODE
         | efi_types::EFI_MEMORY_TYPE_BOOT_SERVICES_DATA
-        | efi_types::EFI_MEMORY_TYPE_CONVENTIONAL_MEMORY => zbi::defs::ZBI_MEM_TYPE_RAM,
-        _ => zbi::defs::ZBI_MEM_TYPE_RESERVED,
+        | efi_types::EFI_MEMORY_TYPE_CONVENTIONAL_MEMORY => zbi::zbi_format::ZBI_MEM_TYPE_RAM,
+        _ => zbi::zbi_format::ZBI_MEM_TYPE_RESERVED,
     }
 }
 

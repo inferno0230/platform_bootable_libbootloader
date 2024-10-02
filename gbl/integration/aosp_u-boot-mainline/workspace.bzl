@@ -385,16 +385,9 @@ cc_library(
     )
 
     native.new_local_repository(
-        name = "zbi_format",
-        path = "prebuilts/fuchsia_sdk/pkg/zbi-format",
-        build_file_content = """exports_files(glob(["**/*"]))
-cc_library(
-    name = "zbi_format_include",
-    hdrs = glob(["include/**/*.h"]),
-    includes = [ "include" ],
-    visibility = ["//visibility:public"],
-)
-""",
+        name = "zbi",
+        path = "prebuilts/fuchsia_sdk/",
+        build_file = "//prebuilts/fuchsia_sdk:BUILD.zbi.bazel",
     )
 
     # Following are third party rust crates dependencies which already contain a
