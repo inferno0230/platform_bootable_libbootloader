@@ -115,6 +115,24 @@
       "message": "I tried also to migrate `cstr_bytes_to_str -\u003e from_utf8` but got some weird behaviour that result `str.to_bytes()` has zero terminator in it.\n\nI think that\u0027s because Android boot header has `asciiz` (not `utf8`) command line format. [link](https://cs.android.com/android/platform/superproject/main/+/main:system/tools/mkbootimg/include/bootimg/bootimg.h;l\u003d295)",
       "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ed96cb_494e9404",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-03T00:40:47Z",
+      "side": 1,
+      "message": "`utf8` seems to be compatible with `ascii`, so I was wrong about this one.\n\nI think the problem is because `cmdline` usually isn\u0027t taking all [reserved space](https://cs.android.com/android/platform/superproject/main/+/main:system/tools/mkbootimg/include/bootimg/bootimg.h;l\u003d313) in the header buffer, so `from_bytes_until_nul` inside `cstr_bytes_to_str` helps here.",
+      "parentUuid": "c5b2840f_f800a2c7",
+      "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
