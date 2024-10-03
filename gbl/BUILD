@@ -27,6 +27,7 @@ readme_test(
         "@gbl//libbootconfig",
         "@gbl//libbootimg",
         "@gbl//libc",
+        "@gbl//libcommandline",
         "@gbl//libefi",
         "@gbl//libefi_types",
         "@gbl//liberror",
