@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9196088c_0cfe106c",
+        "filename": "gbl/libbootparams/src/lib.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-03T20:22:24Z",
+      "side": 1,
+      "message": "nit: the Rust lint error code in this case is a bit misleading, generally rather than documenting the `mod` declaration itself you want to satisfy the linter by putting some module-level documentation (`//!`) in the module file instead.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "20454edc91b1d4daa452544fb10ec355e51fbef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
