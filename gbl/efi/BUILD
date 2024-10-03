@@ -33,6 +33,7 @@ rust_library(
         "@gbl//libboot",
         "@gbl//libbootconfig",
         "@gbl//libbootimg",
+        "@gbl//libcommandline",
         "@gbl//libdttable",
         "@gbl//libefi",
         "@gbl//libefi_types",
