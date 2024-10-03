@@ -230,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e063f3_f606837d",
+        "filename": "gbl/libcommandline/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-03T18:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9c8772d_6d880dc2",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "673cc9230d1b500bba58783e27c332af51672d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b17a51ea_90ee615e",
