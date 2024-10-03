@@ -133,6 +133,24 @@
       "parentUuid": "c5b2840f_f800a2c7",
       "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b5d9cb_8c549e2b",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-03T02:05:31Z",
+      "side": 1,
+      "message": "Yes. `from_utf8` will include everything in the buffer into the decoded `\u0026str`, including all trailing zeroes. That can give very confusing and misleading result when comparing two `\u0026str` or calling `.len()` `.as_bytes()`. `from_bytes_until_nul` is safest.",
+      "parentUuid": "c8ed96cb_494e9404",
+      "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
