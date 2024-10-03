@@ -85,6 +85,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a071068c_199f288f",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-03T17:30:13Z",
+      "side": 1,
+      "message": "Good point. This should be handled properly once we fully integrate the OsConfig protocol - we\u0027ll provide all devicetrees that we find in any supported source and then the UEFI firmware will choose one, rather than this simple heuristic we are hardcoding at the moment. So if a device does mix-and-match versions like that it should be fine, they just have to tell us which DT to actually use.\n\nAdded a comment to the code for clarity.",
+      "parentUuid": "d6697d30_66fab3d3",
+      "range": {
+        "startLine": 430,
+        "startChar": 38,
+        "endLine": 430,
+        "endChar": 63
+      },
+      "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0a26eb39_b77463b6",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 2
@@ -96,6 +120,24 @@
       "writtenOn": "2024-10-02T18:04:45Z",
       "side": 1,
       "message": "nit: \"choosen\" potentially may not be fully used (so have 0 bytes or some not-related data). Converting to the string in the previous approach handled this problem. I\u0027m revisiting it here: aosp/3285717 so may leave it as is for now in case it works well for CF.",
+      "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425ab77c_a3e77f87",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-03T17:30:13Z",
+      "side": 1,
+      "message": "Good to know thanks, I\u0027ve rebased on top of your CL to take advantage of the work you\u0027ve done here",
+      "parentUuid": "0a26eb39_b77463b6",
       "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -149,6 +191,24 @@
       "side": 1,
       "message": "Yes. `from_utf8` will include everything in the buffer into the decoded `\u0026str`, including all trailing zeroes. That can give very confusing and misleading result when comparing two `\u0026str` or calling `.len()` `.as_bytes()`. `from_bytes_until_nul` is safest.",
       "parentUuid": "c8ed96cb_494e9404",
+      "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "262c4ed6_548277c9",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-03T17:30:13Z",
+      "side": 1,
+      "message": "Gotcha that makes sense, thanks!",
+      "parentUuid": "a7b5d9cb_8c549e2b",
       "revId": "d0a47bc0bfb7f19672fd30e19a085d2f515f0fa5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
