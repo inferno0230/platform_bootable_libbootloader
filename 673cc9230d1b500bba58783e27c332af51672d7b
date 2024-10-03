@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9c8772d_6d880dc2",
+        "filename": "gbl/libcommandline/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-03T16:02:06Z",
+      "side": 1,
+      "message": "Ack a higher-level iterator over both formats seems like it would be very useful, good idea (but of course can be done in a later CL, doesn\u0027t have to be now).\n\nHaha yeah naming is hard, `libbootparams` maybe sounds the best to me, but really any of those 3 options would work.",
+      "parentUuid": "3d4e3d5c_51190699",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "673cc9230d1b500bba58783e27c332af51672d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b17a51ea_90ee615e",
         "filename": "gbl/libcommandline/src/lib.rs",
         "patchSetId": 11
@@ -300,6 +324,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b72257_8de25a64",
+        "filename": "gbl/libcommandline/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-03T16:02:06Z",
+      "side": 1,
+      "message": "Unfortunately I think `from_bytes_with_nul` still is O(N), from the docs it says:\n\n\u003e This function will cast the provided bytes to a CStr wrapper after ensuring that the byte slice is nul-terminated and does not contain any interior nul bytes\n\nso it still checks every byte for nul to make sure there\u0027s no others before the end.\n\nThis is OK still though, you make a good point about it being part of the contract that this data is a valid `\u0026str` so we can keep it as-is.",
+      "parentUuid": "2e53e3ed_0840fb3a",
+      "range": {
+        "startLine": 90,
+        "startChar": 34,
+        "endLine": 90,
+        "endChar": 77
+      },
+      "revId": "673cc9230d1b500bba58783e27c332af51672d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "306b5094_034e0055",
@@ -337,6 +385,30 @@
       "side": 1,
       "message": "I\u0027ve spent some time on this case, but as you mentioned, it\u0027s quite a tricky one. We guarantee to provide the current command line (null-terminated data to share with FW) as an argument to `add_with`, alongside the writable buffer.\n\nTo avoid a leading space, we\u0027d need to provide a prefix of the data as a writable buffer. However, this means we don\u0027t have a valid null-terminated string (in this case, it would be empty) to share.\n\nI tried handling this by allocating a temporary empty string on the stack, but that made the code even more complicated. For now, I\u0027ve decided to leave the redundant leading space until a better solution comes to mind.\n\nWhat is your opinion?",
       "parentUuid": "306b5094_034e0055",
+      "range": {
+        "startLine": 109,
+        "startChar": 59,
+        "endLine": 109,
+        "endChar": 91
+      },
+      "revId": "673cc9230d1b500bba58783e27c332af51672d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d893ff42_9257a1cf",
+        "filename": "gbl/libcommandline/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-03T16:02:06Z",
+      "side": 1,
+      "message": "Ack yeah thanks for looking into it, let\u0027s leave it for now then.",
+      "parentUuid": "d19f298f_6e0cdbc7",
       "range": {
         "startLine": 109,
         "startChar": 59,
@@ -394,6 +466,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3068ae7_daa48452",
+        "filename": "gbl/libcommandline/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-03T16:02:06Z",
+      "side": 1,
+      "message": "That sgtm thanks we can leave it and re-visit later if necessary.",
+      "parentUuid": "20a0a4e4_bb354842",
+      "range": {
+        "startLine": 122,
+        "startChar": 38,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "673cc9230d1b500bba58783e27c332af51672d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6a3f055_3b80e72d",
@@ -431,6 +527,30 @@
       "side": 1,
       "message": "`add_with` isn\u0027t smart enough since it\u0027s just provide a writable buffer (sometimes even empty one) so only callback context knows how much data we may need to write, that\u0027s why we will still have to do about the same check but inside the callback.\n\nI think doing it earlier is better to avoid some redundant buffer splits / etc.",
       "parentUuid": "f6a3f055_3b80e72d",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 9
+      },
+      "revId": "673cc9230d1b500bba58783e27c332af51672d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e7ab29f_df4682fa",
+        "filename": "gbl/libcommandline/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-03T16:02:06Z",
+      "side": 1,
+      "message": "Oh right, thanks that makes sense.",
+      "parentUuid": "08becc2e_b755588d",
       "range": {
         "startLine": 126,
         "startChar": 0,
