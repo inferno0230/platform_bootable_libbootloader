@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce15da68_30f3543d",
+        "filename": "vts/VtsBootconfigTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-10-04T02:34:22Z",
+      "side": 1,
+      "message": "file bug to standardize this in the LL-NDK headers (or do it)? It\u0027s a lot to be counting zeros",
+      "range": {
+        "startLine": 31,
+        "startChar": 61,
+        "endLine": 31,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d9aeaf9a_69a1296e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "vts/VtsBootconfigTest.cpp",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "        android::base::GetIntProperty(\"ro.vendor.api_level\", 10000));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5f23dd2c2ddf997f8e0660a64c6ad7bb4afac218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
