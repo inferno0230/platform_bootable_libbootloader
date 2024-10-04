@@ -23,19 +23,20 @@ use efi::{
     efi_print, efi_println,
     protocol::{simple_network::SimpleNetworkProtocol, Protocol},
     utils::{ms_to_100ns, Timeout},
-    DeviceHandle, EfiEntry, EventNotify, EventType, Tpl,
+    DeviceHandle, EfiEntry, Event, EventNotify, EventType, Tpl,
 };
 use efi_types::{EfiEvent, EfiMacAddress, EFI_TIMER_DELAY_TIMER_PERIODIC};
 use gbl_async::{yield_now, YieldCounter};
 use liberror::{Error, Result};
 use smoltcp::{
-    iface::{Config, Interface, SocketSet},
+    iface::{Config, Interface, SocketSet, SocketStorage},
     phy,
     phy::{Device, DeviceCapabilities, Medium},
     socket::tcp,
     time::Instant,
     wire::{EthernetAddress, IpAddress, IpCidr, Ipv6Address},
 };
+use spin::{Mutex, MutexGuard};
 
 /// Maintains a timestamp needed by smoltcp network. It's updated periodically during timer event.
 static NETWORK_TIMESTAMP: AtomicU64 = AtomicU64::new(0);
@@ -309,11 +310,13 @@ fn ll_mac_ip6_addr_from_efi_mac(mac: EfiMacAddress) -> (EthernetAddress, IpAddre
 
 /// `EfiTcpSocket` groups together necessary components for performing TCP.
 pub struct EfiTcpSocket<'a, 'b> {
-    efi_net_dev: &'b mut EfiNetworkDevice<'a>,
-    interface: &'b mut Interface,
-    sockets: &'b mut SocketSet<'b>,
     efi_entry: &'a EfiEntry,
+    efi_net_dev: &'b mut EfiNetworkDevice<'a>,
+    interface: Interface,
+    socket_set: SocketSet<'b>,
     io_yield_counter: YieldCounter,
+    last_listen_timestamp: Option<u64>,
+    _time_update_event: Event<'a, 'b>,
 }
 
 impl<'a, 'b> EfiTcpSocket<'a, 'b> {
@@ -321,12 +324,18 @@ impl<'a, 'b> EfiTcpSocket<'a, 'b> {
     pub fn listen(&mut self, port: u16) -> Result<()> {
         self.get_socket().abort();
         self.get_socket().listen(port).map_err(listen_to_unified)?;
+        self.last_listen_timestamp = Some(Self::timestamp(0));
         Ok(())
+    }
+
+    /// Returns the amount of time elapsed since last call to `Self::listen()`.
+    pub fn time_since_last_listen(&mut self) -> u64 {
+        self.last_listen_timestamp.map(|v| Self::timestamp(v)).unwrap_or(u64::MAX)
     }
 
     /// Polls network device.
     pub fn poll(&mut self) {
-        self.interface.poll(time_instant(), self.efi_net_dev, self.sockets);
+        self.interface.poll(time_instant(), self.efi_net_dev, &mut self.socket_set);
     }
 
     /// Polls network and check if the socket is in an active state.
@@ -338,8 +347,8 @@ impl<'a, 'b> EfiTcpSocket<'a, 'b> {
     /// Gets a reference to the smoltcp socket object.
     pub fn get_socket(&mut self) -> &mut tcp::Socket<'b> {
         // We only consider single socket use case for now.
-        let handle = self.sockets.iter().next().unwrap().0;
-        self.sockets.get_mut::<tcp::Socket>(handle)
+        let handle = self.socket_set.iter().next().unwrap().0;
+        self.socket_set.get_mut::<tcp::Socket>(handle)
     }
 
     /// Checks whether a socket is closed.
@@ -423,7 +432,7 @@ impl<'a, 'b> EfiTcpSocket<'a, 'b> {
 
     /// Gets the smoltcp `Interface` for this socket.
     pub fn interface(&self) -> &Interface {
-        self.interface
+        &self.interface
     }
 
     /// Returns the number of milliseconds elapsed since the `base` timestamp.
@@ -437,71 +446,127 @@ impl<'a, 'b> EfiTcpSocket<'a, 'b> {
     }
 }
 
-/// Initializes network environment and provides a TCP socket for callers to run a closure. The API
-/// handles clean up automatically after returning.
-pub fn with_efi_network<F, R>(efi_entry: &EfiEntry, mut f: F) -> Result<R>
-where
-    F: FnMut(&mut EfiTcpSocket) -> R,
-{
-    let bs = efi_entry.system_table().boot_services();
+/// A global instance of event notify function for updating network timestamp, guarded by [Mutex].
+static NETWORK_TIMESTAMP_EVENT_NOTIFY: Mutex<Option<EventNotify<'static>>> = Mutex::new(None);
 
-    // Creates timestamp update event.
-    let _ = NETWORK_TIMESTAMP.swap(0, Ordering::Relaxed);
-    let mut notify_fn = |_: EfiEvent| {
-        NETWORK_TIMESTAMP.fetch_add(NETWORK_TIMESTAMP_UPDATE_PERIOD, Ordering::Relaxed);
-    };
-    let mut notify = EventNotify::new(Tpl::Callback, &mut notify_fn);
-    // SAFETY: the notification callback never allocates, deallocates, or panics.
-    let timer =
-        unsafe { bs.create_event_with_notification(EventType::TimerNotifySignal, &mut notify) }?;
-    bs.set_timer(
-        &timer,
-        EFI_TIMER_DELAY_TIMER_PERIODIC,
-        ms_to_100ns(NETWORK_TIMESTAMP_UPDATE_PERIOD)?,
-    )?;
+/// Gets and initializes the global network timestamp update notify function.
+pub fn get_net_time_event_notify() -> Option<MutexGuard<'static, Option<EventNotify<'static>>>> {
+    let mut res = NETWORK_TIMESTAMP_EVENT_NOTIFY.try_lock()?;
+    if res.is_none() {
+        // If not initialized, allocates and leaks a static event notify function.
+        *res = Some(EventNotify::new(
+            Tpl::Callback,
+            Box::leak(Box::new(|_: EfiEvent| {
+                NETWORK_TIMESTAMP.fetch_add(NETWORK_TIMESTAMP_UPDATE_PERIOD, Ordering::Relaxed);
+            })),
+        ));
+    }
+    Some(res)
+}
 
-    // Creates and initializes simple network protocol.
-    let snp_dev = find_net_device(efi_entry)?;
-    let snp = bs.open_protocol::<SimpleNetworkProtocol>(snp_dev)?;
-    reset_simple_network(&snp)?;
+/// Internal type that contains net driver interfaces and buffers for creating GBL network and
+/// sockets.
+pub struct EfiGblNetworkInternal<'a, 'b> {
+    efi_entry: &'a EfiEntry,
+    tx_buffer: Vec<u8>,
+    rx_buffer: Vec<u8>,
+    socket_storage: [SocketStorage<'b>; 1],
+    efi_net_dev: EfiNetworkDevice<'a>,
+    event_notify: MutexGuard<'static, Option<EventNotify<'static>>>,
+}
 
-    // The TCP stack requires ICMP6 solicitation for discovery. Enable promiscuous mode so that all
-    // uni/multicast packets can be captured.
-    match snp.set_promiscuous_mode() {
-        Err(e) => efi_println!(
+impl<'a, 'b> EfiGblNetworkInternal<'a, 'b> {
+    /// Creates a new instance of [EfiGblNetworkInternal].
+    fn new(efi_entry: &'a EfiEntry) -> Result<Self> {
+        let event_notify = get_net_time_event_notify().ok_or(Error::NotReady)?;
+
+        // Creates and initializes simple network protocol.
+        let snp_dev = find_net_device(efi_entry)?;
+        let snp = efi_entry
+            .system_table()
+            .boot_services()
+            .open_protocol::<SimpleNetworkProtocol>(snp_dev)?;
+        reset_simple_network(&snp)?;
+
+        // The TCP stack requires ICMP6 solicitation for discovery. Enable promiscuous mode so that
+        // all uni/multicast packets can be captured.
+        match snp.set_promiscuous_mode() {
+            Err(e) => efi_println!(
+                efi_entry,
+                "Warning: Failed to set promiscuous mode {e:?}. Device may be undiscoverable",
+            ),
+            _ => {}
+        }
+
+        Ok(Self {
             efi_entry,
-            "Warning: Failed to set promiscuous mode {e:?}. Device may be undiscoverable",
-        ),
-        _ => {}
+            tx_buffer: vec![0u8; SOCKET_TX_RX_BUFFER],
+            rx_buffer: vec![0u8; SOCKET_TX_RX_BUFFER],
+            socket_storage: Default::default(),
+            // Allocates 7(chosen randomly) extra TX frames. Revisits if it is not enough.
+            efi_net_dev: EfiNetworkDevice::new(snp, 7, &efi_entry),
+            event_notify,
+        })
     }
 
-    // Gets our MAC address and IPv6 address.
-    // We can also consider getting this from vendor configuration.
-    let (ll_mac, ll_ip6_addr) = ll_mac_ip6_addr_from_efi_mac(snp.mode()?.current_address);
+    /// Creates an instance of [EfiTcpSocket].
+    fn create_socket(&'b mut self) -> Result<EfiTcpSocket<'a, 'b>> {
+        // Resets global network timestamp to 0.
+        let _ = NETWORK_TIMESTAMP.swap(0, Ordering::Relaxed);
 
-    // Creates an `EfiNetworkDevice`.
-    // Allocates 7(chosen randomly) extra TX frames. Revisits if it is not enough.
-    let mut efi_net_dev = EfiNetworkDevice::new(snp, 7, &efi_entry);
-    // Configures smoltcp network interface.
-    let mut interface =
-        Interface::new(Config::new(ll_mac.into()), &mut efi_net_dev, time_instant());
-    interface.update_ip_addrs(|ip_addrs| ip_addrs.push(IpCidr::new(ll_ip6_addr, 64)).unwrap());
-    // Creates an instance of socket.
-    let mut tx_buffer = vec![0u8; SOCKET_TX_RX_BUFFER];
-    let mut rx_buffer = vec![0u8; SOCKET_TX_RX_BUFFER];
-    let tx_socket_buffer = tcp::SocketBuffer::new(&mut tx_buffer[..]);
-    let rx_socket_buffer = tcp::SocketBuffer::new(&mut rx_buffer[..]);
-    let socket = tcp::Socket::new(rx_socket_buffer, tx_socket_buffer);
-    let mut sockets: [_; 1] = Default::default();
-    let mut sockets = SocketSet::new(&mut sockets[..]);
-    let _ = sockets.add(socket);
-    let mut socket = EfiTcpSocket {
-        efi_net_dev: &mut efi_net_dev,
-        interface: &mut interface,
-        sockets: &mut sockets,
-        efi_entry: efi_entry,
-        io_yield_counter: YieldCounter::new(u64::MAX),
-    };
+        // Creates a timer event for updating the global timestamp.
+        let bs = self.efi_entry.system_table().boot_services();
+        // SAFETY: the notification callback never allocates, deallocates, or panics.
+        let _time_update_event = unsafe {
+            bs.create_event_with_notification(
+                EventType::TimerNotifySignal,
+                self.event_notify.as_mut().unwrap(),
+            )
+        }?;
+        bs.set_timer(
+            &_time_update_event,
+            EFI_TIMER_DELAY_TIMER_PERIODIC,
+            ms_to_100ns(NETWORK_TIMESTAMP_UPDATE_PERIOD)?,
+        )?;
 
-    Ok(f(&mut socket))
+        // Gets our MAC address and IPv6 address.
+        // We can also consider getting this from vendor configuration.
+        let (ll_mac, ll_ip6_addr) =
+            ll_mac_ip6_addr_from_efi_mac(self.efi_net_dev.protocol.mode()?.current_address);
+        // Configures smoltcp network interface.
+        let mut interface =
+            Interface::new(Config::new(ll_mac.into()), &mut self.efi_net_dev, time_instant());
+        interface.update_ip_addrs(|ip_addrs| ip_addrs.push(IpCidr::new(ll_ip6_addr, 64)).unwrap());
+
+        // Creates sockets.
+        let mut socket_set = SocketSet::new(&mut self.socket_storage[..]);
+        // Creates a TCP socket for fastboot over TCP.
+        let tx_socket_buffer = tcp::SocketBuffer::new(&mut self.tx_buffer[..]);
+        let rx_socket_buffer = tcp::SocketBuffer::new(&mut self.rx_buffer[..]);
+        let tcp_socket = tcp::Socket::new(rx_socket_buffer, tx_socket_buffer);
+        let _ = socket_set.add(tcp_socket);
+        Ok(EfiTcpSocket {
+            efi_entry: self.efi_entry,
+            efi_net_dev: &mut self.efi_net_dev,
+            interface,
+            socket_set,
+            io_yield_counter: YieldCounter::new(u64::MAX),
+            last_listen_timestamp: None,
+            _time_update_event,
+        })
+    }
+}
+
+/// The GBL network stack.
+#[derive(Default)]
+pub struct EfiGblNetwork<'a, 'b>(Option<EfiGblNetworkInternal<'a, 'b>>);
+
+impl<'a, 'b> EfiGblNetwork<'a, 'b> {
+    /// Initializes GBL network and creates GBL sockets.
+    pub fn init(efi_entry: &'a EfiEntry, net: &'b mut Self) -> Result<EfiTcpSocket<'a, 'b>> {
+        // Drops any existing network first to release the global event notify function.
+        net.0 = None;
+        net.0 = Some(EfiGblNetworkInternal::new(efi_entry)?);
+        net.0.as_mut().unwrap().create_socket()
+    }
 }
