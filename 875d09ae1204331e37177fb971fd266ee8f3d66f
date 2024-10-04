@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c69eab4_7e22e573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944206
+      },
+      "writtenOn": "2024-10-04T19:08:19Z",
+      "side": 1,
+      "message": "Unsafe Rust LGTM",
+      "revId": "875d09ae1204331e37177fb971fd266ee8f3d66f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b4b5f5_677170ba",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1944206
+      },
+      "writtenOn": "2024-10-04T19:08:19Z",
+      "side": 1,
+      "message": "Now you can probably remove this comment, since the type system encodes this 😊",
+      "range": {
+        "startLine": 750,
+        "startChar": 4,
+        "endLine": 751,
+        "endChar": 74
+      },
+      "revId": "875d09ae1204331e37177fb971fd266ee8f3d66f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

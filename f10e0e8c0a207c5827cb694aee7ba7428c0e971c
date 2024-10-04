@@ -278,6 +278,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e5e49e_6d6064e8",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1944206
+      },
+      "writtenOn": "2024-10-04T19:08:19Z",
+      "side": 1,
+      "message": "LGTM!",
+      "parentUuid": "b2d810b6_aea016d1",
+      "range": {
+        "startLine": 176,
+        "startChar": 51,
+        "endLine": 176,
+        "endChar": 82
+      },
+      "revId": "f10e0e8c0a207c5827cb694aee7ba7428c0e971c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50b116b4_9399f6cc",
