@@ -16,6 +16,24 @@
       "message": "Haven\u0027t been able to find a better way than to hardcode it in the error string at #302.\n\nhttps://github.com/rodrimati1992/const_format_crates sounds like a perfect way to do so. Do you think it worth importing?",
       "revId": "924d3a083c42e0364108fee7c09c01c72b32ced9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484b7c5c_97202723",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-04T16:46:55Z",
+      "side": 1,
+      "message": "Probably not worth it, in this case I would just:\n\n1. Define the error string as a constant here directly beneath `MAXIMUM_OVERLAYS_TO_APPLY`, so that it\u0027s obvious that when one changes the other should as well\n2. (optional) In the unittest, scan the error message to make sure `MAXIMUM_OVERLAYS_TO_APPLY` appears somewhere, e.g. something like:\n\n```\nassert!(matches!(\n    fdt.multioverlay_apply(too_many_overlays),\n    Err(Error::Other(s)) if s.contains(MAXIMUM_OVERLAYS_TO_APPLY.to_string())\n));\n```",
+      "parentUuid": "fa0f8931_6e054820",
+      "revId": "924d3a083c42e0364108fee7c09c01c72b32ced9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
