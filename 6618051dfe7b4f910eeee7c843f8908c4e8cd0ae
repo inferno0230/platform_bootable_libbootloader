@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6504f5_5b6d34ec",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-04T18:34:40Z",
+      "side": 1,
+      "message": "nit: can we just call `timestamp()`? It looks like it might be the same thing but helps readability a bit",
+      "range": {
+        "startLine": 327,
+        "startChar": 42,
+        "endLine": 327,
+        "endChar": 60
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bec4f36_9e0d4c25",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-04T18:34:40Z",
+      "side": 1,
+      "message": "nit: docs should also mention it returns `u64::MAX` if listen hasn\u0027t been called yet",
+      "range": {
+        "startLine": 331,
+        "startChar": 43,
+        "endLine": 331,
+        "endChar": 58
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed2e015f_69a54365",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-04T18:34:40Z",
+      "side": 1,
+      "message": "optional: we aren\u0027t changing behavior here yet, but looking at this now would it be useful to panic if there\u0027s more than one socket in the set (or maybe just only take one socket in the first place)? Seems like it might be confusing down the line if someone tries to add support for multiple sockets and there\u0027s no feedback indicating why the other sockets have no effect.",
+      "range": {
+        "startLine": 348,
+        "startChar": 11,
+        "endLine": 348,
+        "endChar": 21
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a660d6b_88ceb691",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-04T18:34:40Z",
+      "side": 1,
+      "message": "Why do we need to heap-allocate this callback function? It looks like it only uses globals so couldn\u0027t it be a module-level function?\n\nActually I\u0027m also not quite following why we need the global `NETWORK_TIMESTAMP_EVENT_NOTIFY` - is it basically just a way to ensure there\u0027s only one `EfiGblNetworkInternal` at a time since that struct holds a `MutexGuard` over this global for its lifetime?",
+      "range": {
+        "startLine": 459,
+        "startChar": 12,
+        "endLine": 461,
+        "endChar": 13
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89a37bd_103c50a2",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-04T18:34:40Z",
+      "side": 1,
+      "message": "nit: it\u0027s a bit odd to have an explicit `Self` param come second, could this just be a normal `\u0026\u0027b mut self` param or is it doing something special?",
+      "range": {
+        "startLine": 566,
+        "startChar": 41,
+        "endLine": 566,
+        "endChar": 58
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb870263_97923040",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-04T18:34:40Z",
+      "side": 1,
+      "message": "nit: `[Sync] + [Send]` now",
+      "range": {
+        "startLine": 593,
+        "startChar": 40,
+        "endLine": 593,
+        "endChar": 44
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a501be_13c86788",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-04T18:34:40Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure about `Send` when I was messing with the notifications previously, since we don\u0027t really have a concept of thread-local variables in UEFI it didn\u0027t seem like it would have any effect (i.e. everything is `Send` in UEFI). Did you run into any specific cases where `Send` protects us against an incorrect usage?\n\nIn any case adding it seems fine, and it\u0027s probably safer to have it to avoid making assumptions about the environment this code runs in (e.g. maybe in unittests `Send` is necessary for correctness)",
+      "range": {
+        "startLine": 600,
+        "startChar": 70,
+        "endLine": 600,
+        "endChar": 77
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
