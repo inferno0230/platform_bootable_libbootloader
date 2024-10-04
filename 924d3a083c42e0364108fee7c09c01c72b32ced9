@@ -34,6 +34,24 @@
       "parentUuid": "fa0f8931_6e054820",
       "revId": "924d3a083c42e0364108fee7c09c01c72b32ced9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79878b1a_a99b4030",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-04T23:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484b7c5c_97202723",
+      "revId": "924d3a083c42e0364108fee7c09c01c72b32ced9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
