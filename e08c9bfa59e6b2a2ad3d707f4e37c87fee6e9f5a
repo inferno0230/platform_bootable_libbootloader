@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3005e7ea_f54f56a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-04T21:50:27Z",
+      "side": 1,
+      "message": "Patchset 1 is just a straight copy of efi/src/android_boot.rs -\u003e libgbl/src/android_boot/mod.rs, so if you want to see the actual code diff for this patch you can compare against PS1",
+      "revId": "e08c9bfa59e6b2a2ad3d707f4e37c87fee6e9f5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
