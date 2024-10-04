@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "741b8a5c_7eeb2fa0",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-04T22:22:52Z",
+      "side": 1,
+      "message": "timestamp is now maintained inside `EfiGblNetwork`. This is now a method. In this state it might be better to keep as a single function.",
+      "parentUuid": "2c6504f5_5b6d34ec",
+      "range": {
+        "startLine": 327,
+        "startChar": 42,
+        "endLine": 327,
+        "endChar": 60
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bec4f36_9e0d4c25",
         "filename": "gbl/efi/src/net.rs",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-04T18:34:40Z",
       "side": 1,
       "message": "nit: docs should also mention it returns `u64::MAX` if listen hasn\u0027t been called yet",
+      "range": {
+        "startLine": 331,
+        "startChar": 43,
+        "endLine": 331,
+        "endChar": 58
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c7defd_dc3be85e",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-04T22:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bec4f36_9e0d4c25",
       "range": {
         "startLine": 331,
         "startChar": 43,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca59268_a98e51d8",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-04T22:22:52Z",
+      "side": 1,
+      "message": "Done. Added assert check",
+      "parentUuid": "ed2e015f_69a54365",
+      "range": {
+        "startLine": 348,
+        "startChar": 11,
+        "endLine": 348,
+        "endChar": 21
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a660d6b_88ceb691",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-10-04T18:34:40Z",
       "side": 1,
       "message": "Why do we need to heap-allocate this callback function? It looks like it only uses globals so couldn\u0027t it be a module-level function?\n\nActually I\u0027m also not quite following why we need the global `NETWORK_TIMESTAMP_EVENT_NOTIFY` - is it basically just a way to ensure there\u0027s only one `EfiGblNetworkInternal` at a time since that struct holds a `MutexGuard` over this global for its lifetime?",
+      "range": {
+        "startLine": 459,
+        "startChar": 12,
+        "endLine": 461,
+        "endChar": 13
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "342e874e_73defc12",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-04T22:22:52Z",
+      "side": 1,
+      "message": "Done. Moved notify and notify function inside `EfiGblNetwork`.",
+      "parentUuid": "9a660d6b_88ceb691",
       "range": {
         "startLine": 459,
         "startChar": 12,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3687de24_c69c5ee7",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-04T22:22:52Z",
+      "side": 1,
+      "message": "Done. Changed to `\u0026mut self`",
+      "parentUuid": "a89a37bd_103c50a2",
+      "range": {
+        "startLine": 566,
+        "startChar": 41,
+        "endLine": 566,
+        "endChar": 58
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb870263_97923040",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "592cb752_ef1b7770",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-04T22:22:52Z",
+      "side": 1,
+      "message": "Done. Obsolete",
+      "parentUuid": "eb870263_97923040",
+      "range": {
+        "startLine": 593,
+        "startChar": 40,
+        "endLine": 593,
+        "endChar": 44
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18a501be_13c86788",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-10-04T18:34:40Z",
       "side": 1,
       "message": "I wasn\u0027t sure about `Send` when I was messing with the notifications previously, since we don\u0027t really have a concept of thread-local variables in UEFI it didn\u0027t seem like it would have any effect (i.e. everything is `Send` in UEFI). Did you run into any specific cases where `Send` protects us against an incorrect usage?\n\nIn any case adding it seems fine, and it\u0027s probably safer to have it to avoid making assumptions about the environment this code runs in (e.g. maybe in unittests `Send` is necessary for correctness)",
+      "range": {
+        "startLine": 600,
+        "startChar": 70,
+        "endLine": 600,
+        "endChar": 77
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013f0a67_83dbc5b0",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-04T22:22:52Z",
+      "side": 1,
+      "message": "Done. It was because Mutex\u003cT\u003e requires `T:Send`. But it\u0027s no longer needed.",
+      "parentUuid": "18a501be_13c86788",
       "range": {
         "startLine": 600,
         "startChar": 70,
