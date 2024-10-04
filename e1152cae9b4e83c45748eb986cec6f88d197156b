@@ -22,6 +22,30 @@
       },
       "revId": "e1152cae9b4e83c45748eb986cec6f88d197156b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad95bada_347670ea",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-04T23:16:48Z",
+      "side": 1,
+      "message": "The compiler doesn\u0027t let me do this, because `notify_fn` has a Drop implementation it can\u0027t self reference fields inside the same struct. Otherwise it complains [EfiGblNetWork] is dropped while it is borrowed by itself.\n```\n`net` dropped here while still borrowed\nborrow might be used here, when `net` is dropped and runs the destructor for type `EfiGblNetWork`\n```",
+      "parentUuid": "403acf72_eb1050f5",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 29
+      },
+      "revId": "e1152cae9b4e83c45748eb986cec6f88d197156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
