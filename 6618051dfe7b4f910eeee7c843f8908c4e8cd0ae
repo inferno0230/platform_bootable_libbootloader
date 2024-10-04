@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3977ecb_6245ff73",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-04T23:01:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "741b8a5c_7eeb2fa0",
+      "range": {
+        "startLine": 327,
+        "startChar": 42,
+        "endLine": 327,
+        "endChar": 60
+      },
+      "revId": "6618051dfe7b4f910eeee7c843f8908c4e8cd0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bec4f36_9e0d4c25",

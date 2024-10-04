@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "403acf72_eb1050f5",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-04T23:01:31Z",
+      "side": 1,
+      "message": "optional: can this own a full `AtomicU64` and pass a reference to `EfiTcpSocket` rather than taking a reference itself?",
+      "range": {
+        "startLine": 463,
+        "startChar": 4,
+        "endLine": 463,
+        "endChar": 29
+      },
+      "revId": "e1152cae9b4e83c45748eb986cec6f88d197156b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
