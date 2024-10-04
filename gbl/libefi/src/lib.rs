@@ -597,7 +597,7 @@ pub enum Tpl {
 /// undefined behavior if we try to call into UEFI while the main application code is also in the
 /// middle of a UEFI call. Instead, the notification should signal the main app code to make any
 /// necessary UEFI calls once it regains control.
-pub type EventNotifyCallback<'a> = &'a mut (dyn FnMut(EfiEvent) + Sync);
+pub type EventNotifyCallback<'a> = &'a mut (dyn FnMut(EfiEvent) + Sync + Send);
 
 /// `EventNotify` contains the task level priority setting and a mutable reference to a
 /// closure for the callback. It is passed as the context pointer to low level EFI event
