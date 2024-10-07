@@ -177,7 +177,13 @@ struct EfiFbTaskExecutor<'a>(Mutex<CyclicExecutor<'a>>);
 
 impl<'a> TasksExecutor<'a> for EfiFbTaskExecutor<'a> {
     fn spawn_task(&self, task: impl Future<Output = ()> + 'a) -> CommandResult<()> {
-        Ok(self.0.lock().spawn_task(task))
+        // Method is blocking and not expected to run on multi-core.
+        Ok(self.0.try_lock().unwrap().spawn_task(task))
+    }
+
+    fn poll_all(&self) {
+        // Method is blocking and not expected to run on multi-core.
+        self.0.try_lock().unwrap().poll();
     }
 }
 
