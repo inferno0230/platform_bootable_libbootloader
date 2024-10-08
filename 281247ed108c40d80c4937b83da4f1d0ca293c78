@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1a0c06_2331936a",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-08T18:53:24Z",
+      "side": 1,
+      "message": "Doesn\u0027t have to be in this CL, but will we now be able to delete this API and just use `fixup_device_tree()` instead for Cuttlefish, where basically the implementation ignores the provided tree and clobbers it with the UEFI-provided DT?",
+      "range": {
+        "startLine": 284,
+        "startChar": 7,
+        "endLine": 284,
+        "endChar": 29
+      },
+      "revId": "281247ed108c40d80c4937b83da4f1d0ca293c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
