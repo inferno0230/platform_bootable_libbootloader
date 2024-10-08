@@ -33,7 +33,7 @@ impl ProtocolInfo for GblOsConfigurationProtocol {
 // Protocol interface wrappers.
 impl Protocol<'_, GblOsConfigurationProtocol> {
     /// Wraps `GBL_EFI_OS_CONFIGURATION_PROTOCOL.fixup_kernel_commandline()`.
-    pub fn fixup_kernel_commandline<'a>(&self, commandline: &CStr, fixup: &mut [u8]) -> Result<()> {
+    pub fn fixup_kernel_commandline(&self, commandline: &CStr, fixup: &mut [u8]) -> Result<()> {
         if fixup.is_empty() {
             return Err(Error::InvalidInput);
         }
@@ -61,7 +61,7 @@ impl Protocol<'_, GblOsConfigurationProtocol> {
     }
 
     /// Wraps `GBL_EFI_OS_CONFIGURATION_PROTOCOL.fixup_bootconfig()`.
-    pub fn fixup_bootconfig<'a>(&self, bootconfig: &[u8], fixup: &mut [u8]) -> Result<usize> {
+    pub fn fixup_bootconfig(&self, bootconfig: &[u8], fixup: &mut [u8]) -> Result<usize> {
         if fixup.is_empty() {
             return Err(Error::InvalidInput);
         }
@@ -87,6 +87,28 @@ impl Protocol<'_, GblOsConfigurationProtocol> {
 
         Ok(fixup_size)
     }
+
+    /// Wraps `GBL_EFI_OS_CONFIGURATION_PROTOCOL.fixup_device_tree()`.
+    pub fn fixup_device_tree(&self, device_tree: &mut [u8]) -> Result<()> {
+        let mut buffer_size = device_tree.len();
+
+        // SAFETY:
+        // * `self.interface()?` guarantees self.interface is non-null and points to a valid object
+        //   established by `Protocol::new()`.
+        // * `device_tree` is non-null buffer available for write, used only within the call.
+        // * `buffer_size` is non-null usize buffer available for write, used only within the call.
+        unsafe {
+            efi_call!(
+                @bufsize buffer_size,
+                self.interface()?.fixup_device_tree,
+                self.interface,
+                device_tree.as_mut_ptr() as _,
+                &mut buffer_size
+            )?;
+        }
+
+        Ok(())
+    }
 }
 
 #[cfg(test)]
@@ -97,7 +119,7 @@ mod test {
     use efi_types::{
         EfiStatus, EFI_STATUS_BUFFER_TOO_SMALL, EFI_STATUS_INVALID_PARAMETER, EFI_STATUS_SUCCESS,
     };
-    use std::{ffi::CStr, slice};
+    use std::{ffi::c_void, ffi::CStr, slice};
 
     #[test]
     fn fixup_kernel_commandline_no_op() {
@@ -233,7 +255,7 @@ mod test {
 
             assert_eq!(
                 os_config_protocol.fixup_kernel_commandline(commandline, &mut fixup_buffer),
-                Err(Error::BufferTooSmall(Some(256))),
+                Err(Error::BufferTooSmall(Some(EXPECTED_REQUESTED_FIXUP_SIZE))),
             );
         });
     }
@@ -376,7 +398,39 @@ mod test {
 
             assert_eq!(
                 os_config_protocol.fixup_bootconfig(&bootconfig[..], &mut fixup_buffer),
-                Err(Error::BufferTooSmall(Some(256))),
+                Err(Error::BufferTooSmall(Some(EXPECTED_REQUESTED_FIXUP_SIZE))),
+            );
+        });
+    }
+
+    #[test]
+    fn fixup_device_tree_fixup_buffer_too_small() {
+        const EXPECTED_REQUESTED_FIXUP_SIZE: usize = 256;
+        // C callback implementation to return an error.
+        unsafe extern "C" fn c_error(
+            _: *mut GblEfiOsConfigurationProtocol,
+            _: *mut c_void,
+            buffer_size: *mut usize,
+        ) -> EfiStatus {
+            // SAFETY:
+            // * `buffer_size` is a valid pointer to writtable usize buffer.
+            unsafe {
+                *buffer_size = EXPECTED_REQUESTED_FIXUP_SIZE;
+            }
+            EFI_STATUS_BUFFER_TOO_SMALL
+        }
+
+        let c_interface = GblEfiOsConfigurationProtocol {
+            fixup_device_tree: Some(c_error),
+            ..Default::default()
+        };
+
+        run_test_with_mock_protocol(c_interface, |os_config_protocol| {
+            let mut fdt_buffer = [0u8; 128];
+
+            assert_eq!(
+                os_config_protocol.fixup_device_tree(&mut fdt_buffer[..]),
+                Err(Error::BufferTooSmall(Some(EXPECTED_REQUESTED_FIXUP_SIZE))),
             );
         });
     }
