@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f75b81_d695d397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-10-08T17:43:26Z",
+      "side": 1,
+      "message": "+samip for Dr No",
+      "revId": "5f23dd2c2ddf997f8e0660a64c6ad7bb4afac218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce15da68_30f3543d",
@@ -38,6 +55,30 @@
           ]
         }
       ],
+      "revId": "5f23dd2c2ddf997f8e0660a64c6ad7bb4afac218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70749b7c_a81bdb2a",
+        "filename": "vts/VtsBootconfigTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2024-10-08T17:43:26Z",
+      "side": 1,
+      "message": "b/372258302",
+      "parentUuid": "ce15da68_30f3543d",
+      "range": {
+        "startLine": 31,
+        "startChar": 61,
+        "endLine": 31,
+        "endChar": 68
+      },
       "revId": "5f23dd2c2ddf997f8e0660a64c6ad7bb4afac218",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
