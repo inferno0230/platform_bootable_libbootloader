@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48aa3608_0b93592c",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-08T21:08:58Z",
+      "side": 1,
+      "message": "optional: this took me a minute to figure out what was happening with `as_mut()` + `take_if()`, do you think something like this would help readability (if it works)?\n\n```\nif let Some(v) \u003d usb.filter(|v| v.has_packet()).as_mut() {\n  let res \u003d ...\n}\n```",
+      "range": {
+        "startLine": 377,
+        "startChar": 22,
+        "endLine": 377,
+        "endChar": 38
+      },
+      "revId": "6f6fe8871bfd2005c92365535a70848335ecb936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58314541_c7bd74e4",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-08T21:08:58Z",
+      "side": 1,
+      "message": "nit: as suggested above, when you only care about a single match arm, `if let` usually makes for a cleaner conditional.",
+      "range": {
+        "startLine": 382,
+        "startChar": 16,
+        "endLine": 382,
+        "endChar": 23
+      },
+      "revId": "6f6fe8871bfd2005c92365535a70848335ecb936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
