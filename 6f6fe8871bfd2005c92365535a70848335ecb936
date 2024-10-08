@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3adced5_f865fc37",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-08T21:22:40Z",
+      "side": 1,
+      "message": "Done. Use the `if let` pattern. I tried to use `filter` but the closure only allows const reference and can\u0027t call `has_packet()` or `accept_new()`",
+      "parentUuid": "48aa3608_0b93592c",
+      "range": {
+        "startLine": 377,
+        "startChar": 22,
+        "endLine": 377,
+        "endChar": 38
+      },
+      "revId": "6f6fe8871bfd2005c92365535a70848335ecb936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58314541_c7bd74e4",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-08T21:08:58Z",
       "side": 1,
       "message": "nit: as suggested above, when you only care about a single match arm, `if let` usually makes for a cleaner conditional.",
+      "range": {
+        "startLine": 382,
+        "startChar": 16,
+        "endLine": 382,
+        "endChar": 23
+      },
+      "revId": "6f6fe8871bfd2005c92365535a70848335ecb936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a84cd23_4270799b",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-08T21:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58314541_c7bd74e4",
       "range": {
         "startLine": 382,
         "startChar": 16,
