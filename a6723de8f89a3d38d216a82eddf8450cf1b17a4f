@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad8aec2_5792e37d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-10-08T21:14:17Z",
+      "side": 1,
+      "message": "Unsafe is fine, only removes unsafe code",
+      "revId": "a6723de8f89a3d38d216a82eddf8450cf1b17a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
