@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2223c28_b0bf3fc8",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-08T02:25:02Z",
+      "side": 1,
+      "message": "TODO: more test",
+      "revId": "3cf286670c1d7181cb72964eb23e71c93e88b393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
