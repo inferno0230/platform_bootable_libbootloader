@@ -22,6 +22,30 @@
       },
       "revId": "281247ed108c40d80c4937b83da4f1d0ca293c78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3820f1fa_a134f714",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-08T23:59:52Z",
+      "side": 1,
+      "message": "I have a few concerns about this approach:\n\n1. Both the [existing protocol](https://github.com/U-Boot-EFI/EFI_DT_FIXUP_PROTOCOL) and the one [proposed by us](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/docs/gbl_os_configuration_protocol.md) rely on FDT header fields to determine the amount of buffer already used and it\u0027s clearly mentioned in the specs. If we want the firmware (FW) to support this scenario, we would need to ask them to extend their current implementations to handle this edge case which wouldn\u0027t be adopted by the ecosystem.\n\n2. This doesn\u0027t quite align with our FDT fixup validation strategy. If FW is providing the full device tree, it’s difficult to see how we could effectively verify it.\n\n3. Related to both p.1 and p.2. Requesting the FW to provide a full device tree as a fixup seems to overlap with existing UEFI functionality (efi_entry), so I would anticipate some pushback from partners.\n\nPerhaps I’m overlooking something, but I assume the main concern with using `get_efi_fdt` is security, and using fixup for that doesn’t seem to address that issue. Am I missing something?\n\nThe main way forward I can think about is to disallow using `get_efi_fdt` on the locked devices, that\u0027s how we can make sure it\u0027s not usable on the production ones. Also if this is supported exclusively for the Cuttlefish, we may try to get rid of this on the Cuttlefish side. \n\nI’m keen to hear more thoughts on this, so I’ve created a separate bug for discussion: b/372323663.",
+      "parentUuid": "6e1a0c06_2331936a",
+      "range": {
+        "startLine": 284,
+        "startChar": 7,
+        "endLine": 284,
+        "endChar": 29
+      },
+      "revId": "281247ed108c40d80c4937b83da4f1d0ca293c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
