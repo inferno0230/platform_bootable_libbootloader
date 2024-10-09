@@ -117,6 +117,30 @@
       },
       "revId": "4c17003a0ebf528f8ca4ff57299338bfbd17e64a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5eb50b4_be38be6d",
+        "filename": "gbl/third_party/libzbi/README.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-10-09T01:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b1b4c9e_d0ceb463",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 3
+      },
+      "revId": "4c17003a0ebf528f8ca4ff57299338bfbd17e64a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
