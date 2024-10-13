@@ -268,13 +268,12 @@ typedef struct {
 typedef struct {
   GBL_EFI_DEVICE_TREE_METADATA Metadata;
   // base device tree / overlay buffer (guaranteed to be 8-bytes aligned),
-  // cannot be NULL
+  // cannot be NULL. Device tree size can be identified by the header totalsize field.
   CONST VOID *DeviceTree;
-  UINTN DeviceTreeBytes;
   // NULL by default; expected to be set to the FDT header within the provided
   // DeviceTree buffer if it is to be picked by GBL. Remains NULL if not
   // contributing to the final device tree.
-  VOID *Chosen;
+  BOOL Selected;
 } GBL_EFI_VERIFIED_DEVICE_TREE;
 
 typedef EFI_STATUS (EFIAPI *GBL_EFI_BUILD_DEVICE_TREE)(
@@ -298,15 +297,9 @@ Pointer to an array of base device trees and overlays for selection. Base device
 overlays are differentiated by the `GBL_EFI_DEVICE_TREE_METADATA.Source` field (`BOOT`,
 `VENDOR_BOOT`, `DTB` for base device trees, and `DTBO` for overlays).
 
-Selection is made by setting `GBL_EFI_VERIFIED_DEVICE_TREE.Chosen` to the FDT header within the
-provided `GBL_EFI_VERIFIED_DEVICE_TREE.DeviceTree` buffer. In the typical case, the device tree
-is selected by setting `GBL_EFI_VERIFIED_DEVICE_TREE.Chosen` to the start of the provided device
-tree, like so: `Chosen = DeviceTree`. Selection by offset is also supported in cases where the
-Android partition format is not properly followed (e.g., providing multiple device trees as part
-of the `vendor_boot` device tree field).
-
-Setting `Chosen` to an incorrect FDT header or outside the provided `DeviceTree` will cause GBL
-to fail to boot.
+Selection is made by setting `GBL_EFI_VERIFIED_DEVICE_TREE.Selected` to `TRUE`. Selecting
+multiple or zero base device trees will cause GBL to fail to boot. Selecting multiple or
+zero overlays are supported.
 
 #### NumDeviceTrees [in]
 
