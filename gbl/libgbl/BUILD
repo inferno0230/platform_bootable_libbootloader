@@ -17,10 +17,7 @@ load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
 
 rust_library(
     name = "libgbl",
-    srcs = glob(
-        ["**/*.rs"],
-        exclude = ["tests/**/*.rs"],
-    ),
+    srcs = glob(["src/**/*.rs"]),
     aliases = {"@itertools_noalloc": "itertools_noalloc"},
     edition = "2021",
     rustc_flags = ANDROID_RUST_LINTS,

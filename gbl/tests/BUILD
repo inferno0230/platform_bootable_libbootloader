@@ -31,6 +31,7 @@ test_suite(
         "@gbl//libfastboot:libfastboot_test",
         "@gbl//libfdt:libfdt_test",
         "@gbl//libgbl:libgbl_test",
+        "@gbl//libgbl/alloc_ext:alloc_ext_test",
         "@gbl//libmisc:libmisc_test",
         "@gbl//libsafemath:libsafemath_test",
         "@gbl//libstorage:libstorage_doc_test",

@@ -29,6 +29,8 @@
 // TODO: b/312610985 - return warning for unused partitions
 #![allow(unused_variables, dead_code)]
 #![allow(async_fn_in_trait)]
+#![allow(unused_imports)]
+
 extern crate avb;
 extern crate core;
 extern crate gbl_storage;

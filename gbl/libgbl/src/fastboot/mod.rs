@@ -14,21 +14,28 @@
 
 //! Fastboot backend for libgbl.
 
-use crate::{gbl_print, gbl_println, partition::check_part_unique, GblOps};
+use crate::{
+    gbl_print, gbl_println,
+    partition::{check_part_unique, PartitionIo},
+    GblOps,
+};
+use ::fastboot::{
+    next_arg, next_arg_u64, process_next_command, run_tcp_session, snprintf, CommandError,
+    CommandResult, FastbootImplementation, FormattedBytes, InfoSender, OkaySender, RebootMode,
+    UploadBuilder, Uploader, VarInfoSender,
+};
 use core::{
+    array::from_fn,
+    cell::RefCell,
     cmp::min,
     fmt::Write,
     future::Future,
     marker::PhantomData,
     mem::take,
+    pin::Pin,
     str::{from_utf8, Split},
 };
-use fastboot::{
-    next_arg, next_arg_u64, process_next_command, run_tcp_session, snprintf, CommandError,
-    CommandResult, FastbootImplementation, FormattedBytes, InfoSender, OkaySender, RebootMode,
-    UploadBuilder, Uploader, VarInfoSender,
-};
-use gbl_async::{join, yield_now};
+use gbl_async::{join, poll, yield_now};
 use safemath::SafeNum;
 
 mod vars;
@@ -38,11 +45,16 @@ pub(crate) mod sparse;
 use sparse::is_sparse_image;
 
 mod shared;
-pub use shared::Shared;
+use shared::Shared;
 
 mod buffer_pool;
 pub use buffer_pool::BufferPool;
 use buffer_pool::ScopedBuffer;
+
+mod pin_item_container;
+pub use pin_item_container::{
+    FixedSizePinItemContainer, PinItemContainer, PinItemContainerCreator,
+};
 
 // Re-exports dependency types
 pub use fastboot::{TcpStream, Transport};
@@ -56,48 +68,66 @@ pub trait TasksExecutor<'a> {
     fn poll_all(&self);
 }
 
+enum AsyncTask<'a, 'b, G: GblOps<'a>, B: BufferPool> {
+    /// Image flashing task. (partition io, downloaded data, data size)
+    Flash(PartitionIo<'a, 'a, G::PartitionBlockIo>, ScopedBuffer<'b, B>, usize),
+    None,
+}
+
+impl<'a, 'd, G: GblOps<'a>, B: BufferPool> AsyncTask<'a, 'd, G, B> {
+    async fn run(self) {
+        match self {
+            Self::Flash(mut part_io, mut download, data_size) => {
+                let _ = match is_sparse_image(&download) {
+                    Ok(_) => part_io.write_sparse(0, &mut download).await,
+                    _ => part_io.write(0, &mut download[..data_size]).await,
+                };
+            }
+            _ => {}
+        }
+    }
+}
+
 /// `GblFastboot` implements fastboot commands in the GBL context.
 ///
 /// # Lifetimes
 /// * `'a`: [GblOps] partition lifetime.
 /// * `'b`: Download buffer lifetime.
-/// * `'c`: Represents the lifetime of any data borrowed by the spawned tasks running on
-///     `blk_io_executor`. `'a` and `'b` will be constrained to outlive `c`.
-/// * `'d`: Lifetime of the `blk_io_executor` and `gbl_ops` objects borrowed.
-struct GblFastboot<'a, 'b, 'c, 'd, G, D: BufferPool, T> {
-    pub(crate) gbl_ops: &'d mut G,
-    blk_io_executor: &'d T,
-    buffer_pool: &'b Shared<D>,
-    current_download_buffer: Option<ScopedBuffer<'b, D>>,
+/// * `'c`: Lifetime of the task container.
+pub struct GblFastboot<'a, 'b, 'c, G: GblOps<'a>, B: BufferPool, P, F> {
+    pub(crate) gbl_ops: &'b mut G,
+    buffer_pool: &'b Shared<B>,
+    task_runner: fn(AsyncTask<'a, 'b, G, B>) -> F,
+    task_container: &'c Shared<P>,
+    current_download_buffer: Option<ScopedBuffer<'b, B>>,
     current_download_size: usize,
     enable_async_block_io: bool,
     default_block: Option<usize>,
-    // Introduces marker type so that we can enforce constraint 'd <= min('b, 'c).
-    // The constraint is expressed in the implementation block for the `FastbootImplementation`
-    // trait.
-    _gbl_ops_parts_lifetime: PhantomData<&'a G>,
-    _blk_io_executor_context_lifetime: PhantomData<&'c T>,
 }
 
-impl<'a, 'b, 'd, G: GblOps<'a>, D: BufferPool, T> GblFastboot<'a, 'b, '_, 'd, G, D, T> {
+impl<'a, 'b, 'c, G: GblOps<'a>, B: BufferPool, P, F> GblFastboot<'a, 'b, 'c, G, B, P, F> {
     /// Creates a new instance.
-    fn new(blk_io_executor: &'d T, gbl_ops: &'d mut G, buffer_pool: &'b Shared<D>) -> Self {
+    fn new(
+        gbl_ops: &'b mut G,
+        buffer_pool: &'b Shared<B>,
+        task_runner: fn(AsyncTask<'a, 'b, G, B>) -> F,
+        task_container: &'c Shared<P>,
+    ) -> Self {
         Self {
-            blk_io_executor,
             gbl_ops,
             buffer_pool,
+            task_runner,
+            task_container,
             current_download_buffer: None,
             current_download_size: 0,
             enable_async_block_io: false,
             default_block: None,
-            _gbl_ops_parts_lifetime: PhantomData,
-            _blk_io_executor_context_lifetime: PhantomData,
         }
     }
 
-    /// Returns the block IO task executor.
-    fn blk_io_executor(&self) -> &'d T {
-        self.blk_io_executor
+    /// Gets the task container.
+    fn task_container(&self) -> &'c Shared<P> {
+        self.task_container
     }
 
     /// Parses and checkds the partition argument and returns the partition name, block device
@@ -181,11 +211,12 @@ impl<'a, 'b, 'd, G: GblOps<'a>, D: BufferPool, T> GblFastboot<'a, 'b, '_, 'd, G,
     }
 }
 
-impl<'a: 'c, 'b: 'c, 'c, G, D, T> FastbootImplementation for GblFastboot<'a, 'b, 'c, '_, G, D, T>
+impl<'a, 'b, 'c, G, B, P, F> FastbootImplementation for GblFastboot<'a, 'b, 'c, G, B, P, F>
 where
     G: GblOps<'a>,
-    D: BufferPool,
-    T: TasksExecutor<'c> + 'c,
+    B: BufferPool,
+    F: Future,
+    P: PinItemContainer<Item = F>,
 {
     async fn get_var(
         &mut self,
@@ -220,23 +251,20 @@ where
     async fn flash(&mut self, part: &str, mut responder: impl InfoSender) -> CommandResult<()> {
         let (part, blk_idx, start, sz) = self.parse_partition(part)?;
         let partitions = self.gbl_ops.partitions()?;
-        let mut part_io = partitions[blk_idx].wait_partition_io(part).await?.sub(start, sz)?;
+        let part_io = partitions[blk_idx].wait_partition_io(part).await?.sub(start, sz)?;
         part_io.last_err()?;
-        let mut download_buffer = self.current_download_buffer.take().ok_or("No download")?;
+        let download_buffer = self.current_download_buffer.take().ok_or("No download")?;
         let data_size = take(&mut self.current_download_size);
-        let write_task = async move {
-            let _ = match is_sparse_image(&download_buffer) {
-                Ok(_) => part_io.write_sparse(0, &mut download_buffer).await,
-                _ => part_io.write(0, &mut download_buffer[..data_size]).await,
-            };
-        };
+        let write_task = AsyncTask::Flash(part_io, download_buffer, data_size);
         match self.enable_async_block_io {
             true => {
-                self.blk_io_executor.spawn_task(write_task)?;
+                let f = (self.task_runner)(write_task);
+                self.task_container.add_async(f).await;
+                self.task_container.poll_all();
                 let info = "An IO task is launched. To sync manually, run \"oem gbl-sync-blocks\".";
                 responder.send_info(info).await?
             }
-            _ => write_task.await,
+            _ => write_task.run().await,
         };
         // Checks if block is ready already and returns errors. This can be the case when the
         // operation is synchronous or runs into early errors.
@@ -336,63 +364,100 @@ pub trait GblTcpStream: TcpStream {
     fn accept_new(&mut self) -> bool;
 }
 
-/// Listens on the given USB and TCP channels and runs GBL fastboot.
+impl<'a, 'b, 'c, G, B, P, F> GblFastboot<'a, 'b, 'c, G, B, P, F>
+where
+    G: GblOps<'a>,
+    B: BufferPool,
+    F: Future,
+    P: PinItemContainer<Item = F>,
+{
+    /// Listens on the given USB and TCP channels and runs GBL fastboot.
+    async fn run(
+        &mut self,
+        mut usb: Option<impl GblUsbTransport>,
+        mut tcp: Option<impl GblTcpStream>,
+    ) {
+        if usb.is_none() && tcp.is_none() {
+            gbl_println!(self.gbl_ops, "No USB or TCP found for GBL Fastboot");
+            return;
+        }
+
+        let task_container = self.task_container();
+
+        // The fastboot command loop task for interacting with the remote host.
+        let cmd_loop_task = async {
+            loop {
+                if let Some(v) = usb.as_mut() {
+                    if v.has_packet() {
+                        let res = process_next_command(v, self).await;
+                        gbl_println!(self.gbl_ops, "GBL Fastboot USB session completes: {:?}", res);
+                    }
+                }
+
+                if let Some(v) = tcp.as_mut() {
+                    if v.accept_new() {
+                        let res = run_tcp_session(v, self).await;
+                        gbl_println!(self.gbl_ops, "GBL Fastboot TCP session completes: {:?}", res);
+                    }
+                }
+
+                yield_now().await;
+            }
+        };
+
+        // [Task] spawned by GBL fastboot.
+        let gbl_fb_tasks = async {
+            loop {
+                task_container.poll_all();
+                yield_now().await;
+            }
+        };
+
+        let _ = join(cmd_loop_task, gbl_fb_tasks).await;
+    }
+}
+
+/// Runs GBL fastboot with custom task container and given buffers.
 ///
 /// # Args:
 ///
 /// * `gbl_ops`: An instance of [GblOps].
-/// * `download_buffers`: An list of shared download buffers guarded by Mutex.
-/// * `task_executor`: An implementation of [TaskExecutor]
+/// * `task_container`: An implementation of [PinItemContainerCreator].
+/// * `buffer`: An implementation of [BufferPool].
 /// * `usb`: An optional implementation of [GblUsbTransport].
 /// * `tcp`: An optional implementation of [GblTcpStream].
-///
-/// # Lifetimes
-/// * `'a`: Lifetime of [GblOps].
-/// * `'b`: Lifetime of `download_buffers`.
-/// * `'c`: Lifetime captured by `task_executor`
-pub async fn run_gbl_fastboot<'a: 'c, 'b: 'c, 'c>(
+pub async fn run_gbl_fastboot_custom_container<'a>(
     gbl_ops: &mut impl GblOps<'a>,
-    buffer_pool: &'b Shared<impl BufferPool>,
-    task_executor: &(impl TasksExecutor<'c> + 'c),
-    mut usb: Option<impl GblUsbTransport>,
-    mut tcp: Option<impl GblTcpStream>,
+    mut task_container: impl PinItemContainerCreator,
+    buffer: impl BufferPool,
+    usb: Option<impl GblUsbTransport>,
+    tcp: Option<impl GblTcpStream>,
 ) {
-    if usb.is_none() && tcp.is_none() {
-        gbl_println!(gbl_ops, "No USB or TCP found for GBL Fastboot");
-        return;
-    }
+    let buffer = Shared::from(buffer);
+    let task_container = task_container.create(|| AsyncTask::None.run()).into();
+    GblFastboot::new(gbl_ops, &buffer, AsyncTask::run, &task_container).run(usb, tcp).await;
+}
 
-    // The fastboot command loop task for interacting with the remote host.
-    let cmd_loop_task = async {
-        let mut gbl_fb = GblFastboot::new(task_executor, gbl_ops, buffer_pool);
-        loop {
-            if let Some(v) = usb.as_mut() {
-                if v.has_packet() {
-                    let res = process_next_command(v, &mut gbl_fb).await;
-                    gbl_println!(gbl_fb.gbl_ops, "GBL Fastboot USB session completes: {:?}", res);
-                }
-            }
-
-            if let Some(v) = tcp.as_mut() {
-                if v.accept_new() {
-                    let res = run_tcp_session(v, &mut gbl_fb).await;
-                    gbl_println!(gbl_fb.gbl_ops, "GBL Fastboot TCP session completes: {:?}", res);
-                }
-            }
-
-            yield_now().await;
-        }
-    };
-
-    // [Task] spawned by GBL fastboot.
-    let gbl_fb_tasks = async {
-        loop {
-            task_executor.poll_all();
-            yield_now().await;
-        }
-    };
-
-    let _ = join(cmd_loop_task, gbl_fb_tasks).await;
+/// Runs GBL fastboot with `N` stack allocated async worker tasks and given buffers.
+///
+/// # Args:
+///
+/// * `gbl_ops`: An instance of [GblOps].
+/// * `buffer`: An implementation of [BufferPool].
+/// * `usb`: An optional implementation of [GblUsbTransport].
+/// * `tcp`: An optional implementation of [GblTcpStream].
+pub async fn run_gbl_fastboot<'a, const N: usize>(
+    gbl_ops: &mut impl GblOps<'a>,
+    buffer: impl BufferPool,
+    usb: Option<impl GblUsbTransport>,
+    tcp: Option<impl GblTcpStream>,
+) {
+    let buffer = Shared::from(buffer);
+    let mut tasks: [_; N] = from_fn(|_| AsyncTask::None.run());
+    // SAFETY: `tasks` is immeidately shadowed and thus guaranteed never moved.
+    let mut tasks: [_; N] = tasks.each_mut().map(|v| unsafe { Pin::new_unchecked(v) });
+    let task_container = FixedSizePinItemContainer::from(&mut tasks[..]).into();
+    GblFastboot::new(gbl_ops, &buffer, AsyncTask::run, &task_container).run(usb, tcp).await;
 }
 
 #[cfg(test)]
@@ -499,8 +564,9 @@ mod test {
         test_data.storage.add_raw_device("raw_1", [0x55u8; 8 * 1024]);
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
-        let blk_io_executor: TestGblFbExecutor = Default::default();
-        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let container =
+            FixedSizePinItemContainer::from(vec![Box::pin(AsyncTask::None.run())]).into();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, &dl_buffers, AsyncTask::run, &container);
 
         // Check different semantics
         check_var(&mut gbl_fb, "partition-size", "boot_a", "0x2000");
@@ -555,8 +621,8 @@ mod test {
         test_data.storage.add_raw_device("raw_1", [0x55u8; 8 * 1024]);
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
-        let blk_io_executor: TestGblFbExecutor = Default::default();
-        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let container: Shared<_> = vec![].into();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, &dl_buffers, AsyncTask::run, &container);
 
         let mut logger = TestVarSender(vec![]);
         block_on(gbl_fb.get_var_all(&mut logger)).unwrap();
@@ -619,8 +685,8 @@ mod test {
         test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
-        let blk_io_executor: TestGblFbExecutor = Default::default();
-        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let container: Shared<_> = vec![].into();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, &dl_buffers, AsyncTask::run, &container);
 
         // Missing mandatory block device ID for raw block partition.
         assert!(fetch(&mut gbl_fb, "//0/0".into(), 0, 0).is_err());
@@ -667,8 +733,8 @@ mod test {
         test_data.storage.add_gpt_device(disk_1);
         let (parts, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&parts);
-        let blk_io_executor: TestGblFbExecutor = Default::default();
-        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let container: Shared<_> = vec![].into();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, &dl_buffers, AsyncTask::run, &container);
 
         let off = 512;
         let size = 512;
@@ -707,8 +773,8 @@ mod test {
         test_data.storage.add_raw_device("raw_1", [0x55u8; 8 * 1024]);
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
-        let blk_io_executor: TestGblFbExecutor = Default::default();
-        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let container: Shared<_> = vec![].into();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, &dl_buffers, AsyncTask::run, &container);
 
         let expect_boot_a = include_bytes!("../../../libstorage/test/boot_a.bin");
         let expect_boot_b = include_bytes!("../../../libstorage/test/boot_b.bin");
@@ -768,8 +834,8 @@ mod test {
         test_data.storage.add_raw_device("raw_1", [0x55u8; 8 * 1024]);
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
-        let blk_io_executor: TestGblFbExecutor = Default::default();
-        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let container: Shared<_> = vec![].into();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, &dl_buffers, AsyncTask::run, &container);
 
         let expect_boot_a = include_bytes!("../../../libstorage/test/boot_a.bin");
         let expect_boot_b = include_bytes!("../../../libstorage/test/boot_b.bin");
@@ -797,8 +863,8 @@ mod test {
         test_data.storage.add_raw_device("raw", vec![0u8; raw.len()]);
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
-        let blk_io_executor: TestGblFbExecutor = Default::default();
-        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let container: Shared<_> = vec![].into();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, &dl_buffers, AsyncTask::run, &container);
 
         let download = sparse.to_vec();
         let resp: TestResponder = Default::default();
@@ -833,8 +899,8 @@ mod test {
         test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
-        let blk_io_executor: TestGblFbExecutor = Default::default();
-        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let container: Shared<_> = vec![].into();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, &dl_buffers, AsyncTask::run, &container);
         let resp: TestResponder = Default::default();
 
         // "oem gbl-sync-blocks" should return immediately when there is no pending IOs.
@@ -844,27 +910,25 @@ mod test {
             .unwrap()
             .is_ok());
 
+        // Flashes the "sparse" partition on the different block device.
+        set_download(&mut gbl_fb, sparse);
+        block_on(gbl_fb.flash("sparse", &resp)).unwrap();
+        check_var(&mut gbl_fb, "block-device", "0:status", "IO pending");
+
         // Flashes "boot_a".
         let expect_boot_a = flipped_bits(include_bytes!("../../../libstorage/test/boot_a.bin"));
         set_download(&mut gbl_fb, expect_boot_a.as_slice());
         block_on(gbl_fb.flash("boot_a", &resp)).unwrap();
-
-        // Flashes the "sparse" partition on the different block device.
-        set_download(&mut gbl_fb, sparse);
-        block_on(gbl_fb.flash("sparse", &resp)).unwrap();
-
-        // The two blocks should be in the pending state.
-        check_var(&mut gbl_fb, "block-device", "0:status", "IO pending");
         check_var(&mut gbl_fb, "block-device", "1:status", "IO pending");
 
         // There should be two disk IO tasks spawned.
-        assert_eq!(blk_io_executor.0.try_lock().unwrap().num_tasks(), 2);
+        assert_eq!(container.borrow_mut().size(), 2);
         {
             // "oem gbl-sync-blocks" should block.
             let oem_sync_blk_fut = &mut pin!(oem(&mut gbl_fb, "gbl-sync-blocks", &resp));
             assert!(poll(oem_sync_blk_fut).is_none());
             // Schedules the disk IO tasks to completion.
-            blk_io_executor.0.try_lock().unwrap().run();
+            container.run();
             // "oem gbl-sync-blocks" should now be able to finish.
             assert!(poll(oem_sync_blk_fut).unwrap().is_ok());
         }
@@ -888,8 +952,8 @@ mod test {
         test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
-        let blk_io_executor: TestGblFbExecutor = Default::default();
-        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let container: Shared<_> = vec![].into();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, &dl_buffers, AsyncTask::run, &container);
         let resp: TestResponder = Default::default();
 
         // Enable async IO.
@@ -910,15 +974,15 @@ mod test {
             // Previous IO has not completed. Block is busy.
             assert!(poll(flash_boot_b_fut).is_none());
             // There should only be the previous disk IO task for "boot_a".
-            assert_eq!(blk_io_executor.0.try_lock().unwrap().num_tasks(), 1);
+            assert_eq!(container.borrow_mut().size(), 1);
             // Schedule the disk IO task for "flash boot_a" to completion.
-            blk_io_executor.0.try_lock().unwrap().run();
+            container.run();
             // The blocked "flash boot_b" should now be able to finish.
             assert!(poll(flash_boot_b_fut).is_some());
             // There should be a disk IO task spawned for "flash boot_b".
-            assert_eq!(blk_io_executor.0.try_lock().unwrap().num_tasks(), 1);
+            assert_eq!(container.borrow_mut().size(), 1);
             // Schedule the disk IO tasks for "flash boot_b" to completion.
-            blk_io_executor.0.try_lock().unwrap().run();
+            container.run();
         }
 
         // Verifies flashed image.
@@ -941,8 +1005,8 @@ mod test {
         // Injects an error.
         partitions[0].partition_io(None).unwrap().dev().io().errors =
             [liberror::Error::Other(None)].into();
-        let blk_io_executor: TestGblFbExecutor = Default::default();
-        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let container: Shared<_> = vec![].into();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, &dl_buffers, AsyncTask::run, &container);
         let resp: TestResponder = Default::default();
 
         // Enable async IO.
@@ -954,7 +1018,7 @@ mod test {
         set_download(&mut gbl_fb, expect_boot_a.as_slice());
         block_on(gbl_fb.flash("boot_a", &resp)).unwrap();
         // Schedules the disk IO tasks to completion.
-        blk_io_executor.0.try_lock().unwrap().run();
+        container.run();
         // New flash to "boot_a" should fail due to previous error
         set_download(&mut gbl_fb, expect_boot_a.as_slice());
         assert!(block_on(gbl_fb.flash("boot_a", &resp)).is_err());
@@ -975,8 +1039,8 @@ mod test {
         test_data.storage.add_raw_device("raw", raw_b);
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
-        let blk_io_executor: TestGblFbExecutor = Default::default();
-        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let container: Shared<_> = vec![].into();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, &dl_buffers, AsyncTask::run, &container);
         let resp: TestResponder = Default::default();
 
         let boot_a = include_bytes!("../../../libstorage/test/boot_a.bin");
@@ -1030,8 +1094,8 @@ mod test {
         let mut test_data = TestData::new(128 * 1024, 2);
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
-        let blk_io_executor: TestGblFbExecutor = Default::default();
-        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let container: Shared<_> = vec![].into();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, &dl_buffers, AsyncTask::run, &container);
         let resp: TestResponder = Default::default();
         // Missing block device ID.
         assert!(block_on(oem(&mut gbl_fb, "gbl-set-default-block ", &resp)).is_err());
@@ -1045,8 +1109,8 @@ mod test {
         test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
-        let blk_io_executor: TestGblFbExecutor = Default::default();
-        let mut gbl_fb = GblFastboot::new(&blk_io_executor, &mut gbl_ops, &dl_buffers);
+        let container: Shared<_> = vec![].into();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, &dl_buffers, AsyncTask::run, &container);
         let resp: TestResponder = Default::default();
 
         block_on(oem(&mut gbl_fb, "gbl-enable-async-block-io", &resp)).unwrap();
@@ -1064,7 +1128,7 @@ mod test {
         assert!(!(*resp.okay_sent.try_lock().unwrap()));
         assert_eq!(resp.info_messages.try_lock().unwrap()[1], "Syncing storage...");
         // Schedules the disk IO tasks to completion.
-        blk_io_executor.0.try_lock().unwrap().run();
+        container.run();
         // The reboot can now complete.
         assert!(poll(&mut reboot_fut).is_some());
         assert!((*resp.okay_sent.try_lock().unwrap()));
@@ -1200,14 +1264,13 @@ mod test {
 
     #[test]
     fn test_run_gbl_fastboot() {
-        let mut test_data = TestData::new(128 * 1024, 2);
-        let (partitions, dl_buffers) = test_data.get();
+        let mut storage: FakeGblOpsStorage = Default::default();
+        let partitions = storage.as_partition_block_devices();
+        let buffers = vec![vec![0u8; 128 * 1024]];
         let mut gbl_ops = FakeGblOps::new(&partitions);
-        let executor: TestGblFbExecutor = Default::default();
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
-        let mut fb_fut =
-            pin!(run_gbl_fastboot(&mut gbl_ops, &dl_buffers, &executor, Some(usb), Some(tcp)));
+        let mut fb_fut = pin!(run_gbl_fastboot::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
 
         listener.add_usb_input(b"getvar:version-bootloader");
         listener.add_tcp_input(b"FB01");
@@ -1234,16 +1297,15 @@ mod test {
 
     #[test]
     fn test_run_gbl_fastboot_parallel_task() {
-        let mut test_data = TestData::new(128 * 1024, 2);
-        test_data.storage.add_raw_device("raw_0", [0u8; 4 * 1024]);
-        test_data.storage.add_raw_device("raw_1", [0u8; 8 * 1024]);
-        let (partitions, dl_buffers) = test_data.get();
+        let mut storage: FakeGblOpsStorage = Default::default();
+        storage.add_raw_device("raw_0", [0u8; 4 * 1024]);
+        storage.add_raw_device("raw_1", [0u8; 8 * 1024]);
+        let partitions = storage.as_partition_block_devices();
+        let buffers = vec![vec![0u8; 128 * 1024]];
         let mut gbl_ops = FakeGblOps::new(&partitions);
-        let executor: TestGblFbExecutor = Default::default();
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
-        let mut fb_fut =
-            pin!(run_gbl_fastboot(&mut gbl_ops, &dl_buffers, &executor, Some(usb), Some(tcp)));
+        let mut fb_fut = pin!(run_gbl_fastboot::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
 
         listener.add_usb_input(b"oem gbl-enable-async-block-io");
         listener.add_usb_input(format!("download:{:#x}", 4 * 1024).as_bytes());
