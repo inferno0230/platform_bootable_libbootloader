@@ -168,14 +168,27 @@ pub mod gbl_efi_os_configuration {
             pub fn fixup_bootconfig(
                 &self,
                 bootconfig: &[u8],
-                fixup: &mut [u8]
+                fixup: &mut [u8],
             ) -> Result<usize>;
-
-            /// Wraps `GBL_EFI_OS_CONFIGURATION_PROTOCOL.fixup_device_tree()`
-            pub fn fixup_device_tree(&self, device_tree: &mut [u8]) -> Result<()>;
         }
     }
 
     /// Map to the libefi name so code under test can just use one name.
     pub type GblOsConfigurationProtocol = MockGblOsConfigurationProtocol;
+}
+
+/// Mock os_configuration protocol.
+pub mod dt_fixup {
+    use super::*;
+
+    mock! {
+        /// Mock [efi::DtFixupProtocol].
+        pub DtFixupProtocol {
+            /// Wraps `EFI_DT_FIXUP_PROTOCOL.fixup()`
+            pub fn fixup(&self, device_tree: &mut [u8]) -> Result<()>;
+        }
+    }
+
+    /// Map to the libefi name so code under test can just use one name.
+    pub type DtFixupProtocol = MockDtFixupProtocol;
 }
