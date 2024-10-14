@@ -121,6 +121,27 @@ to specify their own custom fastboot triggers.
 Used for logging and debugging. Implementations must provide this protocol, but
 the functions may be no-ops.
 
+## Community Protocols
+
+Protocols defined by a community and used across the ecosystem, but not officially
+part of the UEFI specification. None of these custom protocols are required.
+
+### DtFixupProtocol
+
+* [`EFI_DT_FIXUP_PROTOCOL`](https://github.com/U-Boot-EFI/EFI_DT_FIXUP_PROTOCOL)
+* pptional
+
+This protocol allows the firmware (FW) to inspect the final device tree and apply
+necessary fixups.
+
+GBL will validate the applied changes and prevent booting if any of the security
+limitations (listed below) are violated. Any errors will be reported through the
+UEFI log.
+
+TODO (b/353272981): Add limitations
+
+This protocol was proposed by U-Boot and is currently used by the Kernel UEFI stub.
+
 ## GBL Custom Protocols
 
 These protocols are defined by GBL to provide specific functionality that is
@@ -159,9 +180,9 @@ addition to fastboot over TCP.
 * [`GBL_EFI_OS_CONFIGURATION_PROTOCOL`](./gbl_os_configuration_protocol.md)
 * optional: enables runtime fixups of OS data
 
-Used for runtime fixups of data provided to the OS such as command line and
-device tree. If not provided, the data in the OS images loaded from disk will
-be used without modification.
+Used for build and runtime fixups of data provided to the OS such as command line,
+bootconfig and device tree. If not provided, the data in the OS images loaded from
+disk will be used without modification.
 
 ### GblSlotProtocol
 
