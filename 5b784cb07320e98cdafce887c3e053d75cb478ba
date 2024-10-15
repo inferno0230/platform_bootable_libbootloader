@@ -46,6 +46,30 @@
       },
       "revId": "5b784cb07320e98cdafce887c3e053d75cb478ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a96b2c_49ed3c02",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-10-15T22:38:30Z",
+      "side": 1,
+      "message": "Ah, it\u0027s a shame.",
+      "parentUuid": "be4094f7_afe1379e",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 54
+      },
+      "revId": "5b784cb07320e98cdafce887c3e053d75cb478ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
