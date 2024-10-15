@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d901518_22a21130",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-10-15T22:13:49Z",
+      "side": 1,
+      "message": "nit:\nIt might be possible to simplify it with [`get_or_insert()`](https://doc.rust-lang.org/1.22.0/std/option/enum.Option.html#method.get_or_insert)\n```\nself.current_download_buffer.take_or_insert(self.buffer_pool.allocate_async().await).as_mut().unwrap()\n```",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 54
+      },
+      "revId": "5b784cb07320e98cdafce887c3e053d75cb478ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
