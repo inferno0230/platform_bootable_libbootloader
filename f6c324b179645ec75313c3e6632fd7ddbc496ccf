@@ -51,6 +51,51 @@
       "parentUuid": "4edf2e09_b40114b9",
       "revId": "f6c324b179645ec75313c3e6632fd7ddbc496ccf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb5ff84_7e1d6bff",
+        "filename": "gbl/libefi_types/defs/protocols/dt_fixup_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-15T10:44:46Z",
+      "side": 1,
+      "message": "Boot tests are failing because of u-boot implementation of `EFI_DT_FIXUP_PROTOCOL` which isn\u0027t compatible with Cuttlefish device tree. Going to disable it for Cuttlefish u-boot flavour with additional verification it isn\u0027t affect Ferrochrome flow.",
+      "fixSuggestions": [
+        {
+          "fixId": "d92825f2_aef6c27d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/dt_fixup_protocol.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "#include \"efi_types.h\"\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/protocols/dt_fixup_protocol.h",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "  EfiStatus (*fixup)(struct EfiDtFixupProtocol* self, EfiDeviceTree* fdt,\n                     EfiSize* buffer_size, uint32_t flags);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6c324b179645ec75313c3e6632fd7ddbc496ccf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
