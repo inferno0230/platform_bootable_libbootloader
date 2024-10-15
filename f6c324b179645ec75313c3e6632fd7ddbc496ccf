@@ -33,6 +33,24 @@
       "message": "Should you be doing something with this value after it is modified by `efi_call!`?",
       "revId": "f6c324b179645ec75313c3e6632fd7ddbc496ccf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da485915_36f69601",
+        "filename": "gbl/libefi/src/protocol/dt_fixup.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-15T10:04:59Z",
+      "side": 1,
+      "message": "Thank you for heads up. Updated size is getting identified by fdt header, `buffer_size` logic is getting fully handled by `@bufsize` of `efi_call!`.",
+      "parentUuid": "4edf2e09_b40114b9",
+      "revId": "f6c324b179645ec75313c3e6632fd7ddbc496ccf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
