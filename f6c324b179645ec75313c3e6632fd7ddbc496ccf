@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfab9866_9d00ea02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-10-15T08:27:09Z",
+      "side": 1,
+      "message": "Unsafe Rust LGTM.",
+      "revId": "f6c324b179645ec75313c3e6632fd7ddbc496ccf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4edf2e09_b40114b9",
+        "filename": "gbl/libefi/src/protocol/dt_fixup.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-10-15T08:27:09Z",
+      "side": 1,
+      "message": "Should you be doing something with this value after it is modified by `efi_call!`?",
+      "revId": "f6c324b179645ec75313c3e6632fd7ddbc496ccf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
