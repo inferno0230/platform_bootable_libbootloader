@@ -22,6 +22,30 @@
       },
       "revId": "5b784cb07320e98cdafce887c3e053d75cb478ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4094f7_afe1379e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-15T22:30:30Z",
+      "side": 1,
+      "message": "yeah that\u0027s a very tempting option. The issue is that `self.buffer_pool.allocate_async().await` will be evaluated first before calling `take_or_insert`. If `current_download_buffer` is already holding one and the only buffer from the pool, it will wait forever. `get_or_insert_with` is lazy evaluation but the closure can\u0027t be async.",
+      "parentUuid": "6d901518_22a21130",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 54
+      },
+      "revId": "5b784cb07320e98cdafce887c3e053d75cb478ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
