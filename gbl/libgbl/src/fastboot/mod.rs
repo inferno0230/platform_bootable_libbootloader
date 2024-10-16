@@ -277,7 +277,7 @@ where
         let mut uploader = responder.initiate_upload(size).await?;
         while curr < end {
             let to_send = min(usize::try_from(end - curr)?, buffer.len());
-            part_io.read(curr, &mut buffer[..to_send]).await?;
+            part_io.read(curr, (&mut buffer[..to_send]).into()).await?;
             uploader.upload(&mut buffer[..to_send]).await?;
             curr += u64::try_from(to_send)?;
         }
