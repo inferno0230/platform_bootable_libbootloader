@@ -21,7 +21,9 @@ use core::{
 };
 use fastboot::CommandError;
 use gbl_async::yield_now;
-use gbl_storage::{BlockInfo, BlockIo, Disk, Gpt, GptSyncResult, Partition as GptPartition};
+use gbl_storage::{
+    BlockInfo, BlockIo, Disk, Gpt, GptSyncResult, Partition as GptPartition, SliceMaybeUninit,
+};
 use liberror::Error;
 use safemath::SafeNum;
 use spin::mutex::{Mutex, MutexGuard};
@@ -275,12 +277,20 @@ impl<'a, B: BlockIo> PartitionIo<'a, '_, B> {
     }
 
     /// A helper to do read for simplifying error handling.
-    async fn do_read(&mut self, off: u64, out: &mut [u8]) -> Result<(), Error> {
+    async fn do_read(
+        &mut self,
+        off: u64,
+        out: &mut (impl SliceMaybeUninit + ?Sized),
+    ) -> Result<(), Error> {
         self.check_rw_range(off, out.len()).map(|v| self.blk.0.read(v, out))?.await
     }
 
     /// Reads from the partition.
-    pub async fn read(&mut self, off: u64, out: &mut [u8]) -> Result<(), Error> {
+    pub async fn read(
+        &mut self,
+        off: u64,
+        out: &mut (impl SliceMaybeUninit + ?Sized),
+    ) -> Result<(), Error> {
         let res = self.do_read(off, out).await;
         self.blk.1 = res.and(self.blk.1);
         res
@@ -357,7 +367,7 @@ pub async fn read_unique_partition(
     devs: &'_ [PartitionBlockDevice<'_, impl BlockIo>],
     part: &str,
     off: u64,
-    out: &mut [u8],
+    out: &mut (impl SliceMaybeUninit + ?Sized),
 ) -> Result<(), Error> {
     devs[check_part_unique(devs, part)?.0].partition_io(Some(part))?.read(off, out).await
 }

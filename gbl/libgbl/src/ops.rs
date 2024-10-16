@@ -24,7 +24,7 @@ use crate::{
 use core::ffi::CStr;
 use core::{fmt::Write, num::NonZeroUsize, result::Result};
 use gbl_async::block_on;
-use gbl_storage::BlockIo;
+use gbl_storage::{BlockIo, SliceMaybeUninit};
 use libutils::aligned_subslice;
 
 // Re-exports of types from other dependencies that appear in the APIs of this library.
@@ -91,7 +91,7 @@ where
         &mut self,
         part: &str,
         off: u64,
-        out: &mut [u8],
+        out: &mut (impl SliceMaybeUninit + ?Sized),
     ) -> Result<(), Error> {
         read_unique_partition(self.partitions()?, part, off, out).await
     }
@@ -101,7 +101,7 @@ where
         &mut self,
         part: &str,
         off: u64,
-        out: &mut [u8],
+        out: &mut (impl SliceMaybeUninit + ?Sized),
     ) -> Result<(), Error> {
         block_on(self.read_from_partition(part, off, out))
     }
