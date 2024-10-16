@@ -14,9 +14,9 @@
 
 //! This file provides APIs for loading, verifying and booting Fuchsia/Zircon.
 
-use crate::{gbl_print, gbl_println, GblOps, Result as GblResult};
+use crate::{gbl_print, gbl_println, image_buffer::ImageBuffer, GblOps, Result as GblResult};
 pub use abr::{get_and_clear_one_shot_bootloader, get_boot_slot, Ops as AbrOps, SlotIndex};
-use core::fmt::Write;
+use core::{fmt::Write, num::NonZeroUsize};
 use liberror::{Error, Result};
 use libutils::aligned_subslice;
 use safemath::SafeNum;
@@ -139,14 +139,41 @@ fn slot_cmd_line(slot: SlotIndex) -> &'static str {
 ///
 /// On success returns a pair containing: 1. the slice of the ZBI container with device ZBI items
 /// and 2. the slice of the relocated kernel at the tail.
-pub fn zircon_load_verify<'a, 'b>(
-    ops: &mut impl GblOps<'b>,
+pub fn zircon_load_verify<'a, 'b, 'c>(
+    ops: &mut impl GblOps<'a>,
     slot: Option<SlotIndex>,
     slot_booted_successfully: bool,
-    load: &'a mut [u8],
-) -> GblResult<(&'a mut [u8], &'a mut [u8])> {
-    let load = aligned_subslice(load, ZIRCON_KERNEL_ALIGN)?;
+) -> GblResult<(ImageBuffer<'b>, ImageBuffer<'c>)> {
+    // Todo make sure to include scratch pad space in requested size
+    let mut kernel_img =
+        ops.get_image_buffer("zbi_zircon", NonZeroUsize::new(128 * 1024 * 1024).unwrap()).unwrap(); // 128MB
+
+    // TODO(sergii) what is image size for zbi_items
+    let mut zbi_items_img =
+        ops.get_image_buffer("zbi_items", NonZeroUsize::new(128 * 1024 * 1024).unwrap()).unwrap(); // 128MB
+
+    // TODO(sergii) optimise, no need for init since we'll be writing to it. But need to change
+    // partition reading logic to accept uninit
+    kernel_img.as_mut().iter_mut().for_each(|u| {
+        u.write(0);
+    });
+    let capacity = kernel_img.capacity();
+    // SAFETY: buffer was fully initialized to 0s
+    unsafe {
+        kernel_img.advance_used(capacity).unwrap();
+    }
+    zbi_items_img.as_mut().iter_mut().for_each(|u| {
+        u.write(0);
+    });
+    let capacity = zbi_items_img.capacity();
+    // SAFETY: buffer was fully initialized to 0s
+    unsafe {
+        zbi_items_img.advance_used(capacity).unwrap();
+    }
+    let mut zbi_items = ZbiContainer::new(zbi_items_img.used())?;
+
     let zircon_part = zircon_part_name(slot);
+    let load = kernel_img.used();
 
     // Reads ZBI header to computes the total size of kernel.
     let mut zbi_header: ZbiHeader = Default::default();
@@ -159,16 +186,16 @@ pub fn zircon_load_verify<'a, 'b>(
     let kernel = load.get_mut(..image_length).ok_or(Error::BufferTooSmall(Some(image_length)))?;
     ops.read_from_partition_sync(zircon_part, 0, kernel)?;
 
+    gbl_print!(ops, "zircon_load_verify: zbi_items 3 len = {}.\n", zbi_items.iter().count());
     // Performs AVB verification.
-    zircon_verify_kernel(ops, slot, slot_booted_successfully, &mut load[..])?;
+    zircon_verify_kernel(ops, slot, slot_booted_successfully, &mut load[..], &mut zbi_items)?;
 
+    gbl_print!(ops, "zircon_load_verify: zbi_items 2 len = {}.\n", zbi_items.iter().count());
     // Append additional ZBI items.
-    let mut zbi_kernel = ZbiContainer::parse(&mut load[..])?;
-
     match slot {
         Some(slot) => {
             // Appends current slot item.
-            zbi_kernel.create_entry_with_payload(
+            zbi_items.create_entry_with_payload(
                 ZbiType::CmdLine,
                 0,
                 ZbiFlags::default(),
@@ -179,12 +206,32 @@ pub fn zircon_load_verify<'a, 'b>(
     }
 
     // Relocates the kernel to the tail to reserved extra memory that the kernel may require.
-    let (zbi_items, relocated) = relocate_to_tail(&mut load[..])?;
+    // TODO(sergii) check if there is no need for relocation
+    // let (zbi_items, relocated) = relocate_to_tail(&mut load[..])?;
 
+    gbl_print!(ops, "zircon_load_verify: zbi_items 1 len = {}.\n", zbi_items.iter().count());
     // Appends device specific ZBI items.
-    ops.zircon_add_device_zbi_items(&mut ZbiContainer::parse(&mut zbi_items[..])?)?;
+    ops.zircon_add_device_zbi_items(&mut zbi_items)?;
+    gbl_print!(
+        ops,
+        "zircon_load_verify: zbi_kernel len = {}\n",
+        ZbiContainer::parse(&load[..]).iter().count()
+    );
+    gbl_print!(
+        ops,
+        "zircon_load_verify: zbi_items 0 len = {}.\n header: {:?}\n",
+        zbi_items.iter().count(),
+        zbi_items.header
+    );
+    let tmp = ZbiContainer::parse(&zbi_items_img.used()[..]).unwrap();
+    gbl_print!(
+        ops,
+        "zircon_load_verify: zbi_items_img len = {}.\n header: {:?}\n",
+        tmp.iter().count(),
+        tmp.header
+    );
 
-    Ok((zbi_items, relocated))
+    Ok((zbi_items_img, kernel_img))
 }
 
 /// Loads and verifies the active slot kernel according to A/B/R.
@@ -198,15 +245,24 @@ pub fn zircon_load_verify<'a, 'b>(
 ///
 /// Returns a tuple containing: 1. the slice of the ZBI container with device ZBI items, 2. the
 /// slice of the relocated kernel, and 3. the selected slot index.
-pub fn zircon_load_verify_abr<'a, 'b>(
-    ops: &mut impl GblOps<'b>,
-    buffer: &'a mut [u8],
-) -> GblResult<(&'a mut [u8], &'a mut [u8], SlotIndex)> {
+pub fn zircon_load_verify_abr<'a, 'b, 'c>(
+    ops: &mut impl GblOps<'a>,
+) -> GblResult<(ImageBuffer<'b>, ImageBuffer<'c>, SlotIndex)> {
     let (slot, successful) = get_boot_slot(&mut GblAbrOps(ops), true);
     gbl_println!(ops, "Loading kernel from {}...", zircon_part_name(Some(slot)));
-    let (zbi_items, kernel) = zircon_load_verify(ops, Some(slot), successful, buffer)?;
+    let (mut zbi_items_img, mut kernel_img) = zircon_load_verify(ops, Some(slot), successful)?;
+    gbl_println!(
+        ops,
+        "zircon_load_verify_abr: zbi_kernel len = {}.",
+        ZbiContainer::parse(&kernel_img.used()[..])?.iter().count()
+    );
+    gbl_println!(
+        ops,
+        "zircon_load_verify_abr: zbi_items len = {}.",
+        ZbiContainer::parse(&zbi_items_img.used()[..])?.iter().count()
+    );
     gbl_println!(ops, "Successfully loaded slot: {}", zircon_part_name(Some(slot)));
-    Ok((zbi_items, kernel, slot))
+    Ok((zbi_items_img, kernel_img, slot))
 }
 
 /// Checks whether platform or A/B/R metadata instructs GBL to boot into fastboot mode.
