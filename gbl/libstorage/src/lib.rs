@@ -18,7 +18,12 @@
 #![cfg_attr(not(test), no_std)]
 #![allow(async_fn_in_trait)]
 
-use core::{cmp::max, ops::DerefMut};
+use core::{
+    cmp::max,
+    mem::{size_of_val, MaybeUninit},
+    ops::DerefMut,
+    slice::SliceIndex,
+};
 use liberror::{Error, Result};
 use safemath::SafeNum;
 
@@ -72,7 +77,7 @@ pub trait BlockIo {
     /// # Returns
     ///
     /// Returns true if exactly out.len() number of bytes are read. Otherwise false.
-    async fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<()>;
+    async fn read_blocks(&mut self, blk_offset: u64, out: impl SliceMaybeUninit) -> Result<()>;
 
     /// Write blocks of data to the block device
     ///
@@ -94,7 +99,7 @@ impl<T: BlockIo> BlockIo for &mut T {
         (*self).info()
     }
 
-    async fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<()> {
+    async fn read_blocks(&mut self, blk_offset: u64, out: impl SliceMaybeUninit) -> Result<()> {
         (*self).read_blocks(blk_offset, out).await
     }
 
@@ -111,7 +116,7 @@ impl BlockIo for BlockIoNull {
         unimplemented!();
     }
 
-    async fn read_blocks(&mut self, _: u64, _: &mut [u8]) -> Result<()> {
+    async fn read_blocks(&mut self, _: u64, _: impl SliceMaybeUninit) -> Result<()> {
         unimplemented!();
     }
 
@@ -128,19 +133,19 @@ pub fn is_aligned(value: impl Into<SafeNum>, alignment: impl Into<SafeNum>) -> R
 
 /// Check if `buffer` address is aligned to `alignment`
 /// It can fail if the remainider calculation fails overflow check.
-pub fn is_buffer_aligned(buffer: &[u8], alignment: u64) -> Result<bool> {
+pub fn is_buffer_aligned<T>(buffer: &[T], alignment: u64) -> Result<bool> {
     is_aligned(buffer.as_ptr() as usize, alignment)
 }
 
 /// Check read/write range and calculate offset in number of blocks.
-fn check_range(info: BlockInfo, offset: u64, buffer: &[u8]) -> Result<SafeNum> {
+fn check_range<T>(info: BlockInfo, offset: u64, buffer: &[T]) -> Result<SafeNum> {
     let offset: SafeNum = offset.into();
     let block_size: SafeNum = info.block_size.into();
     debug_assert!(is_aligned(offset, block_size)?, "{:?}, {:?}", offset, block_size);
-    debug_assert!(is_aligned(buffer.len(), block_size)?);
+    debug_assert!(is_aligned(size_of_val(buffer), block_size)?);
     debug_assert!(is_buffer_aligned(buffer, info.alignment)?);
     let blk_offset = offset / block_size;
-    let blk_count = SafeNum::from(buffer.len()) / block_size;
+    let blk_count = SafeNum::from(size_of_val(buffer)) / block_size;
     let end: u64 = (blk_offset + blk_count).try_into()?;
     match end <= info.num_blocks {
         true => Ok(blk_offset),
@@ -225,8 +230,8 @@ impl<T: BlockIo, S: DerefMut<Target = [u8]>> Disk<T, S> {
     /// * `offset`: Offset in number of bytes.
     /// * `out`: Buffer to store the read data.
     /// * Returns success when exactly `out.len()` number of bytes are read.
-    pub async fn read(&mut self, offset: u64, out: &mut [u8]) -> Result<()> {
-        read_async(&mut self.io, offset, out, &mut self.scratch).await
+    pub async fn read(&mut self, offset: u64, mut out: impl SliceMaybeUninit) -> Result<()> {
+        read_async(&mut self.io, offset, out.as_mut_maybe_uninit(), &mut self.scratch).await
     }
 
     /// Writes data to the device.
@@ -297,7 +302,7 @@ impl<T: BlockIo, S: DerefMut<Target = [u8]>> Disk<T, S> {
         gpt_cache: &mut Gpt<impl DerefMut<Target = [u8]>>,
         part_name: &str,
         offset: u64,
-        out: &mut [u8],
+        out: impl SliceMaybeUninit,
     ) -> Result<()> {
         let offset = gpt_cache.check_range(part_name, offset, out.len())?;
         self.read(offset, out).await
@@ -326,6 +331,81 @@ impl<T: BlockIo, S: DerefMut<Target = [u8]>> Disk<T, S> {
         let offset = gpt_cache.check_range(part_name, offset, data.len())?;
         self.write(offset, data).await
     }
+}
+
+/// Helper trait to pass `&mut [MaybeUninit<u8>]` or `&mut [u8]` to read functions.
+/// Read functions treats buffer as not initialized.
+pub trait SliceMaybeUninit {
+    /// Get `&[MaybeUninit<u8>]` representation
+    fn as_ref_maybe_uninit(&self) -> &[MaybeUninit<u8>];
+
+    /// Get `&mut [MaybeUninit<u8>]` representation
+    fn as_mut_maybe_uninit(&mut self) -> &mut [MaybeUninit<u8>];
+
+    /// Get slice length
+    fn len(&self) -> usize {
+        self.as_ref_maybe_uninit().len()
+    }
+
+    /// Returns mutable reference to element or subslice, or Error if index is out of bounds
+    fn get_mut<I>(&mut self, index: I) -> Result<&mut <I as SliceIndex<[MaybeUninit<u8>]>>::Output>
+    where
+        I: SliceIndex<[MaybeUninit<u8>]>,
+    {
+        self.as_mut_maybe_uninit().get_mut(index).ok_or(Error::BufferTooSmall(None))
+    }
+}
+
+impl SliceMaybeUninit for [u8] {
+    fn as_ref_maybe_uninit(&self) -> &[MaybeUninit<u8>] {
+        as_uninit(self)
+    }
+    fn as_mut_maybe_uninit(&mut self) -> &mut [MaybeUninit<u8>] {
+        as_uninit_mut(self)
+    }
+}
+
+impl SliceMaybeUninit for &mut [u8] {
+    fn as_ref_maybe_uninit(&self) -> &[MaybeUninit<u8>] {
+        as_uninit(self)
+    }
+    fn as_mut_maybe_uninit(&mut self) -> &mut [MaybeUninit<u8>] {
+        as_uninit_mut(self)
+    }
+}
+
+impl SliceMaybeUninit for [MaybeUninit<u8>] {
+    fn as_ref_maybe_uninit(&self) -> &[MaybeUninit<u8>] {
+        self
+    }
+    fn as_mut_maybe_uninit(&mut self) -> &mut [MaybeUninit<u8>] {
+        self
+    }
+}
+
+impl SliceMaybeUninit for &mut [MaybeUninit<u8>] {
+    fn as_ref_maybe_uninit(&self) -> &[MaybeUninit<u8>] {
+        self
+    }
+    fn as_mut_maybe_uninit(&mut self) -> &mut [MaybeUninit<u8>] {
+        self
+    }
+}
+
+/// Present initialized `&mut [u8]` buffer as `&mut [MaybeUninit<u8>]`
+pub fn as_uninit_mut(buf: &mut [u8]) -> &mut [MaybeUninit<u8>] {
+    // SAFETY:
+    // MaybeUninit<u8> has same size and alignment as u8.
+    // `data` is valid pointer to initialised u8 slice of size `buf.len()`
+    unsafe { core::slice::from_raw_parts_mut(buf.as_mut_ptr() as *mut MaybeUninit<u8>, buf.len()) }
+}
+
+/// Present initialized `&mut [u8]` buffer as `&mut [MaybeUninit<u8>]`
+pub fn as_uninit(buf: &[u8]) -> &[MaybeUninit<u8>] {
+    // SAFETY:
+    // MaybeUninit<u8> has same size and alignment as u8.
+    // `data` is valid pointer to initialised u8 slice of size `buf.len()`
+    unsafe { core::slice::from_raw_parts(buf.as_ptr() as *const MaybeUninit<u8>, buf.len()) }
 }
 
 #[cfg(test)]
