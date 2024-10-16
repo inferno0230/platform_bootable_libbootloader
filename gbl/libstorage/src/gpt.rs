@@ -412,7 +412,7 @@ impl<'a> GptCache<'a> {
                 &mut self.secondary_entries,
             ),
         };
-        read_async(io, header_start.try_into()?, header_bytes, scratch).await?;
+        read_async(io, header_start.try_into()?, (*header_bytes).into(), scratch).await?;
         let header =
             Ref::<_, GptHeader>::new_from_prefix(header_bytes.as_bytes()).unwrap().0.into_ref();
 
@@ -440,7 +440,7 @@ impl<'a> GptCache<'a> {
 
         // Load the entries
         let out = &mut entries[..entries_size.try_into()?];
-        read_async(io, entries_offset.try_into()?, out, scratch).await?;
+        read_async(io, entries_offset.try_into()?, out.into(), scratch).await?;
         // Validate entries crc32.
         Ok(header.entries_crc == crc32(out))
     }
