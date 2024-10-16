@@ -96,13 +96,13 @@ impl<'a, 'b, T: GblOps<'b>> AvbOps<'a> for GblAvbOps<'a, T> {
         let read_off = read_off.try_into().or(Err(IoError::RangeOutsidePartition))?;
         let read_sz =
             min(buffer.len(), read_sz.try_into().or(Err(IoError::RangeOutsidePartition))?);
-        self.gbl_ops.read_from_partition_sync(part_str, read_off, &mut buffer[..read_sz]).map_err(
-            |e| match e {
+        self.gbl_ops
+            .read_from_partition_sync(part_str, read_off, (&mut buffer[..read_sz]).into())
+            .map_err(|e| match e {
                 Error::NotFound => IoError::NoSuchPartition,
                 Error::ArithmeticOverflow(_) => IoError::RangeOutsidePartition,
                 _ => IoError::Io,
-            },
-        )?;
+            })?;
         Ok(read_sz)
     }
 

@@ -56,13 +56,15 @@ pub fn is_fuchsia_gpt(efi_entry: &EfiEntry) -> Result<()> {
     Ok(())
 }
 
+// TODO(sergiip) use single ZbiContainer for holding kernel and items.
+// Adding dummy skip block after kernel for scratch, recreating items container?
+// Or maybe original container should work
+
 /// Loads, verifies and boots Fuchsia according to A/B/R.
 pub fn fuchsia_boot_demo(efi_entry: EfiEntry) -> Result<()> {
     efi_println!(efi_entry, "Try booting as Fuchsia/Zircon");
 
-    // Allocates buffer for load.
-    let mut load_buffer = vec![0u8; 128 * 1024 * 1024]; // 128MB
-    let (_zbi_items, _kernel, slot) = {
+    let (mut zbi_items_img, mut _kernel_img, slot) = {
         let mut blks = find_block_devices(&efi_entry)?;
         let partitions = &blks.as_gbl_parts()?;
         let mut ops = Ops::new(&efi_entry, partitions);
@@ -70,9 +72,11 @@ pub fn fuchsia_boot_demo(efi_entry: EfiEntry) -> Result<()> {
         if zircon_check_enter_fastboot(&mut ops) {
             fastboot(&mut ops)?;
         }
-        zircon_load_verify_abr(&mut ops, &mut load_buffer)?
+        zircon_load_verify_abr(&mut ops)?
     };
     efi_println!(efi_entry, "Booting from slot: {}", zircon_part_name(Some(slot)));
+
+    let _zbi_items = zbi_items_img.used();
 
     #[cfg(target_arch = "aarch64")]
     {
@@ -85,7 +89,7 @@ pub fn fuchsia_boot_demo(efi_entry: EfiEntry) -> Result<()> {
         let _ = efi::exit_boot_services(efi_entry, remains).unwrap();
         // SAFETY: The kernel has passed libavb verification or device is unlocked, in which case we
         // assume the caller has addressed all safety and security concerns.
-        unsafe { boot::aarch64::jump_zircon_el2_or_lower(_kernel, _zbi_items) };
+        unsafe { boot::aarch64::jump_zircon_el2_or_lower(_kernel_img.used(), _zbi_items) };
     }
 
     #[cfg(any(target_arch = "x86_64", target_arch = "x86"))]
@@ -93,6 +97,7 @@ pub fn fuchsia_boot_demo(efi_entry: EfiEntry) -> Result<()> {
         const BUFFER_SIZE: usize = 32 * 1024 / 2;
         let mut mem_map_buf = [0u8; BUFFER_SIZE];
         let mut zbi_items = zbi::ZbiContainer::parse(&mut _zbi_items[..])?;
+        efi_println!(efi_entry, "zbi_items len = {}", zbi_items.container_size()?);
         let efi_memory_attribute_table = get_efi_mem_attr(&efi_entry).ok_or(Error::InvalidInput)?;
 
         // `exit_boot_service` returnes EFI memory map that is used to derive and append MEM_CONFIG
@@ -103,7 +108,7 @@ pub fn fuchsia_boot_demo(efi_entry: EfiEntry) -> Result<()> {
 
         // SAFETY: The kernel has passed libavb verification or device is unlocked, in which case we
         // assume the caller has addressed all safety and security concerns.
-        unsafe { boot::x86::zbi_boot(_kernel, _zbi_items) };
+        unsafe { boot::x86::zbi_boot(_kernel_img.used(), _zbi_items) };
     }
 
     #[cfg(target_arch = "riscv64")]

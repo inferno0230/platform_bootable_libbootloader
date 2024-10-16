@@ -18,7 +18,11 @@
 #![cfg_attr(not(test), no_std)]
 #![allow(async_fn_in_trait)]
 
-use core::{cmp::max, ops::DerefMut};
+use core::{
+    cmp::max,
+    mem::{size_of_val, MaybeUninit},
+    ops::{Deref, DerefMut, Index, IndexMut, Range, RangeFrom, RangeFull, RangeTo},
+};
 use liberror::{Error, Result};
 use safemath::SafeNum;
 
@@ -72,7 +76,7 @@ pub trait BlockIo {
     /// # Returns
     ///
     /// Returns true if exactly out.len() number of bytes are read. Otherwise false.
-    async fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<()>;
+    async fn read_blocks(&mut self, blk_offset: u64, out: BufferMaybeUninit<'_>) -> Result<()>;
 
     /// Write blocks of data to the block device
     ///
@@ -94,7 +98,7 @@ impl<T: BlockIo> BlockIo for &mut T {
         (*self).info()
     }
 
-    async fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<()> {
+    async fn read_blocks(&mut self, blk_offset: u64, out: BufferMaybeUninit<'_>) -> Result<()> {
         (*self).read_blocks(blk_offset, out).await
     }
 
@@ -111,7 +115,7 @@ impl BlockIo for BlockIoNull {
         unimplemented!();
     }
 
-    async fn read_blocks(&mut self, _: u64, _: &mut [u8]) -> Result<()> {
+    async fn read_blocks(&mut self, _: u64, _: BufferMaybeUninit<'_>) -> Result<()> {
         unimplemented!();
     }
 
@@ -128,19 +132,19 @@ pub fn is_aligned(value: impl Into<SafeNum>, alignment: impl Into<SafeNum>) -> R
 
 /// Check if `buffer` address is aligned to `alignment`
 /// It can fail if the remainider calculation fails overflow check.
-pub fn is_buffer_aligned(buffer: &[u8], alignment: u64) -> Result<bool> {
+pub fn is_buffer_aligned<T>(buffer: &[T], alignment: u64) -> Result<bool> {
     is_aligned(buffer.as_ptr() as usize, alignment)
 }
 
 /// Check read/write range and calculate offset in number of blocks.
-fn check_range(info: BlockInfo, offset: u64, buffer: &[u8]) -> Result<SafeNum> {
+fn check_range<T>(info: BlockInfo, offset: u64, buffer: &[T]) -> Result<SafeNum> {
     let offset: SafeNum = offset.into();
     let block_size: SafeNum = info.block_size.into();
     debug_assert!(is_aligned(offset, block_size)?, "{:?}, {:?}", offset, block_size);
-    debug_assert!(is_aligned(buffer.len(), block_size)?);
+    debug_assert!(is_aligned(size_of_val(buffer), block_size)?);
     debug_assert!(is_buffer_aligned(buffer, info.alignment)?);
     let blk_offset = offset / block_size;
-    let blk_count = SafeNum::from(buffer.len()) / block_size;
+    let blk_count = SafeNum::from(size_of_val(buffer)) / block_size;
     let end: u64 = (blk_offset + blk_count).try_into()?;
     match end <= info.num_blocks {
         true => Ok(blk_offset),
@@ -225,7 +229,7 @@ impl<T: BlockIo, S: DerefMut<Target = [u8]>> Disk<T, S> {
     /// * `offset`: Offset in number of bytes.
     /// * `out`: Buffer to store the read data.
     /// * Returns success when exactly `out.len()` number of bytes are read.
-    pub async fn read(&mut self, offset: u64, out: &mut [u8]) -> Result<()> {
+    pub async fn read(&mut self, offset: u64, out: BufferMaybeUninit<'_>) -> Result<()> {
         read_async(&mut self.io, offset, out, &mut self.scratch).await
     }
 
@@ -297,7 +301,7 @@ impl<T: BlockIo, S: DerefMut<Target = [u8]>> Disk<T, S> {
         gpt_cache: &mut Gpt<impl DerefMut<Target = [u8]>>,
         part_name: &str,
         offset: u64,
-        out: &mut [u8],
+        out: BufferMaybeUninit<'_>,
     ) -> Result<()> {
         let offset = gpt_cache.check_range(part_name, offset, out.len())?;
         self.read(offset, out).await
@@ -326,6 +330,120 @@ impl<T: BlockIo, S: DerefMut<Target = [u8]>> Disk<T, S> {
         let offset = gpt_cache.check_range(part_name, offset, data.len())?;
         self.write(offset, data).await
     }
+}
+
+/// Helper type to pass `&mut [MaybeUninit<u8>]` or `&mut [u8]` to read functions.
+/// Read functions treats buffer as not initialized.
+pub struct BufferMaybeUninit<'a>(&'a mut [MaybeUninit<u8>]);
+
+impl<'a> From<&'a mut [u8]> for BufferMaybeUninit<'a> {
+    fn from(buf: &'a mut [u8]) -> Self {
+        BufferMaybeUninit(as_uninit_mut(buf))
+    }
+}
+
+impl<'a> From<&'a mut [MaybeUninit<u8>]> for BufferMaybeUninit<'a> {
+    fn from(buf: &'a mut [MaybeUninit<u8>]) -> Self {
+        BufferMaybeUninit(buf)
+    }
+}
+
+impl AsRef<[MaybeUninit<u8>]> for BufferMaybeUninit<'_> {
+    fn as_ref(&self) -> &[MaybeUninit<u8>] {
+        self.0
+    }
+}
+
+impl AsMut<[MaybeUninit<u8>]> for BufferMaybeUninit<'_> {
+    fn as_mut(&mut self) -> &mut [MaybeUninit<u8>] {
+        self.0
+    }
+}
+
+impl Index<Range<usize>> for BufferMaybeUninit<'_> {
+    type Output = [MaybeUninit<u8>];
+
+    fn index(&self, index: Range<usize>) -> &Self::Output {
+        &self.as_ref()[index]
+    }
+}
+impl Index<RangeTo<usize>> for BufferMaybeUninit<'_> {
+    type Output = [MaybeUninit<u8>];
+
+    fn index(&self, index: RangeTo<usize>) -> &Self::Output {
+        &self.as_ref()[index]
+    }
+}
+impl Index<RangeFrom<usize>> for BufferMaybeUninit<'_> {
+    type Output = [MaybeUninit<u8>];
+
+    fn index(&self, index: RangeFrom<usize>) -> &Self::Output {
+        &self.as_ref()[index]
+    }
+}
+impl Index<RangeFull> for BufferMaybeUninit<'_> {
+    type Output = [MaybeUninit<u8>];
+
+    fn index(&self, index: RangeFull) -> &Self::Output {
+        &self.as_ref()[index]
+    }
+}
+
+impl IndexMut<Range<usize>> for BufferMaybeUninit<'_> {
+    fn index_mut(&mut self, index: Range<usize>) -> &mut Self::Output {
+        &mut self.as_mut()[index]
+    }
+}
+impl IndexMut<RangeTo<usize>> for BufferMaybeUninit<'_> {
+    fn index_mut(&mut self, index: RangeTo<usize>) -> &mut Self::Output {
+        &mut self.as_mut()[index]
+    }
+}
+impl IndexMut<RangeFrom<usize>> for BufferMaybeUninit<'_> {
+    fn index_mut(&mut self, index: RangeFrom<usize>) -> &mut Self::Output {
+        &mut self.as_mut()[index]
+    }
+}
+impl IndexMut<RangeFull> for BufferMaybeUninit<'_> {
+    fn index_mut(&mut self, index: RangeFull) -> &mut Self::Output {
+        &mut self.as_mut()[index]
+    }
+}
+
+impl<'a> Deref for BufferMaybeUninit<'a> {
+    type Target = [MaybeUninit<u8>];
+
+    fn deref(&self) -> &Self::Target {
+        self.0
+    }
+}
+
+impl DerefMut for BufferMaybeUninit<'_> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut *self.0
+    }
+}
+
+impl BufferMaybeUninit<'_> {
+    fn len(&self) -> usize {
+        self.0.len()
+    }
+}
+
+/// Present initialized `&mut [u8]` buffer as `&mut [MaybeUninit<u8>]`
+pub fn as_uninit_mut(buf: &mut [u8]) -> &mut [MaybeUninit<u8>] {
+    // SAFETY:
+    // MaybeUninit<u8> has same size and alignment as u8.
+    // `data` is valid pointer to initialised u8 slice of size `buf.len()`
+    unsafe { core::slice::from_raw_parts_mut(buf.as_mut_ptr() as *mut MaybeUninit<u8>, buf.len()) }
+}
+
+/// Present initialized `&mut [u8]` buffer as `&mut [MaybeUninit<u8>]`
+pub fn as_uninit(buf: &[u8]) -> &[MaybeUninit<u8>] {
+    // SAFETY:
+    // MaybeUninit<u8> has same size and alignment as u8.
+    // `data` is valid pointer to initialised u8 slice of size `buf.len()`
+    unsafe { core::slice::from_raw_parts(buf.as_ptr() as *const MaybeUninit<u8>, buf.len()) }
 }
 
 #[cfg(test)]

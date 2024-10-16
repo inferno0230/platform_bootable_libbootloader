@@ -630,18 +630,18 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
         };
 
         // Loads the header
-        read_async(io, header_start, header.as_bytes_mut(), scratch).await?;
+        read_async(io, header_start, header.as_bytes_mut().into(), scratch).await?;
         // Checks header.
         check_header(io, &header, matches!(hdr_type, HeaderType::Primary))?;
         // Loads the entries.
         let entries_size = SafeNum::from(header.entries_count) * GPT_ENTRY_SIZE;
         let entries_offset = SafeNum::from(header.entries) * blk_sz;
-        let out = &mut entries.as_bytes_mut().get_mut(..entries_size.try_into().unwrap()).ok_or(
+        let out = entries.as_bytes_mut().get_mut(..entries_size.try_into().unwrap()).ok_or(
             Error::BufferTooSmall(Some(
                 gpt_buffer_size(header.entries_count.try_into().unwrap()).unwrap(),
             )),
         )?;
-        read_async(io, entries_offset.try_into().unwrap(), out, scratch).await?;
+        read_async(io, entries_offset.try_into().unwrap(), out.into(), scratch).await?;
         // Checks entries.
         check_entries(&header, entries.as_bytes())
     }
