@@ -15,7 +15,7 @@
 //! This file implements storage and partition logic for libgbl.
 
 use crate::fastboot::sparse::{is_sparse_image, write_sparse_image, SparseRawWriter};
-use core::mem::swap;
+use core::mem::{swap, MaybeUninit};
 use fastboot::CommandError;
 use gbl_async::yield_now;
 use gbl_storage::{AsyncBlockDevice, BlockInfo, BlockIoAsync, GptCache, Partition as GptPartition};
@@ -252,12 +252,12 @@ impl<'a, B: BlockIoAsync> PartitionIo<'a, '_, B> {
     }
 
     /// A helper to do read for simplifying error handling.
-    async fn do_read(&mut self, off: u64, out: &mut [u8]) -> Result<(), Error> {
+    async fn do_read(&mut self, off: u64, out: &mut [MaybeUninit<u8>]) -> Result<(), Error> {
         self.check_rw_range(off, out.len()).map(|v| self.blk.0.read(v, out))?.await
     }
 
     /// Reads from the partition.
-    pub async fn read(&mut self, off: u64, out: &mut [u8]) -> Result<(), Error> {
+    pub async fn read(&mut self, off: u64, out: &mut [MaybeUninit<u8>]) -> Result<(), Error> {
         let res = self.do_read(off, out).await;
         self.blk.1 = res.and(self.blk.1);
         res
@@ -334,7 +334,7 @@ pub async fn read_unique_partition(
     devs: &'_ [PartitionBlockDevice<'_, impl BlockIoAsync>],
     part: &str,
     off: u64,
-    out: &mut [u8],
+    out: &mut [MaybeUninit<u8>],
 ) -> Result<(), Error> {
     devs[check_part_unique(devs, part)?.0].partition_io(Some(part))?.read(off, out).await
 }

@@ -35,6 +35,7 @@ use fastboot::{
     UploadBuilder, Uploader, VarInfoSender,
 };
 use gbl_async::{join, yield_now};
+use gbl_storage::as_uninit_mut;
 use liberror::Error;
 use safemath::SafeNum;
 
@@ -277,7 +278,7 @@ where
         let mut uploader = responder.initiate_upload(size).await?;
         while curr < end {
             let to_send = min(usize::try_from(end - curr)?, buffer.len());
-            part_io.read(curr, &mut buffer[..to_send]).await?;
+            part_io.read(curr, as_uninit_mut(&mut buffer[..to_send])).await?;
             uploader.upload(&mut buffer[..to_send]).await?;
             curr += u64::try_from(to_send)?;
         }

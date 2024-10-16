@@ -16,6 +16,7 @@
 
 use crate::efi_call;
 use crate::protocol::{Protocol, ProtocolInfo};
+use core::mem::MaybeUninit;
 use efi_types::{EfiBlockIoMedia, EfiBlockIoProtocol, EfiGuid};
 use liberror::{Error, Result};
 
@@ -32,7 +33,7 @@ impl ProtocolInfo for BlockIoProtocol {
 // Protocol interface wrappers.
 impl Protocol<'_, BlockIoProtocol> {
     /// Wrapper of `EFI_BLOCK_IO_PROTOCOL.read_blocks()`
-    pub fn read_blocks(&self, lba: u64, buffer: &mut [u8]) -> Result<()> {
+    pub fn read_blocks(&self, lba: u64, buffer: &mut [MaybeUninit<u8>]) -> Result<()> {
         // SAFETY:
         // `self.interface()?` guarantees self.interface is non-null and points to a valid object
         // established by `Protocol::new()`.

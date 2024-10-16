@@ -19,7 +19,8 @@ use crate::{
 };
 use avb::{slot_verify, Descriptor, HashtreeErrorMode, Ops as _, SlotVerifyError, SlotVerifyFlags};
 use core::ffi::CStr;
-use zbi::{merge_within, ZbiContainer};
+use zbi::ZbiContainer;
+use zerocopy::ByteSliceMut;
 
 /// Helper for getting the A/B/R suffix.
 fn slot_suffix(slot: Option<SlotIndex>) -> Option<&'static CStr> {
@@ -31,14 +32,14 @@ fn slot_suffix(slot: Option<SlotIndex>) -> Option<&'static CStr> {
 }
 
 /// Verifies a loaded ZBI kernel.
-pub(crate) fn zircon_verify_kernel<'a, 'b>(
+pub(crate) fn zircon_verify_kernel<'a, 'b, 'c, B: ByteSliceMut + PartialEq>(
     gbl_ops: &mut impl GblOps<'b>,
     slot: Option<SlotIndex>,
     slot_booted_successfully: bool,
     zbi_kernel: &'a mut [u8],
+    zbi_items: &mut ZbiContainer<B>,
 ) -> GblResult<()> {
-    let (kernel, desc_buf) = zbi_split_unused_buffer(&mut zbi_kernel[..])?;
-    let desc_zbi_off = kernel.len();
+    let (kernel, _) = zbi_split_unused_buffer(&mut zbi_kernel[..])?;
 
     // Determines verify flags and error mode.
     let unlocked = gbl_ops.avb_read_is_device_unlocked()?;
@@ -80,13 +81,12 @@ pub(crate) fn zircon_verify_kernel<'a, 'b>(
         };
 
         // Collects ZBI items from vbmetadata and appends to the `desc_buf` buffer.
-        let mut desc_container = ZbiContainer::new(&mut desc_buf[..])?;
         for vbmeta_data in verify_data.vbmeta_data() {
             for prop in vbmeta_data.descriptors()?.iter().filter_map(|d| match d {
                 Descriptor::Property(p) if p.key.starts_with("zbi") => Some(p),
                 _ => None,
             }) {
-                desc_container.extend_unaligned(prop.value)?;
+                zbi_items.extend_unaligned(prop.value)?;
             }
         }
 
@@ -110,8 +110,12 @@ pub(crate) fn zircon_verify_kernel<'a, 'b>(
         }
     }
 
-    // Merges the vbmeta descriptor ZBI container into the ZBI kernel container.
-    Ok(merge_within(zbi_kernel, desc_zbi_off).map(|_| ())?)
+    // Move ZBI items from kernel to items
+    let zbi_container = ZbiContainer::parse(&mut kernel[..])?;
+    let mut items_iter = zbi_container.iter();
+    items_iter.next(); // Skip first kernel item
+    zbi_items.extend_items(items_iter)?;
+    Ok(())
 }
 
 #[cfg(test)]
