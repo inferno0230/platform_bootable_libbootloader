@@ -21,7 +21,7 @@ use efi::{
 };
 use efi_types::EfiBlockIoMedia;
 use gbl_async::block_on;
-use gbl_storage::{AsyncBlockDevice, BlockInfo, BlockIoAsync, GptCache};
+use gbl_storage::{AsyncBlockDevice, BlockInfo, BlockIoAsync, BufferMaybeUninit, GptCache};
 use liberror::Error;
 use libgbl::partition::{check_part_unique, Partition, PartitionBlockDevice};
 use safemath::SafeNum;
@@ -57,7 +57,11 @@ impl BlockIoAsync for EfiBlockDeviceIo<'_> {
         (*self).info()
     }
 
-    async fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<(), Error> {
+    async fn read_blocks(
+        &mut self,
+        blk_offset: u64,
+        out: BufferMaybeUninit<'_>,
+    ) -> Result<(), Error> {
         match self {
             EfiBlockDeviceIo::Sync(v) => v.read_blocks(blk_offset, out),
             EfiBlockDeviceIo::Async(v) => v.read_blocks_ex(blk_offset, out).await,

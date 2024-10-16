@@ -43,10 +43,10 @@
 //!         }
 //!     }
 //!
-//!     fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<(), Error> {
+//!     fn read_blocks(&mut self, blk_offset: u64, out: BufferMaybeUninit<'_>]) -> Result<(), Error> {
 //!         let start = blk_offset * self.info().block_size;
 //!         let end = start + out.len() as u64;
-//!         out.clone_from_slice(&self.storage[start as usize..end as usize]);
+//!         out.0.clone_from_slice(&self.storage[start as usize..end as usize]);
 //!         Ok(())
 //!     }
 //!
@@ -117,6 +117,8 @@ use safemath::SafeNum;
 mod algorithm;
 pub use algorithm::{read_async, write_async, AsyncAsSync, SyncAsAsync};
 
+use core::mem::{size_of_val, MaybeUninit};
+use core::ops::{Deref, DerefMut};
 use liberror::{Error, Result};
 
 /// `BlockInfo` contains information for a block device.
@@ -156,7 +158,7 @@ pub trait BlockIoAsync {
     /// # Returns
     ///
     /// Returns true if exactly out.len() number of bytes are read. Otherwise false.
-    async fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<()>;
+    async fn read_blocks(&mut self, blk_offset: u64, out: BufferMaybeUninit<'_>) -> Result<()>;
 
     /// Write blocks of data to the block device
     ///
@@ -178,7 +180,7 @@ impl<T: BlockIoAsync> BlockIoAsync for &mut T {
         (*self).info()
     }
 
-    async fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<()> {
+    async fn read_blocks(&mut self, blk_offset: u64, out: BufferMaybeUninit<'_>) -> Result<()> {
         (*self).read_blocks(blk_offset, out).await
     }
 
@@ -195,7 +197,7 @@ impl BlockIoAsync for BlockIoNull {
         unimplemented!();
     }
 
-    async fn read_blocks(&mut self, _: u64, _: &mut [u8]) -> Result<()> {
+    async fn read_blocks(&mut self, _: u64, _: BufferMaybeUninit<'_>) -> Result<()> {
         unimplemented!();
     }
 
@@ -221,7 +223,7 @@ pub trait BlockIoSync {
     /// # Returns
     ///
     /// Returns true if exactly out.len() number of bytes are read. Otherwise false.
-    fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<()>;
+    fn read_blocks(&mut self, blk_offset: u64, out: BufferMaybeUninit<'_>) -> Result<()>;
 
     /// Write blocks of data to the block device
     ///
@@ -243,7 +245,7 @@ impl BlockIoSync for &mut dyn BlockIoSync {
         (*self).info()
     }
 
-    fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<()> {
+    fn read_blocks(&mut self, blk_offset: u64, out: BufferMaybeUninit<'_>) -> Result<()> {
         (*self).read_blocks(blk_offset, out)
     }
 
@@ -257,7 +259,7 @@ impl<T: BlockIoAsync> BlockIoSync for T {
         (*self).info()
     }
 
-    fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<()> {
+    fn read_blocks(&mut self, blk_offset: u64, out: BufferMaybeUninit<'_>) -> Result<()> {
         block_on((*self).read_blocks(blk_offset, out))
     }
 
@@ -320,9 +322,12 @@ pub trait AsBlockDevice {
     /// * `out`: Buffer to store the read data.
     ///
     /// * Returns success when exactly `out.len()` number of bytes are read.
-    fn read(&mut self, offset: u64, out: &mut [u8]) -> Result<()> {
+    fn read(&mut self, offset: u64, mut out: BufferMaybeUninit<'_>) -> Result<()> {
         with_partitioned_scratch(self, |io, alignment, _, _| {
-            block_on(AsyncBlockDevice::new(SyncAsAsync::new(io), alignment)?.read(offset, out))
+            block_on(
+                AsyncBlockDevice::new(SyncAsAsync::new(io), alignment)?
+                    .read(offset, out.as_mut().into()),
+            )
         })?
     }
 
@@ -385,7 +390,12 @@ pub trait AsBlockDevice {
     /// # Returns
     ///
     /// Returns success when exactly `out.len()` of bytes are read successfully.
-    fn read_gpt_partition(&mut self, part_name: &str, offset: u64, out: &mut [u8]) -> Result<()> {
+    fn read_gpt_partition(
+        &mut self,
+        part_name: &str,
+        offset: u64,
+        out: BufferMaybeUninit<'_>,
+    ) -> Result<()> {
         let offset = with_partitioned_scratch(self, |_, _, gpt_buffer, _| {
             check_gpt_rw_params(gpt_buffer, part_name, offset, out.len())
         })??;
@@ -512,19 +522,19 @@ pub fn is_aligned(value: SafeNum, alignment: SafeNum) -> Result<bool> {
 
 /// Check if `buffer` address is aligned to `alignment`
 /// It can fail if the remainider calculation fails overflow check.
-pub fn is_buffer_aligned(buffer: &[u8], alignment: u64) -> Result<bool> {
+pub fn is_buffer_aligned<T>(buffer: &[T], alignment: u64) -> Result<bool> {
     is_aligned((buffer.as_ptr() as usize).into(), alignment.into())
 }
 
 /// Check read/write range and calculate offset in number of blocks.
-fn check_range(info: BlockInfo, offset: u64, buffer: &[u8]) -> Result<SafeNum> {
+fn check_range<T>(info: BlockInfo, offset: u64, buffer: &[T]) -> Result<SafeNum> {
     let offset: SafeNum = offset.into();
     let block_size: SafeNum = info.block_size.into();
     debug_assert!(is_aligned(offset, block_size)?, "{:?}, {:?}", offset, block_size);
-    debug_assert!(is_aligned(buffer.len().into(), block_size)?);
+    debug_assert!(is_aligned(size_of_val(buffer).into(), block_size)?);
     debug_assert!(is_buffer_aligned(buffer, info.alignment)?);
     let blk_offset = offset / block_size;
-    let blk_count = SafeNum::from(buffer.len()) / block_size;
+    let blk_count = SafeNum::from(size_of_val(buffer)) / block_size;
     let end: u64 = (blk_offset + blk_count).try_into()?;
     match end <= info.num_blocks {
         true => Ok(blk_offset),
@@ -588,7 +598,7 @@ impl<'a, T: BlockIoAsync> AsyncBlockDevice<'a, T> {
     /// * `offset`: Offset in number of bytes.
     /// * `out`: Buffer to store the read data.
     /// * Returns success when exactly `out.len()` number of bytes are read.
-    pub async fn read(&mut self, offset: u64, data: &mut [u8]) -> Result<()> {
+    pub async fn read(&mut self, offset: u64, data: BufferMaybeUninit<'_>) -> Result<()> {
         read_async(&mut self.io, offset, data, self.scratch).await
     }
 
@@ -634,7 +644,7 @@ impl<'a, T: BlockIoAsync> AsyncBlockDevice<'a, T> {
         gpt_cache: &GptCache<'_>,
         part_name: &str,
         offset: u64,
-        out: &mut [u8],
+        out: BufferMaybeUninit<'_>,
     ) -> Result<()> {
         let offset = gpt_cache.check_range(part_name, offset, out.len())?;
         self.read(offset, out).await
@@ -738,7 +748,7 @@ impl<'a, T: BlockIoAsync> AsyncGptDevice<'a, T> {
         &mut self,
         part_name: &str,
         offset: u64,
-        out: &mut [u8],
+        out: BufferMaybeUninit<'_>,
     ) -> Result<()> {
         self.blk.read_gpt_partition(&mut self.gpt_cache, part_name, offset, out).await
     }
@@ -810,7 +820,7 @@ pub async fn read_unique_gpt_partition<'a, B: BlockIoAsync>(
     devs: &'a mut (impl AsAsyncGptDeviceIter<BlockIo<'a> = B> + ?Sized),
     part: &str,
     off: u64,
-    out: &mut [u8],
+    out: BufferMaybeUninit<'_>,
 ) -> Result<()> {
     check_part_unique(devs, part)?.2.read_gpt_partition(part, off, out).await
 }
@@ -823,6 +833,70 @@ pub async fn write_unique_gpt_partition<'a, B: BlockIoAsync>(
     data: &mut [u8],
 ) -> Result<()> {
     check_part_unique(devs, part)?.2.write_gpt_partition(part, off, data).await
+}
+
+/// Helper type to pass `&mut [MaybeUninit<u8>]` or `&mut [u8]` to read functions.
+/// Read functions treats buffer as not initialized.
+pub struct BufferMaybeUninit<'a>(&'a mut [MaybeUninit<u8>]);
+
+impl<'a> From<&'a mut [u8]> for BufferMaybeUninit<'a> {
+    fn from(buf: &'a mut [u8]) -> Self {
+        BufferMaybeUninit(as_uninit_mut(buf))
+    }
+}
+
+impl<'a> From<&'a mut [MaybeUninit<u8>]> for BufferMaybeUninit<'a> {
+    fn from(buf: &'a mut [MaybeUninit<u8>]) -> Self {
+        BufferMaybeUninit(buf)
+    }
+}
+
+impl AsRef<[MaybeUninit<u8>]> for BufferMaybeUninit<'_> {
+    fn as_ref(&self) -> &[MaybeUninit<u8>] {
+        self.0
+    }
+}
+
+impl AsMut<[MaybeUninit<u8>]> for BufferMaybeUninit<'_> {
+    fn as_mut(&mut self) -> &mut [MaybeUninit<u8>] {
+        self.0
+    }
+}
+
+impl<'a> Deref for BufferMaybeUninit<'a> {
+    type Target = [MaybeUninit<u8>];
+
+    fn deref(&self) -> &Self::Target {
+        self.0
+    }
+}
+
+impl DerefMut for BufferMaybeUninit<'_> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut *self.0
+    }
+}
+
+impl BufferMaybeUninit<'_> {
+    fn len(&self) -> usize {
+        self.0.len()
+    }
+}
+
+/// Present initialized `&mut [u8]` buffer as `&mut [MaybeUninit<u8>]`
+pub fn as_uninit_mut(buf: &mut [u8]) -> &mut [MaybeUninit<u8>] {
+    // SAFETY:
+    // MaybeUninit<u8> has same size and alignment as u8.
+    // `data` is valid pointer to initialised u8 slice of size `buf.len()`
+    unsafe { core::slice::from_raw_parts_mut(buf.as_mut_ptr() as *mut MaybeUninit<u8>, buf.len()) }
+}
+
+/// Present initialized `&mut [u8]` buffer as `&mut [MaybeUninit<u8>]`
+pub fn as_uninit(buf: &[u8]) -> &[MaybeUninit<u8>] {
+    // SAFETY:
+    // MaybeUninit<u8> has same size and alignment as u8.
+    // `data` is valid pointer to initialised u8 slice of size `buf.len()`
+    unsafe { core::slice::from_raw_parts(buf.as_ptr() as *const MaybeUninit<u8>, buf.len()) }
 }
 
 #[cfg(test)]
