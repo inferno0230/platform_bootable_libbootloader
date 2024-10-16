@@ -213,7 +213,7 @@ pub fn load_android_simple<'a, 'b>(
     const PAGE_SIZE: usize = 4096; // V3/V4 image has fixed page size 4096;
 
     let (bcb_buffer, load) = load.split_at_mut(BootloaderMessage::SIZE_BYTES);
-    ops.read_from_partition_sync("misc", 0, bcb_buffer)?;
+    ops.read_from_partition_sync("misc", 0, &mut *bcb_buffer)?;
     let bcb = BootloaderMessage::from_bytes_ref(bcb_buffer)?;
     let boot_mode = bcb.boot_mode()?;
     gbl_println!(ops, "boot mode from BCB: {}", boot_mode);
@@ -222,7 +222,7 @@ pub fn load_android_simple<'a, 'b>(
     // with offsets on application level.
     // Parse boot header.
     let (boot_header_buffer, load) = load.split_at_mut(PAGE_SIZE);
-    ops.read_from_partition_sync("boot_a", 0, boot_header_buffer)?;
+    ops.read_from_partition_sync("boot_a", 0, &mut *boot_header_buffer)?;
     let boot_header = BootImage::parse(boot_header_buffer).map_err(Error::from)?;
     let (
         kernel_size,
@@ -252,7 +252,7 @@ pub fn load_android_simple<'a, 'b>(
         vendor_ramdisk_table_size,
     ) = match ops.partition_size("vendor_boot_a") {
         Ok(Some(_sz)) => {
-            ops.read_from_partition_sync("vendor_boot_a", 0, vendor_boot_header_buffer)?;
+            ops.read_from_partition_sync("vendor_boot_a", 0, &mut *vendor_boot_header_buffer)?;
             vendor_boot_header =
                 VendorImageHeader::parse(vendor_boot_header_buffer).map_err(Error::from)?;
             vendor_header_elements(&vendor_boot_header)?
@@ -267,7 +267,7 @@ pub fn load_android_simple<'a, 'b>(
     let (dtbo_buffer, load) = match ops.partition_size("dtbo_a") {
         Ok(Some(sz)) => {
             let (dtbo_buffer, load) = load.split_at_mut(sz.try_into().unwrap());
-            ops.read_from_partition_sync("dtbo_a", 0, dtbo_buffer)?;
+            ops.read_from_partition_sync("dtbo_a", 0, &mut *dtbo_buffer)?;
             (Some(dtbo_buffer), load)
         }
         _ => (None, load),
@@ -310,7 +310,7 @@ pub fn load_android_simple<'a, 'b>(
         };
 
         let (fdt_buffer, load) = aligned_subslice(load, FDT_ALIGNMENT)?.split_at_mut(size);
-        ops.read_from_partition_sync(part, offset, fdt_buffer)?;
+        ops.read_from_partition_sync(part, offset, fdt_buffer.as_mut())?;
         components.append(ops, source, fdt_buffer, load)?
     } else {
         load
@@ -320,7 +320,7 @@ pub fn load_android_simple<'a, 'b>(
     let init_boot_header_buffer = &mut load[..PAGE_SIZE];
     let (generic_ramdisk_size, init_boot_hdr_size) = match ops.partition_size("init_boot_a") {
         Ok(Some(_sz)) => {
-            ops.read_from_partition_sync("init_boot_a", 0, init_boot_header_buffer)?;
+            ops.read_from_partition_sync("init_boot_a", 0, init_boot_header_buffer.as_mut())?;
             let init_boot_header =
                 BootImage::parse(init_boot_header_buffer).map_err(Error::from)?;
             match init_boot_header {
