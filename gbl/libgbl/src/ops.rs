@@ -24,6 +24,7 @@ use crate::{
 pub use abr::{set_one_shot_bootloader, set_one_shot_recovery, SlotIndex};
 use core::{ffi::CStr, fmt::Write, num::NonZeroUsize, ops::DerefMut, result::Result};
 use gbl_async::block_on;
+use gbl_storage::SliceMaybeUninit;
 use libutils::aligned_subslice;
 
 // Re-exports of types from other dependencies that appear in the APIs of this library.
@@ -125,7 +126,7 @@ pub trait GblOps<'a> {
         &mut self,
         part: &str,
         off: u64,
-        out: &mut [u8],
+        out: &mut (impl SliceMaybeUninit + ?Sized),
     ) -> Result<(), Error> {
         read_unique_partition(self.disks(), part, off, out).await
     }
@@ -135,7 +136,7 @@ pub trait GblOps<'a> {
         &mut self,
         part: &str,
         off: u64,
-        out: &mut [u8],
+        out: &mut (impl SliceMaybeUninit + ?Sized),
     ) -> Result<(), Error> {
         block_on(self.read_from_partition(part, off, out))
     }
@@ -268,11 +269,11 @@ pub trait GblOps<'a> {
     ) -> AvbIoResult<()>;
 
     /// Get buffer for specific image of requested size.
-    fn get_image_buffer<'c>(
+    fn get_image_buffer<'d>(
         &mut self,
         image_name: &str,
         size: NonZeroUsize,
-    ) -> GblResult<ImageBuffer<'c>>;
+    ) -> GblResult<ImageBuffer<'d>>;
 
     /// Returns the custom device tree to use, if any.
     ///
@@ -349,6 +350,7 @@ macro_rules! gbl_println {
 #[cfg(test)]
 pub(crate) mod test {
     use super::*;
+    use crate::error::IntegrationError;
     use crate::partition::GblDisk;
     use abr::{get_and_clear_one_shot_bootloader, get_boot_slot};
     use avb::{CertOps, Ops};
@@ -356,6 +358,7 @@ pub(crate) mod test {
     use core::ops::{Deref, DerefMut};
     use gbl_async::block_on;
     use gbl_storage::{new_gpt_max, Disk, GptMax, RamBlockIo};
+    use std::collections::HashMap;
     use zbi::{ZbiFlags, ZbiType};
 
     /// Type of [GblDisk] in tests.
@@ -432,10 +435,13 @@ pub(crate) mod test {
 
         /// For return by `Self::expected_os()`
         pub os: Option<Os>,
+
+        /// For return by `Self::get_image_buffer()`
+        pub image_buffer: HashMap<String, ImageBuffer<'static>>,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
-    impl Write for FakeGblOps<'_> {
+    impl<'a> Write for FakeGblOps<'a> {
         fn write_str(&mut self, s: &str) -> Result<(), std::fmt::Error> {
             Ok(print!("{s}"))
         }
@@ -575,8 +581,16 @@ pub(crate) mod test {
             unimplemented!();
         }
 
-        fn get_image_buffer<'c>(&mut self, _: &str, _: NonZeroUsize) -> GblResult<ImageBuffer<'c>> {
-            unimplemented!();
+        fn get_image_buffer<'d>(
+            &mut self,
+            image_name: &str,
+            _size: NonZeroUsize,
+        ) -> GblResult<ImageBuffer<'d>> {
+            if let Some(buf) = self.image_buffer.remove(image_name) {
+                return Ok(buf);
+            };
+
+            Err(IntegrationError::UnificationError(Error::Other(Some("no buffer provided"))))
         }
 
         fn get_custom_device_tree(&mut self) -> Option<&'static [u8]> {
