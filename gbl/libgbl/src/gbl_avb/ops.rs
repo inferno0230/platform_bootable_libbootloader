@@ -47,7 +47,7 @@ pub struct GblAvbOps<'a, T> {
     use_cert: bool,
 }
 
-impl<'a, 'p, T: GblOps<'p>> GblAvbOps<'a, T> {
+impl<'a, 'p, 'q, T: GblOps<'p, 'q>> GblAvbOps<'a, T> {
     /// Creates a new [GblAvbOps].
     pub fn new(
         gbl_ops: &'a mut T,
@@ -144,7 +144,7 @@ fn cstr_to_str<E>(s: &CStr, err: E) -> Result<&str, E> {
 /// # Lifetimes
 /// * `'a`: preloaded data lifetime
 /// * `'b`: [GblOps] partition lifetime
-impl<'a, 'b, T: GblOps<'b>> AvbOps<'a> for GblAvbOps<'a, T> {
+impl<'a, 'b, 'c, T: GblOps<'b, 'c>> AvbOps<'a> for GblAvbOps<'a, T> {
     fn read_from_partition(
         &mut self,
         partition: &CStr,
@@ -258,7 +258,7 @@ impl<'a, 'b, T: GblOps<'b>> AvbOps<'a> for GblAvbOps<'a, T> {
 }
 
 /// [GblAvbOps] always implements [CertOps], but it's only used if `use_cert` is set.
-impl<'a, T: GblOps<'a>> CertOps for GblAvbOps<'_, T> {
+impl<'a, 'b, T: GblOps<'a, 'b>> CertOps for GblAvbOps<'_, T> {
     fn read_permanent_attributes(
         &mut self,
         attributes: &mut CertPermanentAttributes,
