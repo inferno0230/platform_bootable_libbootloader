@@ -151,16 +151,19 @@ impl<'a, 'b> Ops<'a, 'b> {
     // boot stage (kernel boot). All allocated buffers are expected to be used by kernel.
     fn allocate_image_buffer(image_name: &str, size: NonZeroUsize) -> Result<ImageBuffer<'static>> {
         const KERNEL_ALIGNMENT: usize = 2 * 1024 * 1024;
+        const ZIRCON_KERNEL_ALIGN: usize = 64 * 1024;
         const FDT_ALIGNMENT: usize = 8;
         const BOOTCMD_SIZE: usize = 16 * 1024;
+        const PAGE_SIZE: usize = 4 * 1024;
         let size = match image_name {
-            "boot" => size.get(),
             "ramdisk" => (SafeNum::from(size.get()) + BOOTCMD_SIZE).try_into()?,
             _ => size.get(),
         };
         // Check for `from_raw_parts_mut()` safety requirements.
         assert!(size < isize::MAX.try_into().unwrap());
         let align = match image_name {
+            "zbi_zircon" => ZIRCON_KERNEL_ALIGN,
+            "zbi_items" => PAGE_SIZE,
             "boot" => KERNEL_ALIGNMENT,
             "fdt" => FDT_ALIGNMENT,
             _ => 1,

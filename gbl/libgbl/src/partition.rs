@@ -21,7 +21,9 @@ use core::{
 };
 use fastboot::CommandError;
 use gbl_async::yield_now;
-use gbl_storage::{BlockInfo, BlockIo, Disk, Gpt, GptSyncResult, Partition as GptPartition};
+use gbl_storage::{
+    BlockInfo, BlockIo, Disk, Gpt, GptSyncResult, Partition as GptPartition, SliceMaybeUninit,
+};
 use liberror::Error;
 use safemath::SafeNum;
 use spin::mutex::{Mutex, MutexGuard};
@@ -275,12 +277,20 @@ impl<'a, B: BlockIo> PartitionIo<'a, '_, B> {
     }
 
     /// A helper to do read for simplifying error handling.
-    async fn do_read(&mut self, off: u64, out: &mut [u8]) -> Result<(), Error> {
+    async fn do_read(
+        &mut self,
+        off: u64,
+        out: &mut (impl SliceMaybeUninit + ?Sized),
+    ) -> Result<(), Error> {
         self.check_rw_range(off, out.len()).map(|v| self.blk.0.read(v, out))?.await
     }
 
     /// Reads from the partition.
-    pub async fn read(&mut self, off: u64, out: &mut [u8]) -> Result<(), Error> {
+    pub async fn read(
+        &mut self,
+        off: u64,
+        out: &mut (impl SliceMaybeUninit + ?Sized),
+    ) -> Result<(), Error> {
         let res = self.do_read(off, out).await;
         self.blk.1 = res.and(self.blk.1);
         res
@@ -357,7 +367,7 @@ pub async fn read_unique_partition(
     devs: &'_ [PartitionBlockDevice<'_, impl BlockIo>],
     part: &str,
     off: u64,
-    out: &mut [u8],
+    out: &mut (impl SliceMaybeUninit + ?Sized),
 ) -> Result<(), Error> {
     devs[check_part_unique(devs, part)?.0].partition_io(Some(part))?.read(off, out).await
 }
@@ -473,13 +483,13 @@ pub(crate) mod test {
         sz: u64,
     ) {
         let mut out = vec![0u8; to_usize(sz)];
-        block_on(blk.partition_io(part).unwrap().read(off, &mut out)).unwrap();
+        block_on(blk.partition_io(part).unwrap().read(off, &mut out[..])).unwrap();
         assert_eq!(out, part_content[to_usize(off)..][..out.len()].to_vec());
 
         // Reads using the `sub()` and then read approach.
         let mut out = vec![0u8; to_usize(sz)];
         let mut io = blk.partition_io(part).unwrap().sub(off, sz).unwrap();
-        block_on(io.read(0, &mut out)).unwrap();
+        block_on(io.read(0, &mut out[..])).unwrap();
         assert_eq!(out, part_content[to_usize(off)..][..out.len()].to_vec());
     }
 
@@ -516,7 +526,7 @@ pub(crate) mod test {
     ) {
         // Reads the current partition content
         let mut part_content = vec![0u8; to_usize(blk.partition_io(part).unwrap().size())];
-        block_on(blk.partition_io(part).unwrap().read(0, &mut part_content)).unwrap();
+        block_on(blk.partition_io(part).unwrap().read(0, &mut part_content[..])).unwrap();
 
         // Flips all the bits in the target range and writes back.
         let seg = &mut part_content[to_usize(off)..][..to_usize(sz)];
@@ -558,22 +568,22 @@ pub(crate) mod test {
         assert_eq!(block_on(gpt.sync_gpt()).unwrap(), Some(GptSyncResult::BothValid));
 
         let mut part_io = gpt.partition_io(Some("boot_a")).unwrap();
-        assert!(block_on(part_io.read(BOOT_A_END, &mut vec![0u8; 1])).is_err());
-        assert!(
-            block_on(part_io.read(BOOT_A_OFF, &mut vec![0u8; to_usize(BOOT_A_SZ) + 1])).is_err()
-        );
-        assert!(block_on(part_io.write(BOOT_A_END, &mut vec![0u8; 1])).is_err());
-        assert!(
-            block_on(part_io.write(BOOT_A_OFF, &mut vec![0u8; to_usize(BOOT_A_SZ) + 1])).is_err()
-        );
+        assert!(block_on(part_io.read(BOOT_A_END, &mut vec![0u8; 1][..])).is_err());
+        assert!(block_on(part_io.read(BOOT_A_OFF, &mut vec![0u8; to_usize(BOOT_A_SZ) + 1][..]))
+            .is_err());
+        assert!(block_on(part_io.write(BOOT_A_END, &mut vec![0u8; 1][..])).is_err());
+        assert!(block_on(part_io.write(BOOT_A_OFF, &mut vec![0u8; to_usize(BOOT_A_SZ) + 1][..]))
+            .is_err());
 
         let mut raw = (&disk[..]).into();
         let raw = as_raw_part(&mut raw, "raw");
         let mut part_io = raw.partition_io(Some("raw")).unwrap();
-        assert!(block_on(part_io.read(GPT_DISK_1_SZ, &mut vec![0u8; 1])).is_err());
-        assert!(block_on(part_io.read(0, &mut vec![0u8; to_usize(GPT_DISK_1_SZ) + 1])).is_err());
-        assert!(block_on(part_io.write(GPT_DISK_1_SZ, &mut vec![0u8; 1])).is_err());
-        assert!(block_on(part_io.write(0, &mut vec![0u8; to_usize(GPT_DISK_1_SZ) + 1])).is_err());
+        assert!(block_on(part_io.read(GPT_DISK_1_SZ, &mut vec![0u8; 1][..])).is_err());
+        assert!(block_on(part_io.read(0, &mut vec![0u8; to_usize(GPT_DISK_1_SZ) + 1][..])).is_err());
+        assert!(block_on(part_io.write(GPT_DISK_1_SZ, &mut vec![0u8; 1][..])).is_err());
+        assert!(
+            block_on(part_io.write(0, &mut vec![0u8; to_usize(GPT_DISK_1_SZ) + 1][..])).is_err()
+        );
     }
 
     #[test]
@@ -704,7 +714,7 @@ pub(crate) mod test {
         sz: u64,
     ) {
         let mut out = vec![0u8; to_usize(sz)];
-        block_on(read_unique_partition(devs, part, off, &mut out)).unwrap();
+        block_on(read_unique_partition(devs, part, off, &mut out[..])).unwrap();
         assert_eq!(out, part_content[to_usize(off)..][..out.len()]);
     }
 
@@ -750,7 +760,7 @@ pub(crate) mod test {
         // Reads the current partition content
         let (_, p) = check_part_unique(devs, part).unwrap();
         let mut part_content = vec![0u8; to_usize(p.size().unwrap())];
-        block_on(read_unique_partition(devs, part, 0, &mut part_content)).unwrap();
+        block_on(read_unique_partition(devs, part, 0, &mut part_content[..])).unwrap();
 
         // Flips all the bits in the target range and writes back.
         let seg = &mut part_content[to_usize(off)..][..to_usize(sz)];
@@ -797,9 +807,9 @@ pub(crate) mod test {
             as_raw_part(&mut raw_1, "raw"),
         ];
         block_on(sync_gpt(&mut devs)).unwrap();
-        assert!(block_on(read_unique_partition(&devs, "boot_a", 0, &mut [],)).is_err());
+        assert!(block_on(read_unique_partition(&devs, "boot_a", 0, &mut [] as &mut [u8],)).is_err());
         assert!(block_on(write_unique_partition(&devs, "boot_a", 0, &mut [],)).is_err());
-        assert!(block_on(read_unique_partition(&devs, "raw", 0, &mut [],)).is_err());
+        assert!(block_on(read_unique_partition(&devs, "raw", 0, &mut [] as &mut [u8],)).is_err());
         assert!(block_on(write_unique_partition(&devs, "raw", 0, &mut [],)).is_err());
     }
 }

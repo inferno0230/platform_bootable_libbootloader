@@ -115,12 +115,19 @@ impl AsMut<[MaybeUninit<u8>]> for ImageBuffer<'_> {
 }
 
 #[cfg(test)]
-mod test {
-    use super::*;
+/// Helper to create ImageBuffers from Vec<u8>
+pub struct ImageBufferVec {
+    buf: Vec<u8>,
+}
 
-    // Helper to create ImageBuffers from Vec<u8>
-    struct ImageBufferVec {
-        buf: Vec<u8>,
+#[cfg(test)]
+impl ImageBufferVec {
+    pub fn new(buf: Vec<u8>) -> Self {
+        Self { buf }
+    }
+
+    pub fn get(&mut self) -> ImageBuffer {
+        ImageBuffer::new(Self::slice_assume_not_init_mut(self.buf.as_mut_slice()))
     }
 
     fn slice_assume_not_init_mut<T>(slice: &mut [T]) -> &mut [MaybeUninit<T>] {
@@ -128,16 +135,11 @@ mod test {
         // mutable reference which is also guaranteed to be valid for writes.
         unsafe { &mut *(slice as *mut [T] as *mut [MaybeUninit<T>]) }
     }
+}
 
-    impl ImageBufferVec {
-        fn new(buf: Vec<u8>) -> Self {
-            Self { buf }
-        }
-
-        fn get(&mut self) -> ImageBuffer {
-            ImageBuffer::new(slice_assume_not_init_mut(self.buf.as_mut_slice()))
-        }
-    }
+#[cfg(test)]
+mod test {
+    use super::*;
 
     #[test]
     fn test_image_buffer_capacity() {
