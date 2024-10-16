@@ -24,6 +24,7 @@ use crate::{
 pub use abr::{set_one_shot_bootloader, set_one_shot_recovery, SlotIndex};
 use core::{ffi::CStr, fmt::Write, num::NonZeroUsize, ops::DerefMut, result::Result};
 use gbl_async::block_on;
+use gbl_storage::SliceMaybeUninit;
 use libutils::aligned_subslice;
 
 // Re-exports of types from other dependencies that appear in the APIs of this library.
@@ -125,7 +126,7 @@ pub trait GblOps<'a> {
         &mut self,
         part: &str,
         off: u64,
-        out: &mut [u8],
+        out: &mut (impl SliceMaybeUninit + ?Sized),
     ) -> Result<(), Error> {
         read_unique_partition(self.disks(), part, off, out).await
     }
@@ -135,7 +136,7 @@ pub trait GblOps<'a> {
         &mut self,
         part: &str,
         off: u64,
-        out: &mut [u8],
+        out: &mut (impl SliceMaybeUninit + ?Sized),
     ) -> Result<(), Error> {
         block_on(self.read_from_partition(part, off, out))
     }
@@ -349,13 +350,17 @@ macro_rules! gbl_println {
 #[cfg(test)]
 pub(crate) mod test {
     use super::*;
+    use crate::error::IntegrationError;
     use crate::partition::GblDisk;
     use abr::{get_and_clear_one_shot_bootloader, get_boot_slot};
     use avb::{CertOps, Ops};
     use avb_test::TestOps as AvbTestOps;
     use core::ops::{Deref, DerefMut};
+    use core::{mem::MaybeUninit, slice::from_raw_parts_mut};
     use gbl_async::block_on;
     use gbl_storage::{new_gpt_max, Disk, GptMax, RamBlockIo};
+    use safemath::SafeNum;
+    use std::alloc::{alloc, handle_alloc_error, Layout};
     use zbi::{ZbiFlags, ZbiType};
 
     /// Type of [GblDisk] in tests.
@@ -575,8 +580,62 @@ pub(crate) mod test {
             unimplemented!();
         }
 
-        fn get_image_buffer<'c>(&mut self, _: &str, _: NonZeroUsize) -> GblResult<ImageBuffer<'c>> {
-            unimplemented!();
+        fn get_image_buffer<'c>(
+            &mut self,
+            image_name: &str,
+            size: NonZeroUsize,
+        ) -> GblResult<ImageBuffer<'c>> {
+            const KERNEL_ALIGNMENT: usize = 2 * 1024 * 1024;
+            const ZIRCON_KERNEL_ALIGN: usize = 64 * 1024;
+            const FDT_ALIGNMENT: usize = 8;
+            const BOOTCMD_SIZE: usize = 16 * 1024;
+            const PAGE_SIZE: usize = 4 * 1024;
+            let size = match image_name {
+                "ramdisk" => (SafeNum::from(size.get()) + BOOTCMD_SIZE)
+                    .try_into()
+                    .map_err(|e: safemath::Error| IntegrationError::UnificationError(e.into()))?,
+                _ => size.get(),
+            };
+            // Check for `from_raw_parts_mut()` safety requirements.
+            assert!(size < isize::MAX.try_into().unwrap());
+            let align = match image_name {
+                "zbi_zircon" => ZIRCON_KERNEL_ALIGN,
+                "zbi_items" => PAGE_SIZE,
+                "boot" => KERNEL_ALIGNMENT,
+                "fdt" => FDT_ALIGNMENT,
+                _ => 1,
+            };
+
+            if size == 0 {
+                return Err(IntegrationError::UnificationError(Error::Other(Some(
+                    "allocate_image_buffer() expects non zero size",
+                ))));
+            }
+
+            let layout = Layout::from_size_align(size, align).or(Err(Error::InvalidAlignment))?;
+            // SAFETY:
+            // `layout.size()` is checked to be not zero.
+            let ptr = unsafe { alloc(layout) } as *mut MaybeUninit<u8>;
+            if ptr.is_null() {
+                handle_alloc_error(layout);
+            }
+
+            // SAFETY:
+            // `ptr` is checked to be not Null.
+            // `ptr` is a valid pointer to start of a single memory region of `size`-bytes because it
+            // was just returned by alloc. Buffer alignment requirement for u8 is 1-byte which is
+            // always the case.
+            // `alloc()` makes sure there is no other allocation of the same memory region until
+            // current one is released.
+            // `size` is a valid size of the memory region since `alloc()` succeeded.
+            //
+            // Total size of buffer is not greater than `isize::MAX` since it is checked at the
+            // beginning of the function.
+            //
+            // `ptr + size` doesn't wrap since it is returned from alloc and it didn't fail.
+            let buf = unsafe { from_raw_parts_mut(ptr, size) };
+
+            Ok(ImageBuffer::new(buf))
         }
 
         fn get_custom_device_tree(&mut self) -> Option<&'static [u8]> {
