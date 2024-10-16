@@ -13,7 +13,7 @@
 // limitations under the License.
 
 use alloc::vec::Vec;
-use core::{cmp::max, fmt::Write};
+use core::{cmp::max, fmt::Write, mem::MaybeUninit};
 use efi::{
     efi_print, efi_println,
     protocol::{block_io::BlockIoProtocol, block_io2::BlockIo2Protocol, Protocol},
@@ -57,7 +57,11 @@ impl BlockIoAsync for EfiBlockDeviceIo<'_> {
         (*self).info()
     }
 
-    async fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<(), Error> {
+    async fn read_blocks(
+        &mut self,
+        blk_offset: u64,
+        out: &mut [MaybeUninit<u8>],
+    ) -> Result<(), Error> {
         match self {
             EfiBlockDeviceIo::Sync(v) => v.read_blocks(blk_offset, out),
             EfiBlockDeviceIo::Async(v) => v.read_blocks_ex(blk_offset, out).await,

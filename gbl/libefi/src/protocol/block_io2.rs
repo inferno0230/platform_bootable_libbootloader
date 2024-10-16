@@ -19,6 +19,7 @@ use crate::{
     protocol::{Protocol, ProtocolInfo},
     Event, EventNotify, EventType, Tpl,
 };
+use core::mem::MaybeUninit;
 use efi_types::{
     EfiBlockIo2Protocol, EfiBlockIo2Token, EfiBlockIoMedia, EfiGuid, EFI_STATUS_NOT_READY,
 };
@@ -55,7 +56,7 @@ impl Protocol<'_, BlockIo2Protocol> {
     }
 
     /// Wraps `EfiBlockIo2Protocol.read_blocks_ex`.
-    pub async fn read_blocks_ex(&self, lba: u64, buffer: &mut [u8]) -> Result<()> {
+    pub async fn read_blocks_ex(&self, lba: u64, buffer: &mut [MaybeUninit<u8>]) -> Result<()> {
         let bs = self.efi_entry().system_table().boot_services();
         // UEFI spec requires that NOTIFY_WAIT event be always created with a callback.
         let mut notify_fn = &mut |_| ();

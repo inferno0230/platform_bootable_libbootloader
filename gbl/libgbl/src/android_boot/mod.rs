@@ -21,6 +21,7 @@ use bootimg::{BootImage, VendorImageHeader};
 use bootparams::{bootconfig::BootConfigBuilder, commandline::CommandlineBuilder};
 use core::{ffi::CStr, fmt::Write};
 use fdt::Fdt;
+use gbl_storage::as_uninit_mut;
 use liberror::Error;
 use libutils::aligned_subslice;
 use misc::{AndroidBootMode, BootloaderMessage};
@@ -210,14 +211,14 @@ pub fn load_android_simple<'a, 'b>(
     const PAGE_SIZE: usize = 4096; // V3/V4 image has fixed page size 4096;
 
     let (bcb_buffer, load) = load.split_at_mut(BootloaderMessage::SIZE_BYTES);
-    ops.read_from_partition_sync("misc", 0, bcb_buffer)?;
+    ops.read_from_partition_sync("misc", 0, as_uninit_mut(bcb_buffer))?;
     let bcb = BootloaderMessage::from_bytes_ref(bcb_buffer)?;
     let boot_mode = bcb.boot_mode()?;
     gbl_println!(ops, "boot mode from BCB: {}", boot_mode);
 
     // Parse boot header.
     let (boot_header_buffer, load) = load.split_at_mut(PAGE_SIZE);
-    ops.read_from_partition_sync("boot_a", 0, boot_header_buffer)?;
+    ops.read_from_partition_sync("boot_a", 0, as_uninit_mut(boot_header_buffer))?;
     let boot_header = BootImage::parse(boot_header_buffer).map_err(Error::from)?;
     let (
         kernel_size,
@@ -245,7 +246,11 @@ pub fn load_android_simple<'a, 'b>(
         vendor_ramdisk_table_size,
     ) = match ops.partition_size("vendor_boot_a") {
         Ok(Some(_sz)) => {
-            ops.read_from_partition_sync("vendor_boot_a", 0, vendor_boot_header_buffer)?;
+            ops.read_from_partition_sync(
+                "vendor_boot_a",
+                0,
+                as_uninit_mut(vendor_boot_header_buffer),
+            )?;
             vendor_boot_header =
                 VendorImageHeader::parse(vendor_boot_header_buffer).map_err(Error::from)?;
             vendor_header_elements(&vendor_boot_header)?
@@ -261,7 +266,7 @@ pub fn load_android_simple<'a, 'b>(
         Ok(Some(sz)) => {
             let (dtbo_buffer, load) =
                 aligned_subslice(load, FDT_ALIGNMENT)?.split_at_mut(sz.try_into().unwrap());
-            ops.read_from_partition_sync("dtbo_a", 0, dtbo_buffer)?;
+            ops.read_from_partition_sync("dtbo_a", 0, as_uninit_mut(dtbo_buffer))?;
             (Some(dtbo_buffer), load)
         }
         _ => (None, load),
@@ -271,7 +276,7 @@ pub fn load_android_simple<'a, 'b>(
     let init_boot_header_buffer = &mut load[..PAGE_SIZE];
     let (generic_ramdisk_size, init_boot_hdr_size) = match ops.partition_size("init_boot_a") {
         Ok(Some(_sz)) => {
-            ops.read_from_partition_sync("init_boot_a", 0, init_boot_header_buffer)?;
+            ops.read_from_partition_sync("init_boot_a", 0, as_uninit_mut(init_boot_header_buffer))?;
             let init_boot_header =
                 BootImage::parse(init_boot_header_buffer).map_err(Error::from)?;
             match init_boot_header {
@@ -306,7 +311,7 @@ pub fn load_android_simple<'a, 'b>(
     ops.read_from_partition_sync(
         "boot_a",
         kernel_hdr_size.try_into().unwrap(),
-        &mut boot_img_buffer[..kernel_size + boot_ramdisk_size],
+        as_uninit_mut(&mut boot_img_buffer[..kernel_size + boot_ramdisk_size]),
     )?;
 
     // Load vendor ramdisk
@@ -315,7 +320,10 @@ pub fn load_android_simple<'a, 'b>(
         ops.read_from_partition_sync(
             "vendor_boot_a",
             u64::try_from(vendor_hdr_size).map_err(Error::from)?,
-            &mut load[ramdisk_load_curr.try_into().map_err(Error::from)?..][..vendor_ramdisk_size],
+            as_uninit_mut(
+                &mut load[ramdisk_load_curr.try_into().map_err(Error::from)?..]
+                    [..vendor_ramdisk_size],
+            ),
         )?;
     }
     ramdisk_load_curr += vendor_ramdisk_size;
@@ -325,7 +333,10 @@ pub fn load_android_simple<'a, 'b>(
         ops.read_from_partition_sync(
             "init_boot_a",
             init_boot_hdr_size.try_into().unwrap(),
-            &mut load[ramdisk_load_curr.try_into().map_err(Error::from)?..][..generic_ramdisk_size],
+            as_uninit_mut(
+                &mut load[ramdisk_load_curr.try_into().map_err(Error::from)?..]
+                    [..generic_ramdisk_size],
+            ),
         )?;
         ramdisk_load_curr += generic_ramdisk_size;
     }
@@ -386,7 +397,7 @@ pub fn load_android_simple<'a, 'b>(
             ops.read_from_partition_sync(
                 "vendor_boot_a",
                 bootconfig_offset.try_into()?,
-                &mut out[..vendor_bootconfig_size as usize],
+                as_uninit_mut(&mut out[..vendor_bootconfig_size as usize]),
             )?;
             Ok(vendor_bootconfig_size as usize)
         })?;
@@ -402,7 +413,7 @@ pub fn load_android_simple<'a, 'b>(
                 // of unnecessary disk access. In real implementation, we might want to either read
                 // page by page or find way to know the actual length first.
                 let max_size = core::cmp::min(sz.try_into().unwrap(), out.len());
-                ops.read_from_partition_sync("bootconfig", 0, &mut out[..max_size])?;
+                ops.read_from_partition_sync("bootconfig", 0, as_uninit_mut(&mut out[..max_size]))?;
                 // Compute the actual config string size. The config is a null-terminated string.
                 Ok(CStr::from_bytes_until_nul(&out[..])
                     .or(Err(Error::InvalidInput))?
@@ -468,7 +479,7 @@ pub fn load_android_simple<'a, 'b>(
             };
 
             gbl_println!(ops, "Using FDT from {} (offset = {}, size = {})", part, offset, size);
-            ops.read_from_partition_sync(part, offset, &mut fdt_buffer[..size])?;
+            ops.read_from_partition_sync(part, offset, as_uninit_mut(&mut fdt_buffer[..size]))?;
         }
     };
     let mut fdt = Fdt::new_mut(fdt_buffer)?;

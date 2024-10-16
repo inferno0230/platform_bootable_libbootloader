@@ -22,6 +22,7 @@ use crate::{
     },
 };
 use core::ffi::CStr;
+use core::mem::MaybeUninit;
 use core::{fmt::Write, num::NonZeroUsize, result::Result};
 use gbl_async::block_on;
 use gbl_storage::BlockIoAsync;
@@ -118,7 +119,7 @@ where
         &mut self,
         part: &str,
         off: u64,
-        out: &mut [u8],
+        out: &mut [MaybeUninit<u8>],
     ) -> Result<(), Error> {
         read_unique_partition(self.partitions()?, part, off, out).await
     }
@@ -128,7 +129,7 @@ where
         &mut self,
         part: &str,
         off: u64,
-        out: &mut [u8],
+        out: &mut [MaybeUninit<u8>],
     ) -> Result<(), Error> {
         block_on(self.read_from_partition(part, off, out))
     }

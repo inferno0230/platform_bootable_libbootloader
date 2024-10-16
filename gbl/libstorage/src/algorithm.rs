@@ -12,15 +12,22 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::{check_range, is_aligned, is_buffer_aligned, BlockInfo, BlockIoAsync, BlockIoSync};
-use core::cmp::min;
+use crate::{
+    as_uninit, as_uninit_mut, check_range, is_aligned, is_buffer_aligned, BlockInfo, BlockIoAsync,
+    BlockIoSync,
+};
+use core::{cmp::min, mem::MaybeUninit};
 use gbl_async::block_on;
 use liberror::Result;
 use libutils::aligned_subslice;
 use safemath::SafeNum;
 
 /// Reads from a range at block boundary to an aligned buffer.
-async fn read_aligned_all(io: &mut impl BlockIoAsync, offset: u64, out: &mut [u8]) -> Result<()> {
+async fn read_aligned_all(
+    io: &mut impl BlockIoAsync,
+    offset: u64,
+    out: &mut [MaybeUninit<u8>],
+) -> Result<()> {
     let blk_offset = check_range(io.info(), offset, out)?.try_into()?;
     Ok(io.read_blocks(blk_offset, out).await?)
 }
@@ -31,7 +38,7 @@ async fn read_aligned_all(io: &mut impl BlockIoAsync, offset: u64, out: &mut [u8
 async fn read_aligned_offset_and_buffer(
     io: &mut impl BlockIoAsync,
     offset: u64,
-    out: &mut [u8],
+    out: &mut [MaybeUninit<u8>],
     scratch: &mut [u8],
 ) -> Result<()> {
     let block_size = SafeNum::from(io.info().block_size);
@@ -50,8 +57,8 @@ async fn read_aligned_offset_and_buffer(
     // Read unalinged part.
     let block_scratch = &mut scratch[..block_size.try_into()?];
     let aligned_offset = SafeNum::from(offset) + aligned_read;
-    read_aligned_all(io, aligned_offset.try_into()?, block_scratch).await?;
-    unaligned.clone_from_slice(&block_scratch[..unaligned.len()]);
+    read_aligned_all(io, aligned_offset.try_into()?, as_uninit_mut(block_scratch)).await?;
+    unaligned.clone_from_slice(as_uninit(&block_scratch[..unaligned.len()]));
     Ok(())
 }
 
@@ -65,7 +72,7 @@ async fn read_aligned_offset_and_buffer(
 async fn read_aligned_buffer(
     io: &mut impl BlockIoAsync,
     offset: u64,
-    out: &mut [u8],
+    out: &mut [MaybeUninit<u8>],
     scratch: &mut [u8],
 ) -> Result<()> {
     debug_assert!(is_buffer_aligned(out, io.info().alignment)?);
@@ -102,13 +109,13 @@ async fn read_aligned_buffer(
     // Now read the unaligned part
     let block_scratch = &mut scratch[..SafeNum::from(io.info().block_size).try_into()?];
     let round_down_offset = offset.round_down(io.info().block_size);
-    read_aligned_all(io, round_down_offset.try_into()?, block_scratch).await?;
+    read_aligned_all(io, round_down_offset.try_into()?, as_uninit_mut(block_scratch)).await?;
     let offset_relative = offset - round_down_offset;
     let unaligned = &mut out[..aligned_relative_offset];
-    unaligned.clone_from_slice(
+    unaligned.clone_from_slice(as_uninit(
         &block_scratch
             [offset_relative.try_into()?..(offset_relative + unaligned.len()).try_into()?],
-    );
+    ));
     Ok(())
 }
 
@@ -132,7 +139,7 @@ fn split_scratch<'a>(
 pub async fn read_async(
     io: &mut impl BlockIoAsync,
     offset: u64,
-    out: &mut [u8],
+    out: &mut [MaybeUninit<u8>],
     scratch: &mut [u8],
 ) -> Result<()> {
     let (buffer_alignment_scratch, block_alignment_scratch) = split_scratch(io.info(), scratch)?;
@@ -158,8 +165,8 @@ pub async fn read_async(
 
     // Read unaligned part
     let unaligned_out = &mut buffer_alignment_scratch[..unaligned_read];
-    read_aligned_buffer(io, offset, unaligned_out, block_alignment_scratch).await?;
-    out[..unaligned_read].clone_from_slice(unaligned_out);
+    read_aligned_buffer(io, offset, as_uninit_mut(unaligned_out), block_alignment_scratch).await?;
+    out[..unaligned_read].clone_from_slice(as_uninit(unaligned_out));
 
     if unaligned_read == out.len() {
         return Ok(());
@@ -205,7 +212,7 @@ async fn write_aligned_offset_and_buffer(
     // Perform read-modify-write for the unaligned part
     let unaligned_start: u64 = (SafeNum::from(offset) + aligned_write).try_into()?;
     let block_scratch = &mut scratch[..SafeNum::from(io.info().block_size).try_into()?];
-    read_aligned_all(io, unaligned_start, block_scratch).await?;
+    read_aligned_all(io, unaligned_start, as_uninit_mut(block_scratch)).await?;
     block_scratch[..unaligned.len()].clone_from_slice(unaligned);
     write_aligned_all(io, unaligned_start, block_scratch).await
 }
@@ -276,7 +283,7 @@ async fn write_aligned_buffer(
     // perform read-modify-write for the unaligned part.
     let block_scratch = &mut scratch[..SafeNum::from(io.info().block_size).try_into()?];
     let round_down_offset: u64 = offset.round_down(io.info().block_size).try_into()?;
-    read_aligned_all(io, round_down_offset, block_scratch).await?;
+    read_aligned_all(io, round_down_offset, as_uninit_mut(block_scratch)).await?;
     let offset_relative = offset - round_down_offset;
     block_scratch
         [offset_relative.try_into()?..(offset_relative + aligned_relative_offset).try_into()?]
@@ -353,7 +360,7 @@ impl<T: BlockIoAsync> BlockIoSync for AsyncAsSync<T> {
         self.0.info()
     }
 
-    fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<()> {
+    fn read_blocks(&mut self, blk_offset: u64, out: &mut [MaybeUninit<u8>]) -> Result<()> {
         block_on(self.0.read_blocks(blk_offset, out))
     }
 
@@ -387,7 +394,7 @@ impl<T: BlockIoSync> BlockIoAsync for SyncAsAsync<T> {
         self.0.info()
     }
 
-    async fn read_blocks(&mut self, blk_offset: u64, out: &mut [u8]) -> Result<()> {
+    async fn read_blocks(&mut self, blk_offset: u64, out: &mut [MaybeUninit<u8>]) -> Result<()> {
         self.0.read_blocks(blk_offset, out)
     }
 
