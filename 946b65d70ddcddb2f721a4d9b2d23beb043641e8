@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ede4106_97948d06",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-17T20:09:26Z",
+      "side": 1,
+      "message": "nit: `dt_fixup`",
+      "range": {
+        "startLine": 183,
+        "startChar": 9,
+        "endLine": 183,
+        "endChar": 25
+      },
+      "revId": "946b65d70ddcddb2f721a4d9b2d23beb043641e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
