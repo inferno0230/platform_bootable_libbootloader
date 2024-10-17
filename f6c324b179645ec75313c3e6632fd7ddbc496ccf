@@ -114,6 +114,24 @@
       "parentUuid": "fdb5ff84_7e1d6bff",
       "revId": "f6c324b179645ec75313c3e6632fd7ddbc496ccf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4752b8d0_138313f5",
+        "filename": "gbl/libefi_types/defs/protocols/dt_fixup_protocol.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-17T21:17:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "465ac1c3_912b100c",
+      "revId": "f6c324b179645ec75313c3e6632fd7ddbc496ccf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

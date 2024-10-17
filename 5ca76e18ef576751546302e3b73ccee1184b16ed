@@ -16,6 +16,24 @@
       "message": "TODO: logs for verifying on CI",
       "revId": "5ca76e18ef576751546302e3b73ccee1184b16ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5878a52_7d3e2859",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-17T21:17:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "878dcf31_74d090f6",
+      "revId": "5ca76e18ef576751546302e3b73ccee1184b16ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
