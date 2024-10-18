@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c113cd_481a4b6d",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-18T20:05:11Z",
+      "side": 1,
+      "message": "Because all our amlogic devices do this. I was thinking if this should be supported as a fastboot library. GBL\u0027s implementation of this backend certainly won\u0027t do this. But now I think jumping to OS at arbitrary point probably shouldn\u0027t be encouraged. This use is removed now.",
+      "parentUuid": "c46e63a4_04a69a75",
+      "range": {
+        "startLine": 372,
+        "startChar": 65,
+        "endLine": 373,
+        "endChar": 50
+      },
+      "revId": "250e52f8715f97ac84f42f7ebd158f284476b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a97a608_5a2412a6",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d788a94_5e3eadcb",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-18T20:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a97a608_5a2412a6",
+      "range": {
+        "startLine": 884,
+        "startChar": 0,
+        "endLine": 884,
+        "endChar": 54
+      },
+      "revId": "250e52f8715f97ac84f42f7ebd158f284476b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4cfa4a6_ce3f6099",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-10-18T18:50:04Z",
       "side": 1,
       "message": "nit: for consistency I would keep a similar pattern to below:\n\n```\nif res.is_err() {\n  gbl_println!(...);\n}\n```\n\nit\u0027s a small thing, but IIUC since we unwrap the contained error here via `inspect_err()`, it would format the error slightly differently than in the TCP case which does not unwrap.",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 25
+      },
+      "revId": "250e52f8715f97ac84f42f7ebd158f284476b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf58c7a9_1aae7bc7",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-18T20:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4cfa4a6_ce3f6099",
       "range": {
         "startLine": 404,
         "startChar": 0,
