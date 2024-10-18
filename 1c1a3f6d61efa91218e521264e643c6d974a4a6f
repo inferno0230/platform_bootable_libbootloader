@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3682726a_36175c94",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-10-18T08:13:19Z",
+      "side": 1,
+      "message": "Unsafe Rust Review: How about adding a type annotation to assert that the type is what you expect?\n```suggestion\n            drop(unsafe { Box::\u003c[u8; ETHERNET_FRAME_SIZE]\u003e::from_raw(*v) });\n```",
+      "revId": "1c1a3f6d61efa91218e521264e643c6d974a4a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
