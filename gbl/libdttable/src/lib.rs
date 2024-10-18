@@ -77,14 +77,20 @@ impl DtTableHeaderEntry {
     }
 }
 
-/// Device tree blob obtained from multidt table image
-pub struct DtTableEntry<'a> {
+/// Metadata provided by entry header
+pub struct DtTableMetadata {
     /// id field from corresponding entry header
     pub id: u32,
     /// rev field from corresponding entry header
     pub rev: u32,
+}
+
+/// Device tree blob obtained from multidt table image
+pub struct DtTableEntry<'a> {
     /// dtb payload extracted from image
     pub dtb: &'a [u8],
+    /// Metadata provided by corresponding entry header
+    pub metadata: DtTableMetadata,
 }
 
 /// Represents entier multidt table image
@@ -92,6 +98,26 @@ pub struct DtTableImage<'a> {
     buffer: &'a [u8],
     header: LayoutVerified<&'a [u8], DtTableHeader>,
     entries: LayoutVerified<&'a [u8], [DtTableHeaderEntry]>,
+}
+
+/// To iterate over entries.
+pub struct DtTableImageIterator<'a> {
+    table_image: &'a DtTableImage<'a>,
+    current_index: usize,
+}
+
+impl<'a> Iterator for DtTableImageIterator<'a> {
+    type Item = DtTableEntry<'a>;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        if self.current_index < self.table_image.entries_count() {
+            let result = self.table_image.nth_entry(self.current_index).unwrap();
+            self.current_index += 1;
+            Some(result)
+        } else {
+            None
+        }
+    }
 }
 
 impl<'a> DtTableImage<'a> {
@@ -122,8 +148,13 @@ impl<'a> DtTableImage<'a> {
     }
 
     /// Get amount of presented dt entries in the multidt table image
-    pub fn entries_count(&self) -> u32 {
-        self.header.dt_entry_count()
+    pub fn entries_count(&self) -> usize {
+        self.header.dt_entry_count().try_into().unwrap()
+    }
+
+    /// Returns an iterator over the entries in the DT table image
+    pub fn entries(&'a self) -> DtTableImageIterator<'a> {
+        DtTableImageIterator { table_image: self, current_index: 0 }
     }
 
     /// Get nth dtb buffer with multidt table structure metadata
@@ -139,7 +170,10 @@ impl<'a> DtTableImage<'a> {
         let dtb_buffer =
             self.buffer.get(dtb_start..dtb_end).ok_or(Error::BufferTooSmall(Some(dtb_end)))?;
 
-        Ok(DtTableEntry { id: entry.id(), rev: entry.rev(), dtb: dtb_buffer })
+        Ok(DtTableEntry {
+            dtb: dtb_buffer,
+            metadata: DtTableMetadata { id: entry.id(), rev: entry.rev() },
+        })
     }
 }
 
@@ -158,12 +192,40 @@ mod test {
         let first_entry = table.nth_entry(0).unwrap();
         let second_entry = table.nth_entry(1).unwrap();
 
-        assert_eq!(first_entry.id, 1, "First dttable entry id is incorrect");
-        assert_eq!(first_entry.rev, 0, "First dttable entry rev is incorrect");
-        assert_eq!(second_entry.id, 2, "Second dttable entry id is incorrect");
-        assert_eq!(second_entry.rev, 0, "Second dttable entry rev is incorrect");
+        assert_eq!(first_entry.metadata.id, 1, "First dttable entry id is incorrect");
+        assert_eq!(first_entry.metadata.rev, 0, "First dttable entry rev is incorrect");
+        assert_eq!(second_entry.metadata.id, 2, "Second dttable entry id is incorrect");
+        assert_eq!(second_entry.metadata.rev, 0, "Second dttable entry rev is incorrect");
 
         // verify fdt headers are properly parsed
+        let _ = Fdt::new(first_entry.dtb).unwrap();
+        let _ = Fdt::new(second_entry.dtb).unwrap();
+    }
+
+    #[test]
+    fn test_dt_table_is_parsed_iterator() {
+        let dttable = include_bytes!("../test/dttable.img").to_vec();
+        let table = DtTableImage::from_bytes(&dttable[..]).unwrap();
+
+        // Collect entries from the iterator
+        let entries: Vec<_> = table.entries().collect();
+
+        // Verify that the iterator yields the correct number of entries
+        assert_eq!(entries.len(), 2, "Iterator should yield 2 entries");
+
+        // Unwrap the entries from Result
+        let first_entry = &entries[0];
+        let second_entry = &entries[1];
+
+        // Verify metadata of the first entry
+        assert_eq!(first_entry.metadata.id, 1, "First dttable entry id is incorrect");
+        assert_eq!(first_entry.metadata.rev, 0, "First dttable entry rev is incorrect");
+
+        // Verify metadata of the second entry
+        assert_eq!(second_entry.metadata.id, 2, "Second dttable entry id is incorrect");
+        assert_eq!(second_entry.metadata.rev, 0, "Second dttable entry rev is incorrect");
+
+        // Verify FDT headers are properly parsed
         let _ = Fdt::new(first_entry.dtb).unwrap();
         let _ = Fdt::new(second_entry.dtb).unwrap();
     }
