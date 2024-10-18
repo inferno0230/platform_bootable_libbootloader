@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f08af2_77d3d06d",
+        "filename": "gbl/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-18T16:53:56Z",
+      "side": 1,
+      "message": "We can also give an example how this should be done from `fx set` i.e.\n\n```\nfx set core.x64 --args\u003dgigaboot_gbl_efi_app\u003d\u0027\"\u003cpath to EFI image\u003e/gbl_x86_64.efi\"\u0027\n\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "98189ff5_f7133193",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/README.md",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "   E.g. in `fuchsia/src/firmware/gigaboot/cpp/backends.gni`:\n"
+            },
+            {
+              "path": "gbl/README.md",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "   Or in `fx set`:\n   ```\n   fx set core.x64 --args\u003dgigaboot_gbl_efi_app\u003d\u0027\"\u003cpath to EFI image\u003e/gbl_x86_64.efi\"\u0027\n   ```\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0cf1d0408461b394db23c9ea205c67a3d3e92214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
