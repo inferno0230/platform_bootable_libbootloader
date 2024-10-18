@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030a8b8e_056bb83a",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-18T19:03:37Z",
+      "side": 1,
+      "message": "TODO: add logs about selected components",
+      "revId": "38248f54cadd03fac41f3277ee598aabfee07675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1902e5f3_290c1eb7",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-18T19:03:37Z",
+      "side": 1,
+      "message": "TODO: Handle temporary vendor-specific logic when multiple device trees are provided in this method.",
+      "revId": "38248f54cadd03fac41f3277ee598aabfee07675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
