@@ -16,6 +16,24 @@
       "message": "This is wrong branch, I\u0027ll move it to correct one.",
       "revId": "d4999b06b9505843086df3a0d7b9ec41098a6260",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7e6d80_f0f9eba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-10-18T05:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "754a9e59_f23b36df",
+      "revId": "d4999b06b9505843086df3a0d7b9ec41098a6260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
