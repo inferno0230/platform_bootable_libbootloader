@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46e63a4_04a69a75",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-18T18:50:04Z",
+      "side": 1,
+      "message": "Do we have a use case for this or is it just here because it\u0027s technically possible? IMO we should generally require all implementations to use the standard GBL boot flow unless there\u0027s a reason not to.",
+      "range": {
+        "startLine": 372,
+        "startChar": 65,
+        "endLine": 373,
+        "endChar": 50
+      },
+      "revId": "250e52f8715f97ac84f42f7ebd158f284476b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a97a608_5a2412a6",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-18T18:50:04Z",
+      "side": 1,
+      "message": "nit: I would also add the \"Returns Err() on errors\" line to this function and below for completeness.",
+      "range": {
+        "startLine": 884,
+        "startChar": 0,
+        "endLine": 884,
+        "endChar": 54
+      },
+      "revId": "250e52f8715f97ac84f42f7ebd158f284476b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4cfa4a6_ce3f6099",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-18T18:50:04Z",
+      "side": 1,
+      "message": "nit: for consistency I would keep a similar pattern to below:\n\n```\nif res.is_err() {\n  gbl_println!(...);\n}\n```\n\nit\u0027s a small thing, but IIUC since we unwrap the contained error here via `inspect_err()`, it would format the error slightly differently than in the TCP case which does not unwrap.",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 25
+      },
+      "revId": "250e52f8715f97ac84f42f7ebd158f284476b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
