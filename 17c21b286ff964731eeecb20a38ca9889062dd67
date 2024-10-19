@@ -158,6 +158,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b48bcdb3_004dc07f",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-19T00:20:41Z",
+      "side": 1,
+      "message": "Yes, this is one of the approaches I proposed here: b/374336105. Changing `mkdtimg` seems like a good way, but:\n\n1. We will have to support images using existing tooling (no 8 bytes alignment by default)\n2. Result image will be slightly increased, so it makes sense to discuss with other Android folks.\n\nThat\u0027s why I decided take it as a separate task and don\u0027t want block our partners progress with this now. What is your opinion?",
+      "parentUuid": "d4872d38_73d6b3e0",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 97
+      },
+      "revId": "17c21b286ff964731eeecb20a38ca9889062dd67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f5fa829_e6c4b453",
         "filename": "gbl/libgbl/src/device_tree.rs",
         "patchSetId": 2
