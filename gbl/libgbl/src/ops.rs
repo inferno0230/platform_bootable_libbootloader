@@ -162,6 +162,11 @@ where
         }
     }
 
+    /// Returns if device is for running Fuchsia.
+    ///
+    /// This affects how "fastboot set_active/reboot-bootloader/reboot-recovery" is performed.
+    fn platform_is_fuchsia(&mut self) -> Result<bool, Error>;
+
     /// Adds device specific ZBI items to the given `container`
     fn zircon_add_device_zbi_items(
         &mut self,
@@ -383,6 +388,9 @@ pub(crate) mod test {
 
         /// Value returned by `should_stop_in_fastboot`.
         pub stop_in_fastboot: Option<Result<bool, Error>>,
+
+        /// Value returned by `platform_is_fuchsia`.
+        pub is_fuchsia: bool,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -440,6 +448,10 @@ pub(crate) mod test {
             &self,
         ) -> Result<&'a [PartitionBlockDevice<'a, Self::PartitionBlockIo>], Error> {
             Ok(self.partitions)
+        }
+
+        fn platform_is_fuchsia(&mut self) -> Result<bool, Error> {
+            Ok(self.is_fuchsia)
         }
 
         fn zircon_add_device_zbi_items(
