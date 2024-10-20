@@ -42,6 +42,7 @@ use zerocopy::AsBytes;
 pub struct Ops<'a, 'b> {
     pub efi_entry: &'a EfiEntry,
     pub partitions: &'b [PartitionBlockDevice<'b, &'b mut EfiBlockDeviceIo<'a>>],
+    pub is_fuchsia: bool,
 }
 
 impl<'a> Ops<'a, '_> {
@@ -209,6 +210,10 @@ where
         Ok(self.partitions)
     }
 
+    fn platform_is_fuchsia(&mut self) -> Result<bool> {
+        Ok(self.is_fuchsia)
+    }
+
     fn zircon_add_device_zbi_items(
         &mut self,
         container: &mut ZbiContainer<&mut [u8]>,
@@ -355,7 +360,7 @@ mod test {
         mock_efi.con_out.expect_write_str().with(eq("foo bar")).return_const(Ok(()));
         let installed = mock_efi.install();
 
-        let mut ops = Ops { efi_entry: installed.entry(), partitions: &[] };
+        let mut ops = Ops { efi_entry: installed.entry(), partitions: &[], is_fuchsia: false };
 
         assert!(write!(&mut ops, "{} {}", "foo", "bar").is_ok());
     }

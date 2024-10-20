@@ -33,7 +33,7 @@ pub const ZIRCON_KERNEL_ALIGN: usize = 64 * 1024;
 const DURABLE_BOOT_PARTITION: &str = "durable_boot";
 
 /// `GblAbrOps` wraps an object implementing `GblOps` and implements the `abr::Ops` trait.
-struct GblAbrOps<'a, T>(&'a mut T);
+pub(crate) struct GblAbrOps<'a, T>(pub &'a mut T);
 
 impl<'b, T: GblOps<'b>> AbrOps for GblAbrOps<'_, T> {
     fn read_abr_metadata(&mut self, out: &mut [u8]) -> Result<()> {
