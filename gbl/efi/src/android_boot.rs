@@ -31,7 +31,7 @@ use libgbl::{android_boot::load_android_simple, gbl_print, gbl_println, GblOps, 
 // end-to-end test for libraries developed so far.
 pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
     let blks = find_block_devices(&entry)?;
-    let mut ops = Ops::new(&entry, &blks[..]);
+    let mut ops = Ops::new(&entry, &blks[..], false);
 
     match ops.should_stop_in_fastboot() {
         Ok(true) => {

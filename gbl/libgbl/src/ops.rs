@@ -131,6 +131,11 @@ pub trait GblOps<'a> {
         }
     }
 
+    /// Returns if device is for running Fuchsia.
+    ///
+    /// This affects how "fastboot set_active/reboot-bootloader/reboot-recovery" is performed.
+    fn platform_is_fuchsia(&mut self) -> Result<bool, Error>;
+
     /// Adds device specific ZBI items to the given `container`
     fn zircon_add_device_zbi_items(
         &mut self,
@@ -364,6 +369,8 @@ pub(crate) mod test {
 
         /// For returned by `fn get_zbi_bootloader_files_buffer()`
         pub zbi_bootloader_files_buffer: Vec<u8>,
+        /// Value returned by `platform_is_fuchsia`.
+        pub is_fuchsia: bool,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -430,6 +437,10 @@ pub(crate) mod test {
             Gpt<impl DerefMut<Target = [u8]> + 'a>,
         >] {
             self.partitions
+        }
+
+        fn platform_is_fuchsia(&mut self) -> Result<bool, Error> {
+            Ok(self.is_fuchsia)
         }
 
         fn zircon_add_device_zbi_items(

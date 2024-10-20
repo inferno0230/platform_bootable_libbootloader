@@ -267,6 +267,10 @@ mod test {
             &[] as &[GblDisk<Disk<BlockIoNull, &mut [u8]>, Gpt<&mut [u8]>>]
         }
 
+        fn platform_is_fuchsia(&mut self) -> Result<bool> {
+            Ok(false)
+        }
+
         fn zircon_add_device_zbi_items(&mut self, _: &mut ZbiContainer<&mut [u8]>) -> Result<()> {
             unimplemented!();
         }

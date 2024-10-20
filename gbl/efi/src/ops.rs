@@ -84,12 +84,13 @@ pub struct Ops<'a, 'b> {
     pub efi_entry: &'a EfiEntry,
     pub disks: &'b [EfiGblDisk<'a>],
     pub zbi_bootloader_files_buffer: Vec<u8>,
+    pub is_fuchsia: bool,
 }
 
 impl<'a, 'b> Ops<'a, 'b> {
     /// Creates a new instance of [Ops]
-    pub fn new(efi_entry: &'a EfiEntry, disks: &'b [EfiGblDisk<'a>]) -> Self {
-        Self { efi_entry, disks, zbi_bootloader_files_buffer: Default::default() }
+    pub fn new(efi_entry: &'a EfiEntry, disks: &'b [EfiGblDisk<'a>], is_fuchsia: bool) -> Self {
+        Self { efi_entry, disks, zbi_bootloader_files_buffer: Default::default(), is_fuchsia }
     }
 
     /// Gets the property of an FDT node from EFI FDT.
@@ -253,6 +254,10 @@ where
         Gpt<impl DerefMut<Target = [u8]> + 'b>,
     >] {
         self.disks
+    }
+
+    fn platform_is_fuchsia(&mut self) -> Result<bool> {
+        Ok(self.is_fuchsia)
     }
 
     fn zircon_add_device_zbi_items(
@@ -450,7 +455,7 @@ mod test {
         mock_efi.con_out.expect_write_str().with(eq("foo bar")).return_const(Ok(()));
         let installed = mock_efi.install();
 
-        let mut ops = Ops::new(installed.entry(), &[]);
+        let mut ops = Ops::new(installed.entry(), &[], false);
 
         assert!(write!(&mut ops, "{} {}", "foo", "bar").is_ok());
     }
