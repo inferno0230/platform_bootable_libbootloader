@@ -88,6 +88,24 @@
       "parentUuid": "b2e4b9cf_d5af86b4",
       "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85cfc68_ce369c77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-21T14:36:46Z",
+      "side": 1,
+      "message": "Thank you, Yecheng and David for the additional context. I see your points and agree with them.\n\n\u003e However, Dov wasn\u0027t able to find a good way to run bindgen on main with Soong, so that ideal might be out of scope for us.\n\nHasn\u0027t this been fixed so we can follow the same approach as [done for AVB](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/rust/Android.bp) in the Android main?\n\nWhat do you think about me doing so (keep bindgen on both Android main and GBL sides, but get rid of this sh script)?",
+      "parentUuid": "9d98df06_806ab6d6",
+      "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
