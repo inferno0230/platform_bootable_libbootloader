@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e83dc1c_10963a8b",
+        "filename": "gbl/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-21T00:52:28Z",
+      "side": 1,
+      "message": "I uploaded https://r.android.com/3312094 for the legacy naming issue. We can later update this.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "811cba36_ace64971",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/README.md",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "3. Rename partitions. (This has to be done every time after build)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3442318aacfc044c632966bbc17f7e4eab7d6fc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
