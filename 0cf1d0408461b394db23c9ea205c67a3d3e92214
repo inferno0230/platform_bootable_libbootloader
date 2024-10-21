@@ -44,6 +44,24 @@
       ],
       "revId": "0cf1d0408461b394db23c9ea205c67a3d3e92214",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056724cd_36b1373e",
+        "filename": "gbl/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-10-21T00:42:37Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c6f08af2_77d3d06d",
+      "revId": "0cf1d0408461b394db23c9ea205c67a3d3e92214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
