@@ -184,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3ed06ac_e20597eb",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-21T01:28:41Z",
+      "side": 1,
+      "message": "The main reason I took this approach is to allow returning a `\u0026\u0027a [u8]` rather than an `ArrayVec`, to reduce the amount of space we need to allocate on the stack. Additionally, I see value in keeping the API simple by returning a reference with the same lifetime as the actual buffers.\n\nReturning an `ArrayVec` would introduce only `MAXIMUM_DEVICE_TREE_COMPONENTS * ref_size` of additional stack allocation, which doesn\u0027t seem like a big deal though.\n\nI added a quick comment to hopefully make it less confusing. Do you think this is better, or is returning an `ArrayVec` still a preferable approach according to your opinion?",
+      "parentUuid": "2f9e2445_6f546d25",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 74
+      },
+      "revId": "17c21b286ff964731eeecb20a38ca9889062dd67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c04b4264_476ddad3",
         "filename": "gbl/libgbl/src/device_tree.rs",
         "patchSetId": 2
