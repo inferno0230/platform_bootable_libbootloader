@@ -12,8 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::error::{listen_to_unified, recv_to_unified, send_to_unified};
-use crate::utils::{get_device_path, loop_with_timeout};
+use crate::{
+    error::{listen_to_unified, recv_to_unified, send_to_unified},
+    utils::{get_device_path, loop_with_timeout},
+};
 use alloc::{boxed::Box, vec::Vec};
 use core::{
     fmt::Write,
@@ -32,9 +34,13 @@ use smoltcp::{
     iface::{Config, Interface, SocketSet, SocketStorage},
     phy,
     phy::{Device, DeviceCapabilities, Medium},
-    socket::tcp::{Socket, SocketBuffer, State},
+    socket::{
+        tcp::{Socket as TcpSocket, SocketBuffer, State},
+        udp::{PacketBuffer, Socket as UdpSocket, UdpMetadata},
+    },
+    storage::PacketMetadata,
     time::Instant,
-    wire::{EthernetAddress, IpAddress, IpCidr, Ipv6Address},
+    wire::{EthernetAddress, IpAddress, IpCidr, IpListenEndpoint, Ipv6Address},
 };
 
 /// Ethernet frame size for frame pool.
@@ -305,6 +311,7 @@ pub struct EfiTcpSocket<'a, 'b> {
     last_listen_timestamp: Option<u64>,
     _time_update_event: Event<'a, 'b>,
     timestamp: &'b AtomicU64,
+    fuchsia_fastboot_mdns_packet: Vec<u8>,
 }
 
 impl<'a, 'b> EfiTcpSocket<'a, 'b> {
@@ -339,11 +346,10 @@ impl<'a, 'b> EfiTcpSocket<'a, 'b> {
     }
 
     /// Gets a reference to the smoltcp socket object.
-    pub fn get_socket(&mut self) -> &mut Socket<'b> {
+    pub fn get_socket(&mut self) -> &mut TcpSocket<'b> {
         // We only consider single socket use case for now.
-        assert_eq!(self.socket_set.iter().count(), 1);
         let handle = self.socket_set.iter().next().unwrap().0;
-        self.socket_set.get_mut::<Socket>(handle)
+        self.socket_set.get_mut::<TcpSocket>(handle)
     }
 
     /// Checks whether a socket is closed.
@@ -444,6 +450,30 @@ impl<'a, 'b> EfiTcpSocket<'a, 'b> {
     fn instant(&self) -> Instant {
         to_smoltcp_instant(self.timestamp(0))
     }
+
+    /// Broadcasts Fuchsia Fastboot MDNS service once.
+    pub fn broadcast_fuchsia_fastboot_mdns(&mut self) {
+        const MDNS_PORT: u16 = 5353;
+        const IP6_BROADCAST_ADDR: &[u8] =
+            &[0xFF, 0x02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xFB];
+        let ip6_broadcast = Ipv6Address::from_bytes(&IP6_BROADCAST_ADDR[..]);
+        let meta =
+            UdpMetadata { endpoint: (ip6_broadcast, MDNS_PORT).into(), meta: Default::default() };
+        let handle = self.socket_set.iter().nth(1).unwrap().0;
+        let socket = self.socket_set.get_mut::<UdpSocket>(handle);
+        if !socket.is_open() {
+            match socket.bind(IpListenEndpoint { addr: None, port: MDNS_PORT }) {
+                Err(e) => efi_println!(self.efi_entry, "bind error: {:?}", e),
+                _ => {}
+            }
+        }
+        if socket.can_send() {
+            match socket.send_slice(&self.fuchsia_fastboot_mdns_packet, meta) {
+                Err(e) => efi_println!(self.efi_entry, "UDP send error: {:?}", e),
+                _ => {}
+            }
+        }
+    }
 }
 
 /// Returns a smoltcp time `Instant` value from a u64 timestamp.
@@ -461,9 +491,13 @@ fn to_smoltcp_instant(ts: u64) -> Instant {
 /// * `'c`: Lifetime of [AtomicU64] borrowed.
 struct EfiGblNetworkInternal<'a, 'b, 'c> {
     efi_entry: &'a EfiEntry,
-    tx_buffer: Vec<u8>,
-    rx_buffer: Vec<u8>,
-    socket_storage: [SocketStorage<'b>; 1],
+    tcp_tx_buffer: Vec<u8>,
+    tcp_rx_buffer: Vec<u8>,
+    udp_tx_payload_buffer: Vec<u8>,
+    udp_rx_payload_buffer: Vec<u8>,
+    udp_tx_metadata_buffer: Vec<PacketMetadata<UdpMetadata>>,
+    udp_rx_metadata_buffer: Vec<PacketMetadata<UdpMetadata>>,
+    socket_storage: [SocketStorage<'b>; 2],
     efi_net_dev: EfiNetworkDevice<'a>,
     timestamp: &'c AtomicU64,
     notify_fn: Option<Box<dyn FnMut(EfiEvent) + Sync + 'c>>,
@@ -493,8 +527,12 @@ impl<'a, 'b, 'c> EfiGblNetworkInternal<'a, 'b, 'c> {
 
         Ok(Self {
             efi_entry,
-            tx_buffer: vec![0u8; SOCKET_TX_RX_BUFFER],
-            rx_buffer: vec![0u8; SOCKET_TX_RX_BUFFER],
+            tcp_tx_buffer: vec![0u8; SOCKET_TX_RX_BUFFER],
+            tcp_rx_buffer: vec![0u8; SOCKET_TX_RX_BUFFER],
+            udp_tx_payload_buffer: vec![0u8; ETHERNET_FRAME_SIZE],
+            udp_rx_payload_buffer: vec![0u8; ETHERNET_FRAME_SIZE],
+            udp_tx_metadata_buffer: vec![PacketMetadata::EMPTY; 1],
+            udp_rx_metadata_buffer: vec![PacketMetadata::EMPTY; 1],
             socket_storage: Default::default(),
             // Allocates 7(chosen randomly) extra TX frames. Revisits if it is not enough.
             efi_net_dev: EfiNetworkDevice::new(snp, 7, &efi_entry),
@@ -545,13 +583,28 @@ impl<'a, 'b, 'c> EfiGblNetworkInternal<'a, 'b, 'c> {
         );
         interface.update_ip_addrs(|ip_addrs| ip_addrs.push(IpCidr::new(ll_ip6_addr, 64)).unwrap());
 
+        // Generates Fuchsia Fastboot MDNS packet.
+        let fuchsia_fastboot_mdns_packet =
+            gen_fuchsia_fastboot_mdns_packet(ll_mac.as_bytes(), ll_ip6_addr.as_bytes());
+
         // Creates sockets.
         let mut socket_set = SocketSet::new(&mut self.socket_storage[..]);
         // Creates a TCP socket for fastboot over TCP.
-        let tx_socket_buffer = SocketBuffer::new(&mut self.tx_buffer[..]);
-        let rx_socket_buffer = SocketBuffer::new(&mut self.rx_buffer[..]);
-        let tcp_socket = Socket::new(rx_socket_buffer, tx_socket_buffer);
+        let tx_socket_buffer = SocketBuffer::new(&mut self.tcp_tx_buffer[..]);
+        let rx_socket_buffer = SocketBuffer::new(&mut self.tcp_rx_buffer[..]);
+        let tcp_socket = TcpSocket::new(rx_socket_buffer, tx_socket_buffer);
         let _ = socket_set.add(tcp_socket);
+        // Creates a UDP socket for MDNS broadcast.
+        let udp_tx_packet_buffer = PacketBuffer::new(
+            &mut self.udp_tx_metadata_buffer[..],
+            &mut self.udp_tx_payload_buffer[..],
+        );
+        let udp_rx_packet_buffer = PacketBuffer::new(
+            &mut self.udp_rx_metadata_buffer[..],
+            &mut self.udp_rx_payload_buffer[..],
+        );
+        let udp_socket = UdpSocket::new(udp_rx_packet_buffer, udp_tx_packet_buffer);
+        let _ = socket_set.add(udp_socket);
         Ok(EfiTcpSocket {
             efi_entry: self.efi_entry,
             efi_net_dev: &mut self.efi_net_dev,
@@ -561,6 +614,7 @@ impl<'a, 'b, 'c> EfiGblNetworkInternal<'a, 'b, 'c> {
             last_listen_timestamp: None,
             _time_update_event,
             timestamp: self.timestamp,
+            fuchsia_fastboot_mdns_packet,
         })
     }
 }
@@ -592,4 +646,38 @@ impl<'a, 'b, 'c: 'b> EfiGblNetwork<'a, 'b, 'c> {
         self.0 = Some(EfiGblNetworkInternal::new(efi_entry, timestamp)?);
         self.0.as_mut().unwrap().create_socket()
     }
+}
+
+/// Pre-generates a Fuchsia Fastboot MDNS service broadcast packet.
+fn gen_fuchsia_fastboot_mdns_packet(eth_mac: &[u8], ipv6_addr: &[u8]) -> Vec<u8> {
+    // Pre-generated Fuchsia fastboot MDNS service packet template.
+    // It contains the node name and ipv6 address. We simply replace with the device's node name and
+    // ipv6 address.
+    const FUCHSIA_FASTBOOT_MDNS_PACKET_TEMPLATE: &[u8] = &[
+        0x00, 0x00, 0x84, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x09, 0x5f, 0x66,
+        0x61, 0x73, 0x74, 0x62, 0x6f, 0x6f, 0x74, 0x04, 0x5f, 0x74, 0x63, 0x70, 0x05, 0x6c, 0x6f,
+        0x63, 0x61, 0x6c, 0x00, 0x00, 0x0c, 0x80, 0x01, 0x00, 0x00, 0x00, 0x78, 0x00, 0x19, 0x16,
+        0x66, 0x75, 0x63, 0x68, 0x73, 0x69, 0x61, 0x2d, 0x34, 0x38, 0x32, 0x31, 0x2d, 0x30, 0x62,
+        0x33, 0x31, 0x2d, 0x65, 0x61, 0x66, 0x38, 0xc0, 0x0c, 0xc0, 0x2c, 0x00, 0x21, 0x80, 0x01,
+        0x00, 0x00, 0x00, 0x78, 0x00, 0x1f, 0x00, 0x00, 0x00, 0x00, 0x15, 0xb2, 0x16, 0x66, 0x75,
+        0x63, 0x68, 0x73, 0x69, 0x61, 0x2d, 0x34, 0x38, 0x32, 0x31, 0x2d, 0x30, 0x62, 0x33, 0x31,
+        0x2d, 0x65, 0x61, 0x66, 0x38, 0xc0, 0x1b, 0xc0, 0x57, 0x00, 0x1c, 0x80, 0x01, 0x00, 0x00,
+        0x00, 0x78, 0x00, 0x10, 0xfe, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x4a, 0x21, 0x0b,
+        0xff, 0xfe, 0x31, 0xea, 0xf8,
+    ];
+    // Offsets to the fuchsia node name field.
+    const NODE_NAME_OFFSETS: &[usize; 2] = &[45, 88];
+    // Offset to the IPv6 address field.
+    const IP6_ADDR_OFFSET: usize = 124;
+
+    let mut packet = FUCHSIA_FASTBOOT_MDNS_PACKET_TEMPLATE.to_vec();
+    let node_name = format!(
+        "fuchsia-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}",
+        eth_mac[0], eth_mac[1], eth_mac[2], eth_mac[3], eth_mac[4], eth_mac[5]
+    );
+    for off in NODE_NAME_OFFSETS {
+        packet[*off..][..node_name.len()].clone_from_slice(node_name.as_bytes());
+    }
+    packet[IP6_ADDR_OFFSET..][..ipv6_addr.len()].clone_from_slice(ipv6_addr);
+    packet
 }
