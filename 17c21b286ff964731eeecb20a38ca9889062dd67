@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f60e67_a92449dd",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-21T01:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "750d7ff5_0deea314",
+      "range": {
+        "startLine": 58,
+        "startChar": 34,
+        "endLine": 58,
+        "endChar": 69
+      },
+      "revId": "17c21b286ff964731eeecb20a38ca9889062dd67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da7e3d02_bd5b917e",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b365bf12_f3ab16ab",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-21T01:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da7e3d02_bd5b917e",
+      "range": {
+        "startLine": 394,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 41
+      },
+      "revId": "17c21b286ff964731eeecb20a38ca9889062dd67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a109313f_0e023005",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-10-18T22:14:06Z",
       "side": 1,
       "message": "nit: this should probably come before we dereference `device_trees` to avoid undefined behavior.",
+      "range": {
+        "startLine": 417,
+        "startChar": 12,
+        "endLine": 417,
+        "endChar": 31
+      },
+      "revId": "17c21b286ff964731eeecb20a38ca9889062dd67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b62ddec_992c6dfb",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-21T01:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a109313f_0e023005",
       "range": {
         "startLine": 417,
         "startChar": 12,
@@ -123,6 +195,30 @@
       "writtenOn": "2024-10-18T22:14:06Z",
       "side": 1,
       "message": "optional: given that `selected` is public anyway, it might be simpler just to omit this function.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "17c21b286ff964731eeecb20a38ca9889062dd67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb29b65_c8a1f520",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-21T01:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c04b4264_476ddad3",
       "range": {
         "startLine": 74,
         "startChar": 4,
@@ -193,6 +289,30 @@
       "writtenOn": "2024-10-18T22:14:06Z",
       "side": 1,
       "message": "It looks like this is just counting the number of base device trees that exist, should this filter also be checking for `component.selected`?",
+      "range": {
+        "startLine": 160,
+        "startChar": 54,
+        "endLine": 160,
+        "endChar": 85
+      },
+      "revId": "17c21b286ff964731eeecb20a38ca9889062dd67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da56853_f6fdebe2",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-21T01:03:04Z",
+      "side": 1,
+      "message": "Good catch. Thank you!",
+      "parentUuid": "6f5fa829_e6c4b453",
       "range": {
         "startLine": 160,
         "startChar": 54,

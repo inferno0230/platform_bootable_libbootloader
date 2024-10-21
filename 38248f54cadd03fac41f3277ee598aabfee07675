@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6939f902_d69dfb51",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-21T01:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "030a8b8e_056bb83a",
+      "revId": "38248f54cadd03fac41f3277ee598aabfee07675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1902e5f3_290c1eb7",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-18T19:03:37Z",
       "side": 1,
       "message": "TODO: Handle temporary vendor-specific logic when multiple device trees are provided in this method.",
+      "revId": "38248f54cadd03fac41f3277ee598aabfee07675",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46eb0dd_f97586f6",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-21T01:03:04Z",
+      "side": 1,
+      "message": "Do it in a next CL.",
+      "parentUuid": "1902e5f3_290c1eb7",
       "revId": "38248f54cadd03fac41f3277ee598aabfee07675",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
