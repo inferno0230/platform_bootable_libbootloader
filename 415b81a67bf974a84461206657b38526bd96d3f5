@@ -106,6 +106,24 @@
       "parentUuid": "9d98df06_806ab6d6",
       "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf366f42_681faae0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-21T16:16:37Z",
+      "side": 1,
+      "message": "Definitely, if we can get bindgen to work and remove the script, that\u0027ll be perfect!. Thanks for taking care of it.",
+      "parentUuid": "f85cfc68_ce369c77",
+      "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
