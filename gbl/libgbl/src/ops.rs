@@ -67,6 +67,15 @@ pub trait GblOps<'a> {
     /// way.
     fn reboot(&mut self);
 
+    /// Booting boot.img.
+    ///
+    /// The method is not expected to return. Errors should be handled internally by the
+    /// implementation. In most cases, implementation should continue to reset even in the presence
+    /// of errors (users can force power cycle anyway). If there are error cases where reboot
+    /// absolutely can't be taken, implementation should hang and notify platform user in its own
+    /// way.
+    fn boot(&mut self);
+
     /// Returns the list of disk devices on this platform.
     ///
     /// Notes that the return slice doesn't capture the life time of `&self`, meaning that the slice
