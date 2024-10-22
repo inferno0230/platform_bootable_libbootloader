@@ -256,6 +256,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "318d35fe_5e99d4f8",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-22T22:33:36Z",
+      "side": 1,
+      "message": "\u003e If selected() returns ArrayVec (moves ownership) data is getting reserved on stack twice.\n\u003e \n\u003e 1. Inside selected() stack to build it.\n\u003e 2. On the caller side to store returned data.\n\nAh I see, I was assuming we could rely on Rust to do return-value-optimization (RVO) where it basically builds the value directly into the final stack location rather than building it locally then moving it. While the Rust docs doesn\u0027t specifically guarantee this anywhere that I can tell, posts like https://darkcoding.net/software/return-value-optimization-in-rust/ seem to indicate that it is used.\n\nBut RVO does have some subtleties and if it\u0027s not guaranteed perhaps it\u0027s best not to rely on it. In this case I suppose we can just leave it as-is, but maybe let\u0027s add a comment to `selected_overlays` that it\u0027s only meant to be used in `selected()` and must not be assumed to be valid elsewhere.",
+      "parentUuid": "ce5b731e_2ce87171",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 74
+      },
+      "revId": "17c21b286ff964731eeecb20a38ca9889062dd67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c04b4264_476ddad3",
         "filename": "gbl/libgbl/src/device_tree.rs",
         "patchSetId": 2

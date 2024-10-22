@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b92f406_694afd3b",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-22T22:33:36Z",
+      "side": 1,
+      "message": "Yeah I think this works great, thanks for looking into it!",
+      "parentUuid": "f5937fa1_b74b84a8",
+      "range": {
+        "startLine": 278,
+        "startChar": 8,
+        "endLine": 278,
+        "endChar": 74
+      },
+      "revId": "68b8fd8ad5013698be3627838d44a270b1e771dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c902e8b0_442c8ff0",
