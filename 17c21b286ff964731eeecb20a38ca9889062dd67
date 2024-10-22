@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fb692ff_b4bc36d3",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-22T16:32:16Z",
+      "side": 1,
+      "message": "Isn\u0027t the `DeviceTreeComponentsRegistry` object itself also stack-allocated, so would incur this `ArrayVec` allocation automatically? I think if we create it in `selected()` instead then we\u0027d just be moving from always pre-allocating the extra `ArrayVec` to only allocating it at the point of actually needing it, which also allows the `ArrayVec` to be de-allocated earlier which helps reduce stack usage.\n\nUnless we expect `selected()` to be called multiple times within a single scope, in which case yes this would require more stack space since it won\u0027t be re-used. But I don\u0027t think we have any expected usage patterns that would do this?",
+      "parentUuid": "c3ed06ac_e20597eb",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 74
+      },
+      "revId": "17c21b286ff964731eeecb20a38ca9889062dd67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c04b4264_476ddad3",
         "filename": "gbl/libgbl/src/device_tree.rs",
         "patchSetId": 2
@@ -290,6 +314,30 @@
       "side": 1,
       "message": "Yes, this is one of the approaches I proposed here: b/374336105. Changing `mkdtimg` seems like a good way, but:\n\n1. We will have to support images using existing tooling (no 8 bytes alignment by default)\n2. Result image will be slightly increased, so it makes sense to discuss with other Android folks.\n\nThat\u0027s why I decided take it as a separate task and don\u0027t want block our partners progress with this now. What is your opinion?",
       "parentUuid": "d4872d38_73d6b3e0",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 97
+      },
+      "revId": "17c21b286ff964731eeecb20a38ca9889062dd67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f6841f_44ec2801",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-22T16:32:16Z",
+      "side": 1,
+      "message": "Ack yeah totally agree no need to block here thanks!",
+      "parentUuid": "b48bcdb3_004dc07f",
       "range": {
         "startLine": 103,
         "startChar": 12,
