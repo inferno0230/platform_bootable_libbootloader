@@ -363,7 +363,6 @@ pub fn load_android_simple<'a, 'b>(
         kernel_hdr_size.try_into().unwrap(),
         &mut boot_img_buffer[..kernel_size + boot_ramdisk_size],
     )?;
-
     // Load vendor ramdisk
     let mut ramdisk_load_curr = SafeNum::ZERO;
     if vendor_ramdisk_size > 0 {
