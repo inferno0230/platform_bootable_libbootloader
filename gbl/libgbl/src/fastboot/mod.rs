@@ -681,6 +681,11 @@ where
             _ => Err("Unknown oem command".into()),
         }
     }
+
+    async fn boot(&mut self, mut resp: impl InfoSender + OkaySender) -> CommandResult<()> {
+        resp.send_info("Boot into boot.img").await?;
+        Ok(())
+    }
 }
 
 /// `GblUsbTransport` defines transport interfaces for running GBL fastboot over USB.
