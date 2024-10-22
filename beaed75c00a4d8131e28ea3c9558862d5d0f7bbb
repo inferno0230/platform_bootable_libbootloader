@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6dae3b3_9c2caa7c",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-22T22:35:40Z",
+      "side": 1,
+      "message": "Done. The packet generation is moved into `libgbl`. Sending of this packet has to be done by the backend.",
+      "parentUuid": "3a11bfa3_fa8a72e1",
+      "range": {
+        "startLine": 455,
+        "startChar": 11,
+        "endLine": 455,
+        "endChar": 42
+      },
+      "revId": "beaed75c00a4d8131e28ea3c9558862d5d0f7bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1606eff7_2b5901e5",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-22T20:50:24Z",
       "side": 1,
       "message": "optional: would it be possible/useful to use something like [spin::Once](https://docs.rs/spin/latest/spin/once/struct.Once.html) to put some or all of this data in globals to avoid heap allocation? Since IIUC this is all constant for the duration of the program after we initialize it once based on IP address.\n\nBut it also seems like we might want to only allocate this data if it\u0027s actually needed (e.g. if we enter fastboot mode on a Fuchsia device) so maybe it makes more sense to leave it as-is for that optimization later.",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 61
+      },
+      "revId": "beaed75c00a4d8131e28ea3c9558862d5d0f7bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca3a1ba_e7edf3eb",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-22T22:35:40Z",
+      "side": 1,
+      "message": "Yes these buffer won\u0027t be allocated if we are not using fastboot or not using fastboot over TCP. These buffers total 500+k. Initializing it using spin::Once would require the instance to be constructed on the stack first which can be too much.\n\nThese buffers are very specific to using the `smoltcp` crate. Thus they belong the the backend code. Unless at some point, we decide to ship smoltcp network stack within libgbl. In that case we can turn these into buffer slices and get them from the get_image_buffer() interface.",
+      "parentUuid": "1606eff7_2b5901e5",
       "range": {
         "startLine": 496,
         "startChar": 0,
