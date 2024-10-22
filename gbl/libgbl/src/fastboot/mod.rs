@@ -520,6 +520,10 @@ where
             _ => Err("Unknown oem command".into()),
         }
     }
+
+    async fn boot(&mut self, _resp: impl InfoSender + OkaySender) -> CommandResult<()> {
+        Ok(())
+    }
 }
 
 // See definition of [GblFastboot] for docs on lifetimes and generics parameters.

@@ -378,6 +378,20 @@ pub trait FastbootImplementation {
     /// Backend for `fastboot set_active`.
     async fn set_active(&mut self, slot: &str, responder: impl InfoSender) -> CommandResult<()>;
 
+    /// Backend for `fastboot boot`
+    ///
+    /// # Args
+    ///
+    /// * `responder`: An instance of `InfoSender + OkaySender`. Implementation should call
+    ///   `responder.send_okay("")` right before reboot to notify the remote host that the
+    ///   operation is successful.
+    ///
+    /// # Returns
+    ///
+    /// * The method is always return OK to let fastboot continue.
+    /// * Returns `Err(e)` on error.
+    async fn boot(&mut self, responder: impl InfoSender + OkaySender) -> CommandResult<()>;
+
     /// Backend for `fastboot oem ...`.
     ///
     /// # Args
@@ -828,6 +842,19 @@ async fn reboot(
     reply_fail!(resp, "{}", e.to_str())
 }
 
+// Handles `fastboot boot`
+async fn boot(
+    transport: &mut impl Transport,
+    fb_impl: &mut impl FastbootImplementation,
+) -> Result<()> {
+    let mut resp = Responder::new(transport);
+    let boot_res = async { fb_impl.boot(&mut resp).await }.await;
+    match boot_res {
+        Err(e) => reply_fail!(resp, "{}", e.to_str()),
+        _ => reply_okay!(resp, "boot_command"),
+    }
+}
+
 // Handles `fastboot continue`
 async fn r#continue(
     transport: &mut impl Transport,
@@ -905,6 +932,10 @@ pub async fn process_next_command(
         "flash" => flash(cmd_str, transport, fb_impl).await,
         "upload" => upload(transport, fb_impl).await,
         "fetch" => fetch(cmd_str, args, transport, fb_impl).await,
+        "boot" => {
+            let _ = boot(transport, fb_impl).await;
+            return Ok(true);
+        }
         "reboot" => reboot(RebootMode::Normal, transport, fb_impl).await,
         "reboot-bootloader" => reboot(RebootMode::Bootloader, transport, fb_impl).await,
         "reboot-fastboot" => reboot(RebootMode::Fastboot, transport, fb_impl).await,
@@ -1118,6 +1149,10 @@ mod test {
             Ok(uploader
                 .upload(&data[offset.try_into().unwrap()..][..size.try_into().unwrap()])
                 .await?)
+        }
+
+        async fn boot(&mut self, responder: impl InfoSender + OkaySender) -> CommandResult<()> {
+            Ok(responder.send_info("Boot to boot.img...").await?)
         }
 
         async fn reboot(
