@@ -258,6 +258,10 @@ mod test {
             unimplemented!();
         }
 
+        fn boot(&mut self) {
+            unimplemented!();
+        }
+
         fn disks(
             &self,
         ) -> &'a [GblDisk<

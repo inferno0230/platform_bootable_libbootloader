@@ -541,3 +541,182 @@ pub fn load_android_simple<'a, 'b>(
 
     Ok((ramdisk, fdt, kernel, remains))
 }
+
+/// Loads boot images from fastboot memory.
+///
+/// A number of simplifications are made:
+///
+///   * No A/B slot switching is performed. It always boot from *_a slot.
+///   * No dynamic partitions.
+///   * Only support V3/V4 image and Android 13+ (generic ramdisk from the "init_boot" partition)
+///   * Only support booting recovery from boot image
+///
+/// # Arguments
+/// * `ops`: the [GblOps] object providing platform-specific backends.
+/// * `load`: the combined buffer to load all images into.
+///
+/// # Returns
+/// Returns a tuple of 4 slices corresponding to:
+///   (ramdisk load buffer, FDT load buffer, kernel load buffer, unused buffer).
+pub fn load_bootimg<'a, 'b>(
+    ops: &mut impl GblOps<'b>,
+    load: &'a mut [u8],
+    boot_image: &[u8],
+) -> Result<(&'a mut [u8], &'a mut [u8], &'a mut [u8], &'a mut [u8])> {
+    const PAGE_SIZE: usize = 4096; // V3/V4 image has fixed page size 4096;
+
+    // Parse boot header.
+    let (boot_header_buffer, load) = load.split_at_mut(PAGE_SIZE);
+    boot_header_buffer.copy_from_slice(&boot_image[0..][..PAGE_SIZE]);
+    let boot_header = BootImage::parse(boot_header_buffer).map_err(Error::from)?;
+    let (
+        kernel_size,
+        boot_cmdline,
+        kernel_hdr_size,
+        boot_ramdisk_size,
+        boot_second_size,
+        boot_dtb_size,
+    ) = boot_header_elements(&boot_header)?;
+    gbl_println!(ops, "boot image size: {}", kernel_size);
+    gbl_println!(ops, "boot image cmdline: \"{}\"", boot_cmdline);
+    gbl_println!(ops, "boot ramdisk size: {}", boot_ramdisk_size);
+    gbl_println!(ops, "boot dtb size: {}", boot_dtb_size);
+
+    // Load and prepare various images.
+    let images_buffer = aligned_subslice(load, KERNEL_ALIGNMENT)?;
+    let load = &mut images_buffer[..];
+
+    // Load kernel
+    // Kernel may need to reserve additional memory after itself. To avoid the risk of this
+    // memory overlapping with ramdisk. We place kernel after ramdisk. We first load it to the tail
+    // of the buffer and move it forward as much as possible after ramdisk and fdt are loaded,
+    // fixed-up and finalized.
+    let boot_img_load_offset: usize = {
+        let off = SafeNum::from(load.len()) - kernel_size - boot_ramdisk_size;
+        let off_idx: usize = off.try_into().map_err(Error::from)?;
+        let aligned_off = off - (&load[off_idx] as *const _ as usize % KERNEL_ALIGNMENT);
+        aligned_off.try_into().map_err(Error::from)?
+    };
+    let (load, boot_img_buffer) = load.split_at_mut(boot_img_load_offset);
+
+    boot_img_buffer[..kernel_size + boot_ramdisk_size].copy_from_slice(
+        &boot_image[kernel_hdr_size.try_into().unwrap()..][..kernel_size + boot_ramdisk_size],
+    );
+
+    let mut ramdisk_load_curr = SafeNum::ZERO;
+
+    // Load ramdisk from boot image
+    if boot_ramdisk_size > 0 {
+        load[ramdisk_load_curr.try_into().map_err(Error::from)?..][..boot_ramdisk_size]
+            .copy_from_slice(&boot_img_buffer[kernel_size..][..boot_ramdisk_size]);
+        ramdisk_load_curr += boot_ramdisk_size;
+    }
+
+    let (_boot_ramdisk_load_buffer, remains) = load.split_at_mut(boot_ramdisk_size);
+    // Prepare a BootConfigBuilder to add avb generated bootconfig.
+    let mut bootconfig_builder = BootConfigBuilder::new(remains)?;
+    // Perform avb verification.
+    bootconfig_builder.add("androidboot.verifiedbootstate=orange\n")?;
+
+    // Move kernel to end of the boot image buffer
+    let (_boot_img_buffer, kernel_tail_buffer) = {
+        let off = SafeNum::from(boot_img_buffer.len()) - kernel_size;
+        let off_idx: usize = off.try_into().map_err(Error::from)?;
+        let aligned_off = off - (&boot_img_buffer[off_idx] as *const _ as usize % KERNEL_ALIGNMENT);
+        let aligned_off_idx = aligned_off.try_into().map_err(Error::from)?;
+        boot_img_buffer.copy_within(0..kernel_size, aligned_off_idx);
+        boot_img_buffer.split_at_mut(aligned_off_idx)
+    };
+
+    // Add slot index
+    bootconfig_builder.add("androidboot.slot_suffix=_a\n")?;
+
+    gbl_println!(ops, "final bootconfig: \"{}\"", bootconfig_builder);
+
+    ramdisk_load_curr += bootconfig_builder.config_bytes().len();
+
+    // On ARM, we may need to decompress the kernel and re-split the buffer to the new kernel size.
+    #[cfg(target_arch = "aarch64")]
+    let (load, kernel_size, kernel_tail_buffer) = {
+        let kernel_size = kernel_tail_buffer.len();
+        let compressed_kernel_offset = images_buffer.len() - kernel_size;
+        let decompressed_kernel_offset =
+            decompress_kernel(ops, images_buffer, compressed_kernel_offset)?;
+        let (load, kernel_tail_buffer) = images_buffer.split_at_mut(decompressed_kernel_offset);
+        (load, kernel_tail_buffer.len(), kernel_tail_buffer)
+    };
+
+    // Use the remaining load buffer for the FDT.
+    let (ramdisk_load_buffer, load) =
+        load.split_at_mut(ramdisk_load_curr.try_into().map_err(Error::from)?);
+    let fdt_buffer = aligned_subslice(load, FDT_ALIGNMENT)?;
+
+    // TODO(b/353272981): for now we have a hardcoded priority order of DT sources to check, but
+    // the goal is to provide all DTBs and DTBOs to [GblOps] and let it select which ones to use.
+    match ops.get_custom_device_tree() {
+        // First: check for custom FDT (Cuttlefish).
+        Some(custom_fdt) => {
+            gbl_println!(ops, "Using custom FDT");
+            fdt_buffer[..custom_fdt.len()].copy_from_slice(custom_fdt);
+        }
+        _ => {}
+    }
+    let mut fdt = Fdt::new_mut(fdt_buffer)?;
+
+    // Add ramdisk range to FDT
+    let ramdisk_addr: u64 =
+        (ramdisk_load_buffer.as_ptr() as usize).try_into().map_err(Error::from)?;
+    let ramdisk_end: u64 =
+        ramdisk_addr + u64::try_from(ramdisk_load_buffer.len()).map_err(Error::from)?;
+
+    fdt.set_property("chosen", c"linux,initrd-start", &ramdisk_addr.to_be_bytes())?;
+    fdt.set_property("chosen", c"linux,initrd-end", &ramdisk_end.to_be_bytes())?;
+    gbl_println!(ops, "linux,initrd-start: {:#x}", ramdisk_addr);
+    gbl_println!(ops, "linux,initrd-end: {:#x}", ramdisk_end);
+
+    // Update the FDT commandline.
+    let device_tree_commandline_length = 0;
+
+    gbl_println!(ops, "PaulLiu: 1");
+    // Reserve 1024 bytes for separators and fixup.
+    let final_commandline_len = device_tree_commandline_length + boot_cmdline.len() + 1024;
+    let final_commandline_buffer =
+        fdt.set_property_placeholder("chosen", BOOTARGS_PROP, final_commandline_len)?;
+
+    let mut commandline_builder =
+        CommandlineBuilder::new_from_prefix(&mut final_commandline_buffer[..])?;
+    commandline_builder.add(boot_cmdline)?;
+
+    // TODO(b/353272981): Handle buffer too small
+    commandline_builder.add_with(|current, out| {
+        // TODO(b/353272981): Verify provided command line and fail here.
+        Ok(ops.fixup_os_commandline(current, out)?.map(|fixup| fixup.len()).unwrap_or(0))
+    })?;
+    gbl_println!(ops, "final cmdline: \"{}\"", commandline_builder.as_str());
+
+    // Make sure we provide an actual device tree size, so FW can calculate amount of space
+    // available for fixup.
+    fdt.shrink_to_fit()?;
+    // TODO(b/353272981): Make a copy of current device tree and verify provided fixup.
+    // TODO(b/353272981): Handle buffer too small
+    ops.fixup_device_tree(fdt.as_mut())?;
+    fdt.shrink_to_fit()?;
+
+    // Move the kernel backward as much as possible to preserve more space after it. This is
+    // necessary in case the input buffer is at the end of address space.
+    let kernel_tail_buffer_size = kernel_tail_buffer.len();
+    let ramdisk_load_buffer_size = ramdisk_load_buffer.len();
+    let fdt_len = fdt.header_ref()?.actual_size();
+    // Split out the ramdisk.
+    let (ramdisk, remains) = images_buffer.split_at_mut(ramdisk_load_buffer_size);
+    // Split out the fdt.
+    let (fdt, kernel) = aligned_subslice(remains, FDT_ALIGNMENT)?.split_at_mut(fdt_len);
+    // Move the kernel backward as much as possible.
+    let kernel = aligned_subslice(kernel, KERNEL_ALIGNMENT)?;
+    let kernel_start = kernel.len().checked_sub(kernel_tail_buffer_size).unwrap();
+    kernel.copy_within(kernel_start..kernel_start.checked_add(kernel_size).unwrap(), 0);
+    // Split out the remaining buffer.
+    let (kernel, remains) = kernel.split_at_mut(kernel_size);
+
+    Ok((ramdisk, fdt, kernel, remains))
+}

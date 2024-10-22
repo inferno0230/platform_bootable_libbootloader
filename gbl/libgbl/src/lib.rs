@@ -33,6 +33,7 @@ extern crate core;
 extern crate gbl_storage;
 extern crate spin;
 extern crate zbi;
+extern crate alloc;
 
 use avb::{HashtreeErrorMode, SlotVerifyData, SlotVerifyError, SlotVerifyFlags};
 use core::ffi::CStr;

@@ -14,11 +14,16 @@
 
 //! Fastboot backend for libgbl.
 
+#[allow(unused_imports)]
+use crate::android_boot::load_bootimg;
 use crate::{
     gbl_print, gbl_println,
     partition::{check_part_unique, GblDisk, PartitionIo},
     GblOps,
 };
+use alloc::vec;
+//use core::libgbl::android_boot::android_fastboot_boot_demo;
+#[allow(unused_imports)]
 use core::{
     array::from_fn,
     cmp::min,
@@ -478,6 +483,62 @@ where
             }
             _ => Err("Unknown oem command".into()),
         }
+    }
+
+    async fn boot(&mut self, resp: impl InfoSender + OkaySender) -> CommandError {
+        gbl_println!(self.gbl_ops, "boot command called");
+        {
+            let download_buffer = self.get_download_buffer().await;
+            let len1 = download_buffer.len();
+            gbl_println!(self.gbl_ops, "size: {}", len1);
+        }
+        for i in 0..32 {
+            let download_buffer = self.get_download_buffer().await;
+            let c = download_buffer[i];
+            gbl_print!(self.gbl_ops, "{:#x} ", c);
+        }
+        gbl_println!(self.gbl_ops, "");
+
+        #[allow(unused_mut)]
+        let mut load_buffer = vec![0u8; 128 * 1024 * 1024]; // 128MB
+        let load_buffer = &mut load_buffer[..];
+        let mut boot_image = vec![0u8; 128 * 1024 * 1024];
+        let boot_iamge = &boot_image[..];
+        {
+            let download_buffer = self.get_download_buffer().await;
+            for i in 0..boot_image.len() {
+                let c = download_buffer[i];
+                boot_image[i] = c;
+            }
+        }
+        let (ramdisk, fdt, kernel, _remains) =
+            match load_bootimg(self.gbl_ops, &mut load_buffer[..], &boot_image) {
+                Ok((ramdisk, fdt, kernel, remains)) => (ramdisk, fdt, kernel, remains),
+                Err(_) => (
+                    &mut [] as &mut [u8],
+                    &mut [] as &mut [u8],
+                    &mut [] as &mut [u8],
+                    &mut [] as &mut [u8],
+                ),
+            };
+
+        gbl_println!(self.gbl_ops, "");
+        gbl_println!(
+            self.gbl_ops,
+            "Booting kernel @ {:#x}, ramdisk @ {:#x}, fdt @ {:#x}",
+            kernel.as_ptr() as usize,
+            ramdisk.as_ptr() as usize,
+            fdt.as_ptr() as usize
+        );
+        gbl_println!(self.gbl_ops, "");
+
+        #[cfg(target_arch = "aarch64")]
+        {
+            unsafe { boot::aarch64::jump_linux_el2_or_lower(kernel, ramdisk, fdt) };
+        }
+
+        #[allow(unreachable_code)]
+        "Unknown".into()
     }
 }
 
