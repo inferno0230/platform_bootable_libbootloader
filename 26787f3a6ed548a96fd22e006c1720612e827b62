@@ -46,6 +46,30 @@
       },
       "revId": "26787f3a6ed548a96fd22e006c1720612e827b62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9f25a5_5ab5d263",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-22T18:34:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2b4d706d_755b8eaf",
+      "range": {
+        "startLine": 531,
+        "startChar": 7,
+        "endLine": 531,
+        "endChar": 56
+      },
+      "revId": "26787f3a6ed548a96fd22e006c1720612e827b62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
