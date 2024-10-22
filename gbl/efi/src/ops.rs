@@ -255,6 +255,8 @@ where
         self.disks
     }
 
+    fn boot(&mut self) {}
+
     fn zircon_add_device_zbi_items(
         &mut self,
         container: &mut ZbiContainer<&mut [u8]>,
