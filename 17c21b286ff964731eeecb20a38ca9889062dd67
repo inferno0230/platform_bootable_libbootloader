@@ -232,6 +232,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce5b731e_2ce87171",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-22T21:38:44Z",
+      "side": 1,
+      "message": "\u003e Isn\u0027t the DeviceTreeComponentsRegistry object itself also stack-allocated, so would incur this ArrayVec allocation automatically?\n\nYes, but it get allocated once. If `selected()` returns `ArrayVec` (moves ownership) data is getting reserved on stack twice.\n\n1. Inside `selected()` stack to build it.\n2. On the caller side to store returned data.\n\nAm I correct on that?\n\n\u003e But I don\u0027t think we have any expected usage patterns that would do this?\n\nYes, it\u0027s not expected.",
+      "parentUuid": "8fb692ff_b4bc36d3",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 74
+      },
+      "revId": "17c21b286ff964731eeecb20a38ca9889062dd67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c04b4264_476ddad3",
         "filename": "gbl/libgbl/src/device_tree.rs",
         "patchSetId": 2

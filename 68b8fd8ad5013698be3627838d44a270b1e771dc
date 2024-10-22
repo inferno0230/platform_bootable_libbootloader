@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b570192_7db9fa8d",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-22T21:38:44Z",
+      "side": 1,
+      "message": "Useful to know!",
+      "parentUuid": "422a3551_13c36d53",
+      "range": {
+        "startLine": 402,
+        "startChar": 32,
+        "endLine": 402,
+        "endChar": 108
+      },
+      "revId": "68b8fd8ad5013698be3627838d44a270b1e771dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93c81c65_6189d3d1",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-22T16:32:16Z",
       "side": 1,
       "message": "optional: it seems like a slight API inconsistency that we are able to create a `Dtb` or `Dtbo` component without also providing the metadata, since the documentation indicates it will be present in these cases:\n\n```\n/// Metadata provided by corresponding dttable header. Only presented in case of source\n/// is Dtb or Dtbo.\npub metadata: Option\u003cDtTableMetadata\u003e,\n```\n\nI\u0027m not sure if this would be worth the trouble, but would it be useful to embed the metadata into those enum variants directly so that they are guaranteed linked by the compiler? e.g. something like\n\n```\npub enum DeviceTreeComponentSource {\n    /// Loaded from Boot partition.\n    Boot,\n    /// Loaded from Vendor Boot partition.\n    VendorBoot,\n    /// Loaded from DTB partition.\n    Dtb(DtTableMetadata),\n    /// Loaded from DTBO partition.\n    Dtbo(DtTableMetadata),\n}\n```\n\nThat way you know you always get the metadata for dtb/dtbo variants, and never for boot/vendorboot.\n\nHowever I suspect we also want to sometimes filter based on just the source without having to specify the metadata fields, so this might actually not work very well. If this is the case it\u0027s OK to leave as-is, we just have to be careful in \"real\" code not to create dtb/dtbo components in this way.",
+      "range": {
+        "startLine": 278,
+        "startChar": 8,
+        "endLine": 278,
+        "endChar": 74
+      },
+      "revId": "68b8fd8ad5013698be3627838d44a270b1e771dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5937fa1_b74b84a8",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-22T21:38:44Z",
+      "side": 1,
+      "message": "Originally I started with exactly the same approach but eventually push back to allow passing source as a part of `append_from_dttable` call withot providing a metadata. After thinking about it a little more, I assume it worth actually embed metadata into component source by implementing 2 separate methods `append_from_dtb` and `append_from_dtbo` instead. Thank you for your comment. Please take a look.",
+      "parentUuid": "93c81c65_6189d3d1",
       "range": {
         "startLine": 278,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d8d57a3_784a0854",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-22T21:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c902e8b0_442c8ff0",
+      "range": {
+        "startLine": 287,
+        "startChar": 18,
+        "endLine": 287,
+        "endChar": 23
+      },
+      "revId": "68b8fd8ad5013698be3627838d44a270b1e771dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48001e48_839b5e0a",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-10-22T16:32:16Z",
       "side": 1,
       "message": "nit: second",
+      "range": {
+        "startLine": 331,
+        "startChar": 18,
+        "endLine": 331,
+        "endChar": 23
+      },
+      "revId": "68b8fd8ad5013698be3627838d44a270b1e771dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22daad89_a005a7a3",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-22T21:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48001e48_839b5e0a",
       "range": {
         "startLine": 331,
         "startChar": 18,
