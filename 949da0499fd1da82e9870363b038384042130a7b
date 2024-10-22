@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cfcb83f_34f553c2",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-22T18:09:10Z",
+      "side": 1,
+      "message": "Side note: I think eventually we\u0027ll want this to be an `ImageBuffer` instead so that the UEFI implementation can use a global buffer if they want, but since Sergii is still working on that API just hardcoding a `Vec` here seems fine for now.",
+      "range": {
+        "startLine": 50,
+        "startChar": 37,
+        "endLine": 50,
+        "endChar": 44
+      },
+      "revId": "949da0499fd1da82e9870363b038384042130a7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e108133_94383c09",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-22T18:09:10Z",
+      "side": 1,
+      "message": "Would it be feasible to only allocate this if/when we actually need it, so that Android and the normal Fuchsia boot flow doesn\u0027t have this unnecessary 4KiB heap allocation?",
+      "range": {
+        "startLine": 62,
+        "startChar": 41,
+        "endLine": 62,
+        "endChar": 87
+      },
+      "revId": "949da0499fd1da82e9870363b038384042130a7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
