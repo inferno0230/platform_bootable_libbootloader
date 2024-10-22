@@ -32,15 +32,21 @@ use libgbl::{android_boot::load_android_simple, gbl_print, gbl_println, GblOps, 
 pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
     let blks = find_block_devices(&entry)?;
     let mut ops = Ops::new(&entry, &blks[..]);
+    let mut bootimg_buffer_1 = vec![0u8; 64 * 1024 * 1024];
+    let bootimg_buffer: &mut [u8];
 
     match ops.should_stop_in_fastboot() {
         Ok(true) => {
-            fastboot(&mut ops)?;
+            bootimg_buffer = &mut bootimg_buffer_1[..]; // 64 MB
+            fastboot(&mut ops, bootimg_buffer)?;
         }
-        Ok(false) => {}
+        Ok(false) => {
+            bootimg_buffer = &mut [];
+        }
         Err(e) => {
             gbl_println!(ops, "Warning: error while checking fastboot trigger ({:?})", e);
             gbl_println!(ops, "Ignoring error and continuing with normal boot");
+            bootimg_buffer = &mut [];
         }
     }
 
@@ -49,7 +55,8 @@ pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
     // Allocate buffer for load.
     let mut load_buffer = vec![0u8; 128 * 1024 * 1024]; // 128MB
 
-    let (ramdisk, fdt, kernel, remains) = load_android_simple(&mut ops, &mut load_buffer[..])?;
+    let (ramdisk, fdt, kernel, remains) =
+        load_android_simple(&mut ops, &mut load_buffer[..], bootimg_buffer)?;
 
     gbl_println!(ops, "");
     gbl_println!(
