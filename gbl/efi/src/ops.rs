@@ -246,6 +246,8 @@ where
         self.efi_entry.system_table().runtime_services().cold_reset();
     }
 
+    fn boot(&mut self) {}
+
     fn disks(
         &self,
     ) -> &'b [GblDisk<
