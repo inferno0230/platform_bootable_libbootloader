@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a988d512_fda9e43f",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-22T17:41:23Z",
+      "side": 1,
+      "message": "Are we relying on the assumption that this is always 8-bytes aligned?",
+      "range": {
+        "startLine": 531,
+        "startChar": 7,
+        "endLine": 531,
+        "endChar": 56
+      },
+      "revId": "26787f3a6ed548a96fd22e006c1720612e827b62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
