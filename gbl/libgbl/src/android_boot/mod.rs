@@ -215,6 +215,7 @@ fn vendor_header_elements<B: ByteSlice + PartialEq>(
 pub fn load_android_simple<'a, 'b>(
     ops: &mut impl GblOps<'b>,
     load: &'a mut [u8],
+    bootimg_buffer: &'a mut [u8],
 ) -> Result<(&'a mut [u8], &'a mut [u8], &'a mut [u8], &'a mut [u8])> {
     const PAGE_SIZE: usize = 4096; // V3/V4 image has fixed page size 4096;
 
@@ -228,7 +229,11 @@ pub fn load_android_simple<'a, 'b>(
     // with offsets on application level.
     // Parse boot header.
     let (boot_header_buffer, load) = load.split_at_mut(PAGE_SIZE);
-    ops.read_from_partition_sync("boot_a", 0, boot_header_buffer)?;
+    if bootimg_buffer.len() > 0 {
+        boot_header_buffer[0..PAGE_SIZE].copy_from_slice(&bootimg_buffer[..PAGE_SIZE]);
+    } else {
+        ops.read_from_partition_sync("boot_a", 0, boot_header_buffer)?;
+    }
     let boot_header = BootImage::parse(boot_header_buffer).map_err(Error::from)?;
     let (
         kernel_size,
@@ -316,7 +321,11 @@ pub fn load_android_simple<'a, 'b>(
         };
 
         let (fdt_buffer, load) = aligned_subslice(load, FDT_ALIGNMENT)?.split_at_mut(size);
-        ops.read_from_partition_sync(part, offset, fdt_buffer)?;
+        if source == DeviceTreeComponentSource::Boot && bootimg_buffer.len() > 0 {
+            fdt_buffer[0..size].copy_from_slice(&bootimg_buffer[offset..offset + size]);
+        } else {
+            ops.read_from_partition_sync(part, offset.try_into().unwrap(), fdt_buffer)?;
+        }
         components.append(ops, source, fdt_buffer, load)?
     } else {
         load
@@ -358,12 +367,17 @@ pub fn load_android_simple<'a, 'b>(
         aligned_off.try_into().map_err(Error::from)?
     };
     let (load, boot_img_buffer) = load.split_at_mut(boot_img_load_offset);
-    ops.read_from_partition_sync(
-        "boot_a",
-        kernel_hdr_size.try_into().unwrap(),
-        &mut boot_img_buffer[..kernel_size + boot_ramdisk_size],
-    )?;
-
+    if bootimg_buffer.len() > 0 {
+        let off: usize = kernel_hdr_size.try_into().unwrap();
+        boot_img_buffer[..kernel_size + boot_ramdisk_size]
+            .copy_from_slice(&bootimg_buffer[off..off + kernel_size + boot_ramdisk_size]);
+    } else {
+        ops.read_from_partition_sync(
+            "boot_a",
+            kernel_hdr_size.try_into().unwrap(),
+            &mut boot_img_buffer[..kernel_size + boot_ramdisk_size],
+        )?;
+    }
     // Load vendor ramdisk
     let mut ramdisk_load_curr = SafeNum::ZERO;
     if vendor_ramdisk_size > 0 {
