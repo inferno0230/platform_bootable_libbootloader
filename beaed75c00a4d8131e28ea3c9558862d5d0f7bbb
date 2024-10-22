@@ -93,6 +93,30 @@
       },
       "revId": "beaed75c00a4d8131e28ea3c9558862d5d0f7bbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a4c679a_d5e0a5f5",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-22T22:41:26Z",
+      "side": 1,
+      "message": "Ack that makes sense.\n\n\u003e These buffers total 500+k.\n\nYikes, why are they so large? Aren\u0027t we just allocating 2 ethernet frames (~1.5K) and 2 UDP headers?",
+      "parentUuid": "8ca3a1ba_e7edf3eb",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 61
+      },
+      "revId": "beaed75c00a4d8131e28ea3c9558862d5d0f7bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
