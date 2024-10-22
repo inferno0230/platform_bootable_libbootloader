@@ -117,6 +117,30 @@
       },
       "revId": "beaed75c00a4d8131e28ea3c9558862d5d0f7bbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d24a69a_f5a9c2cb",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-22T23:03:02Z",
+      "side": 1,
+      "message": "Ah I mean including those two tcp_tx/rx_buffer, each of them is currently 256K. This setting gives about the maximum 70-90mb/s speed for vim3 and about 50-60mb/s on NUC",
+      "parentUuid": "0a4c679a_d5e0a5f5",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 61
+      },
+      "revId": "beaed75c00a4d8131e28ea3c9558862d5d0f7bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
