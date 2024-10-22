@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::{efi_blocks::find_block_devices, fastboot::fastboot, ops::Ops};
+use crate::{efi_blocks::find_block_devices, fastboot::fastboot, ops::Ops, ops::RambootOps};
 use efi::{exit_boot_services, EfiEntry};
 use libgbl::{android_boot::load_android_simple, gbl_print, gbl_println, GblOps, Os, Result};
 
@@ -32,15 +32,21 @@ use libgbl::{android_boot::load_android_simple, gbl_print, gbl_println, GblOps, 
 pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
     let blks = find_block_devices(&entry)?;
     let mut ops = Ops::new(&entry, &blks[..], Some(Os::Android));
+    let mut bootimg_buffer_1 = vec![0u8; 128 * 1024 * 1024];
+    let bootimg_buffer: &mut [u8];
 
     match ops.should_stop_in_fastboot() {
         Ok(true) => {
-            fastboot(&mut ops)?;
+            bootimg_buffer = &mut bootimg_buffer_1[..]; // 128 MB
+            fastboot(&mut ops, bootimg_buffer)?;
         }
-        Ok(false) => {}
+        Ok(false) => {
+            bootimg_buffer = &mut [];
+        }
         Err(e) => {
             gbl_println!(ops, "Warning: error while checking fastboot trigger ({:?})", e);
             gbl_println!(ops, "Ignoring error and continuing with normal boot");
+            bootimg_buffer = &mut [];
         }
     }
 
@@ -49,17 +55,34 @@ pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
     // Allocate buffer for load.
     let mut load_buffer = vec![0u8; 128 * 1024 * 1024]; // 128MB
 
-    let (ramdisk, fdt, kernel, remains) = load_android_simple(&mut ops, &mut load_buffer[..])?;
-
-    gbl_println!(ops, "");
-    gbl_println!(
-        ops,
-        "Booting kernel @ {:#x}, ramdisk @ {:#x}, fdt @ {:#x}",
-        kernel.as_ptr() as usize,
-        ramdisk.as_ptr() as usize,
-        fdt.as_ptr() as usize
-    );
-    gbl_println!(ops, "");
+    #[allow(unused_variables)]
+    let (ramdisk, fdt, kernel, remains) = if bootimg_buffer.len() > 0 {
+        let mut ramboot_ops = RambootOps { ops: &mut ops, bootimg_buffer };
+        let (ramdisk, fdt, kernel, remains) =
+            load_android_simple(&mut ramboot_ops, &mut load_buffer[..])?;
+        gbl_println!(ramboot_ops, "");
+        gbl_println!(
+            ramboot_ops,
+            "Booting kernel @ {:#x}, ramdisk @ {:#x}, fdt @ {:#x}",
+            kernel.as_ptr() as usize,
+            ramdisk.as_ptr() as usize,
+            fdt.as_ptr() as usize
+        );
+        gbl_println!(ramboot_ops, "");
+        (ramdisk, fdt, kernel, remains)
+    } else {
+        let (ramdisk, fdt, kernel, remains) = load_android_simple(&mut ops, &mut load_buffer[..])?;
+        gbl_println!(ops, "");
+        gbl_println!(
+            ops,
+            "Booting kernel @ {:#x}, ramdisk @ {:#x}, fdt @ {:#x}",
+            kernel.as_ptr() as usize,
+            ramdisk.as_ptr() as usize,
+            fdt.as_ptr() as usize
+        );
+        gbl_println!(ops, "");
+        (ramdisk, fdt, kernel, remains)
+    };
 
     #[cfg(target_arch = "aarch64")]
     {
@@ -111,7 +134,7 @@ pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
             .boot_services()
             .find_first_and_open::<efi::protocol::riscv::RiscvBootProtocol>()?
             .get_boot_hartid()?;
-        gbl_println!(ops, "riscv boot_hart_id: {}", boot_hart_id);
+        //gbl_println!(ops, "riscv boot_hart_id: {}", boot_hart_id);
         drop(blks); // Drop `blks` to release the borrow on `entry`.
         let _ = exit_boot_services(entry, remains)?;
         // SAFETY: We currently target at Cuttlefish emulator where images are provided valid.

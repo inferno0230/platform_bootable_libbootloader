@@ -274,6 +274,10 @@ mod test {
             Ok(None)
         }
 
+        fn boot(&mut self) {
+            unimplemented!();
+        }
+
         fn zircon_add_device_zbi_items(&mut self, _: &mut ZbiContainer<&mut [u8]>) -> Result<()> {
             unimplemented!();
         }
