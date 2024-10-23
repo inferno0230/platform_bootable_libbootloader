@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f36f08be_8844c749",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-23T23:57:19Z",
+      "side": 1,
+      "message": "This is the interesting one, thank you for sharing. I\u0027m agree the error handling is complicated in the GBL.\n\nIf we use pre-defined error types such as `Error::InvalidInput` it is actually very hard to identify which particular part of the code is failed.\n\nThe way to workaround it is to use `Error::Other(msg)`, but it makes it impossible to check the error type to properly handle, so it\u0027s about the same thing as panic.\n\nAs you mentioned, I see the value on handling it here for the consistency, but decided to follow `Error::Other(msg)` approach to make such problems easy to identify. Considered `Error::BufferTooSmall`, but I don\u0027t think it\u0027s pragmatic in this case.\n\nWhat do you think?",
+      "parentUuid": "742ba4ec_cb757825",
+      "range": {
+        "startLine": 158,
+        "startChar": 31,
+        "endLine": 158,
+        "endChar": 69
+      },
+      "revId": "f5e59295114c49daf993814e0520cbde0c9d3442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb2533a7_588bd357",
         "filename": "gbl/libgbl/src/device_tree.rs",
         "patchSetId": 4
@@ -60,6 +84,54 @@
       "writtenOn": "2024-10-23T20:43:41Z",
       "side": 1,
       "message": "optional: can we just assign `data_remains` directly here rather than creating another similarly-named temporary variable?",
+      "range": {
+        "startLine": 168,
+        "startChar": 30,
+        "endLine": 168,
+        "endChar": 49
+      },
+      "revId": "f5e59295114c49daf993814e0520cbde0c9d3442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43c1ab9_a21beba1",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-23T23:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb2533a7_588bd357",
+      "range": {
+        "startLine": 168,
+        "startChar": 66,
+        "endLine": 168,
+        "endChar": 74
+      },
+      "revId": "f5e59295114c49daf993814e0520cbde0c9d3442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3da1345_453c7e78",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-23T23:57:19Z",
+      "side": 1,
+      "message": "Hmm, tried to do so, but cannot find a good way. Both `data_remains` and `buffer_remains` are scoped to the function level level, so if we use them here directly we will create a new variable in a cycle iteration scope rather then re-assign. Am I missing anything obvious?",
+      "parentUuid": "a1b83e3f_59ee9bde",
       "range": {
         "startLine": 168,
         "startChar": 30,
@@ -106,6 +178,30 @@
       "writtenOn": "2024-10-23T20:43:41Z",
       "side": 1,
       "message": "nit: let\u0027s document at least the `buffer` arg as well since it\u0027s not immediately obvious here.",
+      "range": {
+        "startLine": 199,
+        "startChar": 66,
+        "endLine": 200,
+        "endChar": 25
+      },
+      "revId": "f5e59295114c49daf993814e0520cbde0c9d3442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0daaa6a4_9795d673",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-23T23:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c53257dc_3bd2f8a5",
       "range": {
         "startLine": 199,
         "startChar": 66,
