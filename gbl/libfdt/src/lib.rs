@@ -31,6 +31,8 @@ use libfdt_bindgen::{
 use libufdt_bindgen::ufdt_apply_multioverlay;
 use zerocopy::{AsBytes, FromBytes, FromZeroes, Ref};
 
+/// Fdt header structure size.
+pub const FDT_HEADER_SIZE: usize = size_of::<FdtHeader>();
 const MAXIMUM_OVERLAYS_TO_APPLY: usize = 16;
 const MAXIMUM_OVERLAYS_ERROR_MSG: &str = "At most 16 overlays are supported to apply at a time";
 
@@ -117,7 +119,7 @@ impl FdtHeader {
     /// Cast a bytes into a reference of FDT header
     pub fn from_bytes_ref(buffer: &[u8]) -> Result<&FdtHeader> {
         Ok(Ref::<_, FdtHeader>::new_from_prefix(buffer)
-            .ok_or(Error::BufferTooSmall(Some(size_of::<FdtHeader>())))?
+            .ok_or(Error::BufferTooSmall(Some(FDT_HEADER_SIZE)))?
             .0
             .into_ref())
     }
@@ -125,7 +127,7 @@ impl FdtHeader {
     /// Cast a bytes into a mutable reference of FDT header.
     pub fn from_bytes_mut(buffer: &mut [u8]) -> Result<&mut FdtHeader> {
         Ok(Ref::<_, FdtHeader>::new_from_prefix(buffer)
-            .ok_or(Error::BufferTooSmall(Some(size_of::<FdtHeader>())))?
+            .ok_or(Error::BufferTooSmall(Some(FDT_HEADER_SIZE)))?
             .0
             .into_mut())
     }
@@ -140,7 +142,7 @@ impl FdtHeader {
         // valid when in use.
         unsafe {
             map_result(libfdt_bindgen::fdt_check_header(ptr as *const _))?;
-            let header_bytes = from_raw_parts(ptr, size_of::<FdtHeader>());
+            let header_bytes = from_raw_parts(ptr, FDT_HEADER_SIZE);
             let header = Self::from_bytes_ref(header_bytes)?;
             Ok((header, from_raw_parts(ptr, header.totalsize())))
         }
