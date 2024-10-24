@@ -110,7 +110,8 @@ use gbl_async::block_on;
 mod gpt;
 use gpt::check_gpt_rw_params;
 pub use gpt::{
-    GptCache, GptEntry, GptHeader, Partition, PartitionIterator, GPT_MAGIC, GPT_NAME_LEN_U16,
+    GptCache, GptEntry, GptHeader, GptSyncInfo, Partition, PartitionIterator, GPT_GUID_LEN,
+    GPT_MAGIC, GPT_NAME_LEN_U16,
 };
 use safemath::SafeNum;
 
@@ -356,7 +357,7 @@ pub trait AsBlockDevice {
         with_partitioned_scratch(self, |io, alignment_scratch, gpt_buffer, max_entries| {
             block_on(
                 AsyncBlockDevice::new(SyncAsAsync::new(io), alignment_scratch)?
-                    .sync_gpt(&mut GptCache::from_uninit(max_entries, gpt_buffer)?),
+                    .sync_gpt(&mut GptCache::from_uninit(max_entries, gpt_buffer)?, None),
             )
         })?
     }
@@ -613,8 +614,12 @@ impl<'a, T: BlockIoAsync> AsyncBlockDevice<'a, T> {
     /// # Returns
     ///
     /// Returns success if GPT is loaded/restored successfully.
-    pub async fn sync_gpt(&mut self, gpt_cache: &mut GptCache<'_>) -> Result<()> {
-        gpt_cache.load_and_sync(&mut self.io, self.scratch).await
+    pub async fn sync_gpt(
+        &mut self,
+        gpt_cache: &mut GptCache<'_>,
+        sync_info: Option<&mut GptSyncInfo>,
+    ) -> Result<()> {
+        gpt_cache.load_and_sync(&mut self.io, self.scratch, sync_info).await
     }
 
     /// Reads a GPT partition on a block device
@@ -720,7 +725,7 @@ impl<'a, T: BlockIoAsync> AsyncGptDevice<'a, T> {
     ///
     /// Returns success if GPT is loaded/restored successfully.
     pub async fn sync_gpt(&mut self) -> Result<()> {
-        self.blk.sync_gpt(&mut self.gpt_cache).await
+        self.blk.sync_gpt(&mut self.gpt_cache, None).await
     }
 
     /// Reads a GPT partition on a block device

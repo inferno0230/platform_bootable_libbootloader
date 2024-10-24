@@ -34,8 +34,10 @@
 
 #![cfg_attr(not(any(test, android_dylib)), no_std)]
 
-use core::ffi::{FromBytesUntilNulError, FromBytesWithNulError};
-use core::str::Utf8Error;
+use core::{
+    ffi::{FromBytesUntilNulError, FromBytesWithNulError},
+    str::Utf8Error,
+};
 
 use efi_types as efi;
 
@@ -83,6 +85,84 @@ pub enum Error {
     EndOfMedia,
     /// A polled operation has finished
     Finished,
+    /// Disk size is not enough to accomodate maximum allowed entries.
+    GptDiskTooSmall,
+    /// GPT entries buffer does not contained epxected number of entries.
+    GptEntriesTruncated,
+    /// Invalid GPT header first usable block
+    GptInvalidFirstLastUsableBlock {
+        /// The value of first usable block in the GPT header.
+        first: u64,
+        /// The value of last usable block in the GPT header.
+        last: u64,
+        /// Expected range inclusive
+        range: (u64, u64),
+    },
+    /// Invalid GPT primary entries start block
+    GptInvalidPrimaryEntriesStart {
+        /// The entry start block value
+        value: u64,
+        /// Disk total blocks
+        expect_range: (u64, u64),
+    },
+    /// Invalid GPT secondary entries start block
+    GptInvalidSecondaryEntriesStart {
+        /// The entry start block value
+        value: u64,
+        /// Disk total blocks
+        expect_range: (u64, u64),
+    },
+    /// last usable block overflows maximum usable space.
+    GptUnexpedtedHeaderSize {
+        /// The actual header size in the GPT header.
+        actual: u32,
+        /// The expected size
+        expect: usize,
+    },
+    /// GPT header MAGIC is not correct.
+    GptIncorrectMagic {
+        /// The actual incorrect value.
+        magic: u64,
+    },
+    /// GPT header CRC is not correct.
+    GptIncorrectHeaderCrc,
+    /// GPT entries CRC doesn't match.
+    GptInvalidEntriesCrc,
+    /// Parition range is invalid
+    GptInvalidPartitionRange {
+        /// Partition index (1-based).
+        idx: usize,
+        /// First block of the partition.
+        first: u64,
+        /// Last block of the partition, inclusive.
+        last: u64,
+    },
+    /// Number of entries greater than 128.
+    GptNumberOfEntriesOverflow {
+        /// Actual number of entries,
+        entries: u32,
+        /// Maximum allowed.
+        max_allowed: u64,
+    },
+    /// Parition range overflows maximum usable space.
+    GptPartitionRangeOverflow {
+        /// Partition index (1-based).
+        idx: usize,
+        /// Last block of the partition, inclusive.
+        last: u64,
+        /// Last usable block in the GPT header.
+        last_usable_blk: u64,
+    },
+    /// Zero Partitio GUID
+    GptZeroPartitionTypeGUID {
+        /// Partition index (1-based).
+        idx: usize,
+    },
+    /// Zero Partitio GUID
+    GptZeroPartitionUniqueGUID {
+        /// Partition index (1-based).
+        idx: usize,
+    },
     /// A HTTP error occurred during a network operation.
     HttpError,
     /// An ICMP error occurred during a network operation.

@@ -204,7 +204,7 @@ impl<'a, B: BlockIoAsync> PartitionBlockDevice<'a, B> {
             PartitionTable::Raw(name, _) => Ok(false),
             PartitionTable::Gpt(ref mut gpt) => {
                 let mut blk = self.blk.try_lock().ok_or(Error::NotReady)?;
-                blk.0.sync_gpt(gpt).await?;
+                blk.0.sync_gpt(gpt, None).await?;
                 Ok(true)
             }
         }
