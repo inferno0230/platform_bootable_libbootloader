@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1423f5da_1a65b8d7",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-24T00:12:09Z",
+      "side": 1,
+      "message": "Yeah I think this is a good approach for now thanks, if we end up deciding to do more panics we can come back and switch it over later.",
+      "parentUuid": "f36f08be_8844c749",
+      "range": {
+        "startLine": 158,
+        "startChar": 31,
+        "endLine": 158,
+        "endChar": 69
+      },
+      "revId": "f5e59295114c49daf993814e0520cbde0c9d3442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb2533a7_588bd357",
@@ -142,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea547f6_2673a45e",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-24T00:12:09Z",
+      "side": 1,
+      "message": "Ah shoot yeah I forgot the `let` will create a new shadow variable rather than re-assigning. OK it seems fine to leave as-is then thanks.",
+      "parentUuid": "c3da1345_453c7e78",
+      "range": {
+        "startLine": 168,
+        "startChar": 30,
+        "endLine": 168,
+        "endChar": 49
+      },
+      "revId": "f5e59295114c49daf993814e0520cbde0c9d3442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3877630d_246f31a0",
@@ -155,6 +203,30 @@
       "writtenOn": "2024-10-23T20:43:41Z",
       "side": 1,
       "message": "Same here re: assigning `buffer_remains` directly",
+      "range": {
+        "startLine": 169,
+        "startChar": 33,
+        "endLine": 169,
+        "endChar": 55
+      },
+      "revId": "f5e59295114c49daf993814e0520cbde0c9d3442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195cb68d_c9eb7d6f",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-24T00:12:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3877630d_246f31a0",
       "range": {
         "startLine": 169,
         "startChar": 33,
