@@ -363,6 +363,21 @@ where
                 self.add_staged_bootloader_file(file_name).await?;
                 Ok(b"")
             }
+            "gbl-sync-gpt" => {
+                let blk_idx = usize::try_from(next_arg_u64(
+                    &mut args,
+                    Err("Missing block device ID".into()),
+                )?)?;
+                let blk = self.gbl_ops.partitions()?.get(blk_idx).ok_or("Invalid block index")?;
+                loop {
+                    match blk.sync_gpt().await {
+                        Err(Error::NotReady) => yield_now().await,
+                        Err(e) => return Err(e.into()),
+                        _ => break,
+                    }
+                }
+                Ok(b"")
+            }
             _ => Err("Unknown oem command".into()),
         }
     }
@@ -1564,6 +1579,118 @@ mod test {
         assert_eq!(
             listener.usb_out_queue(),
             make_expected_usb_out(&[b"FAILNo file staged", b"INFOSyncing storage...", b"OKAY",]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_oem_sync_gpt() {
+        let disk_orig = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(&disk_orig);
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+        let partitions = storage.as_partition_block_devices();
+        let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        listener.add_usb_input(b"oem gbl-enable-async-block-io");
+        // Erase the primary and secondary header.
+        let mut disk = disk_orig.to_vec();
+        disk[512..][..512].fill(0);
+        disk.last_chunk_mut::<512>().unwrap().fill(0);
+        listener.add_usb_input(format!("download:{:#x}", disk.len()).as_bytes());
+        listener.add_usb_input(&disk);
+        listener.add_usb_input(b"flash:/0");
+        // This should fail because GPT header has been erased.
+        listener.add_usb_input(b"oem gbl-sync-gpt 0");
+        // Can no longer get partition info.
+        listener.add_usb_input(b"getvar:partition-size:boot_a");
+        listener.add_usb_input(b"getvar:partition-size:boot_b");
+        // Original partitions should no longer show up in `getvar:all` either. But the other block
+        // should be unaffected.
+        listener.add_usb_input(b"getvar:all");
+        // Flashes the primary header to restore (include the first MBR block).
+        listener.add_usb_input(format!("download:{:#x}", 1024).as_bytes());
+        listener.add_usb_input(&disk_orig[..1024]);
+        listener.add_usb_input(b"flash:/0");
+        // This should succeed.
+        listener.add_usb_input(b"oem gbl-sync-gpt 0");
+        // Can get partition info again.
+        listener.add_usb_input(b"getvar:partition-size:boot_a");
+        listener.add_usb_input(b"getvar:partition-size:boot_b");
+        listener.add_usb_input(b"continue");
+
+        block_on(run_gbl_fastboot_stack::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"OKAY",
+                b"DATA00010000",
+                b"OKAY",
+                b"INFOAn IO task is launched. To sync manually, run \"oem gbl-sync-blocks\".",
+                b"OKAY",
+                b"FAILNoGpt",
+                b"FAILNotFound",
+                b"FAILNotFound",
+                b"INFOmax-download-size: 0x20000",
+                b"INFOversion-bootloader: 1.0",
+                b"INFOmax-fetch-size: 0xffffffffffffffff",
+                b"INFOblock-device:0:total-blocks: 0x80",
+                b"INFOblock-device:0:block-size: 0x200",
+                b"INFOblock-device:0:status: idle",
+                b"INFOblock-device:1:total-blocks: 0x100",
+                b"INFOblock-device:1:block-size: 0x200",
+                b"INFOblock-device:1:status: idle",
+                b"INFOgbl-default-block: None",
+                b"INFOpartition-size:vendor_boot_a/1: 0x1000",
+                b"INFOpartition-type:vendor_boot_a/1: raw",
+                b"INFOpartition-size:vendor_boot_b/1: 0x1800",
+                b"INFOpartition-type:vendor_boot_b/1: raw",
+                b"OKAY",
+                b"DATA00000400",
+                b"OKAY",
+                b"INFOAn IO task is launched. To sync manually, run \"oem gbl-sync-blocks\".",
+                b"OKAY",
+                b"OKAY",
+                b"OKAY0x2000",
+                b"OKAY0x3000",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_oem_sync_gpt_invalid_input() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        let partitions = storage.as_partition_block_devices();
+        let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        // Missing block device ID.
+        listener.add_usb_input(b"oem gbl-sync-gpt");
+        // Out of range block device ID.
+        listener.add_usb_input(b"oem gbl-sync-gpt 1");
+        listener.add_usb_input(b"continue");
+        block_on(run_gbl_fastboot_stack::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"FAILMissing block device ID",
+                b"FAILInvalid block index",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
             "\nActual USB output:\n{}",
             listener.dump_usb_out_queue()
         );
