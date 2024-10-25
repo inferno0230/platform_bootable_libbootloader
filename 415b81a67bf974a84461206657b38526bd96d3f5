@@ -124,6 +124,24 @@
       "parentUuid": "f85cfc68_ce369c77",
       "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06778a4_8fa18347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-10-25T14:56:58Z",
+      "side": 1,
+      "message": "Migrated to soong `rust_bindgen`. Please take a look.",
+      "parentUuid": "bf366f42_681faae0",
+      "revId": "415b81a67bf974a84461206657b38526bd96d3f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
