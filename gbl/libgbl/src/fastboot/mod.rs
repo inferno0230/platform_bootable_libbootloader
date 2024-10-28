@@ -134,6 +134,11 @@ impl<'a, 'b, G: GblOps<'a>, B: BufferPool, P, F> GblFastboot<'a, 'b, '_, '_, G, 
         Ok((part, blk_id, window_offset, window_size))
     }
 
+    /// Takes the download data and resets download size.
+    fn take_download(&mut self) -> Option<(ScopedBuffer<'b, B>, usize)> {
+        Some((self.current_download_buffer.take()?, take(&mut self.current_download_size)))
+    }
+
     /// Waits for all block devices to be ready.
     async fn sync_all_blocks(&self) -> CommandResult<()> {
         for ele in self.gbl_ops.partitions()? {
@@ -259,8 +264,7 @@ where
         let partitions = self.gbl_ops.partitions()?;
         let part_io = partitions[blk_idx].wait_partition_io(part).await?.sub(start, sz)?;
         part_io.last_err()?;
-        let download_buffer = self.current_download_buffer.take().ok_or("No download")?;
-        let data_size = take(&mut self.current_download_size);
+        let (download_buffer, data_size) = self.take_download().ok_or("No download")?;
         let write_task = Task::Flash(part_io, download_buffer, data_size);
         match self.enable_async_block_io {
             true => {
@@ -334,7 +338,7 @@ where
     async fn oem<'s>(
         &mut self,
         cmd: &str,
-        responder: impl InfoSender,
+        mut responder: impl InfoSender,
         res: &'s mut [u8],
     ) -> CommandResult<&'s [u8]> {
         let mut args = cmd.split(' ');
@@ -356,11 +360,33 @@ where
             "gbl-set-default-block" => {
                 let id = next_arg_u64(&mut args, Err("Missing block device ID".into()))?;
                 self.default_block = Some(id.try_into()?);
+                responder
+                    .send_formatted_info(|f| write!(f, "Default block device: {id:#x}").unwrap())
+                    .await?;
                 Ok(b"")
             }
             "add-staged-bootloader-file" => {
                 let file_name = next_arg(&mut args, Err("Missing file name".into()))?;
                 self.add_staged_bootloader_file(file_name).await?;
+                Ok(b"")
+            }
+            "gbl-update-gpt" => {
+                let blk_idx = next_arg_u64(&mut args, Err("".into()))
+                    .ok()
+                    .map(|v| usize::try_from(v))
+                    .transpose()?
+                    .or(self.default_block)
+                    .ok_or("Missing block device ID")?;
+                let (mut gpt, size) = self.take_download().ok_or("No staged GPT")?;
+                let blk = self.gbl_ops.partitions()?.get(blk_idx).ok_or("Invalid block index")?;
+                loop {
+                    match blk.update_gpt(&mut gpt[..size]).await {
+                        Err(Error::NotReady) => yield_now().await,
+                        Err(Error::Unsupported) => return Err("Block device is not for GPT".into()),
+                        Err(e) => return Err(e.into()),
+                        _ => break,
+                    }
+                }
                 Ok(b"")
             }
             _ => Err("Unknown oem command".into()),
@@ -1371,7 +1397,7 @@ mod test {
             let mut res = String::from("");
             for v in self.lock().usb_out_queue.iter() {
                 let v = String::from_utf8(v.clone()).unwrap_or(format!("{:?}", v));
-                res += format!("b\"{}\",\n", v).as_str();
+                res += format!("b{:?},\n", v).as_str();
             }
             res
         }
@@ -1387,7 +1413,7 @@ mod test {
                 let (len, rest) = remains.split_first_chunk::<{ size_of::<u64>() }>().unwrap();
                 (v, remains) = rest.split_at(u64::from_be_bytes(*len).try_into().unwrap());
                 let s = String::from_utf8(v.to_vec()).unwrap_or(format!("{:?}", v));
-                res += format!("b\"{}\",\n", s).as_str();
+                res += format!("b{:?},\n", s).as_str();
             }
             res
         }
@@ -1648,5 +1674,272 @@ mod test {
         ];
         assert!(fuchsia_fastboot_mdns_packet("fuchsia-5254-0012-345", ip6_addr).is_err());
         assert!(fuchsia_fastboot_mdns_packet("fuchsia-5254-0012-34567", ip6_addr).is_err());
+    }
+
+    #[test]
+    fn test_oem_update_gpt() {
+        let disk_orig = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
+        // Erase the primary and secondary header.
+        let mut disk = disk_orig.to_vec();
+        disk[512..][..512].fill(0);
+        disk.last_chunk_mut::<512>().unwrap().fill(0);
+
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(&disk);
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+        let partitions = storage.as_partition_block_devices();
+        let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        // Checks that there is no valid partitions for block #0.
+        listener.add_usb_input(b"getvar:partition-size:boot_a");
+        listener.add_usb_input(b"getvar:partition-size:boot_b");
+        // No partitions on block #0 should show up in `getvar:all` despite being a GPT device,
+        // since the GPTs are corrupted.
+        listener.add_usb_input(b"getvar:all");
+        // Download a GPT
+        let gpt = &disk_orig[..34 * 512];
+        listener.add_usb_input(format!("download:{:#x}", gpt.len()).as_bytes());
+        listener.add_usb_input(gpt);
+        listener.add_usb_input(b"oem gbl-update-gpt 0");
+        // Checks that we can get partition info now.
+        listener.add_usb_input(b"getvar:partition-size:boot_a");
+        listener.add_usb_input(b"getvar:partition-size:boot_b");
+        listener.add_usb_input(b"getvar:all");
+
+        listener.add_usb_input(b"continue");
+
+        block_on(run_gbl_fastboot_stack::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"FAILNotFound",
+                b"FAILNotFound",
+                b"INFOmax-download-size: 0x20000",
+                b"INFOversion-bootloader: 1.0",
+                b"INFOmax-fetch-size: 0xffffffffffffffff",
+                b"INFOblock-device:0:total-blocks: 0x80",
+                b"INFOblock-device:0:block-size: 0x200",
+                b"INFOblock-device:0:status: idle",
+                b"INFOblock-device:1:total-blocks: 0x100",
+                b"INFOblock-device:1:block-size: 0x200",
+                b"INFOblock-device:1:status: idle",
+                b"INFOgbl-default-block: None",
+                b"INFOpartition-size:vendor_boot_a/1: 0x1000",
+                b"INFOpartition-type:vendor_boot_a/1: raw",
+                b"INFOpartition-size:vendor_boot_b/1: 0x1800",
+                b"INFOpartition-type:vendor_boot_b/1: raw",
+                b"OKAY",
+                b"DATA00004400",
+                b"OKAY",
+                b"OKAY",
+                b"OKAY0x2000",
+                b"OKAY0x3000",
+                b"INFOmax-download-size: 0x20000",
+                b"INFOversion-bootloader: 1.0",
+                b"INFOmax-fetch-size: 0xffffffffffffffff",
+                b"INFOblock-device:0:total-blocks: 0x80",
+                b"INFOblock-device:0:block-size: 0x200",
+                b"INFOblock-device:0:status: idle",
+                b"INFOblock-device:1:total-blocks: 0x100",
+                b"INFOblock-device:1:block-size: 0x200",
+                b"INFOblock-device:1:status: idle",
+                b"INFOgbl-default-block: None",
+                b"INFOpartition-size:boot_a/0: 0x2000",
+                b"INFOpartition-type:boot_a/0: raw",
+                b"INFOpartition-size:boot_b/0: 0x3000",
+                b"INFOpartition-type:boot_b/0: raw",
+                b"INFOpartition-size:vendor_boot_a/1: 0x1000",
+                b"INFOpartition-type:vendor_boot_a/1: raw",
+                b"INFOpartition-size:vendor_boot_b/1: 0x1800",
+                b"INFOpartition-type:vendor_boot_b/1: raw",
+                b"OKAY",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_oem_update_gpt_with_default_block() {
+        let disk_orig = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
+        // Erase the primary and secondary header.
+        let mut disk = disk_orig.to_vec();
+        disk[512..][..512].fill(0);
+        disk.last_chunk_mut::<512>().unwrap().fill(0);
+
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+        storage.add_gpt_device(&disk);
+        let partitions = storage.as_partition_block_devices();
+        let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        // Checks that block device starts in a corrupted state.
+        listener.add_usb_input(b"getvar:partition-size:boot_a");
+        listener.add_usb_input(b"getvar:partition-size:boot_b");
+        // Sets a default block.
+        listener.add_usb_input(b"oem gbl-set-default-block 1");
+        let gpt = &disk_orig[..34 * 512];
+        listener.add_usb_input(format!("download:{:#x}", gpt.len()).as_bytes());
+        listener.add_usb_input(gpt);
+        // No need to specify block device index
+        listener.add_usb_input(b"oem gbl-update-gpt");
+        listener.add_usb_input(b"getvar:partition-size:boot_a");
+        listener.add_usb_input(b"getvar:partition-size:boot_b");
+        listener.add_usb_input(b"continue");
+
+        block_on(run_gbl_fastboot_stack::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"FAILNotFound",
+                b"FAILNotFound",
+                b"INFODefault block device: 0x1",
+                b"OKAY",
+                b"DATA00004400",
+                b"OKAY",
+                b"OKAY",
+                b"OKAY0x2000",
+                b"OKAY0x3000",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_oem_update_gpt_bad_gpt() {
+        let disk = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(&disk);
+        let partitions = storage.as_partition_block_devices();
+        let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+        // Download a bad GPT.
+        let mut gpt = disk[..34 * 512].to_vec();
+        gpt[512] = !gpt[512];
+        listener.add_usb_input(format!("download:{:#x}", gpt.len()).as_bytes());
+        listener.add_usb_input(&gpt);
+        listener.add_usb_input(b"oem gbl-update-gpt 0");
+        listener.add_usb_input(b"continue");
+
+        block_on(run_gbl_fastboot_stack::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"DATA00004400",
+                b"OKAY",
+                b"FAILGptError(\n    IncorrectMagic(\n        6075990659671082682,\n    ),\n)",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_oem_update_gpt_no_staged_gpt() {
+        let disk_orig = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(&disk_orig);
+        let partitions = storage.as_partition_block_devices();
+        let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        listener.add_usb_input(b"oem gbl-update-gpt 0");
+        listener.add_usb_input(b"continue");
+        block_on(run_gbl_fastboot_stack::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[b"FAILNo staged GPT", b"INFOSyncing storage...", b"OKAY",]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_oem_update_gpt_invalid_input() {
+        let disk_orig = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(&disk_orig);
+        let partitions = storage.as_partition_block_devices();
+        let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        let gpt = &disk_orig[..34 * 512];
+        listener.add_usb_input(format!("download:{:#x}", gpt.len()).as_bytes());
+        listener.add_usb_input(gpt);
+        // Missing block device ID.
+        listener.add_usb_input(b"oem gbl-update-gpt");
+        // Out of range block device ID.
+        listener.add_usb_input(b"oem gbl-update-gpt 1");
+        listener.add_usb_input(b"continue");
+        block_on(run_gbl_fastboot_stack::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"DATA00004400",
+                b"OKAY",
+                b"FAILMissing block device ID",
+                b"FAILInvalid block index",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_oem_update_gpt_fail_on_raw_blk() {
+        let disk_orig = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device("raw_0", [0u8; 1024 * 1024]);
+        let partitions = storage.as_partition_block_devices();
+        let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        let gpt = &disk_orig[..34 * 512];
+        listener.add_usb_input(format!("download:{:#x}", gpt.len()).as_bytes());
+        listener.add_usb_input(gpt);
+        listener.add_usb_input(b"oem gbl-update-gpt 0");
+        listener.add_usb_input(b"continue");
+        block_on(run_gbl_fastboot_stack::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"DATA00004400",
+                b"OKAY",
+                b"FAILBlock device is not for GPT",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
     }
 }
