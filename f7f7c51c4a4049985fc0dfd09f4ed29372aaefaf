@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1315ef_86f08dea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "Very cool, thanks for strengthening our GPT logic! Buggy or incomplete GPT implementations have definitely been a source of frustration in the past, this will really help.",
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca41bb0_e6993610",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "optional: do you think it might be useful to extract these to a separate sub-error struct? The main advantages I\u0027m thinking of would be:\n\n1. Keep this struct a little smaller and more manageable\n2. If a caller just wants to filter on \"any GPT error\" it\u0027s hard in the current code, but if we do a sub-group could just be:\n\n```\nmatch do_disk_operation() {\n  Error::GptError(e) \u003d\u003e ...\n}\n```\n\nbut, I don\u0027t know if we ever really will have a need to do this, so it\u0027s also fine to keep it as-is if you think it\u0027s cleaner.",
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f60569_59d6e688",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 90,
+        "startChar": 48,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0cc8c9_152f88f6",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "nit: for consistency we should stick with either \"incorrect\" or \"invalid\" for the paired CRC error types.",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a331c923_ff527f4f",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "nit: total blocks sounds like it should be a single value, is this instead the range of blocks where the primaries entries could have potentially started?",
+      "range": {
+        "startLine": 121,
+        "startChar": 12,
+        "endLine": 121,
+        "endChar": 29
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d105ecae_f1fa970d",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "same re: total blocks",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 128,
+        "endChar": 30
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08bd1408_e1747b0f",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "optional: this seems very similar to `GptInvalidPartitionRange` - do they need to be two separate errors?",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 29
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b82ab62_bfc68b77",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 17
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ffc9ca_62ee5545",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "nit: \"actual\" could be interpreted in two ways:\n\n1. The CRC32 of the current header data\n2. The value that currently resides in the `crc32` field\n\nThere\u0027s also ambiguity here about whether it\u0027s the header CRC vs entries CRC. WDYT about naming this something like `calculate_header_crc()` instead to be a little more explicit?",
+      "range": {
+        "startLine": 75,
+        "startChar": 21,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b26b416_30cc87ff",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "nit: should probably call out that this does also update the header CRC as well",
+      "range": {
+        "startLine": 89,
+        "startChar": 16,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3afc3c12_729f6574",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "nit: should this be `self.entries_size`?",
+      "range": {
+        "startLine": 91,
+        "startChar": 55,
+        "endLine": 91,
+        "endChar": 76
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ea30bf_4ac8285b",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "optional: now that we\u0027re defining all the GPT-specific error codes, ideally I think we shouldn\u0027t return `SafeNum` errors at all since the GPT errors are more precise and it would be confusing for a caller to have to know when to expect a GPT error vs a `SafeNum` error.\n\nI\u0027m not sure if there\u0027s a good way to enforce that via the type system though, unless we do create a common `GptError` sub-type that we return here instead of the higher-level `Error`.\n\nIf it turns out to be a massive pain then it\u0027s probably not a huge deal - in practice I don\u0027t know if we would ever run into an error here.",
+      "range": {
+        "startLine": 92,
+        "startChar": 49,
+        "endLine": 92,
+        "endChar": 60
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc99182d_7a466094",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "optional: it might be helpful to add a little more info here about why this parameter is here - in isolation this function doesn\u0027t seem to do any buffer allocation or anything that would care about a maximum other than the global `GPT_MAX_NUM_ENTRIES`.\n\nAlternatively, would it be useful to omit this parameter and let the caller decide if they want to check for this or not? It might help separate the pure GPT logic from our particular GBL logic.",
+      "range": {
+        "startLine": 103,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 92
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8419c020_2a04f2b4",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "same re: `size_of` vs `entries_size`",
+      "range": {
+        "startLine": 117,
+        "startChar": 45,
+        "endLine": 117,
+        "endChar": 66
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef394f8_da9bed10",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "Is it possible that the block size is smaller than the header size so we might need to set aside multiple blocks for the header? Or does the GPT spec mandate that the header always fit inside one block?",
+      "range": {
+        "startLine": 118,
+        "startChar": 34,
+        "endLine": 118,
+        "endChar": 40
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a834b8e2_22023a3c",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "nit: it seems a bit odd to calculate the minimum possible blocks based on the maximum allowed entries - isn\u0027t it possible that the entries list could be quite a bit shorter than the maximum allowed?",
+      "range": {
+        "startLine": 119,
+        "startChar": 31,
+        "endLine": 119,
+        "endChar": 55
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67abbab8_af2514bd",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "Hmm this one might be trickier if the entries size isn\u0027t what we expect, maybe we should instead just assert that `entries_size` is equal to our `GptEntry` struct size and not worry about it otherwise",
+      "range": {
+        "startLine": 206,
+        "startChar": 18,
+        "endLine": 206,
+        "endChar": 26
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39370d6e_ac526870",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "Should this be just `first \u003e last`? Or is `first \u003d\u003d last + 1` a valid range?",
+      "range": {
+        "startLine": 219,
+        "startChar": 18,
+        "endLine": 219,
+        "endChar": 35
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68fd25b_5a3313cf",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-28T19:41:06Z",
+      "side": 1,
+      "message": "samesame re: `size_of` vs `entries_size`",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 57
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
