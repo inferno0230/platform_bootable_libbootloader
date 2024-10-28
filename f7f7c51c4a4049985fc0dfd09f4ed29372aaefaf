@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1f5f71_f2172a4c",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done. Moved into separate sub errors.",
+      "parentUuid": "8ca41bb0_e6993610",
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54f60569_59d6e688",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-10-28T19:41:06Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 90,
+        "startChar": 48,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b21d529_56f0d9fa",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54f60569_59d6e688",
       "range": {
         "startLine": 90,
         "startChar": 48,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d043f29_6b89b737",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d0cc8c9_152f88f6",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a331c923_ff527f4f",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-10-28T19:41:06Z",
       "side": 1,
       "message": "nit: total blocks sounds like it should be a single value, is this instead the range of blocks where the primaries entries could have potentially started?",
+      "range": {
+        "startLine": 121,
+        "startChar": 12,
+        "endLine": 121,
+        "endChar": 29
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f40a004_373f59f7",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done. It\u0027s a wrong doc comment. Updated.",
+      "parentUuid": "a331c923_ff527f4f",
       "range": {
         "startLine": 121,
         "startChar": 12,
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4818af0f_e7529b27",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d105ecae_f1fa970d",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 128,
+        "endChar": 30
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08bd1408_e1747b0f",
@@ -140,6 +254,30 @@
       "writtenOn": "2024-10-28T19:41:06Z",
       "side": 1,
       "message": "optional: this seems very similar to `GptInvalidPartitionRange` - do they need to be two separate errors?",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 29
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34cdfe9b_aa200294",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done. Merged into `GptError::InvalidPartitionRange`",
+      "parentUuid": "08bd1408_e1747b0f",
       "range": {
         "startLine": 139,
         "startChar": 4,
@@ -173,6 +311,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a811c824_1007c503",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b82ab62_bfc68b77",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 17
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6ffc9ca_62ee5545",
@@ -186,6 +348,30 @@
       "writtenOn": "2024-10-28T19:41:06Z",
       "side": 1,
       "message": "nit: \"actual\" could be interpreted in two ways:\n\n1. The CRC32 of the current header data\n2. The value that currently resides in the `crc32` field\n\nThere\u0027s also ambiguity here about whether it\u0027s the header CRC vs entries CRC. WDYT about naming this something like `calculate_header_crc()` instead to be a little more explicit?",
+      "range": {
+        "startLine": 75,
+        "startChar": 21,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9356ce2c_447814d9",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done. Updated to `calculate_header_crc`",
+      "parentUuid": "e6ffc9ca_62ee5545",
       "range": {
         "startLine": 75,
         "startChar": 21,
@@ -219,6 +405,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be85e750_0475c4cc",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b26b416_30cc87ff",
+      "range": {
+        "startLine": 89,
+        "startChar": 16,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3afc3c12_729f6574",
@@ -232,6 +442,30 @@
       "writtenOn": "2024-10-28T19:41:06Z",
       "side": 1,
       "message": "nit: should this be `self.entries_size`?",
+      "range": {
+        "startLine": 91,
+        "startChar": 55,
+        "endLine": 91,
+        "endChar": 76
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4e582d_6a1b5d57",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done. Added check for header.entries_size \u003d\u003d size_of::\u003cGptEntry\u003e.",
+      "parentUuid": "3afc3c12_729f6574",
       "range": {
         "startLine": 91,
         "startChar": 55,
@@ -265,6 +499,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8968702_c6a4e8f5",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done. This is only for test. Marked as test-only and unwrap the result. I think top-level we probably still need `Error` to fully capture the GPT sync failure. Because verify/sync failure may be cause by other generic errors such as disk IO.",
+      "parentUuid": "b6ea30bf_4ac8285b",
+      "range": {
+        "startLine": 92,
+        "startChar": 49,
+        "endLine": 92,
+        "endChar": 60
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc99182d_7a466094",
@@ -278,6 +536,30 @@
       "writtenOn": "2024-10-28T19:41:06Z",
       "side": 1,
       "message": "optional: it might be helpful to add a little more info here about why this parameter is here - in isolation this function doesn\u0027t seem to do any buffer allocation or anything that would care about a maximum other than the global `GPT_MAX_NUM_ENTRIES`.\n\nAlternatively, would it be useful to omit this parameter and let the caller decide if they want to check for this or not? It might help separate the pure GPT logic from our particular GBL logic.",
+      "range": {
+        "startLine": 103,
+        "startChar": 29,
+        "endLine": 103,
+        "endChar": 92
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c1ad9c_84e340a2",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done. Added explanation. It was mainly because this is used in `GptCache::load_and_validate_gpt` and `GptCache` is allowed to use a smaller amount of buffer than for 128 entries if caller can guarantees a smaller upper bound. But if it turns out not the case, header check should fail since it won\u0027t have enough buffer to load all entries.",
+      "parentUuid": "bc99182d_7a466094",
       "range": {
         "startLine": 103,
         "startChar": 29,
@@ -311,6 +593,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7cbf5c3_99d872c3",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done. Added check for `header.entries \u003d\u003d size_of::\u003cGptEntry\u003e()`",
+      "parentUuid": "8419c020_2a04f2b4",
+      "range": {
+        "startLine": 117,
+        "startChar": 45,
+        "endLine": 117,
+        "endChar": 66
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ef394f8_da9bed10",
@@ -324,6 +630,30 @@
       "writtenOn": "2024-10-28T19:41:06Z",
       "side": 1,
       "message": "Is it possible that the block size is smaller than the header size so we might need to set aside multiple blocks for the header? Or does the GPT spec mandate that the header always fit inside one block?",
+      "range": {
+        "startLine": 118,
+        "startChar": 34,
+        "endLine": 118,
+        "endChar": 40
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e41c4d9f_941ffa32",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Yeah the spec requires that the header should fit into one block.",
+      "parentUuid": "2ef394f8_da9bed10",
       "range": {
         "startLine": 118,
         "startChar": 34,
@@ -357,6 +687,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91299620_6d933f4d",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done. Updated. GPT spec requires that ` A minimum of 16,384 bytes of space must be reserved for the GPT Partition Entry Array.` Updated to check for this.",
+      "parentUuid": "a834b8e2_22023a3c",
+      "range": {
+        "startLine": 119,
+        "startChar": 31,
+        "endLine": 119,
+        "endChar": 55
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67abbab8_af2514bd",
@@ -370,6 +724,30 @@
       "writtenOn": "2024-10-28T19:41:06Z",
       "side": 1,
       "message": "Hmm this one might be trickier if the entries size isn\u0027t what we expect, maybe we should instead just assert that `entries_size` is equal to our `GptEntry` struct size and not worry about it otherwise",
+      "range": {
+        "startLine": 206,
+        "startChar": 18,
+        "endLine": 206,
+        "endChar": 26
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f2de5d_d29a6527",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67abbab8_af2514bd",
       "range": {
         "startLine": 206,
         "startChar": 18,
@@ -403,6 +781,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e018d6_c17acdf2",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Yes. `first \u003d\u003d last + 1` happens in the case of zero size partition,",
+      "parentUuid": "39370d6e_ac526870",
+      "range": {
+        "startLine": 219,
+        "startChar": 18,
+        "endLine": 219,
+        "endChar": 35
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b68fd25b_5a3313cf",
@@ -416,6 +818,30 @@
       "writtenOn": "2024-10-28T19:41:06Z",
       "side": 1,
       "message": "samesame re: `size_of` vs `entries_size`",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 57
+      },
+      "revId": "f7f7c51c4a4049985fc0dfd09f4ed29372aaefaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "353c6cdf_60be54f3",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-28T21:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b68fd25b_5a3313cf",
       "range": {
         "startLine": 295,
         "startChar": 0,
