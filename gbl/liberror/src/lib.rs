@@ -223,6 +223,8 @@ pub enum Error {
     TftpError,
     /// Operation has timed out.
     Timeout,
+    /// Input buffer is truncated and does not contain expected amount of data.
+    Truncated,
     /// The remote network endpoint is not addressable.
     Unaddressable,
     /// An unknown, unexpected EFI_STATUS error code was returned,
