@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1641319_7c044553",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-29T21:44:05Z",
+      "side": 1,
+      "message": "Done. Switch to `flash gpt`. It\u0027s in fact simpler. It should be pretty rare that vendor have a `gpt` partition.",
+      "parentUuid": "79bf9721_894f9134",
+      "range": {
+        "startLine": 373,
+        "startChar": 13,
+        "endLine": 373,
+        "endChar": 27
+      },
+      "revId": "3070c7af0bdd3fde6588dddbe505ad8abf68069b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cf70dcc_cf154db3",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-29T20:40:05Z",
       "side": 1,
       "message": "Does this mean that we can\u0027t initialize an empty disk with a GPT - it has to already have some sort of GPT on there?",
+      "range": {
+        "startLine": 385,
+        "startChar": 24,
+        "endLine": 385,
+        "endChar": 47
+      },
+      "revId": "3070c7af0bdd3fde6588dddbe505ad8abf68069b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694a9380_afcfc2c5",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-29T21:44:05Z",
+      "side": 1,
+      "message": "It can. The partition type of a block device is specified by the caller instead of detected. This is only for the case of raw partition type block device such as emmc boot0/boot1. It\u0027s possible to have an uninitialized GPT type block device and later be initialized. The unittest actually does this for testing initializing GPT.",
+      "parentUuid": "7cf70dcc_cf154db3",
       "range": {
         "startLine": 385,
         "startChar": 24,
