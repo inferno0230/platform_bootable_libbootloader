@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79bf9721_894f9134",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-29T20:40:05Z",
+      "side": 1,
+      "message": "WDYT about `fastboot flash gpt` instead? I know it\u0027s not exactly a partition but it\u0027s similar and from a fastboot user\u0027s perspective this feels much more natural than a custom oem command.\n\nIf there\u0027s only one disk it could write to that disk by default, otherwise it could require our standard `flash gpt/x` format for specifying block devices.",
+      "range": {
+        "startLine": 373,
+        "startChar": 13,
+        "endLine": 373,
+        "endChar": 27
+      },
+      "revId": "3070c7af0bdd3fde6588dddbe505ad8abf68069b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf70dcc_cf154db3",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-29T20:40:05Z",
+      "side": 1,
+      "message": "Does this mean that we can\u0027t initialize an empty disk with a GPT - it has to already have some sort of GPT on there?",
+      "range": {
+        "startLine": 385,
+        "startChar": 24,
+        "endLine": 385,
+        "endChar": 47
+      },
+      "revId": "3070c7af0bdd3fde6588dddbe505ad8abf68069b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
