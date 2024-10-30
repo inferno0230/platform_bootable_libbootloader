@@ -16,6 +16,47 @@
       "message": "+Ram for bootable/libbootloader owner",
       "revId": "c92d93c25f4046c1bb15fc4916fc3ceadf81a5f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62215590_d0256a15",
+        "filename": "gbl/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-30T16:56:10Z",
+      "side": 1,
+      "message": "is it \"most\"",
+      "range": {
+        "startLine": 57,
+        "startChar": 42,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "97580117_2ba46c56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/README.md",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "result in analyzing \"@/...\" , which would most likely fail due to some obscure\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c92d93c25f4046c1bb15fc4916fc3ceadf81a5f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
