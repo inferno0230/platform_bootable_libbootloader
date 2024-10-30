@@ -23,8 +23,12 @@ def traverse(obj: dict):
       if key == "root_module" or key == "CARGO_MANIFEST_DIR":
         obj[key] = os.path.realpath(val)
         continue
-      if key == "cfg" and isinstance(val, list):
+      elif key == "include_dirs" or key == "exclude_dirs":
+        obj[key] = [os.path.realpath(d) for d in val]
+        continue
+      elif key == "cfg" and isinstance(val, list):
         obj[key] = [o for o in val if o != "test"]
+        continue
       traverse(val)
   elif isinstance(obj, list):
     for item in obj:
