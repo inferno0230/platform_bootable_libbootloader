@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abcbb6af_061a3583",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-30T16:19:19Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 116,
+        "startChar": 33,
+        "endLine": 116,
+        "endChar": 41
+      },
+      "revId": "b2b0f0da9f1981eb8493795b9b17b6b4ed17d9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9571d9fd_ec9664ec",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-30T16:19:19Z",
+      "side": 1,
+      "message": "optional: do you think it would be useful to allow an empty argument if there\u0027s only one block device, and just return that device? That way for boards with just a single disk you can just run `flash gpt` without needing the default block ID set.",
+      "range": {
+        "startLine": 116,
+        "startChar": 45,
+        "endLine": 116,
+        "endChar": 58
+      },
+      "revId": "b2b0f0da9f1981eb8493795b9b17b6b4ed17d9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c35450_cacbca55",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-30T16:19:19Z",
+      "side": 1,
+      "message": "optional: the `next_arg_u64` API feels a bit awkward here when we have to inject a fake error - would it be possible/helpful to modify it to just return `Option\u003cu64\u003e` and then the caller can use `unwrap_or()` if they need a default value?",
+      "range": {
+        "startLine": 123,
+        "startChar": 21,
+        "endLine": 123,
+        "endChar": 33
+      },
+      "revId": "b2b0f0da9f1981eb8493795b9b17b6b4ed17d9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc20bc0_26dab84c",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-30T16:19:19Z",
+      "side": 1,
+      "message": "optional nit: it\u0027s not a huge deal but it\u0027s a little tough to mentally follow the types here with all the transposing and mapping. Would a `match` statement help simplify things at all? e.g. I\u0027m hoping it might look something like:\n\n```\nmatch next_arg_u64(args).or(self.default_block) {\n  Some(id) and devs.get(id.try_into()?).is_ok() \u003d\u003e id,\n  Some(_) \u003d\u003e Err(\"Invalid block ID\"),\n  None \u003d\u003e Ok(None),\n}\n```\n\nBut if the types don\u0027t quite work and the current approach is better, it\u0027s fine to keep as-is.",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 51
+      },
+      "revId": "b2b0f0da9f1981eb8493795b9b17b6b4ed17d9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5cb0e57_0b38a756",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-30T16:19:19Z",
+      "side": 1,
+      "message": "We should add this to the fastboot commands readme file as well since it\u0027s non-standard.",
+      "range": {
+        "startLine": 130,
+        "startChar": 73,
+        "endLine": 130,
+        "endChar": 81
+      },
+      "revId": "b2b0f0da9f1981eb8493795b9b17b6b4ed17d9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572a0236_37aa18a7",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-30T16:19:19Z",
+      "side": 1,
+      "message": "nit: is this lifetime necessary?",
+      "range": {
+        "startLine": 137,
+        "startChar": 38,
+        "endLine": 137,
+        "endChar": 42
+      },
+      "revId": "b2b0f0da9f1981eb8493795b9b17b6b4ed17d9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629aa18b_43827c37",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-30T16:19:19Z",
+      "side": 1,
+      "message": "nit: `if let` is usually slightly cleaner than `match` if you only care about one case",
+      "range": {
+        "startLine": 327,
+        "startChar": 12,
+        "endLine": 327,
+        "endChar": 19
+      },
+      "revId": "b2b0f0da9f1981eb8493795b9b17b6b4ed17d9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
