@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f84e14_a0ebcb08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-31T17:45:31Z",
+      "side": 1,
+      "message": "Thanks for doing this! Feels much simpler now",
+      "revId": "4c9483b84b712298550bfdeede628595514dc1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f78e3edc_71aa0e0f",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-31T17:45:31Z",
+      "side": 1,
+      "message": "optional: it might be slightly confusing here to shadow `gbl_storage::scratch_size()` with a local variable of the same name. Maybe either change the variable name or call `gbl_storage::scratch_size()` instead of `use`\u0027ing it?",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "4c9483b84b712298550bfdeede628595514dc1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b710aea_7a2ddc30",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-31T17:45:31Z",
+      "side": 1,
+      "message": "It\u0027s not quite clear to me what this argument does, can we add some documentation here?",
+      "range": {
+        "startLine": 197,
+        "startChar": 8,
+        "endLine": 197,
+        "endChar": 15
+      },
+      "revId": "4c9483b84b712298550bfdeede628595514dc1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb46d378_ceef96ec",
+        "filename": "gbl/libgbl/src/slots/partition.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-31T17:45:31Z",
+      "side": 1,
+      "message": "This function should document `persist` as well - I think generally any `pub` function should describe this arg, even if it creates some repetition across modules (or you could optionally make one API the source of truth and have the others all refer to it).",
+      "range": {
+        "startLine": 112,
+        "startChar": 35,
+        "endLine": 112,
+        "endChar": 42
+      },
+      "revId": "4c9483b84b712298550bfdeede628595514dc1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9234873f_9b49a32d",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-10-31T17:45:31Z",
+      "side": 1,
+      "message": "nit: missing 3rd slash",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 7
+      },
+      "revId": "4c9483b84b712298550bfdeede628595514dc1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
