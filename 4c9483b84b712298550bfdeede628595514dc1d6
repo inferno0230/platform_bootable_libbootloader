@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af1d9cc3_1edfdbc3",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-31T18:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f78e3edc_71aa0e0f",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "4c9483b84b712298550bfdeede628595514dc1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b710aea_7a2ddc30",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-31T17:45:31Z",
       "side": 1,
       "message": "It\u0027s not quite clear to me what this argument does, can we add some documentation here?",
+      "range": {
+        "startLine": 197,
+        "startChar": 8,
+        "endLine": 197,
+        "endChar": 15
+      },
+      "revId": "4c9483b84b712298550bfdeede628595514dc1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f29789b_c09e272e",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-31T18:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b710aea_7a2ddc30",
       "range": {
         "startLine": 197,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c817af2_072b71af",
+        "filename": "gbl/libgbl/src/slots/partition.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-31T18:05:06Z",
+      "side": 1,
+      "message": "Done. Added document.",
+      "parentUuid": "eb46d378_ceef96ec",
+      "range": {
+        "startLine": 112,
+        "startChar": 35,
+        "endLine": 112,
+        "endChar": 42
+      },
+      "revId": "4c9483b84b712298550bfdeede628595514dc1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9234873f_9b49a32d",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-10-31T17:45:31Z",
       "side": 1,
       "message": "nit: missing 3rd slash",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 7
+      },
+      "revId": "4c9483b84b712298550bfdeede628595514dc1d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9bd861_eab007a3",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-10-31T18:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9234873f_9b49a32d",
       "range": {
         "startLine": 172,
         "startChar": 6,
