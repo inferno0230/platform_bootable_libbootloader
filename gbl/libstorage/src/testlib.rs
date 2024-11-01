@@ -56,7 +56,7 @@ impl TestBlockIo {
 
     fn check_alignment(&mut self, buffer: &[u8]) -> bool {
         matches!(is_buffer_aligned(buffer, self.alignment), Ok(true))
-            && matches!(is_aligned(buffer.len().into(), self.block_size.into()), Ok(true))
+            && matches!(is_aligned(buffer.len(), self.block_size), Ok(true))
     }
 }
 
@@ -116,9 +116,9 @@ impl Default for TestBlockDevice {
 
 impl TestBlockDevice {
     /// Creates an instance of [AsyncBlockDevice] and uninitialized [GptCache].
-    pub fn new_blk_and_gpt(&mut self) -> (AsyncBlockDevice<'_, &mut TestBlockIo>, GptCache<'_>) {
+    pub fn new_blk_and_gpt(&mut self) -> (Disk<&mut TestBlockIo, &mut [u8]>, GptCache<'_>) {
         (
-            AsyncBlockDevice::new(&mut self.io, &mut self.scratch).unwrap(),
+            Disk::new(&mut self.io, &mut self.scratch[..]).unwrap(),
             GptCache::new(self.max_gpt_entries, &mut self.gpt_buffer).unwrap(),
         )
     }
