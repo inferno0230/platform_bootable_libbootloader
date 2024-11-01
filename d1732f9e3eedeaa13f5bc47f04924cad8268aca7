@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6602f0_ba470cb3",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-01T18:21:43Z",
+      "side": 1,
+      "message": "@dimorinny@google.com. Just to double check that we want to enable this test.",
+      "range": {
+        "startLine": 545,
+        "startChar": 3,
+        "endLine": 545,
+        "endChar": 11
+      },
+      "revId": "d1732f9e3eedeaa13f5bc47f04924cad8268aca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
