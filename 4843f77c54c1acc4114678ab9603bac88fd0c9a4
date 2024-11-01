@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c42a2a_52e84f32",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-01T20:51:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "968f3596_808ba8ec",
+      "range": {
+        "startLine": 93,
+        "startChar": 16,
+        "endLine": 93,
+        "endChar": 18
+      },
+      "revId": "4843f77c54c1acc4114678ab9603bac88fd0c9a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee831e32_4ad25d28",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-01T20:06:08Z",
       "side": 1,
       "message": "I\u0027m a little worried about appending byte-by-byte taking a really long time (and incurring potentially many re-allocations internally). Could we just require S be `vec` here and call `resize` or do we really need a more generic type here?",
+      "range": {
+        "startLine": 196,
+        "startChar": 26,
+        "endLine": 196,
+        "endChar": 40
+      },
+      "revId": "4843f77c54c1acc4114678ab9603bac88fd0c9a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ff3f0d_8930e037",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-01T20:51:15Z",
+      "side": 1,
+      "message": "We can\u0027t write `vec` because that will require including `extern crate::vec` which immediately ties this library to heap allocation, whether or not the API is called. The goal is to be able to accept `Vec\u003c\u003e` as parameter/argument without actually writing `Vec` in this library.\n\nBecause in most cases, (block size + 2*alignment - 1) is not expected to be large value. Thus a one-time cost is probably fine. But if that\u0027s not the case, user should go back to using `Self::new()` and allocate buffer themselves. Added document clarifying this case.",
+      "parentUuid": "ee831e32_4ad25d28",
       "range": {
         "startLine": 196,
         "startChar": 26,
