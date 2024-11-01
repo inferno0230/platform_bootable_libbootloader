@@ -371,7 +371,7 @@ pub(crate) mod test {
             // Convert GPT devices.
             for device in self.gpt_devices.iter_mut() {
                 let (gpt_blk, gpt) = device.new_blk_and_gpt();
-                parts.push(PartitionBlockDevice::new_gpt(gpt_blk, gpt));
+                parts.push(PartitionBlockDevice::new_gpt(gpt_blk, gpt.as_borrowed()));
             }
             // Convert raw devices.
             for (name, device) in self.raw_devices.iter_mut() {

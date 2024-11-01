@@ -17,8 +17,9 @@ use core::{
     convert::TryFrom,
     default::Default,
     mem::{align_of, size_of},
-    num::NonZeroU64,
+    ops::DerefMut,
     str::from_utf8,
+    cmp::max,
 };
 use crc32fast::Hasher;
 use liberror::{Error, GptError};
@@ -67,8 +68,13 @@ pub struct GptHeader {
 }
 
 impl GptHeader {
-    /// Cast a bytes slice into a GptHeader structure.
-    fn from_bytes(bytes: &mut [u8]) -> &mut GptHeader {
+    /// s a bytes slice into a GptHeader structure.
+    fn from_bytes(bytes: &[u8]) -> &GptHeader {
+        Ref::<_, GptHeader>::new_from_prefix(bytes).unwrap().0.into_ref()
+    }
+
+    /// Casts a bytes slice into a mutable GptHeader structure.
+    fn from_bytes_mut(bytes: &mut [u8]) -> &mut GptHeader {
         Ref::<_, GptHeader>::new_from_prefix(bytes).unwrap().0.into_mut()
     }
 
@@ -100,7 +106,7 @@ impl GptHeader {
 ///
 /// * `io`: An implementation of [BlockIo],
 /// * `max_allowed_entries`: The maximum allowed number of GPT entries on this block device that was
-///   passed to `GptCache::new()` when creating `GptCache`. `GptCache` only uses enough
+///   passed to `Gpt::new()` when creating `Gpt`. `Gpt` only uses enough
 ///   buffer for holding `max_allowed_entries` number of entry to reduce memory usage. If the actual
 ///   entry count is greater than this value, the API will error out.
 /// * `header`: The GPT header to verify.
@@ -302,8 +308,9 @@ const GPT_ENTRY_SIZE: u64 = size_of::<GptEntry>() as u64;
 const GPT_MAX_NUM_ENTRIES: u64 = 128;
 const GPT_MAX_NUM_ENTRIES_SIZE: u64 = GPT_MAX_NUM_ENTRIES * GPT_ENTRY_SIZE;
 const GPT_HEADER_SIZE: u64 = size_of::<GptHeader>() as u64; // 92 bytes.
-const GPT_HEADER_SIZE_PADDED: u64 =
-    (GPT_HEADER_SIZE + GPT_ENTRY_ALIGNMENT - 1) / GPT_ENTRY_ALIGNMENT * GPT_ENTRY_ALIGNMENT;
+const GPT_HEADER_SIZE_PADDED: usize = ((GPT_HEADER_SIZE + GPT_ENTRY_ALIGNMENT - 1)
+    / GPT_ENTRY_ALIGNMENT
+    * GPT_ENTRY_ALIGNMENT) as usize;
 /// GPT header magic bytes ("EFI PART" in ASCII).
 pub const GPT_MAGIC: u64 = 0x5452415020494645;
 
@@ -371,48 +378,23 @@ impl Partition {
 }
 
 /// `PartitionIterator` iterates all GPT partition entries.
-pub struct PartitionIterator<'a, 'b> {
-    gpt_cache: &'b GptCache<'a>,
+pub struct PartitionIterator<'a> {
+    entries: &'a [GptEntry],
+    block_size: u64,
     idx: usize,
 }
 
-impl Iterator for PartitionIterator<'_, '_> {
+impl Iterator for PartitionIterator<'_> {
     type Item = Partition;
 
     fn next(&mut self) -> Option<Self::Item> {
         let res = self
-            .gpt_cache
-            .entries()
-            .ok()?
+            .entries
             .get(self.idx)
-            .map(|v| Partition::new(*v, self.gpt_cache.info.block_size))?;
+            .filter(|v| !v.is_null())
+            .map(|v| Partition::new(*v, self.block_size))?;
         self.idx += 1;
         Some(res)
-    }
-}
-
-#[repr(C)]
-#[derive(Debug, Default, Copy, Clone, AsBytes, FromBytes, FromZeroes)]
-struct GptInfo {
-    // The number of valid entries in the entries array.
-    // May change as partitions are added or removed.
-    num_valid_entries: Option<NonZeroU64>,
-    // The maximum number of elements available in the entries array.
-    // Note: this is GREATER THAN OR EQUAL TO the number of valid entries
-    // and LESS THAN OR EQUAL TO the value of GPT_MAX_NUM_ENTRIES.
-    // Values other than GPT_MAX_NUM_ENTRIES are mostly used in unit tests.
-    max_entries: u64,
-    // Block size of the GPT disk.
-    block_size: u64,
-}
-
-impl GptInfo {
-    fn from_bytes(bytes: &mut [u8]) -> &mut Self {
-        Ref::<_, GptInfo>::new_from_prefix(bytes).unwrap().0.into_mut()
-    }
-
-    fn num_valid_entries(&self) -> Result<u64> {
-        Ok(self.num_valid_entries.ok_or(Error::InvalidInput)?.get())
     }
 }
 
@@ -458,21 +440,72 @@ impl core::fmt::Display for GptSyncResult {
     }
 }
 
-/// GptCache contains the GPT header/entries information loaded from storage.
-pub struct GptCache<'a> {
-    info: &'a mut GptInfo,
-    /// Raw bytes of primary GPT header.
-    primary_header: &'a mut [u8],
-    /// Raw bytes of primary GPT entries.
-    primary_entries: &'a mut [u8],
-    /// Raw bytes of secondary GPT header.
-    secondary_header: &'a mut [u8],
-    /// Raw bytes of secondary GPT entries.
-    secondary_entries: &'a mut [u8],
+/// Manages buffer for loading primary/secondary GPT header and entries.
+struct GptLoadBuffer<B> {
+    buffer: B,
+    // The offset to the first aligned address.
+    aligned_offset: usize,
+    // Buffer space per primary/sedonary GPT header and entries
+    per_gpt_size: usize,
 }
 
-impl<'a> GptCache<'a> {
-    /// Create an uninitialized GptCache instance from a provided buffer.
+impl<B: DerefMut<Target = [u8]>> GptLoadBuffer<B> {
+    /// Gets a reference to primary & secondary GPT header and entries.
+    fn get(&self) -> (&GptHeader, Ref<&[u8], [GptEntry]>, &GptHeader, Ref<&[u8], [GptEntry]>) {
+        let buffer = &self.buffer[self.aligned_offset..][..2 * self.per_gpt_size];
+        let (primary, secondary) = buffer.split_at(self.per_gpt_size);
+        let (primary_header, primary_entries) = primary.split_at(GPT_HEADER_SIZE_PADDED);
+        let (secondary_header, secondary_entries) = secondary.split_at(GPT_HEADER_SIZE_PADDED);
+        (
+            GptHeader::from_bytes(primary_header),
+            Ref::<_, [GptEntry]>::new_slice(&primary_entries[..]).unwrap(),
+            GptHeader::from_bytes(secondary_header),
+            Ref::<_, [GptEntry]>::new_slice(&secondary_entries[..]).unwrap(),
+        )
+    }
+
+    /// Gets a mutable reference to primary & secondary GPT header and entries.
+    fn get_mut(
+        &mut self,
+    ) -> (&mut GptHeader, Ref<&mut [u8], [GptEntry]>, &mut GptHeader, Ref<&mut [u8], [GptEntry]>)
+    {
+        let buffer = &mut self.buffer[self.aligned_offset..][..2 * self.per_gpt_size];
+        let (primary, secondary) = buffer.split_at_mut(self.per_gpt_size);
+        let (primary_header, primary_entries) = primary.split_at_mut(GPT_HEADER_SIZE_PADDED);
+        let (secondary_header, secondary_entries) = secondary.split_at_mut(GPT_HEADER_SIZE_PADDED);
+        (
+            GptHeader::from_bytes_mut(primary_header),
+            Ref::<_, [GptEntry]>::new_slice(primary_entries).unwrap(),
+            GptHeader::from_bytes_mut(secondary_header),
+            Ref::<_, [GptEntry]>::new_slice(secondary_entries).unwrap(),
+        )
+    }
+
+    ///
+    fn as_borrowed(&mut self) -> GptLoadBuffer<&mut [u8]> {
+        GptLoadBuffer {
+            aligned_offset: self.aligned_offset,
+            per_gpt_size: self.per_gpt_size,
+            buffer: &mut self.buffer[..],
+        }
+    }
+}
+
+/// [Gpt] manages a buffer for loading, verifying and syncing GPT.
+pub struct Gpt<B> {
+    max_entries: u64,
+    block_size: Option<u64>,
+    load_buffer: GptLoadBuffer<B>,
+}
+
+/// The minimum buffer size needed for creating a [Gpt] with `Gpt::new(max_entries, ...)`
+pub fn gpt_buffer_size(max_entries: u64) -> Result<usize> {
+    let entries_size = SafeNum::from(max_entries) * GPT_ENTRY_SIZE;
+    Ok(((entries_size + GPT_HEADER_SIZE_PADDED) * 2 + GPT_ENTRY_ALIGNMENT - 1).try_into()?)
+}
+
+impl<B: DerefMut<Target = [u8]>> Gpt<B> {
+    /// Create an uninitialized Gpt instance from a provided buffer.
     ///
     /// # Args:
     ///
@@ -483,59 +516,58 @@ impl<'a> GptCache<'a> {
     ///   you have full control of GPT generation in your entire system where you can always ensure
     ///   a smaller bound on it, it is recommended to always return 128.
     /// * `buffer`: Buffer for creating the object. Must have a size at least
-    ///   `GptCache::required_buffer_size(max_entries)`.
-    pub fn new(max_entries: u64, buffer: &'a mut [u8]) -> Result<GptCache<'a>> {
-        if max_entries > GPT_MAX_NUM_ENTRIES
-            || buffer.len() < Self::required_buffer_size(max_entries)?
-        {
+    ///   `gpt_buffer_size(max_entries)`.
+    pub fn new(max_entries: u64, mut buffer: B) -> Result<Self> {
+        if max_entries > GPT_MAX_NUM_ENTRIES {
             return Err(Error::InvalidInput);
         }
-        let buffer = aligned_subslice(buffer, GPT_ENTRY_ALIGNMENT)?;
-        *GptInfo::from_bytes(buffer) =
-            GptInfo { num_valid_entries: None, max_entries, block_size: 0 };
-        Self::from_existing(buffer)
-    }
 
-    /// Reconstructs an existing GptCache struct from a buffer previously created with
-    /// `Self::new()` and that has been initialized with `AsyncBlockDevice::sync_gpt()`.
-    ///
-    /// The method simply partitions the input buffer and populate the `GptInfo` struct and
-    /// primary/secondary header/entries slices. It assumes that the buffer contains a valid
-    /// GptInfo struct.
-    pub fn from_existing(buffer: &'a mut [u8]) -> Result<GptCache<'a>> {
-        let buffer = aligned_subslice(buffer, GPT_ENTRY_ALIGNMENT)?;
-        let (info, remain) = Ref::<_, GptInfo>::new_from_prefix(buffer).unwrap();
-        let entries_size = SafeNum::from(info.max_entries) * GPT_ENTRY_SIZE;
-        let header_size: usize = SafeNum::from(GPT_HEADER_SIZE_PADDED).try_into()?;
-        let split_pos = entries_size + header_size;
-        let (primary, secondary) = remain.split_at_mut(split_pos.try_into()?);
-        let (primary_header, primary_entries) = primary.split_at_mut(header_size);
-        let (secondary_header, secondary_entries) = secondary.split_at_mut(header_size);
+        let sz = gpt_buffer_size(max_entries)?;
+        if buffer.len() < sz {
+            return Err(Error::BufferTooSmall(Some(sz)));
+        }
 
+        let aligned_addr = aligned_subslice(&mut buffer, GPT_ENTRY_ALIGNMENT)?.as_ptr() as usize;
+        let aligned_offset = aligned_addr - buffer.as_ptr() as usize;
+        let entries_size = SafeNum::from(max_entries) * GPT_ENTRY_SIZE;
+        let per_gpt_size = (entries_size + GPT_HEADER_SIZE_PADDED).try_into().unwrap();
         Ok(Self {
-            info: info.into_mut(),
-            primary_header,
-            primary_entries,
-            secondary_header,
-            secondary_entries: &mut secondary_entries[..entries_size.try_into()?],
+            max_entries,
+            block_size: None,
+            load_buffer: GptLoadBuffer { buffer, aligned_offset, per_gpt_size },
         })
     }
 
-    /// Returns an iterator to GPT partition entries.
-    pub fn partition_iter(&self) -> PartitionIterator {
-        PartitionIterator { gpt_cache: self, idx: 0 }
+    /// Same as `Self::new()` but with a buffer type that can be defaulty constructed and resized.
+    pub fn new_alloc(max_entries: u64) -> Result<Self>
+    where
+        B: Extend<u8> + Default,
+    {
+        let mut buffer = B::default();
+        (0..(max(gpt_buffer_size(max_entries)?, buffer.len()) - buffer.len())).for_each(|_| buffer.extend([0u8]));
+        Self::new(max_entries, buffer)
     }
 
-    /// The minimum buffer size needed for `Self::new()`
-    pub fn required_buffer_size(max_entries: u64) -> Result<usize> {
-        let entries_size = SafeNum::from(max_entries) * GPT_ENTRY_SIZE;
-        usize::try_from(
-            ((entries_size + GPT_HEADER_SIZE_PADDED) * 2)
-                + size_of::<GptInfo>()
-                + GPT_ENTRY_ALIGNMENT
-                - 1,
-        )
-        .map_err(Into::<Error>::into)
+    /// Returns the maximum allowed entries.
+    pub fn max_entries(&self) -> u64 {
+        self.max_entries
+    }
+
+    /// Creates an instance of `Gpt<&mut [u8]>` that borrows the internal GPT buffer.
+    pub fn as_borrowed(&mut self) -> Gpt<&mut [u8]> {
+        Gpt {
+            max_entries: self.max_entries,
+            block_size: self.block_size,
+            load_buffer: self.load_buffer.as_borrowed(),
+        }
+    }
+
+    /// Returns an iterator to GPT partition entries.
+    ///
+    /// If the object does not contain a valid GPT, the method returns Error.
+    pub fn partition_iter(&self) -> Result<PartitionIterator> {
+        let block_size = self.check_valid()?;
+        Ok(PartitionIterator { entries: self.load_buffer.get().1.into_slice(), idx: 0, block_size })
     }
 
     /// Checks if a read/write range into a GPT partition overflows and returns the range's absolute
@@ -549,8 +581,9 @@ impl<'a> GptCache<'a> {
     /// If the object does not contain a valid GPT, the method returns Error.
     pub fn entries(&self) -> Result<&[GptEntry]> {
         self.check_valid()?;
-        Ok(&Ref::<_, [GptEntry]>::new_slice(&self.primary_entries[..]).unwrap().into_slice()
-            [..usize::try_from(self.info.num_valid_entries()?)?])
+        let entries = self.load_buffer.get().1;
+        let n = entries.iter().position(|v| v.is_null()).unwrap_or(entries.len());
+        Ok(&entries.into_slice()[..n])
     }
 
     /// Returns the total number of partitions.
@@ -560,8 +593,9 @@ impl<'a> GptCache<'a> {
 
     /// Gets the `idx`th partition.
     pub fn get_partition(&self, idx: usize) -> Result<Partition> {
+        let block_size = self.check_valid()?;
         let entry = *self.entries()?.get(idx).ok_or(Error::BadIndex(idx))?;
-        Ok(Partition::new(entry, self.info.block_size))
+        Ok(Partition::new(entry, block_size))
     }
 
     /// Returns the `Partition` for a partition.
@@ -570,20 +604,20 @@ impl<'a> GptCache<'a> {
     ///
     /// * `part`: Name of the partition.
     pub fn find_partition(&self, part: &str) -> Result<Partition> {
+        let block_size = self.check_valid()?;
         for entry in self.entries()? {
             let mut name_conversion_buffer = [0u8; GPT_NAME_LEN_U16 * 2];
             if entry.name_to_str(&mut name_conversion_buffer)? != part {
                 continue;
             }
-            return Ok(Partition::new(*entry, self.info.block_size));
+            return Ok(Partition::new(*entry, block_size));
         }
         Err(Error::NotFound)
     }
 
-    /// Checks whether the GptCache has been initialized.
-    fn check_valid(&self) -> Result<()> {
-        self.info.num_valid_entries()?;
-        Ok(())
+    /// Checks whether the Gpt has been initialized and returns the block size.
+    fn check_valid(&self) -> Result<u64> {
+        Ok(self.block_size.ok_or(Error::InvalidState)?)
     }
 
     /// Helper function for loading and validating GPT header and entries.
@@ -593,30 +627,28 @@ impl<'a> GptCache<'a> {
         scratch: &mut [u8],
         hdr_type: HeaderType,
     ) -> Result<()> {
-        let (header_start, header_bytes, entries) = match hdr_type {
-            HeaderType::Primary => {
-                (io.info().block_size.into(), &mut self.primary_header, &mut self.primary_entries)
-            }
+        let (primary_header, primary_entries, secondary_header, secondary_entries) =
+            self.load_buffer.get_mut();
+        let (header_start, header, mut entries) = match hdr_type {
+            HeaderType::Primary => (io.info().block_size, primary_header, primary_entries),
             HeaderType::Secondary => (
-                (SafeNum::from(io.info().num_blocks) - 1) * io.info().block_size,
-                &mut self.secondary_header,
-                &mut self.secondary_entries,
+                ((SafeNum::from(io.info().num_blocks) - 1) * io.info().block_size).try_into()?,
+                secondary_header,
+                secondary_entries,
             ),
         };
 
         // Loads the header
-        read_async(io, header_start.try_into()?, header_bytes, scratch).await?;
-        let header =
-            Ref::<_, GptHeader>::new_from_prefix(header_bytes.as_bytes()).unwrap().0.into_ref();
+        read_async(io, header_start, header.as_bytes_mut(), scratch).await?;
         // Checks header.
-        check_header(io, self.info.max_entries, &header, matches!(hdr_type, HeaderType::Primary))?;
+        check_header(io, self.max_entries, &header, matches!(hdr_type, HeaderType::Primary))?;
         // Loads the entries.
         let entries_size = SafeNum::from(header.entries_count) * GPT_ENTRY_SIZE;
         let entries_offset = SafeNum::from(header.entries) * io.info().block_size;
-        let out = &mut entries[..entries_size.try_into().unwrap()];
+        let out = &mut entries.as_bytes_mut()[..entries_size.try_into().unwrap()];
         read_async(io, entries_offset.try_into().unwrap(), out, scratch).await?;
         // Checks entries.
-        check_entries(&header, entries)
+        check_entries(&header, entries.as_bytes())
     }
 
     /// Loads and syncs GPT from a block device.
@@ -629,7 +661,7 @@ impl<'a> GptCache<'a> {
         io: &mut impl BlockIo,
         scratch: &mut [u8],
     ) -> Result<GptSyncResult> {
-        self.info.num_valid_entries = None;
+        self.block_size = None;
 
         let block_size = io.info().block_size;
         let total_blocks: SafeNum = io.info().num_blocks.into();
@@ -645,32 +677,33 @@ impl<'a> GptCache<'a> {
         let primary_res = self.load_and_validate_gpt(io, scratch, HeaderType::Primary).await;
         let secondary_res = self.load_and_validate_gpt(io, scratch, HeaderType::Secondary).await;
 
-        let primary_header = GptHeader::from_bytes(self.primary_header);
-        let secondary_header = GptHeader::from_bytes(self.secondary_header);
+        let (primary_header, mut primary_entries, secondary_header, mut secondary_entries) =
+            self.load_buffer.get_mut();
+        let primary_entries = primary_entries.as_bytes_mut();
+        let secondary_entries = secondary_entries.as_bytes_mut();
         let sync_res = match (primary_res, secondary_res) {
             (Err(primary), Err(secondary)) => GptSyncResult::NoValidGpt { primary, secondary },
             (Err(e), Ok(())) => {
                 // Restores to primary
                 primary_header.as_bytes_mut().clone_from_slice(secondary_header.as_bytes());
-                self.primary_entries.clone_from_slice(&self.secondary_entries);
+                primary_entries.clone_from_slice(&secondary_entries);
                 primary_header.current = primary_header_blk;
                 primary_header.backup = secondary_header_blk.try_into()?;
                 primary_header.entries = primary_entries_blk;
                 primary_header.update_crc();
 
                 write_async(io, primary_header_pos, primary_header.as_bytes_mut(), scratch).await?;
-                write_async(io, primary_entries_pos.try_into()?, self.primary_entries, scratch)
-                    .await?;
+                write_async(io, primary_entries_pos.try_into()?, primary_entries, scratch).await?;
                 GptSyncResult::PrimaryRestored(e)
             }
             (Ok(()), Err(e)) => {
                 // Restores to secondary
                 let secondary_entries_pos = secondary_header_pos
-                    - SafeNum::from(self.info.max_entries) * primary_header.entries_size;
+                    - SafeNum::from(self.max_entries) * primary_header.entries_size;
                 let secondary_entries_blk = secondary_entries_pos / block_size;
 
                 secondary_header.as_bytes_mut().clone_from_slice(primary_header.as_bytes());
-                self.secondary_entries.clone_from_slice(&self.primary_entries);
+                secondary_entries.clone_from_slice(primary_entries);
                 secondary_header.current = secondary_header_blk.try_into()?;
                 secondary_header.backup = primary_header_blk;
                 secondary_header.entries = secondary_entries_blk.try_into()?;
@@ -683,22 +716,14 @@ impl<'a> GptCache<'a> {
                     scratch,
                 )
                 .await?;
-                write_async(io, secondary_entries_pos.try_into()?, self.secondary_entries, scratch)
+                write_async(io, secondary_entries_pos.try_into()?, secondary_entries, scratch)
                     .await?;
                 GptSyncResult::SecondaryRestored(e)
             }
             _ => GptSyncResult::BothValid,
         };
 
-        // Calculates actual number of GPT entries by finding the first invalid entry.
-        let entries =
-            Ref::<_, [GptEntry]>::new_slice(&self.primary_entries[..]).unwrap().into_slice();
-        self.info.num_valid_entries =
-            NonZeroU64::new(match entries.iter().position(|e| e.is_null()) {
-                Some(idx) => idx as u64,
-                _ => self.info.max_entries,
-            });
-        self.info.block_size = block_size;
+        self.block_size = Some(block_size);
         Ok(sync_res)
     }
 }
@@ -712,13 +737,13 @@ impl<'a> GptCache<'a> {
 /// * `mbr_primary`: A buffer containing the MBR block, primary GPT header and entries.
 /// * `resize`: If set to true, the method updates the value of last usable block in the header and
 ///   the extends last partition to cover the rest of the storage.
-/// * `gpt_cache`: The output [GptCache] to update.
+/// * `gpt`: The output [Gpt] to update.
 pub(crate) async fn update_gpt(
     io: &mut impl BlockIo,
     scratch: &mut [u8],
     mbr_primary: &mut [u8],
     resize: bool,
-    gpt_cache: &mut GptCache<'_>,
+    gpt: &mut Gpt<impl DerefMut<Target = [u8]>>,
 ) -> Result<()> {
     let blk_sz: usize = io.info().block_size.try_into()?;
     let (header, remain) = mbr_primary
@@ -727,7 +752,7 @@ pub(crate) async fn update_gpt(
         .flatten()
         .ok_or(Error::BufferTooSmall(Some(blk_sz * 2)))?;
     let header = Ref::<_, GptHeader>::new_from_prefix(&mut header[..]).unwrap().0.into_mut();
-    check_header(io, gpt_cache.info.max_entries, &header, true)?;
+    check_header(io, gpt.max_entries(), &header, true)?;
     // Computes entries offset in bytes relative to `remain`
     let entries_off: usize = ((SafeNum::from(header.entries) - 2) * blk_sz).try_into().unwrap();
     let entries_size: usize =
@@ -749,12 +774,12 @@ pub(crate) async fn update_gpt(
         gpt_entries.iter_mut().filter(|e| !e.is_null()).last().map(|v| v.last = header.last);
         header.update_entries_crc(entries);
         // Re-verifies everything.
-        check_header(io, gpt_cache.info.max_entries, &header, true).unwrap();
+        check_header(io, gpt.max_entries(), &header, true).unwrap();
         check_entries(&header, entries).unwrap();
     }
 
     write_async(io, 0, mbr_primary, scratch).await?;
-    gpt_cache.load_and_sync(io, scratch).await?.res()
+    gpt.load_and_sync(io, scratch).await?.res()
 }
 
 /// Helper for calculcating the Crc32.
@@ -775,22 +800,22 @@ pub(crate) mod test {
     #[test]
     fn test_load_and_sync() {
         let mut dev: TestBlockDevice = include_bytes!("../test/gpt_test_1.bin").as_slice().into();
-        let (mut blk, mut gpt_cache) = dev.new_blk_and_gpt();
-        block_on(blk.sync_gpt(&mut gpt_cache)).unwrap();
+        let (mut blk, mut gpt) = dev.new_blk_and_gpt();
+        block_on(blk.sync_gpt(&mut gpt)).unwrap();
 
-        assert_eq!(gpt_cache.partition_iter().count(), 2);
-        gpt_cache.find_partition("boot_a").unwrap();
-        gpt_cache.find_partition("boot_b").unwrap();
-        assert!(gpt_cache.find_partition("boot_c").is_err());
+        assert_eq!(gpt.partition_iter().unwrap().count(), 2);
+        gpt.find_partition("boot_a").unwrap();
+        gpt.find_partition("boot_b").unwrap();
+        assert!(gpt.find_partition("boot_c").is_err());
     }
 
     #[test]
     fn test_gpt_buffer_too_small() {
         let mut dev: TestBlockDevice = include_bytes!("../test/gpt_test_1.bin").as_slice().into();
         let (mut blk, _) = dev.new_blk_and_gpt();
-        let mut buffer = vec![0u8; GptCache::required_buffer_size(127).unwrap()];
-        let mut gpt_cache = gbl_storage_testlib::GptCache::new(127, &mut buffer).unwrap();
-        assert!(block_on(blk.sync_gpt(&mut gpt_cache)).unwrap().res().is_err());
+        let mut buffer = vec![0u8; gpt_buffer_size(127).unwrap()];
+        let mut gpt = gbl_storage_testlib::Gpt::new(127, &mut buffer[..]).unwrap();
+        assert!(block_on(blk.sync_gpt(&mut gpt)).unwrap().res().is_err());
     }
 
     #[test]
@@ -812,7 +837,7 @@ pub(crate) mod test {
         // Restores from secondary to primary.
         let mut disk = disk_orig.to_vec();
         let (header, entries) = (&mut disk[512..]).split_at_mut(512);
-        let mut header = GptHeader::from_bytes(header);
+        let mut header = GptHeader::from_bytes_mut(header);
         modify_primary(&mut header, Ref::<_, [GptEntry]>::new_slice(entries).unwrap());
         let mut dev = TestBlockDeviceBuilder::new().set_data(&disk).build();
         let (mut dev, mut gpt) = dev.new_blk_and_gpt();
@@ -825,7 +850,7 @@ pub(crate) mod test {
         let mut disk = disk_orig.to_vec();
         let (entries, header) = (&mut disk[512..]).split_last_chunk_mut::<512>().unwrap();
         let (_, entries) = entries.split_last_chunk_mut::<{ 512 * 32 }>().unwrap();
-        let mut header = GptHeader::from_bytes(&mut header[..]);
+        let mut header = GptHeader::from_bytes_mut(&mut header[..]);
         modify_secondary(&mut header, Ref::<_, [GptEntry]>::new_slice(&mut entries[..]).unwrap());
         let mut dev = TestBlockDeviceBuilder::new().set_data(&disk).build();
         let (mut dev, mut gpt) = dev.new_blk_and_gpt();
@@ -1076,8 +1101,8 @@ pub(crate) mod test {
             (u64::try_from(disk.len()).unwrap() - GPT_MAX_NUM_ENTRIES_SIZE - 512) / 512 - 1;
 
         let (primary, secondary) = dev.io().storage.split_last_chunk_mut::<512>().unwrap();
-        let primary_hdr = GptHeader::from_bytes(&mut primary[512..]);
-        let secondary_hdr = GptHeader::from_bytes(secondary);
+        let primary_hdr = GptHeader::from_bytes_mut(&mut primary[512..]);
+        let secondary_hdr = GptHeader::from_bytes_mut(secondary);
         // Header's last usable block is updated.
         assert_eq!({ primary_hdr.last }, expected_last);
         assert_eq!({ secondary_hdr.last }, expected_last);
@@ -1148,6 +1173,6 @@ pub(crate) mod test {
             TestBlockDeviceBuilder::new().add_partition("zero_size", BackingStore::Size(0)).build();
         let (mut blk, mut gpt) = dev.new_blk_and_gpt();
         block_on(blk.sync_gpt(&mut gpt)).unwrap().res().unwrap();
-        assert_eq!(gpt.partition_iter().next().unwrap().size().unwrap(), 0);
+        assert_eq!(gpt.partition_iter().unwrap().next().unwrap().size().unwrap(), 0);
     }
 }
