@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d997fdda_7048435f",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-01T21:10:48Z",
+      "side": 1,
+      "message": "Ack thanks that makes sense.",
+      "parentUuid": "15ff3f0d_8930e037",
+      "range": {
+        "startLine": 196,
+        "startChar": 26,
+        "endLine": 196,
+        "endChar": 40
+      },
+      "revId": "4843f77c54c1acc4114678ab9603bac88fd0c9a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e0b3cc6_703bfe7a",
