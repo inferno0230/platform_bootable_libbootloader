@@ -22,6 +22,30 @@
       },
       "revId": "d1732f9e3eedeaa13f5bc47f04924cad8268aca7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c02b3f2_07b4a2dd",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-01T18:33:12Z",
+      "side": 1,
+      "message": "Yes, I guess I submitted a commented one by mistake. Thank you!",
+      "parentUuid": "5d6602f0_ba470cb3",
+      "range": {
+        "startLine": 545,
+        "startChar": 3,
+        "endLine": 545,
+        "endChar": 11
+      },
+      "revId": "d1732f9e3eedeaa13f5bc47f04924cad8268aca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
