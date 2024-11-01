@@ -97,9 +97,8 @@ pub struct TestBlockDevice {
     pub io: TestBlockIo,
     /// In-memory backing store.
     pub scratch: Vec<u8>,
-    /// Buffer for creating GPT cache.
-    pub gpt_buffer: Vec<u8>,
-    max_gpt_entries: u64,
+    /// GPT partition table.
+    pub gpt: Gpt<Vec<u8>>,
 }
 
 impl From<&[u8]> for TestBlockDevice {
@@ -115,12 +114,11 @@ impl Default for TestBlockDevice {
 }
 
 impl TestBlockDevice {
-    /// Creates an instance of [AsyncBlockDevice] and uninitialized [GptCache].
-    pub fn new_blk_and_gpt(&mut self) -> (AsyncBlockDevice<'_, &mut TestBlockIo>, GptCache<'_>) {
-        (
-            AsyncBlockDevice::new(&mut self.io, &mut self.scratch).unwrap(),
-            GptCache::new(self.max_gpt_entries, &mut self.gpt_buffer).unwrap(),
-        )
+    /// Creates an instance of [AsyncBlockDevice] and [Gpt].
+    pub fn new_blk_and_gpt(
+        &mut self,
+    ) -> (AsyncBlockDevice<'_, &mut TestBlockIo>, &mut Gpt<Vec<u8>>) {
+        (AsyncBlockDevice::new(&mut self.io, &mut self.scratch).unwrap(), &mut self.gpt)
     }
 }
 
@@ -274,8 +272,8 @@ impl<'a> TestBlockDeviceBuilder<'a> {
         assert_eq!(storage.len() % (self.block_size as usize), 0);
         let mut io = TestBlockIo::new(self.block_size, self.alignment, storage);
         let scratch = vec![0u8; scratch_size(&mut io).unwrap()];
-        let gpt_buffer = vec![0u8; GptCache::required_buffer_size(self.max_gpt_entries).unwrap()];
-        TestBlockDevice { io, scratch, gpt_buffer, max_gpt_entries: self.max_gpt_entries }
+        let gpt = Gpt::new_alloc(self.max_gpt_entries).unwrap();
+        TestBlockDevice { io, scratch, gpt }
     }
 }
 
