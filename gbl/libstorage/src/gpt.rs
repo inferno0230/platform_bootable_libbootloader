@@ -12,18 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::{read_async, write_async, BlockIo, Result};
+use crate::{read_async, write_async, BlockIo, Disk, Result};
 use core::{
     array::from_fn,
     cmp::min,
     convert::TryFrom,
     default::Default,
+    fmt::{Debug, Formatter},
     mem::size_of,
     num::NonZeroU64,
     ops::{Deref, DerefMut},
     str::from_utf8,
 };
 use crc32fast::Hasher;
+use gbl_async::block_on;
 use liberror::{Error, GptError};
 use safemath::SafeNum;
 use zerocopy::{AsBytes, ByteSlice, FromBytes, FromZeroes, Ref};
@@ -308,6 +310,11 @@ impl GptEntry {
         // but it's just an optimization, checked version would be fine also.
         unsafe { Ok(core::str::from_utf8_unchecked(&buffer[..index])) }
     }
+
+    /// Checks if the partition name is the same as the given.
+    pub fn match_name(&self, part: &str) -> Result<bool> {
+        Ok(self.name_to_str(&mut [0u8; GPT_NAME_LEN_U16 * 2][..])? == part)
+    }
 }
 
 impl core::fmt::Display for GptEntry {
@@ -507,6 +514,11 @@ impl<B: ByteSlice> LoadBufferRef<B> {
         let (primary_entries, rest) = Ref::new_slice_from_prefix(rest, n).unwrap();
         let (secondary_entries, _) = Ref::new_slice_from_prefix(rest, n).unwrap();
         Self { block_size, primary_header, secondary_header, primary_entries, secondary_entries }
+    }
+
+    /// Unpacks into the secondary GPT header/entries
+    fn secondary(self) -> (Ref<B, GptHeader>, Ref<B, [GptEntry]>) {
+        (self.secondary_header, self.secondary_entries)
     }
 }
 
@@ -827,6 +839,212 @@ pub(crate) async fn update_gpt(
     gpt.load_and_sync(io, scratch).await?.res()
 }
 
+/// Computes the minimum blocks needed for creating a GPT.
+fn min_required_blocks(block_size: u64) -> Result<u64> {
+    // MBR + primary/secondary GPT header block + primary/secondary entries blocks.
+    Ok(1 + (1 + gpt_entries_blk(block_size)?) * 2)
+}
+
+/// `GptBuilder` provides API for modifying/creating GPT partition table on a disk.
+pub struct GptBuilder<D, G> {
+    disk: D,
+    gpt: G,
+}
+
+impl<D: Debug, G: Debug> Debug for GptBuilder<D, G> {
+    fn fmt(&self, f: &mut Formatter<'_>) -> core::result::Result<(), core::fmt::Error> {
+        write!(f, "GptBuilder {{ disk: {:?}, gpt: {:?} }}", self.disk, self.gpt)
+    }
+}
+
+impl<'a, D, G, T, S, B> GptBuilder<D, G>
+where
+    T: BlockIo,
+    S: DerefMut<Target = [u8]>,
+    B: DerefMut<Target = [u8]>,
+    D: DerefMut<Target = Disk<T, S>>,
+    G: DerefMut<Target = Gpt<B>>,
+{
+    /// Creates a new instance.
+    ///
+    /// The method always re-syncs the GPT. If `disk` does not contain a valid GPT, a new GPT is
+    /// started from scratch.
+    ///
+    /// # Returns
+    ///
+    /// * Returns Ok((Self, true)) if an instance is created and the disk has a valid GPT.
+    /// * Returns Ok((Self, false)) if an instance is created but disk does not have a valid GPT.
+    /// * Returns Err() otherwise.
+    pub fn new(mut disk: D, mut gpt: G) -> Result<(Self, bool)> {
+        if disk.block_info().num_blocks < min_required_blocks(disk.block_info().block_size)? {
+            return Err(Error::GptError(GptError::DiskTooSmall));
+        }
+        let has_valid_gpt = block_on(disk.sync_gpt(&mut gpt))?.res().is_ok();
+        // Uses the buffer for secondary GPT header/entries as construction buffer. This is so that
+        // `gpt` can continue to function in case the builder goes out of scope before persisting
+        // the change.
+        let (mut header, mut entries) = LoadBufferRef::from(&mut gpt.buffer[..]).secondary();
+        if !has_valid_gpt {
+            header.as_bytes_mut().fill(0);
+            entries.as_bytes_mut().fill(0);
+            let entries_blk = gpt_entries_blk(disk.block_info().block_size).unwrap();
+            // Initializes a secondary header.
+            let num_blks = SafeNum::from(disk.block_info().num_blocks);
+            header.magic = GPT_MAGIC;
+            header.current = (num_blks - 1).try_into().unwrap();
+            header.backup = 1;
+            header.size = size_of::<GptHeader>().try_into().unwrap();
+            header.first = 1 + 1 + entries_blk; // MBR + GPT header blocks + entries block
+            header.last = (num_blks - 1 - entries_blk - 1).try_into().unwrap();
+            header.entries = (num_blks - 1 - entries_blk).try_into().unwrap();
+            header.entries_count = 0;
+            header.entries_size = size_of::<GptEntry>().try_into().unwrap();
+        }
+        // Normalizes `entries_count` to actual valid entries. Some GPT disk fixes `entry_count` to
+        // 128.
+        header.entries_count =
+            entries.iter().position(|v| v.is_null()).unwrap_or(entries.len()).try_into().unwrap();
+
+        Ok((Self { disk, gpt }, has_valid_gpt))
+    }
+
+    /// Removes a partition.
+    ///
+    /// # Returns
+    ///
+    /// * Returns Ok(true) if found and removed.
+    /// * Returns Ok(false) if not found.
+    /// * Returns Err() otherwise.
+    pub fn remove(&mut self, part: &str) -> Result<bool> {
+        let (mut header, mut entries) = LoadBufferRef::from(&mut self.gpt.buffer[..]).secondary();
+        let entries = &mut entries[..header.entries_count.try_into().unwrap()];
+        match entries.iter().position(|v| v.match_name(part).unwrap_or(false)) {
+            Some(n) => {
+                // Shift the elements behind forward.
+                entries[n..].rotate_left(1);
+                // Zeroizes the last element.
+                entries.last_mut().unwrap().as_bytes_mut().fill(0);
+                header.entries_count -= 1;
+                Ok(true)
+            }
+            _ => Ok(false),
+        }
+    }
+
+    /// Inserts a new partition before a partition.
+    ///
+    /// # Args
+    ///
+    /// * `idx`: Index of the partition to insert before. If index is out of range of valid entries,
+    ///   the partition will be inserted at the last.
+    /// * `name`: Name of the partition.
+    /// * `part_type`: Type GUID.
+    /// * `unique_guid`: Unique GUID.
+    /// * `flags`: Partition flag.
+    /// * `size`: If Some(_), specifies the size in number of bytes for the partition. The method
+    ///   will round it up to multiple of disk block size and check that there is enough space for
+    ///   the partition. If None, the method will insert the partition and consumes all the
+    ///   available space in between.
+    fn insert_before(
+        &mut self,
+        idx: usize,
+        name: &str,
+        part_type: [u8; GPT_GUID_LEN],
+        unique_guid: [u8; GPT_GUID_LEN],
+        flags: u64,
+        size: Option<u64>,
+    ) -> Result<()> {
+        let (mut header, mut entries) = LoadBufferRef::from(&mut self.gpt.buffer[..]).secondary();
+        // Gets position to the first NULL entry.
+        let n = entries.iter().position(|v| v.is_null()).ok_or(Error::OutOfResources)?;
+        let entries = &mut entries[..n + 1];
+        // Caps `idx` to no more than the first NULL entry.
+        let idx = min(n, idx);
+        // Comptues the ending block index (non-inclusive) of the previous partition entry.
+        let prev_end = match idx {
+            0 => header.first,
+            _ => entries[idx - 1].last + 1,
+        };
+        // Comptues the starting block index (inclusive) of the next partition entry.
+        let next_start = match idx == n {
+            true => header.last + 1,
+            _ => entries[idx].first,
+        };
+        // Computes the size in number of blocks
+        let blk_sz = self.disk.block_info().block_size;
+        let blocks: u64 = match size {
+            Some(v) => (SafeNum::from(v).round_up(blk_sz) / blk_sz).try_into()?,
+            _ => next_start - prev_end, // If not given, uses up all the gap space
+        };
+        // Checks if there is enough space.
+        if next_start - prev_end < blocks {
+            return Err(Error::OutOfResources);
+        }
+        // Inserts the new entry.
+        entries[idx..].rotate_right(1);
+        let entry = &mut entries[idx];
+        assert!(entry.is_null());
+        entry.part_type = part_type;
+        entry.guid = unique_guid;
+        entry.flags = flags;
+        entry.first = prev_end;
+        entry.last = prev_end + blocks - 1;
+        let mut name_utf16 = [0u16; GPT_NAME_LEN_U16];
+        name_utf16.iter_mut().zip(name.encode_utf16()).for_each(|(l, r)| *l = r);
+        entry.name = name_utf16;
+        header.entries_count += 1;
+        Ok(())
+    }
+
+    /// Adds a partition.
+    ///
+    /// # Args
+    ///
+    /// * `name`: Name of the partition.
+    /// * `part_type`: Type GUID.
+    /// * `unique_guid`: Unique GUID.
+    /// * `flags`: Partition flag.
+    /// * `size`: If Some(_), specifies the size in number of bytes for the partition. The method
+    ///   will round it up to multiple of disk block size and search for the first large enough
+    ///   space in the unused spae for putting the partition. If None, the method will add the
+    ///   partition at the last and have it consume all remaining usable disk space.
+    pub fn add(
+        &mut self,
+        name: &str,
+        part_type: [u8; GPT_GUID_LEN],
+        unique_guid: [u8; GPT_GUID_LEN],
+        flags: u64,
+        size: Option<u64>,
+    ) -> Result<()> {
+        let (header, _) = LoadBufferRef::from(&mut self.gpt.buffer[..]).secondary();
+        let entry_count = usize::try_from(header.entries_count).unwrap();
+        let search_start = size.is_some().then_some(0).unwrap_or(entry_count);
+        for i in search_start..entry_count + 1 {
+            if self.insert_before(i, name, part_type, unique_guid, flags, size).is_ok() {
+                return Ok(());
+            }
+        }
+        Err(Error::OutOfResources)
+    }
+
+    /// Persists the constructed GPT table to the disk and syncs. The builder is consumed.
+    pub async fn persist(mut self) -> Result<()> {
+        let (mut header, mut entries) = LoadBufferRef::from(&mut self.gpt.buffer[..]).secondary();
+        header.update_entries_crc(entries.as_bytes());
+        // Check validity. Should not fail if implementation is correct.
+        check_header(self.disk.io(), &header, false).unwrap();
+        check_entries(&header, entries.as_bytes()).unwrap();
+        let blk_sz = self.disk.block_info().block_size;
+        // Writes to seondary header/ entries
+        self.disk.write(header.current * blk_sz, header.as_bytes_mut()).await?;
+        self.disk.write(header.entries * blk_sz, entries.as_bytes_mut()).await?;
+        // Clears primary header magic
+        self.disk.write(blk_sz, &mut 0u64.to_be_bytes()).await?;
+        // Re-syncs GPT
+        self.disk.sync_gpt(&mut self.gpt).await?.res()
+    }
+}
+
 /// Helper for calculcating the Crc32.
 fn crc32(data: &[u8]) -> u32 {
     let mut hasher = Hasher::new();
@@ -840,11 +1058,16 @@ pub(crate) mod test {
     use crate::{test::TestDisk, RamBlockIo};
     use gbl_async::block_on;
 
-    /// A helper for creating a [TestDisk] from given data and a [Gpt] for 128 entries.
-    fn test_disk_and_gpt(data: impl AsRef<[u8]>) -> (TestDisk, GptMax) {
+    /// A helper for creating a [TestDisk] from given data.
+    fn test_disk(data: impl AsRef<[u8]>) -> TestDisk {
         // All tests cases use pre-generated GPT disk of 512 block size.
         let ram_blk = RamBlockIo::new(512, 512, data.as_ref().to_vec());
-        (TestDisk::new_alloc_scratch(ram_blk).unwrap(), new_gpt_max())
+        TestDisk::new_alloc_scratch(ram_blk).unwrap()
+    }
+
+    /// A helper for creating a [TestDisk] from given data and a [Gpt] for 128 entries.
+    fn test_disk_and_gpt(data: impl AsRef<[u8]>) -> (TestDisk, GptMax) {
+        (test_disk(data), new_gpt_max())
     }
 
     #[test]
@@ -871,7 +1094,7 @@ pub(crate) mod test {
 
     #[test]
     fn test_gpt_buffer_not_enough_for_all_entries() {
-        let (mut dev, _) = test_disk_and_gpt(include_bytes!("../test/gpt_test_1.bin"));
+        let mut dev = test_disk(include_bytes!("../test/gpt_test_1.bin"));
         let mut gpt = new_gpt_n::<127>();
         assert_eq!(gpt.max_entries(), 127);
         // Actual entries_count is 128 in the GPT.
@@ -1215,15 +1438,13 @@ pub(crate) mod test {
 
     #[test]
     fn test_zero_partition_size() {
-        let mut disk = include_bytes!("../test/gpt_test_1.bin").to_vec();
-        // Modifies the first partition to be 0 size.
-        let (header, entries) = disk[512..].split_at_mut(512);
-        let header = GptHeader::from_bytes_mut(header);
-        let mut entries = Ref::<_, [GptEntry]>::new_slice(entries).unwrap();
-        entries[0].first = entries[0].last + 1;
-        header.update_entries_crc(entries.as_bytes());
+        let disk = include_bytes!("../test/gpt_test_1.bin").to_vec();
         let (mut dev, mut gpt) = test_disk_and_gpt(&disk);
-        block_on(dev.sync_gpt(&mut gpt)).unwrap().res().unwrap();
+        let (mut builder, _) = GptBuilder::new(&mut dev, &mut gpt).unwrap();
+        assert!(builder.remove("boot_a").unwrap());
+        assert!(builder.remove("boot_b").unwrap());
+        builder.add("boot_b", [1u8; GPT_GUID_LEN], [1u8; GPT_GUID_LEN], 0, Some(0)).unwrap();
+        block_on(builder.persist()).unwrap();
         assert_eq!(gpt.partition_iter().unwrap().next().unwrap().size().unwrap(), 0);
     }
 
@@ -1238,5 +1459,74 @@ pub(crate) mod test {
         header.update_entries_crc(entries.as_bytes());
         let (mut dev, mut gpt) = test_disk_and_gpt(&disk);
         block_on(dev.sync_gpt(&mut gpt)).unwrap().res().unwrap();
+    }
+
+    #[test]
+    fn test_gpt_builder_initialize_gpt_if_no_valid_gpt() {
+        let (mut dev, mut gpt) = test_disk_and_gpt(vec![0u8; 1024 * 1024]);
+        let (builder, valid) = GptBuilder::new(&mut dev, &mut gpt).unwrap();
+        assert!(!valid);
+        block_on(builder.persist()).unwrap();
+        // A new GPT is created.
+        block_on(dev.sync_gpt(&mut gpt)).unwrap().res().unwrap();
+        assert!(gpt.partition_iter().unwrap().next().is_none());
+    }
+
+    #[test]
+    fn test_gpt_builder_remove_partition() {
+        let (mut dev, mut gpt) = test_disk_and_gpt(include_bytes!("../test/gpt_test_1.bin"));
+        let (mut builder, valid) = GptBuilder::new(&mut dev, &mut gpt).unwrap();
+        assert!(valid);
+        assert!(builder.remove("boot_b").unwrap());
+        assert!(!builder.remove("non-existent").unwrap());
+        block_on(builder.persist()).unwrap();
+        block_on(dev.sync_gpt(&mut gpt)).unwrap().res().unwrap();
+        let part_iter = gpt.partition_iter().unwrap();
+        assert_eq!(
+            part_iter.map(|v| v.name().unwrap().into()).collect::<Vec<String>>(),
+            ["boot_a"]
+        );
+    }
+
+    #[test]
+    fn test_gpt_builder_add_partition_find_first() {
+        let (mut dev, mut gpt) = test_disk_and_gpt(include_bytes!("../test/gpt_test_1.bin"));
+        let (mut builder, _) = GptBuilder::new(&mut dev, &mut gpt).unwrap();
+        assert!(builder.remove("boot_a").unwrap());
+        // Adds at the beginning.
+        builder.add("new_0", [1u8; GPT_GUID_LEN], [1u8; GPT_GUID_LEN], 0, Some(1024)).unwrap();
+        // Adds following "new_0"
+        builder.add("new_1", [1u8; GPT_GUID_LEN], [1u8; GPT_GUID_LEN], 0, Some(1)).unwrap();
+        block_on(builder.persist()).unwrap();
+        block_on(dev.sync_gpt(&mut gpt)).unwrap().res().unwrap();
+        assert_eq!(gpt.find_partition("new_0").unwrap().absolute_range().unwrap(), (17408, 18432));
+        assert_eq!(gpt.find_partition("new_1").unwrap().absolute_range().unwrap(), (18432, 18944));
+        assert_eq!(gpt.find_partition("boot_b").unwrap().absolute_range().unwrap(), (25600, 37888));
+    }
+
+    #[test]
+    fn test_gpt_builder_add_partition_append() {
+        let (mut dev, mut gpt) = test_disk_and_gpt(include_bytes!("../test/gpt_test_1.bin"));
+        let (mut builder, _) = GptBuilder::new(&mut dev, &mut gpt).unwrap();
+        assert!(builder.remove("boot_b").unwrap());
+        // Adds following "boot_a".
+        builder.add("new_0", [1u8; GPT_GUID_LEN], [1u8; GPT_GUID_LEN], 0, Some(1024)).unwrap();
+        // Consumes the rest of the space.
+        builder.add("new_1", [1u8; GPT_GUID_LEN], [1u8; GPT_GUID_LEN], 0, None).unwrap();
+        block_on(builder.persist()).unwrap();
+        block_on(dev.sync_gpt(&mut gpt)).unwrap().res().unwrap();
+        assert_eq!(gpt.find_partition("boot_a").unwrap().absolute_range().unwrap(), (17408, 25600));
+        assert_eq!(gpt.find_partition("new_0").unwrap().absolute_range().unwrap(), (25600, 26624));
+        assert_eq!(gpt.find_partition("new_1").unwrap().absolute_range().unwrap(), (26624, 48640));
+    }
+
+    #[test]
+    fn test_gpt_builder_not_enough_resource() {
+        // Create a Gpt that can only load 1 entry.
+        let mut gpt = new_gpt_n::<1>();
+        let mut dev = test_disk(vec![0u8; 64 * 1024]);
+        let (mut builder, _) = GptBuilder::new(&mut dev, &mut gpt).unwrap();
+        builder.add("new_0", [1u8; GPT_GUID_LEN], [1u8; GPT_GUID_LEN], 0, Some(1024)).unwrap();
+        assert!(builder.add("new_1", [1u8; GPT_GUID_LEN], [1u8; GPT_GUID_LEN], 0, None).is_err());
     }
 }
