@@ -16,7 +16,7 @@
 
 use crate::{
     gbl_print, gbl_println,
-    partition::{check_part_unique, PartitionIo},
+    partition::{check_part_unique, PartitionBlockDevice, PartitionIo},
     GblOps,
 };
 use core::{
@@ -35,6 +35,7 @@ use fastboot::{
     UploadBuilder, Uploader, VarInfoSender,
 };
 use gbl_async::{join, yield_now};
+use gbl_storage::BlockIo;
 use liberror::Error;
 use safemath::SafeNum;
 use zbi::{ZbiContainer, ZbiType};
@@ -62,13 +63,13 @@ pub use fastboot::{TcpStream, Transport};
 const FLASH_GPT_PART: &str = "gpt";
 
 /// Represents a GBL Fastboot async task.
-enum Task<'a, 'b, G: GblOps<'a>, B: BufferPool> {
+enum Task<'a, 'b, B: BlockIo, P: BufferPool> {
     /// Image flashing task. (partition io, downloaded data, data size)
-    Flash(PartitionIo<'a, 'a, G::PartitionBlockIo>, ScopedBuffer<'b, B>, usize),
+    Flash(PartitionIo<'a, 'a, B>, ScopedBuffer<'b, P>, usize),
     None,
 }
 
-impl<'a, 'd, G: GblOps<'a>, B: BufferPool> Task<'a, 'd, G, B> {
+impl<'a, 'd, B: BlockIo, P: BufferPool> Task<'a, 'd, B, P> {
     /// Runs the task.
     async fn run(self) {
         match self {
@@ -91,12 +92,18 @@ impl<'a, 'd, G: GblOps<'a>, B: BufferPool> Task<'a, 'd, G, B> {
 /// * `'b`: Download buffer lifetime.
 /// * `'c`: Lifetime of the pinned [Future]s in task container `task`.
 /// * `'d`: Lifetime of the `tasks` and `gbl_ops` objects borrowed.
-struct GblFastboot<'a, 'b, 'c, 'd, G: GblOps<'a>, B: BufferPool, P, F> {
+struct GblFastboot<'a, 'b, 'c, 'd, G: GblOps<'a>, B: BlockIo, P: BufferPool, C, F> {
     pub(crate) gbl_ops: &'d mut G,
-    buffer_pool: &'b Shared<B>,
-    task_mapper: fn(Task<'a, 'b, G, B>) -> F,
-    tasks: &'d Shared<P>,
-    current_download_buffer: Option<ScopedBuffer<'b, B>>,
+    // We pass in the partition devices returned by `GblOps::partitions()` directly instead of
+    // getting it from `gbl_ops` because this allows us to represent the hidden type of BlockIo
+    // using a generic parameter B and specify the property that `task_mapper` can accept a
+    // `Task<B, P>` of the same B type. This tells the compiler that it is valid to construct a
+    // `Task` from `partitions` and pass to `task_mapper`.
+    partitions: &'a [PartitionBlockDevice<'a, B>],
+    buffer_pool: &'b Shared<P>,
+    task_mapper: fn(Task<'a, 'b, B, P>) -> F,
+    tasks: &'d Shared<C>,
+    current_download_buffer: Option<ScopedBuffer<'b, P>>,
     current_download_size: usize,
     enable_async_block_io: bool,
     default_block: Option<usize>,
@@ -106,7 +113,12 @@ struct GblFastboot<'a, 'b, 'c, 'd, G: GblOps<'a>, B: BufferPool, P, F> {
     _tasks_context_lifetime: PhantomData<&'c P>,
 }
 
-impl<'a, 'b, G: GblOps<'a>, B: BufferPool, P, F> GblFastboot<'a, 'b, '_, '_, G, B, P, F> {
+impl<'a: 'c, 'b: 'c, 'c, 'd, G, B, P, C, F> GblFastboot<'a, 'b, 'c, 'd, G, B, P, C, F>
+where
+    G: GblOps<'a>,
+    B: BlockIo,
+    P: BufferPool,
+{
     /// Extracts the next argument and verifies that it is a valid block device ID if present.
     ///
     /// # Returns
@@ -119,7 +131,7 @@ impl<'a, 'b, G: GblOps<'a>, B: BufferPool, P, F> GblFastboot<'a, 'b, '_, '_, G, 
         &self,
         args: &mut impl Iterator<Item = &'s str>,
     ) -> CommandResult<Option<usize>> {
-        let devs = self.gbl_ops.partitions()?;
+        let devs = self.gbl_ops.partitions();
         let blk_id = match next_arg_u64(args)? {
             Some(v) => {
                 let v = usize::try_from(v)?;
@@ -166,7 +178,7 @@ impl<'a, 'b, G: GblOps<'a>, B: BufferPool, P, F> GblFastboot<'a, 'b, '_, '_, G, 
         &self,
         part: &'s str,
     ) -> CommandResult<(Option<&'s str>, usize, u64, u64)> {
-        let devs = self.gbl_ops.partitions()?;
+        let devs = self.gbl_ops.partitions();
         let mut args = part.split('/');
         // Parses partition name.
         let part = next_arg(&mut args);
@@ -188,13 +200,13 @@ impl<'a, 'b, G: GblOps<'a>, B: BufferPool, P, F> GblFastboot<'a, 'b, '_, '_, G, 
     }
 
     /// Takes the download data and resets download size.
-    fn take_download(&mut self) -> Option<(ScopedBuffer<'b, B>, usize)> {
+    fn take_download(&mut self) -> Option<(ScopedBuffer<'b, P>, usize)> {
         Some((self.current_download_buffer.take()?, take(&mut self.current_download_size)))
     }
 
     /// Waits for all block devices to be ready.
     async fn sync_all_blocks(&self) -> CommandResult<()> {
-        for ele in self.gbl_ops.partitions()? {
+        for ele in self.gbl_ops.partitions() {
             let _ = ele.wait_partition_io(None).await;
         }
         Ok(())
@@ -209,7 +221,7 @@ impl<'a, 'b, G: GblOps<'a>, B: BufferPool, P, F> GblFastboot<'a, 'b, '_, '_, G, 
         self.sync_all_blocks().await?;
         // Checks error.
         let mut has_error = false;
-        for (i, ele) in self.gbl_ops.partitions()?.iter().enumerate() {
+        for (i, ele) in self.gbl_ops.partitions().iter().enumerate() {
             match ele.partition_io(None)?.last_err() {
                 Ok(_) => {}
                 Err(e) => {
@@ -274,13 +286,14 @@ impl<'a, 'b, G: GblOps<'a>, B: BufferPool, P, F> GblFastboot<'a, 'b, '_, '_, G, 
     }
 }
 
-impl<'a: 'c, 'b: 'c, 'c, G, B, P, F> FastbootImplementation
-    for GblFastboot<'a, 'b, 'c, '_, G, B, P, F>
+impl<'a: 'c, 'b: 'c, 'c, G, B, P, C, F> FastbootImplementation
+    for GblFastboot<'a, 'b, 'c, '_, G, B, P, C, F>
 where
     G: GblOps<'a>,
-    B: BufferPool,
+    B: BlockIo,
+    P: BufferPool,
+    C: PinFutContainerTyped<'c, F>,
     F: Future<Output = ()> + 'c,
-    P: PinFutContainerTyped<'c, F>,
 {
     async fn get_var(
         &mut self,
@@ -313,7 +326,7 @@ where
     }
 
     async fn flash(&mut self, part: &str, mut responder: impl InfoSender) -> CommandResult<()> {
-        let partitions = self.gbl_ops.partitions()?;
+        let partitions = self.partitions;
 
         // Checks if we are flashing new GPT partition table
         if let Some((blk_idx, resize)) = self.parse_flash_gpt_args(part)? {
@@ -366,7 +379,7 @@ where
         mut responder: impl UploadBuilder + InfoSender,
     ) -> CommandResult<()> {
         let (part, blk_idx, start, sz) = self.parse_partition(part)?;
-        let partitions = self.gbl_ops.partitions()?;
+        let partitions = self.gbl_ops.partitions();
         let mut part_io = partitions[blk_idx].wait_partition_io(part).await?.sub(start, sz)?;
         part_io.last_err()?;
         let buffer = self.get_download_buffer().await;
@@ -426,7 +439,7 @@ where
             "gbl-set-default-block" => {
                 let id = next_arg_u64(&mut args)?.ok_or("Missing block device ID")?;
                 let id = usize::try_from(id)?;
-                self.gbl_ops.partitions()?.get(id).ok_or("Out of range")?;
+                self.gbl_ops.partitions().get(id).ok_or("Out of range")?;
                 self.default_block = Some(id.try_into()?);
                 responder
                     .send_formatted_info(|f| write!(f, "Default block device: {id:#x}").unwrap())
@@ -443,12 +456,13 @@ where
     }
 }
 
-impl<'a: 'c, 'b: 'c, 'c, 'd, G, B, P, F> GblFastboot<'a, 'b, 'c, 'd, G, B, P, F>
+impl<'a: 'c, 'b: 'c, 'c, 'd, G, B, P, C, F> GblFastboot<'a, 'b, 'c, 'd, G, B, P, C, F>
 where
     G: GblOps<'a>,
-    B: BufferPool,
+    B: BlockIo,
+    P: BufferPool,
+    C: PinFutContainerTyped<'c, F>,
     F: Future<Output = ()> + 'c,
-    P: PinFutContainerTyped<'c, F>,
 {
     /// Creates a new [GblFastboot].
     ///
@@ -469,12 +483,14 @@ where
     /// infer and propagate it.
     fn new(
         gbl_ops: &'d mut G,
-        task_mapper: fn(Task<'a, 'b, G, B>) -> F,
-        tasks: &'d Shared<P>,
-        buffer_pool: &'b Shared<B>,
+        partitions: &'a [PartitionBlockDevice<'a, B>],
+        task_mapper: fn(Task<'a, 'b, B, P>) -> F,
+        tasks: &'d Shared<C>,
+        buffer_pool: &'b Shared<P>,
     ) -> Self {
         Self {
             gbl_ops,
+            partitions,
             task_mapper,
             tasks,
             buffer_pool,
@@ -584,7 +600,8 @@ pub async fn run_gbl_fastboot<'a: 'c, 'b: 'c, 'c>(
     tcp: Option<impl GblTcpStream>,
 ) {
     let tasks = tasks.into();
-    GblFastboot::new(gbl_ops, Task::run, &tasks, buffer_pool).run(usb, tcp).await;
+    let parts = gbl_ops.partitions();
+    GblFastboot::new(gbl_ops, parts, Task::run, &tasks, buffer_pool).run(usb, tcp).await;
 }
 
 /// Runs GBL fastboot on the given USB/TCP channels with N stack allocated worker tasks.
@@ -628,7 +645,8 @@ pub async fn run_gbl_fastboot_stack<'a, const N: usize>(
     // lifetime.
     let mut tasks: [_; N] = tasks.each_mut().map(|v| unsafe { Pin::new_unchecked(v) });
     let tasks = PinFutSlice::new(&mut tasks[..]).into();
-    GblFastboot::new(gbl_ops, Task::run, &tasks, &buffer_pool).run(usb, tcp).await;
+    let parts = gbl_ops.partitions();
+    GblFastboot::new(gbl_ops, parts, Task::run, &tasks, &buffer_pool).run(usb, tcp).await;
 }
 
 /// Pre-generates a Fuchsia Fastboot MDNS service broadcast packet.
@@ -790,7 +808,8 @@ mod test {
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
 
         // Check different semantics
         check_var(&mut gbl_fb, "partition-size", "boot_a", "0x2000");
@@ -846,7 +865,8 @@ mod test {
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
 
         let mut logger = TestVarSender(vec![]);
         block_on(gbl_fb.get_var_all(&mut logger)).unwrap();
@@ -908,7 +928,8 @@ mod test {
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
 
         // Missing mandatory block device ID for raw block partition.
         assert!(fetch(&mut gbl_fb, "//0/0".into(), 0, 0).is_err());
@@ -956,7 +977,8 @@ mod test {
         let (parts, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&parts);
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
 
         let off = 512;
         let size = 512;
@@ -996,7 +1018,8 @@ mod test {
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
 
         let expect_boot_a = include_bytes!("../../../libstorage/test/boot_a.bin");
         let expect_boot_b = include_bytes!("../../../libstorage/test/boot_b.bin");
@@ -1057,7 +1080,8 @@ mod test {
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
 
         let expect_boot_a = include_bytes!("../../../libstorage/test/boot_a.bin");
         let expect_boot_b = include_bytes!("../../../libstorage/test/boot_b.bin");
@@ -1086,7 +1110,8 @@ mod test {
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
 
         let download = sparse.to_vec();
         let resp: TestResponder = Default::default();
@@ -1122,7 +1147,8 @@ mod test {
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
         let tasks = gbl_fb.tasks();
         let resp: TestResponder = Default::default();
 
@@ -1174,7 +1200,8 @@ mod test {
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
         let tasks = gbl_fb.tasks();
         let resp: TestResponder = Default::default();
 
@@ -1228,7 +1255,8 @@ mod test {
         partitions[0].partition_io(None).unwrap().dev().io().error =
             liberror::Error::Other(None).into();
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
         let tasks = gbl_fb.tasks();
         let resp: TestResponder = Default::default();
 
@@ -1263,7 +1291,8 @@ mod test {
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
         let resp: TestResponder = Default::default();
 
         let boot_a = include_bytes!("../../../libstorage/test/boot_a.bin");
@@ -1318,7 +1347,8 @@ mod test {
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
         let resp: TestResponder = Default::default();
         // Missing block device ID.
         assert!(block_on(oem(&mut gbl_fb, "gbl-set-default-block ", &resp)).is_err());
@@ -1335,7 +1365,8 @@ mod test {
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
         let tasks = gbl_fb.tasks();
         let resp: TestResponder = Default::default();
 
@@ -1368,7 +1399,8 @@ mod test {
         let (partitions, dl_buffers) = test_data.get();
         let mut gbl_ops = FakeGblOps::new(&partitions);
         let tasks = vec![].into();
-        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, Task::run, &tasks, &dl_buffers);
+        let parts = gbl_ops.partitions();
+        let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
         let tasks = gbl_fb.tasks();
         let resp: TestResponder = Default::default();
 
