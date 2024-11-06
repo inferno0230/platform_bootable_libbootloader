@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ae59ef_c298fbb6",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-06T17:31:06Z",
+      "side": 1,
+      "message": "How will each device hook in their custom variables in this approach? e.g. for UEFI we\u0027ll have a protocol we need to call to see if they want to support any non-standard getvar variables",
+      "range": {
+        "startLine": 292,
+        "startChar": 11,
+        "endLine": 292,
+        "endChar": 32
+      },
+      "revId": "62cc9552ee090f2f1f2835b90ce0fe09784e6c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
