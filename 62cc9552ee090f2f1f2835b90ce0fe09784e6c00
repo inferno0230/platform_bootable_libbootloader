@@ -22,6 +22,30 @@
       },
       "revId": "62cc9552ee090f2f1f2835b90ce0fe09784e6c00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af01792_87d2e22c",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-06T17:51:25Z",
+      "side": 1,
+      "message": "Based on our current design, all custom EFI interfaces will have a counter part in GblOps. Thus there will be a `GblOps::fastboot_getvar()` that will be called by this helper if nothing matches builtin variable",
+      "parentUuid": "09ae59ef_c298fbb6",
+      "range": {
+        "startLine": 292,
+        "startChar": 11,
+        "endLine": 292,
+        "endChar": 32
+      },
+      "revId": "62cc9552ee090f2f1f2835b90ce0fe09784e6c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
