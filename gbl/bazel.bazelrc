@@ -1,3 +1,34 @@
+# Allow scl files
+common --experimental_enable_scl_dialect
+
+# Lock down the PATH variable in actions to /usr/bin and /usr/local/bin.
+build --experimental_strict_action_env
+
+# By default, output all the logs to stdout/stderr by disabling the console limit
+build --experimental_ui_max_stdouterr_bytes=-1
+
+# Make output directories writable so `rm -rf out/` works.
+build --experimental_writable_outputs
+
+# NOTE: To ensure a strict no external access policy, the following three flags
+#   need to be set/unset, see https://github.com/bazelbuild/bazel/discussions/18281
+#   for more details about this.
+# An empty string as argument requests the cache to be disabled.
+common --repository_cache=
+# Additional places to search for archives before accessing the network to download them.
+common --distdir=
+# If set, downloading using ctx.download{,_and_extract} is not allowed during repository fetching.
+common --experimental_repository_disable_download
+
+# bzlmod
+common --enable_bzlmod
+common --registry=file://%workspace%/external/bazelbuild-bazel-central-registry
+# Set --lockfile_mode=off to prevent generation of MODULE.bazel.lock
+# and caching of source declarations in the registry.
+# See https://github.com/bazelbuild/bazel/issues/20477
+# Note: If the registry files are modified, one needs to run `bazel shutdown`
+#   as well as setting this flag. Usually, files are only added to the registry.
+common --lockfile_mode=off
+
 build --@rules_rust//rust/settings:experimental_toolchain_generated_sysroot=false
-common --config=bzlmod
 common --extra_toolchains=@gbl//toolchain:all
