@@ -496,6 +496,10 @@ impl<const N: usize> DerefMut for GptLoadBufferN<N> {
     }
 }
 
+#[repr(C, packed)]
+#[derive(Debug, Copy, Clone, AsBytes, FromBytes, FromZeroes)]
+struct BlockSize(Option<NonZeroU64>);
+
 /// Contains references corresponding to different GPT load entities parsed from a load buffer.
 ///
 /// The structure is simply for organizing together the individual references of fields in
