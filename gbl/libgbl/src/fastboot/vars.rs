@@ -17,16 +17,21 @@ use crate::{
     fastboot::{BufferPool, GblFastboot},
     GblOps,
 };
-use core::fmt::Write;
-use core::future::Future;
-use core::str::{from_utf8, Split};
+use core::{
+    fmt::Write,
+    future::Future,
+    ops::DerefMut,
+    str::{from_utf8, Split},
+};
 use fastboot::{next_arg, next_arg_u64, snprintf, CommandResult, FormattedBytes, VarInfoSender};
 use gbl_storage::BlockIo;
 
-impl<'a: 'c, 'b: 'c, 'c, 'd, G, B, P, C, F> GblFastboot<'a, 'b, 'c, 'd, G, B, P, C, F>
+impl<'a: 'c, 'b: 'c, 'c, 'd, G, B, S, T, P, C, F> GblFastboot<'a, 'b, 'c, 'd, G, B, S, T, P, C, F>
 where
     G: GblOps<'a>,
     B: BlockIo,
+    S: DerefMut<Target = [u8]>,
+    T: DerefMut<Target = [u8]>,
     P: BufferPool,
     C: PinFutContainerTyped<'c, F>,
     F: Future<Output = ()> + 'c,

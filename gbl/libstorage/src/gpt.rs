@@ -484,6 +484,10 @@ impl<const N: usize> DerefMut for GptLoadBufferN<N> {
     }
 }
 
+#[repr(C, packed)]
+#[derive(Debug, Copy, Clone, AsBytes, FromBytes, FromZeroes)]
+struct BlockSize(Option<NonZeroU64>);
+
 /// Contains references corresponding to different GPT load entities parsed from a load buffer.
 ///
 /// The structure is simply for organizing together the individual references of fields in
@@ -491,7 +495,7 @@ impl<const N: usize> DerefMut for GptLoadBufferN<N> {
 /// directly from a buffer because the number of entries (length of [GptEntry]) in this case needs
 /// to be computed at run time based on the buffer size.
 struct LoadBufferRef<B: ByteSlice> {
-    block_size: Ref<B, Option<NonZeroU64>>,
+    block_size: Ref<B, BlockSize>,
     primary_header: Ref<B, GptHeader>,
     secondary_header: Ref<B, GptHeader>,
     primary_entries: Ref<B, [GptEntry]>,
@@ -562,7 +566,7 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
     /// * Returns Err(Error::BufferTooSmall) if buffer is less than the minimum size.
     pub fn new(mut buffer: B) -> Result<Self> {
         max_supported_entries(&buffer[..])?;
-        *LoadBufferRef::from(&mut buffer[..]).block_size = None;
+        LoadBufferRef::from(&mut buffer[..]).block_size.0 = None;
         Ok(Self { buffer })
     }
 
@@ -632,7 +636,7 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
 
     /// Checks whether the Gpt has been initialized and returns the block size.
     fn check_valid(&self) -> Result<u64> {
-        Ok(LoadBufferRef::from(&self.buffer[..]).block_size.ok_or(Error::InvalidState)?.get())
+        Ok(LoadBufferRef::from(&self.buffer[..]).block_size.0.ok_or(Error::InvalidState)?.get())
     }
 
     /// Helper function for loading and validating GPT header and entries.
@@ -702,7 +706,7 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
             mut primary_entries,
             mut secondary_entries,
         } = LoadBufferRef::from(&mut self.buffer[..]);
-        *block_size = None;
+        block_size.0 = None;
         let primary_entries = primary_entries.as_bytes_mut();
         let secondary_entries = secondary_entries.as_bytes_mut();
         let sync_res = match (primary_res, secondary_res) {
@@ -746,7 +750,7 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
             _ => GptSyncResult::BothValid,
         };
 
-        *block_size = Some(nonzero_blk_sz);
+        block_size.0 = Some(nonzero_blk_sz);
         Ok(sync_res)
     }
 }

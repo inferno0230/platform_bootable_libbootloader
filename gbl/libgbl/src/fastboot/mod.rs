@@ -16,7 +16,7 @@
 
 use crate::{
     gbl_print, gbl_println,
-    partition::{check_part_unique, PartitionBlockDevice, PartitionIo},
+    partition::{check_part_unique, GblDisk, PartitionIo},
     GblOps,
 };
 use core::{
@@ -26,6 +26,7 @@ use core::{
     future::Future,
     marker::PhantomData,
     mem::take,
+    ops::DerefMut,
     pin::Pin,
     str::{from_utf8, Split},
 };
@@ -35,7 +36,7 @@ use fastboot::{
     UploadBuilder, Uploader, VarInfoSender,
 };
 use gbl_async::{join, yield_now};
-use gbl_storage::BlockIo;
+use gbl_storage::{BlockIo, Disk, Gpt};
 use liberror::Error;
 use safemath::SafeNum;
 use zbi::{ZbiContainer, ZbiType};
@@ -65,11 +66,11 @@ const FLASH_GPT_PART: &str = "gpt";
 /// Represents a GBL Fastboot async task.
 enum Task<'a, 'b, B: BlockIo, P: BufferPool> {
     /// Image flashing task. (partition io, downloaded data, data size)
-    Flash(PartitionIo<'a, 'a, B>, ScopedBuffer<'b, P>, usize),
+    Flash(PartitionIo<'a, B>, ScopedBuffer<'b, P>, usize),
     None,
 }
 
-impl<'a, 'd, B: BlockIo, P: BufferPool> Task<'a, 'd, B, P> {
+impl<'a, 'b, B: BlockIo, P: BufferPool> Task<'a, 'b, B, P> {
     /// Runs the task.
     async fn run(self) {
         match self {
@@ -92,15 +93,22 @@ impl<'a, 'd, B: BlockIo, P: BufferPool> Task<'a, 'd, B, P> {
 /// * `'b`: Download buffer lifetime.
 /// * `'c`: Lifetime of the pinned [Future]s in task container `task`.
 /// * `'d`: Lifetime of the `tasks` and `gbl_ops` objects borrowed.
-struct GblFastboot<'a, 'b, 'c, 'd, G: GblOps<'a>, B: BlockIo, P: BufferPool, C, F> {
+struct GblFastboot<'a, 'b, 'c, 'd, G, B, S, T, P, C, F>
+where
+    G: GblOps<'a>,
+    B: BlockIo,
+    S: DerefMut<Target = [u8]>,
+    T: DerefMut<Target = [u8]>,
+    P: BufferPool,
+{
     pub(crate) gbl_ops: &'d mut G,
     // We store the partition devices returned by `gbl_ops.partitions()` directly instead of
     // getting it from `gbl_ops` later because we need to establish to the compiler that the hidden
-    // type of [BlockIo] in `PartitionBlockDevice<impl BlockIO>` returned by `gbl_ops.partitions()`
+    // type of [BlockIo] in `GblDisk<Disk<impl BlockIO...>...>` returned by `gbl_ops.partitions()`
     // will be the same as the [BlockIo] type (denoted as B) in the function pointer
     // `task_mapper`: fn(Task<'a, 'b, B, P>) -> F`. Otherwise, compiler won't allow `fn flash()` to
-    // call `task_mapper` with a `Task` constructed from `PartitionBlockDevice<impl BlockIO>`.
-    partitions: &'a [PartitionBlockDevice<'a, B>],
+    // call `task_mapper` with a `Task` constructed from `GblDisk<Disk<impl BlockIO...>...>`.
+    partitions: &'a [GblDisk<Disk<B, S>, Gpt<T>>],
     buffer_pool: &'b Shared<P>,
     task_mapper: fn(Task<'a, 'b, B, P>) -> F,
     tasks: &'d Shared<C>,
@@ -114,10 +122,12 @@ struct GblFastboot<'a, 'b, 'c, 'd, G: GblOps<'a>, B: BlockIo, P: BufferPool, C, 
     _tasks_context_lifetime: PhantomData<&'c P>,
 }
 
-impl<'a, 'b, G, B, P, C, F> GblFastboot<'a, 'b, '_, '_, G, B, P, C, F>
+impl<'a, 'b, G, B, S, T, P, C, F> GblFastboot<'a, 'b, '_, '_, G, B, S, T, P, C, F>
 where
     G: GblOps<'a>,
     B: BlockIo,
+    S: DerefMut<Target = [u8]>,
+    T: DerefMut<Target = [u8]>,
     P: BufferPool,
 {
     /// Extracts the next argument and verifies that it is a valid block device ID if present.
@@ -287,11 +297,13 @@ where
     }
 }
 
-impl<'a: 'c, 'b: 'c, 'c, G, B, P, C, F> FastbootImplementation
-    for GblFastboot<'a, 'b, 'c, '_, G, B, P, C, F>
+impl<'a: 'c, 'b: 'c, 'c, G, B, S, T, P, C, F> FastbootImplementation
+    for GblFastboot<'a, 'b, 'c, '_, G, B, S, T, P, C, F>
 where
     G: GblOps<'a>,
     B: BlockIo,
+    S: DerefMut<Target = [u8]>,
+    T: DerefMut<Target = [u8]>,
     P: BufferPool,
     C: PinFutContainerTyped<'c, F>,
     F: Future<Output = ()> + 'c,
@@ -457,10 +469,12 @@ where
     }
 }
 
-impl<'a: 'c, 'b: 'c, 'c, 'd, G, B, P, C, F> GblFastboot<'a, 'b, 'c, 'd, G, B, P, C, F>
+impl<'a: 'c, 'b: 'c, 'c, 'd, G, B, S, T, P, C, F> GblFastboot<'a, 'b, 'c, 'd, G, B, S, T, P, C, F>
 where
     G: GblOps<'a>,
     B: BlockIo,
+    S: DerefMut<Target = [u8]>,
+    T: DerefMut<Target = [u8]>,
     P: BufferPool,
     C: PinFutContainerTyped<'c, F>,
     F: Future<Output = ()> + 'c,
@@ -487,7 +501,7 @@ where
     /// infer and propagate it.
     fn new(
         gbl_ops: &'d mut G,
-        partitions: &'a [PartitionBlockDevice<'a, B>],
+        partitions: &'a [GblDisk<Disk<B, S>, Gpt<T>>],
         task_mapper: fn(Task<'a, 'b, B, P>) -> F,
         tasks: &'d Shared<C>,
         buffer_pool: &'b Shared<P>,
@@ -705,10 +719,7 @@ pub fn fuchsia_fastboot_mdns_packet(node_name: &str, ipv6_addr: &[u8]) -> Result
 #[cfg(test)]
 mod test {
     use super::*;
-    use crate::{
-        ops::test::{FakeGblOps, FakeGblOpsStorage},
-        partition::PartitionBlockDevice,
-    };
+    use crate::ops::test::{FakeGblOps, FakeGblOpsStorage};
     use core::{
         mem::size_of,
         pin::{pin, Pin},
@@ -716,7 +727,7 @@ mod test {
     };
     use fastboot::{test_utils::TestUploadBuilder, MAX_RESPONSE_SIZE};
     use gbl_async::{block_on, poll, poll_n_times};
-    use gbl_storage_testlib::{BackingStore, TestBlockDeviceBuilder, TestBlockIo};
+    use gbl_storage_testlib::{BackingStore, TestBlockDeviceBuilder};
     use liberror::Error;
     use spin::{Mutex, MutexGuard};
     use std::{collections::VecDeque, io::Read};
@@ -764,29 +775,6 @@ mod test {
         block_on(gbl_fb.download_complete(data.len(), &TestResponder::default())).unwrap();
     }
 
-    /// A Helper type for preparing test data such as block devices AND download buffers for
-    /// Fastboot tests.
-    struct TestData {
-        /// Fake backing storage.
-        storage: FakeGblOpsStorage,
-        /// Download buffers.
-        download: Vec<Vec<u8>>,
-    }
-
-    impl TestData {
-        /// Creates a new instance.
-        ///
-        /// Initializes `dl_n` number of download buffers with size `dl_sz`.
-        fn new(dl_sz: usize, dl_n: usize) -> Self {
-            Self { storage: Default::default(), download: vec![vec![0u8; dl_sz]; dl_n] }
-        }
-
-        /// Creates an array of `PartitionBlockDevice` and fastboot download buffers.
-        fn get(&mut self) -> (Vec<PartitionBlockDevice<&mut TestBlockIo>>, Shared<&mut [Vec<u8>]>) {
-            (self.storage.as_partition_block_devices(), (&mut self.download[..]).into())
-        }
-    }
-
     impl<'a> PinFutContainer<'a> for Vec<Pin<Box<dyn Future<Output = ()> + 'a>>> {
         fn add_with<F: Future<Output = ()> + 'a>(&mut self, f: impl FnOnce() -> F) {
             self.push(Box::pin(f()));
@@ -804,13 +792,13 @@ mod test {
 
     #[test]
     fn test_get_var_partition_info() {
-        let mut test_data = TestData::new(128 * 1024, 1);
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
-        test_data.storage.add_raw_device("raw_0", [0xaau8; 4 * 1024]);
-        test_data.storage.add_raw_device("raw_1", [0x55u8; 8 * 1024]);
-        let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 1]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+        storage.add_raw_device(c"raw_0", [0xaau8; 4 * 1024]);
+        storage.add_raw_device(c"raw_1", [0x55u8; 8 * 1024]);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
         let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
@@ -861,13 +849,13 @@ mod test {
 
     #[test]
     fn test_get_var_all() {
-        let mut test_data = TestData::new(128 * 1024, 1);
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
-        test_data.storage.add_raw_device("raw_0", [0xaau8; 4 * 1024]);
-        test_data.storage.add_raw_device("raw_1", [0x55u8; 8 * 1024]);
-        let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 1]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+        storage.add_raw_device(c"raw_0", [0xaau8; 4 * 1024]);
+        storage.add_raw_device(c"raw_1", [0x55u8; 8 * 1024]);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
         let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
@@ -925,12 +913,12 @@ mod test {
 
     #[test]
     fn test_fetch_invalid_partition_arg() {
-        let mut test_data = TestData::new(128 * 1024, 1);
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
-        let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 1]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
         let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
@@ -973,13 +961,13 @@ mod test {
 
     #[test]
     fn test_fetch_raw_block() {
-        let mut test_data = TestData::new(128 * 1024, 1);
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 1]);
+        let mut storage = FakeGblOpsStorage::default();
         let disk_0 = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let disk_1 = include_bytes!("../../../libstorage/test/gpt_test_2.bin");
-        test_data.storage.add_gpt_device(disk_0);
-        test_data.storage.add_gpt_device(disk_1);
-        let (parts, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&parts);
+        storage.add_gpt_device(disk_0);
+        storage.add_gpt_device(disk_1);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
         let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
@@ -1014,13 +1002,13 @@ mod test {
 
     #[test]
     fn test_fetch_partition() {
-        let mut test_data = TestData::new(128 * 1024, 1);
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
-        test_data.storage.add_raw_device("raw_0", [0xaau8; 4 * 1024]);
-        test_data.storage.add_raw_device("raw_1", [0x55u8; 8 * 1024]);
-        let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 1]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+        storage.add_raw_device(c"raw_0", [0xaau8; 4 * 1024]);
+        storage.add_raw_device(c"raw_1", [0x55u8; 8 * 1024]);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
         let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
@@ -1076,13 +1064,13 @@ mod test {
     fn test_flash_partition() {
         let disk_0 = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let disk_1 = include_bytes!("../../../libstorage/test/gpt_test_2.bin");
-        let mut test_data = TestData::new(128 * 1024, 1);
-        test_data.storage.add_gpt_device(disk_0);
-        test_data.storage.add_gpt_device(disk_1);
-        test_data.storage.add_raw_device("raw_0", [0xaau8; 4 * 1024]);
-        test_data.storage.add_raw_device("raw_1", [0x55u8; 8 * 1024]);
-        let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 1]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(disk_0);
+        storage.add_gpt_device(disk_1);
+        storage.add_raw_device(c"raw_0", [0xaau8; 4 * 1024]);
+        storage.add_raw_device(c"raw_1", [0x55u8; 8 * 1024]);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
         let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
@@ -1109,10 +1097,10 @@ mod test {
     fn test_flash_partition_sparse() {
         let raw = include_bytes!("../../testdata/sparse_test_raw.bin");
         let sparse = include_bytes!("../../testdata/sparse_test.bin");
-        let mut test_data = TestData::new(128 * 1024, 1);
-        test_data.storage.add_raw_device("raw", vec![0u8; raw.len()]);
-        let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 1]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device(c"raw", vec![0u8; raw.len()]);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
         let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
@@ -1145,11 +1133,11 @@ mod test {
         let mut dev_sparse = TestBlockDeviceBuilder::new()
             .add_partition("sparse", BackingStore::Size(sparse_raw.len()))
             .build();
-        let mut test_data = TestData::new(128 * 1024, 2);
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
-        test_data.storage.add_gpt_device(dev_sparse.disk.io().storage());
-        let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 2]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        storage.add_gpt_device(dev_sparse.disk.io().storage());
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
         let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
@@ -1198,11 +1186,11 @@ mod test {
 
     #[test]
     fn test_async_flash_block_on_busy_blk() {
-        let mut test_data = TestData::new(128 * 1024, 2);
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
-        let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 2]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
         let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
@@ -1251,12 +1239,12 @@ mod test {
 
     #[test]
     fn test_async_flash_error() {
-        let mut test_data = TestData::new(128 * 1024, 2);
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
-        let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 2]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        let mut gbl_ops = FakeGblOps::new(&storage);
         // Injects an error.
-        partitions[0].partition_io(None).unwrap().dev().io().error =
+        storage[0].partition_io(None).unwrap().dev().io().error =
             liberror::Error::Other(None).into();
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
@@ -1283,17 +1271,17 @@ mod test {
 
     #[test]
     fn test_default_block() {
-        let mut test_data = TestData::new(128 * 1024, 1);
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 1]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         let disk_dup = include_bytes!("../../../libstorage/test/gpt_test_2.bin");
-        test_data.storage.add_gpt_device(disk_dup);
-        test_data.storage.add_gpt_device(disk_dup);
+        storage.add_gpt_device(disk_dup);
+        storage.add_gpt_device(disk_dup);
         let raw_a = [0xaau8; 4 * 1024];
         let raw_b = [0x55u8; 8 * 1024];
-        test_data.storage.add_raw_device("raw", raw_a);
-        test_data.storage.add_raw_device("raw", raw_b);
-        let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        storage.add_raw_device(c"raw", raw_a);
+        storage.add_raw_device(c"raw", raw_b);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
         let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
@@ -1347,9 +1335,9 @@ mod test {
 
     #[test]
     fn test_set_default_block_invalid_arg() {
-        let mut test_data = TestData::new(128 * 1024, 2);
-        let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 2]);
+        let storage = FakeGblOpsStorage::default();
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
         let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
@@ -1364,10 +1352,10 @@ mod test {
 
     #[test]
     fn test_reboot_sync_all_blocks() {
-        let mut test_data = TestData::new(128 * 1024, 2);
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
-        let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 2]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
         let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
@@ -1398,10 +1386,10 @@ mod test {
 
     #[test]
     fn test_continue_sync_all_blocks() {
-        let mut test_data = TestData::new(128 * 1024, 2);
-        test_data.storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
-        let (partitions, dl_buffers) = test_data.get();
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 2]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.partitions();
         let mut gbl_fb = GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers);
@@ -1555,10 +1543,9 @@ mod test {
 
     #[test]
     fn test_run_gbl_fastboot() {
-        let mut storage = FakeGblOpsStorage::default();
-        let partitions = storage.as_partition_block_devices();
+        let storage = FakeGblOpsStorage::default();
         let buffers = vec![vec![0u8; 128 * 1024]; 2];
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
 
@@ -1586,11 +1573,10 @@ mod test {
     #[test]
     fn test_run_gbl_fastboot_parallel_task() {
         let mut storage = FakeGblOpsStorage::default();
-        storage.add_raw_device("raw_0", [0u8; 4 * 1024]);
-        storage.add_raw_device("raw_1", [0u8; 8 * 1024]);
-        let partitions = storage.as_partition_block_devices();
+        storage.add_raw_device(c"raw_0", [0u8; 4 * 1024]);
+        storage.add_raw_device(c"raw_1", [0u8; 8 * 1024]);
         let buffers = vec![vec![0u8; 128 * 1024]; 2];
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
         let mut fb_fut =
@@ -1634,24 +1620,17 @@ mod test {
         );
 
         // Verifies flashed image on raw_0.
-        assert_eq!(
-            partitions[0].partition_io(None).unwrap().dev().io().storage,
-            [0x55u8; 4 * 1024]
-        );
+        assert_eq!(storage[0].partition_io(None).unwrap().dev().io().storage, [0x55u8; 4 * 1024]);
 
         // Verifies flashed image on raw_1.
-        assert_eq!(
-            partitions[1].partition_io(None).unwrap().dev().io().storage,
-            [0xaau8; 8 * 1024]
-        );
+        assert_eq!(storage[1].partition_io(None).unwrap().dev().io().storage, [0xaau8; 8 * 1024]);
     }
 
     #[test]
     fn test_oem_add_staged_bootloader_file() {
-        let mut storage = FakeGblOpsStorage::default();
-        let partitions = storage.as_partition_block_devices();
+        let storage = FakeGblOpsStorage::default();
         let buffers = vec![vec![0u8; 128 * 1024]; 2];
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.get_zbi_bootloader_files_buffer().unwrap().fill(0);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
@@ -1677,10 +1656,9 @@ mod test {
 
     #[test]
     fn test_oem_add_staged_bootloader_file_missing_file_name() {
-        let mut storage = FakeGblOpsStorage::default();
-        let partitions = storage.as_partition_block_devices();
+        let storage = FakeGblOpsStorage::default();
         let buffers = vec![vec![0u8; 128 * 1024]; 2];
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
 
@@ -1707,10 +1685,9 @@ mod test {
 
     #[test]
     fn test_oem_add_staged_bootloader_file_missing_download() {
-        let mut storage = FakeGblOpsStorage::default();
-        let partitions = storage.as_partition_block_devices();
+        let storage = FakeGblOpsStorage::default();
         let buffers = vec![vec![0u8; 128 * 1024]; 2];
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
 
@@ -1772,9 +1749,8 @@ mod test {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(&disk);
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
-        let partitions = storage.as_partition_block_devices();
         let buffers = vec![vec![0u8; 128 * 1024]; 2];
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
 
@@ -1861,9 +1837,8 @@ mod test {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
         storage.add_gpt_device(&disk);
-        let partitions = storage.as_partition_block_devices();
         let buffers = vec![vec![0u8; 128 * 1024]; 2];
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
 
@@ -1906,9 +1881,8 @@ mod test {
         let disk = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(&disk);
-        let partitions = storage.as_partition_block_devices();
         let buffers = vec![vec![0u8; 128 * 1024]; 2];
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
 
@@ -1930,9 +1904,8 @@ mod test {
         let disk = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(&disk);
-        let partitions = storage.as_partition_block_devices();
         let buffers = vec![vec![0u8; 128 * 1024]; 2];
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
         // Download a bad GPT.
@@ -1966,9 +1939,8 @@ mod test {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(&disk_orig);
         storage.add_gpt_device(&disk_orig);
-        let partitions = storage.as_partition_block_devices();
         let buffers = vec![vec![0u8; 128 * 1024]; 2];
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
 
@@ -2004,10 +1976,9 @@ mod test {
     fn test_oem_update_gpt_fail_on_raw_blk() {
         let disk_orig = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let mut storage = FakeGblOpsStorage::default();
-        storage.add_raw_device("raw_0", [0u8; 1024 * 1024]);
-        let partitions = storage.as_partition_block_devices();
+        storage.add_raw_device(c"raw_0", [0u8; 1024 * 1024]);
         let buffers = vec![vec![0u8; 128 * 1024]; 2];
-        let mut gbl_ops = FakeGblOps::new(&partitions);
+        let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
 
