@@ -33,12 +33,12 @@ use core::{
     str::{from_utf8, Split},
 };
 use fastboot::{
-    next_arg, next_arg_u64, process_next_command, run_tcp_session, snprintf, CommandError,
-    CommandResult, FastbootImplementation, FormattedBytes, InfoSender, OkaySender, RebootMode,
-    UploadBuilder, Uploader, VarInfoSender,
+    next_arg, next_arg_int, next_arg_u64, process_next_command, run_tcp_session, snprintf,
+    CommandError, CommandResult, FastbootImplementation, FormattedBytes, InfoSender, OkaySender,
+    RebootMode, UploadBuilder, Uploader, VarInfoSender,
 };
 use gbl_async::{join, yield_now};
-use gbl_storage::{BlockIo, Disk, Gpt};
+use gbl_storage::{guid_from_str, BlockIo, Disk, Gpt, Guid};
 use liberror::Error;
 use safemath::SafeNum;
 use zbi::{ZbiContainer, ZbiType};
@@ -64,6 +64,23 @@ pub use fastboot::{TcpStream, Transport};
 
 /// Reserved name for indicating flashing GPT.
 const FLASH_GPT_PART: &str = "gpt";
+
+const ZIRCON_A_GUID: Guid =
+    Guid::new(0xa77b2472, 0xe282, 0x4e9f, [0xa2, 0x45, 0xc2, 0xc0, 0xe2, 0x7b, 0xbc, 0xc1]);
+const ZIRCON_B_GUID: Guid =
+    Guid::new(0xa77b2472, 0xe282, 0x4e9f, [0xa2, 0x45, 0xc2, 0xc0, 0xe2, 0x7b, 0xbc, 0xc1]);
+const ZIRCON_R_GUID: Guid =
+    Guid::new(0xa77b2472, 0xe282, 0x4e9f, [0xa2, 0x45, 0xc2, 0xc0, 0xe2, 0x7b, 0xbc, 0xc1]);
+const VBMETA_A_GUID: Guid =
+    Guid::new(0xa77b2472, 0xe282, 0x4e9f, [0xa2, 0x45, 0xc2, 0xc0, 0xe2, 0x7b, 0xbc, 0xc1]);
+const VBMETA_B_GUID: Guid =
+    Guid::new(0xa77b2472, 0xe282, 0x4e9f, [0xa2, 0x45, 0xc2, 0xc0, 0xe2, 0x7b, 0xbc, 0xc1]);
+const VBMETA_R_GUID: Guid =
+    Guid::new(0xa77b2472, 0xe282, 0x4e9f, [0xa2, 0x45, 0xc2, 0xc0, 0xe2, 0x7b, 0xbc, 0xc1]);
+const FVM: Guid =
+    Guid::new(0xa77b2472, 0xe282, 0x4e9f, [0xa2, 0x45, 0xc2, 0xc0, 0xe2, 0x7b, 0xbc, 0xc1]);
+const DURABLE_BOOT_TYPE: Guid =
+    Guid::new(0xa77b2472, 0xe282, 0x4e9f, [0xa2, 0x45, 0xc2, 0xc0, 0xe2, 0x7b, 0xbc, 0xc1]);
 
 /// Represents a GBL Fastboot async task.
 enum Task<'a, 'b, B: BlockIo, P: BufferPool> {
@@ -503,8 +520,7 @@ where
                 Ok(b"")
             }
             "gbl-set-default-block" => {
-                let id = next_arg_u64(&mut args)?.ok_or("Missing block device ID")?;
-                let id = usize::try_from(id)?;
+                let id: usize = next_arg_int(&mut args)?.ok_or("Missing block device ID")?;
                 self.disks.get(id).ok_or("Out of range")?;
                 self.default_block = Some(id.try_into()?);
                 responder
@@ -515,6 +531,78 @@ where
             "add-staged-bootloader-file" => {
                 let file_name = next_arg(&mut args).ok_or("Missing file name")?;
                 self.add_staged_bootloader_file(file_name).await?;
+                Ok(b"")
+            }
+            "gbl-add-gpt-partition" => {
+                // Syntax: fastboot oem gbl-add-gpt-partition <blk_idx> <name> <size> [<type guid>]
+                let blk_id =
+                    self.check_next_arg_blk_id(&mut args)?.ok_or("Missing block device ID")?;
+                let name = next_arg(&mut args).ok_or("Missing partition name")?;
+                let size = next_arg_u64(&mut args)?.ok_or("Missing partition size")?;
+                let guid = guid_from_str(next_arg(&mut args).ok_or("Missing type guid")?)?;
+                let mut gpt_builder = self.disks[blk_id].gpt_builder()?;
+                gpt_builder.add(name, guid, guid, 0, Some(size))?;
+                responder.send_info("Writing udpated GPT to disk...").await?;
+                gpt_builder.persist().await?;
+                Ok(b"")
+            }
+            "gbl-wipe-gpt-partition" => {
+                // Syntax: fastboot oem gbl-remove-gpt-partition <blk_idx> <name>
+                let blk_id =
+                    self.check_next_arg_blk_id(&mut args)?.ok_or("Missing block device ID")?;
+                let name = next_arg(&mut args).ok_or("Missing partition name")?;
+                let mut gpt_builder = self.disks[blk_id].gpt_builder()?;
+                match gpt_builder.remove(name)? {
+                    false => Ok(b"Partition not found"),
+                    _ => {
+                        responder.send_info("Writing udpated GPT to disk...").await?;
+                        gpt_builder.persist().await?;
+                        Ok(b"")
+                    }
+                }
+            }
+            "gbl-init-fuchsia-gpt" => {
+                let blk_id =
+                    self.check_next_arg_blk_id(&mut args)?.ok_or("Missing block device ID")?;
+                let zircon_size: u64 =
+                    next_arg_int(&mut args)?.ok_or("Missing zircon part size")?;
+                let fvm_size: u64 = next_arg_int(&mut args)?.ok_or("Missing FVM size")?;
+
+                // Legacy named partitions to remove.
+                let legacy =
+                    ["zircon-a", "zircon-b", "zircon-r", "vbmeta-a", "vbmeta-b", "vbmeta-r"];
+                // New partitions to add.
+                let parts = [
+                    ("zircon_a", ZIRCON_A_GUID, ZIRCON_A_GUID, zircon_size),
+                    ("zircon_b", ZIRCON_B_GUID, ZIRCON_B_GUID, zircon_size),
+                    ("zircon_r", ZIRCON_R_GUID, ZIRCON_B_GUID, zircon_size),
+                    ("vbmeta_a", VBMETA_A_GUID, VBMETA_A_GUID, 64 * 1024),
+                    ("vbmeta_b", VBMETA_B_GUID, VBMETA_B_GUID, 64 * 1024),
+                    ("vbmeta_r", VBMETA_R_GUID, VBMETA_R_GUID, 64 * 1024),
+                    ("durable_boot", DURABLE_BOOT_TYPE, DURABLE_BOOT_TYPE, 1024 * 1024),
+                    ("fvm", FVM, FVM, fvm_size),
+                ];
+
+                let mut gpt_builder = self.disks[blk_id].gpt_builder()?;
+
+                // Removes existing partitions first
+                for part in parts.iter().map(|v| &v.0).chain(legacy.iter()) {
+                    if gpt_builder.remove(part)? {
+                        responder
+                            .send_formatted_info(|f| write!(f, "Removed partition {part}").unwrap())
+                            .await?;
+                    }
+                }
+
+                for (name, type_guid, guid, sz) in parts {
+                    responder
+                        .send_formatted_info(|f| write!(f, "Added partition {name:?}").unwrap())
+                        .await?;
+                    gpt_builder.add(name, type_guid.bytes(), guid.bytes(), 0, Some(sz))?;
+                }
+
+                responder.send_info("Writing new GPT to disk...").await?;
+                gpt_builder.persist().await?;
                 Ok(b"")
             }
             _ => Err("Unknown oem command".into()),
@@ -2240,5 +2328,17 @@ mod test {
             "\nActual USB output:\n{}",
             listener.dump_usb_out_queue()
         );
+    }
+
+    #[test]
+    fn test_oem_add_gpt_partition() {
+        // let mut storage = FakeGblOpsStorage::default();
+        // storage.add_gpt_device(vec![0u8; 1024 * 1024]);
+        // let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        // let mut gbl_ops = FakeGblOps::new(&storage);
+        // let listener: SharedTestListener = Default::default();
+        // let (usb, tcp) = (&listener, &listener);
+
+        // listener.add_usb_input(b"oem gbl-add-gpt-partition zircon_a 0x10000 ");
     }
 }

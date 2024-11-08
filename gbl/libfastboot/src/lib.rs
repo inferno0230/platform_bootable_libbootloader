@@ -1014,6 +1014,19 @@ pub fn next_arg_u64<'a, T: Iterator<Item = &'a str>>(args: &mut T) -> CommandRes
     }
 }
 
+///
+pub fn next_arg_int<'a, T: Iterator<Item = &'a str>, O: TryFrom<u64>>(
+    args: &mut T,
+) -> CommandResult<Option<O>>
+where
+    O::Error: Into<Error> + Display,
+{
+    match next_arg(args) {
+        Some(v) => Ok(Some(hex_to_u64(v)?.try_into()?)),
+        _ => Ok(None),
+    }
+}
+
 #[cfg(test)]
 mod test {
     use super::*;

@@ -850,6 +850,28 @@ fn min_required_blocks(block_size: u64) -> Result<u64> {
     Ok(1 + (1 + gpt_entries_blk(block_size)?) * 2)
 }
 
+/// Represents a GUID
+#[repr(C, packed)]
+#[derive(Debug, Default, Copy, Clone, AsBytes, FromBytes, FromZeroes)]
+pub struct Guid {
+    data1: u32,
+    data2: u16,
+    data3: u16,
+    data4: [u8; 8],
+}
+
+impl Guid {
+    /// Returns a new `[EfiGuid]` using the given data.
+    pub const fn new(data1: u32, data2: u16, data3: u16, data4: [u8; 8usize]) -> Self {
+        Self { data1, data2, data3, data4 }
+    }
+
+    /// Gets the raw bytes.
+    pub fn bytes(&self) -> [u8; GPT_GUID_LEN] {
+        self.as_bytes().try_into().unwrap()
+    }
+}
+
 /// `GptBuilder` provides API for modifying/creating GPT partition table on a disk.
 pub struct GptBuilder<D, G> {
     disk: D,
@@ -994,7 +1016,7 @@ where
         };
         // Checks if there is enough space.
         if next_start - prev_end < blocks {
-            return Err(Error::OutOfResources);
+            return Err(Error::NoDiskSpace);
         }
         // Inserts the new entry.
         entries[idx..].rotate_right(1);
@@ -1069,6 +1091,25 @@ fn crc32(data: &[u8]) -> u32 {
     let mut hasher = Hasher::new();
     hasher.update(data);
     hasher.finalize()
+}
+
+/// Converts a GUID string into GUID bytes
+///
+/// # Args
+///
+/// * `guid`: A GUID string of format such as `DE30CC86-1F4A-4A31-93C4-66F147D33E05`
+///
+/// # Returns
+pub fn guid_from_str(guid: &str) -> Result<[u8; GPT_GUID_LEN]> {
+    let mut parsed = guid.split('-');
+    let mut next = |len| parsed.next().filter(|v| v.len() == len).ok_or(Error::InvalidInput);
+    let mut res = [0u8; GPT_GUID_LEN];
+    res[..4].clone_from_slice(&u32::from_str_radix(next(8)?, 16)?.to_le_bytes());
+    res[4..6].clone_from_slice(&u16::from_str_radix(next(4)?, 16)?.to_le_bytes());
+    res[6..8].clone_from_slice(&u16::from_str_radix(next(4)?, 16)?.to_le_bytes());
+    res[8..10].clone_from_slice(&u16::from_str_radix(next(4)?, 16)?.to_be_bytes());
+    res[10..].clone_from_slice(&u64::from_str_radix(next(12)?, 16)?.to_be_bytes()[2..][..6]);
+    Ok(res)
 }
 
 #[cfg(test)]
@@ -1579,5 +1620,53 @@ pub(crate) mod test {
         let (mut builder, _) = GptBuilder::new(&mut dev, &mut gpt).unwrap();
         builder.add("new_0", [1u8; GPT_GUID_LEN], [1u8; GPT_GUID_LEN], 0, Some(1024)).unwrap();
         assert!(builder.add("new_1", [1u8; GPT_GUID_LEN], [1u8; GPT_GUID_LEN], 0, None).is_err());
+    }
+
+    #[test]
+    fn test_gpt_builder_not_enough_disk_space() {
+        let mut gpt = new_gpt_n::<1>();
+        let mut dev = test_disk(vec![0u8; 64 * 1024]);
+        let (mut builder, _) = GptBuilder::new(&mut dev, &mut gpt).unwrap();
+        assert!(builder
+            .add("new_0", [1u8; GPT_GUID_LEN], [1u8; GPT_GUID_LEN], 0, Some(31232 + 1))
+            .is_err());
+    }
+
+    #[test]
+    fn test_guid_from_str() {
+        assert_eq!(
+            guid_from_str("DE30CC86-1F4A-4A31-93C4-66F147D33E05"),
+            Ok([
+                0x86, 0xcc, 0x30, 0xde, 0x4a, 0x1f, 0x31, 0x4a, 0x93, 0xc4, 0x66, 0xf1, 0x47, 0xd3,
+                0x3e, 0x05
+            ])
+        );
+    }
+
+    #[test]
+    fn test_guid_from_str_invalid_hex_string_length() {
+        assert!(guid_from_str("DE30CC8-1F4A-4A31-93C4-66F147D33E05").is_err());
+        assert!(guid_from_str("DE30CC86-F4A-4A31-93C4-66F147D33E05").is_err());
+        assert!(guid_from_str("DE30CC86-1F4A-A31-93C4-66F147D33E05").is_err());
+        assert!(guid_from_str("DE30CC86-1F4A-4A31-3C4-66F147D33E05").is_err());
+        assert!(guid_from_str("DE30CC86-1F4A-4A31-93C4-6F147D33E05").is_err());
+    }
+
+    #[test]
+    fn test_guid_from_str_missing_part() {
+        assert!(guid_from_str("1F4A-4A31-93C4-66F147D33E05").is_err());
+        assert!(guid_from_str("DE30CC86-4A31-93C4-66F147D33E05").is_err());
+        assert!(guid_from_str("DE30CC86-1F4A-93C4-66F147D33E05").is_err());
+        assert!(guid_from_str("DE30CC86-1F4A-4A31-66F147D33E05").is_err());
+        assert!(guid_from_str("DE30CC86-1F4A-4A31-93C4").is_err());
+    }
+
+    #[test]
+    fn test_guid_from_str_invalid_hex_string() {
+        assert!(guid_from_str("DE30CC8X-1F4A-4A31-93C4-66F147D33E05").is_err());
+        assert!(guid_from_str("DE30CC86-1F4X-4A31-93C4-66F147D33E05").is_err());
+        assert!(guid_from_str("DE30CC86-1F4A-4A3X-93C4-66F147D33E05").is_err());
+        assert!(guid_from_str("DE30CC86-1F4A-4A31-93CX-66F147D33E05").is_err());
+        assert!(guid_from_str("DE30CC86-1F4A-4A31-93C4-66F147D33E0X").is_err());
     }
 }
