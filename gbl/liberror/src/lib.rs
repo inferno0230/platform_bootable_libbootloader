@@ -133,6 +133,8 @@ pub enum Error {
     Aborted,
     /// Access was denied.
     AccessDenied,
+    /// An item to be added already exists.
+    AlreadyExist,
     /// The protocol has already been started.
     AlreadyStarted,
     /// A checked arithmetic operation has overflowed.
@@ -196,6 +198,8 @@ pub enum Error {
     MemoryMapCallbackError(i64),
     /// An image required for system boot is missing.
     MissingImage,
+    /// Not enough disk space.
+    NoDiskSpace,
     /// A valid Flattened Device Tree was not found.
     NoFdt,
     /// The block device does not have a valid GUID Partition Table.
@@ -301,6 +305,17 @@ impl From<core::fmt::Error> for Error {
     }
 }
 
+impl From<core::convert::Infallible> for Error {
+    fn from(_: core::convert::Infallible) -> Self {
+        Self::Other(None)
+    }
+}
+
+impl From<core::num::ParseIntError> for Error {
+    fn from(_: core::num::ParseIntError) -> Self {
+        Self::InvalidInput
+    }
+}
 /// Helper type alias.
 pub type Result<T> = core::result::Result<T, Error>;
 
