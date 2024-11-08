@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1fc9ee_46dcb20f",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-08T20:30:44Z",
+      "side": 1,
+      "message": "I tried to but the compiler doesn\u0027t let me. Because `BlockSize` is packed, it complains about creating a misaligned reference.",
+      "parentUuid": "0ed26839_c0b8275e",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 37
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b6b8bd8_08f5fd7e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-08T19:05:00Z",
       "side": 1,
       "message": "With this many generics I think it would be very helpful to briefly document them here.",
+      "range": {
+        "startLine": 865,
+        "startChar": 4,
+        "endLine": 865,
+        "endChar": 23
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12bd2b47_44c21574",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-08T20:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b6b8bd8_08f5fd7e",
       "range": {
         "startLine": 865,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27f9f2cc_69ff05e2",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-08T20:30:44Z",
+      "side": 1,
+      "message": "Done. Good catch. Added code to sort the entries in `Self::new`.",
+      "parentUuid": "6741e2e7_c3f8cd39",
+      "range": {
+        "startLine": 967,
+        "startChar": 66,
+        "endLine": 967,
+        "endChar": 90
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e78d368a_2d536326",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-11-08T19:05:00Z",
       "side": 1,
       "message": "Can we just call this on `entry.name` directly instead of using this temporary buffer?",
+      "range": {
+        "startLine": 997,
+        "startChar": 8,
+        "endLine": 997,
+        "endChar": 18
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8e986e_ac06469e",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-08T20:30:44Z",
+      "side": 1,
+      "message": "Done. Because entry is packed struct, compiler doesn\u0027t let me write `entry.name.iter_mut()` or `entry.name.len()` etc. I\u0027ve now changed this to use a loop and directly assign",
+      "parentUuid": "e78d368a_2d536326",
       "range": {
         "startLine": 997,
         "startChar": 8,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40584af4_d3df08f1",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-08T20:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e95b5281_f030a1ac",
+      "range": {
+        "startLine": 1042,
+        "startChar": 21,
+        "endLine": 1042,
+        "endChar": 29
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2f0fb24_48bd3547",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-11-08T19:05:00Z",
       "side": 1,
       "message": "Why not write primary and clear the secondary magic bytes instead? Not a huge deal but if we can get away without the `.secondary()` function we might as well.",
+      "range": {
+        "startLine": 1043,
+        "startChar": 0,
+        "endLine": 1044,
+        "endChar": 80
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1067f491_477cdae2",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-08T20:30:44Z",
+      "side": 1,
+      "message": "Because we are using the secondary GPT header/entries load buffer in [Gpt] as creation/modification scratch buffer to avoid affecting [Gpt] normal functionality. The initial GPT in the buffer may have been loaded from disk. Thus it must always be kept as a secondary GPT for consistency.",
+      "parentUuid": "a2f0fb24_48bd3547",
       "range": {
         "startLine": 1043,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95bfd58_9effbcc3",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-08T20:30:44Z",
+      "side": 1,
+      "message": "Their uses cases are a little different. update_gpt() is for writing an externally provided primary GPT blob typically taken from a disk image which contains the full MBR, header and entries blocks. [GptBuilder] instead construct a secondary GPT and uses internally managed buffer from [Gpt] which only contains as much as the GptHeader and entries bytes.",
+      "parentUuid": "06d684a2_8d95a677",
+      "range": {
+        "startLine": 1048,
+        "startChar": 18,
+        "endLine": 1048,
+        "endChar": 26
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2ccad42_8eca6242",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-11-08T19:05:00Z",
       "side": 1,
       "message": "optional nit (personal preference, feel free to ignore): if the compiler lets you, I find it slightly more readable to assert equality on the entire return value when possible rather than unwrapping and then asserting on the result e.g.\n\n```\nassert_eq!(builder.remove(\"boot_a\"), Ok(true));\nassert_eq!(builder.remove(\"boot_b\"), Ok(true));\n```",
+      "range": {
+        "startLine": 1460,
+        "startChar": 0,
+        "endLine": 1461,
+        "endChar": 51
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "673c4bf3_d6b18f6a",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-08T20:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2ccad42_8eca6242",
       "range": {
         "startLine": 1460,
         "startChar": 0,
