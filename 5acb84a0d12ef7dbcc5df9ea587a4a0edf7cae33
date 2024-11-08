@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed26839_c0b8275e",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-08T19:05:00Z",
+      "side": 1,
+      "message": "optional: would it be useful/possible to `impl Deref\u003cOption\u003cNonZeroU64\u003e\u003e` so we don\u0027t have to manually unpack `.0` everywhere?",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 37
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6b8bd8_08f5fd7e",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-08T19:05:00Z",
+      "side": 1,
+      "message": "With this many generics I think it would be very helpful to briefly document them here.",
+      "range": {
+        "startLine": 865,
+        "startChar": 4,
+        "endLine": 865,
+        "endChar": 23
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6741e2e7_c3f8cd39",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-08T19:05:00Z",
+      "side": 1,
+      "message": "Are the partitions always sorted? I thought this was common but not necessarily always the case.",
+      "range": {
+        "startLine": 967,
+        "startChar": 66,
+        "endLine": 967,
+        "endChar": 90
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e78d368a_2d536326",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-08T19:05:00Z",
+      "side": 1,
+      "message": "Can we just call this on `entry.name` directly instead of using this temporary buffer?",
+      "range": {
+        "startLine": 997,
+        "startChar": 8,
+        "endLine": 997,
+        "endChar": 18
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95b5281_f030a1ac",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-08T19:05:00Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 1042,
+        "startChar": 21,
+        "endLine": 1042,
+        "endChar": 29
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f0fb24_48bd3547",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-08T19:05:00Z",
+      "side": 1,
+      "message": "Why not write primary and clear the secondary magic bytes instead? Not a huge deal but if we can get away without the `.secondary()` function we might as well.",
+      "range": {
+        "startLine": 1043,
+        "startChar": 0,
+        "endLine": 1044,
+        "endChar": 80
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d684a2_8d95a677",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-08T19:05:00Z",
+      "side": 1,
+      "message": "Is it possible to use `update_gpt()` instead so we don\u0027t have to manually write anything to disk here?",
+      "range": {
+        "startLine": 1048,
+        "startChar": 18,
+        "endLine": 1048,
+        "endChar": 26
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ccad42_8eca6242",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-08T19:05:00Z",
+      "side": 1,
+      "message": "optional nit (personal preference, feel free to ignore): if the compiler lets you, I find it slightly more readable to assert equality on the entire return value when possible rather than unwrapping and then asserting on the result e.g.\n\n```\nassert_eq!(builder.remove(\"boot_a\"), Ok(true));\nassert_eq!(builder.remove(\"boot_b\"), Ok(true));\n```",
+      "range": {
+        "startLine": 1460,
+        "startChar": 0,
+        "endLine": 1461,
+        "endChar": 51
+      },
+      "revId": "5acb84a0d12ef7dbcc5df9ea587a4a0edf7cae33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
