@@ -38,7 +38,7 @@ use fastboot::{
     UploadBuilder, Uploader, VarInfoSender,
 };
 use gbl_async::{join, yield_now};
-use gbl_storage::{BlockIo, Disk, Gpt};
+use gbl_storage::{guid_from_str, BlockIo, Disk, Gpt};
 use liberror::Error;
 use safemath::SafeNum;
 use zbi::{ZbiContainer, ZbiType};
@@ -517,8 +517,65 @@ where
                 self.add_staged_bootloader_file(file_name).await?;
                 Ok(b"")
             }
+            "gbl-add-gpt-partition" => {
+                // Syntax: fastboot oem gbl-add-gpt-partition <blk_idx> <name> <size> <unique_guid>
+                // [<type guid>]
+                if args.clone().count() < 4 {
+                    return Err(
+                        "Not enough argument. Usage: oem gbl-add-gpt-partition <block ID> \
+                    <name> <size> <unique guid> [<type guid>]"
+                            .into(),
+                    );
+                }
+                let blk_id = usize::try_from(next_arg_u64(&mut args)?.unwrap())?;
+                let name = next_arg(&mut args).unwrap();
+                let size = next_arg_u64(&mut args)?.unwrap();
+                let unique_guid = guid_from_str(next_arg(&mut args).unwrap())?;
+                let type_guid =
+                    guid_from_str(next_arg(&mut args).unwrap_or(default_part_guid(name)))?;
+                let mut gpt_builder = self.disks[blk_id].gpt_builder()?;
+                gpt_builder.add(name, type_guid, unique_guid, 0, Some(size))?;
+                responder.send_info("Writing GPT to disk...").await?;
+                gpt_builder.persist().await?;
+                Ok(b"")
+            }
+            "gbl-remove-gpt-partition" => {
+                if args.clone().count() != 2 {
+                    return Err(
+                        "Not enough argument. Usage: oem gbl-remove-gpt-partition <block ID> <name>"
+                            .into(),
+                    );
+                }
+                let blk_id = usize::try_from(next_arg_u64(&mut args)?.unwrap())?;
+                let name = next_arg(&mut args).unwrap();
+                let mut gpt_builder = self.disks[blk_id].gpt_builder()?;
+                match gpt_builder.remove(name)? {
+                    false => Ok(b"Partition not found"),
+                    _ => {
+                        responder.send_info("Writing GPT to disk...").await?;
+                        gpt_builder.persist().await?;
+                        Ok(b"")
+                    }
+                }
+            }
             _ => Err("Unknown oem command".into()),
         }
+    }
+}
+
+/// Gets default partition GUID.
+fn default_part_guid(part: &str) -> &'static str {
+    match part {
+        "fuchsia-esp" => "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
+        "zircon_a" | "zircon-a" => "DE30CC86-1F4A-4A31-93C4-66F147D33E05",
+        "zircon_b" | "zircon-b" => "23CC04DF-C278-4CE7-8471-897D1A4BCDF7",
+        "zircon_r" | "zircon-r" => "A0E5CF57-2DEF-46BE-A80C-A2067C37CD49",
+        "vbmeta_a" => "A13B4D9A-EC5F-11E8-97D8-6C3BE52705BF",
+        "vbmeta_b" => "A288ABF2-EC5F-11E8-97D8-6C3BE52705BF",
+        "vbmeta_r" => "6A2460C3-CD11-4E8B-80A8-12CCE268ED0A",
+        "fvm" | "fuchsia-fvm" => "41D0E340-57E3-954E-8C1E-17ECAC44CFF5",
+        "durable_boot" | "misc" => "1D75395D-F2C6-476B-A8B7-45CC1C97B476",
+        _ => "0FC63DAF-8483-4772-8E79-3D69D8477DE4", // Linux file system data.
     }
 }
 
@@ -786,6 +843,7 @@ mod test {
     };
     use fastboot::{test_utils::TestUploadBuilder, MAX_RESPONSE_SIZE};
     use gbl_async::{block_on, poll, poll_n_times};
+    use gbl_storage::Partition as GptPartition;
     use gbl_storage_testlib::{BackingStore, TestBlockDeviceBuilder};
     use liberror::Error;
     use spin::{Mutex, MutexGuard};
@@ -2263,6 +2321,265 @@ mod test {
                 b"DATA00001000",
                 b"OKAY",
                 b"OKAY",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_oem_add_gpt_partition() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(vec![0u8; 1024 * 1024]);
+        storage.add_gpt_device(vec![0u8; 1024 * 1024]);
+        let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        let type_guid = "41abd9f2-0d17-46d9-a945-9513e3e7dfe1";
+        let unique_guid = "519cb8ef-bfcf-443b-9988-54d57adf3da4";
+        listener.add_usb_input(
+            format!("oem gbl-add-gpt-partition 0 zircon_a 0x10000 {unique_guid} {type_guid}")
+                .as_bytes(),
+        );
+        listener.add_usb_input(
+            format!("oem gbl-add-gpt-partition 0 zircon_a 0x10000 {unique_guid} {type_guid}")
+                .as_bytes(),
+        );
+        listener.add_usb_input(
+            format!("oem gbl-add-gpt-partition 1 zircon_b 0x20000 {unique_guid} {type_guid}")
+                .as_bytes(),
+        );
+        listener.add_usb_input(b"continue");
+        block_on(run_gbl_fastboot_stack::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"FAILAlreadyExist",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+
+        let part = storage[0].find_partition(Some("zircon_a")).unwrap();
+        assert_eq!(part.size().unwrap(), 0x10000);
+        let gpt_entry = *GptPartition::try_from(part).unwrap().gpt_entry();
+        assert_eq!(gpt_entry.part_type, guid_from_str(type_guid).unwrap());
+        assert_eq!(gpt_entry.guid, guid_from_str(unique_guid).unwrap());
+
+        let part = storage[1].find_partition(Some("zircon_b")).unwrap();
+        assert_eq!(part.size().unwrap(), 0x20000);
+        let gpt_entry = *GptPartition::try_from(part).unwrap().gpt_entry();
+        assert_eq!(gpt_entry.part_type, guid_from_str(type_guid).unwrap());
+        assert_eq!(gpt_entry.guid, guid_from_str(unique_guid).unwrap());
+    }
+
+    #[test]
+    fn test_oem_add_gpt_partition_default_type_guid() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(vec![0u8; 1024 * 1024]);
+        let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        // Don't care unique_guid. We are not checking the uniqueness in the library yet.
+        let guid = "519cb8ef-bfcf-443b-9988-54d57adf3da4";
+        let prefix = "oem gbl-add-gpt-partition 0";
+        listener.add_usb_input(format!("{prefix} fuchsia-esp 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} zircon_a 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} zircon_b 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} zircon_r 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} zircon-a 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} zircon-b 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} zircon-r 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} vbmeta_a 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} vbmeta_b 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} vbmeta_r 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} fvm 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} fuchsia-fvm 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} durable_boot 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} misc 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(format!("{prefix} other 0x10000 {guid}").as_bytes());
+        listener.add_usb_input(b"continue");
+        block_on(run_gbl_fastboot_stack::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+
+        let guids = (0..storage[0].num_partitions().unwrap())
+            .map(|i| {
+                GptPartition::try_from(storage[0].get_partition_by_idx(i).unwrap())
+                    .unwrap()
+                    .gpt_entry()
+                    .part_type
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(
+            guids,
+            [
+                guid_from_str("C12A7328-F81F-11D2-BA4B-00A0C93EC93B").unwrap(),
+                guid_from_str("DE30CC86-1F4A-4A31-93C4-66F147D33E05").unwrap(),
+                guid_from_str("23CC04DF-C278-4CE7-8471-897D1A4BCDF7").unwrap(),
+                guid_from_str("A0E5CF57-2DEF-46BE-A80C-A2067C37CD49").unwrap(),
+                guid_from_str("DE30CC86-1F4A-4A31-93C4-66F147D33E05").unwrap(),
+                guid_from_str("23CC04DF-C278-4CE7-8471-897D1A4BCDF7").unwrap(),
+                guid_from_str("A0E5CF57-2DEF-46BE-A80C-A2067C37CD49").unwrap(),
+                guid_from_str("A13B4D9A-EC5F-11E8-97D8-6C3BE52705BF").unwrap(),
+                guid_from_str("A288ABF2-EC5F-11E8-97D8-6C3BE52705BF").unwrap(),
+                guid_from_str("6A2460C3-CD11-4E8B-80A8-12CCE268ED0A").unwrap(),
+                guid_from_str("41D0E340-57E3-954E-8C1E-17ECAC44CFF5").unwrap(),
+                guid_from_str("41D0E340-57E3-954E-8C1E-17ECAC44CFF5").unwrap(),
+                guid_from_str("1D75395D-F2C6-476B-A8B7-45CC1C97B476").unwrap(),
+                guid_from_str("1D75395D-F2C6-476B-A8B7-45CC1C97B476").unwrap(),
+                guid_from_str("0FC63DAF-8483-4772-8E79-3D69D8477DE4").unwrap(),
+            ]
+        )
+    }
+
+    #[test]
+    fn test_oem_add_gpt_partition_invalid_argument() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(vec![0u8; 1024 * 1024]);
+        storage.add_gpt_device(vec![0u8; 1024 * 1024]);
+        let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        listener.add_usb_input(format!("oem gbl-add-gpt-partition").as_bytes());
+        listener.add_usb_input(format!("oem gbl-add-gpt-partition 0").as_bytes());
+        listener.add_usb_input(format!("oem gbl-add-gpt-partition 0 part").as_bytes());
+        listener.add_usb_input(format!("oem gbl-add-gpt-partition 0 part 0x200").as_bytes());
+        listener.add_usb_input(b"continue");
+        block_on(run_gbl_fastboot_stack::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"FAILNot enough argument. Usage: oem gbl-add-gpt-partition <block ID> <name> \
+                <size> <unique guid> [<type guid>]",
+                b"FAILNot enough argument. Usage: oem gbl-add-gpt-partition <block ID> <name> \
+                <size> <unique guid> [<type guid>]",
+                b"FAILNot enough argument. Usage: oem gbl-add-gpt-partition <block ID> <name> \
+                <size> <unique guid> [<type guid>]",
+                b"FAILNot enough argument. Usage: oem gbl-add-gpt-partition <block ID> <name> \
+                <size> <unique guid> [<type guid>]",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_oem_remove_gpt_partition() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+        let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        listener.add_usb_input(b"oem gbl-remove-gpt-partition 0 boot_a");
+        listener.add_usb_input(b"oem gbl-remove-gpt-partition 1 vendor_boot_b");
+        listener.add_usb_input(b"oem gbl-remove-gpt-partition 1 non-exist");
+        listener.add_usb_input(b"getvar:partition-size:boot_a");
+        listener.add_usb_input(b"getvar:partition-size:vendor_boot_b");
+        listener.add_usb_input(b"getvar:partition-size:boot_b");
+        listener.add_usb_input(b"getvar:partition-size:vendor_boot_a");
+        listener.add_usb_input(b"continue");
+        block_on(run_gbl_fastboot_stack::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"INFOWriting GPT to disk...",
+                b"OKAY",
+                b"OKAYPartition not found",
+                b"FAILNotFound",
+                b"FAILNotFound",
+                b"OKAY0x3000",
+                b"OKAY0x1000",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_oem_remove_gpt_partition_invalid_args() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+        let buffers = vec![vec![0u8; 128 * 1024]; 2];
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        listener.add_usb_input(b"oem gbl-remove-gpt-partition");
+        listener.add_usb_input(b"oem gbl-remove-gpt-partition 1");
+        listener.add_usb_input(b"continue");
+        block_on(run_gbl_fastboot_stack::<2>(&mut gbl_ops, buffers, Some(usb), Some(tcp)));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"FAILNot enough argument. Usage: oem gbl-remove-gpt-partition <block ID> <name>",
+                b"FAILNot enough argument. Usage: oem gbl-remove-gpt-partition <block ID> <name>",
                 b"INFOSyncing storage...",
                 b"OKAY",
             ]),
