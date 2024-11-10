@@ -15,17 +15,17 @@
 //! Android boot support.
 
 use crate::{
-    avb_ops::GblAvbOps,
+    avb::ops::GblAvbOps,
     device_tree::{DeviceTreeComponentSource, DeviceTreeComponentsRegistry, FDT_ALIGNMENT},
     gbl_print, gbl_println, GblOps, IntegrationError, Result,
 };
 use arrayvec::ArrayVec;
-use avb::{slot_verify, HashtreeErrorMode, Ops as _, SlotVerifyFlags};
 use bootimg::{BootImage, VendorImageHeader};
 use bootparams::{bootconfig::BootConfigBuilder, commandline::CommandlineBuilder};
 use core::{ffi::CStr, fmt::Write};
 use dttable::DtTableImage;
 use fdt::Fdt;
+use libavb::{slot_verify, HashtreeErrorMode, Ops as _, SlotVerifyFlags};
 use liberror::Error;
 use libutils::aligned_subslice;
 use misc::{AndroidBootMode, BootloaderMessage};

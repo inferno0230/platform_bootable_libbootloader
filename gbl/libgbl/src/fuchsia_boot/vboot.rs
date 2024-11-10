@@ -13,12 +13,14 @@
 // limitations under the License.
 
 use crate::{
-    avb_ops::GblAvbOps,
+    avb::ops::GblAvbOps,
     fuchsia_boot::{zbi_split_unused_buffer, zircon_part_name, SlotIndex},
     gbl_print, GblOps, Result as GblResult,
 };
-use avb::{slot_verify, Descriptor, HashtreeErrorMode, Ops as _, SlotVerifyError, SlotVerifyFlags};
 use core::ffi::CStr;
+use libavb::{
+    slot_verify, Descriptor, HashtreeErrorMode, Ops as _, SlotVerifyError, SlotVerifyFlags,
+};
 use zbi::{merge_within, ZbiContainer};
 
 /// Helper for getting the A/B/R suffix.

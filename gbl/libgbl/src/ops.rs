@@ -28,7 +28,7 @@ use gbl_storage::BlockIo;
 use libutils::aligned_subslice;
 
 // Re-exports of types from other dependencies that appear in the APIs of this library.
-pub use avb::{
+pub use libavb::{
     CertPermanentAttributes, IoError as AvbIoError, IoResult as AvbIoResult, SHA256_DIGEST_SIZE,
 };
 use liberror::Error;
@@ -167,23 +167,23 @@ pub trait GblOps<'a> {
         boot_token: slots::BootToken,
     ) -> GblResult<slots::Cursor<'b>>;
 
-    // The following is a selective subset of the interfaces in `avb::Ops` and `avb::CertOps` needed
+    // The following is a selective subset of the interfaces in `libavb::Ops` and `libavb::CertOps` needed
     // by GBL's usage of AVB. The rest of the APIs are either not relevant to or are implemented and
     // managed by GBL APIs.
 
     /// Returns if device is in an unlocked state.
     ///
-    /// The interface has the same requirement as `avb::Ops::read_is_device_unlocked`.
+    /// The interface has the same requirement as `libavb::Ops::read_is_device_unlocked`.
     fn avb_read_is_device_unlocked(&mut self) -> AvbIoResult<bool>;
 
     /// Reads the AVB rollback index at the given location
     ///
-    /// The interface has the same requirement as `avb::Ops::read_rollback_index`.
+    /// The interface has the same requirement as `libavb::Ops::read_rollback_index`.
     fn avb_read_rollback_index(&mut self, _rollback_index_location: usize) -> AvbIoResult<u64>;
 
     /// Writes the AVB rollback index at the given location.
     ///
-    /// The interface has the same requirement as `avb::Ops::write_rollback_index`.
+    /// The interface has the same requirement as `libavb::Ops::write_rollback_index`.
     fn avb_write_rollback_index(
         &mut self,
         _rollback_index_location: usize,
@@ -192,7 +192,7 @@ pub trait GblOps<'a> {
 
     /// Reads AVB certificate extension permanent attributes.
     ///
-    /// The interface has the same requirement as `avb::CertOps::read_permanent_attributes`.
+    /// The interface has the same requirement as `libavb::CertOps::read_permanent_attributes`.
     fn avb_cert_read_permanent_attributes(
         &mut self,
         attributes: &mut CertPermanentAttributes,
@@ -200,7 +200,7 @@ pub trait GblOps<'a> {
 
     /// Reads AVB certificate extension permanent attributes hash.
     ///
-    /// The interface has the same requirement as `avb::CertOps::read_permanent_attributes_hash`.
+    /// The interface has the same requirement as `libavb::CertOps::read_permanent_attributes_hash`.
     fn avb_cert_read_permanent_attributes_hash(&mut self) -> AvbIoResult<[u8; SHA256_DIGEST_SIZE]>;
 
     /// Get buffer for specific image of requested size.
@@ -286,9 +286,9 @@ macro_rules! gbl_println {
 pub(crate) mod test {
     use super::*;
     use crate::partition::sync_gpt;
-    use avb::{CertOps, Ops};
-    use avb_test::TestOps as AvbTestOps;
     use gbl_storage_testlib::{TestBlockDevice, TestBlockDeviceBuilder, TestBlockIo};
+    use libavb::{CertOps, Ops};
+    use libavb_test::TestOps as AvbTestOps;
     use zbi::{ZbiFlags, ZbiType};
 
     /// Backing storage for [FakeGblOps].
@@ -355,7 +355,7 @@ pub(crate) mod test {
         /// Partition data to expose.
         pub partitions: &'a [PartitionBlockDevice<'a, &'a mut TestBlockIo>],
 
-        /// Test fixture for [avb::Ops] and [avb::CertOps], provided by libavb.
+        /// Test fixture for [libavb::Ops] and [libavb::CertOps], provided by libavb.
         ///
         /// We don't use all the available functionality here, in particular the backing storage
         /// is provided by `partitions` and our custom storage APIs rather than the [AvbTestOps]

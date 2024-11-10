@@ -170,9 +170,9 @@ cc_library(
     )
 
     native.new_local_repository(
-        name = "avb",
+        name = "libavb",
         path = "external/avb",
-        build_file = "@gbl//libavb:BUILD.avb.bazel",
+        build_file = "@gbl//libavb:BUILD.libavb.bazel",
     )
 
     native.new_local_repository(
