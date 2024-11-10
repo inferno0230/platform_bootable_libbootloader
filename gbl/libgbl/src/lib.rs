@@ -28,17 +28,17 @@
 #![cfg_attr(not(any(test, android_dylib)), no_std)]
 // TODO: b/312610985 - return warning for unused partitions
 #![allow(async_fn_in_trait)]
-extern crate avb;
 extern crate core;
 extern crate gbl_storage;
+extern crate libavb;
 extern crate spin;
 extern crate zbi;
 
-use avb::{HashtreeErrorMode, SlotVerifyData, SlotVerifyError, SlotVerifyFlags};
 use core::ffi::CStr;
+use libavb::{HashtreeErrorMode, SlotVerifyData, SlotVerifyError, SlotVerifyFlags};
 
 pub mod android_boot;
-pub mod avb_ops; // TODO(b/363074091): make this private once we move Android boot into libgbl.
+pub mod avb;
 pub mod boot_mode;
 pub mod boot_reason;
 pub mod decompress;
@@ -58,10 +58,10 @@ mod overlap;
 
 use slots::{BootTarget, BootToken, Cursor, OneShot, SuffixBytes, UnbootableReason};
 
-pub use avb::Descriptor;
 pub use boot_mode::BootMode;
 pub use boot_reason::KnownBootReason;
 pub use error::{IntegrationError, Result};
+pub use libavb::Descriptor;
 use liberror::Error;
 pub use ops::GblOps;
 
@@ -148,7 +148,7 @@ pub fn get_init_boot_image<'a: 'b, 'b: 'c, 'c, 'd>(
     }
 }
 
-/// Create separate image types from [avb::Descriptor]
+/// Create separate image types from [libavb::Descriptor]
 pub fn get_images<'a: 'b, 'b: 'c, 'c, 'd>(
     partitions_ram_map: &'a mut [PartitionRamMap<'b, 'c>],
 ) -> (
@@ -191,7 +191,7 @@ where
     /// Load from disk, validate with AVB
     ///
     /// # Arguments
-    /// * `avb_ops` - implementation for `avb::Ops`
+    /// * `avb_ops` - implementation for `libavb::Ops`
     /// * `partitions_to_verify` - names of all the partitions to verify with libavb.
     /// * `slot_verify_flags` - AVB slot verification flags
     /// * `boot_target` - [Optional] Boot Target
@@ -201,7 +201,7 @@ where
     /// * `Err(Error)` - on failure
     pub fn load_and_verify_image<'b>(
         &mut self,
-        avb_ops: &mut impl avb::Ops<'b>,
+        avb_ops: &mut impl libavb::Ops<'b>,
         partitions_to_verify: &[&CStr],
         slot_verify_flags: SlotVerifyFlags,
         boot_target: Option<BootTarget>,
@@ -211,7 +211,7 @@ where
 
         let avb_suffix = CStr::from_bytes_until_nul(&bytes).map_err(Error::from)?;
 
-        Ok(avb::slot_verify(
+        Ok(libavb::slot_verify(
             avb_ops,
             partitions_to_verify,
             Some(avb_suffix),
@@ -365,7 +365,7 @@ where
     ///          or take other actions before rebooting.
     ///
     /// # Arguments
-    /// * `avb_ops` - implementation for `avb::Ops` that would be borrowed in result to prevent
+    /// * `avb_ops` - implementation for `libavb::Ops` that would be borrowed in result to prevent
     ///   changes to partitions until it is out of scope.
     /// * `partitions_to_verify` - names of all the partitions to verify with libavb.
     /// * `partitions_ram_map` - Partitions to verify and optional address for them to be loaded.
@@ -382,7 +382,7 @@ where
     #[allow(clippy::too_many_arguments)]
     pub fn load_verify_boot<'b: 'c, 'c, 'd: 'b>(
         &mut self,
-        avb_ops: &mut impl avb::Ops<'b>,
+        avb_ops: &mut impl libavb::Ops<'b>,
         partitions_to_verify: &[&CStr],
         partitions_ram_map: &'d mut [PartitionRamMap<'b, 'c>],
         slot_verify_flags: SlotVerifyFlags,
@@ -431,7 +431,7 @@ where
 
     fn lvb_inner<'b: 'c, 'c, 'd: 'b, 'e>(
         &mut self,
-        avb_ops: &mut impl avb::Ops<'b>,
+        avb_ops: &mut impl libavb::Ops<'b>,
         ramdisk: &mut Ramdisk,
         kernel_load_buffer: &'e mut [u8],
         partitions_to_verify: &[&CStr],
@@ -511,11 +511,11 @@ where
 #[cfg(test)]
 mod tests {
     extern crate avb_sysdeps;
-    extern crate avb_test;
+    extern crate libavb_test;
     use super::*;
     use crate::ops::test::FakeGblOps;
-    use avb::{CertPermanentAttributes, SlotVerifyError};
-    use avb_test::{FakeVbmetaKey, TestOps};
+    use libavb::{CertPermanentAttributes, SlotVerifyError};
+    use libavb_test::{FakeVbmetaKey, TestOps};
     use std::{fs, path::Path};
     use zerocopy::FromBytes;
 
@@ -590,8 +590,8 @@ mod tests {
         avb_ops.cert_permanent_attributes_hash = Some(perm_attr_hash.try_into().unwrap());
 
         // Add the rollbacks for the cert keys.
-        avb_ops.rollbacks.insert(avb::CERT_PIK_VERSION_LOCATION, TEST_CERT_PIK_VERSION);
-        avb_ops.rollbacks.insert(avb::CERT_PSK_VERSION_LOCATION, TEST_CERT_PSK_VERSION);
+        avb_ops.rollbacks.insert(libavb::CERT_PIK_VERSION_LOCATION, TEST_CERT_PIK_VERSION);
+        avb_ops.rollbacks.insert(libavb::CERT_PSK_VERSION_LOCATION, TEST_CERT_PSK_VERSION);
 
         avb_ops
     }

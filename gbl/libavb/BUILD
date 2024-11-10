@@ -28,7 +28,7 @@ rust_library(
     edition = "2021",
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
-        "@avb//:avb_bindgen",
         "@gbl//libc",
+        "@libavb//:avb_bindgen",
     ],
 )

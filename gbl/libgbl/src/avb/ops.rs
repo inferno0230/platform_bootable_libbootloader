@@ -15,13 +15,13 @@
 //! AVB operations.
 
 use crate::GblOps;
-use avb::{
-    cert_validate_vbmeta_public_key, CertOps, CertPermanentAttributes, IoError, IoResult,
-    Ops as AvbOps, PublicKeyForPartitionInfo, SHA256_DIGEST_SIZE,
-};
 use core::{
     cmp::{max, min},
     ffi::CStr,
+};
+use libavb::{
+    cert_validate_vbmeta_public_key, CertOps, CertPermanentAttributes, IoError, IoResult,
+    Ops as AvbOps, PublicKeyForPartitionInfo, SHA256_DIGEST_SIZE,
 };
 use liberror::Error;
 use safemath::SafeNum;
@@ -372,7 +372,7 @@ mod test {
         let mut gbl_ops = FakeGblOps::new(&[]);
         let mut avb_ops = GblAvbOps::new(&mut gbl_ops, &[], false);
 
-        avb_ops.set_key_version(5, 10);
+        avb_ops.set_key_version(5, 11);
         avb_ops.set_key_version(20, 40);
         avb_ops.set_key_version(40, 100);
     }
