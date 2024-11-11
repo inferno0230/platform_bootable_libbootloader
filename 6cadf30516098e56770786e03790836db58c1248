@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ecd6af_d3fa5c30",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-11T16:49:36Z",
+      "side": 1,
+      "message": "Unrelated to this CL, but since we\u0027re here, would it be easy to modify this to return NULL instead on failure? https://doc.rust-lang.org/std/alloc/trait.GlobalAlloc.html#safety seems to indicate that panicking from allocation/deallocation can cause UB",
+      "range": {
+        "startLine": 133,
+        "startChar": 13,
+        "endLine": 133,
+        "endChar": 19
+      },
+      "revId": "6cadf30516098e56770786e03790836db58c1248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635c23f9_216b5ada",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-11T16:49:36Z",
+      "side": 1,
+      "message": "Same here re: not panicking (I guess we just ignore errors and leak memory here if anything fails?)",
+      "range": {
+        "startLine": 143,
+        "startChar": 70,
+        "endLine": 144,
+        "endChar": 34
+      },
+      "revId": "6cadf30516098e56770786e03790836db58c1248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
