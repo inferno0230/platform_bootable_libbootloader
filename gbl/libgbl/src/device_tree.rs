@@ -24,7 +24,8 @@ use libutils::aligned_subslice;
 /// Device tree alignment.
 pub const FDT_ALIGNMENT: usize = 8;
 /// Maximum amount of device tree components GBL can handle to select from.
-pub const MAXIMUM_DEVICE_TREE_COMPONENTS: usize = 32;
+/// DeviceTreeComponentsRegistry takes about 18kb of stack with the current value.
+pub const MAXIMUM_DEVICE_TREE_COMPONENTS: usize = 256;
 /// Error message to fail in case of unsupported amount of device tree components.
 pub const MAXIMUM_DEVICE_TREE_COMPONENTS_ERROR_MSG: &str =
     "At most 32 device components are supported to build the final one";
