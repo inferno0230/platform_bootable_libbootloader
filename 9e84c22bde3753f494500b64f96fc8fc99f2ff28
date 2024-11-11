@@ -34,6 +34,24 @@
       "parentUuid": "23876e9e_2a32d170",
       "revId": "9e84c22bde3753f494500b64f96fc8fc99f2ff28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee1967f_cc45a96c",
+        "filename": "gbl/libgbl/src/avb/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-11T17:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96ea2f85_2ea75efb",
+      "revId": "9e84c22bde3753f494500b64f96fc8fc99f2ff28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
