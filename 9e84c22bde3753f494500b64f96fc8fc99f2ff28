@@ -52,6 +52,24 @@
       "parentUuid": "96ea2f85_2ea75efb",
       "revId": "9e84c22bde3753f494500b64f96fc8fc99f2ff28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2872b9_6947743b",
+        "filename": "gbl/libgbl/src/avb/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-11T17:59:04Z",
+      "side": 1,
+      "message": "Yeah the redundancy is slightly weird but I think cleaner overall. Thanks!",
+      "parentUuid": "bee1967f_cc45a96c",
+      "revId": "9e84c22bde3753f494500b64f96fc8fc99f2ff28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
