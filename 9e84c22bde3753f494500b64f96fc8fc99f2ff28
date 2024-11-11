@@ -16,6 +16,24 @@
       "message": "WDYT if we keep `avb` as the default library name, and then name this module something more specific e.g. `gbl_avb`, `avb_impl`, `avb_backend`, etc? My thinking is that\n\n1. This requires less build file work, since we can stick with the default \"avb\" name for the library\n2. It\u0027s a little more intuitive (IMO) to give our local implementation a more specific name, and keep the more generic name for the upstream code",
       "revId": "9e84c22bde3753f494500b64f96fc8fc99f2ff28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ea2f85_2ea75efb",
+        "filename": "gbl/libgbl/src/avb/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-11T17:51:30Z",
+      "side": 1,
+      "message": "\u003e It\u0027s a little more intuitive (IMO) to give our local implementation a more specific name, and keep the more generic name for the upstream code\n\nSpent some time thinking about using `gbl_avb` but wanted to avoid redundant `gbl` in `libgbl::gbl_avb::something`.\n\nI\u0027m ok with both approaches, so will follow your advice here to avoid redundant complication in the build system.",
+      "parentUuid": "23876e9e_2a32d170",
+      "revId": "9e84c22bde3753f494500b64f96fc8fc99f2ff28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
