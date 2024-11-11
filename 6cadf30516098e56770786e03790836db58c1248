@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e66a1132_c0a31f10",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-11T17:31:40Z",
+      "side": 1,
+      "message": "Done. Thanks for pointing it out. The method now returns null instead of panic.",
+      "parentUuid": "b1ecd6af_d3fa5c30",
+      "range": {
+        "startLine": 133,
+        "startChar": 13,
+        "endLine": 133,
+        "endChar": 19
+      },
+      "revId": "6cadf30516098e56770786e03790836db58c1248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "635c23f9_216b5ada",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-11T16:49:36Z",
       "side": 1,
       "message": "Same here re: not panicking (I guess we just ignore errors and leak memory here if anything fails?)",
+      "range": {
+        "startLine": 143,
+        "startChar": 70,
+        "endLine": 144,
+        "endChar": 34
+      },
+      "revId": "6cadf30516098e56770786e03790836db58c1248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b7a465_928a3e88",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-11T17:31:40Z",
+      "side": 1,
+      "message": "Done. Log and ignore errors.",
+      "parentUuid": "635c23f9_216b5ada",
       "range": {
         "startLine": 143,
         "startChar": 70,
