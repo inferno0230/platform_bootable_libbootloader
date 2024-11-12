@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e12bbf_c62b4b6f",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-12T22:51:43Z",
+      "side": 1,
+      "message": "Gotcha, bummer. I think let\u0027s keep it as-is then, the alternative looks nice but I think it\u0027s a little more clear to keep the distinct `Disk` and `Gpt` types instead of hiding them.",
+      "parentUuid": "98058694_db022de4",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "ba96d10de7577e3a1e0f8a8560b75d95a7c0c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a2a04f6_9eefaf05",
