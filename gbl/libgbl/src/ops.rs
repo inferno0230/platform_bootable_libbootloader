@@ -17,6 +17,7 @@
 pub use crate::image_buffer::ImageBuffer;
 use crate::{
     error::Result as GblResult,
+    gbl_avb::state::{BootStateColor, OsVersion, SecurityPatch},
     partition::{
         check_part_unique, read_unique_partition, write_unique_partition, PartitionBlockDevice,
     },
@@ -171,10 +172,17 @@ pub trait GblOps<'a> {
     // by GBL's usage of AVB. The rest of the APIs are either not relevant to or are implemented and
     // managed by GBL APIs.
 
+    /// Initialize avb implementation before other avb_ callbacks are executed.
+    fn avb_initialize(&mut self) -> AvbIoResult<()>;
+
     /// Returns if device is in an unlocked state.
     ///
     /// The interface has the same requirement as `avb::Ops::read_is_device_unlocked`.
     fn avb_read_is_device_unlocked(&mut self) -> AvbIoResult<bool>;
+
+    /// Returns if custom key is used.
+    /// https://source.android.com/docs/security/features/verifiedboot/boot-flow#locked-devices-with-custom-root-of-trust
+    fn avb_read_is_custom_key_used(&mut self) -> AvbIoResult<bool>;
 
     /// Reads the AVB rollback index at the given location
     ///
@@ -202,6 +210,22 @@ pub trait GblOps<'a> {
     ///
     /// The interface has the same requirement as `avb::CertOps::read_permanent_attributes_hash`.
     fn avb_cert_read_permanent_attributes_hash(&mut self) -> AvbIoResult<[u8; SHA256_DIGEST_SIZE]>;
+
+    /// Set device state for version binding.
+    /// https://source.android.com/docs/security/features/keystore/version-binding
+    fn avb_set_state(
+        &mut self,
+        color: BootStateColor,
+        boot_os_version: Option<OsVersion>,
+        boot_security_patch: Option<SecurityPatch>,
+        system_os_version: Option<OsVersion>,
+        system_security_patch: Option<SecurityPatch>,
+        vendor_os_version: Option<OsVersion>,
+        vendor_security_patch: Option<SecurityPatch>,
+    ) -> AvbIoResult<()>;
+
+    /// Uninitialize avb after verified boot is done.
+    fn avb_uninitialize(&mut self) -> AvbIoResult<()>;
 
     /// Get buffer for specific image of requested size.
     fn get_image_buffer<'c>(
@@ -457,8 +481,16 @@ pub(crate) mod test {
             unimplemented!();
         }
 
+        fn avb_initialize(&mut self) -> AvbIoResult<()> {
+            unimplemented!();
+        }
+
         fn avb_read_is_device_unlocked(&mut self) -> AvbIoResult<bool> {
             self.avb_ops.read_is_device_unlocked()
+        }
+
+        fn avb_read_is_custom_key_used(&mut self) -> AvbIoResult<bool> {
+            unimplemented!();
         }
 
         fn avb_read_rollback_index(&mut self, rollback_index_location: usize) -> AvbIoResult<u64> {
@@ -484,6 +516,23 @@ pub(crate) mod test {
             &mut self,
         ) -> AvbIoResult<[u8; SHA256_DIGEST_SIZE]> {
             self.avb_ops.read_permanent_attributes_hash()
+        }
+
+        fn avb_set_state(
+            &mut self,
+            _color: BootStateColor,
+            _boot_os_version: Option<OsVersion>,
+            _boot_security_patch: Option<SecurityPatch>,
+            _system_os_version: Option<OsVersion>,
+            _system_security_patch: Option<SecurityPatch>,
+            _vendor_os_version: Option<OsVersion>,
+            _vendor_security_patch: Option<SecurityPatch>,
+        ) -> AvbIoResult<()> {
+            unimplemented!();
+        }
+
+        fn avb_uninitialize(&mut self) -> AvbIoResult<()> {
+            unimplemented!();
         }
 
         fn get_image_buffer<'c>(&mut self, _: &str, _: NonZeroUsize) -> GblResult<ImageBuffer<'c>> {
