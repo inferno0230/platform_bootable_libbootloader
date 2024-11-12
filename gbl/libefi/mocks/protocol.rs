@@ -18,10 +18,13 @@
 //! to either one using the same path.
 
 use crate::{DeviceHandle, MOCK_EFI};
-use core::ffi::CStr;
+use core::ffi::{c_void, CStr};
 use core::fmt::Write;
 use efi::protocol::gbl_efi_image_loading::EfiImageBuffer;
-use efi_types::{EfiInputKey, GblEfiImageInfo, GblEfiPartitionName, GblEfiVerifiedDeviceTree};
+use efi_types::{
+    EfiInputKey, GblEfiAvbDeviceState, GblEfiImageInfo, GblEfiPartitionName,
+    GblEfiVerifiedDeviceTree,
+};
 use liberror::Result;
 use mockall::mock;
 
@@ -197,4 +200,33 @@ pub mod dt_fixup {
 
     /// Map to the libefi name so code under test can just use one name.
     pub type DtFixupProtocol = MockDtFixupProtocol;
+}
+
+/// Mock avb protocol.
+pub mod gbl_efi_avb {
+    use super::*;
+
+    mock! {
+        /// Mock [efi::GblAvbProtocol].
+        pub GblAvbProtocol {
+            /// Wraps `GBL_EFI_AVB_PROTOCOL.initialize()`
+            pub fn initialize(&self, user_data: *mut *mut c_void) -> Result<()>;
+
+            /// Wraps `GBL_EFI_AVB_PROTOCOL.read_is_custom_key_used()`
+            pub fn read_is_custom_key_used(&self, user_data: *mut c_void) -> Result<bool>;
+
+            /// Wraps `GBL_EFI_AVB_PROTOCOL.set_device_state()`.
+            pub fn set_device_state(
+                &self,
+                user_data: *mut c_void,
+                state: &GblEfiAvbDeviceState,
+            ) -> Result<()>;
+
+            /// Wraps `GBL_EFI_AVB_PROTOCOL.uninitialize()`
+            pub fn uninitialize(&self, user_data: *mut c_void) -> Result<()>;
+        }
+    }
+
+    /// Map to the libefi name so code under test can just use one name.
+    pub type GblAvbProtocol = MockGblAvbProtocol;
 }
