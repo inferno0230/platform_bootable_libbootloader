@@ -24,16 +24,22 @@ use alloc::{
     vec::Vec,
 };
 use arrayvec::ArrayVec;
-use core::{ffi::CStr, fmt::Write, mem::MaybeUninit, num::NonZeroUsize, slice::from_raw_parts_mut};
+use core::{
+    ffi::{c_void, CStr},
+    fmt::Write,
+    mem::MaybeUninit,
+    num::NonZeroUsize,
+    ptr,
+    slice::from_raw_parts_mut,
+};
 use efi::{
     efi_print, efi_println, protocol::dt_fixup::DtFixupProtocol,
+    protocol::gbl_efi_avb::GblAvbProtocol,
     protocol::gbl_efi_image_loading::GblImageLoadingProtocol,
     protocol::gbl_efi_os_configuration::GblOsConfigurationProtocol, EfiEntry,
 };
 use efi_types::{
-    GblEfiDeviceTreeMetadata, GblEfiImageInfo, GblEfiVerifiedDeviceTree,
-    GBL_EFI_DEVICE_TREE_SOURCE_BOOT, GBL_EFI_DEVICE_TREE_SOURCE_DTB,
-    GBL_EFI_DEVICE_TREE_SOURCE_DTBO, GBL_EFI_DEVICE_TREE_SOURCE_VENDOR_BOOT,
+    GblEfiAvbDeviceState, GblEfiDeviceTreeMetadata, GblEfiImageInfo, GblEfiVerifiedDeviceTree,
     PARTITION_NAME_LEN_U16,
 };
 use fdt::Fdt;
@@ -44,6 +50,7 @@ use libgbl::{
         DeviceTreeComponent, DeviceTreeComponentSource, DeviceTreeComponentsRegistry,
         MAXIMUM_DEVICE_TREE_COMPONENTS,
     },
+    gbl_avb::state::{BootStateColor, OsVersion, SecurityPatch},
     ops::{AvbIoError, AvbIoResult, CertPermanentAttributes, ImageBuffer, SHA256_DIGEST_SIZE},
     partition::PartitionBlockDevice,
     slots::{BootToken, Cursor},
@@ -52,6 +59,15 @@ use libgbl::{
 use safemath::SafeNum;
 use zbi::ZbiContainer;
 use zerocopy::AsBytes;
+
+fn avb_color_to_efi_color(color: BootStateColor) -> u32 {
+    match color {
+        BootStateColor::Green => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_GREEN,
+        BootStateColor::Yellow => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_YELLOW,
+        BootStateColor::Orange => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_ORANGE,
+        BootStateColor::Red => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_RED,
+    }
+}
 
 fn dt_component_to_efi_dt(component: &DeviceTreeComponent) -> GblEfiVerifiedDeviceTree {
     let metadata = match component.source {
@@ -62,10 +78,12 @@ fn dt_component_to_efi_dt(component: &DeviceTreeComponent) -> GblEfiVerifiedDevi
     GblEfiVerifiedDeviceTree {
         metadata: GblEfiDeviceTreeMetadata {
             source: match component.source {
-                DeviceTreeComponentSource::Boot => GBL_EFI_DEVICE_TREE_SOURCE_BOOT,
-                DeviceTreeComponentSource::VendorBoot => GBL_EFI_DEVICE_TREE_SOURCE_VENDOR_BOOT,
-                DeviceTreeComponentSource::Dtb(_) => GBL_EFI_DEVICE_TREE_SOURCE_DTB,
-                DeviceTreeComponentSource::Dtbo(_) => GBL_EFI_DEVICE_TREE_SOURCE_DTBO,
+                DeviceTreeComponentSource::Boot => efi_types::GBL_EFI_DEVICE_TREE_SOURCE_BOOT,
+                DeviceTreeComponentSource::VendorBoot => {
+                    efi_types::GBL_EFI_DEVICE_TREE_SOURCE_VENDOR_BOOT
+                }
+                DeviceTreeComponentSource::Dtb(_) => efi_types::GBL_EFI_DEVICE_TREE_SOURCE_DTB,
+                DeviceTreeComponentSource::Dtbo(_) => efi_types::GBL_EFI_DEVICE_TREE_SOURCE_DTBO,
             },
             id: metadata.id,
             rev: metadata.rev,
@@ -77,10 +95,37 @@ fn dt_component_to_efi_dt(component: &DeviceTreeComponent) -> GblEfiVerifiedDevi
     }
 }
 
+fn efi_error_to_avb_error(error: Error, not_found: AvbIoError) -> AvbIoError {
+    match error {
+        // EFI_STATUS_OUT_OF_RESOURCES
+        Error::OutOfResources => AvbIoError::Oom,
+        // EFI_STATUS_DEVICE_ERROR
+        Error::DeviceError => AvbIoError::Io,
+        // EFI_STATUS_NOT_FOUND
+        Error::NotFound => not_found,
+        // EFI_STATUS_END_OF_FILE
+        Error::EndOfFile => AvbIoError::RangeOutsidePartition,
+        // EFI_STATUS_INVALID_PARAMETER
+        Error::InvalidInput => AvbIoError::InvalidValueSize,
+        // EFI_STATUS_BUFFER_TOO_SMALL
+        Error::BufferTooSmall(required) => {
+            AvbIoError::InsufficientSpace(required.unwrap_or_default())
+        }
+        // EFI_STATUS_UNSUPPORTED
+        Error::Unsupported => AvbIoError::NotImplemented,
+        _ => AvbIoError::NotImplemented,
+    }
+}
+
 pub struct Ops<'a, 'b> {
     pub efi_entry: &'a EfiEntry,
     pub partitions: &'b [PartitionBlockDevice<'b, &'b mut EfiBlockDeviceIo<'a>>],
     pub zbi_bootloader_files_buffer: Vec<u8>,
+    /// A pointer passed to AVB UEFI calls, allowing the implementation to allocate and use it
+    /// for maintaining shared context throughout the current AVB session. It is the responsibility
+    /// of the UEFI implementation to allocate and free any data stored in this pointer.
+    /// Can be kept null if not used.
+    avb_user_data: *mut c_void,
 }
 
 impl<'a, 'b> Ops<'a, 'b> {
@@ -89,7 +134,12 @@ impl<'a, 'b> Ops<'a, 'b> {
         efi_entry: &'a EfiEntry,
         partitions: &'b [PartitionBlockDevice<'b, &'b mut EfiBlockDeviceIo<'a>>],
     ) -> Self {
-        Self { efi_entry, partitions, zbi_bootloader_files_buffer: Default::default() }
+        Self {
+            efi_entry,
+            partitions,
+            zbi_bootloader_files_buffer: Default::default(),
+            avb_user_data: ptr::null_mut(),
+        }
     }
 
     /// Gets the property of an FDT node from EFI FDT.
@@ -279,9 +329,29 @@ where
         unimplemented!();
     }
 
+    fn avb_initialize(&mut self) -> AvbIoResult<()> {
+        match self.efi_entry.system_table().boot_services().find_first_and_open::<GblAvbProtocol>()
+        {
+            Ok(protocol) => protocol
+                .initialize(&mut self.avb_user_data)
+                .map_err(|e| efi_error_to_avb_error(e, AvbIoError::NoSuchValue)),
+            _ => Ok(()),
+        }
+    }
+
     fn avb_read_is_device_unlocked(&mut self) -> AvbIoResult<bool> {
         // TODO(b/337846185): Switch to use GBL Verified Boot EFI protocol when available.
         Ok(true)
+    }
+
+    fn avb_read_is_custom_key_used(&mut self) -> AvbIoResult<bool> {
+        match self.efi_entry.system_table().boot_services().find_first_and_open::<GblAvbProtocol>()
+        {
+            Ok(protocol) => protocol
+                .read_is_custom_key_used(self.avb_user_data)
+                .map_err(|e| efi_error_to_avb_error(e, AvbIoError::NoSuchValue)),
+            _ => Ok(false),
+        }
     }
 
     fn avb_read_rollback_index(&mut self, _rollback_index_location: usize) -> AvbIoResult<u64> {
@@ -316,6 +386,47 @@ where
             .get_efi_fdt_prop("gbl", c"avb-cert-permanent-attributes-hash")
             .ok_or(AvbIoError::NotImplemented)?;
         Ok(hash.try_into().map_err(|_| AvbIoError::Io)?)
+    }
+
+    fn avb_set_state(
+        &mut self,
+        color: BootStateColor,
+        boot_os_version: Option<OsVersion>,
+        boot_security_patch: Option<SecurityPatch>,
+        system_os_version: Option<OsVersion>,
+        system_security_patch: Option<SecurityPatch>,
+        vendor_os_version: Option<OsVersion>,
+        vendor_security_patch: Option<SecurityPatch>,
+    ) -> AvbIoResult<()> {
+        match self.efi_entry.system_table().boot_services().find_first_and_open::<GblAvbProtocol>()
+        {
+            Ok(protocol) => protocol
+                .set_device_state(
+                    self.avb_user_data,
+                    &GblEfiAvbDeviceState {
+                        boot_version: boot_os_version.map_or(0, |p| p.0),
+                        boot_security_patch: boot_security_patch.map_or(0, |p| p.0),
+                        system_version: system_os_version.map_or(0, |p| p.0),
+                        system_security_patch: system_security_patch.map_or(0, |p| p.0),
+                        vendor_version: vendor_os_version.map_or(0, |p| p.0),
+                        vendor_security_patch: vendor_security_patch.map_or(0, |p| p.0),
+                        color: avb_color_to_efi_color(color),
+                        reserved: Default::default(),
+                    },
+                )
+                .map_err(|e| efi_error_to_avb_error(e, AvbIoError::NoSuchValue)),
+            _ => Ok(()),
+        }
+    }
+
+    fn avb_uninitialize(&mut self) -> AvbIoResult<()> {
+        match self.efi_entry.system_table().boot_services().find_first_and_open::<GblAvbProtocol>()
+        {
+            Ok(protocol) => protocol
+                .uninitialize(self.avb_user_data)
+                .map_err(|e| efi_error_to_avb_error(e, AvbIoError::NoSuchValue)),
+            _ => Ok(()),
+        }
     }
 
     fn get_image_buffer<'c>(

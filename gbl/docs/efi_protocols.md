@@ -213,3 +213,13 @@ Used to provide buffers to load the images for verification and boot process.
 In addition this protocol provides a list of additional custom partitions to be
 verified before booting, for boards that want to verify data in addition to the
 standard boot partitions.
+
+### GblAvbProtocol
+
+* [`GBL_EFI_AVB_PROTOCOL`](./gbl_avb_protocol.md)
+* Optional: enables AVB-related firmware callbacks.
+
+This protocol is used to delegate AVB-specific logic to firmware, such as
+verifying public keys, setting device states, establishing the root of trust,
+managing rollback indexes, and other related tasks.
+

@@ -179,7 +179,11 @@ mod test {
         Gbl, GblOps, Result as GblResult,
     };
     use gbl_storage::{BlockIo, BlockIoNull};
-    use libgbl::{device_tree::DeviceTreeComponentsRegistry, ops::ImageBuffer};
+    use libgbl::{
+        device_tree::DeviceTreeComponentsRegistry,
+        gbl_avb::state::{BootStateColor, OsVersion, SecurityPatch},
+        ops::ImageBuffer,
+    };
     // TODO(b/350526796): use ptr.is_aligned() when Rust 1.79 is in Android
     use std::{
         ffi::CStr,
@@ -278,7 +282,15 @@ mod test {
             Ok(Cursor { ctx: &mut self.manager, persist })
         }
 
+        fn avb_initialize(&mut self) -> AvbIoResult<()> {
+            unimplemented!();
+        }
+
         fn avb_read_is_device_unlocked(&mut self) -> AvbIoResult<bool> {
+            unimplemented!();
+        }
+
+        fn avb_read_is_custom_key_used(&mut self) -> AvbIoResult<bool> {
             unimplemented!();
         }
 
@@ -304,6 +316,23 @@ mod test {
         fn avb_cert_read_permanent_attributes_hash(
             &mut self,
         ) -> AvbIoResult<[u8; SHA256_DIGEST_SIZE]> {
+            unimplemented!();
+        }
+
+        fn avb_set_state(
+            &mut self,
+            _color: BootStateColor,
+            _boot_os_version: Option<OsVersion>,
+            _boot_security_patch: Option<SecurityPatch>,
+            _system_os_version: Option<OsVersion>,
+            _system_security_patch: Option<SecurityPatch>,
+            _vendor_os_version: Option<OsVersion>,
+            _vendor_security_patch: Option<SecurityPatch>,
+        ) -> AvbIoResult<()> {
+            unimplemented!();
+        }
+
+        fn avb_uninitialize(&mut self) -> AvbIoResult<()> {
             unimplemented!();
         }
 
