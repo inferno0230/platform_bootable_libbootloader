@@ -57,6 +57,7 @@ where
             Self::PARTITION_TYPE => self.get_var_partition_type(args, out)?,
             Self::BLOCK_DEVICE => self.get_var_block_device(args, out)?,
             Self::DEFAULT_BLOCK => self.get_var_default_block(out)?,
+            "hw-revision" => snprintf!(out, "x64"),
             _ => Err("Not found")?,
         })
     }
