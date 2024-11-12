@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d634eb1e_6fb1fdff",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-12T20:00:54Z",
+      "side": 1,
+      "message": "Do we need to differentiate between DM-verity corruption and invalid-OS cases that the docs indicate?",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbeddbad_4ed8fb3a",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-12T20:00:54Z",
+      "side": 1,
+      "message": "How would the protocol implementation know whether the caller is providing any actual data in these fields or not (especially if the actual data happens to be zero, making it hard to differentiate between \"reserved\" and a real zero value)?\n\nI think we might need to put a version number in this struct as well so that the protocol can easily tell exactly what format the caller is providing. In which case we probably don\u0027t need to pre-reserve a bunch of bytes here either, we can just add fields to the end naturally as we need them as long as we bump the internal version number each time.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775f8f36_356ce52c",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-12T20:00:54Z",
+      "side": 1,
+      "message": "Explicit init/deinit functions and the userdata param seems like something that the UEFI framework should be able to provide internally rather than needing it explicit in the protocols.\n\nIsn\u0027t there generally a way for protocols to initialize and maintain their own internal data structures?",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 76
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cccf2e2b_ccfa2a39",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-12T20:00:54Z",
+      "side": 1,
+      "message": "If we want to start out with the minimal API and evolve from there this seems fine, but I think in the end we\u0027ll probably want to present a single function for handling vbmeta keys if possible. e.g. something more similar to the `validate_vbmeta_public_key` ops callback, but maybe with an additional bool indicating whether it\u0027s a custom RoT or not?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 79
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4281b617_6d60450e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-12T20:00:54Z",
+      "side": 1,
+      "message": "Should we report Red in this case before exiting, so that e.g. the firmware can throw up the error UI?",
+      "range": {
+        "startLine": 99,
+        "startChar": 65,
+        "endLine": 99,
+        "endChar": 66
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b55237b_4318e7c7",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-12T20:00:54Z",
+      "side": 1,
+      "message": "Is this fallback here because the default `vbmeta` image might potentially sign all of these images, or they might have their own distinct `vbmeta` images?\n\nAre there any other signing strategies we might need to support, e.g. does anyone use `vbmeta_boot` to sign the `system` partition? If so maybe an alternative might be to just scan all vbmeta images provided in `slot_verify` and look for the known properties no matter which vbmeta image it lives in?\n\nThough in that case if for some reason multiple vbmeta images provide duplicate values for these properties, we\u0027d need to figure out what to do.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 56
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc19d10_0356fb33",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-12T20:00:54Z",
+      "side": 1,
+      "message": "optional: since we repeat this a few times it may be worth extracting to a helper function, e.g. maybe something like:\n\n```\n// Helper function\nfn extract_property_version\u003cV: TryFrom\u003c\u0026[u8]\u003e\u003e(data: \u0026VbmetaData, property: \u0026str) -\u003e IoResult\u003cV\u003e {\n  ...\n}\n\n// Call site examples\nlet boot_os_version \u003d extract_property_version::\u003cOsVersion\u003e(boot_data, \"com.android.build.boot.os_version\")?;\nlet boot_security_patch \u003d extract_property_version::\u003cSecurityPatch\u003e(boot_data, \"com.android.build.boot.security_patch\")?;\n```\n\nBut that also is a little complicated with generics so maybe not worth it, whichever way you like better is fine.",
+      "range": {
+        "startLine": 111,
+        "startChar": 12,
+        "endLine": 113,
+        "endChar": 26
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932e00b6_07f19ed1",
+        "filename": "gbl/libgbl/src/gbl_avb/state.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-12T20:00:54Z",
+      "side": 1,
+      "message": "In https://source.android.com/docs/core/architecture/bootloader/version-info-avb#specify_custom_version_information it sounds like Android added the ability for non-standard version formats.\n\nWhat\u0027s the advantage of parsing this here ourselves vs just passing the existing string data from the vbmeta property through directly?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe72304_fc28a406",
+        "filename": "gbl/libgbl/src/gbl_avb/state.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-12T20:00:54Z",
+      "side": 1,
+      "message": "optional: exposing this internal `u32` directly makes it possible to construct an invalid `SecurityPatch` object that does not correctly map to a date. It may make for a slightly safer API to make this a private member with an accessor so we can guarantee it\u0027s always valid.\n\nWe may want to do that for `OsVersion` as well for consistency, though it\u0027s not as important there since it\u0027s impossible to create an invalid `OsVersion` value.",
+      "range": {
+        "startLine": 85,
+        "startChar": 25,
+        "endLine": 85,
+        "endChar": 32
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d39694_04f04d23",
+        "filename": "gbl/libgbl/src/gbl_avb/state.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-12T20:00:54Z",
+      "side": 1,
+      "message": "When possible I would suggest just putting the expected value literal in directly, so that the reader doesn\u0027t have to mentally make the link between this variable and the assertion:\n\n```\nassert_eq!(OsVersion::try_from(\"12.2.1\".as_bytes()), \n           Ok(OsVersion((12 \u003c\u003c 20) | (2 \u003c\u003c 10) | 1)));\n```",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 58
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
