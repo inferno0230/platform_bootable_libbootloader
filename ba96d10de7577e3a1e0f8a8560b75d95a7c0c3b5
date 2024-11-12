@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb05883a_b5438ba4",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-12T22:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54701593_dda674ed",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 18
+      },
+      "revId": "ba96d10de7577e3a1e0f8a8560b75d95a7c0c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e859e29_7514940c",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98058694_db022de4",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-12T22:16:13Z",
+      "side": 1,
+      "message": "Yeah I wasn\u0027t able to find really simple way. The where clause requires generic parameters be declared by the method, which would mean that the type is determined by the caller. But here we want the type to be determined by the implementation and not care about it. One alternative I can think of is to hide the `Disk` and `Gpt` parameter internally in GblDisk, so this become\n```\npub struct GblDisk\u003cB, S, G\u003e {   \n    disk: RefCell\u003c(Disk\u003cB, S\u003e, Result\u003c(), Error\u003e)\u003e,\n    partitions: RefCell\u003cPartitionTable\u003cGpt\u003cG\u003e\u003e\u003e,\n    info_cache: BlockInfo,\n}\n\nfn disks(\n    \u0026self,\n) -\u003e \u0026[GblDisk\u003c\n    impl BlockIo + \u0027a,\n    impl DerefMut\u003cTarget \u003d [u8]\u003e + \u0027a,\n    impl DerefMut\u003cTarget \u003d [u8]\u003e + \u0027a,\n\u003e];\n```\nWill this be simpler?",
+      "parentUuid": "1e859e29_7514940c",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "ba96d10de7577e3a1e0f8a8560b75d95a7c0c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a2a04f6_9eefaf05",
         "filename": "gbl/libgbl/src/partition.rs",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2024-11-12T21:34:30Z",
       "side": 1,
       "message": "nit: with `RefCell` IIUC misuse would result in a panic rather than deadlock",
+      "range": {
+        "startLine": 125,
+        "startChar": 10,
+        "endLine": 125,
+        "endChar": 18
+      },
+      "revId": "ba96d10de7577e3a1e0f8a8560b75d95a7c0c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "540e07ec_30f5c71b",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-12T22:16:13Z",
+      "side": 1,
+      "message": "Done. Removed. Since RefCell implies single thread usage. This is probably less relevant now.",
+      "parentUuid": "1a2a04f6_9eefaf05",
       "range": {
         "startLine": 125,
         "startChar": 10,
