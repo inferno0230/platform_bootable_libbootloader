@@ -16,7 +16,7 @@
 
 use crate::{
     device_tree::{DeviceTreeComponentSource, DeviceTreeComponentsRegistry, FDT_ALIGNMENT},
-    gbl_avb::ops::GblAvbOps,
+    gbl_avb::{ops::GblAvbOps, state::BootStateColor},
     gbl_print, gbl_println, GblOps, IntegrationError, Result,
 };
 use arrayvec::ArrayVec;
@@ -86,11 +86,8 @@ fn avb_verify_slot<'a>(
     }
 
     let mut avb_ops = GblAvbOps::new(ops, &preloaded[..], false);
-    let avb_state = match avb_ops.read_is_device_unlocked()? {
-        true => "orange",
-        _ => "green",
-    };
 
+    avb_ops.initialize()?;
     let res = slot_verify(
         &mut avb_ops,
         &partitions,
@@ -101,13 +98,21 @@ fn avb_verify_slot<'a>(
     )
     .map_err(|e| IntegrationError::from(e.without_verify_data()))?;
 
+    let color = match avb_ops.read_is_device_unlocked()? {
+        false if avb_ops.read_is_custom_key_used()? => BootStateColor::Yellow,
+        false => BootStateColor::Green,
+        true => BootStateColor::Orange,
+    };
+    avb_ops.set_device_state(&res, color)?;
+    avb_ops.uninitialize()?;
+
     // Append avb generated bootconfig.
     for cmdline_arg in res.cmdline().to_str().unwrap().split(' ') {
         write!(bootconfig_builder, "{}\n", cmdline_arg).or(Err(Error::BufferTooSmall(None)))?;
     }
 
     // Append "androidboot.verifiedbootstate="
-    write!(bootconfig_builder, "androidboot.verifiedbootstate={}\n", avb_state)
+    write!(bootconfig_builder, "androidboot.verifiedbootstate={}\n", color)
         .or(Err(Error::BufferTooSmall(None)))?;
     Ok(())
 }
