@@ -22,6 +22,30 @@
       },
       "revId": "8dc3d35a658072cbc1ba60a41227fe99f1cc4309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4ea5d7_328d0c67",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-13T17:24:42Z",
+      "side": 1,
+      "message": "(You might need to fiddle with the types slightly e.g. `Ok(0)` instead of 0, but I think the general idea should work)",
+      "parentUuid": "c391af75_4e6e3793",
+      "range": {
+        "startLine": 494,
+        "startChar": 4,
+        "endLine": 494,
+        "endChar": 39
+      },
+      "revId": "8dc3d35a658072cbc1ba60a41227fe99f1cc4309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
