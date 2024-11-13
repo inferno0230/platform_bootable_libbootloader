@@ -69,6 +69,30 @@
       },
       "revId": "8dc3d35a658072cbc1ba60a41227fe99f1cc4309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c9e4f7_f438c143",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-13T17:30:59Z",
+      "side": 1,
+      "message": "Done. David beats me to it.",
+      "parentUuid": "f969e8ca_d4c95cbf",
+      "range": {
+        "startLine": 494,
+        "startChar": 4,
+        "endLine": 494,
+        "endChar": 39
+      },
+      "revId": "8dc3d35a658072cbc1ba60a41227fe99f1cc4309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
