@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2aca898_17da4862",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-13T18:18:42Z",
+      "side": 1,
+      "message": "Do we think there might be any other call site in GBL that wants to reboot into bootloader/recovery?\n\nIf so I wonder if we might be worth making this more generally available, e.g. what about something like:\n\n```\ntrait GblOps {\n  // Normal reboot, must be implemented\n  fn reboot(\u0026mut self) -\u003e Result\u003c()\u003e;\n  \n  // Bootloader reboot, default implementation provided but can be overridden.\n  fn reboot_bootloader(\u0026mut self) -\u003e Result\u003c()\u003e {\n    if self.is_fuchsia() {\n      set_one_shot_bootloader(...)?;\n      self.reboot()\n    } else {\n      Err(Unsupported)\n    }\n  }\n  \n  // Same for recovery reboot\n  fn reboot_recovery(\u0026mut self) -\u003e Result\u003c()\u003e { ... }\n}\n```\n\nThe other awkward thing of course is that it\u0027s difficult to properly handle errors since we\u0027ve already sent our fastboot OKAY. I had an idea here, WDYT if the `reboot*` functions return some sort of closure that just performs the very final step?\n\n```\ngbl_ops.reboot_recovery().and_then(|closure| {\n  resp.send_okay(\"\").await?;\n  closure()\n}\n```\n\nBut if this seems more complicated than helpful, or we should just wait for additional use cases before we worry about it, then the current approach seems fine as well.",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 81
+      },
+      "revId": "4dd8b55b3318913fde7e7357c2fbc4673d2e0df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f88120d_90752c28",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 2149,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-13T18:18:42Z",
+      "side": 1,
+      "message": "optional: would it be worth adding a test for a non-Fuchsia device running `reboot-bootloader` to make sure it fails as expected?",
+      "range": {
+        "startLine": 2149,
+        "startChar": 8,
+        "endLine": 2149,
+        "endChar": 34
+      },
+      "revId": "4dd8b55b3318913fde7e7357c2fbc4673d2e0df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e592cb96_5cfc7d2f",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-13T18:18:42Z",
+      "side": 1,
+      "message": "optional: I imagine we might want to generalize this a bit in the future, e.g. maybe something like:\n\n```\nenum Os {\n  Android,\n  Fuchsia\n}\n\n// Returns which OS to load, or `None` to try to auto-detect based on\n// disk layout \u0026 contents. Defaults to `None`.\nfn expected_os(\u0026mut self) -\u003e Result\u003cOption\u003cOs\u003e, Error\u003e {\n  Ok(None)\n}\n```\n\nThe main purpose here is that it\u0027s unclear whether `platform_is_fuchsia() \u003d\u003d false` would indicate it\u0027s Android, or whether it just means we don\u0027t know.\n\nBut if it doesn\u0027t seem useful yet it\u0027s fine to leave this as-is.",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "4dd8b55b3318913fde7e7357c2fbc4673d2e0df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
