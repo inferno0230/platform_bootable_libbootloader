@@ -119,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45bd8ccd_96e306f4",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-13T23:01:04Z",
+      "side": 1,
+      "message": "Hmm yeah I\u0027m torn, does any code you\u0027ve seen actually use `validate_public_key_for_partition()`? The motivation in the [readme](https://android.googlesource.com/platform/external/avb/+/c32891f55ee7e8d74bd9cad291ca671b28761d44/README.md#booting-into-recovery) seems to be for pre-A/B devices that had a dedicated recovery partition but not a dedicated recovery vbmeta partition, which seems pretty obsolete.\n\nI wonder if we can omit it for now, and if we find out later that we need the for-partition variation we can add another function? But if you think we do need it now, combining into a single API could be a little cleaner.",
+      "parentUuid": "882144b4_f5350ec5",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 79
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4281b617_6d60450e",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 5
@@ -247,6 +271,30 @@
       "side": 1,
       "message": "It seems I misinterpreted the documentation and was confused by the fact that some Android tools rely on this specific format. Because of this, I assumed the format was mandatory and thought we should support it in the GBL to simplify the firmware implementation.\n\nI experimented with the Android build system, and it appears there\u0027s no restriction on using different formats for these fields. Therefore, I’ll pass it as a C string instead (fortunately, AVB guarantees that this data is null-terminated).",
       "parentUuid": "932e00b6_07f19ed1",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf97159_3e052138",
+        "filename": "gbl/libgbl/src/gbl_avb/state.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-13T23:01:04Z",
+      "side": 1,
+      "message": "Sg thanks for following up on it!",
+      "parentUuid": "d2e008a4_624d6364",
       "range": {
         "startLine": 55,
         "startChar": 0,
