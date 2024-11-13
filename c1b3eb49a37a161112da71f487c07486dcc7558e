@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a842a2_d676b4c2",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-13T17:16:13Z",
+      "side": 1,
+      "message": "This is a very nice approach. It\u0027s good to reuse existing API. But one issue is that for `fastboot boot` there are a number of operations that we don\u0027t want to do as in a normal disk boot, these include:\n\n1. We don\u0027t want to update A/B metdata on disk, as fastboot boot should be slotless. (We haven\u0027t added A/B/ support yet, but will be an issue)\n2. We don\u0027t want to persist AVB related data such as updating antirollback indices.\n\nI think what we can consider is to create a new instance of `GblOps` for ramboot that inherits everything from `ops` but override the following:\n\n1. boot_a partition is always read from ramdisk\n2. `avb_write_rollback_index()` is noop.\n\nThen instead of passing `ops` we pass in the new instance of GblOps for `load_android_simple`. It\u0027ll be largely like\n\n```\n/// Inherits everything from `ops` but override a few such as read boot_a from bootimg_buffer,\n/// avb_write_rollback_index(), slot operation etc\npub struct RambootOps\u003c\u0027a, T: GblOps\u003e{\n    ops: \u0026\u0027a, mut G,\n    bootimg_buffer: \u0026\u0027a mut [u8],\n}\n\npub fn android_boot_demo(entry: EfiEntry) -\u003e Result\u003c()\u003e {    \n    ...\n    let (ramdisk, fdt, kernel, remains) \u003d if bootimg_buffer.len() \u003e 0 {\n        let mut ramboot_ops \u003d RambootOps{ops, bootimg_buffer };\n        load_android_simple(\u0026mut ramboot_ops, \u0026mut load_buffer[..])?;\n    } else {\n        load_android_simple(\u0026mut ops, \u0026mut load_buffer[..])?;\n    }\n    ...\n}\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 77
+      },
+      "revId": "c1b3eb49a37a161112da71f487c07486dcc7558e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364781f1_7ce10cf1",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-13T17:16:13Z",
+      "side": 1,
+      "message": "This is a very interesting approach. But there may be a few complications we need to consider. For `fastboot boot` I don\u0027t think we want to",
+      "range": {
+        "startLine": 226,
+        "startChar": 3,
+        "endLine": 228,
+        "endChar": 12
+      },
+      "revId": "c1b3eb49a37a161112da71f487c07486dcc7558e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "661b538e_c28dbbc9",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-13T17:16:13Z",
+      "side": 1,
+      "message": "looks like this isn\u0027t needed?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "c1b3eb49a37a161112da71f487c07486dcc7558e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
