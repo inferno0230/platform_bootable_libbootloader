@@ -46,6 +46,29 @@
       },
       "revId": "8dc3d35a658072cbc1ba60a41227fe99f1cc4309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f969e8ca_d4c95cbf",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-13T17:30:32Z",
+      "side": 1,
+      "message": "nit: I find this slightly simpler\n```\nlet device_tree_commandline_length \u003d match fdt.get_property(\"chosen\", BOOTARGS_PROP) {\n    Ok(val) \u003d\u003e CStr::from_bytes_until_nul(val).map_err(Error::from)?.to_bytes().len(),\n    _ \u003d\u003e 0,\n};\n```",
+      "range": {
+        "startLine": 494,
+        "startChar": 4,
+        "endLine": 494,
+        "endChar": 39
+      },
+      "revId": "8dc3d35a658072cbc1ba60a41227fe99f1cc4309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
