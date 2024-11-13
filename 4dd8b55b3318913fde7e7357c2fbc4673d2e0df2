@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "443d9937_ae30fcd0",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-13T20:13:41Z",
+      "side": 1,
+      "message": "Added `GblOps::reboot_bootloader/reboot_recovery`",
+      "parentUuid": "19486a2e_42a8e2ca",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 81
+      },
+      "revId": "4dd8b55b3318913fde7e7357c2fbc4673d2e0df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f88120d_90752c28",
