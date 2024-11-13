@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "882144b4_f5350ec5",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-13T21:05:51Z",
+      "side": 1,
+      "message": "We should be able to do so. In this case public key related methods will look the following way:\n\n```\n  EfiStatus (*validate_vbmeta_public_key)(struct GblEfiAvbProtocol* self,\n                                          const uint8_t* public_key_data,\n                                          size_t public_key_length,\n                                          const uint8_t* public_key_metadata,\n                                          size_t public_key_metadata_length,\n                                          bool* out_is_trusted,\n                                          bool* out_is_custom_key);\n\n  EfiStatus (*validate_public_key_for_partition)(\n      struct GblEfiAvbProtocol* self, const char8_t* partition,\n      const uint8_t* public_key_data, size_t public_key_length,\n      const uint8_t* public_key_metadata, size_t public_key_metadata_length,\n      bool* out_is_trusted, uint32_t* out_rollback_index_location,\n      bool* out_is_custom_key);\n```\n\nAnother option (which is making our interface look different from `avb_ops` which I\u0027m trying to use as a reference) is to merge these two methods into something like this:\n\n```\n  // partition and out_rollback_index_location are null in case of called for main vbmeta\n  EfiStatus (*validate_public_key)(\n      struct GblEfiAvbProtocol* self, const char8_t* partition,\n      const uint8_t* public_key_data, size_t public_key_length,\n      const uint8_t* public_key_metadata, size_t public_key_metadata_length,\n      bool* out_is_trusted, bool* out_is_custom_key,\n      uint32_t* out_rollback_index_location);\n```\n\nWhat is your opinion?",
+      "parentUuid": "cccf2e2b_ccfa2a39",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 79
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4281b617_6d60450e",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 5
@@ -162,6 +186,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68de06db_9feaacf3",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-13T21:05:51Z",
+      "side": 1,
+      "message": "Thank you for the note. Due to discussion above, don\u0027t need to parse versions on the GBL side, so getting rid of version parsing along with this issue.",
+      "parentUuid": "2cc19d10_0356fb33",
+      "range": {
+        "startLine": 111,
+        "startChar": 12,
+        "endLine": 113,
+        "endChar": 26
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "932e00b6_07f19ed1",
@@ -175,6 +223,30 @@
       "writtenOn": "2024-11-12T20:00:54Z",
       "side": 1,
       "message": "In https://source.android.com/docs/core/architecture/bootloader/version-info-avb#specify_custom_version_information it sounds like Android added the ability for non-standard version formats.\n\nWhat\u0027s the advantage of parsing this here ourselves vs just passing the existing string data from the vbmeta property through directly?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e008a4_624d6364",
+        "filename": "gbl/libgbl/src/gbl_avb/state.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-13T21:05:51Z",
+      "side": 1,
+      "message": "It seems I misinterpreted the documentation and was confused by the fact that some Android tools rely on this specific format. Because of this, I assumed the format was mandatory and thought we should support it in the GBL to simplify the firmware implementation.\n\nI experimented with the Android build system, and it appears there\u0027s no restriction on using different formats for these fields. Therefore, I’ll pass it as a C string instead (fortunately, AVB guarantees that this data is null-terminated).",
+      "parentUuid": "932e00b6_07f19ed1",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -208,6 +280,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e06f1b0_e90dacd5",
+        "filename": "gbl/libgbl/src/gbl_avb/state.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-13T21:05:51Z",
+      "side": 1,
+      "message": "Thank you for the note. Due to discussion above, don\u0027t need to parse versions on the GBL side, so getting rid of version parsing along with this issue.",
+      "parentUuid": "bbe72304_fc28a406",
+      "range": {
+        "startLine": 85,
+        "startChar": 25,
+        "endLine": 85,
+        "endChar": 32
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70d39694_04f04d23",
@@ -221,6 +317,30 @@
       "writtenOn": "2024-11-12T20:00:54Z",
       "side": 1,
       "message": "When possible I would suggest just putting the expected value literal in directly, so that the reader doesn\u0027t have to mentally make the link between this variable and the assertion:\n\n```\nassert_eq!(OsVersion::try_from(\"12.2.1\".as_bytes()), \n           Ok(OsVersion((12 \u003c\u003c 20) | (2 \u003c\u003c 10) | 1)));\n```",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 58
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9eb6498_6b16f881",
+        "filename": "gbl/libgbl/src/gbl_avb/state.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-13T21:05:51Z",
+      "side": 1,
+      "message": "Thank you for the note. Due to discussion above, don\u0027t need to parse versions on the GBL side, so getting rid of version parsing along with this issue.",
+      "parentUuid": "70d39694_04f04d23",
       "range": {
         "startLine": 114,
         "startChar": 8,
