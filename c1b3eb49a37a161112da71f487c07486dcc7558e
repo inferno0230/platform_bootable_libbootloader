@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9593675_c4def0fd",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-13T17:50:37Z",
+      "side": 1,
+      "message": "Let\u0027s add a TODO that we need to find a better way to figure out which download buffer gets the image. I\u0027m thinking of adding a return data for `run_gbl_fastboot` that includes the `BufferPool::Buffer` that has the image. But GblFastboot has gotten fairly complicated. We can pick it up later if it is too much.",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 9
+      },
+      "revId": "c1b3eb49a37a161112da71f487c07486dcc7558e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "364781f1_7ce10cf1",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 5
