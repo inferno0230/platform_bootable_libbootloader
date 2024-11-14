@@ -93,6 +93,30 @@
       },
       "revId": "8dc3d35a658072cbc1ba60a41227fe99f1cc4309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87bd5173_3b4de3a6",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-14T00:50:00Z",
+      "side": 1,
+      "message": "Hi. What do you mean by using Ok(0) instead of 0?",
+      "parentUuid": "8c4ea5d7_328d0c67",
+      "range": {
+        "startLine": 494,
+        "startChar": 4,
+        "endLine": 494,
+        "endChar": 39
+      },
+      "revId": "8dc3d35a658072cbc1ba60a41227fe99f1cc4309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
