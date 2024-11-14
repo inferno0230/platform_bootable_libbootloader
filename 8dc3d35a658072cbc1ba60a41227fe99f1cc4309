@@ -117,6 +117,30 @@
       },
       "revId": "8dc3d35a658072cbc1ba60a41227fe99f1cc4309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5f145f_adc77dc6",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-14T16:46:21Z",
+      "side": 1,
+      "message": "Ah sorry for the confusion, I just didn\u0027t actually try the suggested code so I thought the compiler might require the `Err` branch to return `Ok(0)` rather than just `0` to get the types to match. But it looks like that\u0027s not the case, so this looks great thanks!",
+      "parentUuid": "87bd5173_3b4de3a6",
+      "range": {
+        "startLine": 494,
+        "startChar": 4,
+        "endLine": 494,
+        "endChar": 39
+      },
+      "revId": "8dc3d35a658072cbc1ba60a41227fe99f1cc4309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
