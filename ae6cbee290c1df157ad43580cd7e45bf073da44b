@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cda7354_f2b51843",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-14T20:05:47Z",
+      "side": 1,
+      "message": "@dpursell@google.com\n\nInitially I proposed `set_device_state`, but ended up with something bigger to also cover UI warnings, anti-tampering, maybe something else once we done with AVB on our side.",
+      "fixSuggestions": [
+        {
+          "fixId": "202fc912_b89e2e75",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  EfiStatus (*handle_verification_result)(  // NOLINT\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae6cbee290c1df157ad43580cd7e45bf073da44b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

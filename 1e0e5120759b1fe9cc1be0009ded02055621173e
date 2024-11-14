@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4483c8cd_c4dffa1c",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-14T20:05:47Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. Added it. Also added TODO about migrating to `AVB_HASHTREE_ERROR_MODE_MANAGED_RESTART_AND_EIO` to `android_boot` code.",
+      "parentUuid": "d634eb1e_6fb1fdff",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbeddbad_4ed8fb3a",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c85bed_7271227b",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-14T20:05:47Z",
+      "side": 1,
+      "message": "0 was used for `non-provided` state for both `OsVersion` and `SecurityPatch` so the protocol side would be able to handle it. The main rational behind `reserved` is to add a new fields without pushing the struct size, so we keep binary compat. But I may guess that if we add fields to the end, it\u0027s still binary-compatible?\n\nOverall, I\u0027m agree that we actually don\u0027t need it for now, so removed.",
+      "parentUuid": "cbeddbad_4ed8fb3a",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "775f8f36_356ce52c",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-11-12T20:00:54Z",
       "side": 1,
       "message": "Explicit init/deinit functions and the userdata param seems like something that the UEFI framework should be able to provide internally rather than needing it explicit in the protocols.\n\nIsn\u0027t there generally a way for protocols to initialize and maintain their own internal data structures?",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 76
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e79d97a_ffd79e36",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-14T20:05:47Z",
+      "side": 1,
+      "message": "\u003e Isn\u0027t there generally a way for protocols to initialize and maintain their own internal data structures?\n\nSpent some time on this, but wasn\u0027t able to find such functionality in the UEFI spec.\n\n[Some implementations](https://github.com/tianocore/edk2/blob/master/EmbeddedPkg/Drivers/AndroidFastbootTransportTcpDxe/FastbootTransportTcp.c#L57) use global state for that.\n\nOther may use [trick like this](https://github.com/tianocore/edk2/blob/master/NetworkPkg/Udp4Dxe/Udp4Driver.c#L462)) to share state.\n\n---\n\nThe main idea was to follow the `user_data` pattern implemented in `libavb`. However, overall I agree that we could omit this to keep the protocol simpler. The implementation layer is definitely has options for sharing state (at least using global state).",
+      "parentUuid": "775f8f36_356ce52c",
       "range": {
         "startLine": 61,
         "startChar": 12,
@@ -141,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a19561_0bce66bb",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-14T20:05:47Z",
+      "side": 1,
+      "message": "Thank you, `AVB_SLOT_VERIFY_FLAGS_NO_VBMETA_PARTITION` makes me think it\u0027s more generic use case. Confirmed it\u0027s used only for non-A/B recovery cases on pineapple side. Let\u0027s skip it for now.\n\nWill introduce `validate_vbmeta_public_key` in further CLs.",
+      "parentUuid": "45bd8ccd_96e306f4",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 79
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4281b617_6d60450e",
@@ -164,6 +260,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6c5a4e_65ca17e3",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-14T20:05:47Z",
+      "side": 1,
+      "message": "Thank you! Added TODO, will do it in the next CLs.",
+      "parentUuid": "4281b617_6d60450e",
+      "range": {
+        "startLine": 99,
+        "startChar": 65,
+        "endLine": 99,
+        "endChar": 66
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b55237b_4318e7c7",
@@ -177,6 +297,30 @@
       "writtenOn": "2024-11-12T20:00:54Z",
       "side": 1,
       "message": "Is this fallback here because the default `vbmeta` image might potentially sign all of these images, or they might have their own distinct `vbmeta` images?\n\nAre there any other signing strategies we might need to support, e.g. does anyone use `vbmeta_boot` to sign the `system` partition? If so maybe an alternative might be to just scan all vbmeta images provided in `slot_verify` and look for the known properties no matter which vbmeta image it lives in?\n\nThough in that case if for some reason multiple vbmeta images provide duplicate values for these properties, we\u0027d need to figure out what to do.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 56
+      },
+      "revId": "1e0e5120759b1fe9cc1be0009ded02055621173e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db19f0d_92062e6e",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-14T20:05:47Z",
+      "side": 1,
+      "message": "\u003e If so maybe an alternative might be to just scan all vbmeta images provided in slot_verify and look for the known properties no matter which vbmeta image it lives in?\n\nI started with something like this but decided to give a more strict option a try due to:\n\n1. This approach has a better performance\n2. This pattern is something that is getting generated by Android build system, so if we ever meet some weird case where, for example, `vendor` protperty inside `system` AVB metadata, or some custom partition names (not following `vbmeta_system`, `vbmeta_vendor`, etc), I think it is useful for us to know.\n\nWhat do you think?",
+      "parentUuid": "9b55237b_4318e7c7",
       "range": {
         "startLine": 106,
         "startChar": 0,
