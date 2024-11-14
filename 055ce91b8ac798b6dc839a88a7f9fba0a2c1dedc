@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3af9cd_7e89c2c3",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-14T19:05:49Z",
+      "side": 1,
+      "message": "I was thinking this probably should be discouraged because GBL aims for standardization. But if we do run into more and more of these requirements from products that we can\u0027t workaround, we can add an interface. I\u0027ve added this note in the comment.",
+      "parentUuid": "de34861c_3f684b50",
+      "range": {
+        "startLine": 225,
+        "startChar": 12,
+        "endLine": 225,
+        "endChar": 86
+      },
+      "revId": "055ce91b8ac798b6dc839a88a7f9fba0a2c1dedc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d8ddbf3_00e41177",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-14T18:52:31Z",
       "side": 1,
       "message": "Shouldn\u0027t this depend on the target e.g. Rust\u0027s [`target_arch`](https://doc.rust-lang.org/reference/conditional-compilation.html#target_arch) config?",
+      "range": {
+        "startLine": 60,
+        "startChar": 45,
+        "endLine": 60,
+        "endChar": 48
+      },
+      "revId": "055ce91b8ac798b6dc839a88a7f9fba0a2c1dedc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841f5683_4db7bebf",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-14T19:05:49Z",
+      "side": 1,
+      "message": "Done. Removed. it\u0027s a local test code that accidentally got uploaded.",
+      "parentUuid": "8d8ddbf3_00e41177",
       "range": {
         "startLine": 60,
         "startChar": 45,
