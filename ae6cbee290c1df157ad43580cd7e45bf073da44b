@@ -34,6 +34,24 @@
       ],
       "revId": "ae6cbee290c1df157ad43580cd7e45bf073da44b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc126102_f620d4b2",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-14T23:59:13Z",
+      "side": 1,
+      "message": "Yeah that\u0027s a good idea, and easier to extend later since we don\u0027t have to modify the function prototype.",
+      "parentUuid": "4cda7354_f2b51843",
+      "revId": "ae6cbee290c1df157ad43580cd7e45bf073da44b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
