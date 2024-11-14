@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de34861c_3f684b50",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-14T18:52:31Z",
+      "side": 1,
+      "message": "optional: partition name aliases is something that we seem to have to do fairly often, do you think it would be worth abstracting this out e.g. into `GblOps` or something?",
+      "range": {
+        "startLine": 225,
+        "startChar": 12,
+        "endLine": 225,
+        "endChar": 86
+      },
+      "revId": "055ce91b8ac798b6dc839a88a7f9fba0a2c1dedc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d8ddbf3_00e41177",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-14T18:52:31Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this depend on the target e.g. Rust\u0027s [`target_arch`](https://doc.rust-lang.org/reference/conditional-compilation.html#target_arch) config?",
+      "range": {
+        "startLine": 60,
+        "startChar": 45,
+        "endLine": 60,
+        "endChar": 48
+      },
+      "revId": "055ce91b8ac798b6dc839a88a7f9fba0a2c1dedc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
