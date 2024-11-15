@@ -91,6 +91,30 @@
       },
       "revId": "c1b3eb49a37a161112da71f487c07486dcc7558e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e533ef37_35eda6a2",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-15T20:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "661b538e_c28dbbc9",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "c1b3eb49a37a161112da71f487c07486dcc7558e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
