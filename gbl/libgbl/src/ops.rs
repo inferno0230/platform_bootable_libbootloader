@@ -22,7 +22,7 @@ use crate::{
     partition::{check_part_unique, read_unique_partition, write_unique_partition, GblDisk},
 };
 pub use abr::{set_one_shot_bootloader, set_one_shot_recovery, SlotIndex};
-use core::{ffi::CStr, fmt::Write, num::NonZeroUsize, ops::DerefMut, result::Result};
+use core::{ffi::CStr, fmt::Write, num::NonZeroUsize, ops::DerefMut, result::Result, str::Split};
 use gbl_async::block_on;
 use libutils::aligned_subslice;
 
@@ -30,6 +30,7 @@ use libutils::aligned_subslice;
 pub use avb::{
     CertPermanentAttributes, IoError as AvbIoError, IoResult as AvbIoResult, SHA256_DIGEST_SIZE,
 };
+pub use fastboot::VarInfoSender;
 pub use gbl_storage::{BlockIo, Disk, Gpt};
 use liberror::Error;
 pub use zbi::{ZbiContainer, ZBI_ALIGNMENT_USIZE};
@@ -321,8 +322,39 @@ pub trait GblOps<'a> {
     /// https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/docs/efi_protocols.md
     /// https://github.com/U-Boot-EFI/EFI_DT_FIXUP_PROTOCOL
     fn fixup_device_tree(&mut self, device_tree: &mut [u8]) -> Result<(), Error>;
-}
 
+    /// Gets platform-specific fastboot variable
+    ///
+    /// # Args
+    ///
+    /// * `name`: Varaiable name.
+    /// * `args`: Additional arguments.
+    /// * `out`: The output buffer for writing a ASCII string value for the variable.
+    ///
+    /// # Returns
+    ///
+    /// * Returns the number of bytes written in `out` on success.
+    fn fastboot_variable(
+        &mut self,
+        name: &str,
+        args: Split<'_, char>,
+        out: &mut [u8],
+    ) -> Result<usize, Error>;
+
+    /// Iterates over all fastboot variables and values and send them using the given sender.
+    ///
+    /// The interface is for returnning backend specific fastboot variables for response to
+    /// `fastboot getvar all`.
+    ///
+    /// # Args
+    ///
+    /// * `sender`: An implementation of [VarInfoSender]. Implementation is reponsible for calling
+    ///   `VarInfoSender::send_var_info` on all fastboot variables and values.
+    async fn fastboot_send_all_variables(
+        &mut self,
+        sender: &mut impl VarInfoSender,
+    ) -> Result<(), Error>;
+}
 /// Prints with `GblOps::console_out()`.
 #[macro_export]
 macro_rules! gbl_print {
@@ -353,7 +385,12 @@ pub(crate) mod test {
     use abr::{get_and_clear_one_shot_bootloader, get_boot_slot};
     use avb::{CertOps, Ops};
     use avb_test::TestOps as AvbTestOps;
-    use core::ops::{Deref, DerefMut};
+    use core::{
+        fmt::Write,
+        ops::{Deref, DerefMut},
+        str::from_utf8,
+    };
+    use fastboot::{snprintf, FormattedBytes};
     use gbl_async::block_on;
     use gbl_storage::{new_gpt_max, Disk, GptMax, RamBlockIo};
     use zbi::{ZbiFlags, ZbiType};
@@ -608,6 +645,26 @@ pub(crate) mod test {
             _: &mut device_tree::DeviceTreeComponentsRegistry,
         ) -> Result<(), Error> {
             unimplemented!();
+        }
+
+        fn fastboot_variable(
+            &mut self,
+            name: &str,
+            mut args: Split<'_, char>,
+            out: &mut [u8],
+        ) -> Result<usize, Error> {
+            match name {
+                "gbl-test-var" => Ok(snprintf!(out, "gbl-test-var-val:{:?}", args.next()).len()),
+                _ => Err(Error::NotFound),
+            }
+        }
+
+        async fn fastboot_send_all_variables(
+            &mut self,
+            sender: &mut impl VarInfoSender,
+        ) -> Result<(), Error> {
+            sender.send_var_info("gbl-test-var", ["1"], "gbl-test-var-val:1").await?;
+            sender.send_var_info("gbl-test-var", ["2"], "gbl-test-var-val:2").await
         }
     }
 
