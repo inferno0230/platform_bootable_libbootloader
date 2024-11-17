@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7a8c26f_e6919de1",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-17T20:13:22Z",
+      "side": 1,
+      "message": "Hi @zyecheng@google.com \nHow to implement the inherits using a struct? And code examples in GBL.\nI tried to learn inherits in Rust. However most articles said that there\u0027s no official inheritance for Rust. And there are different implementations. I think this is a design pattern in GBL right? Any examples for implement the inheritance of GblOps?",
+      "parentUuid": "90a842a2_d676b4c2",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 77
+      },
+      "revId": "c1b3eb49a37a161112da71f487c07486dcc7558e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9593675_c4def0fd",
         "filename": "gbl/efi/src/fastboot.rs",
         "patchSetId": 5
