@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf23cf7_10ef95d2",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T23:13:35Z",
+      "side": 1,
+      "message": "This seems like a dangerous default, won\u0027t this appear to the caller that avb is properly implemented and the key succeeded? I think we might want to raise some sort of `NotImplemented` error here so the caller is forced to decide what to do in this case - in particular, if/when we eventually have dev builds and prod builds of GBL, we need to be sure that this becomes a fatal error in the prod build.",
+      "range": {
+        "startLine": 336,
+        "startChar": 29,
+        "endLine": 336,
+        "endChar": 38
+      },
+      "revId": "a01ef420891803d6a1d404a07dd4bd65334c3a1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4528755_11ba0dc9",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T23:13:35Z",
+      "side": 1,
+      "message": "nit: we should document that this only becomes valid once `validate_vbmeta_public_key()` has been called.\n\nEven better, let\u0027s maybe document it but also make this an `Option\u003cbool\u003e` instead, and default it to `None`. That way it\u0027s unambiguous whether it\u0027s been set or not.",
+      "range": {
+        "startLine": 142,
+        "startChar": 11,
+        "endLine": 142,
+        "endChar": 29
+      },
+      "revId": "a01ef420891803d6a1d404a07dd4bd65334c3a1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea03b03_0c83c848",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T23:13:35Z",
+      "side": 1,
+      "message": "This API is slightly different because it also returns whether the key is custom or not, right? And it looks like there are some specific expectations around the `SecurityViolation` error type?\n\nI think we might want to make this a little more obvious in the API types - returning a `bool` here is misleading because it makes it seem like that value indicates whether the key is valid or not, which is not the case.\n\nWDYT about retuning an enum here instead, something like:\n\n```\nenum VbmetaKeyValidation {\n  kValid,\n  kCustom,\n  kInvalid\n}\n```\n\nThat way the compiler makes it obvious at the call site what the potential return values mean, and there\u0027s no special-case error handling necessary.",
+      "range": {
+        "startLine": 244,
+        "startChar": 8,
+        "endLine": 244,
+        "endChar": 89
+      },
+      "revId": "a01ef420891803d6a1d404a07dd4bd65334c3a1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4458a4f_6fa6687a",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T23:13:35Z",
+      "side": 1,
+      "message": "Can this be `AvbIoResult` to match the other avb APIs?",
+      "range": {
+        "startLine": 249,
+        "startChar": 9,
+        "endLine": 249,
+        "endChar": 28
+      },
+      "revId": "a01ef420891803d6a1d404a07dd4bd65334c3a1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
