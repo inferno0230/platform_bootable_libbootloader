@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee17981e_63e543ab",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-18T18:02:51Z",
+      "side": 1,
+      "message": "Yeah I don\u0027t think rust has any inheritance like feature that copies the default implementation. I think we might need to manually implement all interface by redirecting it to `ops` and override the needed ones:\n```\nimpl GblOps for RambootOps {\n    fn console_out(\u0026mut self) -\u003e Option\u003c\u0026mut dyn Write\u003e {\n        self.ops.console_out()\n    }\n\n    ...\n}\n```\n\nMaybe give it a try first and see if this approach makes sense.",
+      "parentUuid": "c7a8c26f_e6919de1",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 77
+      },
+      "revId": "c1b3eb49a37a161112da71f487c07486dcc7558e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9593675_c4def0fd",
         "filename": "gbl/efi/src/fastboot.rs",
         "patchSetId": 5
