@@ -16,6 +16,7 @@
 
 use crate::efi_call;
 use crate::protocol::{Protocol, ProtocolInfo};
+use core::ptr::null;
 use efi_types::{EfiGuid, GblEfiAvbProtocol, GblEfiAvbVerificationResult};
 use liberror::Result;
 
@@ -31,6 +32,34 @@ impl ProtocolInfo for GblAvbProtocol {
 
 // Protocol interface wrappers.
 impl Protocol<'_, GblAvbProtocol> {
+    /// Wraps `GBL_EFI_AVB_PROTOCOL.validate_vbmeta_public_key()`.
+    pub fn validate_vbmeta_public_key(
+        &self,
+        public_key: &[u8],
+        public_key_metadata: Option<&[u8]>,
+    ) -> Result<bool> {
+        let mut is_custom_key_used = false;
+        // SAFETY:
+        // * `self.interface()?` guarantees self.interface is non-null and points to a valid object
+        //   established by `Protocol::new()`
+        // * `public_key` pointer is not-null and used only within the call
+        // * `public_key_metadata` pointer (can be null), used only within the call
+        // * `is_custom_key_used` non-null pointer available to write
+        unsafe {
+            efi_call!(
+                self.interface()?.validate_vbmeta_public_key,
+                self.interface,
+                public_key.as_ptr() as *const _,
+                public_key.len(),
+                public_key_metadata.map_or(null(), |m| m.as_ptr() as *const _),
+                public_key_metadata.map_or(0, |m| m.len()),
+                &mut is_custom_key_used,
+            )?
+        }
+
+        Ok(is_custom_key_used)
+    }
+
     /// Wraps `GBL_EFI_AVB_PROTOCOL.handle_verification_result()`.
     pub fn handle_verification_result(
         &self,
@@ -105,4 +134,6 @@ mod test {
             assert!(avb_protocol.handle_verification_result(&verification_result).is_err());
         });
     }
+
+    // TODO/WIP: validate_vbmeta_public_key tests once got approved
 }
