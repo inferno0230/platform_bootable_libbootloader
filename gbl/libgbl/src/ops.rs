@@ -240,6 +240,15 @@ pub trait GblOps<'a> {
         _index: u64,
     ) -> AvbIoResult<()>;
 
+    /// Validate public key used to execute AVB.
+    ///
+    /// The interface has the same requirement as `avb::Ops::validate_vbmeta_public_key`.
+    fn avb_validate_vbmeta_public_key(
+        &self,
+        public_key: &[u8],
+        public_key_metadata: Option<&[u8]>,
+    ) -> Result<bool, Error>;
+
     /// Reads AVB certificate extension permanent attributes.
     ///
     /// The interface has the same requirement as `avb::CertOps::read_permanent_attributes`.
