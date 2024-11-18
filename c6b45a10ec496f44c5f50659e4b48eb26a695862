@@ -233,6 +233,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d1a316e_9274a53e",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-18T23:06:52Z",
+      "side": 1,
+      "message": "IIUC, the consequence of calling this method is that `zircon_load_verify` may no longer be usable in the same session if it returns (i.e. due to verification failure). Because every time this API is called and returned, either a considerable amount of heap memory is leaked, or the API can never be called again since the  \"once-in-a-lifetime\" obtainable `EfiImageBuffer` is now leaked and can never be obtained again. The problem is that I will not be able to reuse this API for task like `fastboot boot` as I have originally planned. Because it needs to prepare to fail for arbitrary number of times since user can send the wrong image. I think this is a big impact on the usability of this API. Is there a way we can still keep a version of the API that takes in a passed buffer instead so that the caller can handle buffer management properly?",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 28
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f320805_d3567513",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-18T23:06:52Z",
+      "side": 1,
+      "message": "I think this is a setback and regression to what we\u0027ve been working to achieve. The load/boot logic in bootshim and all of our bootloaders so far have put a lot of effort in avoiding allocation of two separate buffers and instead exploit optimization and re-use of the same buffer, so that user just need to provide one single monotonic buffer. Our current GBL code is still trying to catch up the same level of optimization. The tail relocation covers most cases, but in the future, we are looking to cover the case where we can avoid any copy entirely. Adding this additional type of image and requiring the vendor to understand is basically saying we are not even going to try and will just ask user to take the cost of the increased interface complexity. I can understand this makes internal implementation convenient. But I don\u0027t think we should do it at the cost of complicating user interface.\n\nIf this is a temporary workaround due to technical difficulties we haven\u0027t sorted out, we should add a TODO.",
+      "range": {
+        "startLine": 160,
+        "startChar": 28,
+        "endLine": 160,
+        "endChar": 40
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "362175b2_4645763f",
         "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
         "patchSetId": 17
@@ -450,6 +496,29 @@
         "startChar": 57,
         "endLine": 82,
         "endChar": 78
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae16af71_0b9815c1",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-18T23:06:52Z",
+      "side": 1,
+      "message": "I\u0027m very concerned about doing this. IIUC, after this change, for every call of `zircon_verify_kernel` in a test, 128MB+64MB amount of memory is leaked from the host system. For test such as `test_load_verify_abr_exhaust_retries` which need to call it for 2*ABR_MAX_RETRIES number of times, a significant amount of memory is leaked. Each additional test we add in the future will make it worse. My worry is that this not only affects the reliability of our tests, but may potentially be failing other completely unrelated tasks and tests running on the same machine as well. The Mbedtls library once had a similar issue and it was so bad that the borringssl team had to remove it from their Fuzzing infra because its randomly failing others. We definitely don\u0027t want us to be in that situation.\n\nI\u0027m not sure if it is still feasible to implement buffer release. But if we just have to leak, then we probably should consider moving the call of `get_image_buffer` out of the `zircon_load_verify` API and ask the EFI application code to make sure it\u0027s only called once and manage the reuse of the buffer.",
+      "range": {
+        "startLine": 583,
+        "startChar": 7,
+        "endLine": 583,
+        "endChar": 32
       },
       "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
