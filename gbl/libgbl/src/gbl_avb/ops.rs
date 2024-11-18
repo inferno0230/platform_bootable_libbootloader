@@ -14,7 +14,7 @@
 
 //! Gbl AVB operations.
 
-use crate::{gbl_avb::state::BootStateColor, GblOps};
+use crate::{gbl_avb::error::gbl_to_avb_error, gbl_avb::state::BootStateColor, GblOps};
 use avb::{
     cert_validate_vbmeta_public_key, CertOps, CertPermanentAttributes, IoError, IoResult,
     Ops as AvbOps, PublicKeyForPartitionInfo, SlotVerifyData, SHA256_DIGEST_SIZE,
@@ -45,6 +45,9 @@ pub struct GblAvbOps<'a, T> {
     pub key_versions: [Option<(usize, u64)>; AVB_CERT_NUM_KEY_VERSIONS],
     /// True to use the AVB cert extensions.
     use_cert: bool,
+    /// To identify custom key is used during validate_vbmeta_public_key.
+    /// https://source.android.com/docs/security/features/verifiedboot/boot-flow#locked-devices-with-custom-root-of-trust
+    is_custom_key_used: bool,
 }
 
 impl<'a, 'p, T: GblOps<'p>> GblAvbOps<'a, T> {
@@ -59,6 +62,7 @@ impl<'a, 'p, T: GblOps<'p>> GblAvbOps<'a, T> {
             preloaded_partitions,
             key_versions: [None; AVB_CERT_NUM_KEY_VERSIONS],
             use_cert,
+            is_custom_key_used: false,
         }
     }
 
@@ -134,6 +138,10 @@ impl<'a, 'p, T: GblOps<'p>> GblAvbOps<'a, T> {
 
         Ok(())
     }
+
+    pub fn is_custom_key_used(&self) -> bool {
+        self.is_custom_key_used
+    }
 }
 
 /// A helper function for converting `CStr` to `str`
@@ -189,9 +197,21 @@ impl<'a, 'b, T: GblOps<'b>> AvbOps<'a> for GblAvbOps<'a, T> {
         match self.use_cert {
             true => cert_validate_vbmeta_public_key(self, public_key, public_key_metadata),
             false => {
-                // Not needed yet; eventually we will plumb this through [GblOps].
-                // For now just trust any vbmeta signature.
-                Ok(true)
+                let is_key_matched = match self
+                    .gbl_ops
+                    .avb_validate_vbmeta_public_key(public_key, public_key_metadata)
+                {
+                    Ok(is_custom_key_used) => {
+                        // Save indication that custom key is used.
+                        self.is_custom_key_used = is_custom_key_used;
+                        true
+                    }
+                    // Key mismatch.
+                    Err(Error::SecurityViolation) => false,
+                    Err(e) => return Err(gbl_to_avb_error(e)),
+                };
+
+                Ok(is_key_matched)
             }
         }
     }

@@ -100,8 +100,8 @@ fn avb_verify_slot<'a>(
     .map_err(|e| IntegrationError::from(e.without_verify_data()))?;
 
     // TODO(b/337846185): Handle RED and RED_EIO (AVB_HASHTREE_ERROR_MODE_EIO).
-    // TODO(b/337846185): Handle YELLOW code using validate_vbmeta_public_key.
     let color = match avb_ops.read_is_device_unlocked()? {
+        false if avb_ops.is_custom_key_used() => BootStateColor::Yellow,
         false => BootStateColor::Green,
         true => BootStateColor::Orange,
     };
