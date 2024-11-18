@@ -3,6 +3,460 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "133e0628_f7256db7",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "optional nit: I would maybe use a `_buffer` suffix rather than `_img`, so it indicates more explicitly that in addition to the data there may also be additional buffer space at the end.",
+      "range": {
+        "startLine": 65,
+        "startChar": 23,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6816a001_cac0f26e",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "Should we delete this?",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 33
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a91e5c_9cf060b6",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "This function seem to be generic Rust rather than anything UEFI-specific, could it be moved into libgbl instead?",
+      "range": {
+        "startLine": 188,
+        "startChar": 7,
+        "endLine": 188,
+        "endChar": 28
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50160fe_2a9c61fe",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "Since `size` is `NonZeroUsize` is this case possible? It looks like we only ever use `size` directly or make it bigger.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 9
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92c8e72_cbbbe52b",
+        "filename": "gbl/libefi/src/protocol/block_io.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "I\u0027m still a little fuzzy on when `?Sized` is needed and not, but it\u0027s a little annoying to have to specify this on each call site.\n\nWhat\u0027s the compiler error without `?Sized`? Is it possible to somehow indicate that `SliceMaybeUninit` automatically has `?Sized` so we don\u0027t need to keep putting it in the functions?",
+      "range": {
+        "startLine": 39,
+        "startChar": 43,
+        "endLine": 39,
+        "endChar": 52
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d28eb2bb_8119182e",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "nit: remove this (and I guess as long as we\u0027re here we should add `slot_booted_successfully` as well)",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 44
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae78215_b242fa6d",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "Is this still true?",
+      "range": {
+        "startLine": 153,
+        "startChar": 45,
+        "endLine": 153,
+        "endChar": 56
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a08a184_a2d6cadb",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "Do we need these to be separate lifetimes? It seems like from the compiler\u0027s perspective, the two calls to `ops.get_image_buffer()` both have to return buffers with the same lifetime.",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84d765d_12704692",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "Let\u0027s maybe add a small comment here that in the future we may want to use the on-disk ZBI size as a starting point here instead of hardcoding a large value.",
+      "range": {
+        "startLine": 160,
+        "startChar": 42,
+        "endLine": 160,
+        "endChar": 77
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d94c03e_e433dff6",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 160,
+        "startChar": 98,
+        "endLine": 160,
+        "endChar": 105
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362175b2_4645763f",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "Instead of zeroing out this buffer, can we do something similar to the read-from-disk case where we just leave it uninit for now, and then once we copy the bits over from the loaded ZBI that counts as initialization?\n\nAlthough I suppose that might get a little tricky as we want to add more ZBI items onto it later, which would also entail then converting uninit-to-init as we go.\n\nIf we do need to zero-init this data here, I think it\u0027s definitely worth adding a little unsafe here to just memset the data in a single optimized call and then we can treat it as initialized, rather than doing it byte-by-byte.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 5
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9234687_800af9f7",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "This required size should actually be possible to calculate exactly, since we don\u0027t modify the kernel in the bootloader. If the end state is just the (kernel + scratch), then we\u0027d just need to read slightly more data off disk ahead of time to make sure we request the maximum of (ZBI size on disk, ZBI kernel + scratch size).\n\nWe don\u0027t need to do it now, but maybe add another small comment here.\n\n(Also, in the long run, I think we may want to move away from this mechanism of preloading the image into a buffer ourselves, and instead find the image buffer on-demand in the libavb `get_preloaded_partition()` callback. So maybe we don\u0027t need to worry about optimizing the requested size until we get there)",
+      "range": {
+        "startLine": 183,
+        "startChar": 43,
+        "endLine": 183,
+        "endChar": 79
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aed18a1_0031696d",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 183,
+        "startChar": 100,
+        "endLine": 183,
+        "endChar": 108
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2764a2e_67c8c444",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "Is it possible/useful to fold this into `read_from_partition_sync()`, since reading bytes into the buffer logically serves as initialization?",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 5
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e83d22_76ffb791",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "Sometime after verification succeeds, we should double-check that the kernel image buffer is in fact large enough to leave the requested amount of scratch space after the kernel, to make sure the kernel isn\u0027t going to accidentally clobber other memory.",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 24
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42692012_d68744f1",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "There are some rare cases where ZBI item order matters; in particular, usually with the kernel commandline args, any later args will take precedence over earlier ones.\n\nHere, what this means is that previously any ZBI commandline items in the vbmeta would have taken priority, since they get appended to the entire ZBI before the split. But now, the built-in ZBI items will take priority, since the vbmeta params now live at the beginning of `zbi_items`.\n\nDo we ever actually overwrite kernel commandline args like this? I don\u0027t *think* so. But I wonder if we just want to fold `move_items_after_kernel` into `zircon_verify_kernel` since `zircon_verify_kernel` already has to manipulate `zbi_items` anyway, so that it splits first and then does the vbmeta parameter copying to keep this ordering intact just in case. WDYT?",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 27
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e485e5a2_dbe9bf1d",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 46
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8669990_ec49c4ab",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "As long as we\u0027re here, let\u0027s add some better documentation around the function args. In particular, it would be helpful to indicate that any vbmeta property descriptor containing a ZBI will have that data copied into `zbi_item`.",
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59922ae_d24a8557",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "Is `\u0027c` necessary? I don\u0027t see it used anywhere.",
+      "range": {
+        "startLine": 35,
+        "startChar": 43,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eef0888_1c7099c2",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "nit: `zbi_items` now",
+      "range": {
+        "startLine": 82,
+        "startChar": 57,
+        "endLine": 82,
+        "endChar": 78
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fcafa39_77d5d5af",
         "filename": "gbl/libgbl/src/partition.rs",
         "patchSetId": 17
@@ -19,6 +473,29 @@
         "startChar": 0,
         "endLine": 44,
         "endChar": 99
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42ffc56_82e663bd",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-18T18:49:55Z",
+      "side": 1,
+      "message": "Would it be possible and useful to implement `Deref` and `DerefMut` for `SliceMaybeUninit`? That way IIUC we don\u0027t need to manually forward this set of functions, and users can just treat this as a `\u0026[MaybeUninit\u003cu8\u003e]` directly",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 5
       },
       "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
