@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1368bff6_744199ca",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "133e0628_f7256db7",
+      "range": {
+        "startLine": 65,
+        "startChar": 23,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6816a001_cac0f26e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-18T18:49:55Z",
       "side": 1,
       "message": "Should we delete this?",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 33
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "740aa3f1_2f15b1a6",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6816a001_cac0f26e",
       "range": {
         "startLine": 177,
         "startChar": 8,
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6174418e_177f6478",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d50160fe_2a9c61fe",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 9
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b92c8e72_cbbbe52b",
@@ -106,6 +178,30 @@
       "writtenOn": "2024-11-18T18:49:55Z",
       "side": 1,
       "message": "I\u0027m still a little fuzzy on when `?Sized` is needed and not, but it\u0027s a little annoying to have to specify this on each call site.\n\nWhat\u0027s the compiler error without `?Sized`? Is it possible to somehow indicate that `SliceMaybeUninit` automatically has `?Sized` so we don\u0027t need to keep putting it in the functions?",
+      "range": {
+        "startLine": 39,
+        "startChar": 43,
+        "endLine": 39,
+        "endChar": 52
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0ed277_43a74bc2",
+        "filename": "gbl/libefi/src/protocol/block_io.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "It is needed when compiler doesn\u0027t know the size at compile time. Like in this case when we want to be able to pass slices.\n\nI couldn\u0027t find nice way to avoid this. Since traits by default are `?Sized` I can\u0027t make a super trait to combine it.\n\nAnd without `?Sized` compiler can\u0027t accept slice as an argument for this function.",
+      "parentUuid": "b92c8e72_cbbbe52b",
       "range": {
         "startLine": 39,
         "startChar": 43,
@@ -141,6 +237,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15fd7a7c_af444f7b",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "Removed. I\u0027m not sure what `slot_booted_successfully` do. Is it marking slot somehow based on boot information?",
+      "parentUuid": "d28eb2bb_8119182e",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 44
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ae78215_b242fa6d",
         "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
         "patchSetId": 17
@@ -152,6 +272,30 @@
       "writtenOn": "2024-11-18T18:49:55Z",
       "side": 1,
       "message": "Is this still true?",
+      "range": {
+        "startLine": 153,
+        "startChar": 45,
+        "endLine": 153,
+        "endChar": 56
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f68f19e8_cec60d9c",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "Updated description.",
+      "parentUuid": "0ae78215_b242fa6d",
       "range": {
         "startLine": 153,
         "startChar": 45,
@@ -175,6 +319,30 @@
       "writtenOn": "2024-11-18T18:49:55Z",
       "side": 1,
       "message": "Do we need these to be separate lifetimes? It seems like from the compiler\u0027s perspective, the two calls to `ops.get_image_buffer()` both have to return buffers with the same lifetime.",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7389d00e_32db35ce",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "They can be \"disposed\" separately. This was made to avoid potential issue with compiler, when it wants both buffers to have same lifetime.",
+      "parentUuid": "3a08a184_a2d6cadb",
       "range": {
         "startLine": 158,
         "startChar": 16,
@@ -277,6 +445,102 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20328b99_e8c79386",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d94c03e_e433dff6",
+      "range": {
+        "startLine": 160,
+        "startChar": 98,
+        "endLine": 160,
+        "endChar": 105
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d252662c_520a2d3f",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "I think API would expect to vendor to do some generic allocation for some inputs.\nIn case of `zbi_items`, it is ok to use generic allocation.\n\nApart from this I want to explore using same container for storing kernel and arguments for it. This would mean reading kernel and resizing it\u0027s `zbi_item` to contain scratch space after it.\nAnd then putting all arguments after `kernel+scratch` item.\n\nThis requires some extra work for ZBI container to modify item. I\u0027ll try to do it next. If it\u0027s OK I\u0027m happy to leave TODO/BUG comment. Since single container would be my preference as well.",
+      "parentUuid": "4f320805_d3567513",
+      "range": {
+        "startLine": 160,
+        "startChar": 28,
+        "endLine": 160,
+        "endChar": 40
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0948eeca_c4d57b92",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "I think it should be fine to get images outside and pass them here. This way you should be able to reuse the same image.",
+      "parentUuid": "9d1a316e_9274a53e",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 28
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74cd505c_a376c8fe",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "Added todo for using same container as kernel. As per Yecheng\u0027s comment.",
+      "parentUuid": "e84d765d_12704692",
+      "range": {
+        "startLine": 160,
+        "startChar": 42,
+        "endLine": 160,
+        "endChar": 77
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "362175b2_4645763f",
@@ -290,6 +554,30 @@
       "writtenOn": "2024-11-18T18:49:55Z",
       "side": 1,
       "message": "Instead of zeroing out this buffer, can we do something similar to the read-from-disk case where we just leave it uninit for now, and then once we copy the bits over from the loaded ZBI that counts as initialization?\n\nAlthough I suppose that might get a little tricky as we want to add more ZBI items onto it later, which would also entail then converting uninit-to-init as we go.\n\nIf we do need to zero-init this data here, I think it\u0027s definitely worth adding a little unsafe here to just memset the data in a single optimized call and then we can treat it as initialized, rather than doing it byte-by-byte.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 5
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6733a0e1_c0565cdb",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "We can. It wasn\u0027t very strait forward and complicated logic a bit when we need to append. I want to look at it separately since this change is already rather big.\n\nThere is also `scratch` buffer that is in the same bucket to be made `MaybeUninit`. But was causing a lot of rework.\n\nCreated a bug for this: b/379787423",
+      "parentUuid": "362175b2_4645763f",
       "range": {
         "startLine": 162,
         "startChar": 0,
@@ -346,6 +634,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "023731c7_6e70a720",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "yes. I\u0027ve added comment and bug to track this: b/379778252",
+      "parentUuid": "d9234687_800af9f7",
+      "range": {
+        "startLine": 183,
+        "startChar": 43,
+        "endLine": 183,
+        "endChar": 79
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e6d11b_363ad7de",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aed18a1_0031696d",
+      "range": {
+        "startLine": 183,
+        "startChar": 100,
+        "endLine": 183,
+        "endChar": 108
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2764a2e_67c8c444",
@@ -371,6 +707,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc731e9e_095a1154",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "I tried doing this at the lowest level but there are too many calls inside that go deep to partition read.\n\nChanging partition and algorithm to reading into `ImageBuffer` seems strange. It doesn\u0027t seem that this parts should be aware of ImageBuffer. It might make sense if we switch all API to accept ImageBuffer, which I don\u0027t like.\n\nI definitely can change only upper level `ops.read_from_partition_sync()` but this makes interfaces not consistent.",
+      "parentUuid": "b2764a2e_67c8c444",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 5
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92e83d22_76ffb791",
         "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
         "patchSetId": 17
@@ -382,6 +742,30 @@
       "writtenOn": "2024-11-18T18:49:55Z",
       "side": 1,
       "message": "Sometime after verification succeeds, we should double-check that the kernel image buffer is in fact large enough to leave the requested amount of scratch space after the kernel, to make sure the kernel isn\u0027t going to accidentally clobber other memory.",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 24
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23239d51_b870155f",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "I think we should be checking this at the beginning when allocating buffer. As part of b/379778252.\n\nBut I\u0027ll add separate bug for this in case we don\u0027t go with container.\nb/379787423",
+      "parentUuid": "92e83d22_76ffb791",
       "range": {
         "startLine": 196,
         "startChar": 4,
@@ -417,6 +801,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7291afbc_faa08f27",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "This is good point. It should be resolved when using single container.\n\nBut we can make it work now. The issue was with testing, I had to deal with a lot of logic change. but it should be ok to correct.",
+      "parentUuid": "42692012_d68744f1",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 27
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e485e5a2_dbe9bf1d",
         "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
         "patchSetId": 17
@@ -428,6 +836,30 @@
       "writtenOn": "2024-11-18T18:49:55Z",
       "side": 1,
       "message": "Delete",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 46
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24331239_4c36078d",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e485e5a2_dbe9bf1d",
       "range": {
         "startLine": 232,
         "startChar": 0,
@@ -478,6 +910,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "899f665f_3469b2c0",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a59922ae_d24a8557",
+      "range": {
+        "startLine": 35,
+        "startChar": 43,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eef0888_1c7099c2",
@@ -501,6 +957,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e558e2_8b61dae7",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eef0888_1c7099c2",
+      "range": {
+        "startLine": 82,
+        "startChar": 57,
+        "endLine": 82,
+        "endChar": 78
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae16af71_0b9815c1",
@@ -514,6 +994,30 @@
       "writtenOn": "2024-11-18T23:06:52Z",
       "side": 1,
       "message": "I\u0027m very concerned about doing this. IIUC, after this change, for every call of `zircon_verify_kernel` in a test, 128MB+64MB amount of memory is leaked from the host system. For test such as `test_load_verify_abr_exhaust_retries` which need to call it for 2*ABR_MAX_RETRIES number of times, a significant amount of memory is leaked. Each additional test we add in the future will make it worse. My worry is that this not only affects the reliability of our tests, but may potentially be failing other completely unrelated tasks and tests running on the same machine as well. The Mbedtls library once had a similar issue and it was so bad that the borringssl team had to remove it from their Fuzzing infra because its randomly failing others. We definitely don\u0027t want us to be in that situation.\n\nI\u0027m not sure if it is still feasible to implement buffer release. But if we just have to leak, then we probably should consider moving the call of `get_image_buffer` out of the `zircon_load_verify` API and ask the EFI application code to make sure it\u0027s only called once and manage the reuse of the buffer.",
+      "range": {
+        "startLine": 583,
+        "startChar": 7,
+        "endLine": 583,
+        "endChar": 32
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3ba96f_0555444e",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "Good point. This shouldn\u0027t be too complicated to provide buffers from the test (from vector). This way it shouldn\u0027t leak memory. Let me see if it will work.",
+      "parentUuid": "ae16af71_0b9815c1",
       "range": {
         "startLine": 583,
         "startChar": 7,
@@ -560,6 +1064,30 @@
       "writtenOn": "2024-11-18T18:49:55Z",
       "side": 1,
       "message": "Would it be possible and useful to implement `Deref` and `DerefMut` for `SliceMaybeUninit`? That way IIUC we don\u0027t need to manually forward this set of functions, and users can just treat this as a `\u0026[MaybeUninit\u003cu8\u003e]` directly",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 5
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d3e621_a87a52ed",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-19T05:56:26Z",
+      "side": 1,
+      "message": "Can\u0027t do this.\nI can only implement it for `\u0026dyn SliceMaybeUninit` which makes it not very usable due to casting. And I think it causes issue since casting to dyn object requires it to be `Sized`.\nAs far as I understood it would work for any other type but slices (due to `?Sized` bound).",
+      "parentUuid": "e42ffc56_82e663bd",
       "range": {
         "startLine": 385,
         "startChar": 0,
