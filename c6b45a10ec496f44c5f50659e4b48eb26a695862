@@ -212,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7deecda8_c52c900c",
+        "filename": "gbl/libefi/src/protocol/block_io.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-19T21:26:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2a0ed277_43a74bc2",
+      "range": {
+        "startLine": 39,
+        "startChar": 43,
+        "endLine": 39,
+        "endChar": 52
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d28eb2bb_8119182e",
@@ -249,6 +273,30 @@
       "side": 1,
       "message": "Removed. I\u0027m not sure what `slot_booted_successfully` do. Is it marking slot somehow based on boot information?",
       "parentUuid": "d28eb2bb_8119182e",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 44
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e14a4495_a02ccc53",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-19T21:26:48Z",
+      "side": 1,
+      "message": "Yeah basically we do not want to update anti-rollback versions until we know the slot is successful, otherwise if we update them but then the slot fails to boot we wouldn\u0027t be able to actually fall back to the previous slot.\n\nThis bool just tells the function whether the slot is known-successful, and if so then it will update the anti-rollbacks.",
+      "parentUuid": "15fd7a7c_af444f7b",
       "range": {
         "startLine": 150,
         "startChar": 0,
@@ -343,6 +391,30 @@
       "side": 1,
       "message": "They can be \"disposed\" separately. This was made to avoid potential issue with compiler, when it wants both buffers to have same lifetime.",
       "parentUuid": "3a08a184_a2d6cadb",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1837d1ea_f38be090",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-19T21:26:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7389d00e_32db35ce",
       "range": {
         "startLine": 158,
         "startChar": 16,
@@ -541,6 +613,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f4cbe7_0be2a25c",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-19T21:26:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "74cd505c_a376c8fe",
+      "range": {
+        "startLine": 160,
+        "startChar": 42,
+        "endLine": 160,
+        "endChar": 77
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "362175b2_4645763f",
@@ -719,6 +815,30 @@
       "side": 1,
       "message": "I tried doing this at the lowest level but there are too many calls inside that go deep to partition read.\n\nChanging partition and algorithm to reading into `ImageBuffer` seems strange. It doesn\u0027t seem that this parts should be aware of ImageBuffer. It might make sense if we switch all API to accept ImageBuffer, which I don\u0027t like.\n\nI definitely can change only upper level `ops.read_from_partition_sync()` but this makes interfaces not consistent.",
       "parentUuid": "b2764a2e_67c8c444",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 5
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09806c7_55f6ab0f",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-19T21:26:48Z",
+      "side": 1,
+      "message": "Ack let\u0027s just keep it as-is then.",
+      "parentUuid": "bc731e9e_095a1154",
       "range": {
         "startLine": 189,
         "startChar": 0,
@@ -1088,6 +1208,30 @@
       "side": 1,
       "message": "Can\u0027t do this.\nI can only implement it for `\u0026dyn SliceMaybeUninit` which makes it not very usable due to casting. And I think it causes issue since casting to dyn object requires it to be `Sized`.\nAs far as I understood it would work for any other type but slices (due to `?Sized` bound).",
       "parentUuid": "e42ffc56_82e663bd",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 5
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4239d5e2_c0b3319f",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-19T21:26:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "14d3e621_a87a52ed",
       "range": {
         "startLine": 385,
         "startChar": 0,
