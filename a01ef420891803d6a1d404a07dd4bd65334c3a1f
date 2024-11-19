@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b70dce_eb8133d5",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-19T14:29:31Z",
+      "side": 1,
+      "message": "Make it `Option\u003cbool\u003e` and added a warning message about `GblEfiAvbProtocol` not being provided, so we will not miss it on production devices.",
+      "parentUuid": "d4528755_11ba0dc9",
+      "range": {
+        "startLine": 142,
+        "startChar": 11,
+        "endLine": 142,
+        "endChar": 29
+      },
+      "revId": "a01ef420891803d6a1d404a07dd4bd65334c3a1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aea03b03_0c83c848",
@@ -77,6 +101,30 @@
       "writtenOn": "2024-11-18T23:13:35Z",
       "side": 1,
       "message": "This API is slightly different because it also returns whether the key is custom or not, right? And it looks like there are some specific expectations around the `SecurityViolation` error type?\n\nI think we might want to make this a little more obvious in the API types - returning a `bool` here is misleading because it makes it seem like that value indicates whether the key is valid or not, which is not the case.\n\nWDYT about retuning an enum here instead, something like:\n\n```\nenum VbmetaKeyValidation {\n  kValid,\n  kCustom,\n  kInvalid\n}\n```\n\nThat way the compiler makes it obvious at the call site what the potential return values mean, and there\u0027s no special-case error handling necessary.",
+      "range": {
+        "startLine": 244,
+        "startChar": 8,
+        "endLine": 244,
+        "endChar": 89
+      },
+      "revId": "a01ef420891803d6a1d404a07dd4bd65334c3a1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a797b3_8b21c5f4",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-19T14:29:31Z",
+      "side": 1,
+      "message": "I\u0027m agree.\n\nWhat\u0027s is your opinion on using the same approach for UEFI API as well? That\u0027s how I can get rid of mixing result state between out `bool* is_custom_key` and `EFI_STATUS_SECURITY_VIOLATION`. Maybe something like this:\n\n```\ntypedef enum GBL_EFI_AVB_VBMETA_KEY_VALIDATION {\n  VALID,\n  VALID_CUSTOM,\n  INVALID,\n} GblEfiVbmetaKeyValidation;\n\nEfiStatus (*validate_vbmeta_public_key)(\n    struct GblEfiAvbProtocol* self, const uint8_t* public_key_data,\n    size_t public_key_length, const uint8_t* public_key_metadata,\n    size_t public_key_metadata_length,\n    uint32_t* validation_result /* GblEfiVbmetaKeyValidation */);\n```",
+      "parentUuid": "aea03b03_0c83c848",
       "range": {
         "startLine": 244,
         "startChar": 8,
