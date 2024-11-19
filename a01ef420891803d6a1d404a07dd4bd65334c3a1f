@@ -135,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9fc0538_63afe700",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-19T17:12:09Z",
+      "side": 1,
+      "message": "Yeah that\u0027s a good idea thanks, let\u0027s try that",
+      "parentUuid": "37a797b3_8b21c5f4",
+      "range": {
+        "startLine": 244,
+        "startChar": 8,
+        "endLine": 244,
+        "endChar": 89
+      },
+      "revId": "a01ef420891803d6a1d404a07dd4bd65334c3a1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4458a4f_6fa6687a",
