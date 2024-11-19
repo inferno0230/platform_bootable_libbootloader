@@ -49,7 +49,7 @@ use libgbl::{
         DeviceTreeComponent, DeviceTreeComponentSource, DeviceTreeComponentsRegistry,
         MAXIMUM_DEVICE_TREE_COMPONENTS,
     },
-    gbl_avb::state::BootStateColor,
+    gbl_avb::{error::gbl_to_avb_error, state::BootStateColor},
     ops::{
         AvbIoError, AvbIoResult, CertPermanentAttributes, ImageBuffer, VarInfoSender,
         SHA256_DIGEST_SIZE,
@@ -95,28 +95,6 @@ fn dt_component_to_efi_dt(component: &DeviceTreeComponent) -> GblEfiVerifiedDevi
         },
         device_tree: component.dt.as_ptr() as _,
         selected: component.selected,
-    }
-}
-
-fn efi_error_to_avb_error(error: Error) -> AvbIoError {
-    match error {
-        // EFI_STATUS_OUT_OF_RESOURCES
-        Error::OutOfResources => AvbIoError::Oom,
-        // EFI_STATUS_DEVICE_ERROR
-        Error::DeviceError => AvbIoError::Io,
-        // EFI_STATUS_NOT_FOUND
-        Error::NotFound => AvbIoError::NoSuchValue,
-        // EFI_STATUS_END_OF_FILE
-        Error::EndOfFile => AvbIoError::RangeOutsidePartition,
-        // EFI_STATUS_INVALID_PARAMETER
-        Error::InvalidInput => AvbIoError::InvalidValueSize,
-        // EFI_STATUS_BUFFER_TOO_SMALL
-        Error::BufferTooSmall(required) => {
-            AvbIoError::InsufficientSpace(required.unwrap_or_default())
-        }
-        // EFI_STATUS_UNSUPPORTED
-        Error::Unsupported => AvbIoError::NotImplemented,
-        _ => AvbIoError::NotImplemented,
     }
 }
 
@@ -348,6 +326,25 @@ where
         Ok(())
     }
 
+    fn avb_validate_vbmeta_public_key(
+        &self,
+        public_key: &[u8],
+        public_key_metadata: Option<&[u8]>,
+    ) -> Result<bool> {
+        let protocol = match self
+            .efi_entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<GblAvbProtocol>()
+        {
+            Ok(protocol) => protocol,
+            // Fallback in case AVB protocol isn't implemented.
+            Err(_) => return Ok(false),
+        };
+
+        protocol.validate_vbmeta_public_key(public_key, public_key_metadata)
+    }
+
     fn avb_cert_read_permanent_attributes(
         &mut self,
         attributes: &mut CertPermanentAttributes,
@@ -390,7 +387,7 @@ where
                     vendor_version: vendor_os_version.map_or(null(), |p| p.as_ptr()),
                     vendor_security_patch: vendor_security_patch.map_or(null(), |p| p.as_ptr()),
                 })
-                .map_err(efi_error_to_avb_error),
+                .map_err(gbl_to_avb_error),
             _ => Ok(()),
         }
     }

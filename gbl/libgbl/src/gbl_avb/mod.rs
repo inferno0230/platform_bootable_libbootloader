@@ -14,5 +14,6 @@
 
 //! GBL AVB implementation.
 
+pub mod error;
 pub(crate) mod ops;
 pub mod state;

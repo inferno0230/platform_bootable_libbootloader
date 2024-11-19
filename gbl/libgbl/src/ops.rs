@@ -52,7 +52,6 @@ pub enum Os {
 //
 /* TODO: b/312612203 - needed callbacks:
 missing:
-- validate_public_key_for_partition: None,
 - key management => atx extension in callback =>  atx_ops: ptr::null_mut(), // support optional ATX.
 */
 /// Trait that defines callbacks that can be provided to Gbl.
@@ -240,6 +239,15 @@ pub trait GblOps<'a> {
         _rollback_index_location: usize,
         _index: u64,
     ) -> AvbIoResult<()>;
+
+    /// Validate public key used to execute AVB.
+    ///
+    /// The interface has the same requirement as `avb::Ops::validate_vbmeta_public_key`.
+    fn avb_validate_vbmeta_public_key(
+        &self,
+        public_key: &[u8],
+        public_key_metadata: Option<&[u8]>,
+    ) -> Result<bool, Error>;
 
     /// Reads AVB certificate extension permanent attributes.
     ///
@@ -586,6 +594,14 @@ pub(crate) mod test {
             index: u64,
         ) -> AvbIoResult<()> {
             self.avb_ops.write_rollback_index(rollback_index_location, index)
+        }
+
+        fn avb_validate_vbmeta_public_key(
+            &self,
+            _public_key: &[u8],
+            _public_key_metadata: Option<&[u8]>,
+        ) -> Result<bool, Error> {
+            unimplemented!();
         }
 
         fn avb_cert_read_permanent_attributes(

@@ -54,6 +54,13 @@ typedef struct {
 typedef struct GblEfiAvbProtocol {
   uint64_t revision;
 
+  EfiStatus (*validate_vbmeta_public_key)(struct GblEfiAvbProtocol* self,
+                                          const uint8_t* public_key_data,
+                                          size_t public_key_length,
+                                          const uint8_t* public_key_metadata,
+                                          size_t public_key_metadata_length,
+                                          bool* is_custom_key);
+
   EfiStatus (*handle_verification_result)(
       struct GblEfiAvbProtocol* self,
       const GblEfiAvbVerificationResult* result);
