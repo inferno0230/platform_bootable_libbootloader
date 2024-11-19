@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a26b83_2909972c",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-19T00:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ac01247_8461197e",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "1f89e6179a757f29042f9381b885115572a4d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d13b244_540399af",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-18T19:56:01Z",
       "side": 1,
       "message": "It looks like previously this test was checking the multi-arg behavior (e.g. `slot_unbootable:a`) but now it\u0027s not - was this intentional?",
+      "range": {
+        "startLine": 591,
+        "startChar": 23,
+        "endLine": 591,
+        "endChar": 44
+      },
+      "revId": "1f89e6179a757f29042f9381b885115572a4d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9230606e_983aa665",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-19T00:20:16Z",
+      "side": 1,
+      "message": "The test is still the same. The only change is in the API signature where it requires the caller to always pass a mandatory \u0027\u0026str\u0027 for variable name and additional args. Previously, the variable name and args are mixed together in an iterator.",
+      "parentUuid": "1d13b244_540399af",
       "range": {
         "startLine": 591,
         "startChar": 23,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50be5302_9b68feec",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-19T00:20:16Z",
+      "side": 1,
+      "message": "Because the argument type is now `impl IntoIterator\u003cItem \u003d \u0026\u0027_ str\u003e`, and only an array as a value implement the trait. `IntoIterator` consume `self` so it cannot be a referened. However, it can be `\u0026[].iter().copied()`. But that seems a little complicated.",
+      "parentUuid": "f5ff7b81_2d8dd16e",
+      "range": {
+        "startLine": 72,
+        "startChar": 53,
+        "endLine": 72,
+        "endChar": 55
+      },
+      "revId": "1f89e6179a757f29042f9381b885115572a4d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53b31155_202e3e8a",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-11-18T19:56:01Z",
       "side": 1,
       "message": "optional: since other files assume and depend on this variable name, maybe pull it out to a constant to make it easy to tell where it\u0027s coming from?",
+      "range": {
+        "startLine": 657,
+        "startChar": 16,
+        "endLine": 657,
+        "endChar": 30
+      },
+      "revId": "1f89e6179a757f29042f9381b885115572a4d892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb449b8_8d7af577",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-19T00:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53b31155_202e3e8a",
       "range": {
         "startLine": 657,
         "startChar": 16,
