@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e60782_a942c742",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-20T17:16:12Z",
+      "side": 1,
+      "message": "LG thanks! I\u0027ll just take one last final scan once tests are up and then I think we\u0027re good to go",
+      "revId": "425a2e9c70b1acd05ab00beac9b2e2014887a436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de1843a2_eea141cd",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-20T17:16:12Z",
+      "side": 1,
+      "message": "Just adding a reminder here for myself to come take a quick look once these are in place",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 67
+      },
+      "revId": "425a2e9c70b1acd05ab00beac9b2e2014887a436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
