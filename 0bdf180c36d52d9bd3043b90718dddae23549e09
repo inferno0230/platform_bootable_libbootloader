@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e67e3f9_0aae58e2",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-20T17:55:52Z",
+      "side": 1,
+      "message": "These names should be constants/enums somewhere, since now we\u0027re depending on them staying in sync across multiple places in GBL.\n\nIf we do an enum it might help with pulling this code into a shared location too, since then we could do something like `fn alignment()` on the enum to have it provide the desired alignment rather than defining it inside the allocation function here.",
+      "range": {
+        "startLine": 200,
+        "startChar": 12,
+        "endLine": 200,
+        "endChar": 24
+      },
+      "revId": "0bdf180c36d52d9bd3043b90718dddae23549e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0495e7ee_fe65b2f6",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-20T17:55:52Z",
+      "side": 1,
+      "message": "Aside from the potential optimization mentioned above, isn\u0027t this byte-by-byte initialization the thing that took ~10s during boot? How hard would it be to use unsafe `ptr::write_bytes()` for now to snap them all to 0 using memset instead?",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 7
+      },
+      "revId": "0bdf180c36d52d9bd3043b90718dddae23549e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

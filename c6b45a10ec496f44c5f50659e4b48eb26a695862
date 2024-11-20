@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9f9bc4d_1779dcae",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-20T17:55:52Z",
+      "side": 1,
+      "message": "Ah right, yeah I think as much as possible here should be moved into common code. Things like alignment, image names, even creating the `Layout` object should be the same for all implementation right?\n\nMaybe it doesn\u0027t matter at the moment, I had thought there was some test code that basically repeated all this logic but I can\u0027t find it now, so if this is the only place it\u0027s used it\u0027s not as big of a deal.",
+      "parentUuid": "ae9ea324_c7f1c034",
+      "range": {
+        "startLine": 188,
+        "startChar": 7,
+        "endLine": 188,
+        "endChar": 28
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d50160fe_2a9c61fe",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 17
