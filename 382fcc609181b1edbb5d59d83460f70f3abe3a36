@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eebf8094_0de65001",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-20T18:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3e4804a_cc86d14f",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 32
+      },
+      "revId": "382fcc609181b1edbb5d59d83460f70f3abe3a36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "874b05e1_11d8a722",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-20T17:16:12Z",
       "side": 1,
       "message": "optional: since we\u0027re handling both the success and fail cases here, it might be slightly more readable to `match` rather than using function chaining. e.g. something like:\n\n```\nmatch self.efi_entry\n            .system_table()\n            .boot_services()\n            .find_first_and_open::\u003cGblAvbProtocol\u003e() {\n  Ok(protocol) \u003d\u003e to_avb_validation_status_or_panic(\n                      protocol.validate_vbmeta_public_key(\n                          public_key, public_key_metadata)),\n  Err(e) \u003d\u003e Err(efi_error_to_avb_error(e))\n}\n```",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 44
+      },
+      "revId": "382fcc609181b1edbb5d59d83460f70f3abe3a36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da6ac25_24ae8bdc",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-20T18:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "874b05e1_11d8a722",
       "range": {
         "startLine": 371,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8f72b6_0a0949f2",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-20T18:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adda126a_4b0218b2",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 40
+      },
+      "revId": "382fcc609181b1edbb5d59d83460f70f3abe3a36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4227fb0f_c372e324",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-11-20T17:16:12Z",
       "side": 1,
       "message": "optional: on the other hand, this is a case where a boolean `match` can be a bit more compact:\n\n```\nmatch cert_validate_vbmeta_public_key(self, public_key, public_key_metadata)? {\n  true \u003d\u003e KeyValidationStatus::Valid,\n  false \u003d\u003e KeyValidationStatus::Invalid,\n}\n```",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 17
+      },
+      "revId": "382fcc609181b1edbb5d59d83460f70f3abe3a36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "060826ed_80c89e21",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-20T18:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4227fb0f_c372e324",
       "range": {
         "startLine": 201,
         "startChar": 0,

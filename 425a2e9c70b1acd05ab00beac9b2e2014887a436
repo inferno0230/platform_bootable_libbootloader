@@ -39,6 +39,30 @@
       },
       "revId": "425a2e9c70b1acd05ab00beac9b2e2014887a436",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7cd4121_66d1ebf3",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-20T18:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de1843a2_eea141cd",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 67
+      },
+      "revId": "425a2e9c70b1acd05ab00beac9b2e2014887a436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
