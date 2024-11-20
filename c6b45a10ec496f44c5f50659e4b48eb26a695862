@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae9ea324_c7f1c034",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-20T00:27:31Z",
+      "side": 1,
+      "message": "I thought it could, but it actually allocates buffers. And `libgbl` is `no_std` and no_alloc. Unless we want to add `alloc` feature I don\u0027t think it is worth doing.\n\nMight be worth moving align and size calculation/mapping to libgbl if we want to reuse it.",
+      "parentUuid": "59a91e5c_9cf060b6",
+      "range": {
+        "startLine": 188,
+        "startChar": 7,
+        "endLine": 188,
+        "endChar": 28
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d50160fe_2a9c61fe",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 17
@@ -297,6 +321,30 @@
       "side": 1,
       "message": "Yeah basically we do not want to update anti-rollback versions until we know the slot is successful, otherwise if we update them but then the slot fails to boot we wouldn\u0027t be able to actually fall back to the previous slot.\n\nThis bool just tells the function whether the slot is known-successful, and if so then it will update the anti-rollbacks.",
       "parentUuid": "15fd7a7c_af444f7b",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 44
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44008d4f_431e7b79",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-20T00:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e14a4495_a02ccc53",
       "range": {
         "startLine": 150,
         "startChar": 0,
