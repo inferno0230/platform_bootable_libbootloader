@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7110586_e844b2d4",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-20T01:34:23Z",
+      "side": 1,
+      "message": "Thank you, I\u0027m agree with your point.\n\n\u003e we need to be sure that this becomes a fatal error in the prod build.\n\nRaised `NotImplemented` and handled it on the app side (libgbl::avb::ops) with TODO and warning log, so it would be hard to miss it once we reach the point we can force `GblEfiAvbProtocol` to be implemented.",
+      "parentUuid": "daf23cf7_10ef95d2",
+      "range": {
+        "startLine": 336,
+        "startChar": 29,
+        "endLine": 336,
+        "endChar": 38
+      },
+      "revId": "a01ef420891803d6a1d404a07dd4bd65334c3a1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4528755_11ba0dc9",
@@ -172,6 +196,30 @@
       "writtenOn": "2024-11-18T23:13:35Z",
       "side": 1,
       "message": "Can this be `AvbIoResult` to match the other avb APIs?",
+      "range": {
+        "startLine": 249,
+        "startChar": 9,
+        "endLine": 249,
+        "endChar": 28
+      },
+      "revId": "a01ef420891803d6a1d404a07dd4bd65334c3a1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0181ff_612247a8",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-20T01:34:23Z",
+      "side": 1,
+      "message": "After migrated to validation status enum, can do so.",
+      "parentUuid": "f4458a4f_6fa6687a",
       "range": {
         "startLine": 249,
         "startChar": 9,
