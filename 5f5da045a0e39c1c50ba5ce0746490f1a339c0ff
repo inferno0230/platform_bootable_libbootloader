@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6a210c_169c93cc",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-20T18:54:32Z",
+      "side": 1,
+      "message": "How hard would it be to add a few quick tests with the `MockEfi` fixture to double-check we\u0027re mapping the various return conditions properly?\n\nI can\u0027t remember if we\u0027ve enabled mocking `find_first_and_open` yet, if not then it might be out of scope here.",
+      "range": {
+        "startLine": 362,
+        "startChar": 7,
+        "endLine": 362,
+        "endChar": 37
+      },
+      "revId": "5f5da045a0e39c1c50ba5ce0746490f1a339c0ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68430584_abaa8309",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-20T18:54:32Z",
+      "side": 1,
+      "message": "Would it be relatively easy to add unittests for the updated logic here using `FakeGblOps`? Hopefully it wouldn\u0027t be too complicated, it would just be nice to verify that the mapping to the various `KeyValidationStatus` return values are correct to protect against regression.",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 33
+      },
+      "revId": "5f5da045a0e39c1c50ba5ce0746490f1a339c0ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
