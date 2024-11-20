@@ -38,8 +38,8 @@ use efi::{
     EfiEntry,
 };
 use efi_types::{
-    GblEfiAvbVerificationResult, GblEfiDeviceTreeMetadata, GblEfiImageInfo,
-    GblEfiVerifiedDeviceTree, PARTITION_NAME_LEN_U16,
+    GblEfiAvbKeyValidationStatus, GblEfiAvbVerificationResult, GblEfiDeviceTreeMetadata,
+    GblEfiImageInfo, GblEfiVerifiedDeviceTree, PARTITION_NAME_LEN_U16,
 };
 use fdt::Fdt;
 use gbl_storage::{BlockIo, Disk, Gpt};
@@ -49,7 +49,7 @@ use libgbl::{
         DeviceTreeComponent, DeviceTreeComponentSource, DeviceTreeComponentsRegistry,
         MAXIMUM_DEVICE_TREE_COMPONENTS,
     },
-    gbl_avb::state::BootStateColor,
+    gbl_avb::state::{BootStateColor, KeyValidationStatus},
     ops::{
         AvbIoError, AvbIoResult, CertPermanentAttributes, ImageBuffer, VarInfoSender,
         SHA256_DIGEST_SIZE,
@@ -61,6 +61,17 @@ use libgbl::{
 use safemath::SafeNum;
 use zbi::ZbiContainer;
 use zerocopy::AsBytes;
+
+fn to_avb_validation_status_or_panic(status: GblEfiAvbKeyValidationStatus) -> KeyValidationStatus {
+    match status {
+        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_VALID => KeyValidationStatus::Valid,
+        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_VALID_CUSTOM_KEY => {
+            KeyValidationStatus::ValidCustomKey
+        }
+        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_INVALID => KeyValidationStatus::Invalid,
+        _ => panic!("Unrecognized avb key validation status: {}", status),
+    }
+}
 
 fn avb_color_to_efi_color(color: BootStateColor) -> u32 {
     match color {
@@ -346,6 +357,24 @@ where
     ) -> AvbIoResult<()> {
         // TODO(b/337846185): Switch to use GBL Verified Boot EFI protocol when available.
         Ok(())
+    }
+
+    fn avb_validate_vbmeta_public_key(
+        &self,
+        public_key: &[u8],
+        public_key_metadata: Option<&[u8]>,
+    ) -> AvbIoResult<KeyValidationStatus> {
+        let validation_status = self
+            .efi_entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<GblAvbProtocol>()
+            .and_then(|protocol| {
+                protocol.validate_vbmeta_public_key(public_key, public_key_metadata)
+            })
+            .map_err(efi_error_to_avb_error)?;
+
+        Ok(to_avb_validation_status_or_panic(validation_status))
     }
 
     fn avb_cert_read_permanent_attributes(
