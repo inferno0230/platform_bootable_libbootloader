@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3202a16d_40193e67",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-21T07:27:58Z",
+      "side": 1,
+      "message": "Hi @zyecheng@google.com\nThis idea actually works. I have an implementation and just tested it on RockPi5. The only problem remain is RambootOps mut borrowed ops. So all of the rest gbl_println! after that borrow is unhappy. Do you have a better solution or I need to move those gbl_println! inside the if and duplicate them for both cases?",
+      "parentUuid": "ee17981e_63e543ab",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 77
+      },
+      "revId": "c1b3eb49a37a161112da71f487c07486dcc7558e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9593675_c4def0fd",
         "filename": "gbl/efi/src/fastboot.rs",
         "patchSetId": 5
