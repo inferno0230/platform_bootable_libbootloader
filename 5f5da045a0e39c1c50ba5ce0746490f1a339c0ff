@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd321df2_908dcc05",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-21T18:10:59Z",
+      "side": 1,
+      "message": "It turned easier then I expected. Allowed to mock `BootServices` so we can mock `find_first_and_open` in tests.\n\nAdded basic tests for `avb_validate_vbmeta_public_key`. Will make sure already added methods (both AVB and OS_CONFIG) are covered on the next CLs.\n\nDoes it look good?",
+      "parentUuid": "8d6a210c_169c93cc",
+      "range": {
+        "startLine": 362,
+        "startChar": 7,
+        "endLine": 362,
+        "endChar": 37
+      },
+      "revId": "5f5da045a0e39c1c50ba5ce0746490f1a339c0ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68430584_abaa8309",
         "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
         "patchSetId": 10
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-20T18:54:32Z",
       "side": 1,
       "message": "Would it be relatively easy to add unittests for the updated logic here using `FakeGblOps`? Hopefully it wouldn\u0027t be too complicated, it would just be nice to verify that the mapping to the various `KeyValidationStatus` return values are correct to protect against regression.",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 33
+      },
+      "revId": "5f5da045a0e39c1c50ba5ce0746490f1a339c0ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79dca63d_89329c1f",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-21T18:10:59Z",
+      "side": 1,
+      "message": "Added some basic tests to cover `validate_vbmeta_public_key` and `key_validation_status`. Will make sure further CLs will be covered as well.",
+      "parentUuid": "68430584_abaa8309",
       "range": {
         "startLine": 194,
         "startChar": 7,
