@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b052db7_d6c2aca4",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-21T18:25:33Z",
+      "side": 1,
+      "message": "Very cool, glad it worked so well! Mocking is often a huge pain to set up correctly but when it works it really is quite powerful, thanks for adding these tests",
+      "parentUuid": "cd321df2_908dcc05",
+      "range": {
+        "startLine": 362,
+        "startChar": 7,
+        "endLine": 362,
+        "endChar": 37
+      },
+      "revId": "5f5da045a0e39c1c50ba5ce0746490f1a339c0ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68430584_abaa8309",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Added some basic tests to cover `validate_vbmeta_public_key` and `key_validation_status`. Will make sure further CLs will be covered as well.",
       "parentUuid": "68430584_abaa8309",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 33
+      },
+      "revId": "5f5da045a0e39c1c50ba5ce0746490f1a339c0ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8239d91_46df5b57",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-21T18:25:33Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "79dca63d_89329c1f",
       "range": {
         "startLine": 194,
         "startChar": 7,
