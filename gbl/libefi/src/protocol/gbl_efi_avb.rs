@@ -64,6 +64,58 @@ impl Protocol<'_, GblAvbProtocol> {
         Ok(validation_status)
     }
 
+    /// Wraps `GBL_EFI_AVB_PROTOCOL.read_is_device_unlocked()`.
+    pub fn read_is_device_unlocked(&self) -> Result<bool> {
+        let mut is_unlocked: bool = false;
+
+        // SAFETY:
+        // * `self.interface()?` guarantees `self.interface` is non-null and points to a valid object
+        //   established by `Protocol::new()`.
+        // * `is_unlocked` is a non-null pointer to a `bool` available for write.
+        unsafe {
+            efi_call!(self.interface()?.read_is_device_unlocked, self.interface, &mut is_unlocked)?
+        }
+
+        Ok(is_unlocked)
+    }
+
+    /// Wraps `GBL_EFI_AVB_PROTOCOL.read_rollback_index()`.
+    pub fn read_rollback_index(&self, index_location: usize) -> Result<u64> {
+        let mut rollback_index: u64 = 0;
+
+        // SAFETY:
+        // * `self.interface()?` guarantees `self.interface` is non-null and points to a valid object
+        //   established by `Protocol::new()`.
+        // * `rollback_index` is a valid pointer to a `u64` available for write.
+        unsafe {
+            efi_call!(
+                self.interface()?.read_rollback_index,
+                self.interface,
+                index_location,
+                &mut rollback_index,
+            )?
+        }
+
+        Ok(rollback_index)
+    }
+
+    /// Wraps `GBL_EFI_AVB_PROTOCOL.write_rollback_index()`.
+    pub fn write_rollback_index(&self, index_location: usize, rollback_index: u64) -> Result<()> {
+        // SAFETY:
+        // * `self.interface()?` guarantees `self.interface` is non-null and points to a valid object
+        //   established by `Protocol::new()`.
+        unsafe {
+            efi_call!(
+                self.interface()?.write_rollback_index,
+                self.interface,
+                index_location,
+                rollback_index,
+            )?
+        }
+
+        Ok(())
+    }
+
     /// Wraps `GBL_EFI_AVB_PROTOCOL.handle_verification_result()`.
     pub fn handle_verification_result(
         &self,
@@ -209,4 +261,6 @@ mod test {
             assert!(avb_protocol.handle_verification_result(&verification_result).is_err());
         });
     }
+
+    // TODO/WIP: tests
 }

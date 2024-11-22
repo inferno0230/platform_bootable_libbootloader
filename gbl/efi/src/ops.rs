@@ -341,22 +341,35 @@ where
     }
 
     fn avb_read_is_device_unlocked(&mut self) -> AvbIoResult<bool> {
-        // TODO(b/337846185): Switch to use GBL Verified Boot EFI protocol when available.
-        Ok(true)
+        match self.efi_entry.system_table().boot_services().find_first_and_open::<GblAvbProtocol>()
+        {
+            Ok(protocol) => protocol.read_is_device_unlocked().map_err(efi_error_to_avb_error),
+            Err(_) => Err(AvbIoError::NotImplemented),
+        }
     }
 
-    fn avb_read_rollback_index(&mut self, _rollback_index_location: usize) -> AvbIoResult<u64> {
-        // TODO(b/337846185): Switch to use GBL Verified Boot EFI protocol when available.
-        Ok(0)
+    fn avb_read_rollback_index(&mut self, rollback_index_location: usize) -> AvbIoResult<u64> {
+        match self.efi_entry.system_table().boot_services().find_first_and_open::<GblAvbProtocol>()
+        {
+            Ok(protocol) => protocol
+                .read_rollback_index(rollback_index_location)
+                .map_err(efi_error_to_avb_error),
+            Err(_) => Err(AvbIoError::NotImplemented),
+        }
     }
 
     fn avb_write_rollback_index(
         &mut self,
-        _rollback_index_location: usize,
-        _index: u64,
+        rollback_index_location: usize,
+        index: u64,
     ) -> AvbIoResult<()> {
-        // TODO(b/337846185): Switch to use GBL Verified Boot EFI protocol when available.
-        Ok(())
+        match self.efi_entry.system_table().boot_services().find_first_and_open::<GblAvbProtocol>()
+        {
+            Ok(protocol) => protocol
+                .write_rollback_index(rollback_index_location, index)
+                .map_err(efi_error_to_avb_error),
+            Err(_) => Err(AvbIoError::NotImplemented),
+        }
     }
 
     fn avb_validate_vbmeta_public_key(
@@ -651,4 +664,6 @@ mod test {
 
         assert_eq!(ops.avb_validate_vbmeta_public_key(&[], None), Err(AvbIoError::NotImplemented));
     }
+
+    // TODO/WIP: add tests
 }
