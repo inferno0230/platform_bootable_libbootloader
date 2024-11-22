@@ -166,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eeb0232_a1896739",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-22T12:02:10Z",
+      "side": 1,
+      "message": "Moved alignment to separate `constants.rs` file in `libgbl`.\nWe can cut out more generic code from here later if necessary.",
+      "parentUuid": "b9f9bc4d_1779dcae",
+      "range": {
+        "startLine": 188,
+        "startChar": 7,
+        "endLine": 188,
+        "endChar": 28
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d50160fe_2a9c61fe",
@@ -1063,6 +1087,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "808a340f_0d1a00d9",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-22T12:02:10Z",
+      "side": 1,
+      "message": "Opened a bug to track this b/380409163. Since looks like it would need some noticeable changes to verify function. Or start using single container.",
+      "parentUuid": "7291afbc_faa08f27",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 27
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e485e5a2_dbe9bf1d",
@@ -1123,6 +1171,24 @@
       "writtenOn": "2024-11-18T18:49:55Z",
       "side": 1,
       "message": "As long as we\u0027re here, let\u0027s add some better documentation around the function args. In particular, it would be helpful to indicate that any vbmeta property descriptor containing a ZBI will have that data copied into `zbi_item`.",
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01bd282d_bbe5c4b0",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-22T12:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8669990_ec49c4ab",
       "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -1268,6 +1334,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "326af886_b4b9f710",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-22T12:02:10Z",
+      "side": 1,
+      "message": "I\u0027ve updated tests to allocate buffers and feed them as `ImageBuffer` to ops. So that it can be returned by `get_image_buffer()`.\nThis way memory is released after test is finished.",
+      "parentUuid": "cc3ba96f_0555444e",
+      "range": {
+        "startLine": 583,
+        "startChar": 7,
+        "endLine": 583,
+        "endChar": 32
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fcafa39_77d5d5af",
@@ -1281,6 +1371,30 @@
       "writtenOn": "2024-11-18T04:26:08Z",
       "side": 1,
       "message": "Rust want\u0027s to use `SliceMaybeUninit::get_mut()` by default for some reason. In this case function returns `Result\u003c[MaybeUninit\u003cu8\u003e]\u003e`, which is not what we expect. Had to use full name to get `Option\u003c[u8]\u003e`.\n\nMight be worth renaming trait methods..",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 99
+      },
+      "revId": "c6b45a10ec496f44c5f50659e4b48eb26a695862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840d2229_c9449778",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-22T12:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fcafa39_77d5d5af",
       "range": {
         "startLine": 44,
         "startChar": 0,

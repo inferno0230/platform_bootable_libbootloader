@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09109b61_ed998d67",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-22T12:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e67e3f9_0aae58e2",
+      "range": {
+        "startLine": 200,
+        "startChar": 12,
+        "endLine": 200,
+        "endChar": 24
+      },
+      "revId": "0bdf180c36d52d9bd3043b90718dddae23549e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0495e7ee_fe65b2f6",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-20T17:55:52Z",
       "side": 1,
       "message": "Aside from the potential optimization mentioned above, isn\u0027t this byte-by-byte initialization the thing that took ~10s during boot? How hard would it be to use unsafe `ptr::write_bytes()` for now to snap them all to 0 using memset instead?",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 7
+      },
+      "revId": "0bdf180c36d52d9bd3043b90718dddae23549e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d13b260_396112a3",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-22T12:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0495e7ee_fe65b2f6",
       "range": {
         "startLine": 167,
         "startChar": 0,
