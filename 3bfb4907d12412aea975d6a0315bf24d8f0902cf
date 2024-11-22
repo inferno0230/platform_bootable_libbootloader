@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01967c49_78e4dfad",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-22T20:38:34Z",
+      "side": 1,
+      "message": "Done. check_valid() should always succeed if sync_gpt() is successful. But actually this is unnecessary, I can just get the block size from `disk`. The unwrap() is removed.",
+      "parentUuid": "ad5e6e7a_b8788662",
+      "range": {
+        "startLine": 868,
+        "startChar": 29,
+        "endLine": 868,
+        "endChar": 42
+      },
+      "revId": "3bfb4907d12412aea975d6a0315bf24d8f0902cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e11c084a_2a161d27",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-22T20:12:54Z",
       "side": 1,
       "message": "optional: would it be useful to also snap this down to the block size so that writes can be optimized without needing to worry about partial writes (until the final block)?\n\nIt\u0027s too bad the UEFI APIs don\u0027t differentiate an \"erase\" function (as far as I can tell), since that can be much faster than explicitly writing each byte if the caller doesn\u0027t actually care about the final value. But it probably doesn\u0027t matter too much since this is only ever called from fastboot, not during normal boot.",
+      "range": {
+        "startLine": 272,
+        "startChar": 27,
+        "endLine": 272,
+        "endChar": 52
+      },
+      "revId": "3bfb4907d12412aea975d6a0315bf24d8f0902cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaebdad7_af1a0f66",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-22T20:38:34Z",
+      "side": 1,
+      "message": "Done. Good point. I\u0027ve added logic to first try constructing an aligned, multi-block-sized buffer first for optimization.",
+      "parentUuid": "e11c084a_2a161d27",
       "range": {
         "startLine": 272,
         "startChar": 27,
