@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac9ee17f_95d1e2d5",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-22T22:51:34Z",
+      "side": 1,
+      "message": "In this case `mockall` forces static lifetime for `Option\u003c\u0026\u0027static [u8]\u003e` for `validate_vbmeta_public_key` which is then incompatible with our code under test, so I found it easier to make a manual mock rather then adopt our interface somehow.\n\nWhat do you think?",
+      "parentUuid": "0276de4a_59ac0802",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 5
+      },
+      "revId": "c6977910952f8958c9069dc930d60a31ddac4db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53eec1c9_e3f82ffc",
         "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
         "patchSetId": 1
