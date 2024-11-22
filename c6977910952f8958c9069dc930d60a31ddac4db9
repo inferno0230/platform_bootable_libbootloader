@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dba5a54_68e03a18",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-22T23:03:46Z",
+      "side": 1,
+      "message": "Hmm that\u0027s a bummer :/ I had thought reading https://docs.rs/mockall/latest/mockall/#reference-arguments that reference parameters are handled normally and it\u0027s just reference return values that need to be `\u0027static`. But I often have trouble with the mockall docs so I could definitley be misreading.\n\nYeah if we can\u0027t get the lifetimes to work properly then this is OK. The main thing it\u0027s missing is argument matching, since the input args are discarded, but maybe that\u0027s not super important in our usage.\n\nIf we do need to do this manually though, let\u0027s add some comments to this class to make it obvious this isn\u0027t a real `mockall` mock but our own pseudo-mock.",
+      "parentUuid": "ac9ee17f_95d1e2d5",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 5
+      },
+      "revId": "c6977910952f8958c9069dc930d60a31ddac4db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53eec1c9_e3f82ffc",
         "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
         "patchSetId": 1
