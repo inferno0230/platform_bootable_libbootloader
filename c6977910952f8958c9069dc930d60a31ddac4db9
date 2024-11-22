@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e998b604_615ab1e7",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-22T21:06:04Z",
+      "side": 1,
+      "message": "@dpursell@google.com what is your opinion on this vs single method? I see the value in following libavb API to minimize migration.",
+      "fixSuggestions": [
+        {
+          "fixId": "79c6902c_aea5015e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "  EfiStatus (*read_write_rollback_index)(struct GblEfiAvbProtocol* self,\n                                         size_t index_location,\n                                         uint64_t* rollback_index);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6977910952f8958c9069dc930d60a31ddac4db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
