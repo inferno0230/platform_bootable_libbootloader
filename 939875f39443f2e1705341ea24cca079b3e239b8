@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643bddba_c4c6c014",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-22T23:09:42Z",
+      "side": 1,
+      "message": "Need to update these commands to match the code.",
+      "range": {
+        "startLine": 157,
+        "startChar": 13,
+        "endLine": 157,
+        "endChar": 38
+      },
+      "revId": "939875f39443f2e1705341ea24cca079b3e239b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aae98e9_53f8f2bf",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-11-22T23:09:42Z",
+      "side": 1,
+      "message": "nit: we might as well keep this list alphabetically sorted so it\u0027s easier to check exactly which functions have been implemented.",
+      "range": {
+        "startLine": 932,
+        "startChar": 8,
+        "endLine": 932,
+        "endChar": 15
+      },
+      "revId": "939875f39443f2e1705341ea24cca079b3e239b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
