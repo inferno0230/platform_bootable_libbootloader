@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb730f27_d10bd864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-22T18:21:20Z",
+      "side": 1,
+      "message": "I can\u0027t boot vim3 with this patch applied. ToT aosp/main is fine. To reproduce:\n\n1. Boot vim3 into fastboot mode\n\n2. Stage and boot GBL via fastboot command\n```\nfastboot stage \u003cpath to gbl_aarch64.efi\u003e oem run-staged-efi\n```\n\nI haven\u0027t really spent a lot of time looking into it. If you can test it and have an idea which part of the change might be the cause that\u0027ll be great.",
+      "revId": "cc5c85613c9b28244d032d5b76cfab1036d9d3ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57afd302_54742367",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-22T18:21:20Z",
+      "side": 1,
+      "message": "Documents that it is the responsibility of tests to figure out the expected number of times `GblOps:get_image_buffer()` will be called. Otherwise it can run into completedly unrelated errors.",
+      "range": {
+        "startLine": 504,
+        "startChar": 8,
+        "endLine": 504,
+        "endChar": 52
+      },
+      "revId": "cc5c85613c9b28244d032d5b76cfab1036d9d3ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1671541_25dd2a4d",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-22T18:21:20Z",
+      "side": 1,
+      "message": "We should be more descriptive and hint user to increase the number of buffers provided to ImageBuffersPool",
+      "range": {
+        "startLine": 656,
+        "startChar": 69,
+        "endLine": 656,
+        "endChar": 89
+      },
+      "revId": "cc5c85613c9b28244d032d5b76cfab1036d9d3ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99130b6_b233915d",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-22T18:21:20Z",
+      "side": 1,
+      "message": "Do we have a plan to address this issue? It\u0027s awkward that this is affecting depending crate.",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 98
+      },
+      "revId": "cc5c85613c9b28244d032d5b76cfab1036d9d3ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
