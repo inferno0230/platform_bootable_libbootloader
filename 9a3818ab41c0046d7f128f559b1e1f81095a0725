@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82bf6f7_866cda31",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-23T00:27:57Z",
+      "side": 1,
+      "message": "The lifetime constraint here is unnecessarily too strict. TLDR, the following should solve the gbl_println! issue:\n```\npub struct RambootOps\u003c\u0027b, T\u003e {\n    pub ops: \u0026\u0027b mut T,\n    pub bootimg_buffer: \u0026\u0027b mut [u8],\n}\n\nimpl\u003c\u0027a, T: GblOps\u003c\u0027a\u003e\u003e GblOps\u003c\u0027a\u003e for RambootOps\u003c\u0027_, T\u003e {\n\n```\n\nSpecifically, when you use the same `\u0027a` lifetime notation for both `ops: \u0026\u0027a mut T` and `T: GblOps\u003c\u0027a\u003e`,  it basically means that the external `ops` needs to be borrowed for the same lifetime as anything (`blks` specifically) that is internally borrowed by it, which essentially means the entire function scope of `android_boot_demo()`. This is why compiler doesn\u0027t let you use `ops` even after you are done with `ramboot_ops` which only lives in the `if` scope. Using a separate `\u0027b` lifetime for the `ops` borrow relaxes the constraint and compiler will be able to infer and assigns a different and minimal lifetime for it ,which is the lifetime of the `if` scope only.",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 58
+      },
+      "revId": "9a3818ab41c0046d7f128f559b1e1f81095a0725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b12ec05_c0cf1772",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-23T00:27:57Z",
+      "side": 1,
+      "message": "Thought it\u0027s trivial, let\u0027s add a unittest for this.",
+      "range": {
+        "startLine": 935,
+        "startChar": 8,
+        "endLine": 935,
+        "endChar": 19
+      },
+      "revId": "9a3818ab41c0046d7f128f559b1e1f81095a0725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f9ae90d_b3caca4f",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-23T00:27:57Z",
+      "side": 1,
+      "message": "nit: The ToT has made this list alphabetical. Let\u0027s keep it after you rebase.",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 938,
+        "endChar": 9
+      },
+      "revId": "9a3818ab41c0046d7f128f559b1e1f81095a0725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b70f2f2_2f51af83",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-23T00:27:57Z",
+      "side": 1,
+      "message": "Actually, you can also consider moving the current download buffer into a separate new field inside GblFastboot here, so that it\u0027s easier for `fastboot()` to know where to find the boot image.",
+      "range": {
+        "startLine": 524,
+        "startChar": 13,
+        "endLine": 524,
+        "endChar": 17
+      },
+      "revId": "9a3818ab41c0046d7f128f559b1e1f81095a0725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "365c1ed1_6ef727dc",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-23T00:27:57Z",
+      "side": 1,
+      "message": "I guess there will be a `_resp.send_okay()` to be added here?",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 5
+      },
+      "revId": "9a3818ab41c0046d7f128f559b1e1f81095a0725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8c3261_1f8b2684",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-23T00:27:57Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "9a3818ab41c0046d7f128f559b1e1f81095a0725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
