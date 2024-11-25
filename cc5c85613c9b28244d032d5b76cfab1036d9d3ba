@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57a79b8_bdda3823",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-25T00:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57afd302_54742367",
+      "range": {
+        "startLine": 504,
+        "startChar": 8,
+        "endLine": 504,
+        "endChar": 52
+      },
+      "revId": "cc5c85613c9b28244d032d5b76cfab1036d9d3ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1671541_25dd2a4d",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0dde84_ba9f896a",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-25T00:29:42Z",
+      "side": 1,
+      "message": "Added print and verbose message.\nAlso removed debug prints above.",
+      "parentUuid": "d1671541_25dd2a4d",
+      "range": {
+        "startLine": 656,
+        "startChar": 69,
+        "endLine": 656,
+        "endChar": 89
+      },
+      "revId": "cc5c85613c9b28244d032d5b76cfab1036d9d3ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b99130b6_b233915d",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-11-22T18:21:20Z",
       "side": 1,
       "message": "Do we have a plan to address this issue? It\u0027s awkward that this is affecting depending crate.",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 98
+      },
+      "revId": "cc5c85613c9b28244d032d5b76cfab1036d9d3ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d01abb_b442bf06",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-25T00:29:42Z",
+      "side": 1,
+      "message": "At the moment I don\u0027t know nice way to prevent this. But we can rename functions.",
+      "parentUuid": "b99130b6_b233915d",
       "range": {
         "startLine": 44,
         "startChar": 7,
