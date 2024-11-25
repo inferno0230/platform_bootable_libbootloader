@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56735fd_2508f79b",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-25T17:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "befc0605_d7eb55c6",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 77
+      },
+      "revId": "c1b3eb49a37a161112da71f487c07486dcc7558e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9593675_c4def0fd",
@@ -180,6 +204,30 @@
       "writtenOn": "2024-11-13T17:16:13Z",
       "side": 1,
       "message": "This is a very interesting approach. But there may be a few complications we need to consider. For `fastboot boot` I don\u0027t think we want to",
+      "range": {
+        "startLine": 226,
+        "startChar": 3,
+        "endLine": 228,
+        "endChar": 12
+      },
+      "revId": "c1b3eb49a37a161112da71f487c07486dcc7558e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda13a1e_0ebe73be",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-25T17:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "364781f1_7ce10cf1",
       "range": {
         "startLine": 226,
         "startChar": 3,

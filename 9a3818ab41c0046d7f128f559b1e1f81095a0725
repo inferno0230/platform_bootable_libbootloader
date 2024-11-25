@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8c3a8e_9501bd55",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-25T17:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f82bf6f7_866cda31",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 58
+      },
+      "revId": "9a3818ab41c0046d7f128f559b1e1f81095a0725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b12ec05_c0cf1772",
@@ -60,6 +84,30 @@
       "writtenOn": "2024-11-23T00:27:57Z",
       "side": 1,
       "message": "nit: The ToT has made this list alphabetical. Let\u0027s keep it after you rebase.",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 938,
+        "endChar": 9
+      },
+      "revId": "9a3818ab41c0046d7f128f559b1e1f81095a0725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e807a56_8f65fe0e",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-25T17:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f9ae90d_b3caca4f",
       "range": {
         "startLine": 935,
         "startChar": 0,
@@ -116,6 +164,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c6af57_b802bd77",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-25T17:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "365c1ed1_6ef727dc",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 5
+      },
+      "revId": "9a3818ab41c0046d7f128f559b1e1f81095a0725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f8c3261_1f8b2684",
@@ -129,6 +201,30 @@
       "writtenOn": "2024-11-23T00:27:57Z",
       "side": 1,
       "message": "Is this still needed?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "9a3818ab41c0046d7f128f559b1e1f81095a0725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69265429_56d72f20",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-25T17:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f8c3261_1f8b2684",
       "range": {
         "startLine": 31,
         "startChar": 0,
