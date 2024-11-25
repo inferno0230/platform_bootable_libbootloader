@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e44302c6_b5fb9928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-25T20:17:06Z",
+      "side": 1,
+      "message": "Interesting. Looks like your device has a huge 93K FDT from MMC. Mine is only 1.3K. Let\u0027s try if increasing the size using http://tqr/912510 can solve this for your board.",
+      "parentUuid": "2e3dd79b_2e06374c",
+      "revId": "cc5c85613c9b28244d032d5b76cfab1036d9d3ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57afd302_54742367",
         "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
         "patchSetId": 27
