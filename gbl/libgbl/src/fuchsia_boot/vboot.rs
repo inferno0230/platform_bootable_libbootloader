@@ -169,9 +169,15 @@ mod test {
         assert_eq!(
             ops.avb_ops.rollbacks,
             [
-                (1, 2),
-                (usize::try_from(AVB_CERT_PSK_VERSION_LOCATION).unwrap(), TEST_CERT_PSK_VERSION),
-                (usize::try_from(AVB_CERT_PIK_VERSION_LOCATION).unwrap(), TEST_CERT_PIK_VERSION)
+                (1, Ok(2)),
+                (
+                    usize::try_from(AVB_CERT_PSK_VERSION_LOCATION).unwrap(),
+                    Ok(TEST_CERT_PSK_VERSION)
+                ),
+                (
+                    usize::try_from(AVB_CERT_PIK_VERSION_LOCATION).unwrap(),
+                    Ok(TEST_CERT_PIK_VERSION)
+                )
             ]
             .into()
         );
@@ -229,7 +235,7 @@ mod test {
         let expect_load = load_buffer.to_vec();
         // vbmeta_a has rollback index value 2 at location 1. Setting min rollback value of 3 should
         // cause rollback protection failure.
-        ops.avb_ops.rollbacks.insert(1, 3);
+        ops.avb_ops.rollbacks.insert(1, Ok(3));
         let expect_rollback = ops.avb_ops.rollbacks.clone();
         assert!(zircon_verify_kernel(&mut ops, Some(SlotIndex::A), true, &mut load_buffer).is_err());
         // Failed while device is locked. ZBI items should not be appended.
