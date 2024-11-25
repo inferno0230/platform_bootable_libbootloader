@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fcb256_b5fe9b7c",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-25T17:43:40Z",
+      "side": 1,
+      "message": "`mockall` allows to use `\u0026[u8]` as an argument but forces us to provide `\u0027static` lifetime for `Option\u003c\u0026[u8]\u003e`.\n\n\u003e If we do need to do this manually though, let\u0027s add some comments to this class to make it obvious this isn\u0027t a real mockall mock but our own pseudo-mock\n\nDone",
+      "parentUuid": "8dba5a54_68e03a18",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 5
+      },
+      "revId": "c6977910952f8958c9069dc930d60a31ddac4db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53eec1c9_e3f82ffc",
@@ -85,6 +109,30 @@
       "writtenOn": "2024-11-22T22:33:05Z",
       "side": 1,
       "message": "nit: line length (same for other functions below)",
+      "range": {
+        "startLine": 72,
+        "startChar": 95,
+        "endLine": 72,
+        "endChar": 101
+      },
+      "revId": "c6977910952f8958c9069dc930d60a31ddac4db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed320a2_accbf527",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-25T17:43:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53eec1c9_e3f82ffc",
       "range": {
         "startLine": 72,
         "startChar": 95,
