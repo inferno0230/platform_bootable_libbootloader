@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e3dd79b_2e06374c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-25T06:17:46Z",
+      "side": 1,
+      "message": "I\u0027ve tried with and w/o the CL and it fails. Is pre-build u-boot enough? Or do I need to get newer version to test it working?\n\nI\u0027m not sure it even gets to GBL, since I don\u0027t see GBL hello message\n```\n****Generic Bootloader Application****\n```\n\nIs it the issue you are experiencing?\n```\nUSB RESET\nSPEED ENUM\n\nUSB RESET\nSPEED ENUM\ncmd cb_download is download:00149400\nStarting download of 1348608 bytes\n..........\ndownloading of 1348608 bytes finished\nAdding EFI Amlogic SD eMMC disk..\nDram bank 0 has 0xd8000000\nZBI_MEM_RANGE_RAM is 0xe0000000 (3.500 GiB) in 1 bank(s)\nFailed to retrieve Board Revision\nNo FDT found in global data\ndtb_read_shortcut()-3412: short cut in...\nDTB partition found (size:262144), adding FDT (size:93274) to ZBI\nFailed to add board zbi items to FDT -3\nEFI app returns\nresetting ...\n```",
+      "parentUuid": "fb730f27_d10bd864",
+      "revId": "cc5c85613c9b28244d032d5b76cfab1036d9d3ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57afd302_54742367",
         "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
         "patchSetId": 27
@@ -149,6 +167,30 @@
       "side": 1,
       "message": "At the moment I don\u0027t know nice way to prevent this. But we can rename functions.",
       "parentUuid": "b99130b6_b233915d",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 98
+      },
+      "revId": "cc5c85613c9b28244d032d5b76cfab1036d9d3ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d515579_3269fd73",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-25T06:17:46Z",
+      "side": 1,
+      "message": "I found the reason for this.\nIt looks like it is happening only on arrays as opposed to slices.\n\nArrays don\u0027t really have `get_mut()` method implemented. And we only can call it because rust can do type coercion from array to slice: `[u8;N] -\u003e \u0026[u8]`.\n\nIn this case looks like rust silently picks coercion to `SliceMaybeUninit` as opposed to `\u0026[u8]`\n\nAfter removing implementation of `SliceMaybeUninit` for arrays it works as expected. Since this implementation was just a convenience and used only in tests, I think it is good solution to the problem.",
+      "parentUuid": "c6d01abb_b442bf06",
       "range": {
         "startLine": 44,
         "startChar": 7,
