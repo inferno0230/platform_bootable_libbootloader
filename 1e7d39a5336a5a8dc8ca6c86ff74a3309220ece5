@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0bc4c1_c5d330d2",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-25T20:06:33Z",
+      "side": 1,
+      "message": "We don\u0027t know this only from the unsafe code it docs. I think the right way of doing this is to push the requirement to the unsafe function and refer it in the local unsafe doc: i.e.\n\n```\n/// # Safety:\n///\n/// Caller must guaranteed that `is_unlocked_ptr` points to a valid bool variable.\nunsafe extern \"C\" fn c_return_true() {\n    // SAFETY: By safety requirement of  this function, is_unlocked_ptr is a valid pointer\n    unsafe {*is_unlocked_ptr \u003d true};\n}\n```",
+      "range": {
+        "startLine": 273,
+        "startChar": 12,
+        "endLine": 273,
+        "endChar": 89
+      },
+      "revId": "1e7d39a5336a5a8dc8ca6c86ff74a3309220ece5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041cc402_f7f6a7c2",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-25T20:06:33Z",
+      "side": 1,
+      "message": "Optional: I usually prefer to take the semicolon out of the unsafe block, i.e. `unsafe {*is_unlocked_ptr \u003d true};` to prevent rust-format from giving me unnecessary extra lines",
+      "range": {
+        "startLine": 274,
+        "startChar": 12,
+        "endLine": 276,
+        "endChar": 13
+      },
+      "revId": "1e7d39a5336a5a8dc8ca6c86ff74a3309220ece5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc674cc2_a2041d2b",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-25T20:06:33Z",
+      "side": 1,
+      "message": "I think we might need to move this into the subscope below and switch to use `avb_ops.read_is_device_unlocked()` to use the fallback implementation. i.e.\n```\n    {\n        // Verifies the kernel.\n        let part \u003d zircon_part_name(slot);\n        let preloaded \u003d [(part, \u0026kernel[..])];\n        let mut avb_ops \u003d GblAvbOps::new(gbl_ops, \u0026preloaded[..], true);\n        // Determines verify flags and error mode.\n        let unlocked \u003d avb_ops.read_is_device_unlocked()?;\n        let mode \u003d HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_EIO; // Don\u0027t care for fuchsia\n        let flag \u003d match unlocked {\n            true \u003d\u003e SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_ALLOW_VERIFICATION_ERROR,\n            _ \u003d\u003e SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE,\n        };\n```\n\nOtherwise this will start breaking some of our Fuchsia development boards since they are not ready to handled error in reading lock state.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "1e7d39a5336a5a8dc8ca6c86ff74a3309220ece5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
