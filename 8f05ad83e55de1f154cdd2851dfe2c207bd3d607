@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77529b06_2ea358d0",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-26T17:46:54Z",
+      "side": 1,
+      "message": "We need to check if there is actually a boot image downloaded. If there is not, we don\u0027t want android_boot_demo to try loading from it.",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 5
+      },
+      "revId": "8f05ad83e55de1f154cdd2851dfe2c207bd3d607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5269efe_c062f927",
         "filename": "gbl/efi/src/fastboot.rs",
         "patchSetId": 13
@@ -31,6 +54,24 @@
       "writtenOn": "2024-11-26T15:22:06Z",
       "side": 1,
       "message": "Switching to fastboot-provided `boot` by layering IO-related gbl_ops callbacks is a convenient approach to prototype, but may be not powerful enough for the production solution.\n\nFor example we must not use fastboot-provided `boot` if device is locked, so I think it may be better to have this logic explicitly implemented on the app level (`libgbl/android_boot/mod.rs`) rather then IO layer.\n\nWhat do you think on expanding `gbl_ops` API to allow FB to modify `boot` buffer, and application side to obtain it. Maybe something like this?\n\n```\n/// To expose `boot` buffer used by `fastboot boot` command. \nfn fastboot_boot_buffer(\u0026self) -\u003e Result\u003cOption\u003cImageBuffer\u003c...\u003e\u003e\u003e\n```\n\n@zyecheng@google.com What is your opinion on extending `gbl_ops` by adding `boot` buffer related method/s, so we can implement `fastboot boot`?",
+      "revId": "8f05ad83e55de1f154cdd2851dfe2c207bd3d607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f47265fe_a3fd304a",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-26T17:46:54Z",
+      "side": 1,
+      "message": "Thanks for the thought. The fastboot module [GblFastboot](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libgbl/src/fastboot/mod.rs;l\u003d122) has access to the same instance of GblOps. My current plan is to let each individual fastboot command handler queries the lock state internally if the command has be guarded. But let me know if I\u0027m missing some cases.\n\nThere is a `GblOps::get_image_buffer()` that was added for purpose like this. But it still has some design issues that are being solved before it can be used. So for  now, I think it\u0027s ok to pass in some buffer for GblFastboot to copy out the downloaded boot image as an initial solution.\n\nHowever long term, instead of copying out boot image, I\u0027m thinking of doing the load/verify step directly inside the `fastboot boot` handler and returns the loaded slices when exiting fastboot, similar to what `load_android_simple` does. This allows us to report invalid images sent by users and allow them to retry instead of silently proceeding and panic later. A RambooOps such as this is easier for me do the refactor later.",
+      "parentUuid": "6d7ecead_fb7f42c8",
       "revId": "8f05ad83e55de1f154cdd2851dfe2c207bd3d607",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
