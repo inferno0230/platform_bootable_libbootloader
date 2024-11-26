@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02a03c5b_e143edb0",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 30
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-26T00:38:26Z",
+      "side": 1,
+      "message": "Looks like that function uses clone to fill elements. And we wanted to make initialisation efficiently using `memset`.\n\nIf `fill()` uses memset like logic I\u0027m happy to use it.",
+      "parentUuid": "3d22a7d1_b2037603",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 5
+      },
+      "revId": "6859739af98f7c569d50ac641e6b467f656377ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3b0af76_093f2b64",
         "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
         "patchSetId": 30
@@ -37,6 +61,24 @@
       "writtenOn": "2024-11-25T18:09:13Z",
       "side": 1,
       "message": "This is only valid if `zbi_items_img` has a no bytes used so far.\n\nThis would be more obviously right if you used `tail().len()`, as that\u0027s the number of bytes you wrote, but if you really want to use `capacity`, you should mention in your precondition that `zbi_items_img` has a 0-length used segment.",
+      "revId": "6859739af98f7c569d50ac641e6b467f656377ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939ac583_1a3b2e33",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 30
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-26T00:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3b0af76_093f2b64",
       "revId": "6859739af98f7c569d50ac641e6b467f656377ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +96,24 @@
       "writtenOn": "2024-11-25T18:09:13Z",
       "side": 1,
       "message": "Nit: The safety block lint might trigger on this without a `:` here. Doc itself is fine.",
+      "revId": "6859739af98f7c569d50ac641e6b467f656377ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0547dfb5_bafb9b0b",
+        "filename": "gbl/libgbl/src/image_buffer.rs",
+        "patchSetId": 30
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-26T00:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9546f1f_98d13ebf",
       "revId": "6859739af98f7c569d50ac641e6b467f656377ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -81,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39393f11_a852437c",
+        "filename": "gbl/libgbl/src/image_buffer.rs",
+        "patchSetId": 30
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-26T00:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a304d44f_2bfff40d",
+      "range": {
+        "startLine": 98,
+        "startChar": 28,
+        "endLine": 98,
+        "endChar": 39
+      },
+      "revId": "6859739af98f7c569d50ac641e6b467f656377ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74286c92_0af418e1",
@@ -98,6 +182,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24c732b_533d3086",
+        "filename": "gbl/libgbl/src/image_buffer.rs",
+        "patchSetId": 30
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-26T00:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74286c92_0af418e1",
+      "revId": "6859739af98f7c569d50ac641e6b467f656377ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "473b54b8_de12da46",
@@ -111,6 +213,30 @@
       "writtenOn": "2024-11-25T18:09:13Z",
       "side": 1,
       "message": "Not a safety issue, but I would find the concept that capacities need to be identical surprising. This is not how, for example, vectors work.",
+      "range": {
+        "startLine": 148,
+        "startChar": 8,
+        "endLine": 148,
+        "endChar": 43
+      },
+      "revId": "6859739af98f7c569d50ac641e6b467f656377ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "856d98ec_07edb0c4",
+        "filename": "gbl/libgbl/src/image_buffer.rs",
+        "patchSetId": 30
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-26T00:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "473b54b8_de12da46",
       "range": {
         "startLine": 148,
         "startChar": 8,

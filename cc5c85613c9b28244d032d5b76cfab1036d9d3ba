@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63778118_44fdffa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-26T00:38:26Z",
+      "side": 1,
+      "message": "Thanks! With this u-boot I can see the issue. GBL gets to \"Booting from slot: ...\" and reboots.\n\nI found that \u0027aarch64\u0027 boot was parsing incorrect container to retrieve \u0027entry\u0027 (after this CL changes). After changing it starts working.",
+      "parentUuid": "e44302c6_b5fb9928",
+      "revId": "cc5c85613c9b28244d032d5b76cfab1036d9d3ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57afd302_54742367",
