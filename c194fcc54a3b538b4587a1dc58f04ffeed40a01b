@@ -16,6 +16,92 @@
       "message": "Added some tests for new methods. I think this is last bit unless there are more comments.",
       "revId": "c194fcc54a3b538b4587a1dc58f04ffeed40a01b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "027da58c_7829f368",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-26T07:17:30Z",
+      "side": 1,
+      "message": "A few more comments and we can land.",
+      "revId": "c194fcc54a3b538b4587a1dc58f04ffeed40a01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3112d283_b3d95403",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 35
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-26T07:17:30Z",
+      "side": 1,
+      "message": "nit: prefer to use \u0027e for consistency and clarity since we have multiple lifetimes",
+      "range": {
+        "startLine": 500,
+        "startChar": 25,
+        "endLine": 500,
+        "endChar": 27
+      },
+      "revId": "c194fcc54a3b538b4587a1dc58f04ffeed40a01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d075c0b_72c7555d",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 35
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-26T07:17:30Z",
+      "side": 1,
+      "message": "As discussed, we should also note that this is not as efficient as kernel-only relocation because we are now copying the data item which is the bulk part of ZBI. This needs to be considered when investigating b/379778252",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 206,
+        "endChar": 51
+      },
+      "revId": "c194fcc54a3b538b4587a1dc58f04ffeed40a01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d19fba0_7bad116c",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 35
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-26T07:17:30Z",
+      "side": 1,
+      "message": "This trait needs to be marked unsafe now. Because if implementation does not guarantee filling all the buffer, it can cause undefined behavior now.\n\nWe need to document the safety requirement and justify all existing implementation sites. This is necessary for the safety justification of `kernel_img.advance_used(image_length).unwrap();` to hold.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "c194fcc54a3b538b4587a1dc58f04ffeed40a01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

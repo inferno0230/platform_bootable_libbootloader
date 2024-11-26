@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f612e4e_e3a1d24f",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 34
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-26T07:17:30Z",
+      "side": 1,
+      "message": "nit: accept",
+      "range": {
+        "startLine": 429,
+        "startChar": 46,
+        "endLine": 429,
+        "endChar": 52
+      },
+      "revId": "b2450b54f0bfee5af38d7e31912dd5624636f30a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3304996_c2f313ee",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 34
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-26T07:17:30Z",
+      "side": 1,
+      "message": "We can do it later but I still think it\u0027s worthwhile to explore the option. In my understanding, `Disk::read` should be the only place that needs to call `.into()`. All internal functions take  `Wrapper` directly and all other public APIs simply forwards `Into\u003cWrapper\u003e`. With `impl DeferMut\u003cTarget \u003d [MaybeUninit\u003cu8\u003e]\u003e for Wrapper`, we should get all these `as_mut/get_mut/len/[idx]` for free.",
+      "range": {
+        "startLine": 428,
+        "startChar": 50,
+        "endLine": 429,
+        "endChar": 17
+      },
+      "revId": "b2450b54f0bfee5af38d7e31912dd5624636f30a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e044ea67_5e4f6e3f",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 34
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-26T07:17:30Z",
+      "side": 1,
+      "message": "This is weird. We should never need to clone from an uninitialized buffer. Can this be `\u0026[u8]`?",
+      "range": {
+        "startLine": 461,
+        "startChar": 35,
+        "endLine": 461,
+        "endChar": 73
+      },
+      "revId": "b2450b54f0bfee5af38d7e31912dd5624636f30a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

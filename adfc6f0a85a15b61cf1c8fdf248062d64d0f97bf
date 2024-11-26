@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb46d9fc_c35e2f04",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 31
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-26T07:17:30Z",
+      "side": 1,
+      "message": "nit: docs for \u0027e",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 67
+      },
+      "revId": "adfc6f0a85a15b61cf1c8fdf248062d64d0f97bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
