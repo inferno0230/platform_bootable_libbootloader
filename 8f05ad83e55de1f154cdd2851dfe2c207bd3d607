@@ -96,6 +96,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce4a8b3b_2fb8bffc",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-26T23:39:05Z",
+      "side": 1,
+      "message": "Sure we can take a closer look at the details once we have a CL. Yes I\u0027m thinking of reusing common load/verify API for both disk boot and ramboot as much as possible. Behaviors that need to be different will ideally be implemented in the RambootOps override. But of course, I\u0027m naively assuming that everything else such as handling of vendor ramdisk, dtb are the same. If there is also major difference in those aspects then we probably have to either wirte a `load_android_ramboot` or let `load_android_simple` be aware of the ramboot context. Definitely let me know if you see any issue such as these that may prevent this from being feasible.",
+      "parentUuid": "e179abb6_f7d7e291",
+      "revId": "8f05ad83e55de1f154cdd2851dfe2c207bd3d607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69d6cf3f_11074e1a",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 13
