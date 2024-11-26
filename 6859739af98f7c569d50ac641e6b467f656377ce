@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27902b99_60046f3c",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 30
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-11-26T00:58:16Z",
+      "side": 1,
+      "message": "It does use `clone`, which in complex cases could fail to optimize, but if you\u0027re using `-C opt-level\u003d2`, this does just become `memset`:\n\nhttps://godbolt.org/z/qMGbh67Y7\n\nWith `-C opt-level \u003d 1`, it becomes a loop around a 0 move:\n\nhttps://godbolt.org/z/643ETs95T\n\nI agree it would be nicer if there was a `fill_copy` or similar that wouldn\u0027t rely as heavily on the compiler, but if optimization is on, this is going to be either literal `memset` or `memset`-adjacent.",
+      "parentUuid": "02a03c5b_e143edb0",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 5
+      },
+      "revId": "6859739af98f7c569d50ac641e6b467f656377ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3b0af76_093f2b64",
         "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
         "patchSetId": 30
