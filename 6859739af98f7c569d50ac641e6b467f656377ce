@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1472679a_d74e5558",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 30
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-26T01:15:16Z",
+      "side": 1,
+      "message": "Sounds good. I actually prefered to use `fill()` but was a bit worried that it is experimental API.",
+      "parentUuid": "02a03c5b_e143edb0",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 5
+      },
+      "revId": "6859739af98f7c569d50ac641e6b467f656377ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3b0af76_093f2b64",
