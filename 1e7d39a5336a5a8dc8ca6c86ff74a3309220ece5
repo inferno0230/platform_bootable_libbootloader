@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea26b507_5536613f",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-26T01:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f0bc4c1_c5d330d2",
+      "range": {
+        "startLine": 273,
+        "startChar": 12,
+        "endLine": 273,
+        "endChar": 89
+      },
+      "revId": "1e7d39a5336a5a8dc8ca6c86ff74a3309220ece5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "041cc402_f7f6a7c2",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a14b77_35a55cbb",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-26T01:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "041cc402_f7f6a7c2",
+      "range": {
+        "startLine": 274,
+        "startChar": 12,
+        "endLine": 276,
+        "endChar": 13
+      },
+      "revId": "1e7d39a5336a5a8dc8ca6c86ff74a3309220ece5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc674cc2_a2041d2b",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-11-25T20:06:33Z",
       "side": 1,
       "message": "I think we might need to move this into the subscope below and switch to use `avb_ops.read_is_device_unlocked()` to use the fallback implementation. i.e.\n```\n    {\n        // Verifies the kernel.\n        let part \u003d zircon_part_name(slot);\n        let preloaded \u003d [(part, \u0026kernel[..])];\n        let mut avb_ops \u003d GblAvbOps::new(gbl_ops, \u0026preloaded[..], true);\n        // Determines verify flags and error mode.\n        let unlocked \u003d avb_ops.read_is_device_unlocked()?;\n        let mode \u003d HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_EIO; // Don\u0027t care for fuchsia\n        let flag \u003d match unlocked {\n            true \u003d\u003e SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_ALLOW_VERIFICATION_ERROR,\n            _ \u003d\u003e SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE,\n        };\n```\n\nOtherwise this will start breaking some of our Fuchsia development boards since they are not ready to handled error in reading lock state.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "1e7d39a5336a5a8dc8ca6c86ff74a3309220ece5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af81f15a_325e24b2",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-11-26T01:15:37Z",
+      "side": 1,
+      "message": "Very good catch, migrated to `avb_ops`, I think it should work on Fuchsia now.",
+      "parentUuid": "bc674cc2_a2041d2b",
       "range": {
         "startLine": 44,
         "startChar": 0,
