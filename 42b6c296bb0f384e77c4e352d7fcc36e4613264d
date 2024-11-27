@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65613343_394feb37",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-27T21:40:24Z",
+      "side": 1,
+      "message": "Since you check magic, this block can be simplified into\n```\nlet mut bootimg_buffer \u003d \u0026mut vec![0u8; 128 * 1024 * 1024][..];\n\nmatch ops.should_stop_in_fastboot() {\n    Ok(true) \u003d\u003e fastboot(\u0026mut ops, \u0026mut bootimg_buffer)?,\n    Err(e) \u003d\u003e {\n        gbl_println!(ops, \"Warning: error while checking fastboot trigger ({:?})\", e);\n        gbl_println!(ops, \"Ignoring error and continuing with normal boot\");\n    }\n    _ \u003d\u003e {}\n}\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "42b6c296bb0f384e77c4e352d7fcc36e4613264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d15dfba9_e12cef66",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-27T21:40:24Z",
+      "side": 1,
+      "message": "Use `bootimg_buffer.starts_with(b\"ANDROID!\")`",
+      "range": {
+        "startLine": 59,
+        "startChar": 44,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "42b6c296bb0f384e77c4e352d7fcc36e4613264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45ad3a4b_6e9fdc43",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-27T21:40:24Z",
+      "side": 1,
+      "message": "boot",
+      "range": {
+        "startLine": 394,
+        "startChar": 49,
+        "endLine": 394,
+        "endChar": 55
+      },
+      "revId": "42b6c296bb0f384e77c4e352d7fcc36e4613264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2409c94e_1d73b746",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-27T21:40:24Z",
+      "side": 1,
+      "message": "When you are fixing tests in this file, you can simply passe a `\u0026mut []` which is valid for any liftime\n```\n#[test]\nfn test_get_var_gbl() {\n    ...\n    let mut gbl_fb \u003d GblFastboot::new(\u0026mut gbl_ops, parts, Task::run, \u0026tasks, \u0026dl_buffers, \u0026mut []);\n    ...\n}\n```\nlikewise for `run_gbl_fastboot`",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 34
+      },
+      "revId": "42b6c296bb0f384e77c4e352d7fcc36e4613264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
