@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ceab914_2d779cbf",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 35
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-27T01:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3112d283_b3d95403",
+      "range": {
+        "startLine": 500,
+        "startChar": 25,
+        "endLine": 500,
+        "endChar": 27
+      },
+      "revId": "c194fcc54a3b538b4587a1dc58f04ffeed40a01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d075c0b_72c7555d",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e49513_59c0517a",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 35
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-27T01:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d075c0b_72c7555d",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 206,
+        "endChar": 51
+      },
+      "revId": "c194fcc54a3b538b4587a1dc58f04ffeed40a01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d19fba0_7bad116c",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-11-26T07:17:30Z",
       "side": 1,
       "message": "This trait needs to be marked unsafe now. Because if implementation does not guarantee filling all the buffer, it can cause undefined behavior now.\n\nWe need to document the safety requirement and justify all existing implementation sites. This is necessary for the safety justification of `kernel_img.advance_used(image_length).unwrap();` to hold.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "c194fcc54a3b538b4587a1dc58f04ffeed40a01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee0c02d_46337f83",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 35
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-27T01:24:57Z",
+      "side": 1,
+      "message": "Made `BlockIo` trait unsafe, added comments for this.\nDidn\u0027t make unsafe trait for EFI block protocol reads, since EFI protocol description says:\n```\nAll the blocks are read, or an error is returned.\n```",
+      "parentUuid": "4d19fba0_7bad116c",
       "range": {
         "startLine": 67,
         "startChar": 0,

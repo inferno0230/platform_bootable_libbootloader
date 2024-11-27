@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e369a1_08ddfa26",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 34
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-27T01:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f612e4e_e3a1d24f",
+      "range": {
+        "startLine": 429,
+        "startChar": 46,
+        "endLine": 429,
+        "endChar": 52
+      },
+      "revId": "b2450b54f0bfee5af38d7e31912dd5624636f30a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e044ea67_5e4f6e3f",
@@ -60,6 +84,30 @@
       "writtenOn": "2024-11-26T07:17:30Z",
       "side": 1,
       "message": "This is weird. We should never need to clone from an uninitialized buffer. Can this be `\u0026[u8]`?",
+      "range": {
+        "startLine": 461,
+        "startChar": 35,
+        "endLine": 461,
+        "endChar": 73
+      },
+      "revId": "b2450b54f0bfee5af38d7e31912dd5624636f30a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80423e4b_36824e61",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 34
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-11-27T01:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e044ea67_5e4f6e3f",
       "range": {
         "startLine": 461,
         "startChar": 35,
