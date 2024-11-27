@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4380fc45_e60e00ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-11-27T17:29:23Z",
+      "side": 1,
+      "message": "Ping me if the +2 vote gets reset after rebase",
+      "revId": "cf5148bdbd13f4503b62d78d4a6dccff01ecf20f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
