@@ -41,6 +41,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00aebcb0_27978d6d",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-27T19:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5269efe_c062f927",
+      "revId": "8f05ad83e55de1f154cdd2851dfe2c207bd3d607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d7ecead_fb7f42c8",
