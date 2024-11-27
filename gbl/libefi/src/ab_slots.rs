@@ -173,7 +173,7 @@ mod test {
         GBL_EFI_BOOT_REASON_GBL_EFI_WATCHDOG as REASON_WATCHDOG,
     };
     use gbl::{
-        ops::{AvbIoResult, CertPermanentAttributes, VarInfoSender, SHA256_DIGEST_SIZE},
+        ops::{AvbIoResult, CertPermanentAttributes, SHA256_DIGEST_SIZE},
         partition::GblDisk,
         slots::{Bootability, Cursor, RecoveryTarget, UnbootableReason},
         Gbl, GblOps, Os, Result as GblResult,
@@ -191,7 +191,6 @@ mod test {
         fmt::Write,
         mem::align_of,
         num::NonZeroUsize,
-        str::Split,
         sync::atomic::{AtomicBool, AtomicU32, Ordering},
     };
     use zbi::ZbiContainer;
@@ -382,16 +381,16 @@ mod test {
             unimplemented!();
         }
 
-        fn fastboot_variable(
+        fn fastboot_variable<'t>(
             &mut self,
-            _: &str,
-            _: Split<'_, char>,
+            _: &CStr,
+            _: impl Iterator<Item = &'t CStr> + Clone,
             _: &mut [u8],
         ) -> Result<usize> {
             unimplemented!()
         }
 
-        async fn fastboot_send_all_variables(&mut self, _: &mut impl VarInfoSender) -> Result<()> {
+        fn fastboot_visit_all_variables(&mut self, _: impl FnMut(&[&CStr], &CStr)) -> Result<()> {
             unimplemented!()
         }
     }
