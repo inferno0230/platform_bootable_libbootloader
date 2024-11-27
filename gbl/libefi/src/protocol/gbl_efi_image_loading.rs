@@ -88,6 +88,22 @@ impl EfiImageBuffer {
     pub fn take(mut self) -> &'static mut [MaybeUninit<u8>] {
         self.buffer.take().unwrap()
     }
+
+    // Removes address from `RETURNED_BUFFERS`.
+    //
+    // SAFETY:
+    // Caller must guarantee that address is not referenced anymore.
+    unsafe fn release(address: usize) {
+        let mut returned_buffers = RETURNED_BUFFERS.lock();
+        if let Some(pos) = returned_buffers.iter().position(|&val| val == address) {
+            returned_buffers.swap_remove(pos);
+        } else {
+            debug_assert!(
+                false,
+                "EfiImageBuffer::release trying to release address ({address}) that is not tracked"
+            );
+        }
+    }
 }
 
 impl Drop for EfiImageBuffer {
@@ -96,13 +112,10 @@ impl Drop for EfiImageBuffer {
             return;
         }
 
-        let mut returned_buffers = RETURNED_BUFFERS.lock();
-        if let Some(pos) = returned_buffers
-            .iter()
-            .position(|&val| val == (*self.buffer.as_ref().unwrap()).as_ptr() as usize)
-        {
-            returned_buffers.swap_remove(pos);
-        }
+        // SAFETY:
+        // EfiIMageBuffer is the only owner of the buffer. The only way to get address for it is to
+        // call `take()` which consumes `self.buffer`, which we check above.
+        unsafe { EfiImageBuffer::release((*self.buffer.as_ref().unwrap()).as_ptr() as usize) };
     }
 }
 
@@ -196,6 +209,8 @@ mod test {
         EfiStatus, EFI_STATUS_BAD_BUFFER_SIZE, EFI_STATUS_BUFFER_TOO_SMALL,
         EFI_STATUS_INVALID_PARAMETER, EFI_STATUS_SUCCESS,
     };
+    use std::collections::HashSet;
+    use std::sync::LazyLock;
 
     const UCS2_STR: [u16; 8] = [0x2603, 0x0073, 0x006e, 0x006f, 0x0077, 0x006d, 0x0061, 0x006e];
     const UTF8_STR: &str = "☃snowman";
@@ -641,6 +656,7 @@ mod test {
             let protocol =
                 generate_protocol::<GblImageLoadingProtocol>(&efi_entry, &mut image_loading);
 
+            let _guard = GET_BUFFER_MUTEX.lock();
             assert!(protocol.get_buffer(&gbl_image_info).is_err());
         });
     }
@@ -672,13 +688,57 @@ mod test {
             let protocol =
                 generate_protocol::<GblImageLoadingProtocol>(&efi_entry, &mut image_loading);
 
+            let _guard = GET_BUFFER_MUTEX.lock();
             let res = protocol.get_buffer(&gbl_image_info);
             assert_eq!(res.unwrap_err(), Error::InvalidInput);
         });
     }
 
-    fn get_memory() -> Box<[u8; 100]> {
-        Box::new([0; 100])
+    // Helper structure to test `get_buffer()`
+    // It tracks allocated buffers, and provide interface for allocation and cleaning.
+    struct MemoryPool {
+        returned_buffers: HashSet<usize>,
+    }
+    static MEMORY_POOL: LazyLock<Mutex<MemoryPool>> =
+        LazyLock::new(|| Mutex::new(MemoryPool { returned_buffers: HashSet::new() }));
+
+    // Helper implementation for getting raw buffers for `get_buffer()` calls.
+    // And cleanly releasing buffers at the end of the test to prevent memory leaks.
+    //
+    // Note:
+    // If using raw EfiImageBuffer, there is no need for this helper. Since the structure does
+    // cleaning on it's own.
+    // Except when using `EfiImageBuffer::take()` then manual `EfiImageBuffer::release()` must be
+    // used.
+    impl MemoryPool {
+        const BUF_SIZE: usize = 100;
+
+        // Return heap allocated buffer, and keep track of it's address
+        // To verify it was properly released
+        fn get_memory(&mut self) -> *mut c_void {
+            let ptr = Box::into_raw(Box::new([0; Self::BUF_SIZE])) as *mut c_void;
+            assert!(self.returned_buffers.insert(ptr as usize));
+            ptr
+        }
+
+        // Clear address from buffers returned list
+        // Which allows to reuse it in other tests.
+        //
+        // SAFETY:
+        // `buffer` must contain only reference to buffer. So after consumption
+        unsafe fn release_memory(&mut self, efi_buffer: EfiImageBuffer) {
+            let ptr = efi_buffer.buffer.as_ref().unwrap().as_ptr();
+            let address = ptr as usize;
+            assert!(self.returned_buffers.remove(&address));
+            // SAFETY:
+            // `ptr` is valid since was created by `Box::into_raw()`.
+            // Double free is covered by safety requirements for this function. (`release_memory()`
+            // must be called only on buffer holding the only reference to buffer.)
+            // As well as tracking `returned_buffers` and asserting remove in the line above.
+            unsafe {
+                let _restore_box = Box::from_raw(ptr as *mut c_void);
+            }
+        }
     }
 
     #[test]
@@ -694,7 +754,7 @@ mod test {
             // `buffer` must be valid pointer to `GblEfiImageBuffer`
             let buffer = unsafe { buffer.as_mut() }.unwrap();
 
-            buffer.Memory = Box::leak(get_memory()).as_mut_ptr() as *mut c_void;
+            buffer.Memory = MEMORY_POOL.lock().get_memory() as *mut c_void;
             buffer.SizeBytes = 0;
 
             EFI_STATUS_SUCCESS
@@ -711,6 +771,12 @@ mod test {
             let _guard = GET_BUFFER_MUTEX.lock();
             let res = protocol.get_buffer(&gbl_image_info).unwrap();
             assert!(res.buffer.as_ref().unwrap().is_empty());
+
+            // SAFETY:
+            // There are no other references to buffer from `res`
+            unsafe {
+                MEMORY_POOL.lock().release_memory(res);
+            }
         });
     }
 
@@ -730,7 +796,7 @@ mod test {
             // `buffer` must be valid pointer to `GblEfiImageBuffer`
             let buffer = unsafe { buffer.as_mut() }.unwrap();
 
-            buffer.Memory = Box::leak(get_memory()).as_mut_ptr() as *mut c_void;
+            buffer.Memory = 0x1234 as *mut c_void;
             buffer.SizeBytes = image_info.SizeBytes - 1;
 
             EFI_STATUS_SUCCESS
@@ -764,9 +830,8 @@ mod test {
             // `buffer` must be valid pointer to `GblEfiImageBuffer`
             let buffer = unsafe { buffer.as_mut() }.unwrap();
 
-            let mem = get_memory();
-            buffer.SizeBytes = mem.len();
-            buffer.Memory = Box::leak(mem).as_mut_ptr() as *mut c_void;
+            buffer.Memory = MEMORY_POOL.lock().get_memory() as *mut c_void;
+            buffer.SizeBytes = MemoryPool::BUF_SIZE;
 
             EFI_STATUS_SUCCESS
         }
@@ -784,6 +849,12 @@ mod test {
             let buf = protocol.get_buffer(&gbl_image_info).unwrap();
             assert_ne!(buf.buffer.as_ref().unwrap().as_ptr(), null_mut());
             assert_eq!(buf.buffer.as_ref().unwrap().len(), 100);
+
+            // SAFETY:
+            // There are no other references to buffer from `buf`
+            unsafe {
+                MEMORY_POOL.lock().release_memory(buf);
+            }
         });
     }
 
@@ -810,9 +881,8 @@ mod test {
                 IMAGE_TYPE_STR
             );
 
-            let mem = get_memory();
-            buffer.SizeBytes = mem.len();
-            buffer.Memory = Box::leak(mem).as_mut_ptr() as *mut c_void;
+            buffer.Memory = MEMORY_POOL.lock().get_memory() as *mut c_void;
+            buffer.SizeBytes = MemoryPool::BUF_SIZE;
 
             EFI_STATUS_SUCCESS
         }
@@ -830,12 +900,20 @@ mod test {
 
             let _guard = GET_BUFFER_MUTEX.lock();
             let res = protocol.get_buffer(&gbl_image_info);
-            assert!(res.is_ok());
+            // TODO(sergiip)
+            // assert!(res.is_ok());
+
+            // SAFETY:
+            // There are no other references to buffer from `res`
+            unsafe {
+                MEMORY_POOL.lock().release_memory(res.unwrap());
+            }
         });
     }
 
     #[test]
     fn test_proto_get_buffer_double_call() {
+        const ADDRESS: usize = 0x1000;
         unsafe extern "C" fn get_buffer(
             _: *mut GblEfiImageLoadingProtocol,
             image_info: *const GblEfiImageInfo,
@@ -847,9 +925,8 @@ mod test {
             // `buffer` must be valid pointer to `GblEfiImageBuffer`
             let buffer = unsafe { buffer.as_mut() }.unwrap();
 
-            let mem = get_memory();
-            buffer.SizeBytes = mem.len();
-            buffer.Memory = 0x1000 as *mut c_void;
+            buffer.SizeBytes = MemoryPool::BUF_SIZE;
+            buffer.Memory = ADDRESS as *mut c_void;
 
             EFI_STATUS_SUCCESS
         }
@@ -871,6 +948,7 @@ mod test {
 
     #[test]
     fn test_proto_get_buffer_double_call_after_drop() {
+        const ADDRESS: usize = 0x2000;
         unsafe extern "C" fn get_buffer(
             _: *mut GblEfiImageLoadingProtocol,
             image_info: *const GblEfiImageInfo,
@@ -882,9 +960,8 @@ mod test {
             // `buffer` must be valid pointer to `GblEfiImageBuffer`
             let buffer = unsafe { buffer.as_mut() }.unwrap();
 
-            let mem = get_memory();
-            buffer.SizeBytes = mem.len();
-            buffer.Memory = 0x2000 as *mut c_void;
+            buffer.SizeBytes = MemoryPool::BUF_SIZE;
+            buffer.Memory = ADDRESS as *mut c_void;
 
             EFI_STATUS_SUCCESS
         }
@@ -918,10 +995,9 @@ mod test {
             // `buffer` must be valid pointer to `GblEfiImageBuffer`
             let buffer = unsafe { buffer.as_mut() }.unwrap();
 
-            let mem = get_memory();
-            buffer.SizeBytes = mem.len();
             // Make sure to return different memory
-            buffer.Memory = Box::leak(get_memory()).as_mut_ptr() as *mut c_void;
+            buffer.Memory = MEMORY_POOL.lock().get_memory() as *mut c_void;
+            buffer.SizeBytes = MemoryPool::BUF_SIZE;
 
             EFI_STATUS_SUCCESS
         }
@@ -939,6 +1015,14 @@ mod test {
             let mut keep_alive: Vec<EfiImageBuffer> = vec![];
             for _ in 1..=MAX_ARRAY_SIZE + 1 {
                 keep_alive.push(protocol.get_buffer(&gbl_image_info).unwrap());
+            }
+
+            for efi_buf in keep_alive.into_iter() {
+                // SAFETY:
+                // There are no other references to buffer iter from keep_alive
+                unsafe {
+                    MEMORY_POOL.lock().release_memory(efi_buf);
+                }
             }
         });
     }
@@ -1016,12 +1100,19 @@ mod test {
         // SAFETY:
         // 'gbl_buffer` represents valid buffer created by vector.
         let res1 = unsafe { EfiImageBuffer::new(gbl_buffer) }.unwrap();
-        let _tmp = res1.take();
+        let buf_no_owner = res1.take();
 
         // Since `res1` was taken, we can't reuse same buffer.
         // SAFETY:
         // 'gbl_buffer` represents valid buffer created by vector.
         let res2 = unsafe { EfiImageBuffer::new(gbl_buffer) };
         assert_eq!(res2.unwrap_err(), Error::AlreadyStarted);
+
+        // Make sure to clean tracking
+        // SAFETY:
+        // `buf_no_owner` is the only reference to buffer
+        unsafe {
+            EfiImageBuffer::release(buf_no_owner.as_ptr() as usize);
+        }
     }
 }
