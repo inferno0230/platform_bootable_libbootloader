@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de413614_c4770327",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-27T20:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b12ec05_c0cf1772",
+      "range": {
+        "startLine": 935,
+        "startChar": 8,
+        "endLine": 935,
+        "endChar": 19
+      },
+      "revId": "9a3818ab41c0046d7f128f559b1e1f81095a0725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f9ae90d_b3caca4f",
@@ -131,6 +155,30 @@
       "writtenOn": "2024-11-23T00:27:57Z",
       "side": 1,
       "message": "Actually, you can also consider moving the current download buffer into a separate new field inside GblFastboot here, so that it\u0027s easier for `fastboot()` to know where to find the boot image.",
+      "range": {
+        "startLine": 524,
+        "startChar": 13,
+        "endLine": 524,
+        "endChar": 17
+      },
+      "revId": "9a3818ab41c0046d7f128f559b1e1f81095a0725",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f21bf424_d4d572ae",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-27T20:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b70f2f2_2f51af83",
       "range": {
         "startLine": 524,
         "startChar": 13,

@@ -163,6 +163,24 @@
       "message": "Redundant `_`?",
       "revId": "8f05ad83e55de1f154cdd2851dfe2c207bd3d607",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e89b7c_4357a918",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-27T20:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69d6cf3f_11074e1a",
+      "revId": "8f05ad83e55de1f154cdd2851dfe2c207bd3d607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
