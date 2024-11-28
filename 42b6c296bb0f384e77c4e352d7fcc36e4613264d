@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f7f401_28afc0ef",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-28T03:14:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65613343_394feb37",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "42b6c296bb0f384e77c4e352d7fcc36e4613264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d15dfba9_e12cef66",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-27T21:40:24Z",
       "side": 1,
       "message": "Use `bootimg_buffer.starts_with(b\"ANDROID!\")`",
+      "range": {
+        "startLine": 59,
+        "startChar": 44,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "42b6c296bb0f384e77c4e352d7fcc36e4613264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aab5b9b_0d726cd6",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-28T03:14:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d15dfba9_e12cef66",
       "range": {
         "startLine": 59,
         "startChar": 44,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4826058e_064930a8",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-28T03:14:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45ad3a4b_6e9fdc43",
+      "range": {
+        "startLine": 394,
+        "startChar": 49,
+        "endLine": 394,
+        "endChar": 55
+      },
+      "revId": "42b6c296bb0f384e77c4e352d7fcc36e4613264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb0d6b53_8ddaf49a",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-11-27T21:43:31Z",
       "side": 1,
       "message": "You probably need to expect the `b\"INFOBoot to boot.img...\"` instead.",
+      "range": {
+        "startLine": 1300,
+        "startChar": 62,
+        "endLine": 1300,
+        "endChar": 85
+      },
+      "revId": "42b6c296bb0f384e77c4e352d7fcc36e4613264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f241b95_31fae4f3",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-11-28T03:14:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb0d6b53_8ddaf49a",
       "range": {
         "startLine": 1300,
         "startChar": 62,
