@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e7937d_6f1bffa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-01T23:59:10Z",
+      "side": 1,
+      "message": "Markdown rendering can be previewed at https://android.googlesource.com/platform/bootable/libbootloader/+/refs/changes/18/3383718/4/gbl/docs/gbl_ab_boot_flow.md",
+      "revId": "03833d946926d4effc072e7de73ed7ec9af84f58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
