@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f214a7_846d1a99",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-12-02T20:40:20Z",
+      "side": 1,
+      "message": "Thanks. This is not necessary anymore due to previous refactoring. So I just remove it.",
+      "parentUuid": "3fe7850b_585cbf6c",
+      "revId": "6056b72ef52b49333726f7a79e269ad9f2da525a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8376d94_96995f4d",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-02T17:56:56Z",
       "side": 1,
       "message": "Nit: `boot_buffer.len() \u003e\u003d 8` is implicitly checked by the `starts_with`.\n\nIf you actually need to guarantee the extra byte and expect it to be a NUL, you could do `b\"ANDROID!\\0\". If you need to guarantee one more byte but it can be anything, this is fine.",
+      "revId": "6056b72ef52b49333726f7a79e269ad9f2da525a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b788db66_bcc741d6",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2024-12-02T20:40:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8376d94_96995f4d",
       "revId": "6056b72ef52b49333726f7a79e269ad9f2da525a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
