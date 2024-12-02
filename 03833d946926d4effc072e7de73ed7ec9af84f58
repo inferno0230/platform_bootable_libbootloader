@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd6ddc9_b50c0db8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-02T22:13:45Z",
+      "side": 1,
+      "message": "Oops just saw the doc with a bit more detail on some of the diffs here, will review that first to stay in sync",
+      "revId": "03833d946926d4effc072e7de73ed7ec9af84f58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "431b4f41_a9c9737b",
