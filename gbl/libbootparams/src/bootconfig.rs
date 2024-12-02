@@ -16,6 +16,8 @@
 //!
 //! https://source.android.com/docs/core/architecture/bootloader/implementing-bootconfig#bootloader-changes
 
+use crate::entry::Entry;
+use core::str::from_utf8;
 use liberror::{Error, Result};
 
 /// A class for constructing bootconfig section.
@@ -58,6 +60,14 @@ impl<'a> BootConfigBuilder<'a> {
     pub fn config_bytes(&self) -> &[u8] {
         // Arithmetic not expected to fail.
         &self.buffer[..self.current_size.checked_add(BOOTCONFIG_TRAILER_SIZE).unwrap()]
+    }
+
+    /// Get the parsed bootconfig entries. Panics in case parsing failure during iteration.
+    pub fn entries(&'a self) -> Result<impl Iterator<Item = Entry<'a>> + 'a> {
+        let data = &self.buffer[..self.current_size];
+        let data_string = from_utf8(data)?;
+
+        Ok(data_string.lines().map(|line| Entry::try_from(line).unwrap()))
     }
 
     /// Append a new config via a reader callback.
@@ -258,6 +268,30 @@ androidboot.verifiedbootstate=orange
             builder.config_bytes().to_vec(),
             [TEST_CONFIG.as_bytes(), TEST_CONFIG_TRAILER].concat().to_vec()
         );
+    }
+
+    #[test]
+    fn test_get_entries() {
+        let mut buffer = [0u8; TEST_CONFIG.len() + TEST_CONFIG_TRAILER.len()];
+        let mut builder = BootConfigBuilder::new(&mut buffer[..]).unwrap();
+        builder.add(TEST_CONFIG).unwrap();
+
+        let data_from_builder = builder
+            .entries()
+            .unwrap()
+            .map(|entry| entry.to_string())
+            .collect::<Vec<String>>()
+            .join("\n");
+
+        assert_eq!(data_from_builder.trim(), TEST_CONFIG.trim());
+    }
+
+    #[test]
+    fn test_get_entries_empty() {
+        let mut buffer = [0u8; TEST_CONFIG.len() + TEST_CONFIG_TRAILER.len()];
+        let builder = BootConfigBuilder::new(&mut buffer[..]).unwrap();
+
+        assert_eq!(builder.entries().unwrap().count(), 0);
     }
 
     #[test]
