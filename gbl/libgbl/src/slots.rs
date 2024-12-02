@@ -422,6 +422,13 @@ impl Drop for Cursor<'_> {
     }
 }
 
+/// Contains information regarding the platform slot scheme.
+#[derive(Default, Debug, Copy, Clone, Eq, PartialEq)]
+pub struct SlotsMetadata {
+    /// Number of slots on this platform.
+    pub slot_count: usize,
+}
+
 #[cfg(test)]
 mod test {
     use super::*;

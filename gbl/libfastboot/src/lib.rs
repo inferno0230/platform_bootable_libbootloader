@@ -1297,6 +1297,9 @@ mod test {
         let mut transport = TestTransport::new();
         transport.add_input(b"boot");
         let _ = block_on(run(&mut transport, &mut fastboot_impl));
+        for ele in &transport.out_queue {
+            println!("{:?}", core::str::from_utf8(&ele[..]));
+        }
         assert_eq!(
             transport.out_queue,
             VecDeque::<Vec<u8>>::from([
