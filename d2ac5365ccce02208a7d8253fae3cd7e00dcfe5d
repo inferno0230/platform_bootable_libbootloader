@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b463e468_9491fe92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2024-12-02T09:55:18Z",
+      "side": 1,
+      "message": "Unsafe Rust LGTM.",
+      "revId": "d2ac5365ccce02208a7d8253fae3cd7e00dcfe5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
