@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d9d892_f03bc35a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-12-02T17:56:56Z",
+      "side": 1,
+      "message": "unsafe is fine, left some nits while reading",
+      "revId": "6056b72ef52b49333726f7a79e269ad9f2da525a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe7850b_585cbf6c",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-12-02T17:56:56Z",
+      "side": 1,
+      "message": "Ideally you should do one of:\n1. Use `#[cfg_attr]` to only turn this on in configurations where there\u0027s actually an unused variable, and leave a comment about what it is\n2. Use a `_foo` variable to document what\u0027s unused.\n\nAt a minimum there should be a comment explaining what\u0027s unused and why it\u0027s unused, or this is just going to stick around forever.",
+      "revId": "6056b72ef52b49333726f7a79e269ad9f2da525a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8376d94_96995f4d",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-12-02T17:56:56Z",
+      "side": 1,
+      "message": "Nit: `boot_buffer.len() \u003e\u003d 8` is implicitly checked by the `starts_with`.\n\nIf you actually need to guarantee the extra byte and expect it to be a NUL, you could do `b\"ANDROID!\\0\". If you need to guarantee one more byte but it can be anything, this is fine.",
+      "revId": "6056b72ef52b49333726f7a79e269ad9f2da525a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
