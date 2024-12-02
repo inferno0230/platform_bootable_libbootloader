@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8287045_9ce75c38",
+        "filename": "gbl/libbootparams/src/bootconfig.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-02T21:40:00Z",
+      "side": 1,
+      "message": "nit: unfortunately according to https://docs.kernel.org/admin-guide/bootconfig.html it sounds like it is allowed to quote a newline to escape it, e.g.:\n\n```\nfoo \u003d \"bar\\nbaz \u003d abc\"\n```\n\nshould produce a single value for `foo` rather than `foo \u003d bar` and `baz \u003d abc`, which doesn\u0027t look like it will work properly with the `lines()` method.\n\nRather than try to support quote escaping to properly iterate over entries, maybe it would be easier to just support searching for keys by raw text matching? Then we can search for `androidboot.vbmeta.digest` which supports our use case, and won\u0027t get tripped up if another value elsewhere in the bootconfig escapes a newline. (It would have to fail if for some reason `androidboot.vbmeta.digest` is found multiple times in the bootconfig, but that seems much less likely)\n\nBut if you think it\u0027s worth properly handling quotes to provide full escaped iteration, it looks like we already have some support in `entry.rs` so maybe it wouldn\u0027t be too much harder.",
+      "range": {
+        "startLine": 73,
+        "startChar": 23,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "8882a57c68890538dec8d04a1a7ae4ed6bd0b7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b19d60_37240345",
+        "filename": "gbl/libbootparams/src/entry.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-02T21:40:00Z",
+      "side": 1,
+      "message": "optional: for strings with embedded quotes it may help readability to use raw string literals with the # delimiter, e.g.\n\n```\nlet entry \u003d Entry::try_from(r#\"foo\u003d\"bar\"\"#).unwrap();\n```",
+      "range": {
+        "startLine": 108,
+        "startChar": 36,
+        "endLine": 108,
+        "endChar": 49
+      },
+      "revId": "8882a57c68890538dec8d04a1a7ae4ed6bd0b7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add29504_db8fb3fd",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-02T21:40:00Z",
+      "side": 1,
+      "message": "nit: should clarify that this will be ASCII hex (e.g. rather than raw binary digest)",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "28dbca9f_ebb00d53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  // Pointer to zero terminated ASCII hex digest calculated by libavb.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8882a57c68890538dec8d04a1a7ae4ed6bd0b7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb90330_d93e5755",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-02T21:40:00Z",
+      "side": 1,
+      "message": "nit: when talking about c-strings it\u0027s a bit more idiomatic to say \"nul-terminated\" (or \"null-terminated\") rather than \"zero\", even though in practice it\u0027s the same thing.",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 20
+      },
+      "revId": "8882a57c68890538dec8d04a1a7ae4ed6bd0b7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89cbf155_be1f2835",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-02T21:40:00Z",
+      "side": 1,
+      "message": "WDYT about just logging a warning and continuing on in this case? It doesn\u0027t affect the validity of the kernel signature so the bootloader doesn\u0027t really care, we can let the kernel handle any error that may arise from this value not being present.",
+      "range": {
+        "startLine": 123,
+        "startChar": 23,
+        "endLine": 123,
+        "endChar": 64
+      },
+      "revId": "8882a57c68890538dec8d04a1a7ae4ed6bd0b7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
