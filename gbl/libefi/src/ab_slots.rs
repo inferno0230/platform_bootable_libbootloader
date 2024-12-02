@@ -333,6 +333,7 @@ mod test {
         fn avb_handle_verification_result(
             &mut self,
             _color: BootStateColor,
+            _digest: &CStr,
             _boot_os_version: Option<&[u8]>,
             _boot_security_patch: Option<&[u8]>,
             _system_os_version: Option<&[u8]>,
