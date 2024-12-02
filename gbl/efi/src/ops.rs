@@ -398,6 +398,7 @@ where
     fn avb_handle_verification_result(
         &mut self,
         color: BootStateColor,
+        digest: &CStr,
         boot_os_version: Option<&[u8]>,
         boot_security_patch: Option<&[u8]>,
         system_os_version: Option<&[u8]>,
@@ -410,6 +411,7 @@ where
             Ok(protocol) => protocol
                 .handle_verification_result(&GblEfiAvbVerificationResult {
                     color: avb_color_to_efi_color(color),
+                    digest: digest.as_ptr() as _,
                     boot_version: boot_os_version.map_or(null(), |p| p.as_ptr()),
                     boot_security_patch: boot_security_patch.map_or(null(), |p| p.as_ptr()),
                     system_version: system_os_version.map_or(null(), |p| p.as_ptr()),

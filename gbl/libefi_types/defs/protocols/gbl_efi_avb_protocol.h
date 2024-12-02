@@ -46,7 +46,8 @@ typedef struct {
   // GblEfiAvbBootStateColor
   uint32_t color;
 
-  // TODO(b/337846185): Add result vbmeta digest.
+  // Pointer to zero terminated digest calculated by libavb.
+  const char8_t* digest;
 
   // Pointers to zero terminated os versions and security_patches for different
   // boot components. NULL is provided in case value isn't presented in the boot

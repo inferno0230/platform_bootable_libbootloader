@@ -17,7 +17,7 @@
 use crate::{
     device_tree::{DeviceTreeComponentSource, DeviceTreeComponentsRegistry, FDT_ALIGNMENT},
     gbl_avb::{
-        ops::GblAvbOps,
+        ops::{GblAvbOps, AVB_DIGEST_KEY},
         state::{BootStateColor, KeyValidationStatus},
     },
     gbl_print, gbl_println, GblOps, IntegrationError, Result,
@@ -110,12 +110,19 @@ fn avb_verify_slot<'a, 'b>(
         false => BootStateColor::Green,
         true => BootStateColor::Orange,
     };
-    avb_ops.handle_verification_result(&res, color)?;
 
     // Append avb generated bootconfig.
     for cmdline_arg in res.cmdline().to_str().unwrap().split(' ') {
         write!(bootconfig_builder, "{}\n", cmdline_arg).or(Err(Error::BufferTooSmall(None)))?;
     }
+
+    let digest = bootconfig_builder
+        .entries()?
+        .find(|e| e.key == AVB_DIGEST_KEY)
+        .and_then(|e| e.value)
+        .ok_or_else(|| Error::Other(Some("AVB digest is missing")))?;
+
+    avb_ops.handle_verification_result(&res, color, digest)?;
 
     // Append "androidboot.verifiedbootstate="
     write!(bootconfig_builder, "androidboot.verifiedbootstate={}\n", color)
