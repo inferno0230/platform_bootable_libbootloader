@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb59f8c0_03336c49",
+        "filename": "gbl/docs/gbl_ab_boot_flow.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-03T18:31:47Z",
+      "side": 1,
+      "message": "Done. Added this note in the Android section.",
+      "parentUuid": "431b4f41_a9c9737b",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 5
+      },
+      "revId": "03833d946926d4effc072e7de73ed7ec9af84f58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "956ac33a_aa72b166",
@@ -71,6 +95,24 @@
       "writtenOn": "2024-12-02T22:03:42Z",
       "side": 1,
       "message": "We should make it explicit here that the pre-GBL firmware must have already decremented the attempts counter before booting GBL.",
+      "revId": "03833d946926d4effc072e7de73ed7ec9af84f58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2db7da4_05c20f4c",
+        "filename": "gbl/docs/gbl_ab_boot_flow.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-03T18:31:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "956ac33a_aa72b166",
       "revId": "03833d946926d4effc072e7de73ed7ec9af84f58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

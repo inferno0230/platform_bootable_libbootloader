@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3aa8790_ea93f64c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-03T18:31:47Z",
+      "side": 1,
+      "message": "Updated GetNextActiveSlot to GetNextSlot as synced offline.",
+      "revId": "21a06cf32a3995b03670e33d79331e6db2ff8a5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
