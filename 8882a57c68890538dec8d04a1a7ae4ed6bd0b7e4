@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16949ab9_5050a273",
+        "filename": "gbl/libbootparams/src/bootconfig.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-03T00:53:37Z",
+      "side": 1,
+      "message": "Very good catch.\n\n\u003e Rather than try to support quote escaping to properly iterate over entries, maybe it would be easier to just support searching for keys by raw text matching?\n\nIn this particular case yes, but since we need to verify bootconfig and kernel command line fixups I see the value in implementing the full solution and use single API for both.\n\n\u003e which doesn\u0027t look like it will work properly with the lines() method\n\nHm, that means I should do something like iterator on top of full `bootconfig` string / bytes array, right?",
+      "parentUuid": "b8287045_9ce75c38",
+      "range": {
+        "startLine": 73,
+        "startChar": 23,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "8882a57c68890538dec8d04a1a7ae4ed6bd0b7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1b19d60_37240345",
         "filename": "gbl/libbootparams/src/entry.rs",
         "patchSetId": 4
@@ -124,6 +148,30 @@
       "writtenOn": "2024-12-02T21:40:00Z",
       "side": 1,
       "message": "WDYT about just logging a warning and continuing on in this case? It doesn\u0027t affect the validity of the kernel signature so the bootloader doesn\u0027t really care, we can let the kernel handle any error that may arise from this value not being present.",
+      "range": {
+        "startLine": 123,
+        "startChar": 23,
+        "endLine": 123,
+        "endChar": 64
+      },
+      "revId": "8882a57c68890538dec8d04a1a7ae4ed6bd0b7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c11e3f8_ab8dfb1a",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-03T00:53:37Z",
+      "side": 1,
+      "message": "Hmm, I see. That\u0027s because we may not have `androidboot.vbmeta.digest` (red color) but still want to report the status to FW, so it\u0027s better to have 1 place to handle AVB result. Is my understanding correct?\n\nIn this case we also need to make `digest` in UEFI protocol optional because it may be `null` when color is RED. What do you think?",
+      "parentUuid": "89cbf155_be1f2835",
       "range": {
         "startLine": 123,
         "startChar": 23,
