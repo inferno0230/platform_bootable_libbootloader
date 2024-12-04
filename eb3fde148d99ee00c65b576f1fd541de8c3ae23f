@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dced0592_9a405b10",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1944206
+      },
+      "writtenOn": "2024-12-04T15:48:28Z",
+      "side": 1,
+      "message": "Huh? There are no safety requirements on `stop`. Do you mean something like \"*the* function `release_memory`?). If so, is the requirement that the caller call/not call `release_memory` before calling `stop`? I don\u0027t even see a `release_memory` function in this file, so as an untrained reader, I\u0027m confused. Should `stop` itself be unsafe, or is it safe because of the way `MemoryTest` is constructed?",
+      "range": {
+        "startLine": 712,
+        "startChar": 19,
+        "endLine": 712,
+        "endChar": 82
+      },
+      "revId": "eb3fde148d99ee00c65b576f1fd541de8c3ae23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
