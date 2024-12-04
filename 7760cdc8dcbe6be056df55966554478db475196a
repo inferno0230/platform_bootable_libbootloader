@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09d4d21_cf97d0e8",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-12-04T08:51:18Z",
+      "side": 1,
+      "message": "`debug_panic` seems to be separate crate. But I\u0027ve changed `debug_assert` to work with result of iter search instead.",
+      "parentUuid": "acc3e91a_d7c8bdfd",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "7760cdc8dcbe6be056df55966554478db475196a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af8e794a_35a37073",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-02T19:06:37Z",
       "side": 1,
       "message": "I\u0027m a bit hesitant about introducing a second lock here, because it creates a possibility of a deadlock race condition if they aren\u0027t always acquired and released in the proper order, which it seems too easy to accidentally do e.g. when adding or modifying tests later.\n\nTwo potential options:\n\n1. Could we make `MemoryPool` a `thread_local` so it doesn\u0027t need to lock?\n\n2. Could we combine the objects somehow under a single lock, ideally one that also auto-releases the memory on `Drop` so that we don\u0027t have to remember to do it manually? I\u0027m thinking of something that might look like:\n\n```\nfn test() {\n  // Returns the RAII object which locks to prevent concurrency.\n  let _guard \u003d MEMORY_TEST.start();\n  \n  // Trying to get memory panics if `start()` hasn\u0027t been called.\n  // Ideally it panics if `start()` hasn\u0027t been called by this thread, to\n  // prevent a test forgetting to grab the lock, but not sure if that\u0027s\n  // feasible.\n  let buffer \u003d MEMORY_TEST.get_buffer(size);\n  \n  // End of scope, `_guard` drops and frees any allocated buffers. \n}\n```",
+      "range": {
+        "startLine": 702,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 86
+      },
+      "revId": "7760cdc8dcbe6be056df55966554478db475196a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67548da3_4e510a97",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-12-04T08:51:18Z",
+      "side": 1,
+      "message": "This is great suggestion, it looks much nicer now.",
+      "parentUuid": "af8e794a_35a37073",
       "range": {
         "startLine": 702,
         "startChar": 0,
