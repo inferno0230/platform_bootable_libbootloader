@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbc26025_4cc8f4c5",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-04T18:48:38Z",
+      "side": 1,
+      "message": "This is kind of interesting, I had envisioned a function-local variable to hold the lock rather than `thread_local`, but in this case it basically just forces all the test *threads* to be sequential - not just the individual tests - since each thread will wait for this mutex on start, is that right?\n\nI think this is fine but we may want to document this explicitly since it may not be immediately obvious what\u0027s happening here.",
+      "range": {
+        "startLine": 688,
+        "startChar": 16,
+        "endLine": 688,
+        "endChar": 58
+      },
+      "revId": "eb3fde148d99ee00c65b576f1fd541de8c3ae23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ab1c53_b16e50fc",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-04T18:48:38Z",
+      "side": 1,
+      "message": "Should we assert that `self.init \u003d\u003d true` here?",
+      "revId": "eb3fde148d99ee00c65b576f1fd541de8c3ae23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dced0592_9a405b10",
         "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
         "patchSetId": 6
@@ -19,6 +59,29 @@
         "startChar": 19,
         "endLine": 712,
         "endChar": 82
+      },
+      "revId": "eb3fde148d99ee00c65b576f1fd541de8c3ae23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ccd36fc_cc0efc48",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-04T18:48:38Z",
+      "side": 1,
+      "message": "How does `Box::from_raw()` know what to use as the generic `T` here? Don\u0027t we need to somehow tell it that this pointer points to a `[u32; Self::BUF_SIZE]` so that it knows exactly how to tear it down?",
+      "range": {
+        "startLine": 716,
+        "startChar": 60,
+        "endLine": 716,
+        "endChar": 71
       },
       "revId": "eb3fde148d99ee00c65b576f1fd541de8c3ae23f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
