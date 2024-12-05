@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef4ffab_8f914d87",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-05T19:17:27Z",
+      "side": 1,
+      "message": "Ah right that makes sense thanks.",
+      "parentUuid": "8cb8a2a2_7527aacb",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 61
+      },
+      "revId": "76a7a2f5ceaa6ec367e0b94a008f3278ac0002a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e98ecb06_57c8fb71",
@@ -344,6 +368,30 @@
       "side": 1,
       "message": "It seems there is a issue that `MockBootServices::find_first_and_open\u003cT\u003e` is returning T instead of Protocol\u003cT\u003e. This causes conflict between test and EFI code. That needs to be fixed first before this can be done. I\u0027ve added a note.",
       "parentUuid": "ebeb963b_393e5356",
+      "range": {
+        "startLine": 579,
+        "startChar": 8,
+        "endLine": 582,
+        "endChar": 53
+      },
+      "revId": "76a7a2f5ceaa6ec367e0b94a008f3278ac0002a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4607ed09_f0f1da19",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-05T19:17:27Z",
+      "side": 1,
+      "message": "Ah right that\u0027s fine, it might be really hard to fix, I had to fudge some function signatures to get mocking to work properly. We can visit it later if it\u0027s worth the time.",
+      "parentUuid": "6785fa57_4bc702c3",
       "range": {
         "startLine": 579,
         "startChar": 8,
