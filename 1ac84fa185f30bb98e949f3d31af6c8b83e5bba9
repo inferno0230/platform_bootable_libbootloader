@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c586047f_1c0f036f",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-05T19:08:47Z",
+      "side": 1,
+      "message": "I think we want to mark either this function or `get_memory()` as `unsafe`, since they sort of violate the assumption that the EFI protocol is a one-way handing of buffers into the caller, given that we now need to reclaim them again afterwards.\n\ne.g. I think you could trigger use-after-free via this sequence of safe calls:\n\n1. MEMORY_TEST start\n2. make EFI call to get_buffer()\n3. MEMORY_TEST stop\n4. try to use the returned buffer, which has now been reclaimed and deleted\n\nThe ideal place for `unsafe` would be `stop()`, but since we want to make this implicit via `Drop`, maybe putting it in `start()` is the right approach. I think we just need to require the caller ensure that all buffers are done being used before the returned guard goes out of scope.",
+      "range": {
+        "startLine": 704,
+        "startChar": 8,
+        "endLine": 704,
+        "endChar": 16
+      },
+      "revId": "1ac84fa185f30bb98e949f3d31af6c8b83e5bba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a5b186_ab141cdd",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-05T19:08:47Z",
+      "side": 1,
+      "message": "This looks like it leaks memory if `same_buffer` is already set - I guess it\u0027ll be cleaned up at the end of the test, but if it\u0027s not too hard we might as well only allocate if `same_buffer` is empty.",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 52
+      },
+      "revId": "1ac84fa185f30bb98e949f3d31af6c8b83e5bba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
