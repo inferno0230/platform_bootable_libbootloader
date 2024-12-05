@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cebdb7b8_1a42c037",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-12-05T05:21:19Z",
+      "side": 1,
+      "message": "Yes. The part you commented would work as `thread_local` (`HashSet` tracking and memory releasing).\n\nBut mutex is needed due to our tracking of what EFI protocol return. And disallowing reusing same buffer unless it was released.\n\nThere is fixed size array to track return buffers. And if we run a lot of tests in parallel it overflows. Otherwise it would be fine to delete the lock.",
+      "parentUuid": "cbc26025_4cc8f4c5",
+      "range": {
+        "startLine": 688,
+        "startChar": 16,
+        "endLine": 688,
+        "endChar": 58
+      },
+      "revId": "eb3fde148d99ee00c65b576f1fd541de8c3ae23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51ab1c53_b16e50fc",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-12-04T18:48:38Z",
       "side": 1,
       "message": "Should we assert that `self.init \u003d\u003d true` here?",
+      "revId": "eb3fde148d99ee00c65b576f1fd541de8c3ae23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "530d6621_49e402f4",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-12-05T05:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ab1c53_b16e50fc",
       "revId": "eb3fde148d99ee00c65b576f1fd541de8c3ae23f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2acef32b_ebd53a7e",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-12-05T05:21:19Z",
+      "side": 1,
+      "message": "This is leftovers. Removed the comment.\nYes `stop` should be safe by the way `MemoryTest` constructed.",
+      "parentUuid": "dced0592_9a405b10",
+      "range": {
+        "startLine": 712,
+        "startChar": 19,
+        "endLine": 712,
+        "endChar": 82
+      },
+      "revId": "eb3fde148d99ee00c65b576f1fd541de8c3ae23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ccd36fc_cc0efc48",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-12-04T18:48:38Z",
       "side": 1,
       "message": "How does `Box::from_raw()` know what to use as the generic `T` here? Don\u0027t we need to somehow tell it that this pointer points to a `[u32; Self::BUF_SIZE]` so that it knows exactly how to tear it down?",
+      "range": {
+        "startLine": 716,
+        "startChar": 60,
+        "endLine": 716,
+        "endChar": 71
+      },
+      "revId": "eb3fde148d99ee00c65b576f1fd541de8c3ae23f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e654e3c6_5c63ce51",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-12-05T05:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ccd36fc_cc0efc48",
       "range": {
         "startLine": 716,
         "startChar": 60,
