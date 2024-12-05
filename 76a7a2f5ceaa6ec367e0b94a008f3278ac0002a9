@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c11154_7e3deeb6",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-05T19:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4918306a_f776d7e0",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 50
+      },
+      "revId": "76a7a2f5ceaa6ec367e0b94a008f3278ac0002a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b403949_366a0090",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-05T00:45:41Z",
       "side": 1,
       "message": "I\u0027m not quite sure what this is saying, the `GBL_EFI_SLOT_INFO` contains all the information including the index I think? Might be leftover from a previous revision of the doc, should we delete it?",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 61
+      },
+      "revId": "76a7a2f5ceaa6ec367e0b94a008f3278ac0002a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb8a2a2_7527aacb",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-05T19:07:09Z",
+      "side": 1,
+      "message": "Done. Removed. I think this is just explaining why it\u0027s returning more information instead of just index. But I don\u0027t think user will have a problem with that.",
+      "parentUuid": "7b403949_366a0090",
       "range": {
         "startLine": 304,
         "startChar": 0,
@@ -70,6 +118,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fab071d_e36df518",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-05T19:07:09Z",
+      "side": 1,
+      "message": "Done. Removed. Agreed it\u0027s not necessary.",
+      "parentUuid": "e98ecb06_57c8fb71",
+      "range": {
+        "startLine": 315,
+        "startChar": 62,
+        "endLine": 315,
+        "endChar": 84
+      },
+      "revId": "76a7a2f5ceaa6ec367e0b94a008f3278ac0002a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142cbd3f_65e20e9d",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-05T19:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e98ecb06_57c8fb71",
+      "range": {
+        "startLine": 315,
+        "startChar": 62,
+        "endLine": 315,
+        "endChar": 84
+      },
+      "revId": "76a7a2f5ceaa6ec367e0b94a008f3278ac0002a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d140d140_2aad3896",
@@ -83,6 +179,30 @@
       "writtenOn": "2024-12-05T00:45:41Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 346,
+        "startChar": 35,
+        "endLine": 346,
+        "endChar": 41
+      },
+      "revId": "76a7a2f5ceaa6ec367e0b94a008f3278ac0002a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecf10db_33ddda78",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-05T19:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d140d140_2aad3896",
       "range": {
         "startLine": 346,
         "startChar": 35,
@@ -116,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "621d9f2f_14ec4b1e",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-05T19:07:09Z",
+      "side": 1,
+      "message": "Done. I\u0027ve removed the lexicographical part since the protocol deals with index. Suffix is more of a backend specific thing",
+      "parentUuid": "2f7151f5_3de1f0eb",
+      "range": {
+        "startLine": 357,
+        "startChar": 15,
+        "endLine": 357,
+        "endChar": 22
+      },
+      "revId": "76a7a2f5ceaa6ec367e0b94a008f3278ac0002a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9466bb2_257b48ec",
@@ -129,6 +273,30 @@
       "writtenOn": "2024-12-05T00:45:41Z",
       "side": 1,
       "message": "WDYT about `EFI_NOT_FOUND` rather than `EFI_ACCESS_DENIED`? Access denied makes it seem like a security decision.",
+      "range": {
+        "startLine": 366,
+        "startChar": 63,
+        "endLine": 366,
+        "endChar": 80
+      },
+      "revId": "76a7a2f5ceaa6ec367e0b94a008f3278ac0002a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3d880b_dba5a757",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-05T19:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9466bb2_257b48ec",
       "range": {
         "startLine": 366,
         "startChar": 63,
@@ -162,6 +330,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6785fa57_4bc702c3",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-05T19:07:09Z",
+      "side": 1,
+      "message": "It seems there is a issue that `MockBootServices::find_first_and_open\u003cT\u003e` is returning T instead of Protocol\u003cT\u003e. This causes conflict between test and EFI code. That needs to be fixed first before this can be done. I\u0027ve added a note.",
+      "parentUuid": "ebeb963b_393e5356",
+      "range": {
+        "startLine": 579,
+        "startChar": 8,
+        "endLine": 582,
+        "endChar": 53
+      },
+      "revId": "76a7a2f5ceaa6ec367e0b94a008f3278ac0002a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4896ccee_16b3e2b7",
@@ -175,6 +367,30 @@
       "writtenOn": "2024-12-05T00:45:41Z",
       "side": 1,
       "message": "optional nit: it\u0027s probably the same thing functionally, but it feels a little more natural to me to do something like `assert_eq!(foo, Ok(()))` when we\u0027re just checking the value, vs using `unwrap()` when we actually need to do something with the unwrapped value. Up to you though (or if the type doesn\u0027t implement `PartialEq` that\u0027s fine too)",
+      "range": {
+        "startLine": 1077,
+        "startChar": 37,
+        "endLine": 1077,
+        "endChar": 45
+      },
+      "revId": "76a7a2f5ceaa6ec367e0b94a008f3278ac0002a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "832f404d_f46864ac",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-05T19:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4896ccee_16b3e2b7",
       "range": {
         "startLine": 1077,
         "startChar": 37,
@@ -208,6 +424,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e6ac27_c33b8010",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_ab_slot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-05T19:07:09Z",
+      "side": 1,
+      "message": "Done. Removed. Some other `mark_boot_attempt` wrappers are not removed yet because they are still used in multiple places. They need to be cleaned up later.",
+      "parentUuid": "ee6947b4_ea97769e",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 152,
+        "endChar": 28
+      },
+      "revId": "76a7a2f5ceaa6ec367e0b94a008f3278ac0002a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d99a51b6_05316399",
@@ -221,6 +461,30 @@
       "writtenOn": "2024-12-05T00:45:41Z",
       "side": 1,
       "message": "Is this userspace fastboot, or a synonym for `BOOTLOADER`? Update the readme with this item as well.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "76a7a2f5ceaa6ec367e0b94a008f3278ac0002a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f96e3c4_cbbbb6f5",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-05T19:07:09Z",
+      "side": 1,
+      "message": "Done. Yes this is userspace fastboot.",
+      "parentUuid": "d99a51b6_05316399",
       "range": {
         "startLine": 58,
         "startChar": 2,
