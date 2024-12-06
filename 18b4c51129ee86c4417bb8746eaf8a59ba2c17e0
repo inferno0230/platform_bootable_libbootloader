@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f010ae_ffe5fead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-06T16:50:21Z",
+      "side": 1,
+      "message": "Oops I didn\u0027t notice this would auto-submit, @mattgilbride@google.com if you have any further safety concerns please let us know and we will address them in a follow-up patch. Thank you for your time!",
+      "revId": "18b4c51129ee86c4417bb8746eaf8a59ba2c17e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
