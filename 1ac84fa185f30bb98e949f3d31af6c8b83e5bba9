@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5839c496_3ff95cfb",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-06T16:47:10Z",
+      "side": 1,
+      "message": "Yeah I feel much more comfortable with this, it is a bit wordy but much clearer why/how safety is achieved here. Thanks!",
+      "parentUuid": "70977ba4_df8ae48e",
+      "range": {
+        "startLine": 704,
+        "startChar": 8,
+        "endLine": 704,
+        "endChar": 16
+      },
+      "revId": "1ac84fa185f30bb98e949f3d31af6c8b83e5bba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7a5b186_ab141cdd",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Oh you\u0027re right. I was to concentrated on using nice `get_or_insert()`.",
       "parentUuid": "e7a5b186_ab141cdd",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 52
+      },
+      "revId": "1ac84fa185f30bb98e949f3d31af6c8b83e5bba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa377417_4db2c27c",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-06T16:47:10Z",
+      "side": 1,
+      "message": "optional: I think `get_or_insert_with()` will do delayed execution of the closure only if necessary, if that\u0027s what you prefer. Either way works for me.",
+      "parentUuid": "f81a4824_614a6694",
       "range": {
         "startLine": 721,
         "startChar": 0,
