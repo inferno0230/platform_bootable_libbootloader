@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3ad40de_6e3e7220",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-06T00:58:06Z",
+      "side": 1,
+      "message": "optional: if we could stuff the args into an `ArrayVec` instead it might be slightly simpler, we could just query its length at the end instead of cloning the iterator to get a count.",
+      "range": {
+        "startLine": 54,
+        "startChar": 23,
+        "endLine": 54,
+        "endChar": 73
+      },
+      "revId": "b3d8729c66112c1079b271f241abf34438771c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6656162_2d6e9a55",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-06T00:58:06Z",
+      "side": 1,
+      "message": "Should we keep the `@bufsize` param here so we properly report `EFI_BUFFER_TOO_SMALL`?",
+      "revId": "b3d8729c66112c1079b271f241abf34438771c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25a1cf49_3d11a2f8",
         "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
         "patchSetId": 7
@@ -31,6 +71,93 @@
       "writtenOn": "2024-12-06T00:21:26Z",
       "side": 1,
       "message": "And that `get_var_all_cb` has exclusive access while it\u0027s running (you make a `\u0026mut`)",
+      "revId": "b3d8729c66112c1079b271f241abf34438771c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3e67c9_534c16f0",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-06T00:58:06Z",
+      "side": 1,
+      "message": "Even though it\u0027s a bit of code duplication, I think we should split this case into a separate test since it\u0027s a very different condition we\u0027re verifying.",
+      "range": {
+        "startLine": 345,
+        "startChar": 16,
+        "endLine": 345,
+        "endChar": 49
+      },
+      "revId": "b3d8729c66112c1079b271f241abf34438771c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74d5638_40d25e8e",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-06T00:58:06Z",
+      "side": 1,
+      "message": "nit: alignment",
+      "range": {
+        "startLine": 50,
+        "startChar": 34,
+        "endLine": 50,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3c7d0ec0_76868506",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "                                  size_t num_args, const char* val);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b3d8729c66112c1079b271f241abf34438771c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4f666c_ddb3ee76",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-06T00:58:06Z",
+      "side": 1,
+      "message": "optional: could we use [`slice::split_inclusive()`](http://go/rs:slice#method.split_inclusive) to simplify this?",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 691,
+        "endChar": 90
+      },
       "revId": "b3d8729c66112c1079b271f241abf34438771c83",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
