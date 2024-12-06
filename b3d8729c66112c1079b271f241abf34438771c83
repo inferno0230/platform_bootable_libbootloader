@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ad6e48_23dc679f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-12-06T00:21:26Z",
+      "side": 1,
+      "message": "Very thorough, thanks!",
+      "revId": "b3d8729c66112c1079b271f241abf34438771c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a1cf49_3d11a2f8",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2024-12-06T00:21:26Z",
+      "side": 1,
+      "message": "And that `get_var_all_cb` has exclusive access while it\u0027s running (you make a `\u0026mut`)",
+      "revId": "b3d8729c66112c1079b271f241abf34438771c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
