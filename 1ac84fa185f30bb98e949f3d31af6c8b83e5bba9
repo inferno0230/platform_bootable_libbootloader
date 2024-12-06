@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70977ba4_df8ae48e",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-12-06T05:27:45Z",
+      "side": 1,
+      "message": "Making `start()` unsafe seems to be easier. But logically it is `get_memory()` that is causing the issue, and where we need to be careful with lifetimes.\n\nLet me know if current version looks better.",
+      "parentUuid": "c586047f_1c0f036f",
+      "range": {
+        "startLine": 704,
+        "startChar": 8,
+        "endLine": 704,
+        "endChar": 16
+      },
+      "revId": "1ac84fa185f30bb98e949f3d31af6c8b83e5bba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7a5b186_ab141cdd",
         "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-05T19:08:47Z",
       "side": 1,
       "message": "This looks like it leaks memory if `same_buffer` is already set - I guess it\u0027ll be cleaned up at the end of the test, but if it\u0027s not too hard we might as well only allocate if `same_buffer` is empty.",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 52
+      },
+      "revId": "1ac84fa185f30bb98e949f3d31af6c8b83e5bba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81a4824_614a6694",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-12-06T05:27:45Z",
+      "side": 1,
+      "message": "Oh you\u0027re right. I was to concentrated on using nice `get_or_insert()`.",
+      "parentUuid": "e7a5b186_ab141cdd",
       "range": {
         "startLine": 721,
         "startChar": 0,
