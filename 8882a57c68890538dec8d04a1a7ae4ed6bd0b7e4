@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63e25150_fcaab7fc",
+        "filename": "gbl/libbootparams/src/bootconfig.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-08T23:49:27Z",
+      "side": 1,
+      "message": "Supporting a full `bootconfig` format is actually even more complex due to tree structure with `{` and `}`, comments with `# comment` and declarative append operator like this `list +\u003d value`:\n\nhttps://docs.kernel.org/admin-guide/bootconfig.html\n\nSo I decided to start with easier one and get VBH from the command line provided by `libavb`. I made sure I handled quotes case that you mentioned.",
+      "parentUuid": "01571aee_26845b08",
+      "range": {
+        "startLine": 73,
+        "startChar": 23,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "8882a57c68890538dec8d04a1a7ae4ed6bd0b7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1b19d60_37240345",
         "filename": "gbl/libbootparams/src/entry.rs",
         "patchSetId": 4
@@ -85,6 +109,30 @@
       "writtenOn": "2024-12-02T21:40:00Z",
       "side": 1,
       "message": "optional: for strings with embedded quotes it may help readability to use raw string literals with the # delimiter, e.g.\n\n```\nlet entry \u003d Entry::try_from(r#\"foo\u003d\"bar\"\"#).unwrap();\n```",
+      "range": {
+        "startLine": 108,
+        "startChar": 36,
+        "endLine": 108,
+        "endChar": 49
+      },
+      "revId": "8882a57c68890538dec8d04a1a7ae4ed6bd0b7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfea8166_4eb3108f",
+        "filename": "gbl/libbootparams/src/entry.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-08T23:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1b19d60_37240345",
       "range": {
         "startLine": 108,
         "startChar": 36,
@@ -159,6 +207,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a76975_28932dcc",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-08T23:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffb90330_d93e5755",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 20
+      },
+      "revId": "8882a57c68890538dec8d04a1a7ae4ed6bd0b7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ff139a_1061b7df",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-08T23:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "add29504_db8fb3fd",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "8882a57c68890538dec8d04a1a7ae4ed6bd0b7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89cbf155_be1f2835",
@@ -220,6 +316,30 @@
       "side": 1,
       "message": "Yeah I think that makes sense.\n\nOne potential use case is in unlocked mode IIUC we want to allow booting the kernel even if vbmeta is corrupt/missing, in which case we won\u0027t have a digest, but we still want this function to do as much as possible, including updating the bootconfig.\n\nAllowing the FW to handle the avb result may be useful as well so allowing a null digest seems worth it - though I suppose in this case all the other params could be null as well?\n\nIf it seems like it\u0027s going to be tricky to do this correctly, we could also add a TODO here and file a separate bug for making sure unlocked mode works properly.",
       "parentUuid": "6c11e3f8_ab8dfb1a",
+      "range": {
+        "startLine": 123,
+        "startChar": 23,
+        "endLine": 123,
+        "endChar": 64
+      },
+      "revId": "8882a57c68890538dec8d04a1a7ae4ed6bd0b7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "034d889f_9e6bd0cf",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-08T23:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b11e9d20_5db54566",
       "range": {
         "startLine": 123,
         "startChar": 23,
