@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c84f64f_a5d9d3e2",
+        "filename": "gbl/libbootparams/src/bootconfig.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-09T17:24:20Z",
+      "side": 1,
+      "message": "This looks great thanks!",
+      "parentUuid": "63e25150_fcaab7fc",
+      "range": {
+        "startLine": 73,
+        "startChar": 23,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "8882a57c68890538dec8d04a1a7ae4ed6bd0b7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1b19d60_37240345",

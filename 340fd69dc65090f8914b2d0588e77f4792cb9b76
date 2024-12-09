@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3db00f_2e21bdd1",
+        "filename": "gbl/libbootparams/src/entry.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-09T17:24:20Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 135,
+        "startChar": 65,
+        "endLine": 135,
+        "endChar": 70
+      },
+      "revId": "340fd69dc65090f8914b2d0588e77f4792cb9b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
