@@ -141,6 +141,30 @@
       },
       "revId": "1ac84fa185f30bb98e949f3d31af6c8b83e5bba9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f2a8d6_2a8ae785",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_image_loading.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-12-09T00:00:35Z",
+      "side": 1,
+      "message": "It doesn\u0027t work because of borrowing self.",
+      "parentUuid": "aa377417_4db2c27c",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 52
+      },
+      "revId": "1ac84fa185f30bb98e949f3d31af6c8b83e5bba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
