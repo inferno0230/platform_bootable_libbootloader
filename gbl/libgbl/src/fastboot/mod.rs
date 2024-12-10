@@ -26,13 +26,14 @@ use core::{
     mem::take, ops::DerefMut, pin::Pin, str::from_utf8,
 };
 use fastboot::{
-    next_arg, next_arg_u64, process_next_command, run_tcp_session, snprintf, CommandError,
-    CommandResult, FastbootImplementation, FormattedBytes, InfoSender, OkaySender, RebootMode,
-    UploadBuilder, Uploader, VarInfoSender,
+    next_arg, next_arg_u64, process_next_command, run_tcp_session, CommandError, CommandResult,
+    FastbootImplementation, InfoSender, OkaySender, RebootMode, UploadBuilder, Uploader,
+    VarInfoSender, MAX_COMMAND_SIZE,
 };
 use gbl_async::{join, yield_now};
 use gbl_storage::{BlockIo, Disk, Gpt};
 use liberror::Error;
+use libutils::FormattedBytes;
 use safemath::SafeNum;
 use zbi::{ZbiContainer, ZbiType};
 
@@ -58,8 +59,8 @@ pub use fastboot::{TcpStream, Transport};
 /// Reserved name for indicating flashing GPT.
 const FLASH_GPT_PART: &str = "gpt";
 
-/// Represents a GBL Fastboot async task.
-enum Task<'a, 'b, B: BlockIo, P: BufferPool> {
+/// Represents the workload of a GBL Fastboot async task.
+enum TaskWorkload<'a, 'b, B: BlockIo, P: BufferPool> {
     /// Image flashing task. (partition io, downloaded data, data size)
     Flash(PartitionIo<'a, B>, ScopedBuffer<'b, P>, usize),
     // Image erase task.
@@ -67,22 +68,57 @@ enum Task<'a, 'b, B: BlockIo, P: BufferPool> {
     None,
 }
 
-impl<'a, 'b, B: BlockIo, P: BufferPool> Task<'a, 'b, B, P> {
-    // Runs the task.
-    async fn run(self) {
-        let _ = async {
-            match self {
-                Self::Flash(mut part_io, mut download, data_size) => {
-                    match is_sparse_image(&download) {
-                        Ok(_) => part_io.write_sparse(0, &mut download).await,
-                        _ => part_io.write(0, &mut download[..data_size]).await,
-                    }
-                }
-                Self::Erase(mut part_io, mut buffer) => part_io.zeroize(&mut buffer).await,
-                _ => Ok(()),
-            }
+impl<'a, 'b, B: BlockIo, P: BufferPool> TaskWorkload<'a, 'b, B, P> {
+    /// Runs the task and returns the result
+    async fn run(self) -> Result<(), Error> {
+        match self {
+            Self::Flash(mut part_io, mut download, data_size) => match is_sparse_image(&download) {
+                Ok(_) => part_io.write_sparse(0, &mut download).await,
+                _ => part_io.write(0, &mut download[..data_size]).await,
+            },
+            Self::Erase(mut part_io, mut buffer) => part_io.zeroize(&mut buffer).await,
+            _ => Ok(()),
         }
-        .await;
+    }
+}
+
+/// Represents a GBL Fastboot async task.
+struct Task<'a, 'b, B: BlockIo, P: BufferPool> {
+    workload: TaskWorkload<'a, 'b, B, P>,
+    context: [u8; MAX_COMMAND_SIZE],
+}
+
+impl<'a, 'b, B: BlockIo, P: BufferPool> Task<'a, 'b, B, P> {
+    /// Creates a new instance with the given workload.
+    fn new(workload: TaskWorkload<'a, 'b, B, P>) -> Self {
+        Self { workload, context: [0u8; MAX_COMMAND_SIZE] }
+    }
+
+    /// Creates a noop task. This is mainly used for type inference for inline declaration of
+    /// pre-allocated task pool.
+    fn null() -> Self {
+        Self::new(TaskWorkload::None)
+    }
+
+    /// Sets the context string.
+    fn set_context(&mut self, mut f: impl FnMut(&mut dyn Write) -> Result<(), core::fmt::Error>) {
+        let _ = f(&mut FormattedBytes::new(&mut self.context[..]));
+    }
+
+    /// Runs the task and returns the result.
+    async fn run_checked(self) -> Result<(), Error> {
+        self.workload.run().await
+    }
+
+    // Runs the task. Panics on error.
+    async fn run(self) {
+        match self.workload.run().await {
+            Err(e) => panic!(
+                "A Fastboot async task failed: {e:?}, context: {}",
+                from_utf8(&self.context[..]).unwrap_or("")
+            ),
+            _ => {}
+        }
     }
 }
 
@@ -355,11 +391,7 @@ where
         loop {
             match self.disks[blk].partition_io(part) {
                 Err(Error::NotReady) => yield_now().await,
-                Ok(v) => {
-                    v.last_err()?;
-                    return Ok(v);
-                }
-                Err(e) => return Err(e.into()),
+                v => return Ok(v?),
             }
         }
     }
@@ -382,7 +414,7 @@ where
         task: Task<'a, 'b, B, P>,
         responder: &mut impl InfoSender,
     ) -> CommandResult<()> {
-        match self.enable_async_task {
+        Ok(match self.enable_async_task {
             true => {
                 let mut t = Some((self.task_mapper)(task));
                 self.tasks.borrow_mut().add_with(|| t.take().unwrap());
@@ -394,9 +426,8 @@ where
                 let info = "An IO task is launched. To sync manually, run \"oem gbl-sync-tasks\".";
                 responder.send_info(info).await?
             }
-            _ => task.run().await,
-        };
-        Ok(())
+            _ => task.run_checked().await?,
+        })
     }
 
     /// Waits for all block devices to be ready.
@@ -408,31 +439,17 @@ where
     }
 
     /// Implementation for "fastboot oem gbl-sync-tasks".
-    async fn oem_sync_blocks<'s>(
+    async fn oem_sync_tasks<'s>(
         &self,
-        mut responder: impl InfoSender,
-        res: &'s mut [u8],
+        mut _responder: impl InfoSender,
+        _res: &'s mut [u8],
     ) -> CommandResult<&'s [u8]> {
         self.sync_all_blocks().await?;
-        // Checks error.
-        let mut has_error = false;
-        for (i, ele) in self.disks.iter().enumerate() {
-            match ele.partition_io(None)?.last_err() {
-                Ok(_) => {}
-                Err(e) => {
-                    has_error = true;
-                    responder.send_info(snprintf!(res, "Block #{} error: {:?}.", i, e)).await?;
-                }
-            }
-        }
-        match has_error {
-            true => Err("Errors during async block IO. Please reset device.".into()),
-            _ => Ok(b""),
-        }
+        Ok(b"")
     }
 
     /// Syncs all storage devices and reboots.
-    async fn sync_block_and_reboot(
+    async fn sync_tasks_and_reboot(
         &mut self,
         mode: RebootMode,
         mut resp: impl InfoSender + OkaySender,
@@ -550,13 +567,11 @@ where
             };
         }
 
-        let (blk_idx, part_io) = self.parse_and_get_partition_io(part).await?;
+        let (_, part_io) = self.parse_and_get_partition_io(part).await?;
         let (download_buffer, data_size) = self.take_download().ok_or("No download")?;
-        let write_task = Task::Flash(part_io, download_buffer, data_size);
-        self.schedule_task(write_task, &mut responder).await?;
-        // Checks if block is ready already and returns errors. This can be the case when the
-        // operation is synchronous or runs into early errors.
-        Ok(disks[blk_idx].status().result()?)
+        let mut task = Task::new(TaskWorkload::Flash(part_io, download_buffer, data_size));
+        task.set_context(|f| write!(f, "flash:{part}"));
+        Ok(self.schedule_task(task, &mut responder).await?)
     }
 
     async fn erase(&mut self, part: &str, mut responder: impl InfoSender) -> CommandResult<()> {
@@ -572,13 +587,11 @@ where
             };
         }
 
-        let (blk_idx, part_io) = self.parse_and_get_partition_io(part).await?;
+        let (_, part_io) = self.parse_and_get_partition_io(part).await?;
         self.get_download_buffer().await;
-        let erase_task = Task::Erase(part_io, self.take_download().unwrap().0);
-        self.schedule_task(erase_task, &mut responder).await?;
-        // Checks if block is ready already and returns errors. This can be the case when the
-        // operation is synchronous or runs into early errors.
-        Ok(disks[blk_idx].status().result()?)
+        let mut task = Task::new(TaskWorkload::Erase(part_io, self.take_download().unwrap().0));
+        task.set_context(|f| write!(f, "erase:{part}"));
+        Ok(self.schedule_task(task, &mut responder).await?)
     }
 
     async fn upload(&mut self, _: impl UploadBuilder) -> CommandResult<()> {
@@ -614,7 +627,7 @@ where
         mode: RebootMode,
         resp: impl InfoSender + OkaySender,
     ) -> CommandError {
-        match self.sync_block_and_reboot(mode, resp).await {
+        match self.sync_tasks_and_reboot(mode, resp).await {
             Err(e) => e,
             _ => "Unknown".into(),
         }
@@ -650,7 +663,7 @@ where
         let mut args = cmd.split(' ');
         let cmd = args.next().ok_or("Missing command")?;
         match cmd {
-            "gbl-sync-tasks" => self.oem_sync_blocks(responder, res).await,
+            "gbl-sync-tasks" => self.oem_sync_tasks(responder, res).await,
             "gbl-enable-async-task" => {
                 self.enable_async_task = true;
                 Ok(b"")
@@ -763,7 +776,7 @@ pub async fn run_gbl_fastboot_stack<'a, 'b, const N: usize>(
 ) {
     let buffer_pool = buffer_pool.into();
     // Creates N worker tasks.
-    let mut tasks: [_; N] = from_fn(|_| Task::None.run());
+    let mut tasks: [_; N] = from_fn(|_| Task::null().run());
     // It is possible to avoid the use of the unsafe `Pin::new_unchecked` by delaring the array and
     // manually pinning each element i.e.
     //
@@ -1394,6 +1407,7 @@ mod test {
     }
 
     #[test]
+    #[should_panic(expected = "A Fastboot async task failed: Other(None), context: flash:boot_a")]
     fn test_async_flash_error() {
         let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 2]);
         let mut storage = FakeGblOpsStorage::default();
@@ -1417,11 +1431,6 @@ mod test {
         block_on(gbl_fb.flash("boot_a", &resp)).unwrap();
         // Schedules the disk IO tasks to completion.
         tasks.borrow_mut().run();
-        // New flash to "boot_a" should fail due to previous error
-        set_download(&mut gbl_fb, expect_boot_a.as_slice());
-        assert!(block_on(gbl_fb.flash("boot_a", &resp)).is_err());
-        // "oem gbl-sync-tasks" should fail.
-        assert!(block_on(oem(&mut gbl_fb, "gbl-sync-tasks", &resp)).is_err());
     }
 
     #[test]
@@ -1468,6 +1477,31 @@ mod test {
             storage[1].partition_io(None).unwrap().dev().io().storage,
             [[0x55u8; 2048], [0u8; 2048]].concat()
         );
+    }
+
+    #[test]
+    #[should_panic(expected = "A Fastboot async task failed: Other(None), context: erase:boot_a")]
+    fn test_async_erase_error() {
+        let dl_buffers = Shared::from(vec![vec![0u8; 128 * 1024]; 2]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        // Injects an error.
+        storage[0].partition_io(None).unwrap().dev().io().error =
+            liberror::Error::Other(None).into();
+        let tasks = vec![].into();
+        let parts = gbl_ops.disks();
+        let mut gbl_fb =
+            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, &mut []);
+        let tasks = gbl_fb.tasks();
+        let resp: TestResponder = Default::default();
+
+        // Enable async IO.
+        assert!(poll(&mut pin!(oem(&mut gbl_fb, "gbl-enable-async-task", &resp))).unwrap().is_ok());
+        // Erases boot_a partition.
+        block_on(gbl_fb.erase("boot_a", &resp)).unwrap();
+        // Schedules the disk IO tasks to completion.
+        tasks.borrow_mut().run();
     }
 
     #[test]
