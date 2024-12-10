@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d146311f_397b1421",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-10T22:35:59Z",
+      "side": 1,
+      "message": "Done. Looks like Default is only implemented for up to [T: 32]. But `MAX_COMMAND_SIZE` is 256",
+      "parentUuid": "49ffe768_b4c932cc",
+      "range": {
+        "startLine": 94,
+        "startChar": 34,
+        "endLine": 94,
+        "endChar": 57
+      },
+      "revId": "ed84e93d963125097b7e66185df0b070ee9e73f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7e7ed4f_0b581703",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-10T21:39:31Z",
       "side": 1,
       "message": "optional: would it make sense to make this an `impl Default` instead, or do you think `null()` is clearer?",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "ed84e93d963125097b7e66185df0b070ee9e73f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b619dbe_5854d48c",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-10T22:35:59Z",
+      "side": 1,
+      "message": "Done. Put in default.",
+      "parentUuid": "e7e7ed4f_0b581703",
       "range": {
         "startLine": 99,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4106bb73_c7c7ad83",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-10T22:35:59Z",
+      "side": 1,
+      "message": "Done. Added more explanation for intended usage.",
+      "parentUuid": "95e6fd18_199c6e3e",
+      "range": {
+        "startLine": 114,
+        "startChar": 13,
+        "endLine": 114,
+        "endChar": 16
+      },
+      "revId": "ed84e93d963125097b7e66185df0b070ee9e73f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da4fab8b_b7565b96",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-12-10T21:39:31Z",
       "side": 1,
       "message": "optional: it might be more useful to test a real error here to make sure it gets plumbed through properly and isn\u0027t just defaulting to `Other(None)` in all cases.",
+      "range": {
+        "startLine": 1410,
+        "startChar": 61,
+        "endLine": 1410,
+        "endChar": 72
+      },
+      "revId": "ed84e93d963125097b7e66185df0b070ee9e73f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04abf6f6_dfa38169",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-10T22:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da4fab8b_b7565b96",
       "range": {
         "startLine": 1410,
         "startChar": 61,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e605c8a6_8cc0f87e",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-10T22:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50547d92_ecb97dfb",
+      "range": {
+        "startLine": 113,
+        "startChar": 38,
+        "endLine": 113,
+        "endChar": 82
+      },
+      "revId": "ed84e93d963125097b7e66185df0b070ee9e73f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd7a3b26_64e68816",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-12-10T21:39:31Z",
       "side": 1,
       "message": "Update",
+      "range": {
+        "startLine": 160,
+        "startChar": 25,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "ed84e93d963125097b7e66185df0b070ee9e73f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1d925d_616dd073",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-10T22:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd7a3b26_64e68816",
       "range": {
         "startLine": 160,
         "startChar": 25,
