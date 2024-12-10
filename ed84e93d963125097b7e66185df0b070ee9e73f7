@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84157e69_3ad3f97e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-10T21:39:31Z",
+      "side": 1,
+      "message": "This seems like a good simplification overall, thanks.",
+      "revId": "ed84e93d963125097b7e66185df0b070ee9e73f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ffe768_b4c932cc",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-10T21:39:31Z",
+      "side": 1,
+      "message": "optional nit: I think this could probably be `Default::default()` if you don\u0027t want to repeat `MAX_COMMAND_SIZE`, but either way is fine.",
+      "range": {
+        "startLine": 94,
+        "startChar": 34,
+        "endLine": 94,
+        "endChar": 57
+      },
+      "revId": "ed84e93d963125097b7e66185df0b070ee9e73f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e7ed4f_0b581703",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-10T21:39:31Z",
+      "side": 1,
+      "message": "optional: would it make sense to make this an `impl Default` instead, or do you think `null()` is clearer?",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "ed84e93d963125097b7e66185df0b070ee9e73f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e6fd18_199c6e3e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-10T21:39:31Z",
+      "side": 1,
+      "message": "It\u0027s not quite clear to me when a caller should use `run_checked()` vs `run()`, could we expand the docs a little?",
+      "range": {
+        "startLine": 114,
+        "startChar": 13,
+        "endLine": 114,
+        "endChar": 16
+      },
+      "revId": "ed84e93d963125097b7e66185df0b070ee9e73f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4fab8b_b7565b96",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-10T21:39:31Z",
+      "side": 1,
+      "message": "optional: it might be more useful to test a real error here to make sure it gets plumbed through properly and isn\u0027t just defaulting to `Other(None)` in all cases.",
+      "range": {
+        "startLine": 1410,
+        "startChar": 61,
+        "endLine": 1410,
+        "endChar": 72
+      },
+      "revId": "ed84e93d963125097b7e66185df0b070ee9e73f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50547d92_ecb97dfb",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-10T21:39:31Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 113,
+        "startChar": 38,
+        "endLine": 113,
+        "endChar": 82
+      },
+      "revId": "ed84e93d963125097b7e66185df0b070ee9e73f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7a3b26_64e68816",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-10T21:39:31Z",
+      "side": 1,
+      "message": "Update",
+      "range": {
+        "startLine": 160,
+        "startChar": 25,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "ed84e93d963125097b7e66185df0b070ee9e73f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
