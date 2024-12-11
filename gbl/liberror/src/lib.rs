@@ -224,6 +224,8 @@ pub enum Error {
     Other(Option<&'static str>),
     /// A resource has run out.
     OutOfResources,
+    /// Out of rnage.
+    OutOfRange,
     /// A protocol error occurred during the network operation.
     ProtocolError,
     /// The function was not performed due to a security violation.
