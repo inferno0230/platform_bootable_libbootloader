@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0974ab70_8293b795",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T23:38:34Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 227,
+        "startChar": 15,
+        "endLine": 227,
+        "endChar": 20
+      },
+      "revId": "a4fdd2ebd01b2f26cedbbe806ef7157cf0c6221a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
