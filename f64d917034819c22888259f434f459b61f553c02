@@ -1,0 +1,362 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37b4b9f_b6d02ed2",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "It\u0027s not immediately clear what this means, might be best to reserve this info for the description below rather than the summary.",
+      "range": {
+        "startLine": 69,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 58
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02751e75_3d79cf0b",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "Update for this API",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 78
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a62e904_269b3efa",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "nit: comma",
+      "range": {
+        "startLine": 106,
+        "startChar": 20,
+        "endLine": 106,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5f821f11_e753a1d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "no buffer to provide, address (`GblEfiImageBuffer.Memory.`) should be set to\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f4210f_6d3e8c8e",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "nit: I would say \"must\" here, since this will cause a fatal error.",
+      "range": {
+        "startLine": 109,
+        "startChar": 17,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4652bf9_2d8eabdd",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused by this paragraph, is it saying that implementations should not use UEFI allocation? I don\u0027t see why we need to disallow that, since that\u0027s what we do by default anyway.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 75
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c1f4c6_0a2beb27",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "Thinking about this more, I think we\u0027re going to want to move this into the AVB protocol instead (https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h), sorry for the runaround. It\u0027s fine to land it here for now if we want and then move it over later, or we can skip it for now - your choice.",
+      "range": {
+        "startLine": 124,
+        "startChar": 3,
+        "endLine": 124,
+        "endChar": 55
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "959d7600_d65ecf1b",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be defined anywhere in this document, it might be OK to just omit specifying the value GBL uses here so that we can more easily increase it later if needed.",
+      "range": {
+        "startLine": 150,
+        "startChar": 45,
+        "endLine": 150,
+        "endChar": 59
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64fb838e_3e4ab352",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "I think for slightly more control we may want something like returning `EFI_UNSUPPORTED` to mean \"use the default settings\", but if this function is implemented then it replaces the defaults rather than appending to them - this will make the implementation site a little more self-contained since it will list all the partitions to verify, instead of implicitly having to agree with GBL on which ones we will do.",
+      "range": {
+        "startLine": 159,
+        "startChar": 52,
+        "endLine": 160,
+        "endChar": 12
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a73580d_bf6d2502",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "We specify UTF16 here but UCS-2 below, we should stick with one throughout.",
+      "range": {
+        "startLine": 163,
+        "startChar": 34,
+        "endLine": 163,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d26c26f_6ad8102c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "partition name. Partition name is UCS-2 string of at most\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf4bcaa_37bc624d",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "I think UEFI docs tend to group related definitions under the first protocol that uses them rather than in their own section, e.g. https://uefi.org/specs/UEFI/2.10/28_Network_Protocols_TCP_IP_and_Configuration.html#efi-tcp4-protocol-getmodedata as an example.\n\nFor consistency with upstream it\u0027s probably best to do the same here.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 21
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba1fed4_67420081",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "nit: let\u0027s be explicit that this length includes the nul terminator.",
+      "range": {
+        "startLine": 195,
+        "startChar": 38,
+        "endLine": 195,
+        "endChar": 70
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664bf7c4_f2675a3a",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "nit: let\u0027s say `dtb` here instead for this example, I think that\u0027s the more standard name for Android.",
+      "range": {
+        "startLine": 196,
+        "startChar": 38,
+        "endLine": 196,
+        "endChar": 41
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6839056_31407005",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "nit: I think a structure might be overkill here, we can just define the `PARTITION_NAME_LEN_U16` constant and then provide a `CHAR16*` parameter",
+      "range": {
+        "startLine": 213,
+        "startChar": 7,
+        "endLine": 213,
+        "endChar": 29
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb207723_8ad1a1aa",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-11T17:43:17Z",
+      "side": 1,
+      "message": "We should document somewhere why this might not be the same as the requested size, e.g. are we planning to use some of these buffers as scratch space as well when needed for things like ZBI modifications? Otherwise if there\u0027s no advantage to the implementation providing a larger-than-requested buffer, this value doesn\u0027t seem to serve any purpose.",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 27
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
