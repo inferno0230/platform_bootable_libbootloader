@@ -278,6 +278,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f61841_bedd06aa",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-12-12T22:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22c5efc6_da3991f7",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 75
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51c1f4c6_0a2beb27",
