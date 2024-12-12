@@ -22,6 +22,30 @@
       },
       "revId": "ea7e0cfa38ee7991ae4545379674966741d7db74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d39c34_29f13d7b",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-12-12T22:45:56Z",
+      "side": 1,
+      "message": "No, `copy_items_after_kernel()` copies itmes from `zbi_kernel` leaving it intackt.\nI verified booting on emulator, it passes validation.",
+      "parentUuid": "aeab48e9_e138d536",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 52
+      },
+      "revId": "ea7e0cfa38ee7991ae4545379674966741d7db74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
