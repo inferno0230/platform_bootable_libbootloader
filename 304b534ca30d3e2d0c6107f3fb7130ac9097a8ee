@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0814cb0b_aa63d009",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-12T17:54:39Z",
+      "side": 1,
+      "message": "nit: line length (I don\u0027t think there\u0027s a firm guideline for a markdown file, g3doc style recommends 80 so I usually stick to that but I think 100 would be fine also)",
+      "range": {
+        "startLine": 185,
+        "startChar": 97,
+        "endLine": 185,
+        "endChar": 108
+      },
+      "revId": "304b534ca30d3e2d0c6107f3fb7130ac9097a8ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

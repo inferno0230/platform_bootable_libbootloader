@@ -256,6 +256,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22c5efc6_da3991f7",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-12T17:54:39Z",
+      "side": 1,
+      "message": "Ah I see, I think rather than focusing on dynamic allocation specifically maybe it would help to generalize and just say something like \"ownership of the provided memory must pass exclusively to GBL, and must not be retained for any other purpose by the firmware\". WDYT?",
+      "parentUuid": "001ee961_76cfde51",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 75
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51c1f4c6_0a2beb27",
         "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
         "patchSetId": 2
@@ -638,6 +662,30 @@
       "side": 1,
       "message": "This actually allows for compiler to check length for the string.",
       "parentUuid": "c6839056_31407005",
+      "range": {
+        "startLine": 213,
+        "startChar": 7,
+        "endLine": 213,
+        "endChar": 29
+      },
+      "revId": "f64d917034819c22888259f434f459b61f553c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670e8b42_f6ea3b28",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-12T17:54:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9f9382aa_9f84606f",
       "range": {
         "startLine": 213,
         "startChar": 7,
