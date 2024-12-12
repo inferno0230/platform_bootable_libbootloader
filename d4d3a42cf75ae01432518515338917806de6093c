@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06105c4e_0a9a2a1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2024-12-12T05:14:17Z",
+      "side": 1,
+      "message": "Taking care of ZBI items overriding part of the bug since it is easy before trying optimization.",
+      "revId": "d4d3a42cf75ae01432518515338917806de6093c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
