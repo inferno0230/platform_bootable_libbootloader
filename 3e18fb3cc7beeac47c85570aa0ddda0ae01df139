@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbbd8970_7bd981f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2024-12-17T18:04:20Z",
+      "side": 1,
+      "message": "Please add `Bug: 372549215` too.",
+      "revId": "3e18fb3cc7beeac47c85570aa0ddda0ae01df139",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
