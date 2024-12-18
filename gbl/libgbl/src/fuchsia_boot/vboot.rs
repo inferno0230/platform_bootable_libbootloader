@@ -70,7 +70,11 @@ pub(crate) fn zircon_verify_kernel<'a, 'b, 'c, B: ByteSliceMut + PartialEq>(
             gbl_print!(avb_ops.gbl_ops, "{} successfully verified.\r\n", part);
             v
         }
-        Err(SlotVerifyError::Verification(Some(v))) if unlocked => {
+        Err(SlotVerifyError::Verification(Some(v)))
+        | Err(SlotVerifyError::RollbackIndex(Some(v)))
+        | Err(SlotVerifyError::PublicKeyRejected(Some(v)))
+            if unlocked =>
+        {
             gbl_print!(avb_ops.gbl_ops, "Verification failed. Device is unlocked. Ignore.\r\n");
             v
         }
