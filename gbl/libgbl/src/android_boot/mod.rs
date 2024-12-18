@@ -37,6 +37,9 @@ use misc::{AndroidBootMode, BootloaderMessage};
 use safemath::SafeNum;
 use zerocopy::{ByteSlice, IntoBytes, Ref};
 
+mod load;
+pub use load::{android_load_verify, LoadedImages};
+
 #[cfg(target_arch = "aarch64")]
 use crate::decompress::decompress_kernel;
 
