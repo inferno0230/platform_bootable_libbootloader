@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba9dc62_7de620d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-18T21:21:14Z",
+      "side": 1,
+      "message": "Thanks for doing this!",
+      "revId": "6e3c774fc49ee38b2a155fcb5570f87d4c10c0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a08e879_f4551129",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-18T21:21:14Z",
+      "side": 1,
+      "message": "Should we have this return an `AvbIoResult` so that users could also mock a failure at this call if they want to?",
+      "range": {
+        "startLine": 555,
+        "startChar": 24,
+        "endLine": 555,
+        "endChar": 29
+      },
+      "revId": "6e3c774fc49ee38b2a155fcb5570f87d4c10c0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
