@@ -425,8 +425,8 @@ where
             if matches!(
                 avb_error,
                 SlotVerifyError::Verification(_)
-                    | SlotVerifyError::PublicKeyRejected
-                    | SlotVerifyError::RollbackIndex
+                    | SlotVerifyError::PublicKeyRejected(_)
+                    | SlotVerifyError::RollbackIndex(_)
             ) {
                 return true;
             }
