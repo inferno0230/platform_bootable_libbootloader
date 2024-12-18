@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69dff358_3815c74c",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-18T16:56:48Z",
+      "side": 1,
+      "message": "Added a comment to https://android-review.git.corp.google.com/c/platform/external/avb/+/3421879/4/rust/src/error.rs#39, it might be helpful if libavb just provided an API to extract the verification data from an error if it exists so we don\u0027t have to know exactly which errors might produce this data?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 58
+      },
+      "revId": "75c40a1da00b4cadea84efbd335e6305d44e2f82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
