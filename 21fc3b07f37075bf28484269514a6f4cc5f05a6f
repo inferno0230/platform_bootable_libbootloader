@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a6482976_4d71c5bb",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-19T22:50:45Z",
+      "side": 1,
+      "message": "Thank you",
+      "parentUuid": "576034a7_5c97fddb",
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "616e00cd_01524917",
         "filename": "gbl/libgbl/src/android_boot/load.rs",
         "patchSetId": 2
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Oops my bad. Misread. Removed.",
       "parentUuid": "ee66de5c_69c002b1",
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9ebe2f_6f72b1f6",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-19T22:50:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "406cad77_4d616087",
       "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
