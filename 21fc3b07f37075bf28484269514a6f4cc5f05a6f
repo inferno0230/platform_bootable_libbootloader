@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "576034a7_5c97fddb",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-19T22:47:28Z",
+      "side": 1,
+      "message": "Yes v3 will also carve out the unused portion so that either `android_load_verify` or its caller can use it for fdt or other stuffs. The kernel can be jumped directly without allocation.",
+      "parentUuid": "d9b1a274_e8ae3341",
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "616e00cd_01524917",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Thank you! b/3427161 seems to be unrelated though.",
       "parentUuid": "56e61061_d3387ac4",
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406cad77_4d616087",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-19T22:47:28Z",
+      "side": 1,
+      "message": "Oops my bad. Misread. Removed.",
+      "parentUuid": "ee66de5c_69c002b1",
       "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
