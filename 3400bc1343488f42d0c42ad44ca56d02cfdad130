@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8849d9_fd69d1cb",
+        "filename": "gbl/integration/aosp_uefi-gbl-mainline/workspace.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-19T16:57:16Z",
+      "side": 1,
+      "message": "Could we add a quick comment here explaining why we need this non-standard setting?",
+      "range": {
+        "startLine": 442,
+        "startChar": 12,
+        "endLine": 442,
+        "endChar": 28
+      },
+      "revId": "3400bc1343488f42d0c42ad44ca56d02cfdad130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
