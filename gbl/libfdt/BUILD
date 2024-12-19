@@ -16,7 +16,7 @@ load("@gbl//toolchain:gbl_toolchain.bzl", "link_static_cc_library")
 load("@gbl//toolchain:gbl_workspace_util.bzl", "ANDROID_RUST_LINTS")
 load("@gbl_llvm_prebuilts//:info.bzl", "LLVM_PREBUILTS_C_INCLUDE")
 load("@rules_rust//bindgen:defs.bzl", "rust_bindgen")
-load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
 
 package(
     default_visibility = ["//visibility:public"],
@@ -147,4 +147,17 @@ link_static_cc_library(
 link_static_cc_library(
     name = "libufdt_c_static",
     cc_library = "@libufdt_c",
+)
+
+# Host tool providing some devicetree utilities.
+#
+# To use, run this from the Android root:
+# ```
+# $ ./tools/bazel run @@gbl//libfdt:fdt_tool -- <args>
+# ```
+rust_binary(
+    name = "fdt_tool",
+    srcs = ["fdt_tool/main.rs"],
+    rustc_flags = ANDROID_RUST_LINTS,
+    deps = [":libfdt"],
 )
