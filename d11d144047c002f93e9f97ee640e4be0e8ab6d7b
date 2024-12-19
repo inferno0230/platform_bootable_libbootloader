@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da960c3_51e3e197",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-19T18:43:07Z",
+      "side": 1,
+      "message": "Lack of unlocked bootflow is making some inconveniences for our partners. Will submit detailed tests as a separate CL.",
+      "revId": "d11d144047c002f93e9f97ee640e4be0e8ab6d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
