@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b1a274_e8ae3341",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-19T22:36:42Z",
+      "side": 1,
+      "message": "Is my understanding correct that `v3+` implementation will also follow about the same result layout, so for both cases `android_load_verify` will only need to use `unused` segment to construct the final device tree and we can use this layout to jump without any additional relocations?",
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "616e00cd_01524917",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "Thanks. Yes that is what I am referring to. Added the bug in the context.",
       "parentUuid": "616e00cd_01524917",
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee66de5c_69c002b1",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-19T22:36:42Z",
+      "side": 1,
+      "message": "Thank you! b/3427161 seems to be unrelated though.",
+      "parentUuid": "56e61061_d3387ac4",
       "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
