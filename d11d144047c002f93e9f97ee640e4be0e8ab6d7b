@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e51c3a_08698c15",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-19T21:37:47Z",
+      "side": 1,
+      "message": "Optional: Can be inline i.e. \"...Device is unlocked: {unlocked}...\", if makes formattting looks better.",
+      "range": {
+        "startLine": 99,
+        "startChar": 62,
+        "endLine": 99,
+        "endChar": 64
+      },
+      "revId": "d11d144047c002f93e9f97ee640e4be0e8ab6d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2da960c3_51e3e197",
