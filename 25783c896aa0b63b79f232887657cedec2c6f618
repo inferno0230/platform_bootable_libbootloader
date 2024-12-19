@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd99be86_72a2e046",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-19T20:42:01Z",
+      "side": 1,
+      "message": "Hi @dpursell@google.com, @dimorinny@google.com. I\u0027m planning rewrite part of the android load/verify API and this time handle slotting, backward compaitibility, avb verification and testing properly. I\u0027m doing this in a separate file so that it does not interfere with load_android_simple. Feel free to develop in either place. I\u0027ll make sure to bring over any new features added to `load_android_simple` and only switch once its fully ready. But definitely let me know if you see any issue of me doing so.",
+      "revId": "25783c896aa0b63b79f232887657cedec2c6f618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
