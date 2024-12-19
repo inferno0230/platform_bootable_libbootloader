@@ -24,6 +24,29 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "95bdf927_e0060576",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-19T21:41:21Z",
+      "side": 1,
+      "message": "nit: these two calls can just be `unwrap_err()`",
+      "range": {
+        "startLine": 154,
+        "startChar": 49,
+        "endLine": 154,
+        "endChar": 63
+      },
+      "revId": "d11d144047c002f93e9f97ee640e4be0e8ab6d7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2da960c3_51e3e197",
