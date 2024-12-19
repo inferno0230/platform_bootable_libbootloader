@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "616e00cd_01524917",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-19T21:44:08Z",
+      "side": 1,
+      "message": "FYI:\n\nSubmitting an updated avb implementation here: aosp/3427161. Once both merged will make sure signature is compatible and reuse it here.",
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
