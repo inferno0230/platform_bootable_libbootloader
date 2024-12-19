@@ -16,6 +16,24 @@
       "message": "FYI:\n\nSubmitting an updated avb implementation here: aosp/3427161. Once both merged will make sure signature is compatible and reuse it here.",
       "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e61061_d3387ac4",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-19T21:50:01Z",
+      "side": 1,
+      "message": "Thanks. Yes that is what I am referring to. Added the bug in the context.",
+      "parentUuid": "616e00cd_01524917",
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
