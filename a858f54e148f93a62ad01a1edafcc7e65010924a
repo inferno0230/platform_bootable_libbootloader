@@ -52,6 +52,24 @@
       "parentUuid": "bcdf2f5f_81e71cff",
       "revId": "a858f54e148f93a62ad01a1edafcc7e65010924a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9a9d7e_4450f242",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-12-20T20:58:51Z",
+      "side": 1,
+      "message": "\u003e This part of the implementation will fail in case null terminator isn\u0027t presented.\n\nThat will fail with horrible memory access errors, or reading extraneous data and proceed as usual, then kernel would later on fail to boot due to mal-formatted bootargs(which is what happened to me during local dev).\n\n\u003e Additionally, forgetting to include a null terminator does not appear significantly easier than forgetting to update the FixupBufferSize\n\nThat I agree, though if `FixupBufferSize` is not updated, it would retain its input value, which is size of buffer. So worst case, we null-terminate the buffer, and any code reading the output buffer would at least not overrun the buffer.",
+      "parentUuid": "16d1d19f_741f4ea3",
+      "revId": "a858f54e148f93a62ad01a1edafcc7e65010924a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
