@@ -70,6 +70,24 @@
       "parentUuid": "16d1d19f_741f4ea3",
       "revId": "a858f54e148f93a62ad01a1edafcc7e65010924a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfe94e8_0e0b83bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-12-20T21:00:28Z",
+      "side": 1,
+      "message": "\u003e Additionally, forgetting to include a null terminator does not appear significantly easier than forgetting to update the FixupBufferSize\n\nIn my case I forgot to do +1 on return value of `strlen()` , hence the null terminator was omitted. Though I did remember to assign to `*FixupBufferSize` . In C, people make all kinds of programming errors, in very creative ways : )",
+      "parentUuid": "3f9a9d7e_4450f242",
+      "revId": "a858f54e148f93a62ad01a1edafcc7e65010924a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
