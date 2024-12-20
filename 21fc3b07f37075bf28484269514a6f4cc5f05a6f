@@ -3,6 +3,259 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0b74a60_cc6c46c6",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T00:05:42Z",
+      "side": 1,
+      "message": "nit: docs should also mention what this param is (e.g. is the number of partitions given or the max supported partitions?)",
+      "range": {
+        "startLine": 238,
+        "startChar": 22,
+        "endLine": 238,
+        "endChar": 27
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df6348c_3936b8cb",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T00:05:42Z",
+      "side": 1,
+      "message": "Can this functionality be combined with the existing slot suffix struct at https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libgbl/src/slots.rs;l\u003d64? Or do you expect that one will be removed in favor of this?",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 15
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef49f078_ca844cb1",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T00:05:42Z",
+      "side": 1,
+      "message": "I find it somewhat difficult to read what\u0027s going on here since each element is so different (character, function, number).\n\nWDYT about either calculating the slot letter separately first, or starting with `b\u0027_a\\0\u0027` and then updating the slot letter afterwards?",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf861405_96a3c0d8",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T00:05:42Z",
+      "side": 1,
+      "message": "Should we also check that the result is \u003c\u003d `z`?",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b452147_ed3c8785",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T00:05:42Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think it matters much in practice, but `from_bytes_with_nul()` might be slightly more appropriate here because we know the nul is always at the end.",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a67735db_7e27bc3c",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T00:05:42Z",
+      "side": 1,
+      "message": "Let\u0027s be a little more specific here e.g. indicate which of the start/end values get aligned.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 52
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40764127_02b9b634",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T00:05:42Z",
+      "side": 1,
+      "message": "optional: might be worth adding a note that this is always valid because v1/v2 are supersets of v0.",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 23
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f01b233_81ef0206",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T00:05:42Z",
+      "side": 1,
+      "message": "optional: would it make sense to validate all these fields in `new()` so the APIs can unconditionally return the value? My thinking is that the header should always contain these values (even if they are zero) so a failure here really means that the header was malformed.\n\nBut there\u0027s also an advantage to only checking fields when we actually need them, so if you don\u0027t think returning `Result` from these functions is a big deal then maybe it\u0027s better to leave it as-is.",
+      "range": {
+        "startLine": 117,
+        "startChar": 27,
+        "endLine": 117,
+        "endChar": 33
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7beca855_b9f7bab3",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T00:05:42Z",
+      "side": 1,
+      "message": "optional: does this one necessarily need to be page-aligned? e.g. do images always contain trailing padding here, and if so do we care about it?",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 26
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641fa0dd_029854c5",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T00:05:42Z",
+      "side": 1,
+      "message": "I\u0027m confused by this logic - we only created `res` above via `default()` and haven\u0027t touched it since, how could this possibly be \u003e0?",
+      "range": {
+        "startLine": 215,
+        "startChar": 7,
+        "endLine": 215,
+        "endChar": 22
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92ea775_16120067",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T00:05:42Z",
+      "side": 1,
+      "message": "Are second and recovery_dtb not used in this bootflow, or we just haven\u0027t implemented them yet?",
+      "range": {
+        "startLine": 284,
+        "startChar": 39,
+        "endLine": 284,
+        "endChar": 60
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9b1a274_e8ae3341",
         "filename": "gbl/libgbl/src/android_boot/load.rs",
         "patchSetId": 2
