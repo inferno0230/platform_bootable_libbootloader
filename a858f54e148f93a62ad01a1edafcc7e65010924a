@@ -34,6 +34,24 @@
       "parentUuid": "e0f4515e_2a217c9f",
       "revId": "a858f54e148f93a62ad01a1edafcc7e65010924a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d1d19f_741f4ea3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-20T20:41:02Z",
+      "side": 1,
+      "message": "Ah I see, this is a copy-paste artifact in the `bootconfig` related part of the doc. Fix: aosp/3426556\n\n\u003e It feels unsafe to rely on callee implementing null terminator correctly.\n\nSince the input kernel command line is null-terminated, it seems reasonable to expect the firmware implementation to provide a null-terminated fixup as well. Additionally, forgetting to include a null terminator does not appear significantly easier than forgetting to update the `FixupBufferSize`. Considering all of this, I believe the change in behaviour isn\u0027t worth it.\n\n\u003e For better memory safety, caller should null terminate the return value regardless. WDYT?\n\nThis [part](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d487) of the implementation will fail in case null terminator isn\u0027t presented.",
+      "parentUuid": "bcdf2f5f_81e71cff",
+      "revId": "a858f54e148f93a62ad01a1edafcc7e65010924a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
