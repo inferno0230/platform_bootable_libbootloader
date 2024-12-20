@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f4515e_2a217c9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-20T19:12:41Z",
+      "side": 1,
+      "message": "Unlike bootconfig, kernel command line (including fixup) is null terminated, so FW doesn\u0027t need to update `fixup_size` on success case and need to provide null-terminated fixup instead, so we can identify the end properly.\n\nDocumentation: https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/docs/gbl_os_configuration_protocol.md;l\u003d116-127\n\nGBL logic to extract only updated null-terminated fixup part:\nhttps://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d487\n\nCould you please give me a link, so I can update it?",
+      "revId": "a858f54e148f93a62ad01a1edafcc7e65010924a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
