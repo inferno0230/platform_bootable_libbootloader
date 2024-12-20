@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf34fa6_c8077fc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T23:11:54Z",
+      "side": 1,
+      "message": "I\u0027m not super familiar with this boot logic but it looks good as far as I can tell, maybe worth waiting for Dmitrii to take a look as well though since he might catch something I missed, up to you. Thanks!",
+      "revId": "4b2eadf91ed632f6707fe5edbcc3fde4fbdbd65f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
