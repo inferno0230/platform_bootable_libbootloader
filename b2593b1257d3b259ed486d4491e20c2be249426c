@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d44043_08c80866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T01:16:23Z",
+      "side": 1,
+      "message": "@dimorinny@google.com do you think this would be useful? I could not for the life of me find a tool to combine a DTB + DTBO on the host, but if you don\u0027t think anyone would ever use this except me I can just keep the patch locally",
+      "revId": "b2593b1257d3b259ed486d4491e20c2be249426c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
