@@ -88,6 +88,41 @@
       "parentUuid": "3f9a9d7e_4450f242",
       "revId": "a858f54e148f93a62ad01a1edafcc7e65010924a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640f0d71_fcfa66a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-20T23:23:50Z",
+      "side": 1,
+      "message": "\u003e That I agree, though if FixupBufferSize is not updated, it would retain its input value, which is size of buffer\n\nIn this case proposed implementation will fail due to the fact we don\u0027t have space to put null terminator without overriding the data. It\u0027s also break very important case that FW side may not want to provide `fixup_kernel_commandline` so it will keep `fixup_size` equals to `fixup.len()`. It can be fixed by passing `FixupBufferSize ` equals to `fixup.len() - 1` so we always have space to terminate it.\n\nIf we adding this logic, we definetelly need to cover it with documentation because according to the current [doc](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/docs/gbl_os_configuration_protocol.md) modifying the `FixupBufferSize` doesn\u0027t have any effect in case `EFI_SUCCESS`. But currently we may wierdly (for user) modify command line with null terminator which may also be very annoying to debug.\n\nI think having 2 approaches to specify the end of the payload (null terminator vs modifying the `FixupBufferSize`) may be redundant and cause other problems. Our main priority is to keep protocols and documentation as simple as possible.\n\n\u003e That will fail with horrible memory access errors, or reading extraneous data and proceed as usual, then kernel would later on fail to boot due to mal-formatted bootargs(which is what happened to me during local dev).\n\n\u003e In my case I forgot to do +1 on return value of strlen() , hence the null terminator was omitted. Though I did remember to assign to *FixupBufferSize . In C, people make all kinds of programming errors, in very creative ways : )\n\nI think this is still possible with the proposed approach. In your particular case it\u0027s my fault that documentation wasn\u0027t fully correct, so you start trying changing the `FixupBufferSize`.",
+      "parentUuid": "cbfe94e8_0e0b83bd",
+      "revId": "a858f54e148f93a62ad01a1edafcc7e65010924a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857fca8e_2f377dd9",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-20T23:23:50Z",
+      "side": 1,
+      "message": "We already return `fixup_size` and handle it. Bootconfig doesn\u0027t need to be null-terminated according to the spec. Please refer to the [usage](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d506) of this method.",
+      "revId": "a858f54e148f93a62ad01a1edafcc7e65010924a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
