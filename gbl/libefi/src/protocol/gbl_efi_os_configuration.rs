@@ -56,6 +56,12 @@ impl Protocol<'_, GblOsConfigurationProtocol> {
                 &mut fixup_size
             )?;
         }
+        // https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/docs/gbl_os_configuration_protocol.md
+        // FixupBufferSize must be updated on success to let GBL determine the fixup command line data size.
+        if fixup_size >= fixup.len() {
+            return Err(Error::BadBufferSize);
+        }
+        fixup[fixup_size] = 0;
 
         Ok(())
     }
