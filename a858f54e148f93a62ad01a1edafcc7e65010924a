@@ -16,6 +16,24 @@
       "message": "Unlike bootconfig, kernel command line (including fixup) is null terminated, so FW doesn\u0027t need to update `fixup_size` on success case and need to provide null-terminated fixup instead, so we can identify the end properly.\n\nDocumentation: https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/docs/gbl_os_configuration_protocol.md;l\u003d116-127\n\nGBL logic to extract only updated null-terminated fixup part:\nhttps://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d487\n\nCould you please give me a link, so I can update it?",
       "revId": "a858f54e148f93a62ad01a1edafcc7e65010924a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcdf2f5f_81e71cff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2024-12-20T19:15:44Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/docs/gbl_os_configuration_protocol.md\n\n\"FixupBufferSize must be updated on success to let GBL determine the fixup command line data size.\"\n\nIt feels unsafe to rely on callee implementing null terminator correctly. For better memory safety, caller should null terminate the return value regardless. WDYT?",
+      "parentUuid": "e0f4515e_2a217c9f",
+      "revId": "a858f54e148f93a62ad01a1edafcc7e65010924a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
