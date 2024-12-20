@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a1e588_719100dd",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2024-12-20T17:55:19Z",
+      "side": 1,
+      "message": "optional: to cut down on the number of parameters slightly and help readability, could we return the `fixup_os_commandline()` result instead of comparing it internally? The call site would then look something like:\n\n```\nassert_eq!(\n  test_fixup_os_commandline(...),\n  Ok(Some(...))\n);\n```",
+      "range": {
+        "startLine": 1374,
+        "startChar": 8,
+        "endLine": 1374,
+        "endChar": 90
+      },
+      "revId": "2f2d18ab4955c1125c77e6b0b1b8726ccd8f5503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
