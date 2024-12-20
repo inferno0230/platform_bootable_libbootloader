@@ -16,6 +16,24 @@
       "message": "@dimorinny@google.com do you think this would be useful? I could not for the life of me find a tool to combine a DTB + DTBO on the host, but if you don\u0027t think anyone would ever use this except me I can just keep the patch locally",
       "revId": "b2593b1257d3b259ed486d4491e20c2be249426c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5aedc3_0efa5b46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2024-12-20T11:41:50Z",
+      "side": 1,
+      "message": "I used [fdtoverlay](https://github.com/qemu/dtc/blob/master/fdtoverlay.c) tool which is provided as a part of `dtc`:\n\n```\n\u003e fdtoverlay\nUsage: apply a number of overlays to a base blob\n        fdtoverlay \u003coptions\u003e [\u003coverlay.dtbo\u003e [\u003coverlay.dtbo\u003e]]\n```\n\nI think it\u0027s still useful to have host tools like this so it\u0027s easier to experiment with GBL codebase. I had to write some temporary tests for that before, which wasn\u0027t ideal.\n\nFyi: GBL DT overlay apply has a [known limitation](https://b.corp.google.com/issues/362486327), so be careful.",
+      "parentUuid": "25d44043_08c80866",
+      "revId": "b2593b1257d3b259ed486d4491e20c2be249426c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
