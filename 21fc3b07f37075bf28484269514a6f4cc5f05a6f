@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bbbc17f_84336a78",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-20T01:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0b74a60_cc6c46c6",
+      "range": {
+        "startLine": 238,
+        "startChar": 22,
+        "endLine": 238,
+        "endChar": 27
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0df6348c_3936b8cb",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-20T00:05:42Z",
       "side": 1,
       "message": "Can this functionality be combined with the existing slot suffix struct at https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libgbl/src/slots.rs;l\u003d64? Or do you expect that one will be removed in favor of this?",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 15
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3e8572_585dbc80",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-20T01:12:17Z",
+      "side": 1,
+      "message": "The slot suffix struct is useful if we are given a letter in the first place. But here we are doing the opposite. We are given a slot numeric index first and need to convert it into a letter and the \"_a\\0\" C string.",
+      "parentUuid": "0df6348c_3936b8cb",
       "range": {
         "startLine": 53,
         "startChar": 5,
@@ -93,6 +141,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d1c870_81452653",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-20T01:12:17Z",
+      "side": 1,
+      "message": "Done. Suffix computed separately.",
+      "parentUuid": "ef49f078_ca844cb1",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f129485c_cacadbbb",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-20T01:12:17Z",
+      "side": 1,
+      "message": "Done. checked with `is_ascii_lowercase`.",
+      "parentUuid": "cf861405_96a3c0d8",
+      "range": {
+        "startLine": 56,
+        "startChar": 28,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b452147_ed3c8785",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-12-20T00:05:42Z",
       "side": 1,
       "message": "nit: I don\u0027t think it matters much in practice, but `from_bytes_with_nul()` might be slightly more appropriate here because we know the nul is always at the end.",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9367a1bb_abad2597",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-20T01:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b452147_ed3c8785",
       "range": {
         "startLine": 61,
         "startChar": 14,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f862615d_b6349e2b",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-20T01:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a67735db_7e27bc3c",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 52
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40764127_02b9b634",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-12-20T00:05:42Z",
       "side": 1,
       "message": "optional: might be worth adding a note that this is always valid because v1/v2 are supersets of v0.",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 23
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ad9039_1dffdee9",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-20T01:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40764127_02b9b634",
       "range": {
         "startLine": 110,
         "startChar": 4,
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb86582a_7c4c5881",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-20T01:12:17Z",
+      "side": 1,
+      "message": "Done. Now precomptue all value and stored as internal fields.",
+      "parentUuid": "2f01b233_81ef0206",
+      "range": {
+        "startLine": 117,
+        "startChar": 27,
+        "endLine": 117,
+        "endChar": 33
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7beca855_b9f7bab3",
@@ -198,6 +390,30 @@
       "writtenOn": "2024-12-20T00:05:42Z",
       "side": 1,
       "message": "optional: does this one necessarily need to be page-aligned? e.g. do images always contain trailing padding here, and if so do we care about it?",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 26
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8603d1bd_190ec7f7",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-20T01:12:17Z",
+      "side": 1,
+      "message": "Done. Yes the image always contains the [padded size](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:tools/mkbootimg/include/bootimg/bootimg.h;drc\u003da306f82e5a60ca1fc0be77ca2afa31a01d797295;l\u003d189). This is necessary to  compute the correct size of the image for avb.",
+      "parentUuid": "7beca855_b9f7bab3",
       "range": {
         "startLine": 162,
         "startChar": 8,
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a00adb1f_02707cb5",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-20T01:12:17Z",
+      "side": 1,
+      "message": "Done. Good catch. It should be `dtbo.len() \u003e 0`. Thorough unittests will be added in later patches to catch these issues.",
+      "parentUuid": "641fa0dd_029854c5",
+      "range": {
+        "startLine": 215,
+        "startChar": 7,
+        "endLine": 215,
+        "endChar": 22
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b92ea775_16120067",
@@ -244,6 +484,30 @@
       "writtenOn": "2024-12-20T00:05:42Z",
       "side": 1,
       "message": "Are second and recovery_dtb not used in this bootflow, or we just haven\u0027t implemented them yet?",
+      "range": {
+        "startLine": 284,
+        "startChar": 39,
+        "endLine": 284,
+        "endChar": 60
+      },
+      "revId": "21fc3b07f37075bf28484269514a6f4cc5f05a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb532aed_ab8c3fd2",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-20T01:12:17Z",
+      "side": 1,
+      "message": "We probably will see uses of recovery_dtb when we consider boot mode. Not sure about supporting second stage bootloader. Because GBL is intended to be the last stage? I\u0027ve added a comments.",
+      "parentUuid": "b92ea775_16120067",
       "range": {
         "startLine": 284,
         "startChar": 39,
