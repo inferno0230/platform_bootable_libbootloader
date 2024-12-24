@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb8c5c4_50dd5fa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-24T18:37:44Z",
+      "side": 1,
+      "message": "Thanks for making the change. The only issue is that preloaded partitions will be bypassed since `GblAvbOps::get_preloaded_partitions` requires them to be matched exactly, which means the names need to include slot suffix. But functionally it\u0027s still fine since libavb will just fallback to read_from_partition. In fact it masks a bug in load_android_simple(). Fixing it probably requires some more thinking. It\u0027s ok if you find that it\u0027s better to be done separately.",
+      "revId": "a9843d0f0ea3e5a226f32806bfc96c48f7509546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78e6111e_118f3d0f",
