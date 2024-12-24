@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e6111e_118f3d0f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-24T18:27:31Z",
+      "side": 1,
+      "message": "Actually these are not the right images. Sorry I wasn\u0027t familiar with how vbmeta is generated. They need to be the entire image including the boot/vendor/boot header. But here I was only providing the kernel/ramdisk part. It\u0027s not causing problem because I was not even passing the correct preloaded partition name (partition name to verify is slotless, but preloaded partiiton name needs to be slotted i.e. \"boot_a\" base on how we implement `GblAvbOps::get_preloaded_partition`), libavb ignores them anyway and falls back to read_from_partition. But once we start passing the right partition name, this will fail.\n\nThe APIs in `loads.rs` corrected this mistake. So once we migrate it will be fine. For now, let\u0027s just pass an empty array and let libavb continue to read from disk.",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 9
+      },
+      "revId": "a9843d0f0ea3e5a226f32806bfc96c48f7509546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dea7bf1_c8d2dac2",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2024-12-24T18:27:31Z",
+      "side": 1,
+      "message": "libavb calls get_preloaded_partition by the slotted partition name, i.e. \"boot_a\". Thus the preloaded partition name also needs to include the slot suffix to be matched. Otherwise libavb will fall back to `read_from_partition`.  Passing in the slotted name is probably the easiest, though it will look dupliated. We can also change `GblAvbOps::preloaded_partitions` to include slot info such as `preloaded_partitions: \u0026\u0027a [(\u0026\u0027a str, \u003cslot_suffix\u003e, \u0026\u0027a [u8])]`. Then we only need to pass a slotless partition name and slot suffix separately.\n\nOne other thing to note is that we have a `GBL_EFI_IMAGE_LOADING_PROTOCOL.GetVerifyPartitions` that allows platform to specify additional partitions to verify, i.e. factory. Thus `partitions` and `preloaded` may need to be populated separately. But we can look at it later.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 73
+      },
+      "revId": "a9843d0f0ea3e5a226f32806bfc96c48f7509546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
