@@ -30,7 +30,7 @@ use safemath::SafeNum;
 use zerocopy::{ByteSlice, IntoBytes, Ref};
 
 mod vboot;
-use vboot::avb_verify_slot;
+use vboot::{avb_verify_slot, PreloadedPartitions};
 
 mod load;
 pub use load::{android_load_verify, LoadedImages};
@@ -328,15 +328,18 @@ pub fn load_android_simple<'a, 'b, 'c>(
     let (_boot_ramdisk_load_buffer, remains) = remains.split_at_mut(boot_ramdisk_size);
     // Prepare a BootConfigBuilder to add avb generated bootconfig.
     let mut bootconfig_builder = BootConfigBuilder::new(remains)?;
-    // Perform avb verification.
-    avb_verify_slot(
-        ops,
-        boot_img_buffer,
-        vendor_boot_load_buffer,
-        init_boot_load_buffer,
-        dtbo_buffer.as_deref(),
-        &mut bootconfig_builder,
-    )?;
+
+    {
+        let mut partitions = PreloadedPartitions::default();
+        partitions.try_push(c"boot", &boot_img_buffer)?;
+        partitions.try_push(c"vendor_boot", &vendor_boot_load_buffer)?;
+        partitions.try_push(c"init_boot", &init_boot_load_buffer)?;
+        if let Some(dtbo_buffer) = dtbo_buffer {
+            partitions.try_push(c"dtbo", dtbo_buffer)?;
+        }
+
+        avb_verify_slot(ops, 0, &partitions, &mut bootconfig_builder)?;
+    }
 
     // Move kernel to end of the boot image buffer
     let (_boot_img_buffer, kernel_tail_buffer) = {
