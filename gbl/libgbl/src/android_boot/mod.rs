@@ -351,6 +351,8 @@ pub fn load_android_simple<'a, 'b, 'c>(
     // Add slot index
     bootconfig_builder.add("androidboot.slot_suffix=_a\n")?;
 
+    bootconfig_builder.add("androidboot.test_using_gbl=1\n")?;
+
     match boot_mode {
         // TODO(b/329716686): Support bootloader mode
         AndroidBootMode::Normal | AndroidBootMode::BootloaderBootOnce => {
