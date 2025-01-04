@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848d5207_6ced3e7a",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-04T16:30:36Z",
+      "side": 1,
+      "message": "@zyecheng@google.com, what is your opinion on migrating `android_boot/load.rs` to use `libabr::SlotIndex` instead of `SlotSuffix` so it aligns more closely with the fuchsia implementation?",
+      "revId": "cd8b734b934acf7be35aa09d05e6be7774275c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

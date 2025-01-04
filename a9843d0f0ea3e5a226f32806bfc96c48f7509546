@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66fd9694_c1e2648a",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-04T16:30:36Z",
+      "side": 1,
+      "message": "I noticed the issue with the incorrect images earlier, but I didn\u0027t fully understand how it actually worked. Now I see—thank you very much for explaining it. I removed the preloaded partitions and added the corresponding comment.",
+      "parentUuid": "78e6111e_118f3d0f",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 9
+      },
+      "revId": "a9843d0f0ea3e5a226f32806bfc96c48f7509546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dea7bf1_c8d2dac2",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-24T18:27:31Z",
       "side": 1,
       "message": "libavb calls get_preloaded_partition by the slotted partition name, i.e. \"boot_a\". Thus the preloaded partition name also needs to include the slot suffix to be matched. Otherwise libavb will fall back to `read_from_partition`.  Passing in the slotted name is probably the easiest, though it will look dupliated. We can also change `GblAvbOps::preloaded_partitions` to include slot info such as `preloaded_partitions: \u0026\u0027a [(\u0026\u0027a str, \u003cslot_suffix\u003e, \u0026\u0027a [u8])]`. Then we only need to pass a slotless partition name and slot suffix separately.\n\nOne other thing to note is that we have a `GBL_EFI_IMAGE_LOADING_PROTOCOL.GetVerifyPartitions` that allows platform to specify additional partitions to verify, i.e. factory. Thus `partitions` and `preloaded` may need to be populated separately. But we can look at it later.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 73
+      },
+      "revId": "a9843d0f0ea3e5a226f32806bfc96c48f7509546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce5da6e_05a11ca4",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-04T16:30:36Z",
+      "side": 1,
+      "message": "\u003e Then we only need to pass a slotless partition name and slot suffix separately.\n\nHandled it by passing `libabr::SlotIndex` into `GblAvbOps` so continue using slotless partition name to avoid the redundancy. What do you think about this approach?\n\n\u003e One other thing to note is that we have a GBL_EFI_IMAGE_LOADING_PROTOCOL.GetVerifyPartitions that allows platform to specify additional partitions to verify, i.e. factory.\n\nThank you for sharing this, didn\u0027t know about it. I\u0027m thinking about moving this method into `GblEfiAvbProtocol`. Will discuss it with the rest of the team, once everyone is back.\n\n\u003e Thus partitions and preloaded may need to be populated separately. But we can look at it later.\n\nYes, should be easy to handle by providing a separate method for that.",
+      "parentUuid": "8dea7bf1_c8d2dac2",
       "range": {
         "startLine": 46,
         "startChar": 8,
