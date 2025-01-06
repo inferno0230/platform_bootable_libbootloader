@@ -816,6 +816,7 @@ mod tests {
     fn avb_bootconfig(vbmeta_size: usize, digest: &str) -> std::string::String {
         format!(
             "androidboot.vbmeta.device=PARTUUID=00000000-0000-0000-0000-000000000000
+androidboot.vbmeta.public_key_digest=7ec02ee1be696366f3fa91240a8ec68125c4145d698f597aa2b3464b59ca7fc3
 androidboot.vbmeta.avb_version=1.3
 androidboot.vbmeta.device_state=locked
 androidboot.vbmeta.hash_alg=sha512
