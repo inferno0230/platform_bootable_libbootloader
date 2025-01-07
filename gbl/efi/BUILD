@@ -163,5 +163,6 @@ filegroup(
         ":riscv64",
         ":x86_32",
         ":x86_64",
+        "@gbl//tests:libgbl_test",
     ],
 )

@@ -12,12 +12,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+load("@gbl//toolchain:gbl_workspace_util.bzl", "build_and_run_tests")
+
 test_suite(
     name = "tests",
     tests = [
+        ":run_all_tests",
+        "@gbl//libstorage:libstorage_doc_test",
+    ],
+)
+
+build_and_run_tests(
+    name = "run_all_tests",
+    data = ["@gbl//libgbl/testdata"],
+    tests = [
         "@gbl//:readme_test",
         "@gbl//efi:test",
-        "@gbl//libabr:libabr_tests",
+        "@gbl//libabr:libabr_test",
         "@gbl//libasync:cyclic_executor_test",
         "@gbl//libasync:libasync_test",
         "@gbl//libbootimg:libbootimg_test",
@@ -33,9 +44,13 @@ test_suite(
         "@gbl//libgbl:libgbl_test",
         "@gbl//libmisc:libmisc_test",
         "@gbl//libsafemath:libsafemath_test",
-        "@gbl//libstorage:libstorage_doc_test",
         "@gbl//libstorage:libstorage_test",
         "@gbl//libutils:test",
         "@zbi//:zbi_test",
     ],
+)
+
+filegroup(
+    name = "srcs",
+    srcs = glob(["**"]),
 )
