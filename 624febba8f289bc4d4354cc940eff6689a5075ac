@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c91746_cbdda37e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-07T23:45:05Z",
+      "side": 1,
+      "message": "Good idea thanks!",
+      "revId": "624febba8f289bc4d4354cc940eff6689a5075ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342368c9_dc6ecfda",
+        "filename": "gbl/tests/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-07T23:45:05Z",
+      "side": 1,
+      "message": "Is this needed? I can\u0027t find where it\u0027s used.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 9
+      },
+      "revId": "624febba8f289bc4d4354cc940eff6689a5075ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb05db6f_0dcc9a2b",
+        "filename": "gbl/toolchain/gbl_workspace_util.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-07T23:45:05Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 211,
+        "startChar": 28,
+        "endLine": 211,
+        "endChar": 35
+      },
+      "revId": "624febba8f289bc4d4354cc940eff6689a5075ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
