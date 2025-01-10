@@ -139,6 +139,12 @@ build_with_platform(
 )
 
 build_with_platform(
+    name = "x86_64_dev",
+    platform = "@gbl//toolchain:gbl_uefi_x86_64_dev",
+    deps = [":gbl_efi"],
+)
+
+build_with_platform(
     name = "x86_32",
     platform = "@gbl//toolchain:gbl_uefi_x86_32",
     deps = [":gbl_efi"],
@@ -163,5 +169,6 @@ filegroup(
         ":riscv64",
         ":x86_32",
         ":x86_64",
+        ":x86_64_dev",
     ],
 )

@@ -91,6 +91,15 @@ fn get_target_os(entry: &EfiEntry) -> TargetOs {
 #[cfg(not(test))]
 pub fn app_main(entry: EfiEntry) -> Result<()> {
     efi_println!(entry, "****Generic Bootloader Application****");
+    efi_println!(
+        entry,
+        "Board type: {}",
+        match cfg!(feature = "gbl_dev_board") {
+            true => "dev",
+            false => "prod",
+        }
+    );
+
     if let Ok(v) = loaded_image_path(&entry) {
         efi_println!(entry, "Image path: {}", v);
     }
