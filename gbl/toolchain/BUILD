@@ -53,6 +53,19 @@ constraint_value(
     constraint_setting = ":firmware_image_type",
 )
 
+# We also specify a constraint for targeting a dev or production board.
+constraint_setting(name = "board_class")
+
+constraint_value(
+    name = "prod",
+    constraint_setting = ":board_class",
+)
+
+constraint_value(
+    name = "dev",
+    constraint_setting = ":board_class",
+)
+
 host_x86_64_constraint_values = [
     "@platforms//os:linux",
     "@platforms//cpu:x86_64",
@@ -110,8 +123,23 @@ config_setting(
 # The following will be passed to "bazel build --platform=<>" argument to
 # configure building for specific architecture and image type.
 platform(
+    name = "host_x86_64",
+    constraint_values = host_x86_64_constraint_values,
+)
+
+platform(
+    name = "host_x86_64_dev",
+    constraint_values = host_x86_64_constraint_values + [":dev"],
+)
+
+platform(
     name = "gbl_uefi_x86_64",
-    constraint_values = uefi_x86_64_constraint_values,
+    constraint_values = uefi_x86_64_constraint_values + [":prod"],
+)
+
+platform(
+    name = "gbl_uefi_x86_64_dev",
+    constraint_values = uefi_x86_64_constraint_values + [":dev"],
 )
 
 platform(
@@ -191,6 +219,8 @@ gbl_clang_cc_toolchain(
 toolchain(
     name = "x86_64_uefi_clang",
     exec_compatible_with = ["@platforms//os:linux"],
+    # Currently all C/C++ code is identical for dev/prod platforms so this can
+    # be compatible with both.
     target_compatible_with = uefi_x86_64_constraint_values,
     toolchain = ":x86_64_uefi_clang_cc_toolchain",
     toolchain_type = "@bazel_tools//tools/cpp:toolchain_type",
@@ -280,8 +310,8 @@ common_lint_opts = [
     "deprecated",
     # external/rust/crates/spin doesn't pass this lint check and there is not a way to make an
     # exemption. Disable it until upstream is fixed or we figure out a workaround.
-    #"-D",
-    #"unsafe_op_in_unsafe_fn",
+    # "-D",
+    # "unsafe_op_in_unsafe_fn",
     "-D",
     "warnings",
     "-D",
@@ -298,6 +328,16 @@ rust_toolchain(
     default_edition = "2021",
     dylib_ext = ".so",
     exec_triple = "x86_64-unknown-linux-gnu",
+    extra_rustc_flags = select({
+        # Implicitly enable the "gbl_dev_board" feature for all dev targets.
+        ":dev": [
+            "--cfg",
+            "feature=\"gbl_dev_board\"",
+        ],
+        # For host toolchain, we default to prod build, which is what we want
+        # most of the time.
+        "//conditions:default": [],
+    }),
     global_allocator_library = None,
     rust_doc = "@rust_prebuilts//:bin/rustdoc",
     rust_std = "@rust_prebuilts//:prebuilt_stdlibs",
@@ -332,7 +372,14 @@ rust_toolchain(
         # Disable default sysroot. We'll pass sysroot explicitly via the `rust_std` field below.
         "--sysroot",
         "/dev/null",
-    ],
+    ] + select({
+        # Implicitly enable the "gbl_dev_board" feature for all dev targets.
+        ":dev": [
+            "--cfg",
+            "feature=\"gbl_dev_board\"",
+        ],
+        ":prod": [],
+    }),
     global_allocator_library = None,
     rust_doc = "@rust_prebuilts//:bin/rustdoc",
     rust_std = "@rust_prebuilts//:x86_64-unknown-uefi_prebuilt_stdlibs",
@@ -369,11 +416,13 @@ rust_toolchain(
     # Need to use our own sysroot because we have a custom patch that needs to be applied for std
     # in order to enable compiler builtin for chkstk(), alloca(). Once the fix is upstreamed, we
     # can use the prebuilt.
-    rust_std = select({
-        ":rust_no_sysroot_true": ":rust_stdlib_empty",
-        "//conditions:default": ":rust_std_source_build",
-    }),
-    #rust_std = "@rust_prebuilts//:i686-unknown-uefi_prebuilt_stdlibs",
+    rust_std = select(
+        {
+            ":rust_no_sysroot_true": ":rust_stdlib_empty",
+            "//conditions:default": ":rust_std_source_build",
+        },
+    ),
+    # rust_std = "@rust_prebuilts//:i686-unknown-uefi_prebuilt_stdlibs",
     rustc = "@rust_prebuilts//:bin/rustc",
     staticlib_ext = ".a",
     stdlib_linkflags = [],
@@ -436,10 +485,12 @@ rust_toolchain(
     global_allocator_library = None,
     rust_doc = "@rust_prebuilts//:bin/rustdoc",
     # Need to use our own built sysroot because we are using a custom spec below.
-    rust_std = select({
-        ":rust_no_sysroot_true": ":rust_stdlib_empty",
-        "//conditions:default": ":rust_std_source_build",
-    }),
+    rust_std = select(
+        {
+            ":rust_no_sysroot_true": ":rust_stdlib_empty",
+            "//conditions:default": ":rust_std_source_build",
+        },
+    ),
     rustc = "@rust_prebuilts//:bin/rustc",
     staticlib_ext = ".a",
     stdlib_linkflags = [],

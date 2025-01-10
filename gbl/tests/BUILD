@@ -31,7 +31,14 @@ build_and_run_tests(
     data = ["@gbl//libgbl/testdata"],
     tests = [
         "@gbl//:readme_test",
-        "@gbl//efi:test",
+        # Neither of these approaches work - running this parent target silently
+        # skips the dev test variant for both approaches `test_both` and `test_dev`.
+        #
+        # ```
+        # $ ./tools/bazel test @gbl//tests --extra_toolchains=@gbl//toolchain:all
+        # ```
+        "@gbl//efi:test_both",
+        "@gbl//efi:test_dev",
         "@gbl//libabr:libabr_test",
         "@gbl//libasync:cyclic_executor_test",
         "@gbl//libasync:libasync_test",

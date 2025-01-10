@@ -87,10 +87,17 @@ fn get_target_os(entry: &EfiEntry) -> TargetOs {
     }
 }
 
+const BOARD_TYPE_STR: &'static str = match cfg!(feature = "gbl_dev_board") {
+    true => "dev",
+    false => "prod",
+};
+
 /// GBL EFI application logic entry point.
 #[cfg(not(test))]
 pub fn app_main(entry: EfiEntry) -> Result<()> {
     efi_println!(entry, "****Generic Bootloader Application****");
+    efi_println!(entry, "Board type: {}", BOARD_TYPE_STR);
+
     if let Ok(v) = loaded_image_path(&entry) {
         efi_println!(entry, "Image path: {}", v);
     }
@@ -101,4 +108,23 @@ pub fn app_main(entry: EfiEntry) -> Result<()> {
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+
+    #[cfg(feature = "gbl_dev_board")]
+    #[test]
+    fn board_type_str_dev() {
+        // Intentionally mismatched string so we can check that the dev
+        // test is actually running.
+        assert_eq!(BOARD_TYPE_STR, "dev2");
+    }
+
+    #[cfg(not(feature = "gbl_dev_board"))]
+    #[test]
+    fn board_type_str_prod() {
+        assert_eq!(BOARD_TYPE_STR, "prod");
+    }
 }
