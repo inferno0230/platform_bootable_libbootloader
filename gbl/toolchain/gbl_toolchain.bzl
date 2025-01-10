@@ -258,6 +258,85 @@ build_with_platform = rule(
     },
 )
 
+# == Attempt 1: create a rule that automatically builds prod and dev variants of a test == #
+
+# A transition to output both prod and dev board classes.
+def _prod_and_dev_transition_impl(_settings, _attr):
+    return [
+        {"//command_line_option:platforms": "@gbl//toolchain:host_x86_64"},
+        {"//command_line_option:platforms": "@gbl//toolchain:host_x86_64_dev"},
+    ]
+
+_prod_and_dev_transition = transition(
+    implementation = _prod_and_dev_transition_impl,
+    inputs = [],
+    outputs = ["//command_line_option:platforms"],
+)
+
+# A rule to build a target for both prod and dev board classes.
+def _prod_and_dev_test_impl(ctx):
+    # Our rule implementation is required to create the executable it runs.
+    # Since we're just wrapping a target that has already built the test under
+    # the dev platform transition, we can just symlink to it.
+    file = ctx.files.target[0]
+
+    # Append the label name to the file name but keep the same extension. i.e.
+    # "<file>.<extension>" -> "<file>_<label>.<extension>"
+    stem = file.basename.removesuffix(".{}".format(file.extension))
+    out = ctx.actions.declare_file("{}_{}.{}".format(stem, ctx.label.name, file.extension))
+    ctx.actions.symlink(output = out, target_file = file)
+    return DefaultInfo(files = depset(ctx.files.target), executable = out)
+
+prod_and_dev_test = rule(
+    implementation = _prod_and_dev_test_impl,
+    test = True,
+    attrs = {
+        # Mandatory attribute for rules with transition.
+        "_allowlist_function_transition": attr.label(
+            default = Label("@bazel_tools//tools/allowlists/function_transition_allowlist"),
+        ),
+        # Use an "outgoing edge transition" to allow 1:2 mapping.
+        "target": attr.label(cfg = _prod_and_dev_transition, mandatory = True),
+    },
+)
+
+# == Attempt 2: create a rule that just converts a single test to the dev toolchain == #
+
+def _dev_transition_impl(_settings, _attr):
+    return {"//command_line_option:platforms": "@gbl//toolchain:host_x86_64_dev"}
+
+_dev_transition = transition(
+    implementation = _dev_transition_impl,
+    inputs = [],
+    outputs = ["//command_line_option:platforms"],
+)
+
+def _dev_test_impl(ctx):
+    # Our rule implementation is required to create the executable it runs.
+    # Since we're just wrapping a target that has already built the test under
+    # the dev platform transition, we can just symlink to it.
+    file = ctx.files.target[0]
+
+    # Append the label name to the file name but keep the same extension. i.e.
+    # "<file>.<extension>" -> "<file>_<label>.<extension>"
+    stem = file.basename.removesuffix(".{}".format(file.extension))
+    out = ctx.actions.declare_file("{}_{}.{}".format(stem, ctx.label.name, file.extension))
+    ctx.actions.symlink(output = out, target_file = file)
+    return DefaultInfo(files = depset(ctx.files.target), executable = out)
+
+dev_test = rule(
+    implementation = _dev_test_impl,
+    test = True,
+    cfg = _dev_transition,
+    attrs = {
+        # Mandatory attribute for rules with transition.
+        "_allowlist_function_transition": attr.label(
+            default = Label("@bazel_tools//tools/allowlists/function_transition_allowlist"),
+        ),
+        "target": attr.label(mandatory = True),
+    },
+)
+
 # This rule creates symlink for a static library in both Linux/GNU and MSVC naming styles so that
 # rust linker is able to find it when building for them.
 #

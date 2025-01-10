@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-load("@gbl//toolchain:gbl_toolchain.bzl", "build_with_platform")
+load("@gbl//toolchain:gbl_toolchain.bzl", "build_with_platform", "dev_test", "prod_and_dev_test")
 load("@gbl//toolchain:gbl_workspace_util.bzl", "ANDROID_RUST_LINTS")
 load("@gbl_llvm_prebuilts//:info.bzl", "gbl_llvm_tool_path")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
@@ -66,6 +66,30 @@ rust_test(
         "@gbl//libefi:mocks",
         "@mockall",
     ],
+)
+
+# Both of these attempts only work when specifying the target directly; they
+# do not seem to support multi-platform testing from a parent target:
+#
+# ```
+# # Runs the test when we tell Bazel to execute it directly.
+# $ ./tools/bazel test @gbl//efi:test_dev --extra_toolchains=@gbl//toolchain:all
+#
+# # This does not run the test - it silently gets skipped.
+# $ ./tools/bazel test @gbl//efi:test_both --extra_toolchains=@gbl//toolchain:all
+# ```
+
+# Attempt 1: use a rule that transitions to both prod and dev platforms.
+prod_and_dev_test(
+    name = "test_both",
+    target = ":test",
+)
+
+# Attempt 2: leave the default (prod) as the primary test target, then use this
+# wrapper to create a dev variant.
+dev_test(
+    name = "test_dev",
+    target = ":test",
 )
 
 # The UEFI application target.
@@ -142,6 +166,12 @@ build_with_platform(
 )
 
 build_with_platform(
+    name = "x86_64_dev",
+    platform = "@gbl//toolchain:gbl_uefi_x86_64_dev",
+    deps = [":gbl_efi"],
+)
+
+build_with_platform(
     name = "x86_32",
     platform = "@gbl//toolchain:gbl_uefi_x86_32",
     deps = [":gbl_efi"],
@@ -166,5 +196,6 @@ filegroup(
         ":riscv64",
         ":x86_32",
         ":x86_64",
+        ":x86_64_dev",
     ],
 )
