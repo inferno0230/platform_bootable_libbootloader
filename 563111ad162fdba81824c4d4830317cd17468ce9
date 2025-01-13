@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33338acc_d7d12101",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-01-13T20:51:14Z",
+      "side": 1,
+      "message": "Looks good. It might be possible to avoid the repetition using the bazel transition mechanism (We use it for chagning the `rust_std` config for the `rust_sysroot_source_build` target). But that\u0027s a much more complicated thing to understand. We can investigate later if too much.",
+      "parentUuid": "87af3e53_5457fbc1",
+      "revId": "563111ad162fdba81824c4d4830317cd17468ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe059b49_a86a03de",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-13T18:52:09Z",
       "side": 1,
       "message": "TODO(me): how to do host unittests? We need to run tests on both dev and prod configurations, ideally it would happen automatically without each test having to duplicate itself.",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 9
+      },
+      "revId": "563111ad162fdba81824c4d4830317cd17468ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45b39f5_6a1b0961",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-01-13T20:51:14Z",
+      "side": 1,
+      "message": "Once the feature flag is added to host toolchain, the tests can be guarded by the feature. We\u0027ll need to find a way to build/test with both toolchain configuration. \n\nWe might be able to use a similar approach as we did for building the rust std target (`rust_sysroot_source_build`). rust std target and normal target are built with different `rust_std` setting in the toolchain configuration (See example of `\"i686-unknown-uefi\"`). We achieve swtiching toolchain configuration for the `rust_sysroot_source_build` target using the bazel transition mechanism. It essentially allows a target to be built in a different environment with different constraint/platform values. We also use the same approach for building efi for different platforms in one bazel invoke.",
+      "parentUuid": "fe059b49_a86a03de",
       "range": {
         "startLine": 416,
         "startChar": 0,
