@@ -16,6 +16,29 @@
       "message": "@zyecheng@google.com I wanted to get some early feedback from you on this, I think the platform approach you recommended works pretty well but wanted to make sure I\u0027m using it the way you were thinking.\n\nIf this looks good, I\u0027ll extend it to cover the other archs as well (maybe also pulling out some common code into macros or something to avoid quite so much repitition)",
       "revId": "563111ad162fdba81824c4d4830317cd17468ce9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe059b49_a86a03de",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-13T18:52:09Z",
+      "side": 1,
+      "message": "TODO(me): how to do host unittests? We need to run tests on both dev and prod configurations, ideally it would happen automatically without each test having to duplicate itself.",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 9
+      },
+      "revId": "563111ad162fdba81824c4d4830317cd17468ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
