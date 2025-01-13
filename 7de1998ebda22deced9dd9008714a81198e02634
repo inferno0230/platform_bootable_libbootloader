@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7060481_141c0879",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-13T19:03:46Z",
+      "side": 1,
+      "message": "optional: it might be useful to also have a similar test where there are additional DTBs/DTBOs that do not get selected, to make sure we properly collect only the selected ones.",
+      "range": {
+        "startLine": 1622,
+        "startChar": 7,
+        "endLine": 1622,
+        "endChar": 65
+      },
+      "revId": "7de1998ebda22deced9dd9008714a81198e02634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23274d3f_68716481",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-13T19:03:46Z",
+      "side": 1,
+      "message": "optional: is there anything useful we might want to check here, e.g. to make sure that we\u0027re representing the devicetree information properly to the protocol?",
+      "revId": "7de1998ebda22deced9dd9008714a81198e02634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20258e92_6a26223d",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-13T19:03:46Z",
+      "side": 1,
+      "message": "nit: not applicable here.",
+      "range": {
+        "startLine": 1675,
+        "startChar": 16,
+        "endLine": 1675,
+        "endChar": 63
+      },
+      "revId": "7de1998ebda22deced9dd9008714a81198e02634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
