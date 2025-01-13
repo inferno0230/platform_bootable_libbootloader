@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6b892d_1f9be1d2",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-13T20:46:48Z",
+      "side": 1,
+      "message": "Extended existing test the way it keeps first overlay unselected and then verify it. Don\u0027t want go too deep on tests here since `registry.selected()` logic is already covered in the corresponding unit tests.",
+      "parentUuid": "a7060481_141c0879",
+      "range": {
+        "startLine": 1622,
+        "startChar": 7,
+        "endLine": 1622,
+        "endChar": 65
+      },
+      "revId": "7de1998ebda22deced9dd9008714a81198e02634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23274d3f_68716481",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb97a857_80844b35",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-13T20:46:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23274d3f_68716481",
+      "revId": "7de1998ebda22deced9dd9008714a81198e02634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20258e92_6a26223d",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-01-13T19:03:46Z",
       "side": 1,
       "message": "nit: not applicable here.",
+      "range": {
+        "startLine": 1675,
+        "startChar": 16,
+        "endLine": 1675,
+        "endChar": 63
+      },
+      "revId": "7de1998ebda22deced9dd9008714a81198e02634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae6fa54_207a15b8",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-13T20:46:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20258e92_6a26223d",
       "range": {
         "startLine": 1675,
         "startChar": 16,
