@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87af3e53_5457fbc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-13T18:49:44Z",
+      "side": 1,
+      "message": "@zyecheng@google.com I wanted to get some early feedback from you on this, I think the platform approach you recommended works pretty well but wanted to make sure I\u0027m using it the way you were thinking.\n\nIf this looks good, I\u0027ll extend it to cover the other archs as well (maybe also pulling out some common code into macros or something to avoid quite so much repitition)",
+      "revId": "563111ad162fdba81824c4d4830317cd17468ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
