@@ -81,6 +81,30 @@
       },
       "revId": "563111ad162fdba81824c4d4830317cd17468ce9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9b5e21_d476deda",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-15T00:28:08Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, I tried my best to get it working but seem to have hit a wall. I can define the transition rules and call the dev test directly to get it to run, but for the life of me cannot figure out how to run both dev and prod tests from a single invocation - it just seem to ignore the dev test entirely.\n\nUploading what I have here in case you can tell what I\u0027m doing wrong, but for now I\u0027m going to try switching to an approach where we just explicitly encode the Rust features into separate build targets.",
+      "parentUuid": "a45b39f5_6a1b0961",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 9
+      },
+      "revId": "563111ad162fdba81824c4d4830317cd17468ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
