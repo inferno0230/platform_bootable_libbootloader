@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f619bac_f509fa9f",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-15T17:43:37Z",
+      "side": 1,
+      "message": "optional: it may be worth creating a small Builder for this so that callers can get a default bootconfig for free and only have to specify the items they want to override e.g.\n\n```\nlet bootconfig \u003d AvbBootconfigBuilder::new()\n    .color(BootStateColor::Orange)\n    .unlocked(true)\n    .build();\n```\n\nBut if you think it adds more complexity than it helps, the current approach is fine as well. If we add more params though I think the value of a builder increases.",
+      "range": {
+        "startLine": 760,
+        "startChar": 18,
+        "endLine": 760,
+        "endChar": 32
+      },
+      "revId": "760930f67e441d1ec4866eff6c92a45897b362b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd2635d_350150c9",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-15T17:43:37Z",
+      "side": 1,
+      "message": "optional: if we\u0027re doing this kind of thing a lot, it might be cleaner to switch to a single struct param rather than a bunch of different params of the same type. But if it\u0027s just test code that looks like this it\u0027s fine to leave it as-is, your choice.",
+      "range": {
+        "startLine": 231,
+        "startChar": 26,
+        "endLine": 238,
+        "endChar": 44
+      },
+      "revId": "760930f67e441d1ec4866eff6c92a45897b362b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
