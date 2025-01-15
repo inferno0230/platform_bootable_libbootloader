@@ -129,6 +129,30 @@
       },
       "revId": "563111ad162fdba81824c4d4830317cd17468ce9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1be8e6f_4ff97af3",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-01-15T22:38:25Z",
+      "side": 1,
+      "message": "Made a small change and \"@gbl//efi:test_dev\" works. \"@gbl//efi:test_both\" doesn\u0027t because outgoing edge transition splits the input into two variants. But we are only using target[0] as the output symlinked executable, which is always prod variant (seems alphabetical sorted). If we change to use target[1] it also catches unittest failure.",
+      "parentUuid": "c50919b8_ee6f67a6",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 9
+      },
+      "revId": "563111ad162fdba81824c4d4830317cd17468ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
