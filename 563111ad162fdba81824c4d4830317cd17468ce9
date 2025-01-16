@@ -177,6 +177,30 @@
       },
       "revId": "563111ad162fdba81824c4d4830317cd17468ce9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f893b47e_6ebd9672",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-01-16T00:30:03Z",
+      "side": 1,
+      "message": "Clarified in the code comment.",
+      "parentUuid": "336d41bc_fc67bc0f",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 9
+      },
+      "revId": "563111ad162fdba81824c4d4830317cd17468ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7be3af0_fbe80fa0",
+        "filename": "gbl/toolchain/gbl_toolchain.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-01-16T00:30:03Z",
+      "side": 1,
+      "message": "Because of the transition, the input `target` is actually a list of 2. 0 always point to ` {\"//command_line_option:platforms\": \"@gbl//toolchain:host_x86_64\"},`. Thus output is only prod built test. Setting it to 1 swtiches to the dev builts executable.",
+      "range": {
+        "startLine": 281,
+        "startChar": 4,
+        "endLine": 281,
+        "endChar": 30
+      },
+      "revId": "f8a896e99405908c3df4ccad5c1013be5255f0e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
