@@ -153,6 +153,30 @@
       },
       "revId": "563111ad162fdba81824c4d4830317cd17468ce9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336d41bc_fc67bc0f",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-16T00:25:24Z",
+      "side": 1,
+      "message": "Thank you!! Bazel is so much more complicated than I had hoped :(\n\n\u003e we are only using target[0] as the output symlinked executable, which is always prod variant\n\nWhich rule/function is choosing target[0]?",
+      "parentUuid": "b1be8e6f_4ff97af3",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 9
+      },
+      "revId": "563111ad162fdba81824c4d4830317cd17468ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
