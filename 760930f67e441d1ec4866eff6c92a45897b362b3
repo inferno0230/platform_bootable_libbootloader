@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c651f7_8dc5f6a5",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-16T15:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f619bac_f509fa9f",
+      "range": {
+        "startLine": 760,
+        "startChar": 18,
+        "endLine": 760,
+        "endChar": 32
+      },
+      "revId": "760930f67e441d1ec4866eff6c92a45897b362b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbd2635d_350150c9",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-15T17:43:37Z",
       "side": 1,
       "message": "optional: if we\u0027re doing this kind of thing a lot, it might be cleaner to switch to a single struct param rather than a bunch of different params of the same type. But if it\u0027s just test code that looks like this it\u0027s fine to leave it as-is, your choice.",
+      "range": {
+        "startLine": 231,
+        "startChar": 26,
+        "endLine": 238,
+        "endChar": 44
+      },
+      "revId": "760930f67e441d1ec4866eff6c92a45897b362b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e472cf_0bccbbd5",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-01-16T15:10:51Z",
+      "side": 1,
+      "message": "Only affecting tests and don\u0027t have much usage of this, so keeping it as is for simplicity.",
+      "parentUuid": "cbd2635d_350150c9",
       "range": {
         "startLine": 231,
         "startChar": 26,
