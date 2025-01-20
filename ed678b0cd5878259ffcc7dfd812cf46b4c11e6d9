@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b37248a_3e537784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-01-20T14:16:16Z",
+      "side": 1,
+      "message": "Can you add this to https://cs.android.com/android/platform/superproject/main/+/main:test/vts/tools/vts-core-tradefed/res/config/vts-kernel.xml next?",
+      "revId": "ed678b0cd5878259ffcc7dfd812cf46b4c11e6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
