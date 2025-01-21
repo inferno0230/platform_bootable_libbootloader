@@ -16,6 +16,24 @@
       "message": "Can you add this to https://cs.android.com/android/platform/superproject/main/+/main:test/vts/tools/vts-core-tradefed/res/config/vts-kernel.xml next?",
       "revId": "ed678b0cd5878259ffcc7dfd812cf46b4c11e6d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc65af86_133faf69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-01-21T04:41:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4b37248a_3e537784",
+      "revId": "ed678b0cd5878259ffcc7dfd812cf46b4c11e6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
