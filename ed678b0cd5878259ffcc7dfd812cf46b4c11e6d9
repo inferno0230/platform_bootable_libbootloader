@@ -34,6 +34,24 @@
       "parentUuid": "4b37248a_3e537784",
       "revId": "ed678b0cd5878259ffcc7dfd812cf46b4c11e6d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd440fe_d02c2f3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-01-21T08:53:08Z",
+      "side": 1,
+      "message": "Per offline discussion - this is not needed, this test is already a part of VTS now and can be ignored. vts-kernel is a subplan for kernel CI.",
+      "parentUuid": "fc65af86_133faf69",
+      "revId": "ed678b0cd5878259ffcc7dfd812cf46b4c11e6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
