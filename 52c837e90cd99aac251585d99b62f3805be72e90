@@ -117,6 +117,30 @@
       },
       "revId": "52c837e90cd99aac251585d99b62f3805be72e90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c40ceb_e16cf877",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-22T22:57:52Z",
+      "side": 1,
+      "message": "Ack thanks for the explanation, keeping it as-is seems just as readable.",
+      "parentUuid": "1e6982ba_fa01d277",
+      "range": {
+        "startLine": 223,
+        "startChar": 8,
+        "endLine": 223,
+        "endChar": 24
+      },
+      "revId": "52c837e90cd99aac251585d99b62f3805be72e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

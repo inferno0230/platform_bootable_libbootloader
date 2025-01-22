@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8e3325_7b38685a",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-22T22:57:52Z",
+      "side": 1,
+      "message": "This makes the API feel a bit unnecessary - if we\u0027re requiring the vendor to implement the fastboot trigger in two places, could we instead just say that they should adjust the `GetBootReason()` to report fastboot any time they want to boot into fastboot, including custom triggers, to collapse them into the same place?\n\nThe fewer APIs the vendor have to implement the better, and I especially worry about places where they need to maintain some consistency across protocols, because in practice they\u0027ll forget and then we have to figure out how to reconcile those mismatched states inside GBL.\n\nAlternatively, if we want to keep this API, we could say that `GetBootReason` is just for the standard Android boot reason whereas `ShouldStopInFastboot` is just for custom device-specific triggers. Then there\u0027s no requirement for synchronizing state between the two, GBL can just enter fastboot if either one requests it.",
+      "range": {
+        "startLine": 646,
+        "startChar": 22,
+        "endLine": 646,
+        "endChar": 67
+      },
+      "revId": "f1267945de0754654a3117cf1471b17ff3d1be9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
