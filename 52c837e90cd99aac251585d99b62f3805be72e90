@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08805879_2f59cbf5",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-01-22T18:38:56Z",
+      "side": 1,
+      "message": "Agreed, this is unclear and will probably lead to confusion and duplicated functionality. I\u0027ll do some more thinking about what correct semantics should be and update the documentation.",
+      "parentUuid": "fe54dd74_56b803ef",
+      "range": {
+        "startLine": 644,
+        "startChar": 16,
+        "endLine": 644,
+        "endChar": 51
+      },
+      "revId": "52c837e90cd99aac251585d99b62f3805be72e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fafe04f4_6e482bab",
         "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-22T00:39:34Z",
       "side": 1,
       "message": "optional: would a `match` statement be cleaner here? I forget exactly the types here but would it just be something like this:\n\n```\nmatch self.interface() {\n  Ok(intf) \u003d\u003e unsafe { efi_call!(intf.should_stop_in_fastboot, intf) },\n  _ \u003d\u003e false\n}\n```\n\nIf there\u0027s a lot more nested types and unwrapping though and it\u0027s messier to do a match, then the current approach is fine as well",
+      "range": {
+        "startLine": 223,
+        "startChar": 8,
+        "endLine": 223,
+        "endChar": 24
+      },
+      "revId": "52c837e90cd99aac251585d99b62f3805be72e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6982ba_fa01d277",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-01-22T18:38:56Z",
+      "side": 1,
+      "message": "There\u0027s two layers of option/checking: non-null interface and non-null method. The `efi_call` macro and boilerplate hides both, but it also assumes that the method returns an `EFI_STATUS`, which `should_stop_in_fastboot` does not do.\n\nFrom one perspective, returning a bool directly is counterindicated by the conventions of UEFI protocol methods. On the other hand, this is such a simple method (from the caller\u0027s perspective) and no errors it could plausibly generate are actionable. Given that, I would argue that just returning a bool is reasonable, but it\u0027s uncommon enough that it\u0027s more confusing to adjust `efi_call` or make a new macro, so I just did it inline.\n\nUsing explicit control flow would make this into:\n```\n    pub fn should_stop_in_fastboot(\u0026self) -\u003e bool {\n        if let Ok(intf) \u003d self.interface() {\n            if let Some(should_stop_in_fastboot) \u003d intf.should_stop_in_fastboot {\n                unsafe { should_stop_in_fastboot(self.interface) }\n            } else {\n                false\n            }\n        } else {\n            false\n        }\n    }\n```\n\nPersonally, I feel like the explicit control flow version is more annoying to read, but I will absolutely admit that reasonable people may feel the same way about the chained monads.",
+      "parentUuid": "fafe04f4_6e482bab",
       "range": {
         "startLine": 223,
         "startChar": 8,
