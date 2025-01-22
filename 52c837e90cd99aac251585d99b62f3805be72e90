@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe54dd74_56b803ef",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-22T00:39:34Z",
+      "side": 1,
+      "message": "I\u0027m a bit fuzzy on what this means exactly, could we clarify? Is this referring to the `GBL_EFI_AB_SLOT_PROTOCOL.GetBootReason` function which could also cause the device to stop in fastboot mode? (If not, it may also be useful to specify when to use one vs the other)",
+      "range": {
+        "startLine": 644,
+        "startChar": 16,
+        "endLine": 644,
+        "endChar": 51
+      },
+      "revId": "52c837e90cd99aac251585d99b62f3805be72e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fafe04f4_6e482bab",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-22T00:39:34Z",
+      "side": 1,
+      "message": "optional: would a `match` statement be cleaner here? I forget exactly the types here but would it just be something like this:\n\n```\nmatch self.interface() {\n  Ok(intf) \u003d\u003e unsafe { efi_call!(intf.should_stop_in_fastboot, intf) },\n  _ \u003d\u003e false\n}\n```\n\nIf there\u0027s a lot more nested types and unwrapping though and it\u0027s messier to do a match, then the current approach is fine as well",
+      "range": {
+        "startLine": 223,
+        "startChar": 8,
+        "endLine": 223,
+        "endChar": 24
+      },
+      "revId": "52c837e90cd99aac251585d99b62f3805be72e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
