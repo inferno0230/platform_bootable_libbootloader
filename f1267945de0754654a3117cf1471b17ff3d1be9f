@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e416f03c_011e3195",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-01-23T19:29:22Z",
+      "side": 1,
+      "message": "I just remembered why I didn\u0027t polish off this API before my trip :P. It seemed so simple, but it half-duplicates this existing functionality.\n\nI would argue that there\u0027s value in keeping the two methods separate. It\u0027s a slightly larger API surface, but it\u0027s plausibly reducing the implementation complexity to have distinct methods that read from storage and check a GPIO+timer. At the end of the day, though, this is a clarity of documentation issue. I\u0027ll change the semantics in the doc to make it clear that the methods are distinct and when each one should indicate fastboot mode.",
+      "parentUuid": "3b8e3325_7b38685a",
+      "range": {
+        "startLine": 646,
+        "startChar": 22,
+        "endLine": 646,
+        "endChar": 67
+      },
+      "revId": "f1267945de0754654a3117cf1471b17ff3d1be9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "675b3dbe_3632c13f",
         "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-23T09:01:53Z",
       "side": 1,
       "message": "Unsafe Rust review: I\u0027m trying to understand what the preconditions are for the `should_stop_in_fastboot(self.interface)` call. After some digging around, I believe I\u0027ve found it in [`gbl_efi_fastboot_protocol.h`](https://android.googlesource.com/platform/bootable/libbootloader/+/f1267945de0754654a3117cf1471b17ff3d1be9f/gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h#95).\n\nCan you reformulate the safety comment to spell out what the preconditions are and why they\u0027re fulfilled? Right now, I get the impression (but I\u0027m not sure) that `should_stop_in_fastboot` can work with any non-NULL pointer?\n\nOne thing which I think could help would be to turn the long chain into a more procedural style:\n\n```rust\nlet Ok(interface) \u003d self.interface() else {\n  return false;\n}\nlet Some(should_stop_in_fastboot) \u003d interface.should_stop_in_fastboot else {\n  return false;\n}\n// SAFETY: should_stop_in_fastboot will retain the pointer, we know the\n// pointer is non-NULL and validf from the Protocol::new contract.\nSome(unsafe { should_stop_infastboot(self.interface) })\n```\n\nI probably got some of the types wrong, but I think something like that could make it clearer what goes on (I had to look up what `Option::flatten` does because I never use it 😊).\n```",
+      "range": {
+        "startLine": 228,
+        "startChar": 12,
+        "endLine": 228,
+        "endChar": 43
+      },
+      "revId": "f1267945de0754654a3117cf1471b17ff3d1be9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b690813f_4c021850",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-01-23T19:29:22Z",
+      "side": 1,
+      "message": "Ooh, I didn\u0027t know about `let else`. That prevents the nesting conditionals I was trying to avoid. Thanks!\n\nEven better imperative syntax for this would be an if let chain, i.e.\n```\nif let Ok(interface) \u003d self.interface() \u0026\u0026 let Some(should_stop_in_fastboot) \u003d interface.should_stop_in_fastboot {\n    should_stop_in_fastboot(self.interface)\n}\n```\n\nbut chained if-let isn\u0027t available.\n\n\u003e Right now, I get the impression (but I\u0027m not sure) that should_stop_in_fastboot can work with any non-NULL pointer?\n\nNot quite. It is the implementation\u0027s responsibility to check that the pointer is a valid context. There isn\u0027t a way for the caller to generate a valid interface pointer; the only source is the call to open_protocol/handle_protocol. Other methods return error codes, including `EFI_INVALID_PARAMETER` if the context is null or otherwise invalid. Since this is such a simple, self contained method, I figured that it was better to elide the status codes and just require the implementation to return `false` if there were any error whatsoever.",
+      "parentUuid": "675b3dbe_3632c13f",
       "range": {
         "startLine": 228,
         "startChar": 12,
