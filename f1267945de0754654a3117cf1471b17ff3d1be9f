@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a6c17ce_5ffcad2b",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-01-23T21:37:32Z",
+      "side": 1,
+      "message": "LG thanks!",
+      "parentUuid": "7cfaebf3_a7355885",
+      "range": {
+        "startLine": 646,
+        "startChar": 22,
+        "endLine": 646,
+        "endChar": 67
+      },
+      "revId": "f1267945de0754654a3117cf1471b17ff3d1be9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "675b3dbe_3632c13f",
