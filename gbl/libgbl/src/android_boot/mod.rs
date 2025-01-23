@@ -15,6 +15,7 @@
 //! Android boot support.
 
 use crate::{
+    constants::PAGE_SIZE,
     device_tree::{DeviceTreeComponentSource, DeviceTreeComponentsRegistry, FDT_ALIGNMENT},
     gbl_print, gbl_println, GblOps, Result,
 };
@@ -57,7 +58,6 @@ fn cstr_bytes_to_str(data: &[u8]) -> core::result::Result<&str, Error> {
 fn boot_header_elements<B: ByteSlice + PartialEq>(
     hdr: &BootImage<B>,
 ) -> Result<(usize, &str, usize, usize, usize, usize)> {
-    const PAGE_SIZE: usize = 4096; // V3/V4 image has fixed page size 4096;
     Ok(match hdr {
         BootImage::V2(ref hdr) => (
             hdr._base._base.kernel_size as usize,
