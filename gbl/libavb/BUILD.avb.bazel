@@ -70,6 +70,7 @@ cc_library(
 cc_library(
     name = "libavb_c",
     srcs = [
+        "libavb_cert/avb_cert_validate.c",
         "libavb/avb_chain_partition_descriptor.c",
         "libavb/avb_cmdline.c",
         "libavb/avb_crc32.c",
@@ -81,11 +82,11 @@ cc_library(
         "libavb/avb_kernel_cmdline_descriptor.c",
         "libavb/avb_property_descriptor.c",
         "libavb/avb_rsa.c",
+        "libavb/avb_sha.c",
         "libavb/avb_slot_verify.c",
         "libavb/avb_util.c",
         "libavb/avb_vbmeta_image.c",
         "libavb/avb_version.c",
-        "libavb_cert/avb_cert_validate.c",
 
         # Contains noop placeholder for avb_printv/avb_printf
         "@gbl//libavb:print.c",
