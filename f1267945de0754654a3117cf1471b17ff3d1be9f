@@ -141,6 +141,30 @@
       },
       "revId": "f1267945de0754654a3117cf1471b17ff3d1be9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85eecc14_0078ad1d",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1943701
+      },
+      "writtenOn": "2025-01-24T09:17:46Z",
+      "side": 1,
+      "message": "\u003e Ooh, I didn\u0027t know about let else. That prevents the nesting conditionals I was trying to avoid. Thanks!\n\nNo problem, it\u0027s somewhat new syntax and I\u0027m trying to get used to it myself 😊\n\n\u003e Not quite. It is the implementation\u0027s responsibility to check that the pointer is a valid context.\n\nAlright! I like the updated and expanded safety comment, but it still says \"`should_stop_in_fastboot` is responsible for validating its input\". Your comment here seems to imply that `should_stop_in_fastboot` cannot do this? That would match my expectation since you normally cannot know if a non-NULL pointer points to valid memory from just the pointer alone.\n\nNot knowing the code, I\u0027m doing very simple pattern matching on the safety comment. So at the end of the day, I\u0027m looking for is a line in the safety comment saying something like\n\n\u003e `self.interface` is a valid pointer to `T` because of ???.\n\nwhere `T` is the correct type expected by `should_stop_in_fastboot`.\n\nThis is just for the future since I know this was merged and later reverted.",
+      "parentUuid": "b690813f_4c021850",
+      "range": {
+        "startLine": 228,
+        "startChar": 12,
+        "endLine": 228,
+        "endChar": 43
+      },
+      "revId": "f1267945de0754654a3117cf1471b17ff3d1be9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
