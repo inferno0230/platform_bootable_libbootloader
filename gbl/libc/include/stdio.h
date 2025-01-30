@@ -16,3 +16,7 @@
  */
 
 // Placeholder only.
+
+#pragma once
+
+typedef struct {} FILE;
