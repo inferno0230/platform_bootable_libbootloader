@@ -77,6 +77,7 @@ rust_test(
         "@gbl//libasync:cyclic_executor",
         "@gbl//libavb:sysdeps",
         "@gbl//libc:libc_deps_posix",
+        "@boringssl//:libcrypto_c_baremetal_static",
         "@itertools",
         "@itertools_noalloc",
         "@static_assertions",

@@ -30,6 +30,7 @@ rust_library(
         "@arrayvec",
         "@avb",
         "@gbl//libasync",
+        "@gbl//libopendice:opendice",
         "@gbl//libasync:cyclic_executor",
         "@gbl//libboot",
         "@gbl//libefi",
