@@ -16,6 +16,29 @@
       "message": "This is a minor cleanup that makes an experiment I\u0027m running easier to reason about. If people think it\u0027s too disruptive it can be abandoned.",
       "revId": "e7c9fea7eccd2d27ce8dc3cef3bcc0e33f978fe5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b26327_afd7e7f5",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-01-30T00:46:49Z",
+      "side": 1,
+      "message": "This probably can be `Duration::MAX`",
+      "range": {
+        "startLine": 340,
+        "startChar": 23,
+        "endLine": 340,
+        "endChar": 54
+      },
+      "revId": "e7c9fea7eccd2d27ce8dc3cef3bcc0e33f978fe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
