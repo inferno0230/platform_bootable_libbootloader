@@ -1,0 +1,110 @@
+# Copyright (C) 2025 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+load("@gbl//toolchain:gbl_toolchain.bzl", "link_static_cc_library")
+load("@gbl_llvm_prebuilts//:info.bzl", "LLVM_PREBUILTS_C_INCLUDE", "LLVM_PREBUILTS_CPP_INCLUDE")
+load("@rules_rust//bindgen:defs.bzl", "rust_bindgen")
+load("@rules_rust//rust:defs.bzl", "rust_library")
+
+load("@boringssl//src:gen/sources.bzl",
+      "crypto_headers",
+      "crypto_internal_headers",
+      "crypto_sources",
+      "ssl_headers",
+      "ssl_internal_headers",
+      "ssl_sources",
+)
+
+package(
+    default_visibility = ["//visibility:public"],
+)
+
+
+crypto_internal_headers = ["@boringssl//src:" + f for f in crypto_internal_headers]
+crypto_headers = ["@boringssl//src:" + f for f in crypto_headers]
+crypto_sources = ["@boringssl//src:" + f for f in crypto_sources]
+
+cc_library(
+  name = "libcrypto_c_baremetal",
+  copts = [
+    "-Werror",
+    "-Wno-unused-parameter",
+    "-Xclang -target-feature",
+    "-Xclang -sve",
+    "-fvisibility=hidden",
+    "-fno-lto",
+    "-DOPENSSL_SMALL",
+    "-DOPENSSL_NOASM", 
+    "-DANDROID_BAREMETAL",
+    "-DBORINGSSL_IMPLEMENTATION",
+    "-DBORINGSSL_SHARED_LIBRARY",
+    "-DBORINGSSL_NO_STATIC_INITIALIZER",
+    "-std=c11",
+  ],
+  cxxopts = [
+    "-Wall",
+    "-Werror",
+    "-std=c++17",
+    "-v",
+  ],
+  deps = [
+    "@gbl//libc:headers",
+  ],
+  linkstatic = True,
+  srcs = crypto_sources + crypto_internal_headers,
+  hdrs = [ "include" ],
+  includes = [ "include", "src/include" ],
+  # linkopts = [ "-static-libstdc++", ]  # used in baremetal build in Android.bp, unclear if really required
+)
+
+link_static_cc_library(
+    name = "libcrypto_c_baremetal_static",
+    cc_library = ":libcrypto_c_baremetal",
+)
+
+cc_library(
+  name = "libssl_c_baremetal",
+  copts = [
+    "-Werror",
+    "-Wno-unused-parameter",
+    "-Xclang -target-feature",
+    "-Xclang -sve",
+    "-fvisibility=hidden",
+    "-fno-lto",
+    "-DOPENSSL_SMALL",
+    "-DOPENSSL_NOASM", 
+    "-DANDROID_BAREMETAL",
+    "-DBORINGSSL_IMPLEMENTATION",
+    "-DBORINGSSL_SHARED_LIBRARY",
+    "-DBORINGSSL_NO_STATIC_INITIALIZER",
+  ],
+  cxxopts = [
+    "-Wall",
+    "-Werror",
+    "-std=c++17",
+  ],
+  deps = [
+    ":libcrypto_c_baremetal",
+    "@gbl//libc:headers",
+  ],
+  linkstatic = True,
+  srcs = ssl_sources,
+  hdrs = ssl_internal_headers + ssl_headers,
+  includes = [ "include" ],
+)
+
+link_static_cc_library(
+    name = "libssl_c_baremetal_static",
+    cc_library = ":libssl_c_baremetal",
+)

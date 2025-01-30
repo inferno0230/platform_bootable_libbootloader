@@ -179,6 +179,18 @@ cc_library(
     )
 
     native.new_local_repository(
+        name = "boringssl",
+        path = "external/boringssl",
+        build_file = "@gbl//libboringssl:BUILD.boringssl.bazel",
+    )
+
+    native.new_local_repository(
+        name = "open_dice",
+        path = "external/open-dice",
+        build_file = "@gbl//libopendice:BUILD.open_dice.bazel",
+    )
+
+    native.new_local_repository(
         name = "uuid",
         path = "external/rust/android-crates-io/crates/uuid",
         build_file_content = rust_crate_build_file("uuid"),
