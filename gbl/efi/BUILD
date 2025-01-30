@@ -38,6 +38,7 @@ rust_library(
         "@gbl//libfastboot",
         "@gbl//libfdt",
         "@gbl//libgbl",
+        "@gbl//libopendice:opendice",
         "@gbl//libsafemath",
         "@gbl//libstorage",
         "@smoltcp",
