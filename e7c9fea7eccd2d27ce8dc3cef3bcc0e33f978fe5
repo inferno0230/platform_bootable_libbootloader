@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "852c5461_4e6bb64a",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-01-30T01:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "463f0615_0047e5c8",
+      "range": {
+        "startLine": 336,
+        "startChar": 27,
+        "endLine": 336,
+        "endChar": 37
+      },
+      "revId": "e7c9fea7eccd2d27ce8dc3cef3bcc0e33f978fe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13b26327_afd7e7f5",
@@ -142,6 +166,30 @@
       "writtenOn": "2025-01-30T00:53:48Z",
       "side": 1,
       "message": "Some cases it\u0027s probably OK to wrap, but in this case if someone is expecting a longer timeout than UEFI can support we should probably use `try_into()` and return an error.",
+      "range": {
+        "startLine": 507,
+        "startChar": 48,
+        "endLine": 507,
+        "endChar": 50
+      },
+      "revId": "e7c9fea7eccd2d27ce8dc3cef3bcc0e33f978fe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad8ff43_f404fd4d",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-01-30T01:02:23Z",
+      "side": 1,
+      "message": "It seems unlikely that someone will want to wait for CURRENT AGE OF THE UNIVERSE, but by gosh we will handle that resulting overflow error correctly.",
+      "parentUuid": "d52aba56_4983433a",
       "range": {
         "startLine": 507,
         "startChar": 48,
