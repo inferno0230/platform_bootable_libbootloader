@@ -18,7 +18,4 @@
 #include <libavb/avb_sysdeps.h>
 
 // Noop placeholder for avb_printf/avb_printv
-
-void avb_printf(const char* fmt, ...) {}
-
 void avb_printv(const char* message, ...) {}

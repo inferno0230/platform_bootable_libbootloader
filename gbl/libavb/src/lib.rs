@@ -16,11 +16,15 @@
 //! Global allocator is required.
 
 #![cfg_attr(not(test), no_std)]
+// To support `avb_printf``. Refer to libc/src/lib.rs c_variadic for more information.
+#![feature(c_variadic)]
 // These are implementations of required C functions, see libavb sysdeps for docs.
 #![allow(missing_docs)]
 
 use core::ffi::{c_char, c_int, c_void};
-use libc::{gbl_free, gbl_malloc, memcmp, memcpy, memset, strcmp, strlen, strncmp};
+use libc::{
+    gbl_free, gbl_malloc, memcmp, memcpy, memset, print::gbl_printf, strcmp, strlen, strncmp,
+};
 
 const AVB_MALLOC_ALIGNMENT: usize = avb_bindgen::AVB_ALIGNMENT_SIZE as usize;
 
@@ -86,4 +90,11 @@ pub extern "C" fn avb_strcmp(s1: *const c_char, s2: *const c_char) -> c_int {
 pub extern "C" fn avb_strncmp(s1: *const c_char, s2: *const c_char, n: usize) -> c_int {
     // SAFETY: libavb calls are compatible with libc counterparts
     unsafe { strncmp(s1, s2, n) }
+}
+
+/// SAFETY: libavb calls are compatible with libc counterparts
+#[no_mangle]
+pub unsafe extern "C" fn avb_printf(fmt: *const c_char, args: ...) {
+    // SAFETY: libavb calls are compatible with libc counterparts
+    let _ = unsafe { gbl_printf(fmt, args) };
 }
