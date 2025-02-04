@@ -35,6 +35,13 @@ rust_test(
     rustc_flags = ANDROID_RUST_LINTS,
 )
 
+rust_library(
+    name = "libc_deps_posix",
+    srcs = ["deps/posix.rs"],
+    edition = "2021",
+    rustc_flags = ANDROID_RUST_LINTS,
+)
+
 cc_library(
     name = "headers",
     hdrs = [
