@@ -87,7 +87,7 @@ cc_library(
         "libavb/avb_version.c",
         "libavb_cert/avb_cert_validate.c",
 
-        # Contains noop placeholder for avb_printv/avb_printf
+        # Contains noop placeholder for avb_printv
         "@gbl//libavb:print.c",
     ],
     copts = [
