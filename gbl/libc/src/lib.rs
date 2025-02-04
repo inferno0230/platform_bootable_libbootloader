@@ -1,4 +1,4 @@
-// Copyright 2023-2024, The Android Open Source Project
+// Copyright 2023-2025, The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -15,6 +15,18 @@
 //! This library provides implementation for a few libc functions for building third party C
 //! libraries.
 
+// Enables C-variadic functions for interoperability with C printf-style APIs.
+// Used in the `print` module for exposing a printf-compatible interface.
+//
+// This feature is unstable but considered reliable for simple types, which is
+// aligned with GBL's printing use case (numeric, strings).
+//
+// Reference:
+// https://doc.rust-lang.org/beta/unstable-book/language-features/c-variadic.html
+// https://github.com/rust-lang/rust/issues/44930
+//
+// TODO(b/394149272): Restrict usage to `dev` flavor of GBL to mitigate
+// potential production instability.
 #![cfg_attr(not(test), no_std)]
 
 extern crate alloc;
@@ -30,6 +42,7 @@ use safemath::SafeNum;
 
 pub use strcmp::{strcmp, strncmp};
 
+pub mod print;
 pub mod strchr;
 pub mod strcmp;
 pub mod strtoul;
@@ -45,6 +58,17 @@ extern "C" {
     pub fn memcpy(dest: *mut c_void, src: *const c_void, n: usize) -> *mut c_void;
     /// size_t strlen(const char *s)
     pub fn strlen(s: *const c_char) -> usize;
+}
+
+// Linking the platform-specific functionality expected to be provided by the
+// library/app, which includes the GBL `libc`.
+extern "Rust" {
+    /// GBL `libc` expects user to provide platform-specific text output implementation
+    /// to allow libc to expose it for external C libraries.
+    ///
+    /// A default POSIX-based implementation is available at `libc/deps/posix.rs`.
+    /// An EFI-specific implementation is provided in `libefi/src/libc.rs`.
+    fn gbl_print(d: &dyn core::fmt::Display);
 }
 
 /// Extended version of void *malloc(size_t size) with ptr alignment configuration support.
