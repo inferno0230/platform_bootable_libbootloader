@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db468ca8_a3d485eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-04T16:13:47Z",
+      "side": 1,
+      "message": "I like the idea, it will be useful to be able to get the avb log output, thanks for looking into this!",
+      "revId": "97431fc2789dce719768001098ed7282a77faab3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a3719a_02f0bcaf",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-04T16:13:47Z",
+      "side": 1,
+      "message": "Unfortunately I think Android guidelines still won\u0027t allow this: go/android-rust-style#unstable-features.\n\nWe could apply for an exception, but could we instead work around this by doing the varargs processing in C and then call non-variadic Rust functions as needed to print strings, ints, etc?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 59
+      },
+      "revId": "97431fc2789dce719768001098ed7282a77faab3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
