@@ -86,9 +86,8 @@ cc_library(
         "libavb/avb_vbmeta_image.c",
         "libavb/avb_version.c",
         "libavb_cert/avb_cert_validate.c",
-
-        # Contains noop placeholder for avb_printv/avb_printf
-        "@gbl//libavb:print.c",
+        # C implementations for sysdeps which cannot be implemented using Rust
+        "@gbl//libavb:deps.c",
     ],
     copts = [
         "-D_FILE_OFFSET_BITS=64",
