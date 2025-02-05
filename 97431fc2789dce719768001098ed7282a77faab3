@@ -39,6 +39,30 @@
       },
       "revId": "97431fc2789dce719768001098ed7282a77faab3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0717c500_ccd4999a",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-05T19:22:29Z",
+      "side": 1,
+      "message": "Thanks for this, I missed this bit and was focused on maximizing amount of rust code to make sure we can easily test it (we still should be able to I assume).\n\nUploaded the version where variadic arguments are fully handled on C side.",
+      "parentUuid": "b4a3719a_02f0bcaf",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 59
+      },
+      "revId": "97431fc2789dce719768001098ed7282a77faab3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
