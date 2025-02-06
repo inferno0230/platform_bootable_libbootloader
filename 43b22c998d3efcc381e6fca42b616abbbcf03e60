@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670ee7cb_d2f78309",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-06T18:21:40Z",
+      "side": 1,
+      "message": "I think this makes sense, thanks! Adding @zyecheng@google.com to take a quick look as well just to make sure I\u0027m not missing anything that might be a problem with this approach.\n\nFor actually implementing printf format string parsing it would be ideal if we could find an existing implementation to call into rather than having to re-implement ourselves, but if libavb only uses a small set of % formatters then it might not be too bad.",
+      "revId": "43b22c998d3efcc381e6fca42b616abbbcf03e60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
