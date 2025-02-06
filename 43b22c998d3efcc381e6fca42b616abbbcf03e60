@@ -16,6 +16,24 @@
       "message": "I think this makes sense, thanks! Adding @zyecheng@google.com to take a quick look as well just to make sure I\u0027m not missing anything that might be a problem with this approach.\n\nFor actually implementing printf format string parsing it would be ideal if we could find an existing implementation to call into rather than having to re-implement ourselves, but if libavb only uses a small set of % formatters then it might not be too bad.",
       "revId": "43b22c998d3efcc381e6fca42b616abbbcf03e60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9a6c6e_09e3d3b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T19:50:35Z",
+      "side": 1,
+      "message": "I first tried using the [printf_compat](https://crates.io/crates/printf-compat) crate, but it was rejected due to the unstable feature policy ([bug](https://b.corp.google.com/issues/359332700)). Finding a suitable C implementation in AOSP might be difficult, but I\u0027ll give it a shot. Otherwise, it shouldn’t be a big problem since we only need `%s` and `%d`, which should be simple to implement.",
+      "parentUuid": "670ee7cb_d2f78309",
+      "revId": "43b22c998d3efcc381e6fca42b616abbbcf03e60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
