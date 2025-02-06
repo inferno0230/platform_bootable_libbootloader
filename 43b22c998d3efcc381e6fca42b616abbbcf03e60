@@ -34,6 +34,24 @@
       "parentUuid": "670ee7cb_d2f78309",
       "revId": "43b22c998d3efcc381e6fca42b616abbbcf03e60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ff2329_32f7b662",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-06T21:47:51Z",
+      "side": 1,
+      "message": "Found interesting case. There are EDK2-specific [Print2](https://github.com/tianocore/edk2/blob/master/MdeModulePkg/Include/Protocol/Print2.h#L63) protocols that allow to delegate format string parsing to UEFI FW by passing format string along with [BASE_LIST](https://github.com/tianocore/edk2/blob/edf1450f3e3958bf5585f7847453d1eae635d0aa/MdePkg/Include/Base.h#L711) which is EDK2 VA_LIST representation. Not really useful in our case though.",
+      "parentUuid": "9b9a6c6e_09e3d3b5",
+      "revId": "43b22c998d3efcc381e6fca42b616abbbcf03e60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
