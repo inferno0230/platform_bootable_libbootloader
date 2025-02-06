@@ -12,11 +12,22 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+use crate::Transport;
 use liberror::Result;
 
 /// Trait for a device-local fastboot-like session.
 pub trait LocalSession {
     /// Updates the context of the local session.
     /// Polls inputs, updates graphics, and so forth.
-    fn update(&self, buf: &mut [u8]) -> Result<usize>;
+    async fn update(&mut self, buf: &mut [u8]) -> Result<usize>;
+}
+
+impl<T: LocalSession> Transport for T {
+    async fn receive_packet(&mut self, out: &mut [u8]) -> Result<usize> {
+        self.update(out).await
+    }
+
+    async fn send_packet(&mut self, _: &[u8]) -> Result<()> {
+        Ok(())
+    }
 }
