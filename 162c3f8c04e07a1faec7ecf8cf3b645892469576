@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c61d2f4e_e18b6833",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-07T22:02:59Z",
+      "side": 1,
+      "message": "Yeah I wish it was a little more well-defined in UEFI, but I think we should keep it as-is with the UINT32 type to be safe.\n\nFor #1 and #3 above I think those are OK because an enum *can* be a function argument, just not part of a struct (if I\u0027m reading the guidelines properly). #2 I believe is a bug and does violate the enum requirements.\n\nHere, since we\u0027re using a pointer to the enum, I think it\u0027s closer to the disallowed struct case than the allowed function arg case, because if the type size expected by each side differs then we\u0027re in trouble.\n\nThough in practice, I think this is one of those super rare things that we never actually hit - like how technically in C a `char` type doesn\u0027t have to be 8 bits, but in practice it always will be.",
+      "parentUuid": "55cb0725_eecd128f",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "162c3f8c04e07a1faec7ecf8cf3b645892469576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb22532c_4eb33d89",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I wasn\u0027t correct with this statement. There is a difference between `INVALID` and non-`EFI_SUCCESS` return value. Updated the line. What do you think?",
       "parentUuid": "cb22532c_4eb33d89",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 16
+      },
+      "revId": "162c3f8c04e07a1faec7ecf8cf3b645892469576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2faf2f_0effb851",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-07T22:02:59Z",
+      "side": 1,
+      "message": "LG thanks",
+      "parentUuid": "3298ff24_7914943e",
       "range": {
         "startLine": 148,
         "startChar": 0,
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "It\u0027s a bit tricky. It makes GBL slightly more durable on the one hand, but make it possible to overlook some critical problems during testing with GBL on the other. I personally prefer the fail fast approach here.",
       "parentUuid": "35bd0e85_9854c92e",
+      "range": {
+        "startLine": 193,
+        "startChar": 24,
+        "endLine": 194,
+        "endChar": 18
+      },
+      "revId": "162c3f8c04e07a1faec7ecf8cf3b645892469576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9b8c7a_55607e4d",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-07T22:02:59Z",
+      "side": 1,
+      "message": "Ack works for me",
+      "parentUuid": "6d6a0e10_08819428",
       "range": {
         "startLine": 193,
         "startChar": 24,
