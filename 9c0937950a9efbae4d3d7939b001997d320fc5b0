@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41d5230_f02e1aaf",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-07T22:22:47Z",
+      "side": 1,
+      "message": "Typically user-provided contexts like this are non-const.\n\nIt would be nice to specify in the API that we will not attempt to modify this data, but it makes it more annoying for users because they have to cast the `const` away again in the callbacks.\n\nAdmittedly in C this is trivial since you can cast type and const at the same time, but I think the fact that it\u0027s a `void*` is sufficient indication that we won\u0027t do anything with it since we don\u0027t even know the type.",
+      "range": {
+        "startLine": 91,
+        "startChar": 35,
+        "endLine": 91,
+        "endChar": 45
+      },
+      "revId": "9c0937950a9efbae4d3d7939b001997d320fc5b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
