@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c863600_954c1056",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-07T18:30:50Z",
+      "side": 1,
+      "message": "Just double-checking here - I\u0027m assuming this is defined as a UINT32 due to https://uefi.org/specs/UEFI/2.10/02_Overview.html#data-types:\n\n\u003e ANSI C does not define the size of sign of an enum so they should never be used in structures. ANSI C integer promotion rules make INT32 or UINT32 interchangeable when passed as an argument to a function.\n\nAre you thinking here that although enums are OK in function arguments, a *pointer* to an enum could technically point to a different-sized type on the caller vs the implementation so shouldn\u0027t be passed through a protocol API?\n\nIf so I believe this is correct, just wanted to verify that my understanding matches yours.",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "162c3f8c04e07a1faec7ecf8cf3b645892469576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb22532c_4eb33d89",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-07T18:30:50Z",
+      "side": 1,
+      "message": "There\u0027s a small bit of ambiguity here for the implementation whether they should return a non-EFI_SUCCESS value or return EFI_SUCCESS but with INVALID pointer here.\n\nIf GBL handles these cases differently we should indicate that here so the firmware knows which to choose. If they are identical from the perspective of GBL, it may be better to eliminate the ambiguity e.g. maybe remove the INVALID enum variant altogether.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 16
+      },
+      "revId": "162c3f8c04e07a1faec7ecf8cf3b645892469576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35bd0e85_9854c92e",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-07T18:30:50Z",
+      "side": 1,
+      "message": "optional: this one is probably OK to \"fail-closed\", e.g. if anything fails here we just always assume locked. That way if something breaks just in the lock/unlock mechanism the device is still usable.",
+      "range": {
+        "startLine": 193,
+        "startChar": 24,
+        "endLine": 194,
+        "endChar": 18
+      },
+      "revId": "162c3f8c04e07a1faec7ecf8cf3b645892469576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
