@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55cb0725_eecd128f",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-07T21:13:21Z",
+      "side": 1,
+      "message": "Yes, this is the idea. But I\u0027m not sure it\u0027s very useful due to the examples a I was able to find:\n\n1. EDK2 `BluetoothConfig` protocol [uses](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/Protocol/BluetoothConfig.h#L280) enums directly.\n2. `EFI_GRAPHICS_PIXEL_FORMAT` enum value is used directly in the `EFI_GRAPHICS_OUTPUT_MODE_INFORMATION` struct which is used in [GOP protocol](https://uefi.org/specs/UEFI/2.9_A/12_Protocols_Console_Support.html#efi-graphics-output-protocol)\n3. GBL [uses enum value directly in BootServices API](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libefi_types/defs/boot_service.h;l\u003d63), which I guess is also dynamically linked, right?\n\nSo maybe we could get rid of it?",
+      "parentUuid": "4c863600_954c1056",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "162c3f8c04e07a1faec7ecf8cf3b645892469576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb22532c_4eb33d89",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 2
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3298ff24_7914943e",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-07T21:13:21Z",
+      "side": 1,
+      "message": "I wasn\u0027t correct with this statement. There is a difference between `INVALID` and non-`EFI_SUCCESS` return value. Updated the line. What do you think?",
+      "parentUuid": "cb22532c_4eb33d89",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 16
+      },
+      "revId": "162c3f8c04e07a1faec7ecf8cf3b645892469576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35bd0e85_9854c92e",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-07T18:30:50Z",
       "side": 1,
       "message": "optional: this one is probably OK to \"fail-closed\", e.g. if anything fails here we just always assume locked. That way if something breaks just in the lock/unlock mechanism the device is still usable.",
+      "range": {
+        "startLine": 193,
+        "startChar": 24,
+        "endLine": 194,
+        "endChar": 18
+      },
+      "revId": "162c3f8c04e07a1faec7ecf8cf3b645892469576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6a0e10_08819428",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-07T21:13:21Z",
+      "side": 1,
+      "message": "It\u0027s a bit tricky. It makes GBL slightly more durable on the one hand, but make it possible to overlook some critical problems during testing with GBL on the other. I personally prefer the fail fast approach here.",
+      "parentUuid": "35bd0e85_9854c92e",
       "range": {
         "startLine": 193,
         "startChar": 24,
