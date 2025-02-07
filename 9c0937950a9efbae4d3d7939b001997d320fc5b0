@@ -22,6 +22,30 @@
       },
       "revId": "9c0937950a9efbae4d3d7939b001997d320fc5b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a61693_66d5bc47",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-07T22:41:58Z",
+      "side": 1,
+      "message": "Done. I\u0027ll get the others too.",
+      "parentUuid": "e41d5230_f02e1aaf",
+      "range": {
+        "startLine": 91,
+        "startChar": 35,
+        "endLine": 91,
+        "endChar": 45
+      },
+      "revId": "9c0937950a9efbae4d3d7939b001997d320fc5b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
