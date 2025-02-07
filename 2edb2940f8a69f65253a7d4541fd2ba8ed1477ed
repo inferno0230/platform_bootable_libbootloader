@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df583ab7_10e852e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-07T19:09:36Z",
+      "side": 1,
+      "message": "This is a self-contained set of changes for fastboot local session support. Some of this code is going to change as a result of experimentation: in particular, I\u0027m still investigating how best to manage the asynchronicity.",
+      "revId": "2edb2940f8a69f65253a7d4541fd2ba8ed1477ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
