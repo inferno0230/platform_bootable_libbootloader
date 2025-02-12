@@ -29,6 +29,10 @@ use efi::{initialize, panic, EfiAllocator};
 use efi_types::EfiSystemTable;
 use gbl_efi::app_main;
 
+// Provides symbols necessary for inlined stack check calls.
+#[allow(unused_imports)]
+use libstack::*;
+
 #[panic_handler]
 fn handle_panic(p_info: &PanicInfo) -> ! {
     panic(p_info)
