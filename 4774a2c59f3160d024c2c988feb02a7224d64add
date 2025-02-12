@@ -332,6 +332,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89acfd20_6380b775",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-12T23:08:28Z",
+      "side": 1,
+      "message": "It looks like \"relocation-model\": \"pic\" is only set for riscv64 targets because of the ELF/PECOFF wrapper.\nI\u0027m having a hard time understanding the rest of the toolchain setup; is the binary target set implicitly with `binary_ext \u003d \".efi\"`?",
+      "parentUuid": "074de1bd_b94d2659",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 27
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeecf70f_5d82ce41",
         "filename": "gbl/toolchain/BUILD",
         "patchSetId": 3
@@ -343,6 +367,30 @@
       "writtenOn": "2025-02-12T22:36:57Z",
       "side": 1,
       "message": "Do we have a size constraint for GBL? If not I woud lean toward optimizing for performance rather than size. Because boot speed is definitely going to be a hard requirement. Regarding size, my intuition is that a significant portion of the size is contributed by TCP stack library, which we won\u0027t enable in production build.",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 18
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d508d7b1_e09c0a47",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-12T23:08:28Z",
+      "side": 1,
+      "message": "IIUC, it\u0027s more important that the initial size be reasonable and that new releases have a predictable (and low) size increase. David can confirm/correct this.\n\nCan we currently compile with libavb and run real verifications? That seems like it would be the real performance hotspot. It would be good to be able to run some benchmarks with different opt levels.",
+      "parentUuid": "aeecf70f_5d82ce41",
       "range": {
         "startLine": 290,
         "startChar": 0,
@@ -437,6 +485,24 @@
       "side": 1,
       "message": "We do it in the platform in Soong, but `rules_rust` doesn\u0027t support it yet.\n\nhttps://github.com/bazelbuild/rules_rust/issues/2907\n\nis an issue requesting that support be added. If this is important to you, talk to rosica@ about getting it prioritized.",
       "parentUuid": "a6f19544_dc1544f1",
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576e005d_4c8e7a43",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-12T23:08:28Z",
+      "side": 1,
+      "message": "Hmm, IIUC we\u0027re building custom `libcore`/`liballoc` already for i686-uefi and riscv64-uefi. I\u0027ll try copying what they\u0027re doing first.",
+      "parentUuid": "4249ad80_7ae28238",
       "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
