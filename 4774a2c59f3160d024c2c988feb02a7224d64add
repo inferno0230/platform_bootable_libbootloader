@@ -425,6 +425,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f89c7e0_9a5f31c4",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-12T23:45:30Z",
+      "side": 1,
+      "message": "I\u0027ll remove `opt-level` for now. We can run some benchmarks later on to determine what impact the various settings have on metrics we care about.",
+      "parentUuid": "f68c923d_919b99a4",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 18
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14486143_072596ad",
