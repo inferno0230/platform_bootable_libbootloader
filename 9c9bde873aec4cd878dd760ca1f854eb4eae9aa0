@@ -16,6 +16,24 @@
       "message": "b/379300422#comment11",
       "revId": "9c9bde873aec4cd878dd760ca1f854eb4eae9aa0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eaffdb8_52c29dc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-12T19:04:17Z",
+      "side": 1,
+      "message": "It\u0027s OOM, soo need to allocate more.",
+      "parentUuid": "42f76955_d8078fe4",
+      "revId": "9c9bde873aec4cd878dd760ca1f854eb4eae9aa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
