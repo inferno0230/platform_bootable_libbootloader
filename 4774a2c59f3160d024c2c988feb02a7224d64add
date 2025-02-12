@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a23b0ccd_a3a2cb32",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1875645
+      },
+      "writtenOn": "2025-02-12T21:27:35Z",
+      "side": 1,
+      "message": "Can we use a less common fixed magic code than 0?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 66
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72b3920d_4e300284",
         "filename": "gbl/libstack/src/lib.rs",
         "patchSetId": 3
@@ -42,6 +65,29 @@
         "startChar": 4,
         "endLine": 58,
         "endChar": 10
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56513446_cd51f939",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1875645
+      },
+      "writtenOn": "2025-02-12T21:27:35Z",
+      "side": 1,
+      "message": "relocation model, debug asserts, opt-level aren\u0027t really security flags and some may have an impact on code size and performance. Is there a way to allocate diffent flags to differnt build configurations? If code size and performance is not a concern, it is fine to start with these as common settings and leave a comment there to clarify.",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 21
       },
       "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
