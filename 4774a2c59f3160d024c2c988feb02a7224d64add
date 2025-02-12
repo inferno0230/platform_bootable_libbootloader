@@ -309,6 +309,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "074de1bd_b94d2659",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-12T22:36:57Z",
+      "side": 1,
+      "message": "Is this flag needed? I believe the toolchain already configure this when we select EFI target. Because by default EFI application needs to be relocable. Otherwise our binaries wouldn\u0027t have worked.",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 27
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeecf70f_5d82ce41",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-12T22:36:57Z",
+      "side": 1,
+      "message": "Do we have a size constraint for GBL? If not I woud lean toward optimizing for performance rather than size. Because boot speed is definitely going to be a hard requirement. Regarding size, my intuition is that a significant portion of the size is contributed by TCP stack library, which we won\u0027t enable in production build.",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 18
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14486143_072596ad",
         "filename": "gbl/toolchain/BUILD",
         "patchSetId": 3
