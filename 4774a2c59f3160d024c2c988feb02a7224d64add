@@ -403,6 +403,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f68c923d_919b99a4",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-12T23:41:58Z",
+      "side": 1,
+      "message": "Vendors have expressed some concern over binary size, but I think it\u0027s not worth worrying about - we\u0027re in the low MiB which is basically nothing, I can\u0027t imagine saving a few hundred KiB on disk is ever going to matter, whereas boot speed definitely will matter.\n\nOnce we release we do need to establish limits on maximum % growth per year so devices can correctly size their partitions, but for now I am not really concerned with disk size.",
+      "parentUuid": "d508d7b1_e09c0a47",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 18
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14486143_072596ad",
         "filename": "gbl/toolchain/BUILD",
         "patchSetId": 3
