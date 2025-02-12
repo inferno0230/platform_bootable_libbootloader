@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db86056b_12a2ff16",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-12T21:17:23Z",
+      "side": 1,
+      "message": "Would a non-zero value be slightly better, given that zero is probably the most likely value if the stack does overflow and we wouldn\u0027t detect that case?",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b3920d_4e300284",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-12T21:17:23Z",
+      "side": 1,
+      "message": "Needs safety doc, but I\u0027m unsure of the reasoning we could apply here",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 10
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52824dc_9b79cd4c",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-12T21:17:23Z",
+      "side": 1,
+      "message": "Can we add a quick comment explaining why these arch-specific args are added? i.e. are these actually adding extra security features, or are they just required to get our default set of features working on these archs?",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 29
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
