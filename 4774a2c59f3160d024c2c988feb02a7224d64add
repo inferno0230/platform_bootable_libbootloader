@@ -379,6 +379,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4249ad80_7ae28238",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-02-12T22:30:55Z",
+      "side": 1,
+      "message": "We do it in the platform in Soong, but `rules_rust` doesn\u0027t support it yet.\n\nhttps://github.com/bazelbuild/rules_rust/issues/2907\n\nis an issue requesting that support be added. If this is important to you, talk to rosica@ about getting it prioritized.",
+      "parentUuid": "a6f19544_dc1544f1",
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b52824dc_9b79cd4c",
         "filename": "gbl/toolchain/BUILD",
         "patchSetId": 3
@@ -437,6 +455,24 @@
       "writtenOn": "2025-02-12T22:01:28Z",
       "side": 1,
       "message": "This may cause errors if you make an indirect call to a function provided by `core` without rebuilding core with this flag.",
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6632092b_7d5f648b",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-02-12T22:30:55Z",
+      "side": 1,
+      "message": "As an extension to the above comment, I\u0027m warning you about it not because it\u0027s an easy fix, but because there are \"correct\" ways to use Rust code that can error out when you build like this without rebuilding core. Your `core` won\u0027t have landing pads, so if you do an indirect call to core, IBT or BTI will expect the landing pad and error out.",
+      "parentUuid": "2d63ec8b_a98dce32",
       "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
