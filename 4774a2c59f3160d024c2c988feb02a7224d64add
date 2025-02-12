@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9deb00b_8e61c3d5",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-12T21:43:43Z",
+      "side": 1,
+      "message": "It seems to be common best-practice to have the first byte be zero so that string functions stop when they hit it. This avoids leaking the canary value. There\u0027s no reason why the other bytes can\u0027t be something else, though.",
+      "parentUuid": "db86056b_12a2ff16",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4399d63_21d38ab3",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-12T21:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a23b0ccd_a3a2cb32",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 66
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72b3920d_4e300284",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-12T21:17:23Z",
       "side": 1,
       "message": "Needs safety doc, but I\u0027m unsure of the reasoning we could apply here",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 10
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844de0ca_6ea90b6f",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-12T21:43:43Z",
+      "side": 1,
+      "message": "Strictly speaking, it _isn\u0027t_ safe. It\u0027s not clear to me that anything else reads `__security_cookie`, though, so it may be possible to make it atomic. I\u0027ll check that out.",
+      "parentUuid": "72b3920d_4e300284",
       "range": {
         "startLine": 58,
         "startChar": 4,
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b68b23a_dbf6f041",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-12T21:43:43Z",
+      "side": 1,
+      "message": "The relocation model in particular is specifically to support ASLR.\nThe debug asserts are necessary to force implicit integer overflow checks.\n\nAgreed, the opt-level should go somewhere else. I\u0027ll move it.",
+      "parentUuid": "56513446_cd51f939",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 21
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b52824dc_9b79cd4c",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-02-12T21:17:23Z",
       "side": 1,
       "message": "Can we add a quick comment explaining why these arch-specific args are added? i.e. are these actually adding extra security features, or are they just required to get our default set of features working on these archs?",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 29
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93138ea9_dad44369",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-12T21:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b52824dc_9b79cd4c",
       "range": {
         "startLine": 346,
         "startChar": 0,
