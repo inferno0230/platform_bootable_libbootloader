@@ -557,6 +557,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c177ed5a_66fa64a3",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-02-13T00:14:46Z",
+      "side": 1,
+      "message": "If you\u0027re already doing it, great - if you figure out how to make sure it\u0027s done here, I\u0027d love a link to it in case I encounter other bazel projects in a similar scenario.",
+      "parentUuid": "576e005d_4c8e7a43",
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b52824dc_9b79cd4c",
         "filename": "gbl/toolchain/BUILD",
         "patchSetId": 3
