@@ -356,6 +356,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b29fdf70_5c0dc750",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-13T22:50:46Z",
+      "side": 1,
+      "message": "Spoke with Yecheng offline. The relocations added during linking may be sufficient for supporting ASLR; I need to do some more research and experimentation.",
+      "parentUuid": "89acfd20_6380b775",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 27
+      },
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeecf70f_5d82ce41",
         "filename": "gbl/toolchain/BUILD",
         "patchSetId": 3
@@ -573,6 +597,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f82d4ddf_b215a2f0",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-13T22:50:46Z",
+      "side": 1,
+      "message": "Talked with Yecheng offline and confirmed that the `rust_sysroot_source_build` target is responsible for forcing compilation of liballoc, libcompiler_builtins, and libcore when using a rust uefi toolchain defined in `toolchain/BUILD`.\nThose libraries are defined in `toolchain/BUILD.android_rust_prebuilts.bazel`.\n\nThis was originally used to support RISC-V targets since uefi for RISC-V is currently implemented in a somewhat ad hoc manner, but there isn\u0027t any reason why we can\u0027t do the same thing for other targets in order to propagate our compiler flags.\n\nOne thing that isn\u0027t resolved is whether UEFI protocol calls have the same requirement, i.e. is there an exception for FFI? Will an indirect call to the UEFI base or a driver cause an abort due to a missing landing pad?",
+      "parentUuid": "c177ed5a_66fa64a3",
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b52824dc_9b79cd4c",
@@ -655,6 +697,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77df860f_e128f7a0",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-13T22:50:46Z",
+      "side": 1,
+      "message": "Handled by rebuilding core using the same trick for supporting RISC-V uefi.",
+      "parentUuid": "6632092b_7d5f648b",
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34bad59e_cf2195af",
@@ -668,6 +728,24 @@
       "writtenOn": "2025-02-12T22:01:28Z",
       "side": 1,
       "message": "Same as above - you need a custom built core for this",
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed99ff16_858f275e",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-13T22:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34bad59e_cf2195af",
       "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
