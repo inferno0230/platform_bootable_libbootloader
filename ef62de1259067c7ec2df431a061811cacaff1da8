@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "790d2222_a1cebd72",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-13T20:27:43Z",
+      "side": 1,
+      "message": "Ah. Thanks for catching this. I just realize that this function is no longer used. Removed now.",
+      "parentUuid": "251f50fd_9e166d31",
+      "revId": "ef62de1259067c7ec2df431a061811cacaff1da8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50cf8e82_859cb0e0",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc31541_95cc7ae2",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-13T20:27:43Z",
+      "side": 1,
+      "message": "Done. We\u0027ve been wanting to take a look at this. Created b/396460116 to track this.",
+      "parentUuid": "50cf8e82_859cb0e0",
+      "revId": "ef62de1259067c7ec2df431a061811cacaff1da8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7eab6c9_5f5cc68b",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-02-13T16:59:04Z",
       "side": 1,
       "message": "This should also be unsafe for the same reason.",
+      "revId": "ef62de1259067c7ec2df431a061811cacaff1da8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba287d8_83afd624",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-13T20:27:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7eab6c9_5f5cc68b",
       "revId": "ef62de1259067c7ec2df431a061811cacaff1da8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
