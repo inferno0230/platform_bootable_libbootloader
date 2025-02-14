@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da005031_8f3f91d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-14T18:30:05Z",
+      "side": 1,
+      "message": "So cool how this just slots right into the async fastboot logic!",
+      "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3469ec20_e88eea69",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-14T18:30:05Z",
+      "side": 1,
+      "message": "optional: do we have a specific error type we could report here?",
+      "range": {
+        "startLine": 212,
+        "startChar": 80,
+        "endLine": 212,
+        "endChar": 81
+      },
+      "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8607f2f_6228b88f",
+        "filename": "gbl/libefi/src/local_session.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-14T18:30:05Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure here, but I think because our async scheduler just tries items in order, we might need to explicitly yield here once in a while?\n\nI\u0027m thinking that since our timer is so fast, if it\u0027s expired every time we get here, we\u0027ll never actually block here and will always execute, which might mean that any async tasks behind this one never get a chance?\n\nBut @zyecheng@google.com should double-check me, I may be mis-remembering how things work.",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aaaefec_66ef624c",
@@ -43,6 +106,29 @@
         "startChar": 0,
         "endLine": 44,
         "endChar": 12
+      },
+      "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4ccffe_dd4e6120",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-14T18:30:05Z",
+      "side": 1,
+      "message": "Is there a way to verify that this local session command was properly executed as well?",
+      "range": {
+        "startLine": 1904,
+        "startChar": 45,
+        "endLine": 1904,
+        "endChar": 55
       },
       "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
