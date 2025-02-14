@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3d8b96_40e7c528",
+        "filename": "gbl/libc/src/print.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1943701
+      },
+      "writtenOn": "2025-02-14T10:51:27Z",
+      "side": 1,
+      "message": "Unsafe Rust review: I don\u0027t think you need this unsafe block: `gbl_print` is a regular safe Rust function as far as I can tell.",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "4638126fe97942ea9c53b7218e1325d367912674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
