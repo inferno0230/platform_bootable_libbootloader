@@ -22,6 +22,30 @@
       },
       "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99bfe41a_1e16ac37",
+        "filename": "gbl/libgbl/src/constants.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-14T17:26:50Z",
+      "side": 1,
+      "message": "It\u0027s the trick for doing macro export to the rest of the crate.",
+      "parentUuid": "6aaaefec_66ef624c",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
