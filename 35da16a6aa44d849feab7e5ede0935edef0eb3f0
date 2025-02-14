@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6bb4ab_0eec5374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-14T23:58:22Z",
+      "side": 1,
+      "message": "It took me some time to figure out how all the different parts fit together, but Yecheng already did a lot of the hard work setting up the async loop with concurrent USB/TCP fastboot.",
+      "parentUuid": "da005031_8f3f91d9",
+      "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3469ec20_e88eea69",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-14T18:30:05Z",
       "side": 1,
       "message": "optional: do we have a specific error type we could report here?",
+      "range": {
+        "startLine": 212,
+        "startChar": 80,
+        "endLine": 212,
+        "endChar": 81
+      },
+      "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb49476_d3f4d8b0",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-14T23:58:22Z",
+      "side": 1,
+      "message": "Doh, forgot to add the error debug to the println.\n\nThere\u0027s not much that can go wrong. Failure to create the event/set the timer, no custom fastboot protocol found, or an error on `start_local_session`. All of those should generate reasonably differentiable errors.",
+      "parentUuid": "3469ec20_e88eea69",
       "range": {
         "startLine": 212,
         "startChar": 80,
@@ -88,6 +130,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34a1830_95c72da8",
+        "filename": "gbl/libefi/src/local_session.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-14T23:58:22Z",
+      "side": 1,
+      "message": "^ Exactly. The periodic timer was made to yield to make the wait more straightforward for the caller.",
+      "parentUuid": "ff3e0b7d_91772067",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aaaefec_66ef624c",
@@ -135,6 +201,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df0ea4e_f4afb5a3",
+        "filename": "gbl/libgbl/src/constants.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-14T23:58:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99bfe41a_1e16ac37",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f797432_9d356cc9",
@@ -158,6 +248,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e31e31_4a47c3f6",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-14T23:58:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f797432_9d356cc9",
+      "range": {
+        "startLine": 240,
+        "startChar": 28,
+        "endLine": 240,
+        "endChar": 44
+      },
+      "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f4ccffe_dd4e6120",
@@ -171,6 +285,30 @@
       "writtenOn": "2025-02-14T18:30:05Z",
       "side": 1,
       "message": "Is there a way to verify that this local session command was properly executed as well?",
+      "range": {
+        "startLine": 1904,
+        "startChar": 45,
+        "endLine": 1904,
+        "endChar": 55
+      },
+      "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e72bc1_c90f3313",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-14T23:58:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f4ccffe_dd4e6120",
       "range": {
         "startLine": 1904,
         "startChar": 45,
