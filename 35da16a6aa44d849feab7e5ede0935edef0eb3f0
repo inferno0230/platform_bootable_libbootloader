@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff3e0b7d_91772067",
+        "filename": "gbl/libefi/src/local_session.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-14T18:54:34Z",
+      "side": 1,
+      "message": "I see that `pub async fn wait(\u0026self)` internally yields so it should be fine. It also looks like we process a single command at a time from the local session. Other channels should also have a chance in between.",
+      "parentUuid": "c8607f2f_6228b88f",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6aaaefec_66ef624c",
         "filename": "gbl/libgbl/src/constants.rs",
         "patchSetId": 1
@@ -106,6 +130,29 @@
         "startChar": 0,
         "endLine": 44,
         "endChar": 12
+      },
+      "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f797432_9d356cc9",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-14T18:54:34Z",
+      "side": 1,
+      "message": "nit: Update",
+      "range": {
+        "startLine": 240,
+        "startChar": 28,
+        "endLine": 240,
+        "endChar": 44
       },
       "revId": "35da16a6aa44d849feab7e5ede0935edef0eb3f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
