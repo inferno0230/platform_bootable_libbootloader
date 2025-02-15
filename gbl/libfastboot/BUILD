@@ -21,7 +21,7 @@ package(
 
 rust_library(
     name = "libfastboot",
-    srcs = glob(["**/*.rs"]),
+    srcs = ["src/lib.rs"],
     crate_name = "fastboot",
     edition = "2021",
     rustc_flags = ANDROID_RUST_LINTS,
