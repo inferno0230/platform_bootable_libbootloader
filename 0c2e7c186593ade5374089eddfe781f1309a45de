@@ -22,6 +22,30 @@
       },
       "revId": "0c2e7c186593ade5374089eddfe781f1309a45de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac627106_ab5db245",
+        "filename": "gbl/libefi/src/utils.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-02-18T18:21:37Z",
+      "side": 1,
+      "message": "Just filed b/397444447 to track. This is a little surprising; I guess my mental model of async is incomplete or wrong.",
+      "parentUuid": "f50102b6_15736c24",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "0c2e7c186593ade5374089eddfe781f1309a45de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
