@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50102b6_15736c24",
+        "filename": "gbl/libefi/src/utils.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-18T18:11:45Z",
+      "side": 1,
+      "message": "This can be done later. I just realize that because local session/tcp/usb execute in the same loop and async block, the tcp/usb channels will be forced to wait an additional timer period in between commands and sessions. It\u0027s not a big deal at the moment because period is set to 1ms. But if later someone increases the period to be noticeable then user will notice a delay in between commands sent to USB or TCP sessions. I think we can prevent this by skipping the local session if timer is not expired yet, simlilar to the check of `if v.has_packet()` and `if v.accept_new()`.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "0c2e7c186593ade5374089eddfe781f1309a45de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
