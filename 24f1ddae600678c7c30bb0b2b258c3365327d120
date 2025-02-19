@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "291536e6_9f1d68d1",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-19T18:43:35Z",
+      "side": 1,
+      "message": "I don\u0027t quite follow why we\u0027re tracking this separately now - is it just that this allows us to copy slightly less data around when moving the DTB because we don\u0027t want to copy the additional page-size padding?",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 10
+      },
+      "revId": "24f1ddae600678c7c30bb0b2b258c3365327d120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a197f174_79c6cb37",
+        "filename": "gbl/libgbl/testdata/gen_test_data.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-19T18:43:35Z",
+      "side": 1,
+      "message": "nit: do we need the `pathlib.Path()` constructor here and below? It seems like `Path.parents[]` would itself return a `Path`",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "23be2c95_35291d64",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/testdata/gen_test_data.py",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "GPT_TOOL \u003d SCRIPT_DIR.parents[1] / \"tools\" / \"gen_gpt_disk.py\"\nAVB_DIR \u003d AOSP_ROOT / \"external\" / \"avb\"\n"
+            },
+            {
+              "path": "gbl/libgbl/testdata/gen_test_data.py",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "MKBOOTIMG_TOOL \u003d AOSP_ROOT / \"tools\" / \"mkbootimg\" / \"mkbootimg.py\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "24f1ddae600678c7c30bb0b2b258c3365327d120",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
