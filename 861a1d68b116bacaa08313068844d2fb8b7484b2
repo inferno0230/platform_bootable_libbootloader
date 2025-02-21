@@ -16,6 +16,144 @@
       "message": "New API is `android_load_verify_fixup` and about ~100 lines. Most of the rest is test code for different cases.",
       "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70bf2264_659d801d",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-21T22:39:20Z",
+      "side": 1,
+      "message": "Was this just for testing, or do we always expect this case to only occur when trying to load overlays?",
+      "range": {
+        "startLine": 658,
+        "startChar": 59,
+        "endLine": 658,
+        "endChar": 71
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73fe2e42_3a8fc247",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-21T22:39:20Z",
+      "side": 1,
+      "message": "Do we load DTBs from the `dtb` partition at any point?",
+      "range": {
+        "startLine": 486,
+        "startChar": 25,
+        "endLine": 486,
+        "endChar": 60
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309e7c9d_f4df1c47",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-21T22:39:20Z",
+      "side": 1,
+      "message": "Not caused by this CL, but it\u0027s super unfortunate we have to copy all this data IIUC just to ensure it\u0027s properly-aligned. Maybe add a quick comment or TODO here to indicate that we should re-visit this later?",
+      "range": {
+        "startLine": 489,
+        "startChar": 16,
+        "endLine": 489,
+        "endChar": 94
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0f7a27_4a3eba53",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-21T22:39:20Z",
+      "side": 1,
+      "message": "Can we put `append_from_dtbo()` in this block as well, since we seem to assume that a custom device tree ignores any other devicetree source?\n\nIf it\u0027s a big pain though it\u0027s fine to leave as-is since at some point we should transition Cuttlefish to this mechanism and delete `get_custom_device_tree()` anyway.",
+      "range": {
+        "startLine": 496,
+        "startChar": 16,
+        "endLine": 496,
+        "endChar": 33
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd456875_ab6cbc3a",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-21T22:39:20Z",
+      "side": 1,
+      "message": "Do we need to check for overflow here? (`SafeNum` maybe?)",
+      "range": {
+        "startLine": 508,
+        "startChar": 21,
+        "endLine": 508,
+        "endChar": 22
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b33567_836dbc48",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-21T22:39:20Z",
+      "side": 1,
+      "message": "optional: since manual `drop()` is a bit unusual, I would suggest putting a quick comment whenever we use it.",
+      "range": {
+        "startLine": 542,
+        "startChar": 4,
+        "endLine": 542,
+        "endChar": 8
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
