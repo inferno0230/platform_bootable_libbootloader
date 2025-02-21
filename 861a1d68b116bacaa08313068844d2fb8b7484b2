@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7659b22_cdf0e3e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-21T16:55:46Z",
+      "side": 1,
+      "message": "New API is `android_load_verify_fixup` and about ~100 lines. Most of the rest is test code for different cases.",
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
