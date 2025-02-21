@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f95c306_74bf0225",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-21T23:59:33Z",
+      "side": 1,
+      "message": "Right sorry, I meant that the function name `load_entire_part()` doesn\u0027t seem to be overlay-specific, so it\u0027s a bit odd that we\u0027re logging \"Skip overlay\" here since it seems like this path could execute in a non-overlay context.\n\nUnless we\u0027re sure that this function is only ever called in the context of loading overlays - in which case the function name should probably be changed to be more specific.",
+      "parentUuid": "545dcf6e_11b7288b",
+      "range": {
+        "startLine": 658,
+        "startChar": 59,
+        "endLine": 658,
+        "endChar": 71
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73fe2e42_3a8fc247",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 2
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Good point. No we haven\u0027t considered the case of a separate dtb partition, probably due to not seeing a v0/v1 use case yet. Our current usage assumes: for v2 image, there is always a dtb from boot image, for v3 and above, there is always a dtb from vendor boot image. We currently treat dtbo partition only as device trees for overlays. Added a comment in load.rs to add support for this.",
       "parentUuid": "73fe2e42_3a8fc247",
+      "range": {
+        "startLine": 486,
+        "startChar": 25,
+        "endLine": 486,
+        "endChar": 60
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86dcf738_32bb6d63",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-02-21T23:59:33Z",
+      "side": 1,
+      "message": "Ack thanks",
+      "parentUuid": "9fc35837_48215b69",
       "range": {
         "startLine": 486,
         "startChar": 25,
