@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "545dcf6e_11b7288b",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-21T23:37:32Z",
+      "side": 1,
+      "message": "I\u0027m mainly following current logic which seems to indicate that dtbo is optional. If there is dtbo, try load and apply overlay, otherwise just ignore. This message is updated to indicate that it\u0027s not a fatal error but just for info.",
+      "parentUuid": "70bf2264_659d801d",
+      "range": {
+        "startLine": 658,
+        "startChar": 59,
+        "endLine": 658,
+        "endChar": 71
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73fe2e42_3a8fc247",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-21T22:39:20Z",
       "side": 1,
       "message": "Do we load DTBs from the `dtb` partition at any point?",
+      "range": {
+        "startLine": 486,
+        "startChar": 25,
+        "endLine": 486,
+        "endChar": 60
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc35837_48215b69",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-21T23:37:32Z",
+      "side": 1,
+      "message": "Good point. No we haven\u0027t considered the case of a separate dtb partition, probably due to not seeing a v0/v1 use case yet. Our current usage assumes: for v2 image, there is always a dtb from boot image, for v3 and above, there is always a dtb from vendor boot image. We currently treat dtbo partition only as device trees for overlays. Added a comment in load.rs to add support for this.",
+      "parentUuid": "73fe2e42_3a8fc247",
       "range": {
         "startLine": 486,
         "startChar": 25,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12ba0bf7_07e0b0dd",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-21T23:37:32Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "309e7c9d_f4df1c47",
+      "range": {
+        "startLine": 489,
+        "startChar": 16,
+        "endLine": 489,
+        "endChar": 94
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed0f7a27_4a3eba53",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-02-21T22:39:20Z",
       "side": 1,
       "message": "Can we put `append_from_dtbo()` in this block as well, since we seem to assume that a custom device tree ignores any other devicetree source?\n\nIf it\u0027s a big pain though it\u0027s fine to leave as-is since at some point we should transition Cuttlefish to this mechanism and delete `get_custom_device_tree()` anyway.",
+      "range": {
+        "startLine": 496,
+        "startChar": 16,
+        "endLine": 496,
+        "endChar": 33
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ef4640_7ffc48e2",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-21T23:37:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed0f7a27_4a3eba53",
       "range": {
         "startLine": 496,
         "startChar": 16,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5deca916_c2d80366",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-21T23:37:32Z",
+      "side": 1,
+      "message": "We should be fine. These two addresses come from the start and end of a valid slice in memory. The arithmetic should be valid and not panic.",
+      "parentUuid": "fd456875_ab6cbc3a",
+      "range": {
+        "startLine": 508,
+        "startChar": 21,
+        "endLine": 508,
+        "endChar": 22
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25b33567_836dbc48",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-02-21T22:39:20Z",
       "side": 1,
       "message": "optional: since manual `drop()` is a bit unusual, I would suggest putting a quick comment whenever we use it.",
+      "range": {
+        "startLine": 542,
+        "startChar": 4,
+        "endLine": 542,
+        "endChar": 8
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd188fa4_efb1cd31",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-21T23:37:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25b33567_836dbc48",
       "range": {
         "startLine": 542,
         "startChar": 4,
