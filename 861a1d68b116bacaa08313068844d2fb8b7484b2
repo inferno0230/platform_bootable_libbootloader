@@ -186,6 +186,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83deb76e_2b35183f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-22T00:15:30Z",
+      "side": 1,
+      "message": "QCOM has all their dtbs in `vendor_boot`, so I haven\u0027t added `dtb` support.",
+      "parentUuid": "73fe2e42_3a8fc247",
+      "range": {
+        "startLine": 486,
+        "startChar": 25,
+        "endLine": 486,
+        "endChar": 60
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "309e7c9d_f4df1c47",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 2
@@ -233,6 +257,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "856febce_c47e696e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-22T00:15:30Z",
+      "side": 1,
+      "message": "Yes, I think we need to force dttable format to ensure entries are 8 bytes aligned. We will still have to keep this copy logic for backward compatibility. Related bug: b/374336105",
+      "parentUuid": "309e7c9d_f4df1c47",
+      "range": {
+        "startLine": 489,
+        "startChar": 16,
+        "endLine": 489,
+        "endChar": 94
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed0f7a27_4a3eba53",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 2
@@ -267,6 +315,30 @@
       "writtenOn": "2025-02-21T23:37:32Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "ed0f7a27_4a3eba53",
+      "range": {
+        "startLine": 496,
+        "startChar": 16,
+        "endLine": 496,
+        "endChar": 33
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e7c628_8093d543",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-22T00:15:30Z",
+      "side": 1,
+      "message": "Can you please also add `TODO(b/353272981): Remove get_custom_device_tree` here? I will take care of it.",
       "parentUuid": "ed0f7a27_4a3eba53",
       "range": {
         "startLine": 496,
