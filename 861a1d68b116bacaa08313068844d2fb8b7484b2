@@ -208,6 +208,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14d137e_ec5d4ff1",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-22T00:28:48Z",
+      "side": 1,
+      "message": "I see. That\u0027s good to know. For v0/v1, this seems necessary once we remove `get_custom_device_tree()`. I can add it next.",
+      "parentUuid": "83deb76e_2b35183f",
+      "range": {
+        "startLine": 486,
+        "startChar": 25,
+        "endLine": 486,
+        "endChar": 60
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "309e7c9d_f4df1c47",
@@ -279,6 +303,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44cd69f8_b8e8e052",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-22T00:28:48Z",
+      "side": 1,
+      "message": "Done. Thanks for the context. Added the bug too.",
+      "parentUuid": "856febce_c47e696e",
+      "range": {
+        "startLine": 489,
+        "startChar": 16,
+        "endLine": 489,
+        "endChar": 94
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed0f7a27_4a3eba53",
@@ -340,6 +388,30 @@
       "side": 1,
       "message": "Can you please also add `TODO(b/353272981): Remove get_custom_device_tree` here? I will take care of it.",
       "parentUuid": "ed0f7a27_4a3eba53",
+      "range": {
+        "startLine": 496,
+        "startChar": 16,
+        "endLine": 496,
+        "endChar": 33
+      },
+      "revId": "861a1d68b116bacaa08313068844d2fb8b7484b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af66232_5ffcb1a9",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-22T00:28:48Z",
+      "side": 1,
+      "message": "Done. Thanks added.",
+      "parentUuid": "90e7c628_8093d543",
       "range": {
         "startLine": 496,
         "startChar": 16,
