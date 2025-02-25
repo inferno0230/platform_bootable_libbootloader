@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ae84f1_1e9adf57",
+        "filename": "gbl/bazel.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-02-25T16:49:11Z",
+      "side": 1,
+      "message": "fixed a typo!",
+      "range": {
+        "startLine": 155,
+        "startChar": 37,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "8bcc3c29f5fb52cea4551e9f068d0322e7803366",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
