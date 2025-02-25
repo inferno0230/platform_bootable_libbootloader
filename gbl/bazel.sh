@@ -19,4 +19,11 @@ MYDIR=${MYPATH%/*}
 WORKSPACE_DIR=${MYDIR%bootable/libbootloader/gbl}
 WORKSPACE_DIR=${WORKSPACE_DIR%/}
 
+if [ -z "$BUILD_NUMBER" ]; then
+  # Changing the commandline causes rebuild. Thus when appending a timestamp,
+  # use a very coarse precision so that it won't cause superfluous rebuild.
+  BUILD_NUMBER="eng.${USER}.$(date -I)"
+fi
+set -- "$@" "--action_env" "BUILD_NUMBER=${BUILD_NUMBER}"
+
 exec "$WORKSPACE_DIR"/prebuilts/build-tools/path/linux-x86/python3 "$MYDIR"/bazel.py "$@"
