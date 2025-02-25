@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c03bd9_49dee897",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-02-25T21:39:52Z",
+      "side": 0,
+      "message": "Is this causing problems? I thought `\"linux,initrd-end\"` needs to cover the appended bootconfig section in order for the linux kernel to process it.",
+      "range": {
+        "startLine": 396,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 65
+      },
+      "revId": "7849cfefe8c2e73d535b0c9322383195901d2e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
