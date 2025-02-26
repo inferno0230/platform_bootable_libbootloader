@@ -22,6 +22,30 @@
       },
       "revId": "7849cfefe8c2e73d535b0c9322383195901d2e63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3360547_4fe563d1",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2025-02-26T14:47:44Z",
+      "side": 0,
+      "message": "I think bootargs are set into fdt chosen/bootargs. I\u0027m not sure if it needs to append to ramdisk. Let me check other boot loaders, like grub and u-boot.",
+      "parentUuid": "e8c03bd9_49dee897",
+      "range": {
+        "startLine": 396,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 65
+      },
+      "revId": "7849cfefe8c2e73d535b0c9322383195901d2e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
