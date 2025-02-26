@@ -46,6 +46,30 @@
       },
       "revId": "7849cfefe8c2e73d535b0c9322383195901d2e63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28928f90_1ce2f3d4",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-02-26T16:54:48Z",
+      "side": 0,
+      "message": "Bootconfig is required to be appended to the ramdisk, which we don\u0027t use on rockpi, but still need to have. This is the reason of the presubmit failures. We need to bring this line back.",
+      "parentUuid": "e3360547_4fe563d1",
+      "range": {
+        "startLine": 396,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 65
+      },
+      "revId": "7849cfefe8c2e73d535b0c9322383195901d2e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
