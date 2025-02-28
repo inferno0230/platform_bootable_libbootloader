@@ -26,4 +26,26 @@ void* memset(void* destination, int c, size_t num);
 void* memcpy(void* destination, const void* source, size_t num);
 void* memmove(void* destination, const void* source, size_t num);
 
+// Following are defintions referenced by floating point APIs in clang C++
+// headers.
+//
+// GBL does not use floating points. This is merely for getting compilation
+// successful.
+typedef struct {
+  long int quot;
+  long int rem;
+} ldiv_t;
+
+typedef struct {
+  long long quot;
+  long long rem;
+} lldiv_t;
+
+struct mbstate_t {};
+
+ldiv_t ldiv(long numer, long denom);
+lldiv_t lldiv(long long numer, long long denom);
+
+void abort();
+
 #endif
