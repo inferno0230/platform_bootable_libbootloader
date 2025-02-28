@@ -29,6 +29,7 @@ rust_library(
     deps = [
         "@arrayvec",
         "@avb",
+        "@boringssl//:libcrypto_c_baremetal_static",
         "@gbl//libasync",
         "@gbl//libasync:cyclic_executor",
         "@gbl//libboot",
