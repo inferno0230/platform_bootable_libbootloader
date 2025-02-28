@@ -49,6 +49,7 @@ cc_library(
     name = "headers",
     hdrs = [
         "include/debug.h",
+        "include/gbl/defs.h",
         "include/gbl/print.h",
         "include/inttypes.h",
         "include/limits.h",
