@@ -15,4 +15,25 @@
  *
  */
 
-// Placeholder only.
+#ifndef __STDLIB_STDIO_H__
+#define __STDLIB_STDIO_H__
+
+#include <stdarg.h>
+#include <stddef.h>
+
+#define EOF (-1)
+#define stderr NULL
+
+typedef int FILE;
+typedef char char_type;
+
+int snprintf(char *s, size_t n, const char *fmt, ...);
+int vsnprintf(char *s, size_t n, const char *format, va_list arg);
+int sscanf(const char *s, const char *format, ...);
+int fputs(const char *str, FILE *stream);
+char *strerror(int errnum);
+void perror(const char *s);
+
+extern int errno;
+
+#endif  // __STDLIB_STDIO_H__

@@ -15,4 +15,12 @@
  *
  */
 
-// Placeholder only.
+#ifndef __STDLIB_INTTYPES_H__
+#define __STDLIB_INTTYPES_H__
+
+#define PRIx32 "x"
+#define PRIX32 "X"
+#define PRIu64 "llu"
+#define PRIx64 "llx"
+
+#endif  // __STDLIB_INTTYPES_H__
