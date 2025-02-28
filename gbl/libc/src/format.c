@@ -46,6 +46,7 @@
 // Any additional content is silently truncated.
 
 #include <limits.h>
+#include <stdarg.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -249,8 +250,8 @@ static size_t append_cannot_handle_error(char *buffer, size_t buffer_len,
 //
 // Only `buffer_len` bytes will be formatted. The rest of `fmt` string and
 // provided `args` will be ignored.
-static void gbl_printf_buffer(const char *fmt, va_list args, char *buffer,
-                              size_t buffer_len) {
+static size_t gbl_printf_buffer(const char *fmt, va_list args, char *buffer,
+                                size_t buffer_len) {
   // Ensure can nul terminate.
   const size_t buffer_available = buffer_len - 1;
 
@@ -334,6 +335,7 @@ static void gbl_printf_buffer(const char *fmt, va_list args, char *buffer,
 
 out:
   buffer[i] = 0;
+  return i;
 }
 
 // Generic output format implementation to be exposed to 3d party C code.
@@ -342,3 +344,5 @@ void gbl_printf(const char *fmt, va_list args) {
   gbl_printf_buffer(fmt, args, output_buffer, sizeof(output_buffer));
   gbl_print_string(output_buffer);
 }
+
+uint64_t _aulldiv(uint64_t a, uint64_t b) { return a / b; }
