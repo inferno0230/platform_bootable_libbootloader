@@ -14,7 +14,10 @@
 
 use crate::{efi_blocks::find_block_devices, fastboot::fastboot, ops::Ops, ops::RambootOps};
 use efi::{exit_boot_services, EfiEntry};
-use libgbl::{android_boot::load_android_simple, gbl_print, gbl_println, GblOps, Os, Result};
+use libgbl::{
+    android_boot::{android_main, load_android_simple},
+    gbl_print, gbl_println, GblOps, Os, Result,
+};
 
 // The following implements a demo for booting Android from disk. It can be run from
 // Cuttlefish by adding `--android_efi_loader=<path of this EFI binary>` to the command line.
@@ -52,7 +55,7 @@ pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
         let mut ramboot_ops = RambootOps { ops: &mut ops, bootimg_buffer };
         load_android_simple(&mut ramboot_ops, &mut load_buffer[..])?
     } else {
-        load_android_simple(&mut ops, &mut load_buffer[..])?
+        android_main(&mut ops, &mut load_buffer[..])?
     };
 
     gbl_println!(ops, "");
