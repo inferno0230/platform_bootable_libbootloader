@@ -22,6 +22,30 @@
       },
       "revId": "a352ecb997f61330ddc2028b4bd0b24362776b48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1211de06_7821958c",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-03T20:16:30Z",
+      "side": 1,
+      "message": "Done. Recycled the buffer for now. I saw that there are other message buffers in BootloaderMessage and not sure if we\u0027ll ever use them. But let\u0027s revisit later if we do.",
+      "parentUuid": "1169c689_3ce3bf89",
+      "range": {
+        "startLine": 631,
+        "startChar": 51,
+        "endLine": 631,
+        "endChar": 55
+      },
+      "revId": "a352ecb997f61330ddc2028b4bd0b24362776b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
