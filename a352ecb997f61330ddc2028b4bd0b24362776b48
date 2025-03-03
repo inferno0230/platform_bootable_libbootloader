@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1169c689_3ce3bf89",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-03T20:09:37Z",
+      "side": 1,
+      "message": "optional: IIUC this is the post-BCB load buffer, but since we\u0027ve already parsed the BCB, could we drop that data and pass the entire buffer here?",
+      "range": {
+        "startLine": 631,
+        "startChar": 51,
+        "endLine": 631,
+        "endChar": 55
+      },
+      "revId": "a352ecb997f61330ddc2028b4bd0b24362776b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
