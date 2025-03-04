@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37906469_08ef1d9c",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-04T19:52:27Z",
+      "side": 1,
+      "message": "Hi @dimorinny@google.com, @zhangkelvin@google.com, @liupa@google.com, I\u0027m switching to use library API for android boot flow. If this breaks your device, please ping me. You can also revert this line to unblock. Thanks.",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 75
+      },
+      "revId": "5e02d5a8f28878877f860fca9a4509f13ae6f961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
