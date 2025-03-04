@@ -22,6 +22,30 @@
       },
       "revId": "5e02d5a8f28878877f860fca9a4509f13ae6f961",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c94c83_59fb6981",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-04T22:23:05Z",
+      "side": 1,
+      "message": "Confirmed it\u0027s booted into Android on pineapple.",
+      "parentUuid": "37906469_08ef1d9c",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 75
+      },
+      "revId": "5e02d5a8f28878877f860fca9a4509f13ae6f961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
