@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae878911_378ce095",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-05T19:42:09Z",
+      "side": 1,
+      "message": "Done. Added additional explanation. Yes mainly because unwrap() gives error and location messgae which is clearer. An Error type will just be propagated up and it\u0027s less straightforward to know which part goes wrong.",
+      "parentUuid": "8031c403_c1eb9e25",
+      "range": {
+        "startLine": 585,
+        "startChar": 26,
+        "endLine": 585,
+        "endChar": 32
+      },
+      "revId": "3b61440c852f9313536ac2deaea4f4b4976f762f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe1f0800_66185096",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-05T19:25:20Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 590,
+        "startChar": 61,
+        "endLine": 590,
+        "endChar": 79
+      },
+      "revId": "3b61440c852f9313536ac2deaea4f4b4976f762f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da99184_997101b3",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-05T19:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1f0800_66185096",
       "range": {
         "startLine": 590,
         "startChar": 61,
