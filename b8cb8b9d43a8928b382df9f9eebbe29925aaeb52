@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c6b6c8_28191d0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-03-05T06:14:37Z",
+      "side": 1,
+      "message": "I\u0027ve removed some dead code we are unlikely to use.\nThere are 2 more functions in `struct Gbl` that are left. And they are only used in tests.\n\nIt doesn\u0027t look like it is used anywhere else. And looks like we are heading into different direction with 2 different flows for android and fuchsia.\n\nI\u0027m happy to remove the rest, but wanted to get some feedback first. Maybe it is worth refactor some tests so that we don\u0027t lose coverage.",
+      "revId": "b8cb8b9d43a8928b382df9f9eebbe29925aaeb52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
