@@ -102,7 +102,14 @@ def define_gbl_workspace(name = None):
     native.new_local_repository(
         name = "llvm_linux_x86_64_prebuilts",
         path = "prebuilts/clang/host/linux-x86/clang-{}".format(_CLANG_VERSION),
-        build_file_content = "",
+        build_file_content = """
+cc_library(
+    name = "cpp_headers",
+    hdrs = glob(["include/c++/v1/**/*", "lib/clang/20/include/**/*"]),
+    includes = [ "lib/clang/20/include", "include/c++/v1" ],
+    visibility = ["//visibility:public"],
+)
+    """,
     )
 
     native.new_local_repository(
@@ -114,6 +121,7 @@ cc_library(
     hdrs = glob(["sysroot/usr/include/**/*.h"]),
     includes = [ "sysroot/usr/include" ],
     visibility = ["//visibility:public"],
+    deps = ["@llvm_linux_x86_64_prebuilts//:cpp_headers"],
 )
 """,
     )

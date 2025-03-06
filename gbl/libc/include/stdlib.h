@@ -25,5 +25,6 @@ int memcmp(const void* ptr1, const void* ptr2, size_t num);
 void* memset(void* destination, int c, size_t num);
 void* memcpy(void* destination, const void* source, size_t num);
 void* memmove(void* destination, const void* source, size_t num);
+int getentropy(void* buffer, size_t length);
 
 #endif

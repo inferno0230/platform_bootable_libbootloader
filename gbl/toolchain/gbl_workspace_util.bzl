@@ -71,6 +71,7 @@ LLVM_PREBUILTS_CPP_INCLUDE = "{}"
     sysroot_includes = [
         _abs_path(repo_ctx, "linux_glibc/sysroot/usr/include"),
         _abs_path(repo_ctx, "linux_glibc/sysroot/usr/include/x86_64-linux-gnu"),
+        _abs_path(repo_ctx, "linux_glibc/sysroot/usr/include/i386-linux-gnu"),
     ]
     info_bzl_content += """
 LINUX_SYSROOT_INCLUDES = [{}]

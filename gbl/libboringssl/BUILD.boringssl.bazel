@@ -13,7 +13,7 @@
 # limitations under the License.
 
 load("@gbl//toolchain:gbl_toolchain.bzl", "link_static_cc_library")
-load("@gbl_llvm_prebuilts//:info.bzl", "LLVM_PREBUILTS_C_INCLUDE", "LLVM_PREBUILTS_CPP_INCLUDE")
+load("@gbl_llvm_prebuilts//:info.bzl", "LLVM_PREBUILTS_C_INCLUDE", "LINUX_SYSROOT_INCLUDES", "LLVM_PREBUILTS_CPP_INCLUDE")
 load("@rules_rust//bindgen:defs.bzl", "rust_bindgen")
 load("@rules_rust//rust:defs.bzl", "rust_library")
 
@@ -35,6 +35,41 @@ crypto_internal_headers = ["@boringssl//src:" + f for f in crypto_internal_heade
 crypto_headers = ["@boringssl//src:" + f for f in crypto_headers]
 crypto_sources = ["@boringssl//src:" + f for f in crypto_sources]
 
+
+
+genrule(
+    name = "bindgen_noop_cc",
+    outs = ["bindgen_noop_cc.cc"],
+    cmd = "touch $(OUTS)",
+)
+
+cc_library(
+    name = "headers",
+    srcs = [":bindgen_noop_cc"],
+    hdrs = [
+      ":unistd_stub",
+    ],
+    includes = [
+        ".",
+    ],
+    deps = ["@gbl//libc:headers"],
+)
+
+genrule(
+    name = "unistd_stub",
+    outs = ["getentropy.h"],
+    cmd = """cat <<EOT > $@
+#ifndef __UNISTD_H__
+#define __UNISTD_H__
+
+#include<stddef.h>
+int getentropy(void* buffer, size_t length);
+
+#endif
+EOT
+    """,
+)
+
 cc_library(
   name = "libcrypto_c_baremetal",
   copts = [
@@ -51,7 +86,8 @@ cc_library(
     "-DBORINGSSL_SHARED_LIBRARY",
     "-DBORINGSSL_NO_STATIC_INITIALIZER",
     "-std=c11",
-  ],
+    "-include getentropy.h",
+  ] ,
   cxxopts = [
     "-Wall",
     "-Werror",
@@ -59,12 +95,14 @@ cc_library(
     "-v",
   ],
   deps = [
-    "@gbl//libc:headers",
+    ":headers",
+    ":unistd_stub",
+    "@linux_x86_64_sysroot//:linux_x86_64_sysroot_include",
   ],
   linkstatic = True,
-  srcs = crypto_sources + crypto_internal_headers,
-  hdrs = [ "include" ],
-  includes = [ "include", "src/include" ],
+  srcs = crypto_sources + crypto_internal_headers + ["getentropy.h"],
+  hdrs = [ "include"  ],
+  includes = [ ".", "include", "src/include"],
   # linkopts = [ "-static-libstdc++", ]  # used in baremetal build in Android.bp, unclear if really required
 )
 
