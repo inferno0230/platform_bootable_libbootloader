@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ebe29e_b19ba283",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-06T20:57:47Z",
+      "side": 1,
+      "message": "Done. Good idea. Removed GblOps::get_boot_slot() and folded into get_boot_slot().",
+      "parentUuid": "9e5480ac_747471dc",
+      "range": {
+        "startLine": 603,
+        "startChar": 14,
+        "endLine": 603,
+        "endChar": 27
+      },
+      "revId": "d4b4fac0bbf113d986d05de939c3ca017546959f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbabd396_0f445584",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-06T20:05:35Z",
       "side": 1,
       "message": "It seems a bit odd that we have to convert to a range here, only to convert back to slices in `split_loaded_android()` - is this necessary to make the borrow-checker happy?",
+      "range": {
+        "startLine": 791,
+        "startChar": 0,
+        "endLine": 793,
+        "endChar": 88
+      },
+      "revId": "d4b4fac0bbf113d986d05de939c3ca017546959f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6378e55_551a182a",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-06T20:57:47Z",
+      "side": 1,
+      "message": "This is currently the easiest way I can find. android_load_verify_fixup() needs to borrow `load_buffer` to produce the image slices so I cannot return them directly. It is possible to move `load_buffer` out of it to solve it but then if `android_load_verify_fixup` failed, the buffer is \"forgotten\" forever can this will never succeed again.\n\nThese will be come libgbl internal details once we move away from demo code. Thus it\u0027s probably ok.",
+      "parentUuid": "bbabd396_0f445584",
       "range": {
         "startLine": 791,
         "startChar": 0,
