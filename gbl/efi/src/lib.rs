@@ -66,12 +66,7 @@ enum TargetOs {
 #[cfg(not(test))]
 fn get_target_os(entry: &EfiEntry) -> TargetOs {
     let mut buf = [0u8; 1];
-    if entry
-        .system_table()
-        .runtime_services()
-        .get_variable(&efi::GBL_EFI_VENDOR_GUID, efi::GBL_EFI_OS_BOOT_TARGET_VARNAME, &mut buf)
-        .is_ok()
-    {
+    if utils::get_gbl_efi_var(entry, efi::GBL_EFI_OS_BOOT_TARGET_VARNAME, &mut buf).is_ok() {
         efi_println!(
             entry,
             "`{}` is set. Proceeding as Fuchsia.",

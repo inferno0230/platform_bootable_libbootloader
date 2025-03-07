@@ -134,6 +134,24 @@ fn efi_error_to_avb_error(error: Error) -> AvbIoError {
     }
 }
 
+/// Helper for getting platform reserved buffer from EFI image loading prototol.
+pub(crate) fn get_buffer_from_protocol(
+    efi_entry: &EfiEntry,
+    image_name: &str,
+    size: usize,
+) -> Result<&'static mut [MaybeUninit<u8>]> {
+    let mut image_type = [0u16; PARTITION_NAME_LEN_U16];
+    image_type.iter_mut().zip(image_name.encode_utf16()).for_each(|(dst, src)| {
+        *dst = src;
+    });
+    Ok(efi_entry
+        .system_table()
+        .boot_services()
+        .find_first_and_open::<GblImageLoadingProtocol>()?
+        .get_buffer(&GblEfiImageInfo { ImageType: image_type, SizeBytes: size })?
+        .take())
+}
+
 pub struct Ops<'a, 'b> {
     pub efi_entry: &'a EfiEntry,
     pub disks: &'b [EfiGblDisk<'a>],
@@ -167,27 +185,14 @@ impl<'a, 'b> Ops<'a, 'b> {
     /// # Return
     /// * Ok(ImageBuffer) - Return buffer for partition loading and verification.
     /// * Err(_) - on error
-    fn get_buffer_image_loading(
+    pub(crate) fn get_buffer_image_loading(
         &mut self,
         image_name: &str,
         size: NonZeroUsize,
     ) -> GblResult<ImageBuffer<'static>> {
-        let mut image_type = [0u16; PARTITION_NAME_LEN_U16];
-        image_type.iter_mut().zip(image_name.encode_utf16()).for_each(|(dst, src)| {
-            *dst = src;
-        });
-        let image_info = GblEfiImageInfo { ImageType: image_type, SizeBytes: size.get() };
-        let efi_image_buffer = self
-            .efi_entry
-            .system_table()
-            .boot_services()
-            .find_first_and_open::<GblImageLoadingProtocol>()?
-            .get_buffer(&image_info)?;
-
         // EfiImageBuffer -> ImageBuffer
         // Make sure not to drop efi_image_buffer since we transferred ownership to ImageBuffer
-        let buffer = efi_image_buffer.take();
-        Ok(ImageBuffer::new(buffer))
+        Ok(ImageBuffer::new(get_buffer_from_protocol(self.efi_entry, image_name, size.get())?))
     }
 
     /// Get buffer for partition loading and verification.
