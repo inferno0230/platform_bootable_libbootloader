@@ -12,9 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use crate::efi;
-use ::efi::EfiMemoryAttributesTable;
-use core::time::Duration;
+use crate::{efi, ops::get_buffer_from_protocol};
+use ::efi::{efi_print, efi_println, EfiMemoryAttributesTable, GBL_EFI_VENDOR_GUID};
+use alloc::vec::Vec;
+use core::{fmt::Write, slice::from_raw_parts_mut, time::Duration};
 use efi::{
     protocol::{
         device_path::{DevicePathProtocol, DevicePathText, DevicePathToTextProtocol},
@@ -165,4 +166,63 @@ pub fn get_efi_mem_attr<'a>(entry: &'a EfiEntry) -> Option<EfiMemoryAttributesTa
             })
             .flatten()
     })
+}
+
+/// Helper for getting GBL EFI variable.
+pub(crate) fn get_gbl_efi_var(entry: &EfiEntry, var: &str, out: &mut [u8]) -> Result<usize> {
+    Ok(entry
+        .system_table()
+        .runtime_services()
+        .get_variable(&GBL_EFI_VENDOR_GUID, var, out)
+        .inspect_err(|_| efi_println!(entry, "EFI variable {var} not found"))?)
+}
+
+/// Helper for getting GBL EFI variable and decoding it as string.
+pub(crate) fn get_gbl_efi_var_str<'a>(
+    entry: &EfiEntry,
+    var: &str,
+    out: &'a mut [u8],
+) -> Result<&'a str> {
+    let sz = get_gbl_efi_var(entry, var, out)?;
+    Ok(core::str::from_utf8(&mut out[..sz])
+        .map_err(|_| Error::Other(Some("Invalid utf8 string")))?)
+}
+
+/// Helper for getting GBL EFI variable and decoding it as string.
+pub(crate) fn get_gbl_efi_var_hex<'a>(entry: &EfiEntry, var: &str) -> Result<usize> {
+    let buffer = &mut [0u8; 64][..];
+    let s = get_gbl_efi_var_str(entry, var, buffer)?;
+    Ok(usize::from_str_radix(s.strip_prefix("0x").unwrap_or(s), 16)
+        .inspect_err(|e| efi_println!(entry, "Failed to parse {var}={s} as hex: {e}"))
+        .map_err(|_| Error::Other(None))?)
+}
+
+/// A helper for getting platform reserved buffer from EFI image loading protocol.
+pub(crate) fn get_reserved_buffer(
+    efi_entry: &EfiEntry,
+    image_type: &str,
+) -> Option<&'static mut [u8]> {
+    match get_buffer_from_protocol(efi_entry, image_type, 0) {
+        Ok(buffer) => {
+            // SAFETY:
+            // `buffer` is a [MaybeUninit<u8>] and guaranteed to be algined and valid for up to
+            // `buffer.len()`;
+            unsafe { core::ptr::write_bytes(buffer.as_mut_ptr() as _, 0, buffer.len()) };
+            efi_println!(
+                efi_entry,
+                "Found \"{image_type}\" buffer from EFI protocol: addr {:#x}, sz: {:#x}.",
+                buffer.as_mut_ptr() as usize,
+                buffer.len()
+            );
+            // SAFETY:
+            // `buffer` is a &'static [MaybeUninit<u8>] and fully initialized by the previous line.
+            Some(unsafe { from_raw_parts_mut(buffer.as_mut_ptr() as _, buffer.len()) })
+        }
+        _ => None,
+    }
+}
+
+/// Creates a Vec<u8> with a size from the given EFI varaible.
+pub(crate) fn alloc_by_efi_var_size(efi_entry: &EfiEntry, var: &str, default: usize) -> Vec<u8> {
+    vec![0u8; get_gbl_efi_var_hex(efi_entry, var).unwrap_or(default)]
 }
