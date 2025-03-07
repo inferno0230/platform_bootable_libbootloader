@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d1ff46_7c007b92",
+        "filename": "gbl/libc/src/print.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2025-03-07T08:54:12Z",
+      "side": 1,
+      "message": "Isn\u0027t it spelled nul-terminated? It\u0027s not terminated by a null pointer, but the NUL character.",
+      "revId": "9ac93030603e41beaa813cae783110dacd8e2c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f024335_88a6ab7c",
+        "filename": "gbl/libc/src/print.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2025-03-07T08:54:12Z",
+      "side": 1,
+      "message": "That\u0027s funny, this is exactly the print formatting proposed for `\u0026CStr` in [this langauge proposal](https://github.com/rust-lang/libs-team/issues/550).",
+      "revId": "9ac93030603e41beaa813cae783110dacd8e2c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b215352b_fd340613",
+        "filename": "gbl/libc/src/print.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2025-03-07T08:54:12Z",
+      "side": 1,
+      "message": "Unsafe Rust Review: What is the signature of `gbl_print`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 43
+      },
+      "revId": "9ac93030603e41beaa813cae783110dacd8e2c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
