@@ -57,7 +57,7 @@ rust_bindgen(
         "--allowlist-type",
         "(Efi.*)|(GblEfi.*)|(GBL_EFI_.*)",
         "--allowlist-var",
-        "PARTITION_NAME_LEN_U16|EFI_.*",
+        "PARTITION_NAME_LEN_U16|EFI_.*|GBL_.*",
         "--raw-line",
         """
 #![allow(non_camel_case_types)]
