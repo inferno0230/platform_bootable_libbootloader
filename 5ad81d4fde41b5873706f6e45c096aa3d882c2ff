@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c86171a_4292b34a",
+        "filename": "gbl/libc/src/format.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-07T16:55:22Z",
+      "side": 1,
+      "message": "What about the bionic implementation used in Android, e.g. https://cs.android.com/android/platform/superproject/main/+/main:bionic/libc/stdio/vfprintf.cpp? Is that too tightly tied to the whole bionic library to pull out for our use here (potentially with some minor local modifications)? Or is it just that we don\u0027t have C++ support here yet - if so maybe we could switch once we have C++ support landed for boringssl?\n\nIf bionic doesn\u0027t work, it\u0027s OK to re-implement our own like this, but I suspect over time it will continue to grow and become more complicated as we find a need for additional format specifiers",
+      "parentUuid": "44152a31_760010ce",
+      "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99a0031a_a6a1fdf3",
         "filename": "gbl/libc/src/format.c",
         "patchSetId": 1
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc95bf7c_f6453318",
+        "filename": "gbl/libc/src/format.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-07T16:55:22Z",
+      "side": 1,
+      "message": "I suspect we\u0027ll most likely run into this case when trying to do printf-debugging some time in the future, so panicking might be annoying as then we\u0027ll have to come here and figure out how to fix printf() first.\n\nCould we print an error to the buffer but then just return early rather than panicking?",
+      "parentUuid": "99a0031a_a6a1fdf3",
+      "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0407a416_4faaedbf",
         "filename": "gbl/libc/src/format_test.c",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2025-03-07T04:41:19Z",
       "side": 1,
       "message": "@dpursell@google.com\n\nI don\u0027t think we expect any other C tests across the GBL codebase, so pulling in C++ gtest might be overkill just to test `printf`. Instead, I\u0027d introduce a small local test infrastructure for this particular case to avoid the extra dependency.\n\nPlease let me know your thoughts. Pulling in `gtest` shouldn\u0027t be a big deal if you think it\u0027s a better option.",
+      "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616cc0bd_6f109751",
+        "filename": "gbl/libc/src/format_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-07T16:55:22Z",
+      "side": 1,
+      "message": "If bringing in gtest isn\u0027t too painful that would be my preference, it may be useful in the future as well e.g. if we have to make modifications to some of our C libraries and want to be able to test them.\n\nBut if it\u0027s a big headache to get it hooked into our Bazel build then this is also OK for the time being.",
+      "parentUuid": "0407a416_4faaedbf",
       "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
