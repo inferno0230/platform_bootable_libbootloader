@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936f0539_3d6ed1f1",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-07T23:33:55Z",
+      "side": 1,
+      "message": "Would it be possible to make at least some of the fastboot settings/initialization a `GblOps` callback instead, to reduce the amount of closure nesting here?",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "091ae132f9c7da9f17265df65ae93387411e86e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde4cf9b_764ccad3",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-07T23:33:55Z",
+      "side": 1,
+      "message": "I\u0027ve stared at this for about 5 minutes and have no idea what\u0027s happening lol. This seems tricky enough that each line deserves its own comment explaining what it\u0027s doing, or might be worth splitting out into more separate statements if that helps readability.",
+      "range": {
+        "startLine": 707,
+        "startChar": 0,
+        "endLine": 708,
+        "endChar": 95
+      },
+      "revId": "091ae132f9c7da9f17265df65ae93387411e86e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cedca77_127a6ba5",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-07T23:33:55Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 723,
+        "startChar": 0,
+        "endLine": 723,
+        "endChar": 292
+      },
+      "revId": "091ae132f9c7da9f17265df65ae93387411e86e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
