@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44152a31_760010ce",
+        "filename": "gbl/libc/src/format.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-07T04:41:19Z",
+      "side": 1,
+      "message": "@dpursell@google.com\n\nI checked the AOSP codebase but couldn\u0027t find anything suitable to reuse. The closest option seems to be this MIT-licensed [library](https://github.com/mpaland/printf), which is already imported and used by some non-Android internal code. It should be possible to bring it into AOSP and reuse, but since we only need limited support for debug-only purposes (I don\u0027t think we should enable it in prod builds), it seems more pragmatic to just re-implement a minimal version.\n\nWhat is your opinion on this approach?",
+      "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a0031a_a6a1fdf3",
+        "filename": "gbl/libc/src/format.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-07T04:41:19Z",
+      "side": 1,
+      "message": "@dpursell@google.com\n\nHere\u0027s an interesting case. We need to support all specifiers to properly extract arguments one by one using `va_arg(type)`. Currently, the argument isn\u0027t being extracted, so subsequent arguments shift, which leads to undefined behavior.\n\nI think we should print an error and panic in this scenario. What are your thoughts on that?",
+      "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0407a416_4faaedbf",
+        "filename": "gbl/libc/src/format_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-07T04:41:19Z",
+      "side": 1,
+      "message": "@dpursell@google.com\n\nI don\u0027t think we expect any other C tests across the GBL codebase, so pulling in C++ gtest might be overkill just to test `printf`. Instead, I\u0027d introduce a small local test infrastructure for this particular case to avoid the extra dependency.\n\nPlease let me know your thoughts. Pulling in `gtest` shouldn\u0027t be a big deal if you think it\u0027s a better option.",
+      "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f15daf_768bccf5",
+        "filename": "gbl/libc/src/format_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-07T04:41:19Z",
+      "side": 1,
+      "message": "TODO: cover buffer overflow cases once high-level approach is approved.",
+      "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
