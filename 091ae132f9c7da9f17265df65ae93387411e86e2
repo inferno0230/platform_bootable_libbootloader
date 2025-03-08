@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a16a054_9f1da033",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-08T01:05:49Z",
+      "side": 1,
+      "message": "Ack that makes sense, if it\u0027s going to be a huge pain don\u0027t spend a ton of time on it.",
+      "parentUuid": "b0343abe_076e4022",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "091ae132f9c7da9f17265df65ae93387411e86e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dde4cf9b_764ccad3",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Done. Separated some of the operation into different lines. Should be clearer than before.",
       "parentUuid": "dde4cf9b_764ccad3",
+      "range": {
+        "startLine": 707,
+        "startChar": 0,
+        "endLine": 708,
+        "endChar": 95
+      },
+      "revId": "091ae132f9c7da9f17265df65ae93387411e86e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6fafcd_d401df37",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-08T01:05:49Z",
+      "side": 1,
+      "message": "Yeah that\u0027s much better, thanks!",
+      "parentUuid": "5e35f93c_db0231fe",
       "range": {
         "startLine": 707,
         "startChar": 0,
