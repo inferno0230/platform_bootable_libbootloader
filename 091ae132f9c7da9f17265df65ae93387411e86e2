@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0343abe_076e4022",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-08T00:26:00Z",
+      "side": 1,
+      "message": "It might be possible. But I\u0027ll need some time to investigate it. A current issue is that EfiGblNetwork contains self-referencing fields and therefore has to be pinned down on stack to create a TcpTransport. This causes it to be unmovable and can only be used by borrowing. But then GblOps will be borrwed as well whenenver it is accessed, which won\u0027t work with fastboot library which requires separation of Command and Transport objects. I\u0027ll see if that can be solved so that we can create a movable instance of Transport. Added a comment.",
+      "parentUuid": "936f0539_3d6ed1f1",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "091ae132f9c7da9f17265df65ae93387411e86e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dde4cf9b_764ccad3",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e35f93c_db0231fe",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-08T00:26:00Z",
+      "side": 1,
+      "message": "Done. Separated some of the operation into different lines. Should be clearer than before.",
+      "parentUuid": "dde4cf9b_764ccad3",
+      "range": {
+        "startLine": 707,
+        "startChar": 0,
+        "endLine": 708,
+        "endChar": 95
+      },
+      "revId": "091ae132f9c7da9f17265df65ae93387411e86e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cedca77_127a6ba5",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-03-07T23:33:55Z",
       "side": 1,
       "message": "nit: line length",
+      "range": {
+        "startLine": 723,
+        "startChar": 0,
+        "endLine": 723,
+        "endChar": 292
+      },
+      "revId": "091ae132f9c7da9f17265df65ae93387411e86e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05545f7_12e7880f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-08T00:26:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cedca77_127a6ba5",
       "range": {
         "startLine": 723,
         "startChar": 0,
