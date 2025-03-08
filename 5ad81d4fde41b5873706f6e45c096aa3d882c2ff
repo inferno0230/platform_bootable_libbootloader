@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b90fa16_e30f71ce",
+        "filename": "gbl/libc/src/format.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-08T03:32:22Z",
+      "side": 1,
+      "message": "Thanks for the pointer. Checked [bionic](https://cs.android.com/android/platform/superproject/main/+/main:bionic/libc/stdio/) vfwprintf implementation and it\u0027s dependencies. It [looks](https://cs.android.com/android/platform/superproject/main/+/main:bionic/libc/stdio/printf_common.h;l\u003d33) very integrated into the rest of the library, so if we want to pull printf, we will have to pull the big part of the lib, which can be useful to replace other libc callbakcs, but my assumption is massive amount of work even with C++ support in the GBL.\n\nI\u0027ve also checked other bootloaders (GRUB, LK, u-boot) and all have their own `printf` implementations, so not re-using any existing libc.\n\n\u003e but I suspect over time it will continue to grow and become more complicated as we find a need for additional format specifiers\n\nDo you expect a lot more 3d party C code to be imported into GBL? With the current set of dependencies (`libavb`, `libufdt`, maybe `boringssl` in the future) basic implementation seems enough to me.\n\nPlease let me know if you still think it\u0027s better to avoid re-implementation here, I can have another try with `bionic` later some time.",
+      "parentUuid": "1c86171a_4292b34a",
+      "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99a0031a_a6a1fdf3",
         "filename": "gbl/libc/src/format.c",
         "patchSetId": 1
