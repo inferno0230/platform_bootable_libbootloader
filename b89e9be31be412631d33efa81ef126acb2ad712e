@@ -34,6 +34,24 @@
       ],
       "revId": "b89e9be31be412631d33efa81ef126acb2ad712e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "033a5a0a_80297556",
+        "filename": "gbl/rewrite_rust_project_path.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1770387
+      },
+      "writtenOn": "2025-03-09T19:46:31Z",
+      "side": 1,
+      "message": "I\u0027ve added delete\u003dFalse on line #63, so as I understand it, the temp file shouldn\u0027t be deleted anymore after going out of \"with\" scope? My idea was to keep move() outside of the \"with\" scope to ensure that the file is closed and flushed before actually moving it.",
+      "parentUuid": "40a3c28c_1f771bc7",
+      "revId": "b89e9be31be412631d33efa81ef126acb2ad712e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
