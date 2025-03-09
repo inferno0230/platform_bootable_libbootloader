@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a3c28c_1f771bc7",
+        "filename": "gbl/rewrite_rust_project_path.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-03-09T15:07:43Z",
+      "side": 1,
+      "message": "tempfile might be deleted onces the tempfile object goes out of scope. Please move it inside the with block.",
+      "fixSuggestions": [
+        {
+          "fixId": "73b9d423_28981e6c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/rewrite_rust_project_path.py",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "    shutil.move(tmp_path, rust_project_json_path)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b89e9be31be412631d33efa81ef126acb2ad712e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
