@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bf403a0_3fd010a6",
+        "filename": "gbl/libc/src/format.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-10T15:32:58Z",
+      "side": 1,
+      "message": "I think this is OK, I don\u0027t know of any additional dependencies offhand that we might being in that use printf() so hopefully it won\u0027t have to grow too much more :) Thanks for looking into alternatives, let\u0027s go forward with this approach for now.",
+      "parentUuid": "6b90fa16_e30f71ce",
+      "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99a0031a_a6a1fdf3",
         "filename": "gbl/libc/src/format.c",
         "patchSetId": 1
