@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5463f0_35e424ec",
+        "filename": "gbl/docs/gbl_buffer_usage.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-10T18:28:32Z",
+      "side": 1,
+      "message": "Can we allow implementation side to change `GBL_EFI_IMAGE_BUFFER.SizeBytes` to the proposed size, but keep `GBL_EFI_IMAGE_BUFFER.Memory` NULL, that\u0027s how vendor can define the size of the UEFI-allocated memory by the GBL without proposing the particular buffer.\n\nThis should help us to avoid using UEFI-variables as an alternative mechanism to define the buffer size, so `GBL_EFI_IMAGE_LOADING_PROTOCOL` will be the only way to customize our allocations (which sounds simplier to me).\n\nWhat do you think?",
+      "fixSuggestions": [
+        {
+          "fixId": "e09301c5_d8700f91",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_buffer_usage.md",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "   `GBL_EFI_IMAGE_LOADING_PROTOCOL.GetBuffer()` with input image type set to `\"gbl_os_load_buffer\"`.\n   Vendor returns the size and address of the reserved memory if available. If the protocol is not implemented or the API returns NULL, GBL tries 2.\n"
+            },
+            {
+              "path": "gbl/docs/gbl_buffer_usage.md",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "   allocation. The default size is 256mb but can be changed at run time by setting EFI variable `\"gbl_os_load_buffer_size\"` under GBL vendor variable GUID `GBL_EFI_VENDOR_GUID`. The variable needs to be a hex string, i.e. 0xf0000, f0000.\n"
+            },
+            {
+              "path": "gbl/docs/gbl_buffer_usage.md",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "   `GBL_EFI_IMAGE_LOADING_PROTOCOL.GetBuffer()` with input image type set to `\"gbl_fastboot_buffer\"`.\n   Vendor returns the size and address of the reserved memory if available. If the protocol is not implemented or the API returns NULL, GBL tries 2.\n"
+            },
+            {
+              "path": "gbl/docs/gbl_buffer_usage.md",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "   allocation. The default size is 256mb but can be changed by setting EFI variable `\"gbl_fastboot_buffer_size\"` under GBL vendor variable GUID `GBL_EFI_VENDOR_GUID`. The variable needs to be a hex string, i.e. 0xf0000, f0000.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e052f52_2516c9f3",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-10T18:28:32Z",
+      "side": 1,
+      "message": "Do we expect the same mechanism (fallback to UEFI variable to determine the buffer size) to be used by other buffers?\n\nThis API isn\u0027t available in the `libgbl`, so if we want to use the same approach for other buffers (for example `pvmfw`, etc) we should have this logic in the EFI-specific `gbl_ops` implementation.",
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
