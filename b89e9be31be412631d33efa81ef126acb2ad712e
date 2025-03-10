@@ -52,6 +52,24 @@
       "parentUuid": "40a3c28c_1f771bc7",
       "revId": "b89e9be31be412631d33efa81ef126acb2ad712e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4762ea7d_cc06cc7e",
+        "filename": "gbl/rewrite_rust_project_path.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-10T15:38:53Z",
+      "side": 1,
+      "message": "Sorry if this is a dumb question, but why are we creating a tempfile and then moving it rather than writing to `rust_project_json_path` directly?",
+      "parentUuid": "033a5a0a_80297556",
+      "revId": "b89e9be31be412631d33efa81ef126acb2ad712e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
