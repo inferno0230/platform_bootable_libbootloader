@@ -3,6 +3,90 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c22c48c1_35e40961",
+        "filename": "gbl/docs/gbl_buffer_usage.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-10T20:00:50Z",
+      "side": 1,
+      "message": "IMO the actual string names should be constants defined in the EFI API, since they are part of the stable contract between GBL and the firmware.",
+      "range": {
+        "startLine": 15,
+        "startChar": 47,
+        "endLine": 15,
+        "endChar": 80
+      },
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7651c606_5b61192c",
+        "filename": "gbl/docs/gbl_buffer_usage.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-10T20:00:50Z",
+      "side": 1,
+      "message": "optional: given that the protocol name already contains the `GBL` namespace prefix and the function name already indicates buffers, I think these names could be simplified to just `os_load`, `fastboot`, etc.",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "249ab9d8_b1b597ed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_buffer_usage.md",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "   `\"os_load\"` and input size set to 0 (size determined by vendor).\n"
+            },
+            {
+              "path": "gbl/docs/gbl_buffer_usage.md",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "   GUID `GBL_EFI_VENDOR_GUID`. The variable needs to be a hex string, i.e. 0xf0000,\n   f0000.\n"
+            },
+            {
+              "path": "gbl/docs/gbl_buffer_usage.md",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "   `\"fastboot\"` and input size set to 0 (size determined by\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e5463f0_35e424ec",
         "filename": "gbl/docs/gbl_buffer_usage.md",
         "patchSetId": 2
@@ -62,6 +146,52 @@
           ]
         }
       ],
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd778ae_5f6b5d8c",
+        "filename": "gbl/docs/gbl_buffer_usage.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-10T20:00:50Z",
+      "side": 1,
+      "message": "One of my original ideas for the image loading protocol was that a vendor could also provide an image buffer using any arbitrary partition name, in which case if libavb needs that partition we would load it into the provided buffer instead of using heap allocation.\n\nI think for now it\u0027s fine to omit this, and see if we actually ever need it. Given that we\u0027re expecting to load all the main partitions into a single large buffer maybe it\u0027s not as useful as I thought. But just wanted to mention it here in case you think it\u0027s worth noting.",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 79,
+        "endChar": 12
+      },
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61faa617_1b055079",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-10T20:00:50Z",
+      "side": 1,
+      "message": "Can we wait to query this until we actually need to enter fastboot mode?",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 79
+      },
       "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
