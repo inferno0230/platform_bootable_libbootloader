@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "366408ac_2d5d40c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943701
+      },
+      "writtenOn": "2025-03-11T15:59:52Z",
+      "side": 1,
+      "message": "Unsafe Rust looks sound to me, but perhaps there are higher level methods that coudl be used?",
+      "revId": "e0704ff3ba0efe4cefb1f72f0034013be2b0ca17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed83aec4_c8c6b577",
@@ -106,6 +123,52 @@
         "startChar": 31,
         "endLine": 232,
         "endChar": 53
+      },
+      "revId": "e0704ff3ba0efe4cefb1f72f0034013be2b0ca17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c1757e_8887b36c",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1943701
+      },
+      "writtenOn": "2025-03-11T15:59:52Z",
+      "side": 1,
+      "message": "I believe this should be `v` here? Or perhaps `v` could be renamed to `buffer` since that sounds more readable 😊",
+      "range": {
+        "startLine": 189,
+        "startChar": 16,
+        "endLine": 189,
+        "endChar": 22
+      },
+      "revId": "e0704ff3ba0efe4cefb1f72f0034013be2b0ca17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abbea025_3e6ea9d0",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1943701
+      },
+      "writtenOn": "2025-03-11T15:59:52Z",
+      "side": 1,
+      "message": "It looks like this is zeroing out the `MaybeUninit`? So could [`MaybeUninit::zeroed`](https://doc.rust-lang.org/stable/core/mem/union.MaybeUninit.html#method.zeroed) be used instead?",
+      "range": {
+        "startLine": 191,
+        "startChar": 65,
+        "endLine": 191,
+        "endChar": 66
       },
       "revId": "e0704ff3ba0efe4cefb1f72f0034013be2b0ca17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
