@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a69baf_e6beb24e",
+        "filename": "gbl/docs/gbl_buffer_usage.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T01:28:29Z",
+      "side": 1,
+      "message": "Done. Added `GBL_IMAGE_TYPE_OS_LOAD` and `GBL_IMAGE_TYPE_FASTBOOT`",
+      "parentUuid": "c22c48c1_35e40961",
+      "range": {
+        "startLine": 15,
+        "startChar": 47,
+        "endLine": 15,
+        "endChar": 80
+      },
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7651c606_5b61192c",
@@ -81,6 +105,30 @@
           ]
         }
       ],
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b488d3_dfd50db1",
+        "filename": "gbl/docs/gbl_buffer_usage.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T01:28:29Z",
+      "side": 1,
+      "message": "Done. Changed to \"os_load\" and \"fastboot\"",
+      "parentUuid": "7651c606_5b61192c",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 23
+      },
       "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -150,6 +198,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a101b11_865a3708",
+        "filename": "gbl/docs/gbl_buffer_usage.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T01:28:29Z",
+      "side": 1,
+      "message": "Done. Sure we can do that. I\u0027ve updated the protocol doc and the rust wrapper to allow this.",
+      "parentUuid": "3e5463f0_35e424ec",
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efd778ae_5f6b5d8c",
@@ -163,6 +229,30 @@
       "writtenOn": "2025-03-10T20:00:50Z",
       "side": 1,
       "message": "One of my original ideas for the image loading protocol was that a vendor could also provide an image buffer using any arbitrary partition name, in which case if libavb needs that partition we would load it into the provided buffer instead of using heap allocation.\n\nI think for now it\u0027s fine to omit this, and see if we actually ever need it. Given that we\u0027re expecting to load all the main partitions into a single large buffer maybe it\u0027s not as useful as I thought. But just wanted to mention it here in case you think it\u0027s worth noting.",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 79,
+        "endChar": 12
+      },
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0cbd89f_91cc362c",
+        "filename": "gbl/docs/gbl_buffer_usage.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T01:28:29Z",
+      "side": 1,
+      "message": "Done. Sure I think this is still possible from the current state of our interfaces. But it\u0027ll be helpful to see the actual usecase and requirement to investigate further.",
+      "parentUuid": "efd778ae_5f6b5d8c",
       "range": {
         "startLine": 78,
         "startChar": 28,
@@ -196,6 +286,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8624be19_9e37af96",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T01:28:29Z",
+      "side": 1,
+      "message": "The buffer is leaked intentinally by the function to avoid re-initializing. The global table from image loading protocol will mark it and as a result the UEFI call will not succeed the second time. If we put it in the fastboot function, it will go out of scope and then be \"forgotten\" and this buffer can never be found again. I think it is safer to keep these reserved buffers in the top-level scope and make sure they don\u0027t ever drop.",
+      "parentUuid": "61faa617_1b055079",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 79
+      },
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e052f52_2516c9f3",
@@ -209,6 +323,24 @@
       "writtenOn": "2025-03-10T18:28:32Z",
       "side": 1,
       "message": "Do we expect the same mechanism (fallback to UEFI variable to determine the buffer size) to be used by other buffers?\n\nThis API isn\u0027t available in the `libgbl`, so if we want to use the same approach for other buffers (for example `pvmfw`, etc) we should have this logic in the EFI-specific `gbl_ops` implementation.",
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae04f781_91ac9f5c",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T01:28:29Z",
+      "side": 1,
+      "message": "The UEFI variable approach is not used anymore. So this can uniformly apply to all buffer queried from gbl_efi_image_loading_protocol.\n\nIt\u0027s possible to do allocation inside EFI implementation of GblOps::get_buffer_image() and return from it. But I think we should evaluate case by case if we should do this. Because currently `GblOps::get_buffer_image(\u0026mut self..)` leaks buffer intentionally. If the buffer actually comes from EFI protocol, it will not be obtainable the second time (a global table in the efi image loading protocol marks it and prevents it from being returned the second time). This means that any API that calls `GblOps::get_buffer_image` are potentially only callable once per boot, which can be problematic. For these cases, we\u0027ll need to get the buffers only once during program start up, keep them in top-level scope and pass them separately to APIs instead of via calling `GblOps::get_buffer_image()`",
+      "parentUuid": "8e052f52_2516c9f3",
       "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
