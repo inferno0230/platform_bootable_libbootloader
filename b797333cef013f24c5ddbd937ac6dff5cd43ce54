@@ -351,6 +351,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86ad539_b55c7474",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T18:13:52Z",
+      "side": 1,
+      "message": "Done. Good point. I\u0027ve moved the one time initialization code inside fastboot.",
+      "parentUuid": "164d1256_0f0ee530",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 79
+      },
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e052f52_2516c9f3",

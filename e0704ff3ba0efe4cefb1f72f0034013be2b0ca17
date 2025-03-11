@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6006346_989dc37c",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T18:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed83aec4_c8c6b577",
+      "range": {
+        "startLine": 110,
+        "startChar": 48,
+        "endLine": 110,
+        "endChar": 53
+      },
+      "revId": "e0704ff3ba0efe4cefb1f72f0034013be2b0ca17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c1103ca_93af293b",
@@ -82,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f06e861_ce762b26",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T18:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c1103ca_93af293b",
+      "range": {
+        "startLine": 122,
+        "startChar": 46,
+        "endLine": 122,
+        "endChar": 56
+      },
+      "revId": "e0704ff3ba0efe4cefb1f72f0034013be2b0ca17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dca8b0ef_5bd24b3d",
@@ -95,6 +143,30 @@
       "writtenOn": "2025-03-11T15:42:39Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 231,
+        "startChar": 42,
+        "endLine": 231,
+        "endChar": 47
+      },
+      "revId": "e0704ff3ba0efe4cefb1f72f0034013be2b0ca17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e4e92f9_26742463",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T18:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dca8b0ef_5bd24b3d",
       "range": {
         "startLine": 231,
         "startChar": 42,
@@ -128,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6938dc_7244d7ba",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T18:13:52Z",
+      "side": 1,
+      "message": "That makes sense. Currently we still have the get_verify_partition interface in the protocol. Thus the naming sounds still relevant. Once we",
+      "parentUuid": "3441bf67_f8c3bd75",
+      "range": {
+        "startLine": 232,
+        "startChar": 31,
+        "endLine": 232,
+        "endChar": 53
+      },
+      "revId": "e0704ff3ba0efe4cefb1f72f0034013be2b0ca17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4c1757e_8887b36c",
@@ -141,6 +237,30 @@
       "writtenOn": "2025-03-11T15:59:52Z",
       "side": 1,
       "message": "I believe this should be `v` here? Or perhaps `v` could be renamed to `buffer` since that sounds more readable 😊",
+      "range": {
+        "startLine": 189,
+        "startChar": 16,
+        "endLine": 189,
+        "endChar": 22
+      },
+      "revId": "e0704ff3ba0efe4cefb1f72f0034013be2b0ca17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa9fc04_c2c3bbe3",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T18:13:52Z",
+      "side": 1,
+      "message": "Done. Changed to `buffer`",
+      "parentUuid": "d4c1757e_8887b36c",
       "range": {
         "startLine": 189,
         "startChar": 16,
@@ -174,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f75137_7b20250d",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T18:13:52Z",
+      "side": 1,
+      "message": "Done. Thanks for the suggestion. I\u0027ve swtiched to using slice::fill(MaybeUninit::zeroed()) and noted that MaybeUninit::zeored is a valid initialized value for u8.",
+      "parentUuid": "abbea025_3e6ea9d0",
+      "range": {
+        "startLine": 191,
+        "startChar": 65,
+        "endLine": 191,
+        "endChar": 66
+      },
+      "revId": "e0704ff3ba0efe4cefb1f72f0034013be2b0ca17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8cfed99_b3bbec46",
@@ -187,6 +331,30 @@
       "writtenOn": "2025-03-11T15:42:39Z",
       "side": 1,
       "message": "Should these be char16 string literals, e.g. `L\"os_load\"` (or maybe `u\"os_load\"`? I think `L` might be more portable though, http://go/cppref/c/language/string_literal says `u` is only C11 and later)",
+      "range": {
+        "startLine": 33,
+        "startChar": 31,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "e0704ff3ba0efe4cefb1f72f0034013be2b0ca17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b39d290_15d404be",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_image_loading_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-11T18:13:52Z",
+      "side": 1,
+      "message": "Done. Prefixed with \"L\".",
+      "parentUuid": "a8cfed99_b3bbec46",
       "range": {
         "startLine": 33,
         "startChar": 31,
