@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "143e062b_5c18e5eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-11T15:42:39Z",
+      "side": 1,
+      "message": "+sergiip@ FYI since you\u0027ve done a lot of work with the image buffers",
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c22c48c1_35e40961",
@@ -300,6 +317,30 @@
       "side": 1,
       "message": "The buffer is leaked intentinally by the function to avoid re-initializing. The global table from image loading protocol will mark it and as a result the UEFI call will not succeed the second time. If we put it in the fastboot function, it will go out of scope and then be \"forgotten\" and this buffer can never be found again. I think it is safer to keep these reserved buffers in the top-level scope and make sure they don\u0027t ever drop.",
       "parentUuid": "61faa617_1b055079",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 79
+      },
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "164d1256_0f0ee530",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-11T15:42:39Z",
+      "side": 1,
+      "message": "Do we expect to need to allocate the fastboot buffer a second time? I was mostly hoping to avoid the buffer allocation in the common case, since we\u0027ve seen fastboot buffer allocations can be costly time-wise and this could negatively impact boot speed, especially if a particular device happens to have an inefficient EFI allocation backend.\n\nIf we need to retain it, would something like this work to fill in an Option that we define in the outer scope?\n\n```\nlet mut fastboot_reserved \u003d None;\n\nlet (...) \u003d android_main(..., |fb| {\n  fastboot_reserved \u003d Some(get_reserved_buffer(...));\n  ...\n})\n```",
+      "parentUuid": "8624be19_9e37af96",
       "range": {
         "startLine": 44,
         "startChar": 4,
