@@ -384,6 +384,24 @@
       "parentUuid": "8e052f52_2516c9f3",
       "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "415730e5_6bf10dae",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-11T17:48:46Z",
+      "side": 1,
+      "message": "I see. Preloaded partition images for AVB probably cannot be resized and must be provided the exact amount of space requested.\n\nThanks for the clarification.",
+      "parentUuid": "ae04f781_91ac9f5c",
+      "revId": "b797333cef013f24c5ddbd937ac6dff5cd43ce54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
