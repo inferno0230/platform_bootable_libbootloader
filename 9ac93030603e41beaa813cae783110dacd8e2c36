@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1ee292d4_485fcc03",
+        "filename": "gbl/libc/src/print.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-12T02:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72d1ff46_7c007b92",
+      "revId": "9ac93030603e41beaa813cae783110dacd8e2c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1f024335_88a6ab7c",
         "filename": "gbl/libc/src/print.rs",
         "patchSetId": 4
@@ -48,6 +66,30 @@
       "writtenOn": "2025-03-07T08:54:12Z",
       "side": 1,
       "message": "Unsafe Rust Review: What is the signature of `gbl_print`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 43
+      },
+      "revId": "9ac93030603e41beaa813cae783110dacd8e2c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b839162_7da8a904",
+        "filename": "gbl/libc/src/print.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-12T02:10:45Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libc/src/lib.rs;l\u003d59",
+      "parentUuid": "b215352b_fd340613",
       "range": {
         "startLine": 34,
         "startChar": 0,

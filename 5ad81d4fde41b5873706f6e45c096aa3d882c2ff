@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "647f5b49_2e5953aa",
+        "filename": "gbl/libc/src/format.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-12T02:10:45Z",
+      "side": 1,
+      "message": "Thank you for your input. Let\u0027s see",
+      "parentUuid": "3bf403a0_3fd010a6",
+      "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99a0031a_a6a1fdf3",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "I suspect we\u0027ll most likely run into this case when trying to do printf-debugging some time in the future, so panicking might be annoying as then we\u0027ll have to come here and figure out how to fix printf() first.\n\nCould we print an error to the buffer but then just return early rather than panicking?",
       "parentUuid": "99a0031a_a6a1fdf3",
+      "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5b2e41_73fd6ea4",
+        "filename": "gbl/libc/src/format.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-12T02:10:45Z",
+      "side": 1,
+      "message": "Thank you for the suggestion. Did so, please take a look.",
+      "parentUuid": "fc95bf7c_f6453318",
       "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -144,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "550f2da8_8b796a3b",
+        "filename": "gbl/libc/src/format_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-12T02:10:45Z",
+      "side": 1,
+      "message": "I actually overlooked the fact that it\u0027s included in the GBL manifest and even used for relocation tests. I\u0027ve migrated the printf tests to gtests.",
+      "parentUuid": "616cc0bd_6f109751",
+      "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3f15daf_768bccf5",
         "filename": "gbl/libc/src/format_test.c",
         "patchSetId": 1
@@ -155,6 +209,24 @@
       "writtenOn": "2025-03-07T04:41:19Z",
       "side": 1,
       "message": "TODO: cover buffer overflow cases once high-level approach is approved.",
+      "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b583129_d32542b4",
+        "filename": "gbl/libc/src/format_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-12T02:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3f15daf_768bccf5",
       "revId": "5ad81d4fde41b5873706f6e45c096aa3d882c2ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
