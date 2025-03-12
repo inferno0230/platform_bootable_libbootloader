@@ -98,6 +98,30 @@
       },
       "revId": "9ac93030603e41beaa813cae783110dacd8e2c36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17001ee6_d647583e",
+        "filename": "gbl/libc/src/print.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2025-03-12T06:47:37Z",
+      "side": 1,
+      "message": "Unsafe Rust LGTM.",
+      "parentUuid": "9b839162_7da8a904",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 43
+      },
+      "revId": "9ac93030603e41beaa813cae783110dacd8e2c36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
