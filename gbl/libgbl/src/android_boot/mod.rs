@@ -30,7 +30,7 @@ use safemath::SafeNum;
 use zerocopy::{ByteSlice, IntoBytes, Ref};
 
 mod avf;
-use avf::{find_pvmfw_partition, pvmfw_place_in_memory};
+use avf::{find_pvmfw_partition, pkvm_describe_pvmfw_resvmem, pvmfw_place_in_memory};
 
 mod vboot;
 use vboot::{avb_verify_slot, PartitionsToVerify};
@@ -352,10 +352,11 @@ pub fn load_android_simple<'a, 'b, 'c>(
     avb_verify_slot(ops, 0, &PartitionsToVerify::default(), &mut bootconfig_builder)?;
 
     // Place pvmfw binary in memory location
-    if let Some(buf) = pvmfw_load_buffer {
-        let _img_buf = pvmfw_place_in_memory(ops, buf)?;
-        gbl_println!(ops, "AVF: init success");
-    }
+    let pvmfw_data_buffer = if let Some(buf) = pvmfw_load_buffer {
+        Some(pvmfw_place_in_memory(ops, buf)?)
+    } else {
+        None
+    };
 
     // Move kernel to end of the boot image buffer
     let (_boot_img_buffer, kernel_tail_buffer) = {
@@ -468,6 +469,11 @@ pub fn load_android_simple<'a, 'b, 'c>(
         Ok(ops.fixup_os_commandline(current, out)?.map(|fixup| fixup.len()).unwrap_or(0))
     })?;
     gbl_println!(ops, "final cmdline: \"{}\"", commandline_builder.as_str());
+
+    if let Some(ref buf) = pvmfw_data_buffer {
+        pkvm_describe_pvmfw_resvmem(&mut fdt, buf)?;
+        gbl_println!(ops, "AVF: init success");
+    }
 
     // Make sure we provide an actual device tree size, so FW can calculate amount of space
     // available for fixup.
