@@ -30,7 +30,7 @@ use safemath::SafeNum;
 use zerocopy::{ByteSlice, IntoBytes, Ref};
 
 mod avf;
-use avf::find_pvmfw_partition;
+use avf::{find_pvmfw_partition, pvmfw_place_in_memory};
 
 mod vboot;
 use vboot::{avb_verify_slot, PartitionsToVerify};
@@ -351,7 +351,9 @@ pub fn load_android_simple<'a, 'b, 'c>(
     // Preloaded partitions aren't used. Will be fixed by using load.rs implementation
     avb_verify_slot(ops, 0, &PartitionsToVerify::default(), &mut bootconfig_builder)?;
 
-    if let Some(_) = pvmfw_load_buffer {
+    // Place pvmfw binary in memory location
+    if let Some(buf) = pvmfw_load_buffer {
+        let _img_buf = pvmfw_place_in_memory(ops, buf)?;
         gbl_println!(ops, "AVF: init success");
     }
 
