@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2508c687_b2b0bfdc",
+        "filename": "gbl/libgbl/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-03-13T23:07:59Z",
+      "side": 1,
+      "message": "This comment should be cleaned up with the removed `allow`.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 82
+      },
+      "revId": "1643c86d362d76c9599f78d90d400b60577f3d28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
