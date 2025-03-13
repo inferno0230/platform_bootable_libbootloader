@@ -153,18 +153,16 @@ impl<'a> DeviceTreeComponentsRegistry<'a> {
         data: &'a [u8],
         buffer: &'a mut [u8],
     ) -> Result<&'a mut [u8]> {
+        let mut header_buffer = [0u8; FDT_HEADER_SIZE];
         let mut components_added = 0;
         let mut data_remains = data;
         let mut buffer_remains = buffer;
         while data_remains.len() >= FDT_HEADER_SIZE {
-            let aligned_buffer = aligned_subslice(buffer_remains, FDT_ALIGNMENT)?;
-
-            let header_slice = aligned_buffer.get_mut(..FDT_HEADER_SIZE).ok_or(Error::Other(
-                Some("Provided buffer is too small to ensure multidt entry is aligned"),
-            ))?;
-            // Fdt header must be aligned, so copy to an aligned buffer.
-            header_slice.copy_from_slice(&data_remains[..FDT_HEADER_SIZE]);
-            let next_fdt_size = FdtHeader::from_bytes_ref(header_slice)?.totalsize();
+            header_buffer.copy_from_slice(&data_remains[..FDT_HEADER_SIZE]);
+            let next_fdt_size = match FdtHeader::from_bytes_ref(&header_buffer) {
+                Ok(header) => header.totalsize(),
+                Err(_) => break,
+            };
 
             if self.components.is_full() {
                 return Err(Error::Other(Some(MAXIMUM_DEVICE_TREE_COMPONENTS_ERROR_MSG)));
@@ -176,9 +174,11 @@ impl<'a> DeviceTreeComponentsRegistry<'a> {
                     "Multidt structure has a valid header but doesn't have a device tree payload",
                 )))?;
             let (aligned_buffer, aligned_buffer_remains) =
-                aligned_buffer.split_at_mut_checked(next_fdt_size).ok_or(Error::Other(Some(
-                    "Provided buffer is too small to ensure multidt entry is aligned",
-                )))?;
+                aligned_subslice(buffer_remains, FDT_ALIGNMENT)?
+                    .split_at_mut_checked(next_fdt_size)
+                    .ok_or(Error::Other(Some(
+                        "Provided buffer is too small to ensure multidt entry is aligned",
+                    )))?;
             aligned_buffer.copy_from_slice(data_buffer);
 
             Fdt::new(&aligned_buffer)?;
@@ -318,6 +318,33 @@ pub(crate) mod test {
 
         registry
             .append(&mut gbl_ops, DeviceTreeComponentSource::Boot, &dt[..], &mut buffer)
+            .unwrap();
+
+        assert_eq!(registry.components().count(), 1);
+
+        let component = registry.components().next().unwrap();
+
+        assert_eq!(
+            component,
+            &DeviceTreeComponent {
+                source: DeviceTreeComponentSource::Boot,
+                dt: &dt[..],
+                selected: false,
+            }
+        );
+        assert!(component.is_base_device_tree());
+    }
+
+    #[test]
+    fn test_components_registry_append_component_with_tail() {
+        let dt = include_bytes!("../../libfdt/test/data/base.dtb").to_vec();
+        let dt_with_tail = [dt.clone(), vec![0; 100]].concat();
+        let mut buffer = vec![0u8; 2 * 1024 * 1024]; // 2 MB
+        let mut gbl_ops = FakeGblOps::new(&[]);
+        let mut registry = DeviceTreeComponentsRegistry::new();
+
+        registry
+            .append(&mut gbl_ops, DeviceTreeComponentSource::Boot, &dt_with_tail[..], &mut buffer)
             .unwrap();
 
         assert_eq!(registry.components().count(), 1);
