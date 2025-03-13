@@ -16,11 +16,16 @@
 
 use core::ffi::CStr;
 use core::fmt::Write;
+use core::mem::MaybeUninit;
+use core::num::NonZeroUsize;
 
 use arrayvec::ArrayString;
+use bootimg::BootImage;
 use liberror::Error;
 use static_assertions::const_assert;
 
+use crate::constants::PAGE_SIZE;
+use crate::image_buffer::ImageBuffer;
 use crate::partition::RAW_PARTITION_NAME_LEN;
 use crate::{gbl_print, gbl_println, GblOps, Result};
 
@@ -79,9 +84,78 @@ pub fn preload_pvmfw_partition<'a, 'b, 'c>(
     }
 }
 
+fn extract_pvmfw_bin<'a>(pvmfw_partition_buf: &'a [u8]) -> Result<&'a [u8]> {
+    // pvmfw partition uses boot image header v3.
+    // In the boot partition, the first page is reserved for the header,
+    // kernel and ramdisk follow, aligned to 4k.
+    const HEADER_SIZE: usize = 4096;
+    let (pvmfw_header_buf, pvmfw_partition_buf) = pvmfw_partition_buf.split_at(HEADER_SIZE);
+
+    // Read binary size, then extract it.
+    let pvmfw_bin_size = match BootImage::parse(pvmfw_header_buf).map_err(Error::from)? {
+        BootImage::V3(ref hdr) => hdr.kernel_size as usize,
+        _ => return Err(Error::Unsupported.into()),
+    };
+    let (pvmfw_bin, _rest) = pvmfw_partition_buf.split_at(pvmfw_bin_size);
+    Ok(pvmfw_bin)
+}
+
+fn is_aligned<T>(ptr: *const T, alignment: usize) -> bool {
+    (ptr as usize) % alignment == 0
+}
+
+fn align_up(size: usize, alignment: usize) -> usize {
+    assert_ne!(alignment, 0);
+    (size + alignment - 1) / alignment * alignment
+}
+
+/// Places pvmfw firmware binary into reserved memory region
+pub fn pvmfw_place_in_memory<'a, 'b, 'c>(
+    ops: &mut impl GblOps<'a, 'b>,
+    pvmfw_partition_buf: &'c [u8],
+) -> Result<ImageBuffer<'b>> {
+    const PVMFW_RESVMEM_NAME: &str = "pvmfw_data";
+    const PVMFW_RESVMEM_SIZE: usize = 0x100000; // 1MB
+    const_assert!(PVMFW_RESVMEM_SIZE % PAGE_SIZE == 0);
+
+    let pvmfw_bin = extract_pvmfw_bin(pvmfw_partition_buf)?;
+    let pvmfw_bin_size = pvmfw_bin.len();
+    let pvmfw_bin_padded_size = align_up(pvmfw_bin_size, PAGE_SIZE);
+
+    let mut target_buf =
+        ops.get_image_buffer(PVMFW_RESVMEM_NAME, NonZeroUsize::new(PVMFW_RESVMEM_SIZE).unwrap())?;
+    if pvmfw_bin_padded_size > target_buf.capacity() {
+        return Err(Error::BadBufferSize.into());
+    }
+
+    // Initialize the buffer for pvmfw binary + padding
+    let pvmfw_uninit = target_buf
+        .as_mut()
+        .get_mut(..pvmfw_bin_padded_size)
+        .ok_or(Error::BufferTooSmall(Some(pvmfw_bin_padded_size)))?;
+    if !is_aligned(pvmfw_uninit.as_ptr(), PAGE_SIZE) {
+        return Err(Error::InvalidAlignment.into());
+    }
+    MaybeUninit::fill(pvmfw_uninit, 0u8);
+    // SAFETY: successfully initialized buffer by writing zeroes
+    unsafe { target_buf.advance_used(pvmfw_bin_padded_size) }?;
+
+    // Copy the pvmfw binary to the start of the buffer, it's already zero-padded
+    target_buf.used_mut()[..pvmfw_bin_size].copy_from_slice(pvmfw_bin);
+
+    Ok(target_buf)
+}
+
 #[cfg(test)]
 mod test {
-    use crate::ops::test::{slot, FakeGblOps, FakeGblOpsStorage};
+    use std::collections::{HashMap, LinkedList};
+
+    use gbl_storage::as_uninit_mut;
+
+    use crate::{
+        ops::test::{slot, FakeGblOps, FakeGblOpsStorage},
+        tests::AlignedBuffer,
+    };
 
     use super::*;
 
@@ -140,5 +214,52 @@ mod test {
         let (part, rest) = preload_pvmfw_partition(&mut ops, &mut buffer[..]).unwrap();
         assert!(part.len() == 0);
         assert!(rest.iter().all(|&b| b == 0u8));
+    }
+
+    fn dummy_pvmfw_partition(fill_value: u8) -> [u8; 8192] {
+        const HEADER_SIZE: usize = 4096;
+        let header_v3 = [
+            0x41, 0x4e, 0x44, 0x52, // magic
+            0x4f, 0x49, 0x44, 0x21, // magic
+            0x00, 0x0c, 0x00, 0x00, // kernel size (binary size)
+            0x00, 0x00, 0x00, 0x00, // ramdisk size
+            0x8b, 0x01, 0x00, 0x1e, // os version
+            0x2c, 0x06, 0x00, 0x00, // header size
+            0x00, 0x00, 0x00, 0x00, // reserved
+            0x00, 0x00, 0x00, 0x00, // reserved
+            0x00, 0x00, 0x00, 0x00, // reserved
+            0x00, 0x00, 0x00, 0x00, // reserved
+            0x03, 0x00, 0x00, 0x00, // version
+        ];
+        let mut partition = [0u8; 8192];
+        partition[..header_v3.len()].copy_from_slice(&header_v3);
+        partition[HEADER_SIZE..HEADER_SIZE + 0xc00].fill(fill_value);
+        partition
+    }
+
+    #[test]
+    fn test_pvmfw_place_in_memory() {
+        let storage = FakeGblOpsStorage::default();
+        let mut ops = FakeGblOps::new(&storage);
+
+        let mut pvmfw_buf_aligned = AlignedBuffer::new(0x100000, 0x1000);
+        let pvmfw_buf_image = ImageBuffer::new(as_uninit_mut(pvmfw_buf_aligned.as_mut()));
+        let mut list = LinkedList::<ImageBuffer>::new();
+        list.push_back(pvmfw_buf_image);
+
+        ops.image_buffers = HashMap::new();
+        ops.image_buffers.insert("pvmfw_data".into(), list);
+
+        const FILL_VALUE: u8 = 0xAB;
+        let mut pvmfw_partition = dummy_pvmfw_partition(FILL_VALUE);
+        let reg = pvmfw_place_in_memory(&mut ops, &mut pvmfw_partition).unwrap();
+        let used_bytes = reg.used();
+
+        assert_eq!(used_bytes.len(), 4096);
+        assert!(&used_bytes[..0xc00].iter().all(|&b| b == FILL_VALUE));
+        assert!(&used_bytes[0xc00..].iter().all(|&b| b == 0u8));
+
+        let mut pvmfw_partition = [0u8; 0x1000];
+        assert!(pvmfw_place_in_memory(&mut ops, &mut pvmfw_partition).is_err());
     }
 }
