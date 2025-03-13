@@ -36,8 +36,6 @@ extern crate gbl_storage;
 extern crate spin;
 extern crate zbi;
 
-use avb::{HashtreeErrorMode, SlotVerifyData, SlotVerifyFlags};
-use core::ffi::CStr;
 use core::marker::PhantomData;
 
 pub mod android_boot;
@@ -59,7 +57,7 @@ pub mod slots;
 
 mod image_buffer;
 
-use slots::{BootTarget, BootToken, Cursor, SuffixBytes};
+use slots::{BootToken, Cursor};
 
 pub use avb::Descriptor;
 pub use boot_mode::BootMode;
@@ -79,7 +77,6 @@ where
 }
 
 // TODO(b/312610985): Investigate whether to deprecate this and remove this allow.
-#[allow(unused_variables)]
 impl<'a, 'f, G> Gbl<'a, 'f, G>
 where
     G: GblOps<'a, 'f>,
@@ -90,41 +87,6 @@ where
     /// * `ops` - the [GblOps] callbacks to use
     pub fn new(ops: &'a mut G) -> Self {
         Self { ops, boot_token: Some(BootToken(())), _get_image_buffer_lifetime: PhantomData }
-    }
-
-    /// Verify + Load Image Into memory
-    ///
-    /// Load from disk, validate with AVB
-    ///
-    /// # Arguments
-    /// * `avb_ops` - implementation for `avb::Ops`
-    /// * `partitions_to_verify` - names of all the partitions to verify with libavb.
-    /// * `slot_verify_flags` - AVB slot verification flags
-    /// * `boot_target` - [Optional] Boot Target
-    ///
-    /// # Returns
-    /// * `Ok(SlotVerifyData)` - avb verification data
-    /// * `Err(Error)` - on failure
-    pub fn load_and_verify_image<'b>(
-        &mut self,
-        avb_ops: &mut impl avb::Ops<'b>,
-        partitions_to_verify: &[&CStr],
-        slot_verify_flags: SlotVerifyFlags,
-        boot_target: Option<BootTarget>,
-    ) -> Result<SlotVerifyData<'b>> {
-        let bytes: SuffixBytes =
-            if let Some(tgt) = boot_target { tgt.suffix().into() } else { Default::default() };
-
-        let avb_suffix = CStr::from_bytes_until_nul(&bytes).map_err(Error::from)?;
-
-        Ok(avb::slot_verify(
-            avb_ops,
-            partitions_to_verify,
-            Some(avb_suffix),
-            slot_verify_flags,
-            HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_EIO,
-        )
-        .map_err(|v| v.without_verify_data())?)
     }
 
     /// Load Slot Manager Interface
@@ -152,16 +114,54 @@ mod tests {
     extern crate libc_deps_posix;
 
     use super::*;
-    use crate::ops::test::FakeGblOps;
-    use avb::{CertPermanentAttributes, SlotVerifyError};
+    use avb::{
+        CertPermanentAttributes, HashtreeErrorMode, SlotVerifyData, SlotVerifyError,
+        SlotVerifyFlags,
+    };
     use avb_test::{FakeVbmetaKey, TestOps};
+    use core::ffi::CStr;
     use libutils::aligned_offset;
+    use slots::{BootTarget, SuffixBytes};
     use std::{
         fs,
         ops::{Deref, DerefMut},
         path::Path,
     };
     use zerocopy::FromBytes;
+
+    /// Verify + Load Image Into memory
+    ///
+    /// Load from disk, validate with AVB
+    ///
+    /// # Arguments
+    /// * `avb_ops` - implementation for `avb::Ops`
+    /// * `partitions_to_verify` - names of all the partitions to verify with libavb.
+    /// * `slot_verify_flags` - AVB slot verification flags
+    /// * `boot_target` - [Optional] Boot Target
+    ///
+    /// # Returns
+    /// * `Ok(SlotVerifyData)` - avb verification data
+    /// * `Err(Error)` - on failure
+    pub fn load_and_verify_image<'b>(
+        avb_ops: &mut impl avb::Ops<'b>,
+        partitions_to_verify: &[&CStr],
+        slot_verify_flags: SlotVerifyFlags,
+        boot_target: Option<BootTarget>,
+    ) -> Result<SlotVerifyData<'b>> {
+        let bytes: SuffixBytes =
+            if let Some(tgt) = boot_target { tgt.suffix().into() } else { Default::default() };
+
+        let avb_suffix = CStr::from_bytes_until_nul(&bytes).map_err(Error::from)?;
+
+        Ok(avb::slot_verify(
+            avb_ops,
+            partitions_to_verify,
+            Some(avb_suffix),
+            slot_verify_flags,
+            HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_EIO,
+        )
+        .map_err(|v| v.without_verify_data())?)
+    }
 
     // Helper object for allocating aligned buffer.
     pub(crate) struct AlignedBuffer {
@@ -279,11 +279,9 @@ mod tests {
 
     #[test]
     fn test_load_and_verify_image_success() {
-        let mut gbl_ops = FakeGblOps::default();
-        let mut gbl = Gbl::new(&mut gbl_ops);
         let mut avb_ops = test_avb_ops();
 
-        let res = gbl.load_and_verify_image(
+        let res = load_and_verify_image(
             &mut avb_ops,
             &mut [&TEST_ZIRCON_PARTITION_NAME_CSTR],
             SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE,
@@ -294,15 +292,13 @@ mod tests {
 
     #[test]
     fn test_load_and_verify_image_verification_error() {
-        let mut gbl_ops = FakeGblOps::default();
-        let mut gbl = Gbl::new(&mut gbl_ops);
         let mut avb_ops = test_avb_ops();
 
         // Modify the kernel image, it should now fail to validate against the vbmeta image.
         avb_ops.partitions.get_mut(TEST_ZIRCON_PARTITION_NAME).unwrap().contents.as_mut_vec()[0] ^=
             0x01;
 
-        let res = gbl.load_and_verify_image(
+        let res = load_and_verify_image(
             &mut avb_ops,
             &mut [&TEST_ZIRCON_PARTITION_NAME_CSTR],
             SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE,
@@ -316,14 +312,12 @@ mod tests {
 
     #[test]
     fn test_load_and_verify_image_io_error() {
-        let mut gbl_ops = FakeGblOps::default();
-        let mut gbl = Gbl::new(&mut gbl_ops);
         let mut avb_ops = test_avb_ops();
 
         // Erase the fake rollbacks, which will result in an I/O error when attempting to access.
         avb_ops.rollbacks.clear();
 
-        let res = gbl.load_and_verify_image(
+        let res = load_and_verify_image(
             &mut avb_ops,
             &mut [&TEST_ZIRCON_PARTITION_NAME_CSTR],
             SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE,
@@ -334,11 +328,9 @@ mod tests {
 
     #[test]
     fn test_load_and_verify_image_with_cert_success() {
-        let mut gbl_ops = FakeGblOps::default();
-        let mut gbl = Gbl::new(&mut gbl_ops);
         let mut avb_ops = test_avb_cert_ops();
 
-        let res = gbl.load_and_verify_image(
+        let res = load_and_verify_image(
             &mut avb_ops,
             &mut [&TEST_ZIRCON_PARTITION_NAME_CSTR],
             SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE,
@@ -349,8 +341,6 @@ mod tests {
 
     #[test]
     fn test_load_and_verify_image_with_cert_permanent_attribute_mismatch_error() {
-        let mut gbl_ops = FakeGblOps::default();
-        let mut gbl = Gbl::new(&mut gbl_ops);
         let mut avb_ops = test_avb_cert_ops();
 
         // Swap in the corrupted permanent attributes, which should cause the vbmeta image to fail
@@ -361,7 +351,7 @@ mod tests {
             Some(CertPermanentAttributes::read_from(&perm_attr_bytes[..]).unwrap());
         avb_ops.cert_permanent_attributes_hash = Some(perm_attr_hash.try_into().unwrap());
 
-        let res = gbl.load_and_verify_image(
+        let res = load_and_verify_image(
             &mut avb_ops,
             &mut [&TEST_ZIRCON_PARTITION_NAME_CSTR],
             SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE,
