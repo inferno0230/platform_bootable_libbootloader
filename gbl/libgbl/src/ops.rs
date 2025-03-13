@@ -452,6 +452,7 @@ pub(crate) mod test {
     use super::*;
     use crate::error::IntegrationError;
     use crate::partition::GblDisk;
+    use crate::slots::Bootability;
     use abr::{get_and_clear_one_shot_bootloader, get_boot_slot};
     use avb::{CertOps, Ops};
     use avb_test::TestOps as AvbTestOps;
@@ -830,7 +831,11 @@ pub(crate) mod test {
         }
 
         fn get_current_slot(&mut self) -> Result<Slot, Error> {
-            unimplemented!()
+            Ok(Slot {
+                suffix: 'a'.into(),
+                priority: 7u8.into(),
+                bootability: Bootability::Successful,
+            })
         }
 
         fn get_next_slot(&mut self, _: bool) -> Result<Slot, Error> {

@@ -29,6 +29,9 @@ use misc::{AndroidBootMode, BootloaderMessage};
 use safemath::SafeNum;
 use zerocopy::{ByteSlice, IntoBytes, Ref};
 
+mod avf;
+use avf::find_pvmfw_partition;
+
 mod vboot;
 use vboot::{avb_verify_slot, PartitionsToVerify};
 
@@ -326,11 +329,31 @@ pub fn load_android_simple<'a, 'b, 'c>(
     let (_vendor_boot_load_buffer, remains) = load.split_at_mut(vendor_ramdisk_size);
     let (_init_boot_load_buffer, remains) = remains.split_at_mut(generic_ramdisk_size);
     let (_boot_ramdisk_load_buffer, remains) = remains.split_at_mut(boot_ramdisk_size);
+
+    // Prepare pvmfw data for verification
+    let (pvmfw_load_buffer, remains) = match find_pvmfw_partition(ops) {
+        Ok(desc) => {
+            gbl_println!(ops, "AVF: {}", desc);
+            let (pvmfw_load_buffer, remains) = remains.split_at_mut(desc.size);
+            ops.read_from_partition_sync(desc.name_as_str(), 0, pvmfw_load_buffer)?;
+            // TODO push preloaded partition data and name into PartitionsToVerify
+            (Some(pvmfw_load_buffer), remains)
+        }
+        Err(e) => {
+            gbl_println!(ops, "AVF: pvmfw partition not found {}", e);
+            (None, remains)
+        }
+    };
+
     // Prepare a BootConfigBuilder to add avb generated bootconfig.
     let mut bootconfig_builder = BootConfigBuilder::new(remains)?;
 
     // Preloaded partitions aren't used. Will be fixed by using load.rs implementation
     avb_verify_slot(ops, 0, &PartitionsToVerify::default(), &mut bootconfig_builder)?;
+
+    if let Some(_) = pvmfw_load_buffer {
+        gbl_println!(ops, "AVF: init success");
+    }
 
     // Move kernel to end of the boot image buffer
     let (_boot_img_buffer, kernel_tail_buffer) = {
