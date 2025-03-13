@@ -293,10 +293,12 @@ where
         if usb.is_none() && tcp.is_none() && local.is_none() {
             gbl_println!(self.gbl_ops, "No USB, TCP, or local session found for GBL Fastboot");
         }
+        gbl_println!(self.gbl_ops, "{}: {}", core::file!(), core::line!());
         let tasks = self.tasks();
         // The fastboot command loop task for interacting with the remote host.
         let cmd_loop_end = Shared::from(false);
         let cmd_loop_task = async {
+            gbl_println!(self.gbl_ops, "{}: {}", core::file!(), core::line!());
             loop {
                 if let Some(ref mut l) = local {
                     let res = match process_next_command(l, self).await {
@@ -874,6 +876,7 @@ pub async fn run_gbl_fastboot_stack<'a, 'b, const N: usize>(
     tcp: Option<impl GblTcpStream>,
     load_buffer: &mut [u8],
 ) -> GblFastbootResult {
+    gbl_println!(gbl_ops, "{}: {}", core::file!(), core::line!());
     let buffer_pool = buffer_pool.into();
     // Creates N worker tasks.
     let mut tasks: [_; N] = from_fn(|_| Task::default().run());

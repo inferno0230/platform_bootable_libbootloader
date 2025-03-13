@@ -701,6 +701,7 @@ where
         usb: Option<impl GblUsbTransport>,
         tcp: Option<impl GblTcpStream>,
     ) {
+        gbl_println!(self.ops, "{}: {}", core::file!(), core::line!());
         if N < 1 {
             return self.run_n::<1>(download, local, usb, tcp);
         }
@@ -709,7 +710,9 @@ where
         for (i, v) in download.chunks_exact_mut(download.len() / N).enumerate() {
             arr[i] = v;
         }
+        gbl_println!(self.ops, "{}: {}", core::file!(), core::line!());
         let bufs = &mut arr[..];
+        gbl_println!(self.ops, "{}: {}", core::file!(), core::line!());
         *self.result =
             block_on(run_gbl_fastboot_stack::<N>(self.ops, bufs, local, usb, tcp, self.load));
     }

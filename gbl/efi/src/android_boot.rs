@@ -27,10 +27,16 @@ pub fn android_efi_main(entry: EfiEntry) -> Result<()> {
 
     let (ramdisk, fdt, kernel, remains) = android_main(&mut ops, &mut load_buffer[..], |fb| {
         // TODO(b/383620444): Investigate letting GblOps return fastboot channels.
-        with_fastboot_channels(&entry, |local, usb, tcp| {
+        with_fastboot_channels(&entry, |local, usb, _edk2, tcp| {
             // We currently only consider 1 parallell flash + 1 parallel download.
             // This can be made configurable if necessary.
-            fb.run_n::<2>(&mut vec![0u8; 512 * 1024 * 1024], local, usb, tcp)
+            // let download_buffers = vec![vec![0u8; 256 * 1024 * 1024]; 2].into();
+            // fb.run(&download_buffers, crate::fastboot::VecPinFut::default(), local, usb, tcp);
+            if usb.is_some() {
+                fb.run_n::<2>(&mut vec![0u8; 512 * 1024 * 1024], local, usb, tcp)
+            } else {
+                fb.run_n::<2>(&mut vec![0u8; 512 * 1024 * 1024], local, _edk2, tcp)
+            }
         })
     })?;
 

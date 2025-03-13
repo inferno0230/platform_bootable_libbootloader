@@ -23,6 +23,7 @@ pub mod block_io;
 pub mod block_io2;
 pub mod device_path;
 pub mod dt_fixup;
+pub mod edk2_android_fastboot_transport;
 pub mod gbl_efi_ab_slot;
 pub mod gbl_efi_avb;
 pub mod gbl_efi_fastboot;
@@ -150,6 +151,7 @@ impl<T: ProtocolInfo> Drop for Protocol<'_, T> {
 /// ```
 #[macro_export]
 macro_rules! efi_call {
+
     ( $method:expr, $($x:expr),*$(,)? ) => {
         {
             use liberror::{Error, Result, efi_status_to_result};

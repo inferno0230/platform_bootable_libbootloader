@@ -145,6 +145,44 @@ where
     }
 }
 
+use core::arch::asm;
+
+#[cfg(target_arch = "aarch64")]
+pub fn get_sp() -> usize {
+    unsafe {
+        let sp: usize;
+        asm!("mov {}, sp", out(reg) sp);
+        sp
+    }
+}
+
+#[cfg(target_arch = "x86_64")]
+pub fn get_sp() -> usize {
+    unsafe {
+        let sp: usize;
+        asm!("mov {}, rsp", out(reg) sp);
+        sp
+    }
+}
+
+#[cfg(target_arch = "x86")]
+pub fn get_sp() -> usize {
+    unsafe {
+        let sp: usize;
+        asm!("mov {}, esp", out(reg) sp);
+        sp
+    }
+}
+
+#[cfg(target_arch = "riscv64")]
+pub fn get_sp() -> usize {
+    unsafe {
+        let sp: usize;
+        asm!("mv {}, sp", out(reg) sp);
+        sp
+    }
+}
+
 #[cfg(test)]
 mod tests {
     extern crate avb_sysdeps;

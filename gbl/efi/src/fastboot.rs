@@ -29,8 +29,11 @@ use core::{
 use efi::{
     efi_print, efi_println,
     local_session::LocalFastbootSession,
-    protocol::{gbl_efi_fastboot_usb::GblFastbootUsbProtocol, Protocol},
-    EfiEntry,
+    protocol::{
+        edk2_android_fastboot_transport::Edk2AndroidFastbootTransportProtocol,
+        gbl_efi_fastboot_usb::GblFastbootUsbProtocol, Protocol,
+    },
+    EfiEntry, Event, EventType, Tpl,
 };
 use fastboot::{TcpStream, Transport};
 use gbl_async::{block_on, YieldCounter};
@@ -186,9 +189,54 @@ fn init_usb(efi_entry: &EfiEntry) -> Result<UsbTransport> {
     }
 }
 
+///
+#[allow(dead_code)]
+pub struct Edk2AndroidFastbootTransport<'a> {
+    protocol: Protocol<'a, Edk2AndroidFastbootTransportProtocol>,
+    receive_event: Event<'a, 'static>,
+}
+
+impl<'a> Edk2AndroidFastbootTransport<'a> {
+    /// Creates a new instance
+    #[allow(dead_code)]
+    pub fn new(entry: &'a EfiEntry) -> Result<Self> {
+        let protocol = entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<Edk2AndroidFastbootTransportProtocol>()?;
+        let receive_event = entry
+            .system_table()
+            .boot_services()
+            .create_event_with_noop_notification(EventType::TimerNotifySignal, Tpl::Callback)?;
+        protocol.start(&receive_event)?;
+        Ok(Self { protocol, receive_event })
+    }
+}
+
+impl Transport for Edk2AndroidFastbootTransport<'_> {
+    async fn receive_packet(&mut self, out: &mut [u8]) -> Result<usize> {
+        Ok(self.protocol.receive(out)?)
+    }
+
+    async fn send_packet(&mut self, packet: &[u8]) -> Result<()> {
+        Ok(self.protocol.send(packet)?)
+    }
+}
+
+impl GblUsbTransport for Edk2AndroidFastbootTransport<'_> {
+    fn has_packet(&mut self) -> bool {
+        self.protocol
+            .efi_entry()
+            .system_table()
+            .boot_services()
+            .check_event(&self.receive_event)
+            .unwrap_or(false)
+    }
+}
+
 // Wrapper of vector of pinned futures.
 #[derive(Default)]
-struct VecPinFut<'a>(Vec<Pin<Box<dyn Future<Output = ()> + 'a>>>);
+pub(crate) struct VecPinFut<'a>(Vec<Pin<Box<dyn Future<Output = ()> + 'a>>>);
 
 impl<'a> PinFutContainer<'a> for VecPinFut<'a> {
     fn add_with<F: Future<Output = ()> + 'a>(&mut self, f: impl FnOnce() -> F) {
@@ -208,7 +256,12 @@ impl<'a> PinFutContainer<'a> for VecPinFut<'a> {
 /// Initializes GBL EFI fastboot channels and runs a caller provided closure with them.
 pub(crate) fn with_fastboot_channels(
     efi_entry: &EfiEntry,
-    f: impl FnOnce(Option<LocalFastbootSession>, Option<UsbTransport>, Option<EfiFastbootTcpTransport>),
+    f: impl FnOnce(
+        Option<LocalFastbootSession>,
+        Option<UsbTransport>,
+        Option<Edk2AndroidFastbootTransport>,
+        Option<EfiFastbootTcpTransport>,
+    ),
 ) {
     let local_session = LocalFastbootSession::start(efi_entry, Duration::from_millis(1))
         .inspect(|_| efi_println!(efi_entry, "Starting local bootmenu."))
@@ -218,6 +271,10 @@ pub(crate) fn with_fastboot_channels(
     let usb = init_usb(efi_entry)
         .inspect(|_| efi_println!(efi_entry, "Started Fastboot over USB."))
         .inspect_err(|e| efi_println!(efi_entry, "Failed to start Fastboot over USB. {:?}.", e))
+        .ok();
+
+    let edk2 = Edk2AndroidFastbootTransport::new(efi_entry)
+        .inspect(|_| efi_println!(efi_entry, "Found EDK2 Android Fastboot Transport."))
         .ok();
 
     let ts = AtomicU64::new(0);
@@ -235,7 +292,7 @@ pub(crate) fn with_fastboot_channels(
         .ok();
     let tcp = tcp.as_mut().map(|v| EfiFastbootTcpTransport::new(v));
 
-    f(local_session, usb, tcp)
+    f(local_session, usb, edk2, tcp)
 }
 
 pub fn fastboot(efi_gbl_ops: &mut Ops, bootimg_buf: &mut [u8]) -> Result<GblFastbootResult> {
@@ -243,7 +300,7 @@ pub fn fastboot(efi_gbl_ops: &mut Ops, bootimg_buf: &mut [u8]) -> Result<GblFast
     efi_println!(efi_entry, "Entering fastboot mode...");
 
     let mut res = Default::default();
-    with_fastboot_channels(efi_entry, |local, usb, tcp| {
+    with_fastboot_channels(efi_entry, |local, usb, _, tcp| {
         let download_buffers = vec![vec![0u8; 512 * 1024 * 1024]; 2].into();
         res = block_on(run_gbl_fastboot(
             efi_gbl_ops,
