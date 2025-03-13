@@ -16,6 +16,24 @@
       "message": "Note that if `s` has at least `MOCK_PRINT_BUFFER_SIZE` (non-null) characters, then `print_buffer` will not be null terminated.  I recommend that after this line we add:\n\n```\nprint_buffer[MOCK_PRINT_BUFFER_SIZE - 1] \u003d \u0027\\0\u0027;\n```\n\nwhich assures `print_buffer` will always be null terminated after this function, regardless of the length of `s`.\n\n(See https://linux.die.net/man/3/strncpy for details on `strncpy`)",
       "revId": "f1f4841c665ccf2073d50368228050d328ddd31f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a04b9c9a_64990683",
+        "filename": "gbl/libc/src/format_test.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-13T15:20:45Z",
+      "side": 1,
+      "message": "Hey Greg! Thank you for the comment. `gbl_print_string` is a statically linked mock and it\u0027s part of the contract that `s` must be nul-terminated within MOCK_PRINT_BUFFER_SIZE. If it\u0027s not the case `ASSERT_STREQ` will fail and catch the problem.",
+      "parentUuid": "5521b384_1b3b178c",
+      "revId": "f1f4841c665ccf2073d50368228050d328ddd31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
