@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f23e3b5_a4c2cc86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-03-13T23:42:05Z",
+      "side": 1,
+      "message": "Hey Yecheng,\nDavid mentioned that you might be looking and AB slot booting. Maybe this function is needed after all.\nWe probably can keep this CL untill your part is ready and reasses `struct Gbl` then.",
+      "revId": "d89d2dbc7ab73eb49393c9249e2f033bd53b88ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
