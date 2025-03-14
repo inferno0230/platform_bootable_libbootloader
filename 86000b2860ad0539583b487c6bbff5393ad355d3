@@ -16,6 +16,24 @@
       "message": "@dpursell@google.com\n\nHere is what it prints at the moment. I don\u0027t think we need it, but please correct me if I\u0027m wrong.\n\n```\navb_slot_verify.c:735: DEBUG: Loading vbmeta struct from partition \u0027vbmeta_a\u0027.\navb_slot_verify.c:731: DEBUG: Loading vbmeta struct in footer from partition \u0027boot_a\u0027.\navb_slot_verify.c:379: DEBUG: boot_a: Loading entire partition.\navb_slot_verify.c:731: DEBUG: Loading vbmeta struct in footer from partition \u0027init_boot_a\u0027.\navb_slot_verify.c:379: DEBUG: init_boot_a: Loading entire partition.\navb_slot_verify.c:735: DEBUG: Loading vbmeta struct from partition \u0027vbmeta_system_a\u0027.\navb_slot_verify.c:735: DEBUG: Loading vbmeta struct from partition \u0027vbmeta_system_dlkm_a\u0027.\navb_slot_verify.c:735: DEBUG: Loading vbmeta struct from partition \u0027vbmeta_vendor_dlkm_a\u0027.\navb_slot_verify.c:379: DEBUG: vendor_boot_a: Loading entire partition.\n```",
       "revId": "86000b2860ad0539583b487c6bbff5393ad355d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8276534_d776c361",
+        "filename": "gbl/libavb/BUILD.avb.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-14T15:06:06Z",
+      "side": 0,
+      "message": "Is that log with `AVB_ENABLE_DEBUG` or `AVB_USE_PRINTF_LOGS`?\n\nIMO we probably don\u0027t need this logging in the production image, but it could be useful in the debug build while vendors are bringing up their GBL support.\n\nOn the Fuchsia side we actually have seen some cases where we\u0027ve had to remove libavb debug messages in order to make the bootloader fit, but I don\u0027t anticipate that being a problem for GBL.\n\nI\u0027ve been hoping to get back to the prod/debug split work shortly (http://b/383187225), so either way for now seems fine to me and we can adjust once we have the build variants.",
+      "parentUuid": "e9410002_153b2e46",
+      "revId": "86000b2860ad0539583b487c6bbff5393ad355d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
