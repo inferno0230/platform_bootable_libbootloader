@@ -34,6 +34,24 @@
       "parentUuid": "e9410002_153b2e46",
       "revId": "86000b2860ad0539583b487c6bbff5393ad355d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a80f6668_f8dbcbd3",
+        "filename": "gbl/libavb/BUILD.avb.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-14T15:34:33Z",
+      "side": 0,
+      "message": "Thank you for the review!\n\nThese are the logs with both `AVB_ENABLE_DEBUG` and `AVB_USE_PRINTF_LOGS`. If we don\u0027t have `AVB_USE_PRINTF_LOGS` `printv` is getting used, so we had bunch of empty `avb_slot_verify.c` messages, which I was originally investigating.\n\nSo this change:\n\n1. Start using `AVB_USE_PRINTF_LOGS` to migrate from `printv` which we don\u0027t support.\n2. Removed `AVB_ENABLE_DEBUG`, to avoid all that verbose logs we start getting after p.1",
+      "parentUuid": "b8276534_d776c361",
+      "revId": "86000b2860ad0539583b487c6bbff5393ad355d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
