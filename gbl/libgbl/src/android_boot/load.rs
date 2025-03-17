@@ -16,7 +16,7 @@ use super::{avb_verify_slot, cstr_bytes_to_str};
 use crate::{
     android_boot::PartitionsToVerify,
     constants::{FDT_ALIGNMENT, KERNEL_ALIGNMENT, PAGE_SIZE},
-    decompress::{decompress_kernel, is_compressed},
+    decompress::decompress_kernel,
     gbl_print, gbl_println,
     ops::GblOps,
     partition::RAW_PARTITION_NAME_LEN,
@@ -699,17 +699,10 @@ fn relocate_kernel<'a, 'b, 'c>(
     kernel: &[u8],
     dst: &'c mut [u8],
 ) -> Result<(&'c mut [u8], &'c mut [u8], usize), Error> {
-    if is_compressed(kernel) {
-        split(dst, kernel.len())?.0.clone_from_slice(kernel);
-        let off = decompress_kernel(ops, dst, 0)?;
-        let (leading, relocated) = dst.split_at_mut(off);
-        let kernel_size = relocated.len();
-        Ok((leading, relocated, kernel_size))
-    } else {
-        let (prefix, tail) = split_aligned_tail(dst, kernel.len(), KERNEL_ALIGNMENT)?;
-        tail[..kernel.len()].clone_from_slice(kernel);
-        Ok((prefix, tail, kernel.len()))
-    }
+    let decompressed_size = decompress_kernel(ops, kernel, dst)?;
+    let (prefix, tail) = split_aligned_tail(dst, decompressed_size, KERNEL_ALIGNMENT)?;
+    tail[..decompressed_size].clone_from_slice(&prefix[..decompressed_size]);
+    Ok((prefix, tail, decompressed_size))
 }
 
 // Adds offset to a given range i.e. [start+off, end+off)
