@@ -401,6 +401,8 @@ rust_toolchain(
         # Disable default sysroot. We'll pass sysroot explicitly via the `rust_std` field below.
         "--sysroot",
         "/dev/null",
+		"-C",
+		"opt-level=s",
     ],
     global_allocator_library = None,
     rust_doc = "@rust_prebuilts//:bin/rustdoc",

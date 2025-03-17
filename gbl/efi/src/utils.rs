@@ -15,6 +15,8 @@
 use crate::efi;
 use ::efi::EfiMemoryAttributesTable;
 use efi::{
+    efi_println,
+    efi_print,
     protocol::{
         device_path::{DevicePathProtocol, DevicePathText, DevicePathToTextProtocol},
         loaded_image::LoadedImageProtocol,
@@ -27,6 +29,7 @@ use efi_types::{EfiGuid, EfiInputKey};
 use fdt::FdtHeader;
 use liberror::Error;
 use libgbl::Result;
+use core::fmt::Write;
 
 pub const EFI_DTB_TABLE_GUID: EfiGuid =
     EfiGuid::new(0xb1b621d5, 0xf19c, 0x41a5, [0x83, 0x0b, 0xd9, 0x15, 0x2c, 0x69, 0xaa, 0xe0]);
@@ -60,6 +63,7 @@ pub fn get_efi_fdt<'a>(entry: &'a EfiEntry) -> Option<(&FdtHeader, &[u8])> {
         for table in config_tables {
             if table.vendor_guid == EFI_DTB_TABLE_GUID {
                 // SAFETY: Buffer provided by EFI configuration table.
+                efi_println!(entry, "Using fdt from {:?}", table);
                 return unsafe { FdtHeader::from_raw(table.vendor_table as *const _).ok() };
             }
         }

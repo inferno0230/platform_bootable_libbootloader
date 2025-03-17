@@ -190,6 +190,21 @@ fn vendor_header_elements<B: ByteSlice + PartialEq>(
     })
 }
 
+fn find_subsequence(haystack: &[u8], needle: &[u8]) -> Option<usize> {
+    haystack.windows(needle.len()).position(|window| window == needle)
+}
+
+fn remove_subsequence(haystack: &mut [u8], needle: &[u8]) {
+    if let Some(index) = find_subsequence(haystack, needle) {
+        haystack.copy_within(index + needle.len()..haystack.len(), index);
+    }
+}
+
+const HEX_CHAR_LOOKUP: [char; 16] = [
+    '0', '1', '2', '3', '4', '5', '6', '7',
+    '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'
+];
+
 /// Loads Android images from disk and fixes up bootconfig, commandline, and FDT.
 ///
 /// A number of simplifications are made:
@@ -213,7 +228,7 @@ pub fn load_android_simple<'a, 'b>(
     const PAGE_SIZE: usize = 4096; // V3/V4 image has fixed page size 4096;
 
     let (bcb_buffer, load) = load.split_at_mut(BootloaderMessage::SIZE_BYTES);
-    ops.read_from_partition_sync("misc", 0, bcb_buffer)?;
+    ops.read_from_partition_sync("misc", 0, bcb_buffer).unwrap();
     let bcb = BootloaderMessage::from_bytes_ref(bcb_buffer)?;
     let boot_mode = bcb.boot_mode()?;
     gbl_println!(ops, "boot mode from BCB: {}", boot_mode);
@@ -284,6 +299,7 @@ pub fn load_android_simple<'a, 'b>(
 
     // First: check for custom FDT (Cuttlefish).
     let load = if ops.get_custom_device_tree().is_none() {
+        gbl_println!(ops, "Loading FDT from vendor_boot/boot partition");
         // Second: "vendor_boot" FDT.
         let (source, part, offset, size) = if vendor_dtb_size > 0 {
             // DTB is located after the header and ramdisk (aligned).
@@ -442,6 +458,7 @@ pub fn load_android_simple<'a, 'b>(
     }
 
     // TODO(b/353272981): Handle buffer too small
+    gbl_println!(ops, "before fix up bootconfig: \"{}\"", bootconfig_builder);
     bootconfig_builder.add_with(|bytes, out| {
         // TODO(b/353272981): Verify provided bootconfig and fail here
         Ok(ops.fixup_bootconfig(&bytes, out)?.map(|slice| slice.len()).unwrap_or(0))
@@ -456,20 +473,20 @@ pub fn load_android_simple<'a, 'b>(
         let kernel_size = kernel_tail_buffer.len();
         let compressed_kernel_offset = images_buffer.len() - kernel_size;
         let decompressed_kernel_offset =
-            decompress_kernel(ops, images_buffer, compressed_kernel_offset)?;
+            decompress_kernel(ops, images_buffer, compressed_kernel_offset).unwrap();
         let (load, kernel_tail_buffer) = images_buffer.split_at_mut(decompressed_kernel_offset);
         (load, kernel_tail_buffer.len(), kernel_tail_buffer)
     };
 
     // Use the remaining load buffer for the FDT.
     let (ramdisk_load_buffer, load) =
-        load.split_at_mut(ramdisk_load_curr.try_into().map_err(Error::from)?);
+        load.split_at_mut(ramdisk_load_curr.try_into().map_err(Error::from).unwrap());
 
     let (base, overlays): (&[u8], &[&[u8]]) = if let Some(custom_fdt) = ops.get_custom_device_tree()
     {
         (custom_fdt, &[])
     } else {
-        ops.select_device_trees(&mut components)?;
+        ops.select_device_trees(&mut components).unwrap();
         components.selected()?
     };
 
@@ -491,11 +508,15 @@ pub fn load_android_simple<'a, 'b>(
     gbl_println!(ops, "linux,initrd-end: {:#x}", ramdisk_end);
 
     // Update the FDT commandline.
-    let device_tree_commandline_length =
-        CStr::from_bytes_until_nul(fdt.get_property("chosen", BOOTARGS_PROP)?)
-            .map_err(Error::from)?
-            .to_bytes()
-            .len();
+    let device_tree_commandline_length = if let Ok(boot_arg_prop) = fdt.get_property("chosen", BOOTARGS_PROP) {
+        let cmdline = CStr::from_bytes_until_nul(boot_arg_prop).map_err(Error::from)?;
+        gbl_println!(ops, "Kernel cmdline from firmware: {:?}", cmdline);
+        cmdline
+        .to_bytes()
+        .len()
+    } else {
+        0
+    };
 
     // Reserve 1024 bytes for separators and fixup.
     let final_commandline_len =
@@ -513,7 +534,14 @@ pub fn load_android_simple<'a, 'b>(
         // TODO(b/353272981): Verify provided command line and fail here.
         Ok(ops.fixup_os_commandline(current, out)?.map(|fixup| fixup.len()).unwrap_or(0))
     })?;
-    gbl_println!(ops, "final cmdline: \"{}\"", commandline_builder.as_str());
+    
+    gbl_println!(ops, "final bootargs: \"{}\"", commandline_builder.as_str());
+    // remove_subsequence(final_commandline_buffer, b"console=hvc0 ");
+    // let to_remove = b"console=hvc0 ";
+    // if let Some(index) = find_subsequence(final_commandline_buffer, to_remove) {
+    //     final_commandline_buffer.copy_within(index + to_remove.len()..final_commandline_buffer.len(), index);
+        // gbl_println!(ops, "bootargs after remove: \"{}\"", CStr::from_bytes_until_nul(final_commandline_buffer).unwrap().to_str().unwrap().trim());
+    // }
 
     // Make sure we provide an actual device tree size, so FW can calculate amount of space
     // available for fixup.
@@ -535,9 +563,11 @@ pub fn load_android_simple<'a, 'b>(
     // Move the kernel backward as much as possible.
     let kernel = aligned_subslice(kernel, KERNEL_ALIGNMENT)?;
     let kernel_start = kernel.len().checked_sub(kernel_tail_buffer_size).unwrap();
+    gbl_println!(ops, "Copying kernel image from {:?} to {:?}", kernel.as_ptr().wrapping_add(kernel_start), kernel.as_ptr());
     kernel.copy_within(kernel_start..kernel_start.checked_add(kernel_size).unwrap(), 0);
     // Split out the remaining buffer.
     let (kernel, remains) = kernel.split_at_mut(kernel_size);
+    gbl_println!(ops, "{:02X?}", fdt);
 
     Ok((ramdisk, fdt, kernel, remains))
 }

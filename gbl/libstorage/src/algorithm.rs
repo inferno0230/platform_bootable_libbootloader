@@ -193,9 +193,9 @@ async fn write_aligned_offset_and_buffer(
     debug_assert!(is_buffer_aligned(data, io.info().alignment)?);
 
     let aligned_write: usize =
-        SafeNum::from(data.len()).round_down(io.info().block_size).try_into()?;
+        SafeNum::from(data.len()).round_down(io.info().block_size).try_into().unwrap();
     if aligned_write > 0 {
-        write_aligned_all(io, offset, &mut data[..aligned_write]).await?;
+        write_aligned_all(io, offset, &mut data[..aligned_write]).await.unwrap();
     }
     let unaligned = &data[aligned_write..];
     if unaligned.len() == 0 {
@@ -205,9 +205,10 @@ async fn write_aligned_offset_and_buffer(
     // Perform read-modify-write for the unaligned part
     let unaligned_start: u64 = (SafeNum::from(offset) + aligned_write).try_into()?;
     let block_scratch = &mut scratch[..SafeNum::from(io.info().block_size).try_into()?];
-    read_aligned_all(io, unaligned_start, block_scratch).await?;
+    read_aligned_all(io, unaligned_start, block_scratch).await.unwrap();
     block_scratch[..unaligned.len()].clone_from_slice(unaligned);
-    write_aligned_all(io, unaligned_start, block_scratch).await
+    write_aligned_all(io, unaligned_start, block_scratch).await.unwrap();
+    return Ok(());
 }
 
 // Rotates buffer to the left.
@@ -243,7 +244,8 @@ async fn write_aligned_buffer(
 
     let offset = SafeNum::from(offset);
     if is_aligned(offset, io.info().block_size.into())? {
-        return write_aligned_offset_and_buffer(io, offset.try_into()?, data, scratch).await;
+        write_aligned_offset_and_buffer(io, offset.try_into()?, data, scratch).await.unwrap();
+        return Ok(());
     }
 
     let aligned_start: u64 =
@@ -258,7 +260,7 @@ async fn write_aligned_buffer(
                 &mut data[aligned_relative_offset..],
                 scratch,
             )
-            .await?;
+            .await.unwrap();
         } else {
             let write_len: usize =
                 (SafeNum::from(data.len()) - aligned_relative_offset).try_into()?;
@@ -269,7 +271,7 @@ async fn write_aligned_buffer(
                     .await;
             // Swap the two parts back before checking the result.
             rotate_right(data, aligned_relative_offset, scratch);
-            res?;
+            res.unwrap();
         }
     }
 
@@ -281,7 +283,8 @@ async fn write_aligned_buffer(
     block_scratch
         [offset_relative.try_into()?..(offset_relative + aligned_relative_offset).try_into()?]
         .clone_from_slice(&data[..aligned_relative_offset]);
-    write_aligned_all(io, round_down_offset, block_scratch).await
+    write_aligned_all(io, round_down_offset, block_scratch).await.unwrap();
+    return Ok(());
 }
 
 /// Writes bytes to the block device.
@@ -293,9 +296,10 @@ pub async fn write_async(
     data: &mut [u8],
     scratch: &mut [u8],
 ) -> Result<()> {
-    let (buffer_alignment_scratch, block_alignment_scratch) = split_scratch(io.info(), scratch)?;
-    if is_buffer_aligned(data, io.info().alignment)? {
-        return write_aligned_buffer(io, offset, data, block_alignment_scratch).await;
+    let (buffer_alignment_scratch, block_alignment_scratch) = split_scratch(io.info(), scratch).unwrap();
+    if is_buffer_aligned(data, io.info().alignment).unwrap() {
+        write_aligned_buffer(io, offset, data, block_alignment_scratch).await.unwrap();
+        return Ok(());
     }
 
     // Buffer misalignment:
@@ -317,7 +321,7 @@ pub async fn write_async(
     );
     let mut unaligned_data = &mut buffer_alignment_scratch[..unaligned_write];
     unaligned_data.clone_from_slice(&data[..unaligned_write]);
-    write_aligned_buffer(io, offset, &mut unaligned_data, block_alignment_scratch).await?;
+    write_aligned_buffer(io, offset, &mut unaligned_data, block_alignment_scratch).await.unwrap();
     if unaligned_write == data.len() {
         return Ok(());
     }
@@ -329,7 +333,8 @@ pub async fn write_async(
         &mut data[unaligned_write..],
         block_alignment_scratch,
     )
-    .await
+    .await.unwrap();
+    Ok(())
 }
 
 /// `AsyncAsSync` wraps a `BlockIoAsync` trait object and implement `BlockIoSync` interfaces. It

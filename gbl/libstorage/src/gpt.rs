@@ -665,9 +665,9 @@ impl<'a> GptCache<'a> {
                 primary_header.entries = primary_entries_blk;
                 primary_header.update_crc();
 
-                write_async(io, primary_header_pos, primary_header.as_bytes_mut(), scratch).await?;
+                write_async(io, primary_header_pos, primary_header.as_bytes_mut(), scratch).await.unwrap();
                 write_async(io, primary_entries_pos.try_into()?, self.primary_entries, scratch)
-                    .await?;
+                    .await.unwrap();
                 GptSyncResult::PrimaryRestored(e)
             }
             (Ok(()), Err(e)) => {
@@ -689,9 +689,9 @@ impl<'a> GptCache<'a> {
                     secondary_header.as_bytes_mut(),
                     scratch,
                 )
-                .await?;
+                .await.unwrap();
                 write_async(io, secondary_entries_pos.try_into()?, self.secondary_entries, scratch)
-                    .await?;
+                    .await.unwrap();
                 GptSyncResult::SecondaryRestored(e)
             }
             _ => GptSyncResult::BothValid,

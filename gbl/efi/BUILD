@@ -80,6 +80,7 @@ rust_binary(
         },
     ),
     rustc_flags = ANDROID_RUST_LINTS + [
+        "-g",
         "-C",
         "panic=abort",
     ],

@@ -148,15 +148,21 @@ pub fn find_block_devices(efi_entry: &EfiEntry) -> Result<EfiMultiBlockDevices, 
     let mut block_devices = Vec::<EfiBlockDevice>::new();
     for (idx, handle) in block_dev_handles.handles().iter().enumerate() {
         // Prioritizes `BlockIo2Protocol`.
-        let blk_io = match bs.open_protocol::<BlockIo2Protocol>(*handle) {
+        efi_println!(efi_entry, "Attempting to open block device {}", idx);
+        let mut blk_io = match bs.open_protocol::<BlockIo2Protocol>(*handle) {
             Ok(v) => EfiBlockDeviceIo::Async(v),
             _ => EfiBlockDeviceIo::Sync(bs.open_protocol::<BlockIoProtocol>(*handle)?),
         };
         if blk_io.media().logical_partition {
             continue;
         }
+        let scratch_size = SafeNum::from(
+            AsyncBlockDevice::<EfiBlockDeviceIo>::required_scratch_size(&mut blk_io)?,
+        );
+        efi_println!(efi_entry, "Attempting to new_gpt {:?} {:?}", scratch_size, blk_io.info());
         // TODO(b/357688291): Support raw partition based on device path info.
         let mut blk = EfiBlockDevice::new_gpt(blk_io)?;
+        efi_println!(efi_entry, "Attempting to sync_gpt on block device {}", idx);
         match block_on(blk.as_gbl_part()?.sync_gpt()) {
             Ok(Some(v)) => efi_println!(efi_entry, "Block #{idx} GPT sync result: {v}"),
             Err(e) => efi_println!(efi_entry, "Block #{idx} error while syncing GPT: {e}"),

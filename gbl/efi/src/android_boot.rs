@@ -13,8 +13,17 @@
 // limitations under the License.
 
 use crate::{efi_blocks::find_block_devices, fastboot::fastboot, ops::Ops};
-use efi::{exit_boot_services, EfiEntry};
+use core::fmt::Write;
+use efi::{efi_println, efi_print, exit_boot_services, EfiEntry};
 use libgbl::{android_boot::load_android_simple, gbl_print, gbl_println, GblOps, Result};
+
+fn bogo_hash(data: &[u8]) -> [u8; 32] {
+    let mut hash: [u8; 32] = [0; 32];
+    for (i, elem) in data.iter().enumerate() {
+        hash[i % hash.len()] ^= *elem;
+    }
+    hash
+}
 
 // The following implements a demo for booting Android from disk. It can be run from
 // Cuttlefish by adding `--android_efi_loader=<path of this EFI binary>` to the command line.
@@ -30,9 +39,11 @@ use libgbl::{android_boot::load_android_simple, gbl_print, gbl_println, GblOps, 
 // flow in libgbl, which will eventually replace this demo. The demo is currently used as an
 // end-to-end test for libraries developed so far.
 pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
+    efi_println!(entry, "android_boot_demo");
     let mut blks = find_block_devices(&entry)?;
     let partitions = &blks.as_gbl_parts()?;
     let mut ops = Ops::new(&entry, partitions);
+    efi_println!(entry, "Found {} block devices", partitions.len());
 
     match ops.should_stop_in_fastboot() {
         Ok(true) => {
@@ -50,17 +61,23 @@ pub fn android_boot_demo(entry: EfiEntry) -> Result<()> {
     // Allocate buffer for load.
     let mut load_buffer = vec![0u8; 128 * 1024 * 1024]; // 128MB
 
-    let (ramdisk, fdt, kernel, remains) = load_android_simple(&mut ops, &mut load_buffer[..])?;
+    let (ramdisk, fdt, kernel, remains) = load_android_simple(&mut ops, &mut load_buffer[..]).unwrap();
+    let hash = bogo_hash(kernel);
+
 
     gbl_println!(ops, "");
     gbl_println!(
         ops,
-        "Booting kernel @ {:#x}, ramdisk @ {:#x}, fdt @ {:#x}",
+        "Booting kernel @ {:#x}, ramdisk @ {:#x}:{}, fdt @ {:#x}:{:#x}, hash {:x?}",
         kernel.as_ptr() as usize,
         ramdisk.as_ptr() as usize,
-        fdt.as_ptr() as usize
+        ramdisk.len(),
+        fdt.as_ptr() as usize,
+        fdt.len(),
+        hash
     );
     gbl_println!(ops, "");
+    // gbl_println!(ops, "FDT {:02x?}", fdt);
 
     #[cfg(target_arch = "aarch64")]
     {

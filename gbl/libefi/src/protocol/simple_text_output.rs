@@ -51,8 +51,8 @@ impl Protocol<'_, SimpleTextOutputProtocol> {
 impl Write for Protocol<'_, SimpleTextOutputProtocol> {
     fn write_str(&mut self, s: &str) -> core::fmt::Result {
         for ch in s.chars() {
-            // 2 is enough for encode_utf16(). Add an additional one as NULL.
-            let mut buffer = [0u16; 3];
+            // 2 is enough for encode_utf16(). Add an additional char16_t as NULL.
+            let mut buffer = [0u16; 4];
             let char16_msg = ch.encode_utf16(&mut buffer[..]);
             self.output_string(char16_msg.as_mut_ptr()).map_err(|_| core::fmt::Error {})?;
         }
