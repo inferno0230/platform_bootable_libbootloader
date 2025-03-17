@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b1db71_8a39be13",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-17T23:25:50Z",
+      "side": 1,
+      "message": "TODO: cover compressed kernel boot flow with android load unit tests",
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
