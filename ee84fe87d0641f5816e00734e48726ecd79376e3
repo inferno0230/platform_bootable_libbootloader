@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99fb9041_481b76b8",
+        "filename": "gbl/libgbl/src/decompress.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-18T22:28:28Z",
+      "side": 1,
+      "message": "nit: I can\u0027t imagine how this would ever overflow, but I\u0027d prefer to avoid `as` conversions unless we are explicitly intending to wrap.",
+      "range": {
+        "startLine": 63,
+        "startChar": 75,
+        "endLine": 63,
+        "endChar": 84
+      },
+      "revId": "ee84fe87d0641f5816e00734e48726ecd79376e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
