@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce385e3_4aef44d9",
+        "filename": "gbl/libgbl/src/decompress.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-18T16:29:43Z",
+      "side": 1,
+      "message": "It looks like we don\u0027t need to revisit earlier data. In that case, it might be simpler to override `Self::data` directly in `next()` so that we don\u0027t have to track handled/remains etc, something similar to:\n```\nfn next(\u0026mut self) -\u003e Option\u003cSelf::Item\u003e {\n    let block_size, block_content;\n    (block_size, self.data) \u003d self.data.split_at(4);\n    let block_size \u003d u32::from_le_bytes(block_size.try_into().unwrap()) as usize;\n    (block_content, self.data) \u003d self.data.split_at(block_size);\n    Ok(block_content)\n}\n\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "75b859256a8fe7fdad8a6163f0169ca24b95f21a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
