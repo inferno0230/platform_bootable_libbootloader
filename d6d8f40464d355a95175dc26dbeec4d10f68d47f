@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7207b716_dfba6f83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-18T21:49:24Z",
+      "side": 1,
+      "message": "Darn, I definitely prefer to avoid heap allocation when possible but 200K is way too big 😞 Thanks for identifying this",
+      "revId": "d6d8f40464d355a95175dc26dbeec4d10f68d47f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
