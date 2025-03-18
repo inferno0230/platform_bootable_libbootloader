@@ -46,6 +46,30 @@
       },
       "revId": "77376d5e899fa24d376183a567af498b2bc47f1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f48a459_7c436a19",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2025-03-18T15:30:49Z",
+      "side": 1,
+      "message": "Unsafe Rust LGTM.",
+      "parentUuid": "2f62778b_ee46d320",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 56
+      },
+      "revId": "77376d5e899fa24d376183a567af498b2bc47f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
