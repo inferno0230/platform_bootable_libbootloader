@@ -22,6 +22,30 @@
       },
       "revId": "77376d5e899fa24d376183a567af498b2bc47f1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f62778b_ee46d320",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-03-18T15:27:49Z",
+      "side": 1,
+      "message": "Updated - now I\u0027m making sure the used part is initialized correctly before calling `advance_used`.",
+      "parentUuid": "9fa84d98_2a0aca86",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 56
+      },
+      "revId": "77376d5e899fa24d376183a567af498b2bc47f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
