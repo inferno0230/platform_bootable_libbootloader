@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a504209_f244b11d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-18T00:16:41Z",
+      "side": 1,
+      "message": "nit: I think this might be the wrong bug?\n\nI also at one point split this issue out into a separate bug http://b/400717582 if you\u0027d like to to use it, but we can also just dup it back into the main thread.",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938ae5e0_f272c214",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-18T00:16:41Z",
+      "side": 1,
+      "message": "IIUC this assumes that |dst| is large enough to fit copies of the decompressed kernel both at the beginning and end of the buffer. Is is possible/useful to support the case where these images might overlap in the buffer?",
+      "range": {
+        "startLine": 704,
+        "startChar": 4,
+        "endLine": 704,
+        "endChar": 77
+      },
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37b1db71_8a39be13",
         "filename": "gbl/libgbl/src/android_boot/load.rs",
         "patchSetId": 3
@@ -14,6 +60,98 @@
       "writtenOn": "2025-03-17T23:25:50Z",
       "side": 1,
       "message": "TODO: cover compressed kernel boot flow with android load unit tests",
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3f8e44_4a6a4339",
+        "filename": "gbl/libgbl/src/decompress.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-18T00:16:41Z",
+      "side": 1,
+      "message": "optional: rather than checking lengths and then splitting separately, could we fold them together?\n\n```\nlet (_, content) \u003d self.data.split_at(self.handled);\nif content.len() \u003d\u003d 0 {\n  return None;\n}\n```\n\nThis avoids having to do offset math ourselves and encapsulates related logic a little bit more tightly.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccca9071_99ee46c5",
+        "filename": "gbl/libgbl/src/decompress.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-18T00:16:41Z",
+      "side": 1,
+      "message": "Similarly here, this might be a little cleaner to combine the check and split as something like:\n\n```\nlet Some((block_size_buffer, content)) \u003d content.split_at(4) else {\n  return Some(Err(Error::Other(Some(LZ4_NEXT_BLOCK_FAILED_ERROR_MESSAGE))));\n}\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c38850b_abe8ceb6",
+        "filename": "gbl/libgbl/src/decompress.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-18T00:16:41Z",
+      "side": 1,
+      "message": "Similarly, this could be:\n\n```\nlet Some(block) \u003d content.get(..block_size) else {\n  return Some(Err(Error::Other(Some(LZ4_NEXT_BLOCK_FAILED_ERROR_MESSAGE))));\n}\n\nself.handled +\u003d block.len();\nSome(Ok(block))\n```",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 40
+      },
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb1f885_fd85eaae",
+        "filename": "gbl/libgbl/src/decompress.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-18T00:16:41Z",
+      "side": 1,
+      "message": "optional: might be helpful to document why we need this helper - I assume because on failure it would spam the console with a massive amount of garbage if we just did `assert_eq!(actual, expected)`?",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 22
+      },
       "revId": "4d300805de3366611062d798ca411fea84475df4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
