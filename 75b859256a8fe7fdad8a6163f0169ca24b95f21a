@@ -22,6 +22,30 @@
       },
       "revId": "75b859256a8fe7fdad8a6163f0169ca24b95f21a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f00fe91_586d1da0",
+        "filename": "gbl/libgbl/src/decompress.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-18T22:02:21Z",
+      "side": 1,
+      "message": "Thank you. It looks much cleaner.",
+      "parentUuid": "5ce385e3_4aef44d9",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "75b859256a8fe7fdad8a6163f0169ca24b95f21a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

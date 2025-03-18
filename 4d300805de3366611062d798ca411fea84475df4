@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43fc0033_4b09c24b",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-18T22:02:21Z",
+      "side": 1,
+      "message": "Very good point. The fact we split the buffer using `split_aligned_tail` make it required to have enough space to store both copies of the decompressed kernel at the same time which is not what we want since kernel can be big enough (32mb for uncompressed GKI).\n\nMigrated to use raw offsets + `copy_within` so, it can overlap now.\n\nPlease take a look.",
+      "parentUuid": "938ae5e0_f272c214",
+      "range": {
+        "startLine": 704,
+        "startChar": 4,
+        "endLine": 704,
+        "endChar": 77
+      },
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37b1db71_8a39be13",
         "filename": "gbl/libgbl/src/android_boot/load.rs",
         "patchSetId": 3
@@ -119,6 +143,30 @@
       "writtenOn": "2025-03-18T00:16:41Z",
       "side": 1,
       "message": "optional: rather than checking lengths and then splitting separately, could we fold them together?\n\n```\nlet (_, content) \u003d self.data.split_at(self.handled);\nif content.len() \u003d\u003d 0 {\n  return None;\n}\n```\n\nThis avoids having to do offset math ourselves and encapsulates related logic a little bit more tightly.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866ccef7_c796282a",
+        "filename": "gbl/libgbl/src/decompress.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-18T22:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af3f8e44_4a6a4339",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -176,6 +224,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc7e76b_17f50ce0",
+        "filename": "gbl/libgbl/src/decompress.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-18T22:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6f9a098_1b2f6664",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c38850b_abe8ceb6",
@@ -199,6 +271,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "136b8d6f_7417df81",
+        "filename": "gbl/libgbl/src/decompress.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-18T22:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c38850b_abe8ceb6",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 40
+      },
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdb1f885_fd85eaae",
@@ -212,6 +308,30 @@
       "writtenOn": "2025-03-18T00:16:41Z",
       "side": 1,
       "message": "optional: might be helpful to document why we need this helper - I assume because on failure it would spam the console with a massive amount of garbage if we just did `assert_eq!(actual, expected)`?",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 22
+      },
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c25ea7_eaaca397",
+        "filename": "gbl/libgbl/src/decompress.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-18T22:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb1f885_fd85eaae",
       "range": {
         "startLine": 156,
         "startChar": 7,
