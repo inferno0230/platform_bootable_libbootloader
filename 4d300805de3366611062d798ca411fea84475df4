@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed9f7ad_41dcb709",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-18T04:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a504209_f244b11d",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "938ae5e0_f272c214",
@@ -60,6 +84,24 @@
       "writtenOn": "2025-03-17T23:25:50Z",
       "side": 1,
       "message": "TODO: cover compressed kernel boot flow with android load unit tests",
+      "revId": "4d300805de3366611062d798ca411fea84475df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094fb71d_b9c0d213",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-18T04:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37b1db71_8a39be13",
       "revId": "4d300805de3366611062d798ca411fea84475df4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
