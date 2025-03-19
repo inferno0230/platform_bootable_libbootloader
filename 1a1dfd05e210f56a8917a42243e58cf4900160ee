@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722cff9c_2ad1facd",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-19T19:59:36Z",
+      "side": 1,
+      "message": "Do you think it\u0027s possible to reuse [BootImageV3Info](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libgbl/src/android_boot/load.rs;l\u003d149?q\u003dBootImageV3Info) from `load.rs`?\n\nBy doing so we should be able to get `PVMFW` subslice by doing something like this:\n\n```\nlet info \u003d BootImageV3Info::new(pvmfw_partition_buf).unwrap();\npvmfw_partition_buf.get(info.kernel_range.clone())\n```\n\nNote: if we end up with this approach, the result buffer size will be page aligned, which shouldn\u0027t be a problem.",
+      "revId": "1a1dfd05e210f56a8917a42243e58cf4900160ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db440ea_0b245d87",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-19T19:59:36Z",
+      "side": 1,
+      "message": "Let\u0027s simplify it to use the exact type (`*u8`), so we can avoid generic type here?\n\nWe can also redesign it a bit to better match our usage pattern:\n```\nfn ensure_is_aligned(data: \u0026[u8], alignment: usize) -\u003e Result\u003c()\u003e;\n\n// usage\nensure_is_aligned(...)?;\n```",
+      "revId": "1a1dfd05e210f56a8917a42243e58cf4900160ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620fa6a3_22270c44",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-19T19:59:36Z",
+      "side": 1,
+      "message": "Please add this constant to:\n\n1. [Protocol header](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libefi_types/defs/protocols/gbl_efi_image_loading_protocol.h;l\u003d35)\n2. [Documentation](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md;l\u003d237)\n\nAlso, `ops.get_image_buffer()` [falls back](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d473) to UEFI allocation. So, we should define the constant [here](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libgbl/src/constants.rs;l\u003d64) as well to describe the alignment.\n\nHere’s how it’s [used](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d225). I assume UEFI allocations are `PAGE_SIZE` aligned by default, but I think it’s still useful to define this explicitly (potentially for non-UEFI back-end where it may be not the case).",
+      "revId": "1a1dfd05e210f56a8917a42243e58cf4900160ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d94b2a_ff26d0ea",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-19T19:59:36Z",
+      "side": 1,
+      "message": "Let\u0027s cover it with a separate test, so failures are more user-friendly?",
+      "revId": "1a1dfd05e210f56a8917a42243e58cf4900160ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
