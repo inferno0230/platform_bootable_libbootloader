@@ -22,6 +22,30 @@
       },
       "revId": "a4a838157e67a4d4af021985979e75bf8d2ee6a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b4fa5b_560e928e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-20T18:40:51Z",
+      "side": 1,
+      "message": "\u003e Just curious, does pineapple board already implemented our fastboot protocol\n\nIt\u0027s not the case. Some discussions are still going on around it. On my case I just hit fastboot and then GBL crashes due to lack of FB transport available. With this change I can boot the second time without manually touching the `misc` part.\n\nIn the future we still need to clear boot reason as a part of GBL boot, but I assume we shouldn\u0027t mix BCB and protocol boot reason implementations and use one or another.",
+      "parentUuid": "a307684b_20f03f22",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "a4a838157e67a4d4af021985979e75bf8d2ee6a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
