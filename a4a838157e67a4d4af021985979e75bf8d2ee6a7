@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a307684b_20f03f22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-20T16:27:46Z",
+      "side": 1,
+      "message": "Just curious, does pineapple board already implemented our fastboot protocol? Because if GBL doesn\u0027t find the protocol it is suppose to exit fastboot immediately.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "a4a838157e67a4d4af021985979e75bf8d2ee6a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
