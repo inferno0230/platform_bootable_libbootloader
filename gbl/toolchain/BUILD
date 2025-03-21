@@ -53,6 +53,39 @@ constraint_value(
     constraint_setting = ":firmware_image_type",
 )
 
+# This constraint specifies whether we're building for a dev or prod board.
+constraint_setting(
+    name = "board_class",
+    # Default to prod for now; eventually we may want to update all call sites
+    # and force the caller to explicitly declare which variant to build.
+    default_constraint_value = ":prod",
+)
+
+constraint_value(
+    name = "dev",
+    constraint_setting = ":board_class",
+)
+
+constraint_value(
+    name = "prod",
+    constraint_setting = ":board_class",
+)
+
+# Rustc flags to add based on the dev/prod board class.
+# This is intended to be used inside a `select()` statement.
+rustc_dev_prod_flags_select = {
+    # Enable the "gbl_dev" feature for all dev targets.
+    ":dev": [
+        "--cfg",
+        "feature=\"gbl_dev\"",
+    ],
+    # Prod is the absence of the dev feature.
+    # Rust features should be additive; in this case we consider prod to be
+    # the default featureset, and adding "dev" on top enables additional
+    # dev-only functionality e.g. extra logging, fastboot over TCP, etc.
+    ":prod": [],
+}
+
 host_x86_64_constraint_values = [
     "@platforms//os:linux",
     "@platforms//cpu:x86_64",
@@ -107,26 +140,54 @@ config_setting(
     constraint_values = elf_riscv64_constraint_values,
 )
 
-# The following will be passed to "bazel build --platform=<>" argument to
-# configure building for specific architecture and image type.
 platform(
-    name = "gbl_uefi_x86_64",
-    constraint_values = uefi_x86_64_constraint_values,
+    name = "host_x86_64_dev",
+    constraint_values = host_x86_64_constraint_values + [":dev"],
 )
 
 platform(
-    name = "gbl_uefi_x86_32",
-    constraint_values = uefi_x86_32_constraint_values,
+    name = "host_x86_64_prod",
+    constraint_values = host_x86_64_constraint_values + [":prod"],
 )
 
 platform(
-    name = "gbl_uefi_aarch64",
-    constraint_values = uefi_aarch64_constraint_values,
+    name = "gbl_uefi_x86_64_dev",
+    constraint_values = uefi_x86_64_constraint_values + [":dev"],
 )
 
 platform(
-    name = "gbl_elf_riscv64",
-    constraint_values = elf_riscv64_constraint_values,
+    name = "gbl_uefi_x86_64_prod",
+    constraint_values = uefi_x86_64_constraint_values + [":prod"],
+)
+
+platform(
+    name = "gbl_uefi_x86_32_dev",
+    constraint_values = uefi_x86_32_constraint_values + [":dev"],
+)
+
+platform(
+    name = "gbl_uefi_x86_32_prod",
+    constraint_values = uefi_x86_32_constraint_values + [":prod"],
+)
+
+platform(
+    name = "gbl_uefi_aarch64_dev",
+    constraint_values = uefi_aarch64_constraint_values + [":dev"],
+)
+
+platform(
+    name = "gbl_uefi_aarch64_prod",
+    constraint_values = uefi_aarch64_constraint_values + [":prod"],
+)
+
+platform(
+    name = "gbl_elf_riscv64_dev",
+    constraint_values = elf_riscv64_constraint_values + [":dev"],
+)
+
+platform(
+    name = "gbl_elf_riscv64_prod",
+    constraint_values = elf_riscv64_constraint_values + [":prod"],
 )
 
 bool_setting(
@@ -303,6 +364,7 @@ rust_toolchain(
     default_edition = "2021",
     dylib_ext = ".so",
     exec_triple = "x86_64-unknown-linux-gnu",
+    extra_rustc_flags = select(rustc_dev_prod_flags_select),
     global_allocator_library = None,
     rust_doc = "@rust_prebuilts//:bin/rustdoc",
     rust_std = "@rust_prebuilts//:prebuilt_stdlibs",
@@ -337,7 +399,7 @@ rust_toolchain(
         # Disable default sysroot. We'll pass sysroot explicitly via the `rust_std` field below.
         "--sysroot",
         "/dev/null",
-    ],
+    ] + select(rustc_dev_prod_flags_select),
     global_allocator_library = None,
     rust_doc = "@rust_prebuilts//:bin/rustdoc",
     rust_std = "@rust_prebuilts//:x86_64-unknown-uefi_prebuilt_stdlibs",
@@ -368,7 +430,7 @@ rust_toolchain(
         # Disable default sysroot. We'll pass sysroot explicitly via the `rust_std` field below.
         "--sysroot",
         "/dev/null",
-    ],
+    ] + select(rustc_dev_prod_flags_select),
     global_allocator_library = None,
     rust_doc = "@rust_prebuilts//:bin/rustdoc",
     # Need to use our own sysroot because we have a custom patch that needs to be applied for std
@@ -406,7 +468,7 @@ rust_toolchain(
         # Disable default sysroot. We'll pass sysroot explicitly via the `rust_std` field below.
         "--sysroot",
         "/dev/null",
-    ],
+    ] + select(rustc_dev_prod_flags_select),
     global_allocator_library = None,
     rust_doc = "@rust_prebuilts//:bin/rustdoc",
     rust_std = "@rust_prebuilts//:aarch64-unknown-uefi_prebuilt_stdlibs",
@@ -437,7 +499,7 @@ rust_toolchain(
         # Disable default sysroot. We'll pass sysroot explicitly via the `rust_std` field below.
         "--sysroot",
         "/dev/null",
-    ],
+    ] + select(rustc_dev_prod_flags_select),
     global_allocator_library = None,
     rust_doc = "@rust_prebuilts//:bin/rustdoc",
     # Need to use our own built sysroot because we are using a custom spec below.

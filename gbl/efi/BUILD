@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-load("@gbl//toolchain:gbl_toolchain.bzl", "build_with_platform")
+load("@gbl//toolchain:gbl_toolchain.bzl", "build_with_platform", "dev_board_test")
 load("@gbl//toolchain:gbl_workspace_util.bzl", "ANDROID_RUST_LINTS")
 load("@gbl_llvm_prebuilts//:info.bzl", "gbl_llvm_tool_path")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
@@ -66,6 +66,11 @@ rust_test(
         "@gbl//libefi:mocks",
         "@mockall",
     ],
+)
+
+dev_board_test(
+    name = "test_dev",
+    target = ":test",
 )
 
 # The UEFI application target.
@@ -136,35 +141,63 @@ genrule(
 )
 
 build_with_platform(
-    name = "x86_64",
-    platform = "@gbl//toolchain:gbl_uefi_x86_64",
+    name = "x86_64_dev",
+    platform = "@gbl//toolchain:gbl_uefi_x86_64_dev",
     deps = [":gbl_efi"],
 )
 
 build_with_platform(
-    name = "x86_32",
-    platform = "@gbl//toolchain:gbl_uefi_x86_32",
+    name = "x86_64_prod",
+    platform = "@gbl//toolchain:gbl_uefi_x86_64_prod",
     deps = [":gbl_efi"],
 )
 
 build_with_platform(
-    name = "aarch64",
-    platform = "@gbl//toolchain:gbl_uefi_aarch64",
+    name = "x86_32_dev",
+    platform = "@gbl//toolchain:gbl_uefi_x86_32_dev",
     deps = [":gbl_efi"],
 )
 
 build_with_platform(
-    name = "riscv64",
-    platform = "@gbl//toolchain:gbl_elf_riscv64",
+    name = "x86_32_prod",
+    platform = "@gbl//toolchain:gbl_uefi_x86_32_prod",
+    deps = [":gbl_efi"],
+)
+
+build_with_platform(
+    name = "aarch64_dev",
+    platform = "@gbl//toolchain:gbl_uefi_aarch64_dev",
+    deps = [":gbl_efi"],
+)
+
+build_with_platform(
+    name = "aarch64_prod",
+    platform = "@gbl//toolchain:gbl_uefi_aarch64_prod",
+    deps = [":gbl_efi"],
+)
+
+build_with_platform(
+    name = "riscv64_dev",
+    platform = "@gbl//toolchain:gbl_elf_riscv64_dev",
+    deps = [":gbl_efi"],
+)
+
+build_with_platform(
+    name = "riscv64_prod",
+    platform = "@gbl//toolchain:gbl_elf_riscv64_prod",
     deps = [":gbl_efi"],
 )
 
 filegroup(
     name = "all_platforms",
     srcs = [
-        ":aarch64",
-        ":riscv64",
-        ":x86_32",
-        ":x86_64",
+        ":aarch64_dev",
+        ":aarch64_prod",
+        ":riscv64_dev",
+        ":riscv64_prod",
+        ":x86_32_dev",
+        ":x86_32_prod",
+        ":x86_64_dev",
+        ":x86_64_prod",
     ],
 )
