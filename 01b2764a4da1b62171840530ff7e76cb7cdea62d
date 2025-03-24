@@ -33,6 +33,23 @@
       "message": "Can we isolate fdt/reg specific logic from AVF implementation by extending GBL\u0027s `libfdt` with something like this:\n\n```\npub fn set_reg_property(\u0026mut self, path: \u0026str, name: \u0026CStr, addr_cells: usize, size_cells: usize, region: \u0026[u8]) -\u003e Result\u003c()\u003e;\n```\n\nWhat do you think?",
       "revId": "01b2764a4da1b62171840530ff7e76cb7cdea62d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fde0913_74e0712d",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-24T16:25:08Z",
+      "side": 1,
+      "message": "This may be a bit painful to support if we want to extend/modify tests here. Could we generate min dt from dts like it\u0027s done in [fdt tests](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libfdt/test/gen_test_dtb.sh). Then you can use it here similartly to [libgbl dt tests](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libgbl/src/device_tree.rs;l\u003d317).",
+      "revId": "01b2764a4da1b62171840530ff7e76cb7cdea62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
