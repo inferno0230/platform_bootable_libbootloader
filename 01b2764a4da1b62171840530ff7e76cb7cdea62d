@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c6adf8_2217d58b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-24T14:05:43Z",
+      "side": 1,
+      "message": "I think it should be useful to extend GBL\u0027s `libfdt` by providing type-speicifc calls like this. What do you think on creating `fdt_get_property_u32(...)` in `libfdt` to re-use it here?",
+      "revId": "01b2764a4da1b62171840530ff7e76cb7cdea62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3188bf2_0be4c9fd",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-24T14:05:43Z",
+      "side": 1,
+      "message": "Can we isolate fdt/reg specific logic from AVF implementation by extending GBL\u0027s `libfdt` with something like this:\n\n```\npub fn set_reg_property(\u0026mut self, path: \u0026str, name: \u0026CStr, addr_cells: usize, size_cells: usize, region: \u0026[u8]) -\u003e Result\u003c()\u003e;\n```\n\nWhat do you think?",
+      "revId": "01b2764a4da1b62171840530ff7e76cb7cdea62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
