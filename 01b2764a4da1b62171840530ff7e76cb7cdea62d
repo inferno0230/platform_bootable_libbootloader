@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "270a3b1d_263d2abf",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-03-26T16:59:53Z",
+      "side": 1,
+      "message": "Added a new method which returns an iterator over `u32` represented by the property. Since a single `u32` value is a more specific case of a `u32` array, an iterator makes sense as a more generic API.",
+      "parentUuid": "92c6adf8_2217d58b",
+      "revId": "01b2764a4da1b62171840530ff7e76cb7cdea62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3188bf2_0be4c9fd",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 3
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e976443_aaa23f7b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-03-26T16:59:53Z",
+      "side": 1,
+      "message": "I have added `fdt_encode_cell_sized_property` as a more generic function that encodes values into u32 cells.",
+      "parentUuid": "c3188bf2_0be4c9fd",
+      "revId": "01b2764a4da1b62171840530ff7e76cb7cdea62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fde0913_74e0712d",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 3
@@ -48,6 +84,24 @@
       "writtenOn": "2025-03-24T16:25:08Z",
       "side": 1,
       "message": "This may be a bit painful to support if we want to extend/modify tests here. Could we generate min dt from dts like it\u0027s done in [fdt tests](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libfdt/test/gen_test_dtb.sh). Then you can use it here similartly to [libgbl dt tests](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libgbl/src/device_tree.rs;l\u003d317).",
+      "revId": "01b2764a4da1b62171840530ff7e76cb7cdea62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c40094d_25602659",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-03-26T16:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fde0913_74e0712d",
       "revId": "01b2764a4da1b62171840530ff7e76cb7cdea62d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
