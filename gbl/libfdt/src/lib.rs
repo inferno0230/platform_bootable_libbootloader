@@ -98,6 +98,57 @@ fn fdt_subnode_offset(fdt: &[u8], parent: c_int, name: &str) -> Result<c_int> {
     })
 }
 
+// Helper function used to set property bytes when sizes differ
+fn reverse_copy_bytes(src: &[u8], dst: &mut [u8]) -> Result<()> {
+    let src_iter = src.iter().rev().map(|v| Some(v)).chain(core::iter::repeat(None));
+    let dst_iter = dst.iter_mut().rev().map(|v| Some(v)).chain(core::iter::repeat_with(|| None));
+    for (s, d) in src_iter.zip(dst_iter) {
+        match (s, d) {
+            (Some(sv), Some(dv)) => *dv = *sv,
+            (None, Some(dv)) => *dv = 0,
+            (Some(sv), None) => {
+                if *sv != 0 {
+                    return Err(Error::InvalidInput);
+                }
+            }
+            (None, None) => break,
+        }
+    }
+    Ok(())
+}
+
+/// Encode a slice of values into a cell sized property (eg. `reg`).
+pub fn fdt_encode_cell_sized_property(
+    cells: &[u32],
+    values: &[usize],
+    buffer: &mut [u8],
+) -> Result<()> {
+    const FDT_CELL_SIZE: usize = 4; // 4 bytes per cell
+    let num_tuple_items = cells.len();
+    if cells.is_empty() || values.is_empty() || values.len() % num_tuple_items != 0 {
+        return Err(Error::InvalidInput.into());
+    }
+
+    let num_tuples = values.len() / num_tuple_items;
+    let cells_per_tuple = cells.iter().sum::<u32>() as usize;
+    if buffer.len() < num_tuples * cells_per_tuple * FDT_CELL_SIZE {
+        return Err(Error::BadBufferSize);
+    }
+
+    let mut prop_offset = 0usize;
+    // Encode values
+    for (value, buffer_cells) in values.into_iter().zip(cells.iter().cycle()) {
+        let num_buffer_bytes: usize =
+            FDT_CELL_SIZE.checked_mul(*buffer_cells as usize).ok_or(Error::InvalidInput)?;
+        reverse_copy_bytes(
+            &value.to_be_bytes(),
+            &mut buffer[prop_offset..prop_offset + num_buffer_bytes],
+        )?;
+        prop_offset += num_buffer_bytes;
+    }
+    Ok(())
+}
+
 /// Rust wrapper for the FDT header data.
 #[repr(transparent)]
 #[derive(Debug, Copy, Clone, Immutable, IntoBytes, KnownLayout, FromBytes, PartialEq)]
@@ -204,6 +255,16 @@ impl<'a, T: AsRef<[u8]> + 'a> Fdt<T> {
             }),
             _ => Err(map_result(len).unwrap_err()),
         }
+    }
+
+    /// Treat the property value as a u32 array and yield individual u32s.
+    pub fn get_property_iter_u32(
+        &self,
+        path: &str,
+        name: &CStr,
+    ) -> Result<impl Iterator<Item = u32> + 'a> {
+        let bytes = self.get_property(path, name)?;
+        Ok(bytes.chunks_exact(size_of::<u32>()).map(|b| u32::from_be_bytes(b.try_into().unwrap())))
     }
 
     /// Find the offset of a node by a given node path.
@@ -491,6 +552,29 @@ mod test {
     }
 
     #[test]
+    fn test_get_property_iter_u32() {
+        let init = include_bytes!("../test/data/base.dtb").to_vec();
+        let mut fdt_buf = vec![0u8; init.len()];
+        let fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
+
+        assert_eq!(
+            fdt.get_property_iter_u32("/dev-2/dev-2.2/dev-2.2.1", c"property-2")
+                .unwrap()
+                .collect::<Vec<u32>>(),
+            vec![0x11223344, 0x55667788, 0x99AABBCC]
+        );
+
+        // Any property can be read as u32s
+        assert!(fdt
+            .get_property_iter_u32("/dev-2/dev-2.2/dev-2.2.1", c"property-1")
+            .unwrap()
+            .next()
+            .is_some());
+        // Non exists
+        assert!(fdt.get_property_iter_u32("/", c"non-existent").is_err());
+    }
+
+    #[test]
     fn test_set_property() {
         let init = include_bytes!("../test/data/base.dtb").to_vec();
         let mut fdt_buf = vec![0u8; init.len() + 512];
@@ -721,5 +805,34 @@ mod test {
             Err(Error::Other(Some(MAXIMUM_OVERLAYS_ERROR_MSG))),
             "too many overlays isn't handled"
         );
+    }
+
+    #[test]
+    fn test_fdt_encode_cell_sized_property() {
+        let mut buffer = [0u8; 48];
+        fdt_encode_cell_sized_property(&[2, 1], &[0xABABABAB12121212, 0x12345678], &mut buffer)
+            .unwrap();
+        let vals = buffer
+            .chunks_exact(size_of::<u32>())
+            .take(3)
+            .map(|b| u32::from_be_bytes(b.try_into().unwrap()))
+            .collect::<Vec<_>>();
+        assert_eq!(vals, vec![0xABABABAB, 0x12121212, 0x12345678]);
+
+        fdt_encode_cell_sized_property(&[2, 2], &[1, 2, 3, 4, 5, 6], &mut buffer).unwrap();
+        let vals = buffer
+            .chunks_exact(size_of::<u32>())
+            .take(12)
+            .map(|b| u32::from_be_bytes(b.try_into().unwrap()))
+            .collect::<Vec<_>>();
+        assert_eq!(vals, vec![0, 1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6]);
+
+        fdt_encode_cell_sized_property(&[1, 3, 1], &[1, 2, 3, 4, 5, 6], &mut buffer).unwrap();
+        let vals = buffer
+            .chunks_exact(size_of::<u32>())
+            .take(10)
+            .map(|b| u32::from_be_bytes(b.try_into().unwrap()))
+            .collect::<Vec<_>>();
+        assert_eq!(vals, vec![1, 0, 0, 2, 3, 4, 0, 0, 5, 6]);
     }
 }
