@@ -16,6 +16,24 @@
       "message": "Why do you need this unsafe code? Can\u0027t you just do something like:\n\n```rust\nlet mut buf \u003d [MaybeUninit::new(0u8); 10];\nlet imbuf \u003d ImageBuffer::new(buf.as_mut());\n```",
       "revId": "90466a97418acab2c6221083e11bc99bc032d9f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf4bf0f_d932afc7",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-03-26T18:53:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbd5c23e_ae1a2bb3",
+      "revId": "90466a97418acab2c6221083e11bc99bc032d9f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
