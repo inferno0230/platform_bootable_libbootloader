@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0da0348_f2e8b97c",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-26T22:30:06Z",
+      "side": 1,
+      "message": "`kernel_range` is already [have](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libgbl/src/android_boot/load.rs;l\u003d117) page aligned size, so I think we should be able to skip `padded_size` here?",
+      "revId": "57f9f3b091c295698ef284aa9cf4d7e30f82c962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f82ffc52_9a841c77",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-26T22:30:06Z",
+      "side": 1,
+      "message": "nit: I think it may be useful to add a quick comment about PVMFW result buffer alignment requirement here with some link.",
+      "fixSuggestions": [
+        {
+          "fixId": "18cfe402_3f842f60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "    // PVMFW result buffer must be aligned to 4K, see\n    // https://android.googlesource.com/platform/external/avb/+/refs/heads/master/libavb/avb_pvmfw.h#102\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57f9f3b091c295698ef284aa9cf4d7e30f82c962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
