@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d41ce61_cd01e2ce",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-03-26T16:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "722cff9c_2ad1facd",
+      "revId": "1a1dfd05e210f56a8917a42243e58cf4900160ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0db440ea_0b245d87",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-19T19:59:36Z",
       "side": 1,
       "message": "Let\u0027s simplify it to use the exact type (`*u8`), so we can avoid generic type here?\n\nWe can also redesign it a bit to better match our usage pattern:\n```\nfn ensure_is_aligned(data: \u0026[u8], alignment: usize) -\u003e Result\u003c()\u003e;\n\n// usage\nensure_is_aligned(...)?;\n```",
+      "revId": "1a1dfd05e210f56a8917a42243e58cf4900160ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e356be_3672eab4",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-03-26T16:58:47Z",
+      "side": 1,
+      "message": "I have removed this function in favor of `align_offset` method.",
+      "parentUuid": "0db440ea_0b245d87",
       "revId": "1a1dfd05e210f56a8917a42243e58cf4900160ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97a376a0_5af89d15",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-03-26T16:58:47Z",
+      "side": 1,
+      "message": "Added the constant to protocol header and docs. \n\n\u003e Also, ops.get_image_buffer() falls back to UEFI allocation. So, we should define the constant here as well to describe the alignment.\n\nThis CL already adds a new enum variant to `ImageName` enum in `gbl/libgbl/src/constants.rs` - I assume that\u0027s what you\u0027re referring to? Or should it be added in other places?",
+      "parentUuid": "620fa6a3_22270c44",
+      "revId": "1a1dfd05e210f56a8917a42243e58cf4900160ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40d94b2a_ff26d0ea",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 3
@@ -65,6 +119,24 @@
       "writtenOn": "2025-03-19T19:59:36Z",
       "side": 1,
       "message": "Let\u0027s cover it with a separate test, so failures are more user-friendly?",
+      "revId": "1a1dfd05e210f56a8917a42243e58cf4900160ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ba6e69_f14030a3",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-03-26T16:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40d94b2a_ff26d0ea",
       "revId": "1a1dfd05e210f56a8917a42243e58cf4900160ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
