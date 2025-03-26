@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dfc590c_bce82c84",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-03-26T16:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0d94254_84f4725e",
+      "revId": "470ee0a9fcb09e964d00e84aaec799383426689c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c92a3aa_8495def8",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-19T15:04:44Z",
       "side": 1,
       "message": "This module tests both `a` and `b` boot flows. Hardcoding `a` can lead to a mismatch: the `b` slot index may be passed to `android_load_verify`, while `ops.get_current_slot()` returns `a`, which is incorrect.\n\nCurrently, except for PVMFW with this change, we do not use `ops.get_current_slot()` during the boot `load` stage, so this issue does not occur. However, this may change in the future.\n\nCan we do something like `slot(\u0027a\u0027 + slot_nr)` here to avoid hardcoding?",
+      "revId": "470ee0a9fcb09e964d00e84aaec799383426689c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2db87af_58d22111",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-03-26T16:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c92a3aa_8495def8",
       "revId": "470ee0a9fcb09e964d00e84aaec799383426689c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
