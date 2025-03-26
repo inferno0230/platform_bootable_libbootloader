@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f46979_fcc4ae9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-26T21:39:14Z",
+      "side": 1,
+      "message": "nit: `pvmfe` -\u003e `pvmfw`",
+      "revId": "0561e9b0365de5b08884f625660bea35ba8fed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47bc0ed9_7bc3f882",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-26T21:39:14Z",
+      "side": 1,
+      "message": "We may also avoid introducing a dedicated `find_pvmfw_partition()`. It seems easier to do it here the same way it\u0027s done for `dtb`/`dtbo` from above.\n\nIt will help to keep all optional partitions discovery logic consistent. `slotted_part()` is also a useful utility to re-use.\n\nWould something like this make sense?\n\n```\n// Loads pvmfw.\nlet pvmfw_part \u003d slotted_part(\"pvmfw\", slot)?;\nlet (pvmfw, remains) \u003d load_entire_part(ops, \u0026pvmfw_part, \u0026mut remains[..])?;\nif pvmfw.len() \u003e 0 {\n    partitions.try_push_preloaded(c\"pvmfw\", \u0026pvmfw[..])?;\n}\n```",
+      "revId": "0561e9b0365de5b08884f625660bea35ba8fed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
