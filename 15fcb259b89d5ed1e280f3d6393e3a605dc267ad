@@ -45,6 +45,29 @@
       },
       "revId": "15fcb259b89d5ed1e280f3d6393e3a605dc267ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5b841e_5932f3e6",
+        "filename": "gbl/docs/gbl_efi_pvm_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-03-27T16:43:39Z",
+      "side": 1,
+      "message": "Please don\u0027t add support for `/avf/reference`. With SecretKeeper API v2, there is now a CPU arch agnostic way for the host to discover the version number, which should be used by future releases so this ABI based on the DT host is only supported by userspace for backwards compat and shouldn\u0027t be supported by GBL.",
+      "range": {
+        "startLine": 184,
+        "startChar": 51,
+        "endLine": 185,
+        "endChar": 64
+      },
+      "revId": "15fcb259b89d5ed1e280f3d6393e3a605dc267ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
