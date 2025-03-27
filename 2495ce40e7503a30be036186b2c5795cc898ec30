@@ -16,6 +16,29 @@
       "message": "I really struggled to get Bazel to do what I wanted here, so I\u0027m not at all sure this is the best way to do it, but it seems to work well enough to be a starting point.",
       "revId": "2495ce40e7503a30be036186b2c5795cc898ec30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de2a70fc_a5ac1749",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-27T16:59:49Z",
+      "side": 1,
+      "message": "I don\u0027t really understand why, but changing the `build_and_run` [cfg value](https://r.android.com/c/platform/bootable/libbootloader/+/3563230/4/gbl/toolchain/build_and_run_tests.bzl#51) changed this behavior such that tests started seeing the real `BUILD_NUMBER` rather than the test `DEFAULT_BUILD_ID`, which caused test failures since they were expecting `DEFAULT_BUILD_ID` everywhere.\n\nThe easiest fix seemed to be to adjust this so that the tests use the same logic as the code to fetch the build number.",
+      "range": {
+        "startLine": 327,
+        "startChar": 14,
+        "endLine": 327,
+        "endChar": 26
+      },
+      "revId": "2495ce40e7503a30be036186b2c5795cc898ec30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
