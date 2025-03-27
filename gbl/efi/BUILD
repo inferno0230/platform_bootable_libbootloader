@@ -24,6 +24,7 @@ package(
 rust_library(
     name = "libgbl_efi",
     srcs = glob(["src/**/*.rs"]),
+    crate_features = ["gbl_efi_enable_slot"],
     crate_name = "gbl_efi",
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
