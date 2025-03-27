@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83b605a1_f6f8b678",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-03-27T16:22:09Z",
+      "side": 1,
+      "message": "To avoid confusion, it\u0027s fine using the terminology of \"pVM\" internally but this isn\u0027t actually dealing with protected VMs. Could we name this protocol \"pvmfw\" or - more generically - \"AVF\"?",
+      "range": {
+        "startLine": 232,
+        "startChar": 32,
+        "endLine": 232,
+        "endChar": 35
+      },
+      "revId": "15fcb259b89d5ed1e280f3d6393e3a605dc267ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40347d84_1d48bd66",
         "filename": "gbl/docs/gbl_efi_pvm_protocol.md",
         "patchSetId": 3
