@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "52a6b29f_10ed0f50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-27T17:37:22Z",
+      "side": 1,
+      "message": "Oh probably the manifest adjustments are taking place so they might have locked this one down to avoid last-minute changes. I\u0027ll look into how to switch this to the new workflow.",
+      "parentUuid": "c2d15a90_11c639e5",
+      "revId": "2495ce40e7503a30be036186b2c5795cc898ec30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "de2a70fc_a5ac1749",
         "filename": "gbl/libgbl/src/android_boot/load.rs",
         "patchSetId": 4
