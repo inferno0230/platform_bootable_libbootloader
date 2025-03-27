@@ -49,6 +49,202 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4205edcf_40c98e69",
+        "filename": "gbl/docs/gbl_efi_pvm_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-27T21:21:00Z",
+      "side": 1,
+      "message": "Is this true for all production devices, or just those that use the Android VM solutions? I had thought some vendors used their own VM mechanisms instead but I could definitely be mistaken",
+      "range": {
+        "startLine": 13,
+        "startChar": 52,
+        "endLine": 14,
+        "endChar": 51
+      },
+      "revId": "15fcb259b89d5ed1e280f3d6393e3a605dc267ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513a663c_3ba69b4d",
+        "filename": "gbl/docs/gbl_efi_pvm_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-27T21:21:00Z",
+      "side": 1,
+      "message": "nit: I think UEFI docs tend to column-align the field names in documentation, i.e.\n\n```\ntypedef struct _GBL_EFI_PVM_PROTOCOL {\n  UINT64                                    Revision;\n  GBL_EFI_PVM_READ_VENDOR_DICE_HANDOVER     ReadVendorDiceHandover;\n  GBL_EFI_PVM_READ_SECRETKEEPER_PUBLIC_KEY  ReadSecretKeeperPublicKey;\n} GBL_EFI_PVM_PROTOCOL;\n```\n\nI\u0027m looking at https://uefi.org/specs/UEFI/2.10/13_Protocols_Media_Access.html#disk-i-o-2-protocol for example",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 69
+      },
+      "revId": "15fcb259b89d5ed1e280f3d6393e3a605dc267ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "794a7738_29b4ddcd",
+        "filename": "gbl/docs/gbl_efi_pvm_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-27T21:21:00Z",
+      "side": 1,
+      "message": "nit: for GBL, the acronym functions as the project name so we would just say \"GBL\" rather than \"the GBL\" in cases like this\n\n(same throughout the rest of the document)",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bc4f7739_b6d08d2b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_pvm_protocol.md",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "wrapped by GBL with the pvmfw layer.\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_pvm_protocol.md",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "by GBL.\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_pvm_protocol.md",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "wrapped by GBL with the pvmfw layer.\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_pvm_protocol.md",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "Retrieves the Secret Keeper public key to be used in the VM reference DT built by\nGBL.\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_pvm_protocol.md",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 186,
+                "endChar": 0
+              },
+              "replacement": "method is used by GBL to obtain the Secret Keeper public key from the FW. It is\nalso GBL\u0027s responsibility to ensure that the same public key is included under the\n`/avf/reference` node in the HLOS device tree.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15fcb259b89d5ed1e280f3d6393e3a605dc267ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2072ae7_165458b9",
+        "filename": "gbl/docs/gbl_efi_pvm_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-27T21:21:00Z",
+      "side": 1,
+      "message": "This section is excellent, thank you for the detailed documentation and references!",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "15fcb259b89d5ed1e280f3d6393e3a605dc267ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ce63b5_a50273cd",
+        "filename": "gbl/docs/gbl_efi_pvm_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-27T21:21:00Z",
+      "side": 1,
+      "message": "What is the expected behavior if these criteria change in the future? e.g. will we have to uprev this protocol version in order to indicate that the expected implementation has changed, or will this protocol remain the same but if the implementation doesn\u0027t update the provided handover then booting the pVM will fail later on in the boot flow?",
+      "range": {
+        "startLine": 107,
+        "startChar": 78,
+        "endLine": 109,
+        "endChar": 41
+      },
+      "revId": "15fcb259b89d5ed1e280f3d6393e3a605dc267ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa9a2e8_ecdfaac9",
+        "filename": "gbl/docs/gbl_efi_pvm_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-27T21:21:00Z",
+      "side": 1,
+      "message": "nit: this wording feels slightly awkward, I might split this into a catchall clause at the end. Also I think UEFI docs typically format this section as a markdown table, so it might look something like:\n\n```\n|                         |                  |\n| ----------------------- | ---------------- |\n| `EFI_SUCCESS`           | Handover was successfully written.    |\n| `EFI_BUFFER_TOO_SMALL`  | The buffer is too small; `HandoverSize` has been updated with the required size. |\n| Other                   | Error loading DICE handover; GBL will refuse to boot   |\n```",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 69
+      },
+      "revId": "15fcb259b89d5ed1e280f3d6393e3a605dc267ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d5b841e_5932f3e6",
         "filename": "gbl/docs/gbl_efi_pvm_protocol.md",
         "patchSetId": 3
@@ -66,6 +262,23 @@
         "endLine": 185,
         "endChar": 64
       },
+      "revId": "15fcb259b89d5ed1e280f3d6393e3a605dc267ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c786f13_4ef4b2f6",
+        "filename": "gbl/docs/gbl_efi_pvm_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-27T21:21:00Z",
+      "side": 1,
+      "message": "Same here re: markdown table and catch-all section at the end",
       "revId": "15fcb259b89d5ed1e280f3d6393e3a605dc267ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
