@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d2fd38_ee350c84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-27T16:49:12Z",
+      "side": 1,
+      "message": "I really struggled to get Bazel to do what I wanted here, so I\u0027m not at all sure this is the best way to do it, but it seems to work well enough to be a starting point.",
+      "revId": "2495ce40e7503a30be036186b2c5795cc898ec30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
