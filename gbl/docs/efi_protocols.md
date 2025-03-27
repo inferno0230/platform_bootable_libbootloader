@@ -223,3 +223,11 @@ This protocol delegates some of AVB-related logic to the firmware, including
 tasks such as verifying public keys, handling verification results, and
 managing the device’s secure state (e.g., ROT, lock state, rollback indexes,
 etc.).
+
+### GblPvmProtocol
+
+* [`GBL_EFI_PVM_PROTOCOL`](./gbl_pvm_protocol.md)
+* required for production devices: enables PVM-related firmware callbacks.
+
+This protocol delegates some of pVM-related logic to the firmware to ensure
+integrity of the pVMs running by Android Virtualization Framework.
