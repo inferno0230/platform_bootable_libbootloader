@@ -16,6 +16,24 @@
       "message": "I don\u0027t have +2 permission. Adding @dpursell for help.",
       "revId": "5ecb933267e9b07d584f5cdf163673cc9ad4b184",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf77d7b_9171fddf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-27T20:33:10Z",
+      "side": 1,
+      "message": "I think submit has been disabled here due to our AOSP workflow changes, I\u0027ll check with Ram and see if we\u0027re ready to go with the new manifest yet.",
+      "parentUuid": "30f73bd9_d24b4202",
+      "revId": "5ecb933267e9b07d584f5cdf163673cc9ad4b184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
