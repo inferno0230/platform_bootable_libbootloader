@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40347d84_1d48bd66",
+        "filename": "gbl/docs/gbl_efi_pvm_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-03-27T13:17:03Z",
+      "side": 1,
+      "message": "```suggestion\nconfiguration to share with the Android Virtualization Framework, it still\nrelies on the firmware through this protocol to get certain configuration.\n```",
+      "range": {
+        "startLine": 8,
+        "startChar": 69,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "15fcb259b89d5ed1e280f3d6393e3a605dc267ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
