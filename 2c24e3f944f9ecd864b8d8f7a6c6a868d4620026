@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d3d776_10fd4d01",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-28T00:02:46Z",
+      "side": 1,
+      "message": "I played around with this a little bit, unfortunately Bazel intentionally makes it quite difficult to do this.\n\nYou can\u0027t define macros, functions, or loops directly in a BUILD file here, and defining them in a separate .bzl file takes multiple levels of indirection (you have to define the rule/macro itself, which then points to the separate implementation function) which seems more complex then helpful.\n\nThe one exception is that BUILD files do allow list comprehensions, but I also find this somewhat hard to read:\n\n```\n# Example 1: simple list comprehension, could repeat this for each arch\n[build_with_platform(\n    name \u003d \"x86_64_{}\".format(board_class),\n    platform \u003d \"@gbl//toolchain:gbl_uefi_x86_64_{}\".format(board_class),\n    deps \u003d [\":gbl_efi\"],\n) for board_class in [\"dev\", \"prod\"]]\n\n# Example 2: all targets in a single more complex list comprehension\n[build_with_platform(\n    name \u003d \"{}_{}\".format(arch, board_class),\n    platform \u003d \"@gbl//toolchain:gbl_{}_{}_{}\".format(format, arch, board_class),\n    deps \u003d [\":gbl_efi\"],\n) for arch, format in [\n    [\n        \"aarch64\",\n        \"uefi\",\n    ],\n    [\n        \"riscv64\",\n        \"elf\",\n    ],\n    [\n        \"x86_32\",\n        \"uefi\",\n    ],\n    [\n        \"x86_64\",\n        \"uefi\",\n    ],\n] for board_class in [\n    \"dev\",\n    \"prod\",\n]]\n```\n\nSo as much as I\u0027d love to avoid quite so much repetition here, I think the readability burden of the alternatives is too high.",
+      "parentUuid": "245e3acf_b7351e0f",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 1
+      },
+      "revId": "2c24e3f944f9ecd864b8d8f7a6c6a868d4620026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8419655_72e3fcbf",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-03-27T22:44:54Z",
       "side": 1,
       "message": "Another code golf nit: could these be generalized/parametrized?",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 1
+      },
+      "revId": "2c24e3f944f9ecd864b8d8f7a6c6a868d4620026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0cfb2c8_615c9f1b",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-28T00:02:46Z",
+      "side": 1,
+      "message": "Same problem 😞 If there was a way to create a single macro that could be generic enough to allow dev/prod looping over any arbitrary rule I think that would be worth it, but I can\u0027t figure out a way to do that.\n\nI\u0027ll keep noodling on it though, it really does seem annoying to have to do all this repetition.",
+      "parentUuid": "d8419655_72e3fcbf",
       "range": {
         "startLine": 143,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f714257_301702bf",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-28T00:02:46Z",
+      "side": 1,
+      "message": "Good idea, did a simple pass for now to extract the common stuff, it might be worth a more thorough de-dup of some of these rules at some point as well.",
+      "parentUuid": "96283b48_1acf0807",
+      "range": {
+        "startLine": 367,
+        "startChar": 4,
+        "endLine": 367,
+        "endChar": 60
+      },
+      "revId": "2c24e3f944f9ecd864b8d8f7a6c6a868d4620026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ff5754c_1af08b61",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-03-27T22:44:54Z",
       "side": 1,
       "message": "Do we clarify anywhere that building with an aarch64 host is not supported? I don\u0027t think that matters for any of us at the moment, but we should highlight it somewhere.",
+      "range": {
+        "startLine": 271,
+        "startChar": 11,
+        "endLine": 271,
+        "endChar": 81
+      },
+      "revId": "2c24e3f944f9ecd864b8d8f7a6c6a868d4620026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc42f93_99870419",
+        "filename": "gbl/toolchain/gbl_toolchain.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-28T00:02:46Z",
+      "side": 1,
+      "message": "Good idea, will do.",
+      "parentUuid": "6ff5754c_1af08b61",
       "range": {
         "startLine": 271,
         "startChar": 11,
