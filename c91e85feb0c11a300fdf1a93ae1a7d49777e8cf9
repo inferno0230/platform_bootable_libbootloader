@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a30f92c_3cdb5899",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-28T01:13:15Z",
+      "side": 1,
+      "message": "Will do so as a part of b/406874647",
+      "revId": "c91e85feb0c11a300fdf1a93ae1a7d49777e8cf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7f5f3f_4cd5926f",
+        "filename": "gbl/toolchain/gbl_toolchain.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-28T01:13:15Z",
+      "side": 1,
+      "message": "What this `CcInfo` is used for here?",
+      "revId": "c91e85feb0c11a300fdf1a93ae1a7d49777e8cf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
