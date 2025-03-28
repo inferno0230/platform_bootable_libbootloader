@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e199fa95_e0173390",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-28T19:13:24Z",
+      "side": 1,
+      "message": "Re-uploaded aosp/3562843. Continue the discussions in this bug.",
+      "revId": "420ca67cddf06b8b508de9d1f2db5e3fe94f3a9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
