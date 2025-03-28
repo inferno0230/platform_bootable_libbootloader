@@ -223,3 +223,11 @@ This protocol delegates some of AVB-related logic to the firmware, including
 tasks such as verifying public keys, handling verification results, and
 managing the device’s secure state (e.g., ROT, lock state, rollback indexes,
 etc.).
+
+### GblAvfProtocol
+
+* [`GBL_EFI_AVF_PROTOCOL`](./gbl_avf_protocol.md)
+* required for devices that support AVF
+
+This protocol delegates some of AVF-related logic to the firmware to ensure
+integrity of the pVMs running by Android Virtualization Framework.
