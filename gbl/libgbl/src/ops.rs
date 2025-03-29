@@ -592,7 +592,7 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         self.ops.select_device_trees(components_registry)
     }
 
-    fn read_from_partition_sync(
+    async fn read_from_partition(
         &mut self,
         part: &str,
         off: u64,
@@ -606,7 +606,20 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
                     .ok_or(Error::OutOfRange)?;
                 Ok(out.clone_from_slice(buf))
             }
-            _ => self.ops.read_from_partition_sync(part, off, out),
+            _ => self.ops.read_from_partition(part, off, out).await,
+        }
+    }
+
+    /// Writes data to a partition.
+    async fn write_to_partition(&mut self, _: &str, _: u64, _: &mut [u8]) -> Result<(), Error> {
+        gbl_println!(self, "Ramboot ops write_to_partition is noop.");
+        Ok(())
+    }
+
+    fn partition_size(&mut self, part: &str) -> Result<Option<u64>, Error> {
+        match self.preloaded_partitions.iter().find(|(name, _)| *name == part) {
+            Some((_, data)) => Ok(Some(data.len().try_into().unwrap())),
+            _ => self.ops.partition_size(part),
         }
     }
 

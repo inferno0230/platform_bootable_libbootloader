@@ -19,6 +19,7 @@
 //! `no_std`.
 
 use core::mem::MaybeUninit;
+use gbl_storage::as_uninit_mut;
 use liberror::{Error, Result};
 
 /// Wrapper class for buffer received with [get_buffer] function.
@@ -58,6 +59,13 @@ unsafe fn slice_assume_init_mut<T>(slice: &mut [MaybeUninit<T>]) -> &mut [T] {
 unsafe fn slice_assume_init_ref<T>(slice: &[MaybeUninit<T>]) -> &[T] {
     // SAFETY: Caller must make sure provided data is initialized.
     unsafe { &*(slice as *const [MaybeUninit<T>] as *const [T]) }
+}
+
+impl<'a> From<&'a mut [u8]> for ImageBuffer<'a> {
+    fn from(buffer: &'a mut [u8]) -> Self {
+        let used_bytes = buffer.len();
+        Self { buffer: Some(as_uninit_mut(buffer)), used_bytes }
+    }
 }
 
 impl ImageBuffer<'_> {
