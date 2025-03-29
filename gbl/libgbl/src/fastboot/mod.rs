@@ -15,8 +15,8 @@
 //! Fastboot backend for libgbl.
 
 use crate::{
-    android_boot::{android_load_verify_fixup, get_boot_slot},
-    fuchsia_boot::GblAbrOps,
+    android_boot::{android_load_verify_fixup, get_boot_slot, get_kernel},
+    fuchsia_boot::{zbi_split_unused_buffer_ref, zircon_load_verify_in_buffer, GblAbrOps},
     gbl_print, gbl_println,
     ops::RambootOps,
     partition::{check_part_unique, GblDisk, PartitionIo},
@@ -142,6 +142,13 @@ pub enum LoadedImageInfo {
         /// Offset and length of kernel in `GblFastboot::load_buffer`.
         kernel: Range<usize>,
     },
+    /// Fuchsia loaded images.
+    Fuchsia {
+        /// Offset and length of ZBI items in `GblFastboot::load_buffer`.
+        zbi_items: Range<usize>,
+        /// Offset and length of kernel in `GblFastboot::load_buffer`.
+        kernel: Range<usize>,
+    },
 }
 
 /// Contains result data returned by GBL Fastboot.
@@ -168,6 +175,20 @@ impl GblFastbootResult {
         let (fdt_buf, rem) = rem[fdt.start - ramdisk.end..].split_at_mut(fdt.len());
         let (kernel_buf, rem) = rem[kernel.start - fdt.end..].split_at_mut(kernel.len());
         Some((ramdisk_buf, fdt_buf, kernel_buf, rem))
+    }
+
+    /// Splits the given buffer into `(zbi_items, kernel)` according to layout info in
+    /// `Self::loaded_image_info` if it is a `Some(LoadedImageInfo::Fuchsia)`.
+    pub fn split_loaded_fuchsia<'a>(
+        &self,
+        load: &'a mut [u8],
+    ) -> Option<(&'a mut [u8], &'a mut [u8])> {
+        let Some(LoadedImageInfo::Fuchsia { zbi_items, kernel }) = &self.loaded_image_info else {
+            return None;
+        };
+        let (zbi_items_buf, rem) = load[zbi_items.start..].split_at_mut(zbi_items.len());
+        let (kernel_buf, _) = rem[kernel.start - zbi_items.end..].split_at_mut(kernel.len());
+        Some((zbi_items_buf, kernel_buf))
     }
 }
 
@@ -592,6 +613,52 @@ where
                 .set_active_slot(u8::try_from(slot.chars().next().unwrap())? - b'a')?),
         }
     }
+
+    /// Helper for "fastboot boot" in Android mode.
+    fn boot_android(&mut self) -> CommandResult<()> {
+        let (mut data, sz) = self.take_download().ok_or("No boot image staged")?;
+        let bootimg_buffer = &mut data[..sz];
+        let load_buffer_addr = self.load_buffer.as_ptr() as usize;
+        let slot_suffix = get_boot_slot(self.gbl_ops, false)?;
+        let mut boot_part = [0u8; 16];
+        let boot_part = snprintf!(boot_part, "boot_{slot_suffix}");
+        // We still need to specify slot because other components such as vendor_boot, dtb, dtbo and
+        // vbmeta still come from the disk.
+        let slot_idx = (u64::from(slot_suffix) - u64::from('a')).try_into().unwrap();
+        let mut ramboot_ops =
+            RambootOps { ops: self.gbl_ops, preloaded_partitions: &[(boot_part, bootimg_buffer)] };
+        let (ramdisk, fdt, kernel, _) =
+            android_load_verify_fixup(&mut ramboot_ops, slot_idx, false, self.load_buffer)?;
+        self.result.loaded_image_info = Some(LoadedImageInfo::Android {
+            ramdisk: to_range(ramdisk.as_ptr() as usize - load_buffer_addr, ramdisk.len()),
+            fdt: to_range(fdt.as_ptr() as usize - load_buffer_addr, fdt.len()),
+            kernel: to_range(kernel.as_ptr() as usize - load_buffer_addr, kernel.len()),
+        });
+        Ok(())
+    }
+
+    /// Helper for "fastboot boot" in Fuchsia mode.
+    fn boot_fuchsia(&mut self) -> CommandResult<()> {
+        let (mut data, sz) = self.take_download().ok_or("No boot image staged")?;
+        let load_buffer_addr = self.load_buffer.as_ptr() as usize;
+        // Format is ZBI + Vbmeta.
+        let (zbi, vbmeta) = zbi_split_unused_buffer_ref(get_kernel(&mut data[..sz])?)?;
+        let mut ramboot_ops = RambootOps {
+            ops: self.gbl_ops,
+            preloaded_partitions: &[("zircon_a", zbi), ("vbmeta_a", vbmeta)],
+        };
+        let (zbi_items, kernel) = zircon_load_verify_in_buffer(
+            &mut ramboot_ops,
+            Some(SlotIndex::A),
+            false,
+            self.load_buffer,
+        )?;
+        self.result.loaded_image_info = Some(LoadedImageInfo::Fuchsia {
+            zbi_items: to_range(zbi_items.as_ptr() as usize - load_buffer_addr, zbi_items.len()),
+            kernel: to_range(kernel.as_ptr() as usize - load_buffer_addr, kernel.len()),
+        });
+        Ok(())
+    }
 }
 
 // See definition of [GblFastboot] for docs on lifetimes and generics parameters.
@@ -778,25 +845,10 @@ where
     }
 
     async fn boot(&mut self, _: impl InfoSender + OkaySender) -> CommandResult<()> {
-        let (mut data, sz) = self.take_download().ok_or("No boot image staged")?;
-        let bootimg_buffer = &mut data[..sz];
-        let load_buffer_addr = self.load_buffer.as_ptr() as usize;
-        let slot_suffix = get_boot_slot(self.gbl_ops, false)?;
-        let mut boot_part = [0u8; 16];
-        let boot_part = snprintf!(boot_part, "boot_{slot_suffix}");
-        // We still need to specify slot because other components such as vendor_boot, dtb, dtbo and
-        // vbmeta still come from the disk.
-        let slot_idx = (u64::from(slot_suffix) - u64::from('a')).try_into().unwrap();
-        let mut ramboot_ops =
-            RambootOps { ops: self.gbl_ops, preloaded_partitions: &[(boot_part, bootimg_buffer)] };
-        let (ramdisk, fdt, kernel, _) =
-            android_load_verify_fixup(&mut ramboot_ops, slot_idx, false, self.load_buffer)?;
-        self.result.loaded_image_info = Some(LoadedImageInfo::Android {
-            ramdisk: to_range(ramdisk.as_ptr() as usize - load_buffer_addr, ramdisk.len()),
-            fdt: to_range(fdt.as_ptr() as usize - load_buffer_addr, fdt.len()),
-            kernel: to_range(kernel.as_ptr() as usize - load_buffer_addr, kernel.len()),
-        });
-        Ok(())
+        match self.gbl_ops.expected_os_is_fuchsia()? {
+            true => self.boot_fuchsia(),
+            _ => self.boot_android(),
+        }
     }
 }
 
@@ -962,7 +1014,13 @@ pub(crate) mod test {
         },
         constants::KiB,
         constants::KERNEL_ALIGNMENT,
-        ops::test::{slot, FakeGblOps, FakeGblOpsStorage},
+        fuchsia_boot::test::{
+            append_cmd_line, append_zbi_file, normalize_zbi, TEST_ROLLBACK_INDEX_LOCATION,
+        },
+        ops::{
+            test::{slot, FakeGblOps, FakeGblOpsStorage},
+            CertPermanentAttributes,
+        },
         slots::SlotsMetadata,
         tests::AlignedBuffer,
         Os,
@@ -970,6 +1028,7 @@ pub(crate) mod test {
     use abr::{
         get_and_clear_one_shot_bootloader, get_boot_slot, mark_slot_unbootable, ABR_DATA_SIZE,
     };
+    use avb_bindgen::{AVB_CERT_PIK_VERSION_LOCATION, AVB_CERT_PSK_VERSION_LOCATION};
     use core::{
         mem::size_of,
         pin::{pin, Pin},
@@ -982,7 +1041,8 @@ pub(crate) mod test {
     use spin::{Mutex, MutexGuard};
     use std::ffi::CString;
     use std::{collections::VecDeque, io::Read};
-    use zerocopy::IntoBytes;
+    use zbi::ZBI_ALIGNMENT_USIZE;
+    use zerocopy::{FromBytes, IntoBytes};
 
     /// A test implementation of [InfoSender] and [OkaySender].
     #[derive(Default)]
@@ -2943,7 +3003,7 @@ pub(crate) mod test {
 
         assert_eq!(
             listener.usb_out_queue(),
-            make_expected_usb_out(&[b"DATA00004000", b"OKAY", b"OKAYboot_command",]),
+            make_expected_usb_out(&[b"DATA00004000", b"OKAY", b"OKAY",]),
             "\nActual USB output:\n{}",
             listener.dump_usb_out_queue()
         );
@@ -2963,6 +3023,71 @@ pub(crate) mod test {
         let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
         let (ramdisk, _, kernel, _) = test_fastboot_boot_slot('b', &mut load_buffer);
         checks_loaded_v2_slot_b_normal_mode(ramdisk, kernel);
+    }
+
+    #[test]
+    fn test_fastboot_boot_fuchsia() {
+        let storage = FakeGblOpsStorage::default();
+        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        gbl_ops.os = Some(Os::Fuchsia);
+        gbl_ops.avb_ops.unlock_state = Ok(true);
+        gbl_ops.avb_ops.rollbacks = [
+            (TEST_ROLLBACK_INDEX_LOCATION, Ok(0)),
+            (AVB_CERT_PSK_VERSION_LOCATION.try_into().unwrap(), Ok(0)),
+            (AVB_CERT_PIK_VERSION_LOCATION.try_into().unwrap(), Ok(0)),
+        ]
+        .into();
+        gbl_ops.avb_ops.use_cert = true;
+        gbl_ops.avb_ops.cert_permanent_attributes = Some(
+            CertPermanentAttributes::read_from(
+                &read_test_data("../cert_permanent_attributes.bin")[..],
+            )
+            .unwrap(),
+        );
+        gbl_ops.avb_ops.cert_permanent_attributes_hash =
+            Some(read_test_data("../cert_permanent_attributes.hash").try_into().unwrap());
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        let data = read_test_data("../zircon_fastboot_boot_a.img");
+        listener.add_usb_input(format!("download:{:#x}", data.len()).as_bytes());
+        listener.add_usb_input(&data);
+        listener.add_usb_input(b"boot");
+        listener.add_usb_input(b"continue");
+
+        let mut load_buffer = vec![0u8; 256 * 1024];
+        let res = block_on(run_gbl_fastboot_stack::<2>(
+            &mut gbl_ops,
+            buffers,
+            Some(&mut TestLocalSession::default()),
+            Some(usb),
+            Some(tcp),
+            &mut load_buffer[..],
+        ));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[b"DATA00002800", b"OKAY", b"OKAY",]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+
+        let (items, kernel) = res.split_loaded_fuchsia(&mut load_buffer[..]).unwrap();
+
+        // Adds extra bytes for device ZBI items.
+        let expected_kernel = read_test_data("../zircon_a.zbi");
+        let mut expected_zbi_items = AlignedBuffer::new(256 * 1024, ZBI_ALIGNMENT_USIZE);
+        let mut expected_items = ZbiContainer::new(&mut expected_zbi_items[..]).unwrap();
+        expected_items.extend(&ZbiContainer::parse(&expected_kernel[..]).unwrap()).unwrap();
+        append_cmd_line(&mut expected_zbi_items, FakeGblOps::ADDED_ZBI_COMMANDLINE_CONTENTS);
+        append_cmd_line(&mut expected_zbi_items, b"vb_prop_0=val\0");
+        append_cmd_line(&mut expected_zbi_items, b"vb_prop_1=val\0");
+        append_cmd_line(&mut expected_zbi_items, b"zvb.current_slot=a");
+        append_zbi_file(&mut expected_zbi_items, FakeGblOps::TEST_BOOTLOADER_FILE_1);
+        append_zbi_file(&mut expected_zbi_items, FakeGblOps::TEST_BOOTLOADER_FILE_2);
+        assert_eq!(normalize_zbi(&expected_zbi_items), normalize_zbi(items));
+        assert_eq!(normalize_zbi(kernel), normalize_zbi(&expected_kernel));
     }
 
     #[test]
