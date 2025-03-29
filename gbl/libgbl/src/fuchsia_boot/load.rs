@@ -1,0 +1,694 @@
+// Copyright 2025, The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+use crate::{
+    android_boot::GblFastbootEntry,
+    fastboot::LoadedImageInfo,
+    fuchsia_boot::{
+        fixup_zbi_items, read_zircon_image, vboot::zircon_verify_kernel_in_place,
+        zbi_split_unused_buffer_mut, zircon_check_enter_fastboot, zircon_part_name, GblAbrOps,
+        ZIRCON_KERNEL_ALIGN,
+    },
+    gbl_print, gbl_println,
+    ops::RebootReason,
+    GblOps, Result as GblResult,
+};
+pub use abr::{get_boot_slot, SlotIndex};
+use liberror::Error;
+use libutils::aligned_subslice;
+use safemath::SafeNum;
+use zbi::{ZbiContainer, ZbiFlags, ZbiType, ZBI_ALIGNMENT_USIZE};
+use zerocopy::IntoBytes;
+
+/// Relocates a ZBI kernel to a different buffer.
+///
+/// * `dest` must be aligned to `ZIRCON_KERNEL_ALIGN`.
+/// * `dest` will be a ZBI container containing only the kernel item.
+fn relocate_kernel(kernel: &[u8], dest: &mut [u8]) -> GblResult<()> {
+    if (dest.as_ptr() as usize % ZIRCON_KERNEL_ALIGN) != 0 {
+        return Err(Error::InvalidAlignment.into());
+    }
+
+    let kernel = ZbiContainer::parse(&kernel[..])?;
+    let kernel_item = kernel.get_bootable_kernel_item()?;
+    let hdr = kernel_item.header;
+    // Creates a new ZBI kernel item at the destination.
+    let mut relocated = ZbiContainer::new(&mut dest[..])?;
+    let zbi_type = ZbiType::try_from(hdr.type_)?;
+    relocated.create_entry_with_payload(
+        zbi_type,
+        hdr.extra,
+        hdr.get_flags() & !ZbiFlags::CRC32,
+        kernel_item.payload.as_bytes(),
+    )?;
+    let (_, reserved_sz) = relocated.get_kernel_entry_and_reserved_memory_size()?;
+    let buf_len = u64::try_from(zbi_split_unused_buffer_mut(dest)?.1.len()).map_err(Error::from)?;
+    match reserved_sz > buf_len {
+        true => {
+            let required_sz = SafeNum::from(dest.len()) + reserved_sz - buf_len;
+            Err(Error::BufferTooSmall(required_sz.try_into().ok()).into())
+        }
+        _ => Ok(()),
+    }
+}
+
+/// Relocate a ZBI kernel to the trailing unused buffer.
+///
+/// Returns the original ZBI container slice and relocated kernel subslice.
+fn relocate_to_tail(kernel: &mut [u8]) -> GblResult<(&mut [u8], &mut [u8])> {
+    let reloc_size = ZbiContainer::parse(&kernel[..])?.get_buffer_size_for_kernel_relocation()?;
+    let (original, relocated) = zbi_split_unused_buffer_mut(kernel)?;
+    let relocated = aligned_subslice(relocated, ZIRCON_KERNEL_ALIGN)?;
+    let off = (SafeNum::from(relocated.len()) - reloc_size)
+        .round_down(ZIRCON_KERNEL_ALIGN)
+        .try_into()
+        .map_err(Error::from)?;
+    let relocated = &mut relocated[off..];
+    relocate_kernel(original, relocated)?;
+    let reloc_addr = relocated.as_ptr() as usize;
+    Ok(kernel.split_at_mut(reloc_addr.checked_sub(kernel.as_ptr() as usize).unwrap()))
+}
+
+/// Performs load, verification and fixup in a caller provided buffer.
+///
+/// On success, returns a pair of buffers corresponding to the zbi items and kernel.
+fn zircon_load_verify_fixup<'a, 'b, 'c>(
+    ops: &mut impl GblOps<'a, 'b>,
+    slot: Option<SlotIndex>,
+    slot_booted_successfully: bool,
+    load_buffer: &'c mut [u8],
+) -> GblResult<(&'c mut [u8], &'c mut [u8])> {
+    let load = aligned_subslice(load_buffer, ZBI_ALIGNMENT_USIZE)?;
+    read_zircon_image(ops, slot, load)?;
+    // Performs AVB verification.
+    zircon_verify_kernel_in_place(ops, slot, slot_booted_successfully, &mut load[..])?;
+    // Append additional ZBI items.
+    fixup_zbi_items(ops, slot, &mut ZbiContainer::parse(&mut load[..])?)?;
+    // Relocates the kernel to the tail to reserved extra memory that the kernel may require.
+    relocate_to_tail(&mut load[..])
+}
+
+/// Contains loaded zircon ZBI items, kernel and selected slot.
+pub struct LoadedVerifiedZircon<'a> {
+    /// Slice containing the ZBI items.
+    pub zbi_items: &'a mut [u8],
+    /// Slice containing the relocated kernel.
+    pub kernel: &'a mut [u8],
+    /// The selected slot.
+    pub slot: SlotIndex,
+}
+
+/// Performs A/B/R slot selection and loads, verifies and fixes up the corresponding slot of zircon
+/// image.
+///
+/// # Args
+///
+/// * `ops`: An implementation of GblOps.
+/// * `load_buffer`: A buffer for loading, verifying and fixing up.
+///
+/// # Returns
+///
+/// On success, returns the zbi item slice, kernel slice, and selected slot.
+pub fn zircon_load_verify_abr_with_buffer<'a, 'b, 'c>(
+    ops: &mut impl GblOps<'a, 'b>,
+    load_buffer: &'c mut [u8],
+) -> GblResult<LoadedVerifiedZircon<'c>> {
+    let (slot, successful) = get_boot_slot(&mut GblAbrOps(ops), true);
+    gbl_println!(ops, "Loading kernel from {}...", zircon_part_name(Some(slot)));
+    let (zbi_items, kernel) = zircon_load_verify_fixup(ops, Some(slot), successful, load_buffer)?;
+    gbl_println!(ops, "Successfully loaded slot: {}", zircon_part_name(Some(slot)));
+    Ok(LoadedVerifiedZircon { zbi_items, kernel, slot })
+}
+
+/// Main entry function for zircon bootloader (before booting)
+///
+/// The API handles boot mode, fastboot, A/B/R slot selection, loads, verification and fix up of
+/// zircon images.
+///
+/// # Args
+///
+/// * `ops`: An implementation of GblOps.
+/// * `load`: A buffer for loading, verifying and fixing up.
+/// * `run_fastboot`: A closure for running GBL fastboot. The closure is passed a
+///   `GblFastbootEntry` type which provides methods for running GBL fastboot. The caller is
+///   responsible for preparing the required inputs and calling the method in the closure. See
+///   `GblFastbootEntry` for more details.
+///
+/// # Returns
+///
+/// On success, returns the zbi item slice, kernel slice, and selected slot.
+pub fn zircon_main<'a, 'b, 'c, G: GblOps<'a, 'b>>(
+    ops: &mut G,
+    load: &'c mut [u8],
+    run_fastboot: impl FnOnce(GblFastbootEntry<'_, G>),
+) -> GblResult<LoadedVerifiedZircon<'c>> {
+    gbl_println!(ops, "Loading and verifying Fuchsia...");
+
+    // Checks platform reboot reason.
+    let reboot_reason = ops
+        .get_reboot_reason()
+        .inspect_err(|e| {
+            gbl_println!(ops, "Failed to get reboot reason from platform: {e}. Ignored.")
+        })
+        .unwrap_or(RebootReason::Normal);
+    gbl_println!(ops, "Reboot reason from platform: {reboot_reason:?}");
+
+    // Checks and enters fastboot.
+    let result = &mut Default::default();
+    if matches!(reboot_reason, RebootReason::Bootloader) || zircon_check_enter_fastboot(ops) {
+        gbl_println!(ops, "Entering fastboot mode...");
+        run_fastboot(GblFastbootEntry { ops, load: &mut load[..], result });
+        gbl_println!(ops, "Leaving fastboot mode...");
+    }
+
+    // Checks if "fastboot boot" has loaded an android image.
+    if let Some(LoadedImageInfo::Fuchsia { slot, .. }) = result.loaded_image_info {
+        gbl_println!(ops, "Booting from \"fastboot boot\"");
+        let (zbi_items, kernel) = result.split_loaded_fuchsia(load).unwrap();
+        return Ok(LoadedVerifiedZircon { zbi_items, kernel, slot });
+    }
+
+    zircon_load_verify_abr_with_buffer(ops, load)
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    use crate::{
+        fastboot::test::{make_expected_usb_out, SharedTestListener, TestLocalSession},
+        fuchsia_boot::test::{
+            append_cmd_line, append_zbi_file, create_gbl_ops, create_storage, normalize_zbi,
+            read_test_data, TEST_CERT_PIK_VERSION, TEST_CERT_PSK_VERSION,
+            TEST_ROLLBACK_INDEX_LOCATION, TEST_ROLLBACK_INDEX_VALUE,
+        },
+        ops::test::FakeGblOps,
+        tests::AlignedBuffer,
+    };
+    use abr::{
+        mark_slot_active, mark_slot_successful, mark_slot_unbootable, set_one_shot_bootloader,
+    };
+    use avb_bindgen::{AVB_CERT_PIK_VERSION_LOCATION, AVB_CERT_PSK_VERSION_LOCATION};
+    use std::string::String;
+    use zbi::{ZbiItem, ZBI_ALIGNMENT_USIZE};
+
+    /// Converts a ZBI item to printable string for debugging.
+    fn zbi_item_to_str(item: &[u8]) -> String {
+        let item = ZbiItem::parse(item).unwrap().0;
+        let payload = match item.header.type_ {
+            v if v == ZbiType::CmdLine as _ => String::from_utf8(item.payload.to_vec()).unwrap(),
+            _ => format!("{} bytes", item.payload.len()),
+        };
+        format!("{:?}: {}", *item.header, payload)
+    }
+
+    /// Converts a normalized ZBI container to printable string for debugging.
+    fn normalized_zbi_to_str(zbi: &[u8]) -> String {
+        normalize_zbi(zbi).iter().map(|v| zbi_item_to_str(v)).collect::<Vec<_>>().join("\n")
+    }
+
+    /// Generates expected zbi items after successful load/verification/fixup
+    pub(crate) fn make_expected_zbi_items(
+        slot: SlotIndex,
+        expected_kernel: &[u8],
+    ) -> AlignedBuffer {
+        let mut expected_zbi_items = AlignedBuffer::new(256 * 1024, ZBI_ALIGNMENT_USIZE);
+        let mut items = ZbiContainer::new(&mut expected_zbi_items[..]).unwrap();
+        items.extend(&ZbiContainer::parse(&expected_kernel[..]).unwrap()).unwrap();
+        append_cmd_line(&mut expected_zbi_items, FakeGblOps::ADDED_ZBI_COMMANDLINE_CONTENTS);
+        append_cmd_line(&mut expected_zbi_items, b"vb_prop_0=val\0");
+        append_cmd_line(&mut expected_zbi_items, b"vb_prop_1=val\0");
+        append_cmd_line(
+            &mut expected_zbi_items,
+            format!("zvb.current_slot={}", char::from(slot)).as_bytes(),
+        );
+        append_zbi_file(&mut expected_zbi_items, FakeGblOps::TEST_BOOTLOADER_FILE_1);
+        append_zbi_file(&mut expected_zbi_items, FakeGblOps::TEST_BOOTLOADER_FILE_2);
+        expected_zbi_items
+    }
+
+    /// Helper macro for comparing between two ZBI containers.
+    macro_rules! assert_zbi_eq {
+        ( $actual:expr, $expected:expr ) => {{
+            assert_eq!(
+                normalize_zbi($actual),
+                normalize_zbi($expected),
+                "\nactual: \n{}, \nexpected: \n{}\n",
+                normalized_zbi_to_str($actual),
+                normalized_zbi_to_str($expected)
+            );
+        }};
+    }
+
+    // Checks that the given zbi_items and kernel are correctly fixed up against test images.
+    pub(crate) fn check_fixedup(slot: SlotIndex, zbi_items: &[u8], kernel: &[u8]) {
+        let expected_kernel = read_test_data(&format!("zircon_{}.zbi", char::from(slot)));
+        let expected_zbi_items = make_expected_zbi_items(slot, &expected_kernel);
+        assert_zbi_eq!(zbi_items, &expected_zbi_items);
+        assert_zbi_eq!(kernel, &expected_kernel);
+    }
+
+    /// Checks that rollback indices are not updated.
+    pub(crate) fn check_rollback_not_updated(ops: &mut FakeGblOps) {
+        assert_eq!(
+            ops.avb_ops.rollbacks,
+            [
+                (TEST_ROLLBACK_INDEX_LOCATION, Ok(0)),
+                (usize::try_from(AVB_CERT_PSK_VERSION_LOCATION).unwrap(), Ok(0)),
+                (usize::try_from(AVB_CERT_PIK_VERSION_LOCATION).unwrap(), Ok(0))
+            ]
+            .into()
+        );
+    }
+
+    /// Set next ABR boot target.
+    fn set_next_boot_slot(ops: &mut FakeGblOps, slot: SlotIndex) {
+        match slot {
+            SlotIndex::R => {
+                mark_slot_unbootable(&mut GblAbrOps(ops), SlotIndex::A).unwrap();
+                mark_slot_unbootable(&mut GblAbrOps(ops), SlotIndex::B).unwrap()
+            }
+            _ => mark_slot_active(&mut GblAbrOps(ops), slot).unwrap(),
+        }
+    }
+
+    /// Tests zircon_main loads and verifies `slot` that is not marked successful.
+    fn test_zircon_main_unsuccessful_slot(slot: SlotIndex) {
+        let storage = create_storage();
+        let mut ops = create_gbl_ops(&storage);
+        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGN);
+        set_next_boot_slot(&mut ops, slot);
+        let LoadedVerifiedZircon { zbi_items, kernel, slot: booted_slot } =
+            zircon_main(&mut ops, &mut load_buffer[..], |_| {}).unwrap();
+        assert_eq!(booted_slot, slot);
+        check_fixedup(slot, zbi_items, kernel);
+        // Rollback indices are not updated because slots are not successful.
+        check_rollback_not_updated(&mut ops);
+    }
+
+    #[test]
+    fn test_zircon_main_unsuccessful_slot_a() {
+        test_zircon_main_unsuccessful_slot(SlotIndex::A);
+    }
+
+    #[test]
+    fn test_zircon_main_unsuccessful_slot_b() {
+        test_zircon_main_unsuccessful_slot(SlotIndex::B);
+    }
+
+    #[test]
+    fn test_zircon_main_unsuccessful_slot_r() {
+        test_zircon_main_unsuccessful_slot(SlotIndex::R);
+    }
+
+    /// Checks that rollback indices are updated.
+    pub(crate) fn check_rollback_updated(ops: &mut FakeGblOps) {
+        assert_eq!(
+            ops.avb_ops.rollbacks,
+            [
+                (TEST_ROLLBACK_INDEX_LOCATION, Ok(TEST_ROLLBACK_INDEX_VALUE)),
+                (
+                    usize::try_from(AVB_CERT_PSK_VERSION_LOCATION).unwrap(),
+                    Ok(TEST_CERT_PSK_VERSION)
+                ),
+                (
+                    usize::try_from(AVB_CERT_PIK_VERSION_LOCATION).unwrap(),
+                    Ok(TEST_CERT_PIK_VERSION)
+                )
+            ]
+            .into()
+        );
+    }
+
+    /// Tests zircon_main loads and verifies `slot` that is already marked successful. Rollback
+    /// indices should be updated.
+    fn test_zircon_main_successful_slot(slot: SlotIndex) {
+        let storage = create_storage();
+        let mut ops = create_gbl_ops(&storage);
+        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGN);
+        mark_slot_active(&mut GblAbrOps(&mut ops), slot).unwrap();
+        mark_slot_successful(&mut GblAbrOps(&mut ops), slot).unwrap();
+        let LoadedVerifiedZircon { zbi_items, kernel, slot: booted_slot } =
+            zircon_main(&mut ops, &mut load_buffer[..], |_| {}).unwrap();
+        assert_eq!(booted_slot, slot);
+        check_fixedup(slot, zbi_items, kernel);
+        // Rollback indices are updated because slots are successful.
+        check_rollback_updated(&mut ops);
+    }
+
+    #[test]
+    fn test_zircon_main_successful_slot_a() {
+        test_zircon_main_successful_slot(SlotIndex::A);
+    }
+
+    #[test]
+    fn test_zircon_main_successful_slot_b() {
+        test_zircon_main_successful_slot(SlotIndex::B);
+    }
+
+    fn test_zircon_main_fails_on_corrupted_slot(slot: SlotIndex) {
+        let storage = create_storage();
+        let mut ops = create_gbl_ops(&storage);
+        let part = format!("zircon_{}", char::from(slot));
+        // Corrupt offset = 64. Skips the ZBI header
+        ops.flip_partition_bytes(&part, 64, 1);
+        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGN);
+        set_next_boot_slot(&mut ops, slot);
+        let _ = mark_slot_successful(&mut GblAbrOps(&mut ops), slot);
+        assert!(zircon_main(&mut ops, &mut load_buffer[..], |_| {}).is_err());
+        check_rollback_not_updated(&mut ops);
+    }
+
+    #[test]
+    fn test_zircon_main_fails_on_corrupted_slot_a() {
+        test_zircon_main_fails_on_corrupted_slot(SlotIndex::A);
+    }
+
+    #[test]
+    fn test_zircon_main_fails_on_corrupted_slot_b() {
+        test_zircon_main_fails_on_corrupted_slot(SlotIndex::B);
+    }
+
+    #[test]
+    fn test_zircon_main_fails_on_corrupted_slot_r() {
+        test_zircon_main_fails_on_corrupted_slot(SlotIndex::R);
+    }
+
+    /// Test failure due to rollback protection.
+    fn test_zircon_main_fails_on_rollback_protection(slot: SlotIndex) {
+        let storage = create_storage();
+        let mut ops = create_gbl_ops(&storage);
+        ops.avb_ops
+            .rollbacks
+            .insert(TEST_ROLLBACK_INDEX_LOCATION, Ok(TEST_ROLLBACK_INDEX_VALUE + 1));
+        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGN);
+        set_next_boot_slot(&mut ops, slot);
+        let _ = mark_slot_successful(&mut GblAbrOps(&mut ops), slot);
+        assert!(zircon_main(&mut ops, &mut load_buffer[..], |_| {}).is_err());
+        assert_eq!(
+            ops.avb_ops.rollbacks,
+            [
+                (TEST_ROLLBACK_INDEX_LOCATION, Ok(TEST_ROLLBACK_INDEX_VALUE + 1)),
+                (usize::try_from(AVB_CERT_PSK_VERSION_LOCATION).unwrap(), Ok(0)),
+                (usize::try_from(AVB_CERT_PIK_VERSION_LOCATION).unwrap(), Ok(0))
+            ]
+            .into()
+        );
+    }
+
+    #[test]
+    fn test_zircon_main_fails_on_rollback_protection_slot_a() {
+        test_zircon_main_fails_on_rollback_protection(SlotIndex::A);
+    }
+
+    #[test]
+    fn test_zircon_main_fails_on_rollback_protection_slot_b() {
+        test_zircon_main_fails_on_rollback_protection(SlotIndex::B);
+    }
+
+    #[test]
+    fn test_zircon_main_fails_on_rollback_protection_slot_r() {
+        test_zircon_main_fails_on_rollback_protection(SlotIndex::R);
+    }
+
+    /// Tests that unlocked mode ignores avb failures
+    fn test_zircon_main_unlock_ignore_avb_failures(slot: SlotIndex) {
+        let storage = create_storage();
+        let mut ops = create_gbl_ops(&storage);
+        ops.avb_ops.unlock_state = Ok(true);
+        ops.avb_ops
+            .rollbacks
+            .insert(TEST_ROLLBACK_INDEX_LOCATION, Ok(TEST_ROLLBACK_INDEX_VALUE + 1));
+        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGN);
+        set_next_boot_slot(&mut ops, slot);
+        let LoadedVerifiedZircon { zbi_items, kernel, slot: booted_slot } =
+            zircon_main(&mut ops, &mut load_buffer[..], |_| {}).unwrap();
+        assert_eq!(booted_slot, slot);
+        check_fixedup(slot, zbi_items, kernel);
+    }
+
+    #[test]
+    fn test_zircon_main_unlock_ignore_avb_failures_slot_a() {
+        test_zircon_main_unlock_ignore_avb_failures(SlotIndex::A);
+    }
+
+    #[test]
+    fn test_zircon_main_unlock_ignore_avb_failures_slot_b() {
+        test_zircon_main_unlock_ignore_avb_failures(SlotIndex::B);
+    }
+
+    #[test]
+    fn test_zircon_main_unlock_ignore_avb_failures_slot_r() {
+        test_zircon_main_unlock_ignore_avb_failures(SlotIndex::R);
+    }
+
+    /// Generates expected zbi items without avb zbi items.
+    pub(crate) fn make_expected_zbi_items_wo_avb(
+        slot: SlotIndex,
+        expected_kernel: &[u8],
+    ) -> AlignedBuffer {
+        let mut expected_zbi_items = AlignedBuffer::new(256 * 1024, ZBI_ALIGNMENT_USIZE);
+        let mut items = ZbiContainer::new(&mut expected_zbi_items[..]).unwrap();
+        items.extend(&ZbiContainer::parse(&expected_kernel[..]).unwrap()).unwrap();
+        append_cmd_line(&mut expected_zbi_items, FakeGblOps::ADDED_ZBI_COMMANDLINE_CONTENTS);
+        append_cmd_line(
+            &mut expected_zbi_items,
+            format!("zvb.current_slot={}", char::from(slot)).as_bytes(),
+        );
+        append_zbi_file(&mut expected_zbi_items, FakeGblOps::TEST_BOOTLOADER_FILE_1);
+        append_zbi_file(&mut expected_zbi_items, FakeGblOps::TEST_BOOTLOADER_FILE_2);
+        expected_zbi_items
+    }
+
+    /// Tests that vbmeta items are ignored if it is corrupted.
+    fn test_zircon_main_unlock_ignore_vbmeta_items_if_corrupted(slot: SlotIndex) {
+        let storage = create_storage();
+        let mut ops = create_gbl_ops(&storage);
+        ops.avb_ops.unlock_state = Ok(true);
+        let part = format!("vbmeta_{}", char::from(slot));
+        ops.flip_partition_bytes(&part, 0, 64);
+        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGN);
+        set_next_boot_slot(&mut ops, slot);
+        let LoadedVerifiedZircon { zbi_items, kernel, slot: booted_slot } =
+            zircon_main(&mut ops, &mut load_buffer[..], |_| {}).unwrap();
+        assert_eq!(booted_slot, slot);
+
+        let expected_kernel = read_test_data(&format!("zircon_{}.zbi", char::from(slot)));
+        // vbmeta zbi items are ignored.
+        let expected_zbi_items = make_expected_zbi_items_wo_avb(slot, &expected_kernel);
+        assert_zbi_eq!(zbi_items, &expected_zbi_items);
+        assert_zbi_eq!(kernel, &expected_kernel);
+    }
+
+    #[test]
+    fn test_zircon_main_unlock_ignore_vbmeta_items_if_corrupted_slot_a() {
+        test_zircon_main_unlock_ignore_vbmeta_items_if_corrupted(SlotIndex::A);
+    }
+
+    #[test]
+    fn test_zircon_main_unlock_ignore_vbmeta_items_if_corrupted_slot_b() {
+        test_zircon_main_unlock_ignore_vbmeta_items_if_corrupted(SlotIndex::B);
+    }
+
+    #[test]
+    fn test_zircon_main_unlock_ignore_vbmeta_items_if_corrupted_slot_r() {
+        test_zircon_main_unlock_ignore_vbmeta_items_if_corrupted(SlotIndex::R);
+    }
+
+    /// Helper for booting a image via "fastboot boot"
+    fn zircon_main_fastboot_boot<'a>(
+        ops: &mut FakeGblOps,
+        load_buffer: &'a mut [u8],
+        bootimg: &[u8],
+        listener: &SharedTestListener,
+    ) -> GblResult<LoadedVerifiedZircon<'a>> {
+        set_one_shot_bootloader(&mut GblAbrOps(ops), true).unwrap();
+        zircon_main(ops, &mut load_buffer[..], |fb| {
+            listener.add_usb_input(format!("download:{:#x}", bootimg.len()).as_bytes());
+            listener.add_usb_input(&bootimg);
+            listener.add_usb_input(b"boot");
+            listener.add_usb_input(b"continue");
+            fb.run_n::<2>(
+                &mut vec![0u8; 256 * 1024],
+                Some(&mut TestLocalSession::default()),
+                Some(listener),
+                Some(listener),
+            )
+        })
+    }
+
+    /// Helper for testing "fastboot boot" succeeds on valid images.
+    fn test_zircon_main_fastboot_boot_succeed_on_valid_images(slot: SlotIndex) {
+        let listener = SharedTestListener::default();
+        let storage = create_storage();
+        let mut ops = create_gbl_ops(&storage);
+        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGN);
+        let bootimg = read_test_data("zircon_fastboot_bootimg");
+        set_next_boot_slot(&mut ops, slot);
+        let LoadedVerifiedZircon { zbi_items, kernel, slot: booted_slot } =
+            zircon_main_fastboot_boot(&mut ops, &mut load_buffer[..], &bootimg, &listener).unwrap();
+        assert_eq!(slot, booted_slot);
+        let expected_kernel = read_test_data("zircon_slotless.zbi");
+        let expected_zbi_items = make_expected_zbi_items(slot, &expected_kernel);
+        assert_zbi_eq!(zbi_items, &expected_zbi_items);
+        assert_zbi_eq!(kernel, &expected_kernel);
+        check_rollback_not_updated(&mut ops);
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"DATA00003000",
+                b"OKAY",
+                format!("INFOBoot image as Fuchsia slot {}", char::from(slot)).as_bytes(),
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_zircon_main_fastboot_boot_succeed_on_valid_images_slot_a() {
+        test_zircon_main_fastboot_boot_succeed_on_valid_images(SlotIndex::A)
+    }
+
+    #[test]
+    fn test_zircon_main_fastboot_boot_succeed_on_valid_images_slot_b() {
+        test_zircon_main_fastboot_boot_succeed_on_valid_images(SlotIndex::B)
+    }
+
+    #[test]
+    fn test_zircon_main_fastboot_boot_succeed_on_valid_images_slot_r() {
+        test_zircon_main_fastboot_boot_succeed_on_valid_images(SlotIndex::R)
+    }
+
+    #[test]
+    fn test_zircon_main_fastboot_boot_fail_on_corrupted_images() {
+        let listener = SharedTestListener::default();
+        let storage = create_storage();
+        let mut ops = create_gbl_ops(&storage);
+        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGN);
+        let mut bootimg = read_test_data("zircon_fastboot_bootimg");
+        bootimg[4096 + 64] = !bootimg[4096 + 64];
+        let LoadedVerifiedZircon { zbi_items, kernel, .. } =
+            zircon_main_fastboot_boot(&mut ops, &mut load_buffer[..], &bootimg, &listener).unwrap();
+        // fastboot boot fails. Device should boot normally.
+        check_fixedup(SlotIndex::A, zbi_items, kernel);
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"DATA00003000",
+                b"OKAY",
+                b"FAILAvbSlotVerifyError(Verification(None))",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_zircon_main_fastboot_boot_fails_on_rollback_protection() {
+        let listener = SharedTestListener::default();
+        let storage = create_storage();
+        let mut ops = create_gbl_ops(&storage);
+        ops.avb_ops
+            .rollbacks
+            .insert(TEST_ROLLBACK_INDEX_LOCATION, Ok(TEST_ROLLBACK_INDEX_VALUE + 1));
+        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGN);
+        let bootimg = read_test_data("zircon_fastboot_bootimg");
+        assert!(
+            zircon_main_fastboot_boot(&mut ops, &mut load_buffer[..], &bootimg, &listener).is_err()
+        );
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"DATA00003000",
+                b"OKAY",
+                b"FAILAvbSlotVerifyError(RollbackIndex(None))",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_zircon_main_fastboot_boot_unlock_ignore_avb_failure() {
+        let listener = SharedTestListener::default();
+        let storage = create_storage();
+        let mut ops = create_gbl_ops(&storage);
+        ops.avb_ops
+            .rollbacks
+            .insert(TEST_ROLLBACK_INDEX_LOCATION, Ok(TEST_ROLLBACK_INDEX_VALUE + 1));
+        ops.avb_ops.unlock_state = Ok(true);
+        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGN);
+        let bootimg = read_test_data("zircon_fastboot_bootimg");
+        let LoadedVerifiedZircon { zbi_items, kernel, .. } =
+            zircon_main_fastboot_boot(&mut ops, &mut load_buffer[..], &bootimg, &listener).unwrap();
+        let expected_kernel = read_test_data("zircon_slotless.zbi");
+        let expected_zbi_items = make_expected_zbi_items(SlotIndex::A, &expected_kernel);
+        assert_zbi_eq!(zbi_items, &expected_zbi_items);
+        assert_zbi_eq!(kernel, &expected_kernel);
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"DATA00003000",
+                b"OKAY",
+                b"INFOBoot image as Fuchsia slot a",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+
+    #[test]
+    fn test_zircon_main_fastboot_boot_unlock_ignore_vbmeta_items_if_corrupted() {
+        let listener = SharedTestListener::default();
+        let storage = create_storage();
+        let mut ops = create_gbl_ops(&storage);
+        ops.avb_ops
+            .rollbacks
+            .insert(TEST_ROLLBACK_INDEX_LOCATION, Ok(TEST_ROLLBACK_INDEX_VALUE + 1));
+        ops.avb_ops.unlock_state = Ok(true);
+        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGN);
+        let mut bootimg = read_test_data("zircon_fastboot_bootimg");
+        let kernel_len = read_test_data("zircon_slotless.zbi").len();
+        println!("kernel_len: {kernel_len}, bootimg: {}", bootimg.len());
+        bootimg[4096 + kernel_len..].fill(0);
+        let LoadedVerifiedZircon { zbi_items, kernel, .. } =
+            zircon_main_fastboot_boot(&mut ops, &mut load_buffer[..], &bootimg, &listener).unwrap();
+        let expected_kernel = read_test_data("zircon_slotless.zbi");
+        let expected_zbi_items = make_expected_zbi_items_wo_avb(SlotIndex::A, &expected_kernel);
+        assert_zbi_eq!(zbi_items, &expected_zbi_items);
+        assert_zbi_eq!(kernel, &expected_kernel);
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"DATA00003000",
+                b"OKAY",
+                b"INFOBoot image as Fuchsia slot a",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+    }
+}
