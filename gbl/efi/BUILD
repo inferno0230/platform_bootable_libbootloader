@@ -99,6 +99,7 @@ rust_binary(
         "@gbl//libavb:sysdeps",
         "@gbl//libefi",
         "@gbl//libefi_types",
+        "@gbl//libstack",
     ] + select(
         {
             "@gbl//toolchain:gbl_rust_elf_riscv64": [
