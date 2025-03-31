@@ -29,6 +29,8 @@ use efi::{initialize, panic, EfiAllocator};
 use efi_types::EfiSystemTable;
 use gbl_efi::app_main;
 
+use libstack::{set_canary, set_system_table};
+
 #[panic_handler]
 fn handle_panic(p_info: &PanicInfo) -> ! {
     panic(p_info)
@@ -47,6 +49,18 @@ extern crate avb_sysdeps;
 /// `image_handle` and `systab_ptr` must be valid objects that adhere to the UEFI specification.
 #[no_mangle]
 pub unsafe extern "C" fn efi_main(image_handle: *mut c_void, systab_ptr: *mut EfiSystemTable) {
+    // SAFETY:
+    // * `set_system_table` is called before `set_canary` as required.
+    // * `set_canary` is called before any stack-protected function that returns.
+    // * Both `set_system_table` and `set_canary`
+    //   have sole access to static mutable variables.
+    // * The UEFI is single-threaded, so there can be no concurrent
+    //   mutations to static, mutable variables.
+    unsafe {
+        set_system_table(systab_ptr);
+        // TODO(b/411227922): use platform specific tricks to generate a random canary.
+        set_canary(0x0);
+    }
     // SAFETY:
     // * caller provides valid `image_handle` and `systab_ptr` objects
     // * we only call `initialize()` once
