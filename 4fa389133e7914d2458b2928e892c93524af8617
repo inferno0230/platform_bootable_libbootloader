@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8e81df2_f3d37293",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-31T23:56:01Z",
+      "side": 1,
+      "message": "How does GBL distinguish between these two types?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "4fa389133e7914d2458b2928e892c93524af8617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5110bb06_bf325fc5",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
         "patchSetId": 2
@@ -31,6 +54,24 @@
       "writtenOn": "2025-03-31T23:00:55Z",
       "side": 1,
       "message": "@dpursell@google.com\n\nI also considered keeping both, but I can\u0027t think of a case where it\u0027s useful if the type is already provided. What do you think?",
+      "revId": "4fa389133e7914d2458b2928e892c93524af8617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab2afa0_966d1f2d",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-31T23:56:01Z",
+      "side": 1,
+      "message": "Hmm yeah good question, I think I\u0027d slightly lean towards providing it still, I\u0027m not sure if anyone will use it either but it might be useful for debugging at least, if someone is trying to determine where certain devicestrees got sourced from.",
+      "parentUuid": "5110bb06_bf325fc5",
       "revId": "4fa389133e7914d2458b2928e892c93524af8617",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
