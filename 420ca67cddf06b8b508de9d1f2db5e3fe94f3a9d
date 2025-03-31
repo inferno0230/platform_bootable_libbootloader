@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe3766ca_2bd033cf",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-31T18:35:25Z",
+      "side": 1,
+      "message": "\u003e i.e. it shouldn\u0027t be \"devices that support AVF\" but \"devices that support pVMs\".\n\nFixed.\n\n\u003e Wouldn\u0027t that just be the decision to implement this protocol or not? That\u0027s generally the standard UEFI way to indicate support for a feature\n\nAgree with that. Marked the protocol as optional with mentioning how GBL will handle both cases.",
+      "parentUuid": "bd8ed27e_018438a2",
+      "revId": "420ca67cddf06b8b508de9d1f2db5e3fe94f3a9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e489b40_3bc026e6",
         "filename": "gbl/docs/gbl_efi_avf_protocol.md",
         "patchSetId": 1
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "Ack that makes sense thanks. In that case, I wonder if we actually want to be less specific here, and instead just point to the source documentation?\n\nI\u0027m worried that some of this info may get out-of-date and create confusion/ambiguity, in particular if this is not actually anything that\u0027s enforceable or used by GBL but just an opaque blob.\n\n\u003e Point 4 is the the only requirement specific to GBL, and I plan to cover it with GBL test suites.\n\nThis item seems reasonable to keep in these docs, since it GBL-specific and enforced by our tests.\n\nHowever if you all think it does make sense to leave all this information here, I will defer to your expertise :)",
       "parentUuid": "1f75694a_9f036230",
+      "revId": "420ca67cddf06b8b508de9d1f2db5e3fe94f3a9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27c4a56_b8732e77",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-31T18:35:25Z",
+      "side": 1,
+      "message": "\u003e Ack that makes sense thanks. In that case, I wonder if we actually want to be less specific here, and instead just point to the source documentation?\n\n\u003e I\u0027m worried that some of this info may get out-of-date and create confusion/ambiguity, in particular if this is not actually anything that\u0027s enforceable or used by GBL but just an opaque blob.\n\nYes, I completely agree that maintaining all these details long-term would be costly and error-prone. In general, we should avoid doing that.\n\nHowever, since GBL and FW split responsibility for the DICE chain, I prefer to be explicit about what we expect from FW to avoid confusion during the integration phase.\n\nI\u0027ve added a TODO to remove the specifics once the protocol is more widely adopted across the ecosystem.\n\nLet me know if you have a better suggestion.",
+      "parentUuid": "95d9284b_3e173426",
       "revId": "420ca67cddf06b8b508de9d1f2db5e3fe94f3a9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
