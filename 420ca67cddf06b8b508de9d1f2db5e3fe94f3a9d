@@ -16,6 +16,57 @@
       "message": "Re-uploaded aosp/3562843. Continue the discussions in this bug.",
       "revId": "420ca67cddf06b8b508de9d1f2db5e3fe94f3a9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8916ecf4_753a45b0",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-31T12:47:10Z",
+      "side": 1,
+      "message": "@ptosi@google.com\n\n```\nTo avoid confusion, it\u0027s fine using the terminology of \"pVM\" internally but this isn\u0027t actually dealing with protected VMs. Could we name this protocol \"pvmfw\" or - more generically - \"AVF\"?\n```\n\nRe-named it into `GBL_EFI_AVF_PROTOCOL`. Do you think it\u0027s OK to use `pVM` term in this doc, or I should migrate the mentions to `VM` instead?",
+      "revId": "420ca67cddf06b8b508de9d1f2db5e3fe94f3a9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08a8b77_bcda5174",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-31T12:47:10Z",
+      "side": 1,
+      "message": "@dpursell@google.com\n\n```\nIs this true for all production devices, or just those that use the Android VM solutions? I had thought some vendors used their own VM mechanisms instead but I could definitely be mistaken\n```\n\nGood point. I went through Android VSRs and AVF docs. Cannot see any explicit mention that new devices must use AVF, so I changed it to `must on devices that support AVF`.\n\n@jakobvukalovic@google.com @ptosi@google.com, could you please confirm this is correct?\n\nAnother questions is how to properly handle the absence of this protocol on GBL side. I see 2 main options:\n\n1. If protocol or `pvmfw` partition aren\u0027t presented, we don\u0027t try to load `pvmfw`.\n2. If `pvmfw` partition is presented, the protocol is mandatory, so GBL fails to boot without it.\n\nI prefer the second option, but thinking about a case where `pvmfw` may be a dummy partition for vendors convinience.\n\n@jakobvukalovic@google.com @ptosi@google.com what is your opinion on mandating this protocol for devices with `pvmfw` partition?",
+      "revId": "420ca67cddf06b8b508de9d1f2db5e3fe94f3a9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e489b40_3bc026e6",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-31T12:47:10Z",
+      "side": 1,
+      "message": "@dpursell@google.com\n\n```\nWhat is the expected behavior if these criteria change in the future? e.g. will we have to uprev this protocol version in order to indicate that the expected implementation has changed, or will this protocol remain the same but if the implementation doesn\u0027t update the provided handover then booting the pVM will fail later on in the boot flow?\n```\n\nThe vendor DICE chain is treated as a black box from GBL\u0027s perspective, so GBL does not perform any explicit checks to ensure these criteria are met during boot. If the provided vendor DICE chain handover is technically valid but not meeting any of these criteria, GBL will still boot successfully, but AVF functionality will not work as expected.\n\nMost of these criteria are covered by AVF VSRs and test suites, so they\u0027re documented here primarily to clarify that it is the vendor\u0027s responsibility to meet them. Point 4 is the the only requirement specific to GBL, and I plan to cover it with GBL test suites.\n\n```\nWhat is the expected behavior if these criteria change in the future?\n```\n\n1. If it\u0027s yet another vendor DICE chain requirement, which isn\u0027t affecting any GBL logic (like all of the already mentioned), I think it will be enough to update the protocol doc and continue using the same protocol/revision.\n\n2. If it\u0027s more fundamental change (like DICE chain format change) which needs to be handled by GBL differently, it\u0027s a reason for something like `GblAvf2Protocol`, but as for conversation with @ptosi@google.com we do not expect this.\n\n3. Not related to this particular method, but new methods is something we expect for this protocol, but it\u0027s gonna be just a revision bump + new method appended.\n\nLet me know if I\u0027m missing something or you would like me to mention any of these in this doc.",
+      "revId": "420ca67cddf06b8b508de9d1f2db5e3fe94f3a9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
