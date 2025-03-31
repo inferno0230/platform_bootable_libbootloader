@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b048a099_c081e291",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-31T23:00:55Z",
+      "side": 1,
+      "message": "TODO: complete GBL integration once agreed on approach",
+      "revId": "4fa389133e7914d2458b2928e892c93524af8617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5110bb06_bf325fc5",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-03-31T23:00:55Z",
+      "side": 1,
+      "message": "@dpursell@google.com\n\nI also considered keeping both, but I can\u0027t think of a case where it\u0027s useful if the type is already provided. What do you think?",
+      "revId": "4fa389133e7914d2458b2928e892c93524af8617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
