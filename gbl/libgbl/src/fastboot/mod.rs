@@ -13,7 +13,6 @@
 // limitations under the License.
 
 //! Fastboot backend for libgbl.
-
 use crate::{
     android_boot::{android_load_verify_fixup, get_boot_slot, get_kernel},
     fuchsia_boot::{
@@ -26,7 +25,6 @@ use crate::{
     GblOps,
 };
 pub use abr::{mark_slot_active, set_one_shot_bootloader, set_one_shot_recovery, SlotIndex};
-
 use core::{
     array::from_fn, cmp::min, ffi::CStr, fmt::Write, future::Future, marker::PhantomData,
     mem::take, ops::DerefMut, ops::Range, pin::Pin, str::from_utf8,
@@ -327,8 +325,6 @@ where
         // The fastboot command loop task for interacting with the remote host.
         let cmd_loop_end = Shared::from(false);
 
-        // The cmd_loop_task future is big enough
-        // to overflow the stack if it is not boxed.
         let cmd_loop_task = async {
             loop {
                 if let Some(ref mut l) = local {
