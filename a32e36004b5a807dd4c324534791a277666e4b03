@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f647fe_2319c2f2",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-31T17:05:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5e594f8d_ae70f527",
+      "range": {
+        "startLine": 619,
+        "startChar": 40,
+        "endLine": 619,
+        "endChar": 59
+      },
+      "revId": "a32e36004b5a807dd4c324534791a277666e4b03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cff2f4fe_c7449db7",
