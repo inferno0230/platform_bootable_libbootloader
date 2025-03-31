@@ -124,6 +124,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9511b8aa_1b0a889c",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-31T19:48:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fe3766ca_2bd033cf",
+      "revId": "420ca67cddf06b8b508de9d1f2db5e3fe94f3a9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e489b40_3bc026e6",
@@ -191,6 +209,24 @@
       "side": 1,
       "message": "\u003e Ack that makes sense thanks. In that case, I wonder if we actually want to be less specific here, and instead just point to the source documentation?\n\n\u003e I\u0027m worried that some of this info may get out-of-date and create confusion/ambiguity, in particular if this is not actually anything that\u0027s enforceable or used by GBL but just an opaque blob.\n\nYes, I completely agree that maintaining all these details long-term would be costly and error-prone. In general, we should avoid doing that.\n\nHowever, since GBL and FW split responsibility for the DICE chain, I prefer to be explicit about what we expect from FW to avoid confusion during the integration phase.\n\nI\u0027ve added a TODO to remove the specifics once the protocol is more widely adopted across the ecosystem.\n\nLet me know if you have a better suggestion.",
       "parentUuid": "95d9284b_3e173426",
+      "revId": "420ca67cddf06b8b508de9d1f2db5e3fe94f3a9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b734b70_12a40a21",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-03-31T19:48:21Z",
+      "side": 1,
+      "message": "That works for me, thanks!",
+      "parentUuid": "a27c4a56_b8732e77",
       "revId": "420ca67cddf06b8b508de9d1f2db5e3fe94f3a9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
