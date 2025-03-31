@@ -23,16 +23,15 @@
 
 #include "types.h"
 
-typedef enum GBL_EFI_DEVICE_TREE_SOURCE {
-  BOOT,
-  VENDOR_BOOT,
-  DTBO,
-  DTB
-} GblEfiDeviceTreeSource;
+typedef enum GBL_EFI_DEVICE_TREE_TYPE {
+  DEVICE_TREE,
+  OVERLAY,
+  VM_OVERLAY,
+} GblEfiDeviceTreeType;
 
 typedef struct {
-  // GblDeviceTreeSource
-  uint32_t source;
+  // GblDeviceTreeType
+  uint32_t type;
   // Values are zeroed and must not be used in case of BOOT / VENDOR_BOOT source
   uint32_t id;
   uint32_t rev;
