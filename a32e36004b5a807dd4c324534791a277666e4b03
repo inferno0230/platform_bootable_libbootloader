@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e594f8d_ae70f527",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-31T17:04:24Z",
+      "side": 1,
+      "message": "Added clarification. This is a temporary flags for locally enabling and testing",
+      "parentUuid": "8a617d56_5330ec14",
+      "range": {
+        "startLine": 619,
+        "startChar": 40,
+        "endLine": 619,
+        "endChar": 59
+      },
+      "revId": "a32e36004b5a807dd4c324534791a277666e4b03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cff2f4fe_c7449db7",
         "filename": "gbl/libgbl/src/fastboot/vars.rs",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-31T16:47:24Z",
       "side": 1,
       "message": "optional: would it make more sense for `GblOps` to have the fallback that returns the default behavior in the Fuchsia generic case, so the callers don\u0027t have to? (Looks like that\u0027s how we\u0027re doing the reboot behavior)",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 238,
+        "endChar": 13
+      },
+      "revId": "a32e36004b5a807dd4c324534791a277666e4b03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21b99c7_01481ccf",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-03-31T17:04:24Z",
+      "side": 1,
+      "message": "Done. Moved to Gblops::slot_count",
+      "parentUuid": "cff2f4fe_c7449db7",
       "range": {
         "startLine": 236,
         "startChar": 1,
