@@ -38,6 +38,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bd8d0d64_a017421a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-01T22:03:58Z",
+      "side": 1,
+      "message": "The patch itself LGTM.",
+      "revId": "b26af636720692c6729595af3574898bd4988e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5c75eb55_0e3d6ee7",
         "filename": "gbl/libfastboot/src/tcp.rs",
         "patchSetId": 1
