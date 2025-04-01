@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b33f67de_0d511acc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-01T20:00:46Z",
+      "side": 1,
+      "message": "Is the plan to gate out the APIs directly within the library? I was thinking the gating would happen at the application side such as https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/efi/src/fastboot.rs;l\u003d223-236. The library provides tools and APIs, the users decide whether to use them base on its own policy.\n\nBecause these TCP APIs are also used extensively in tests for libgbl and there are tests that specifically tests the concurrent channel handling capability. I worried that gating out the library can introduce many conditional compilation throughout the code.",
+      "revId": "b26af636720692c6729595af3574898bd4988e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5c75eb55_0e3d6ee7",
         "filename": "gbl/libfastboot/src/tcp.rs",
         "patchSetId": 1
