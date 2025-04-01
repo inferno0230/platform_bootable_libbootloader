@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e49294d_049cd8d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-01T23:16:36Z",
+      "side": 1,
+      "message": "This is the same as https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3561291 only rebased to aosp/gbl-mainline",
+      "revId": "eb6c2d3a339b1681ef8e44a117d8fd8dd42f66d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
