@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c75eb55_0e3d6ee7",
+        "filename": "gbl/libfastboot/src/tcp.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-01T17:12:30Z",
+      "side": 1,
+      "message": "This is all just copy-paste, no changes",
+      "revId": "b26af636720692c6729595af3574898bd4988e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
