@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d2734d_a98d23d0",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-01T23:06:04Z",
+      "side": 1,
+      "message": "I get a little nervous when there are two separate verification paths as it increases risk for security holes or diverging behavior between the two. Additionally a reader might think this path doesn\u0027t verify at all, as it\u0027s not obvious here at the call site that these images have already been verified.\n\nIdeally I\u0027d prefer some way for all boot flows to pass through a single verification function where the only differences is how we implement the ops backend, but this is probably out of scope here. Do you think it\u0027s possible, or are there too many differences between the RAM-boot and disk-boot cases?\n\nMaybe if nothing else, it might be helpful to rename the fastboot images to something that indicates they have already been verified, e.g. `verified_ramboot_image_info` or something?",
+      "range": {
+        "startLine": 99,
+        "startChar": 19,
+        "endLine": 99,
+        "endChar": 56
+      },
+      "revId": "63fabed8278415e456edaa184c192f90569ad66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef725bf_ac98690c",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-01T23:06:04Z",
+      "side": 1,
+      "message": "IIUC this requires that the ZBI items come before the kernel in the buffer, but that\u0027s not documented anywhere. Maybe in the `zircon_load_verify_in_buffer()` function docs we can guarantee this?",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 93
+      },
+      "revId": "63fabed8278415e456edaa184c192f90569ad66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4873563f_12ba7c82",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-01T23:06:04Z",
+      "side": 1,
+      "message": "We should document what image formats we support for `fastboot boot`, maybe in https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/docs/gbl_fastboot.md?",
+      "range": {
+        "startLine": 640,
+        "startChar": 4,
+        "endLine": 640,
+        "endChar": 51
+      },
+      "revId": "63fabed8278415e456edaa184c192f90569ad66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9021d37c_aba78916",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-01T23:06:04Z",
+      "side": 1,
+      "message": "optional: do you think it would be worth using the real slot like we do with Android? I\u0027m trying to think if there\u0027s any value e.g. if a device wants to add more slotted partitions to the libavb verification, or if someone tries to OTA from a RAM-booted image maybe it would be slightly more expected to update the \"other\" slot?\n\nBut if it doesn\u0027t seem worth it that\u0027s OK too, maybe in that case just a quick comment here explaining why we just hardcode A.",
+      "range": {
+        "startLine": 648,
+        "startChar": 38,
+        "endLine": 648,
+        "endChar": 46
+      },
+      "revId": "63fabed8278415e456edaa184c192f90569ad66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "557f3718_8cf23395",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-01T23:06:04Z",
+      "side": 1,
+      "message": "I\u0027m having a slightly hard time following the image flows here - they\u0027re marked as `preloaded_partitions`, but `zircon_load_verify_in_buffer()` tries to explicitly load them from \"disk\" (which I assume is actually just a memcpy from the preloaded blobs?).\n\nSo are we not actually using the libavb preloaded partition logic at all, or is it doing both? Is it possible to simplify this by using the libavb preloaded feature directly, or is that not really an option with Rust lifetimes and ownership? (I guess at a minimum we do need to fake reads from the vbmeta partition since it doesn\u0027t support preloading in libavb)",
+      "range": {
+        "startLine": 650,
+        "startChar": 34,
+        "endLine": 650,
+        "endChar": 62
+      },
+      "revId": "63fabed8278415e456edaa184c192f90569ad66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6623096f_6d0e1d49",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-01T23:06:04Z",
+      "side": 1,
+      "message": "optional: it might be really cool if dev boards could RAM-boot a Fuchsia image even if they\u0027re partitioned for Android, so someone could just play around with Fuchsia without having to even install it.\n\nBut if it\u0027s not trivial, let\u0027s not worry about it now, it\u0027s definitely not a requirement.",
+      "range": {
+        "startLine": 848,
+        "startChar": 27,
+        "endLine": 848,
+        "endChar": 49
+      },
+      "revId": "63fabed8278415e456edaa184c192f90569ad66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab405a7_86887e54",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 3037,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-01T23:06:04Z",
+      "side": 1,
+      "message": "It\u0027s important to make absolutely sure that `fastboot boot` does proper verification, could we extract most of the setup to a helper and run a variety of tests here? e.g.\n\n* antirollback violation fails\n* bad signature fails when locked, succeeds when unlocked\n* vbmeta is optional when unlocked\n\nIMO this flow needs to be as heavily tested as the normal boot-from-disk flow to make sure we\u0027re not missing any security holes (maybe it would even make sense to write some test fixture to perform both RAM-boot and disk-boot against the same set of inputs?)\n\nSince this might be fairly involved we can also look into this in a follow-up CL if that makes more sense.",
+      "range": {
+        "startLine": 3037,
+        "startChar": 13,
+        "endLine": 3037,
+        "endChar": 42
+      },
+      "revId": "63fabed8278415e456edaa184c192f90569ad66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50feea2c_69cf6f33",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-01T23:06:04Z",
+      "side": 1,
+      "message": "optional nit: I think it might be slightly more common to make the default function operate on const refs, and then have a `_mut` version for mutable refs. But I don\u0027t have a huge preference if you think this way is better.",
+      "range": {
+        "startLine": 75,
+        "startChar": 37,
+        "endLine": 75,
+        "endChar": 41
+      },
+      "revId": "63fabed8278415e456edaa184c192f90569ad66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67451cdc_5c00d7c1",
+        "filename": "gbl/libgbl/src/fuchsia_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-01T23:06:04Z",
+      "side": 1,
+      "message": "Since the ZBI items are going to come first, can this just be 8-byte aligned instead and the kernel will be properly-aligned in the tail?",
+      "range": {
+        "startLine": 278,
+        "startChar": 45,
+        "endLine": 278,
+        "endChar": 64
+      },
+      "revId": "63fabed8278415e456edaa184c192f90569ad66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9c45a8_e6a07554",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-01T23:06:04Z",
+      "side": 1,
+      "message": "optional nit: this `map` confused me slightly, would it work to split the success case instead e.g.:\n\n```\nmerge_within(load_buffer, desc_zbi_off)?;\nOk(())\n```\n\n(But if you prefer the original it\u0027s fine as well)",
+      "range": {
+        "startLine": 76,
+        "startChar": 47,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "63fabed8278415e456edaa184c192f90569ad66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
