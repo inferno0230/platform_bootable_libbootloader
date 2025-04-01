@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef794ce_18023333",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-01T20:24:59Z",
+      "side": 1,
+      "message": "I was figuring that we would remove all TCP entirely on prod builds, but split all tests into both dev/prod variants so that we continue to get all the test paths.\n\nBut maybe you\u0027re right, it might be just as effective to leave the libraries alone and just remove TCP from the application target. I\u0027ll give that a shot thanks.",
+      "parentUuid": "b33f67de_0d511acc",
+      "revId": "b26af636720692c6729595af3574898bd4988e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5c75eb55_0e3d6ee7",
