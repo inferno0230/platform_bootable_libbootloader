@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac0ce6d6_0f16b5b1",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-01T00:28:09Z",
+      "side": 1,
+      "message": "This is how it\u0027s already done on some of the production devices: \n\nhttps://docs.google.com/presentation/d/18py_u2HJ2woZ-TSf_QlAvy-vIUh0wGDSRronX9mxF5Q/edit?resourcekey\u003d0-tmq7IWQMDVVB3Wp6WyVM9Q\u0026slide\u003did.g3417cf165d4_0_19#slide\u003did.g3417cf165d4_0_19\n\nThis is dttable specific. We will have to come up with something else for FIT.",
+      "parentUuid": "b8e81df2_f3d37293",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "4fa389133e7914d2458b2928e892c93524af8617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5110bb06_bf325fc5",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
         "patchSetId": 2
