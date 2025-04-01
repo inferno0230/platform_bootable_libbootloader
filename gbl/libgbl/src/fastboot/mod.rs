@@ -28,10 +28,11 @@ use core::{
     mem::take, ops::DerefMut, ops::Range, pin::Pin, str::from_utf8,
 };
 use fastboot::{
-    local_session::LocalSession, next_arg, next_arg_u64, process_next_command, run_tcp_session,
-    CommandError, CommandResult, FastbootImplementation, InfoSender, OkaySender, RebootMode,
-    UploadBuilder, Uploader, VarInfoSender, MAX_COMMAND_SIZE,
+    local_session::LocalSession, next_arg, next_arg_u64, process_next_command,
+    tcp::run_tcp_session, CommandError, CommandResult, FastbootImplementation, InfoSender,
+    OkaySender, RebootMode, UploadBuilder, Uploader, VarInfoSender, MAX_COMMAND_SIZE,
 };
+pub use fastboot::{tcp::TcpStream, Transport};
 use gbl_async::{join, yield_now};
 use gbl_storage::{BlockIo, Disk, Gpt};
 use liberror::Error;
@@ -55,9 +56,6 @@ use buffer_pool::ScopedBuffer;
 mod pin_fut_container;
 pub use pin_fut_container::PinFutContainer;
 use pin_fut_container::{PinFutContainerTyped, PinFutSlice};
-
-// Re-exports dependency types
-pub use fastboot::{TcpStream, Transport};
 
 /// Reserved name for indicating flashing GPT.
 const FLASH_GPT_PART: &str = "gpt";

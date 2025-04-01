@@ -32,7 +32,7 @@ use efi::{
     protocol::{gbl_efi_fastboot_usb::GblFastbootUsbProtocol, Protocol},
     EfiEntry,
 };
-use fastboot::{TcpStream, Transport};
+use fastboot::{tcp::TcpStream, Transport};
 use gbl_async::{block_on, YieldCounter};
 use liberror::{Error, Result};
 use libgbl::fastboot::{
