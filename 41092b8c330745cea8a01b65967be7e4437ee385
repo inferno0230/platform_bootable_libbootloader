@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995e1001_bf6e6b8d",
+        "filename": "gbl/libopendice/libcrypto_baremetal.a",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-02T19:34:19Z",
+      "side": 1,
+      "message": "I tried to play with this `libcrypto_baremetal.a` by migrating `libavb` hash implementations from software one to the `boringssl`.\n\nCompilation works fine against the headers, but linkage cannot be completed due to invalid `.a` target arch:\n\n```\nlld: error: unknown file type: sha256.o\nlld: error: unknown file type: sha512.o\n```\n\nThe problem is the provided shared library has the following target:\n\n```\n$ ar x libcrypto_baremetal.a \u0026\u0026 file sha256.o\nsha256.o: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), with debug_info, not stripped\n```\n\nWhile the expected one for aarch64 EFI app is:\n\n```\ndisable_cache_mmu.o: Aarch64 COFF object file, not stripped, 3 sections, symbol offset\u003d0xe4, 10 symbols, 1st section name \".text\"\n```\n\nSo, this `libcrypto_baremetal.a` isn\u0027t going to work due to:\n\n1. Uses ELF format instead of PECOFF\n2. Only aarch64 prebuilt is provided (ok for testing, but we will have to provide other archs prebuilts as well).\n\nHere are the problems I would expect for the next steps:\n\n1. Android build system is likely has no toolchain support to compile PECOFF (windows) binaries / libraries. @rammuthiah@google.com please correct me if I\u0027m wrong.\n\nThe potential solution is compiling it outside of Android tree (use boringssl and opendice repo instead).\n\n2. Another problem is riscv64 clang has no support for building PECOFF binaries.\n\nGBL compiles ELF, but then manually re-pack it into PECOFF [here](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/efi/BUILD;l\u003d111).\n\nPotentially we could do the same thing or using another compiler. Not sure we will be able to publish gcc-compiled binaries due to AOSP license limitations. @rammuthiah@google.com please correct me if I\u0027m wrong.",
+      "revId": "41092b8c330745cea8a01b65967be7e4437ee385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
