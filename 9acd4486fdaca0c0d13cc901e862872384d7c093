@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8af8b5_2e79c81e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-02T23:55:58Z",
+      "side": 1,
+      "message": "Thanks for attempting to improve this. But I expect that we\u0027ll always enable \"-c opt\" when publishing prebuilts. So let\u0027s punt this for now and see if we can get away with that. Because we do want to avoid the use alloc crate in libgbl as much as possible before it gradually go out of control.\n\nMeanwhile, there are some other approaches that can be tried, i.e. don\u0027t use gbl_async::{block_on, join} but poll directly in the same scope. Because they pass future by value and I\u0027ve seen that compiler tend to create two copies, one from the caller and one in the function even when optimization is turned on.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "10c39ece_7c6dee9f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9acd4486fdaca0c0d13cc901e862872384d7c093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
