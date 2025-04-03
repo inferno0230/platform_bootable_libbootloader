@@ -34,6 +34,24 @@
       "parentUuid": "995e1001_bf6e6b8d",
       "revId": "41092b8c330745cea8a01b65967be7e4437ee385",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fbf2a1f_3bce5303",
+        "filename": "gbl/libopendice/libcrypto_baremetal.a",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-03T22:19:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it\u0027s realistic to manually convert ELF object file to PECOFF one for library. If we are using prebuilts, I think we need to make sure it is built using the same target triple and compiler options as our clang toolchain.\n\nWhat functionality of boringssl do we need. Is it still possible to consider building from source? That\u0027ll be safest.",
+      "parentUuid": "e41b407a_86f69f9d",
+      "revId": "41092b8c330745cea8a01b65967be7e4437ee385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
