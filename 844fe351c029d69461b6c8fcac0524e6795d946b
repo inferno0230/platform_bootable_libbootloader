@@ -1,0 +1,350 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a4c909_520f192d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "Looks great thanks for the refactor!",
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba5c9fc6_f953c5c2",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "Do we support ZBI-only in unlocked mode?",
+      "range": {
+        "startLine": 180,
+        "startChar": 61,
+        "endLine": 181,
+        "endChar": 27
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12e6488_015aeb01",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "Docs should be updated to indicate the new order\n\nOptionally, since this is something that seems to carry through a few different call sites, it may be worth creating a small struct to hold these buffers so it\u0027s easier to keep them straight.",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 60,
+        "endChar": 54
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aac7be6_3a0ba683",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "859c3a76_f8e21e5b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/fuchsia_boot.rs",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4288be_c34f1643",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "optional: would it be relatively easy to provide the actual required buffer size here, just to help debugging if we ever run into this?",
+      "range": {
+        "startLine": 58,
+        "startChar": 42,
+        "endLine": 58,
+        "endChar": 46
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4f4883_9fdf7db7",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "nit: could we clarify this, it sounds like it\u0027s only returning the kernel ZBI item but it\u0027s actually the full original ZBI right?",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab74aef_df4f7b52",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "The naming also seems confusing if this is the case, i.e. if the only difference is that this one uses a provided buffer, then why does this name have `fixup` but the other doesn\u0027t?\n\nIt might help to change this name to something like `zircon_load_verify_abr_with_buffer`?",
+      "range": {
+        "startLine": 99,
+        "startChar": 37,
+        "endLine": 99,
+        "endChar": 75
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02fe8fc7_c6f4956c",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "Generally for docs like this that refer to other functions, I would suggest they should:\n\n1. Live very close to each other in the same file, and/or\n2. One calls into the other\n\nSo that readers can easily verify that they are in fact doing the same thing other than the specified differences. If we can\u0027t do that, I would document this function more independently, since otherwise if `zircon_load_verify_abr()` diverges we would almost certainly forget to change this documentation.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 36
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b4fe034_e495012a",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "Let\u0027s document these args as well, in particular it\u0027s not obvious from the docs what `run_fastboot` should be.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 55
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc080ff7_893dde9b",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "optional: worth adding\n\n```\ncheck_rollback_not_updated(\u0026mut ops);\n```\n\nhere to make sure we don\u0027t accidentally update rollbacks on verification failure?",
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aece24f1_ead39318",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "This is only true in the test, right? It would be confusing behavior on a real device to boot from disk after `fastboot boot` failed.",
+      "range": {
+        "startLine": 548,
+        "startChar": 32,
+        "endLine": 548,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fb24555b_ef022188",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fuchsia_boot/load.rs",
+              "range": {
+                "startLine": 548,
+                "startChar": 0,
+                "endLine": 549,
+                "endChar": 0
+              },
+              "replacement": "        // fastboot boot fails. Device should boot normally in this test.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65922e81_8c8be410",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "Leftover from testing?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff39c100_f34cd873",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "I think this could use a little more explanation, from the function name it sounds like this should do the same thing as `zircon_verify_kernel` except all inside a given buffer, but IIUC the outputs are slightly different since the other one duplicates the follow-on ZBI items into a separate ZBI whereas this puts everything into a single ZBI.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 10
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ccc7ce_1c5d2220",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T22:26:09Z",
+      "side": 1,
+      "message": "optional: this kind of sounds like something went wrong, but I assume it\u0027s just us skipping an attempted write to the `misc` partition in the ramboot case?\n\nI would maybe either omit this message, or include the partition name so the message is a little more clear what the effect is e.g. \"Skipping write to {part} partition for RAM-boot\"",
+      "range": {
+        "startLine": 615,
+        "startChar": 8,
+        "endLine": 615,
+        "endChar": 70
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
