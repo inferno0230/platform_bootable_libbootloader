@@ -40,6 +40,30 @@
       ],
       "revId": "9acd4486fdaca0c0d13cc901e862872384d7c093",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d95c31eb_c2579938",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-03T17:04:56Z",
+      "side": 1,
+      "message": "I\u0027ll try a couple of other things to see if the size of the future can be reduced.\n\nRequiring \"-c opt\" feels fragile, even if we document it, and it\u0027s not clear how much margin of safety there is with \"-c opt\". Adding features, logic, or other automatic values could be enough to bump over the stack again: the future object is just really large.",
+      "parentUuid": "9f8af8b5_2e79c81e",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "9acd4486fdaca0c0d13cc901e862872384d7c093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
