@@ -88,6 +88,30 @@
       },
       "revId": "9acd4486fdaca0c0d13cc901e862872384d7c093",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84b4bfe_978ac7c5",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-03T18:31:38Z",
+      "side": 1,
+      "message": "None of the other ideas wound up having any impact. The `loop` seems to complicate the generated state machine a lot. Commenting out any one of the three fastboot interactions saved maybe 16 bytes, but removing the loop and having a single pass removed almost the entire thing.",
+      "parentUuid": "7f7619bc_e67233ae",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "9acd4486fdaca0c0d13cc901e862872384d7c093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
