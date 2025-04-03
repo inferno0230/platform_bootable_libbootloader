@@ -131,6 +131,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdad8124_4798f706",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T21:20:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "19fd0822_6a721fe7",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "4fa389133e7914d2458b2928e892c93524af8617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5110bb06_bf325fc5",

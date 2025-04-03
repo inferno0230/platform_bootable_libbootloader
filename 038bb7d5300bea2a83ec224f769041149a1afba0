@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6505b6d3_ba2ae348",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T21:20:37Z",
+      "side": 1,
+      "message": "optional: we may want to hold off on documenting FIT until GBL actually supports it to avoid confusion in the meantime",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 5
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d0ab34_f6de6ef8",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T21:20:37Z",
+      "side": 1,
+      "message": "optional nit: \"type\" can be kind of an awkward variable name since it\u0027s often a reserved keyword (i.e. how you had to use `type_` instead in the Rust code). Is there another word that might work, maybe \"category\", \"component\", \"usage\", or something like that?",
+      "range": {
+        "startLine": 263,
+        "startChar": 9,
+        "endLine": 263,
+        "endChar": 13
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99eaf754_8f17f471",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T21:20:37Z",
+      "side": 1,
+      "message": "nit: remove trailing whitespaces",
+      "range": {
+        "startLine": 307,
+        "startChar": 83,
+        "endLine": 307,
+        "endChar": 84
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5ba00f_ab21ff80",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T21:20:37Z",
+      "side": 1,
+      "message": "optional: it may be useful to explicitly indicate somewhere that this 31st bit will still exist in `GBL_EFI_DEVICE_TREE_METADATA.Id` (i.e. we don\u0027t strip it out when we read it) since some readers might think we would.",
+      "range": {
+        "startLine": 324,
+        "startChar": 42,
+        "endLine": 324,
+        "endChar": 50
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee758d02_e83ba192",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T21:20:37Z",
+      "side": 1,
+      "message": "nit: 31st",
+      "range": {
+        "startLine": 324,
+        "startChar": 19,
+        "endLine": 324,
+        "endChar": 23
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a8a10c_687a74e8",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T21:20:37Z",
+      "side": 1,
+      "message": "Is \"fit\" actually the partition name? I had just assumed that vendors were using FIT format but in other partitions i.e. the \"dtb\" partition would just use FIT instead of a dttable format.",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5721a78c_0c9ebb3c",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-03T21:20:37Z",
+      "side": 1,
+      "message": "optional: these functions don\u0027t feel super useful anymore, might be cleaner to just remove them and compare directly at the usage site",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 5
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
