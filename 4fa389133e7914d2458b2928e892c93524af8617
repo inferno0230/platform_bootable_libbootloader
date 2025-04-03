@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "079b2c60_0fd2bce3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-03T18:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b048a099_c081e291",
+      "revId": "4fa389133e7914d2458b2928e892c93524af8617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8e81df2_f3d37293",
@@ -91,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19fd0822_6a721fe7",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-03T18:08:43Z",
+      "side": 1,
+      "message": "\u003e Gotcha, so some vendors are using this bit already so we\u0027re just going to make it an official Android standard?\n\nYes.\n\n\u003e We\u0027ll just need to make sure that\u0027s documented clearly somewhere if it\u0027s not already.\n\nCovered it with the protocol documentation.",
+      "parentUuid": "6bf48cc6_cde77279",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "4fa389133e7914d2458b2928e892c93524af8617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5110bb06_bf325fc5",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
         "patchSetId": 2
@@ -120,6 +162,24 @@
       "side": 1,
       "message": "Hmm yeah good question, I think I\u0027d slightly lean towards providing it still, I\u0027m not sure if anyone will use it either but it might be useful for debugging at least, if someone is trying to determine where certain devicestrees got sourced from.",
       "parentUuid": "5110bb06_bf325fc5",
+      "revId": "4fa389133e7914d2458b2928e892c93524af8617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af54f61d_815cebb5",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-03T18:08:43Z",
+      "side": 1,
+      "message": "Agree, kept both.",
+      "parentUuid": "4ab2afa0_966d1f2d",
       "revId": "4fa389133e7914d2458b2928e892c93524af8617",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
