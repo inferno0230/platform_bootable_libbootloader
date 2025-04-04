@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed034bf_fb6c7eed",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-04T16:13:57Z",
+      "side": 1,
+      "message": "Done. Added doc for this usage. vbmeta can be omitted. avb will fail of course, but if unlocked, boot can continue.",
+      "parentUuid": "ba5c9fc6_f953c5c2",
+      "range": {
+        "startLine": 180,
+        "startChar": 61,
+        "endLine": 181,
+        "endChar": 27
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e12e6488_015aeb01",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-03T22:26:09Z",
       "side": 1,
       "message": "Docs should be updated to indicate the new order\n\nOptionally, since this is something that seems to carry through a few different call sites, it may be worth creating a small struct to hold these buffers so it\u0027s easier to keep them straight.",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 60,
+        "endChar": 54
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a668f58f_4a985607",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-04T16:13:57Z",
+      "side": 1,
+      "message": "Done. Added `LoadedVerifiedZircon` to pack the returned results.",
+      "parentUuid": "e12e6488_015aeb01",
       "range": {
         "startLine": 60,
         "startChar": 24,
@@ -105,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b8a1b89_d0fe3446",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-04T16:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aac7be6_3a0ba683",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 48
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a4288be_c34f1643",
@@ -128,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e3a008_31657461",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-04T16:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a4288be_c34f1643",
+      "range": {
+        "startLine": 58,
+        "startChar": 42,
+        "endLine": 58,
+        "endChar": 46
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae4f4883_9fdf7db7",
@@ -141,6 +237,30 @@
       "writtenOn": "2025-04-03T22:26:09Z",
       "side": 1,
       "message": "nit: could we clarify this, it sounds like it\u0027s only returning the kernel ZBI item but it\u0027s actually the full original ZBI right?",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d639d3b_c685b335",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-04T16:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae4f4883_9fdf7db7",
       "range": {
         "startLine": 65,
         "startChar": 16,
@@ -197,6 +317,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "471149ad_4fc91430",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-04T16:13:57Z",
+      "side": 1,
+      "message": "Done. Changed to zircon_load_verify_abr_with_buffer",
+      "parentUuid": "eab74aef_df4f7b52",
+      "range": {
+        "startLine": 99,
+        "startChar": 37,
+        "endLine": 99,
+        "endChar": 75
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02930d1d_9bc148f6",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-04T16:13:57Z",
+      "side": 1,
+      "message": "Done. Added dedicated doc.",
+      "parentUuid": "02fe8fc7_c6f4956c",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 36
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b4fe034_e495012a",
@@ -220,6 +388,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37da00f_030607c4",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-04T16:13:57Z",
+      "side": 1,
+      "message": "Done. Added more detailed document",
+      "parentUuid": "4b4fe034_e495012a",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 55
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc080ff7_893dde9b",
@@ -233,6 +425,24 @@
       "writtenOn": "2025-04-03T22:26:09Z",
       "side": 1,
       "message": "optional: worth adding\n\n```\ncheck_rollback_not_updated(\u0026mut ops);\n```\n\nhere to make sure we don\u0027t accidentally update rollbacks on verification failure?",
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ec39ed_488b6e27",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-04T16:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc080ff7_893dde9b",
       "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -280,6 +490,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5326cef_71bcaa40",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-04T16:13:57Z",
+      "side": 1,
+      "message": "This is intended. The design is to let GBL Fastboot report errors if \"fastboot boot\" fails but then continue to process the next command as usual. This way user can try again or run other commands such as \"fastboot continue\" if they change their mind, which is not typical but should be allowed.",
+      "parentUuid": "aece24f1_ead39318",
+      "range": {
+        "startLine": 548,
+        "startChar": 32,
+        "endLine": 548,
+        "endChar": 59
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65922e81_8c8be410",
         "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
         "patchSetId": 4
@@ -291,6 +525,30 @@
       "writtenOn": "2025-04-03T22:26:09Z",
       "side": 1,
       "message": "Leftover from testing?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1a83ab_0c8c0bc2",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-04T16:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65922e81_8c8be410",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -324,6 +582,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4589de_edbf6b47",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-04T16:13:57Z",
+      "side": 1,
+      "message": "Done. Clarified that avb items will be added into the same container, buffer should reserved extra space.",
+      "parentUuid": "ff39c100_f34cd873",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 10
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72ccc7ce_1c5d2220",
@@ -337,6 +619,30 @@
       "writtenOn": "2025-04-03T22:26:09Z",
       "side": 1,
       "message": "optional: this kind of sounds like something went wrong, but I assume it\u0027s just us skipping an attempted write to the `misc` partition in the ramboot case?\n\nI would maybe either omit this message, or include the partition name so the message is a little more clear what the effect is e.g. \"Skipping write to {part} partition for RAM-boot\"",
+      "range": {
+        "startLine": 615,
+        "startChar": 8,
+        "endLine": 615,
+        "endChar": 70
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb143d0c_bf007a99",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-04T16:13:57Z",
+      "side": 1,
+      "message": "Done. The message is omitted",
+      "parentUuid": "72ccc7ce_1c5d2220",
       "range": {
         "startLine": 615,
         "startChar": 8,
