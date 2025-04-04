@@ -512,6 +512,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1071cf6_ace0d356",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-04T16:19:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f5326cef_71bcaa40",
+      "range": {
+        "startLine": 548,
+        "startChar": 32,
+        "endLine": 548,
+        "endChar": 59
+      },
+      "revId": "844fe351c029d69461b6c8fcac0524e6795d946b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65922e81_8c8be410",
