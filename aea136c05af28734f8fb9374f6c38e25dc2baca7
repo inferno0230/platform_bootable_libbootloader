@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c10c8339_e21bb0b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-04T22:42:12Z",
+      "side": 1,
+      "message": "Very cool, thanks!",
+      "revId": "aea136c05af28734f8fb9374f6c38e25dc2baca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b58ff5_9de82d8f",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-04T22:42:12Z",
+      "side": 1,
+      "message": "Thanks for fixing this, was super annoying to have to include both :)",
+      "range": {
+        "startLine": 499,
+        "startChar": 12,
+        "endLine": 499,
+        "endChar": 18
+      },
+      "revId": "aea136c05af28734f8fb9374f6c38e25dc2baca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73dd8dd7_595dde2c",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-04T22:42:12Z",
+      "side": 1,
+      "message": "Does the stack calculation helper not work correctly in unittests? I don\u0027t think we need to test it super heavily but if possible it might be useful to do something simple e.g. make sure it gives a non-`MAX` value in normal circumstances.",
+      "range": {
+        "startLine": 1195,
+        "startChar": 12,
+        "endLine": 1195,
+        "endChar": 16
+      },
+      "revId": "aea136c05af28734f8fb9374f6c38e25dc2baca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99252b46_e7f48c55",
+        "filename": "gbl/libutils/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-04T22:42:12Z",
+      "side": 1,
+      "message": "nit: needs safety comment",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6317b989_33357784",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libutils/src/lib.rs",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "    // SAFETY: The asm! macro is used to read the stack pointer register. This is safe because\n    // the stack pointer register is always a valid register to read from.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aea136c05af28734f8fb9374f6c38e25dc2baca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
