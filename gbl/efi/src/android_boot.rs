@@ -18,7 +18,7 @@ use crate::{
 };
 use core::fmt::Write;
 use efi::{efi_print, efi_println, exit_boot_services, EfiEntry};
-use libgbl::{android_boot::android_main, gbl_print, gbl_println, GblOps, Result};
+use libgbl::{android_boot::android_main, gbl_println, GblOps, Result};
 
 /// Android bootloader main entry (before booting).
 ///

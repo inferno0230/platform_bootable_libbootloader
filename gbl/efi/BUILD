@@ -40,6 +40,7 @@ rust_library(
         "@gbl//libgbl",
         "@gbl//libsafemath",
         "@gbl//libstorage",
+        "@gbl//libutils",
         "@smoltcp",
         "@spin",
         "@uuid",
@@ -97,6 +98,7 @@ rust_binary(
         "@gbl//libavb:sysdeps",
         "@gbl//libefi",
         "@gbl//libefi_types",
+        "@gbl//libutils",
     ] + select(
         {
             "@gbl//toolchain:gbl_rust_elf_riscv64": [

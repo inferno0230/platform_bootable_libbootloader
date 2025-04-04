@@ -20,15 +20,13 @@ use crate::{
         zbi_split_unused_buffer_ref, zircon_load_verify_abr_with_buffer, GblAbrOps,
         LoadedVerifiedZircon,
     },
-    gbl_print, gbl_println,
+    gbl_println,
     ops::RambootOps,
     partition::{check_part_unique, GblDisk, PartitionIo},
     GblOps,
 };
 pub use abr::{mark_slot_active, set_one_shot_bootloader, set_one_shot_recovery, SlotIndex};
 
-extern crate alloc;
-use alloc::boxed::Box;
 use core::{
     array::from_fn, cmp::min, ffi::CStr, fmt::Write, future::Future, marker::PhantomData,
     mem::take, ops::DerefMut, ops::Range, pin::Pin, str::from_utf8,
@@ -331,8 +329,9 @@ where
 
         // The cmd_loop_task future is big enough
         // to overflow the stack if it is not boxed.
-        let cmd_loop_task = Box::pin(async {
+        let cmd_loop_task = async {
             loop {
+                crate::gbl_log_stack_usage!(self.gbl_ops);
                 if let Some(ref mut l) = local {
                     let res = match process_next_command(l, self).await {
                         Ok(true) => break,
@@ -370,7 +369,7 @@ where
                 yield_now().await;
             }
             *cmd_loop_end.borrow_mut() = true;
-        });
+        };
 
         // Schedules [Task] spawned by GBL fastboot.
         let gbl_fb_tasks = async {
