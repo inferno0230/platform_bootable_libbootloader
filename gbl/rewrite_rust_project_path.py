@@ -19,6 +19,7 @@ import tempfile
 import shutil
 
 # To generate rust-project.json from bazel, run
+# ./tools/bazel run @rules_rust//tools/rust_analyzer:gen_rust_project --norepository_disable_download -- --bazel ./tools/bazel @gbl//efi/...
 # bazel run @rules_rust//tools/rust_analyzer:gen_rust_project --norepository_disable_download @gbl//efi:main
 # However, this yields incorrect source path.
 # Your source file
