@@ -88,6 +88,24 @@
       "parentUuid": "656654ab_1620662c",
       "revId": "41092b8c330745cea8a01b65967be7e4437ee385",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecff0419_dd075b63",
+        "filename": "gbl/libopendice/libcrypto_baremetal.a",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-04-07T16:05:22Z",
+      "side": 1,
+      "message": "Re:\n\n```Android build system is likely has no toolchain support to compile PECOFF (windows) binaries / libraries. Ram Muthiah please correct me if I\u0027m wrong.```\n\nCurrently we do not. We could pull in the right triples to enable this compilation. Refer to b/301288222 for the original imports for GBL as an example.",
+      "parentUuid": "2650eb26_010a9031",
+      "revId": "41092b8c330745cea8a01b65967be7e4437ee385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
