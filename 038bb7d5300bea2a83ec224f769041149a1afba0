@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ff7e6c_31c1c76c",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-07T16:59:30Z",
+      "side": 1,
+      "message": "Ack `type` is fine if you like it better",
+      "parentUuid": "c0173a19_d3acf0f6",
+      "range": {
+        "startLine": 263,
+        "startChar": 9,
+        "endLine": 263,
+        "endChar": 13
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99eaf754_8f17f471",
