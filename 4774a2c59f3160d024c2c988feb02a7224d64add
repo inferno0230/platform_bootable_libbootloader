@@ -615,6 +615,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd94a8ad_ffae0a1e",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-07T18:05:50Z",
+      "side": 1,
+      "message": "Turns out I was making a mistake during testing and booting old artifacts without the flags. Turning on `stack-protector\u003dall` causes a reset loop early in UEFI.",
+      "parentUuid": "f82d4ddf_b215a2f0",
+      "revId": "4774a2c59f3160d024c2c988feb02a7224d64add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b52824dc_9b79cd4c",

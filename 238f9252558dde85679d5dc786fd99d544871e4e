@@ -33,6 +33,24 @@
       "message": "Why is this listed twice?",
       "revId": "238f9252558dde85679d5dc786fd99d544871e4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc5710b_483700e8",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-07T18:05:50Z",
+      "side": 1,
+      "message": "Fat finger, my bad.\nThis CL is being abandoned in favor of another, not yet posted.",
+      "parentUuid": "041d19d1_aa19f036",
+      "revId": "238f9252558dde85679d5dc786fd99d544871e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
