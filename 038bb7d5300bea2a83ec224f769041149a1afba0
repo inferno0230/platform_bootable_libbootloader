@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d02eba1_d57545c8",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-07T16:55:19Z",
+      "side": 1,
+      "message": "\u003e Is \"fit\" actually the partition name?\n\nIn the end, it will serve as a replacement for both `dtb` and `dtbo`. However, more realistically, we’ll first see FIT being provided as a `dtb`, so you\u0027re correct on that.\n\nThe main reason for introducing it at the protocol/documentation level now is to avoid a protocol breaking changes later on. But I\u0027m agree we should wait for real use cases before moving forward.",
+      "parentUuid": "6505b6d3_ba2ae348",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 5
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5d0ab34_f6de6ef8",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0173a19_d3acf0f6",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-07T16:55:19Z",
+      "side": 1,
+      "message": "While `type` may be a bit too generic, I don’t see a clearly better alternative. The proposed names seem a bit confusing to me, so I would prefer to proceed with `type`. Using `type_` on the Rust side doesn’t seem too bad. We can also consider some other options if you have an idea. Please let me know.",
+      "parentUuid": "b5d0ab34_f6de6ef8",
+      "range": {
+        "startLine": 263,
+        "startChar": 9,
+        "endLine": 263,
+        "endChar": 13
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99eaf754_8f17f471",
         "filename": "gbl/docs/gbl_os_configuration_protocol.md",
         "patchSetId": 4
@@ -60,6 +108,30 @@
       "writtenOn": "2025-04-03T21:20:37Z",
       "side": 1,
       "message": "nit: remove trailing whitespaces",
+      "range": {
+        "startLine": 307,
+        "startChar": 83,
+        "endLine": 307,
+        "endChar": 84
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159f01dd_4b490bfe",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-07T16:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99eaf754_8f17f471",
       "range": {
         "startLine": 307,
         "startChar": 83,
@@ -116,6 +188,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "417507d6_f2a0b0e4",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-07T16:55:19Z",
+      "side": 1,
+      "message": "Explicitly mentioned it right below.",
+      "parentUuid": "5b5ba00f_ab21ff80",
+      "range": {
+        "startLine": 324,
+        "startChar": 42,
+        "endLine": 324,
+        "endChar": 50
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29fefd0_178b68c0",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-07T16:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee758d02_e83ba192",
+      "range": {
+        "startLine": 324,
+        "startChar": 19,
+        "endLine": 324,
+        "endChar": 23
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90a8a10c_687a74e8",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b276b7_ea2b7fd8",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-07T16:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90a8a10c_687a74e8",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5721a78c_0c9ebb3c",
@@ -152,6 +296,30 @@
       "writtenOn": "2025-04-03T21:20:37Z",
       "side": 1,
       "message": "optional: these functions don\u0027t feel super useful anymore, might be cleaner to just remove them and compare directly at the usage site",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 5
+      },
+      "revId": "038bb7d5300bea2a83ec224f769041149a1afba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "109af9c3_158131ae",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-07T16:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5721a78c_0c9ebb3c",
       "range": {
         "startLine": 102,
         "startChar": 0,
