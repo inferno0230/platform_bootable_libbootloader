@@ -70,6 +70,24 @@
       "parentUuid": "2fbf2a1f_3bce5303",
       "revId": "41092b8c330745cea8a01b65967be7e4437ee385",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2650eb26_010a9031",
+        "filename": "gbl/libopendice/libcrypto_baremetal.a",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-04-07T16:00:28Z",
+      "side": 1,
+      "message": "Re: the compilation problems Dmitrii\u0027s mentioned - Referring to Yecheng\u0027s patch here - https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3575471 + Jakob\u0027s comment here b/406786683#comment3.\n\nIt looks like we\u0027re missing a number of cpp math libraries which I\u0027m guessing we\u0027ll have to reimplement or port before moving forward? Are there any other major dependencies for boringssl we currently don\u0027t have?\n\nAnd is this a correct assessment of the current state?",
+      "parentUuid": "656654ab_1620662c",
+      "revId": "41092b8c330745cea8a01b65967be7e4437ee385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
