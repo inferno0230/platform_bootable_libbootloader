@@ -106,6 +106,24 @@
       "parentUuid": "2650eb26_010a9031",
       "revId": "41092b8c330745cea8a01b65967be7e4437ee385",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4fe194c_2e359fd2",
+        "filename": "gbl/libopendice/libcrypto_baremetal.a",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-04-07T16:22:33Z",
+      "side": 1,
+      "message": "I take the above back - from what I\u0027ve read so far, the clang uefi triple doesn\u0027t seem to exist unless we build it as an elf and then repack it in post which lines up with what @dpursell@google.com told me offline. Please CMIIW.\n\nLet me do a little digging and come back to you both.",
+      "parentUuid": "ecff0419_dd075b63",
+      "revId": "41092b8c330745cea8a01b65967be7e4437ee385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
