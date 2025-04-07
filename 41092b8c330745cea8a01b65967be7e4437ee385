@@ -52,6 +52,24 @@
       "parentUuid": "e41b407a_86f69f9d",
       "revId": "41092b8c330745cea8a01b65967be7e4437ee385",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656654ab_1620662c",
+        "filename": "gbl/libopendice/libcrypto_baremetal.a",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-07T12:59:36Z",
+      "side": 1,
+      "message": "Thank you for the input!\n\n```\nI\u0027m not sure if it\u0027s realistic to manually convert ELF object file to PECOFF one for library\n```\n\nAs for my last comment we probably don\u0027t need to do so and can provide an ELF library prebuilt since riscv64 is getting compiled as ELF first and only then turned into the PECOFF.\n\nFor other target archs compiling PECOFF library shouldn\u0027t be a problem since clang support that.\n\n\u003e What functionality of boringssl do we need. Is it still possible to consider building from source?\n\nThis is the final goal, currently due to compilation problems we consider bringing prebuilts first as a short path.",
+      "parentUuid": "2fbf2a1f_3bce5303",
+      "revId": "41092b8c330745cea8a01b65967be7e4437ee385",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
