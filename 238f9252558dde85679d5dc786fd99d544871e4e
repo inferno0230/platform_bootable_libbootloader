@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637ec086_bbbff0e7",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-04-07T18:04:30Z",
+      "side": 1,
+      "message": "I believe this approach is fine, but technically it also requires that the the cookie write + barrier have happened before any possibility of multithreading. This is *true* in your case, and listed as an invariant on your `static mut`, but not mentioned here.",
+      "revId": "238f9252558dde85679d5dc786fd99d544871e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041d19d1_aa19f036",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-04-07T18:04:30Z",
+      "side": 1,
+      "message": "Why is this listed twice?",
+      "revId": "238f9252558dde85679d5dc786fd99d544871e4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
