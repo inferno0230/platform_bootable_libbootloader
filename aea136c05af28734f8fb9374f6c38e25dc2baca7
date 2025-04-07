@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfa37c2_4f0ca881",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-07T16:32:00Z",
+      "side": 1,
+      "message": "Done. Added tests",
+      "parentUuid": "73dd8dd7_595dde2c",
+      "range": {
+        "startLine": 1195,
+        "startChar": 12,
+        "endLine": 1195,
+        "endChar": 16
+      },
+      "revId": "aea136c05af28734f8fb9374f6c38e25dc2baca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99252b46_e7f48c55",
@@ -101,6 +125,30 @@
           ]
         }
       ],
+      "revId": "aea136c05af28734f8fb9374f6c38e25dc2baca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78bc85f_1774cdf3",
+        "filename": "gbl/libutils/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-07T16:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99252b46_e7f48c55",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 10
+      },
       "revId": "aea136c05af28734f8fb9374f6c38e25dc2baca7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
