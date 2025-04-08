@@ -164,6 +164,7 @@ mod test {
     use crate::protocol::Protocol;
     use crate::test::*;
     use crate::EfiEntry;
+    use core::ops::DerefMut;
     use efi_types::{
         EfiStatus, GblEfiABSlotProtocol, GblEfiSlotInfo, GblEfiSlotMetadataBlock,
         EFI_STATUS_INVALID_PARAMETER, EFI_STATUS_SUCCESS,
@@ -185,12 +186,9 @@ mod test {
         gbl_avb::state::{BootStateColor, KeyValidationStatus},
         ops::ImageBuffer,
     };
-    // TODO(b/350526796): use ptr.is_aligned() when Rust 1.79 is in Android
-    use core::ops::DerefMut;
     use std::{
         ffi::CStr,
         fmt::Write,
-        mem::align_of,
         num::NonZeroUsize,
         sync::atomic::{AtomicBool, AtomicU32, Ordering},
     };
@@ -219,8 +217,7 @@ mod test {
         idx: u8,
         info: *mut GblEfiSlotInfo,
     ) -> EfiStatus {
-        // TODO(b/350526796): use ptr.is_aligned() when Rust 1.79 is in Android
-        if !info.is_null() && (info as usize) % align_of::<GblEfiSlotInfo>() == 0 && idx < 3 {
+        if !info.is_null() && info.is_aligned() && idx < 3 {
             let slot_info = GblEfiSlotInfo {
                 suffix: ('a' as u8 + idx).into(),
                 unbootable_reason: 0,
@@ -507,8 +504,7 @@ mod test {
             _: *mut GblEfiABSlotProtocol,
             info: *mut GblEfiSlotInfo,
         ) -> EfiStatus {
-            // TODO(b/350526796): use ptr.is_aligned() when Rust 1.79 is in Android
-            if info.is_null() || (info as usize) % align_of::<GblEfiSlotInfo>() != 0 {
+            if info.is_null() || !info.is_aligned() {
                 return EFI_STATUS_INVALID_PARAMETER;
             }
             let slot_info = GblEfiSlotInfo {
@@ -534,9 +530,8 @@ mod test {
         ) -> EfiStatus {
             if reason.is_null()
                 || subreason_size.is_null()
-            // TODO(b/350526796): use ptr.is_aligned() when Rust 1.79 is in Android
-                || (reason as usize) % align_of::<u32>() != 0
-                || (subreason_size as usize) % align_of::<usize>() != 0
+                || !reason.is_aligned()
+                || !subreason_size.is_aligned()
             {
                 return EFI_STATUS_INVALID_PARAMETER;
             }
@@ -605,8 +600,7 @@ mod test {
             _: *mut GblEfiABSlotProtocol,
             meta: *mut GblEfiSlotMetadataBlock,
         ) -> EfiStatus {
-            // TODO(b/350526796): use ptr.is_aligned() when Rust 1.79 is in Android
-            if meta.is_null() || (meta as usize) % align_of::<GblEfiSlotMetadataBlock>() != 0 {
+            if meta.is_null() || !meta.is_aligned() {
                 return EFI_STATUS_INVALID_PARAMETER;
             }
 
@@ -725,8 +719,7 @@ mod test {
             _: *mut usize,
             _: *mut u8,
         ) -> EfiStatus {
-            // TODO(b/350526796): use ptr.is_aligned() when Rust 1.79 is in Android
-            if reason.is_null() || (reason as usize) % align_of::<u32>() != 0 {
+            if reason.is_null() || !reason.is_aligned() {
                 return EFI_STATUS_INVALID_PARAMETER;
             }
 
