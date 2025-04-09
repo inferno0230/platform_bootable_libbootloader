@@ -22,6 +22,30 @@
       },
       "revId": "e055a80db070e57812d1224e4399086a86446020",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9fb021_a9d5ce21",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-09T00:13:20Z",
+      "side": 1,
+      "message": "Looks good to me. I also like the stricter fallback options. Thank you for getting this done!",
+      "parentUuid": "92cf1bb8_63c2ebc1",
+      "range": {
+        "startLine": 314,
+        "startChar": 12,
+        "endLine": 314,
+        "endChar": 39
+      },
+      "revId": "e055a80db070e57812d1224e4399086a86446020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
