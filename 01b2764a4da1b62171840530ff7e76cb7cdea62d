@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f2bab4_05d2dad0",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T10:08:11Z",
+      "side": 1,
+      "message": "I have reuploaded this as aosp/3572346",
+      "parentUuid": "270a3b1d_263d2abf",
+      "revId": "01b2764a4da1b62171840530ff7e76cb7cdea62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3188bf2_0be4c9fd",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I have added `fdt_encode_cell_sized_property` as a more generic function that encodes values into u32 cells.",
       "parentUuid": "c3188bf2_0be4c9fd",
+      "revId": "01b2764a4da1b62171840530ff7e76cb7cdea62d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01027969_74665253",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T10:08:11Z",
+      "side": 1,
+      "message": "I have reuploaded this as aosp/3572346",
+      "parentUuid": "1e976443_aaa23f7b",
       "revId": "01b2764a4da1b62171840530ff7e76cb7cdea62d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
