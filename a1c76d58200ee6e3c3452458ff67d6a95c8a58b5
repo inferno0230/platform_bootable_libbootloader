@@ -16,6 +16,23 @@
       "message": "Unsafe Rust LGTM.",
       "revId": "a1c76d58200ee6e3c3452458ff67d6a95c8a58b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44def737_ff85d9ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-09T15:48:24Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "a1c76d58200ee6e3c3452458ff67d6a95c8a58b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
