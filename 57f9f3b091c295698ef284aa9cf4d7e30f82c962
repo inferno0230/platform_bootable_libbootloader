@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f4b142_552a429b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T10:40:45Z",
+      "side": 1,
+      "message": "Updated in http://aosp/3572348",
+      "parentUuid": "b4a1da7a_cb1addb1",
+      "range": {
+        "startLine": 58,
+        "startChar": 9,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "57f9f3b091c295698ef284aa9cf4d7e30f82c962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfae56cb_0d7e3db2",
@@ -75,6 +99,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d0148b_16ef47d3",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T10:40:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfae56cb_0d7e3db2",
+      "range": {
+        "startLine": 63,
+        "startChar": 37,
+        "endLine": 63,
+        "endChar": 39
+      },
+      "revId": "57f9f3b091c295698ef284aa9cf4d7e30f82c962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2251eb31_31a97524",
@@ -88,6 +136,30 @@
       "writtenOn": "2025-03-27T17:54:32Z",
       "side": 1,
       "message": "We should have some sort of verification that this stays in-sync with the protocol definition, we could either define a U8 constant directly next to the U16 one in the protocol header so they\u0027re obviously linked, or alternatively we could have a unittest in this file that converts between them to verify they are equal.",
+      "range": {
+        "startLine": 67,
+        "startChar": 37,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "57f9f3b091c295698ef284aa9cf4d7e30f82c962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f4a1ba_d68c88ce",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T10:40:45Z",
+      "side": 1,
+      "message": "I have reuploaded this CL as aosp/3572345, we can continue discussion there.",
+      "parentUuid": "2251eb31_31a97524",
       "range": {
         "startLine": 67,
         "startChar": 37,
@@ -139,6 +211,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f22c56b_0a8ccf29",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T10:40:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f674e37f_9985d6d7",
+      "range": {
+        "startLine": 68,
+        "startChar": 38,
+        "endLine": 68,
+        "endChar": 46
+      },
+      "revId": "57f9f3b091c295698ef284aa9cf4d7e30f82c962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0da0348_f2e8b97c",
@@ -156,6 +252,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f80009d3_5997c71b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T10:40:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0da0348_f2e8b97c",
+      "revId": "57f9f3b091c295698ef284aa9cf4d7e30f82c962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09837480_48b43c7c",
@@ -169,6 +283,30 @@
       "writtenOn": "2025-03-27T17:54:32Z",
       "side": 1,
       "message": "I don\u0027t think we need this check, because the `get_mut()` below should have the same effect but is also returning a more informative error message.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 5
+      },
+      "revId": "57f9f3b091c295698ef284aa9cf4d7e30f82c962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d0621c_e6804740",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T10:40:45Z",
+      "side": 1,
+      "message": "Correct, I have removed the check",
+      "parentUuid": "09837480_48b43c7c",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -227,6 +365,30 @@
       "writtenOn": "2025-03-27T17:54:32Z",
       "side": 1,
       "message": "I still am a little fuzzy on the details of `MaybeUninit`, but since we\u0027re writing the bytes to known-values anyway here, could we skip the zero-fill? i.e. the whole point IIUC is just to make sure we have manually initialized the contents, so I think we should be able to write the bytes and then use that as safety justification for `advance_used`",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 71
+      },
+      "revId": "57f9f3b091c295698ef284aa9cf4d7e30f82c962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b5878e_5bc8de5f",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T10:40:45Z",
+      "side": 1,
+      "message": "Yes, it\u0027s possible to write values to MaybeUninit directly. I have replaced the zero-fill.",
+      "parentUuid": "e30d6f86_bcb9e4b7",
       "range": {
         "startLine": 96,
         "startChar": 0,
