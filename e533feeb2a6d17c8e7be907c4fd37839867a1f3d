@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d558289f_b90a7138",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-09T15:46:33Z",
+      "side": 1,
+      "message": "Seems you have to do this per-byte copy using zip to workaround `MaybeUninit\u003cu8\u003e`. What we actually can do here is to utilize `.used_mut()` which will handle the conversion into normal `u8`.\n\nWhat do you think about something like this?\n\n```\nlet mut target_buf \u003d\n    ops.get_image_buffer(PVMFW_RESVMEM_NAME, PVMFW_RESVMEM_SIZE.try_into().unwrap())?;\n\n// SAFETY: the used buffer will be fully initialized\nunsafe { target_buf.advance_used(pvmfw_bin_size) }?;\nif target_buf.used().as_ptr().align_offset(PAGE_SIZE) !\u003d 0 {\n    return Err(Error::InvalidAlignment.into());\n}\n\ntarget_buf.used_mut().copy_from_slice(pvmfw_bin);\n\nOk(target_buf)\n```",
+      "revId": "e533feeb2a6d17c8e7be907c4fd37839867a1f3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

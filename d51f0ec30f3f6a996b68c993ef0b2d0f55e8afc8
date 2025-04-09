@@ -46,6 +46,30 @@
       },
       "revId": "d51f0ec30f3f6a996b68c993ef0b2d0f55e8afc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43c2a63_0177b65a",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-09T15:46:33Z",
+      "side": 1,
+      "message": "The ideal case if we use [ImageName](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libgbl/src/constants.rs;l\u003d64) as an argument for `ops.get_image_buffer` instead of string, but I assume it will not support the case where we preload buffer for custom partitions verified by AVB since the partition name will be provided by a FW side.\n\nSo I think we may have to extend [ImageName](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libgbl/src/constants.rs;l\u003d64) with something like `.as_str()` so we can use it here directly.\n\nWhat do you think?",
+      "parentUuid": "cb44f9b3_001d6a9a",
+      "range": {
+        "startLine": 37,
+        "startChar": 38,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "d51f0ec30f3f6a996b68c993ef0b2d0f55e8afc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
