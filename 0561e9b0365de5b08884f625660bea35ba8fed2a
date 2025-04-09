@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b6dbeef_84fdc3bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T09:57:25Z",
+      "side": 1,
+      "message": "I have reuploaded this change at: aosp/3572344",
+      "revId": "0561e9b0365de5b08884f625660bea35ba8fed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d6e4a16_9be0fed1",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-03-27T17:23:06Z",
       "side": 1,
       "message": "nit: doesn\u0027t matter in practice, but should this be -3 to also make space for the nul terminator?",
+      "range": {
+        "startLine": 29,
+        "startChar": 71,
+        "endLine": 29,
+        "endChar": 72
+      },
+      "revId": "0561e9b0365de5b08884f625660bea35ba8fed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "100fc372_1d2763fa",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T09:57:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d6e4a16_9be0fed1",
       "range": {
         "startLine": 29,
         "startChar": 71,
@@ -72,6 +113,24 @@
       "side": 1,
       "message": "+1 it seems worthwhile to re-use the existing helper if possible",
       "parentUuid": "47bc0ed9_7bc3f882",
+      "revId": "0561e9b0365de5b08884f625660bea35ba8fed2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6f8857d_73432287",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T09:57:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b8702c_595de50e",
       "revId": "0561e9b0365de5b08884f625660bea35ba8fed2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
