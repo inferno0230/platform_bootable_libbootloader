@@ -51,6 +51,24 @@
       "message": "How do we know, at this point in the code, whether `uninit` points to enough memory to store `entries`?",
       "revId": "c85f5da0e7918e6eca4b3ae49b2e15d927a16135",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11bc6611_200a9288",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T10:56:05Z",
+      "side": 1,
+      "message": "`uninit` only has enough memory for the pvmfw config header. Config entries are appended later, and for each entry we call `imgbuf.tail().get_mut(..padded_size)`, which returns `None` if `imgbuf` is not backed by enough memory to fit the entry. In that case we return `BufferTooSmall` error.",
+      "parentUuid": "dbb71d0e_dd4d1336",
+      "revId": "c85f5da0e7918e6eca4b3ae49b2e15d927a16135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
