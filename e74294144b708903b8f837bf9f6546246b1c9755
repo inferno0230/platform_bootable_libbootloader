@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47cfe9c1_27377945",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-09T20:59:28Z",
+      "side": 1,
+      "message": "`reverse_` in the name here makes me think it will change the order on `dst` like this: `abc` -\u003e `cba`. What do you think about something like this: `copy_bytes_right_align`?",
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa6a2de_07e3f51b",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-09T20:59:28Z",
+      "side": 1,
+      "message": "nit: we try to avoid `as` conversions across GBL codebase unless we explicitly want to silently drop the rest of the number. Could we use `.into()` or `try_into()` instead?",
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9080587_d2e6b6e2",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-09T20:59:28Z",
+      "side": 1,
+      "message": "nit: we prefer to use `SafeNum` rather then `checked_` family. Could we migrate to it?",
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6733d5_301651d4",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-09T20:59:28Z",
+      "side": 1,
+      "message": "Currently, we only need this API to get a single u32 property from DT. Could we support only this case (have `Result\u003cu32\u003e` return type) rather then return iterator over u32 chunks?\n\nWhy I think it\u0027s useful:\n\n1. I do not expect GBL will ever use this API to parse u32 chunks.  Please correct me if I\u0027m wrong.\n2. This will allow to ensure DT property has exactly 32 bytes of data, so we can fail if it\u0027s not the case. With the current approach we\u0027re silently taking 32 bytes prefix, which can be dangerous for some cases.",
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
