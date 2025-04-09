@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903821ea_6506499c",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T10:42:16Z",
+      "side": 1,
+      "message": "@dpursell@google.com copying [comment](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3542181/comment/2251eb31_31a97524/):\n\n\u003e We should have some sort of verification that this stays in-sync with the protocol definition, we could either define a U8 constant directly next to the U16 one in the protocol header so they\u0027re obviously linked, or alternatively we could have a unittest in this file that converts between them to verify they are equal.",
+      "range": {
+        "startLine": 37,
+        "startChar": 38,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "d51f0ec30f3f6a996b68c993ef0b2d0f55e8afc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
