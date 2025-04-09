@@ -22,6 +22,30 @@
       },
       "revId": "d51f0ec30f3f6a996b68c993ef0b2d0f55e8afc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb44f9b3_001d6a9a",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-09T12:06:44Z",
+      "side": 1,
+      "message": "Protocol defined image type names are accessible through the `efi_types` crate. Please correct me if I\u0027m wrong, but it seems to me that `libgbl` should not depend on `efi_types`. Do you think I could put the unit test elsewhere?",
+      "parentUuid": "903821ea_6506499c",
+      "range": {
+        "startLine": 37,
+        "startChar": 38,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "d51f0ec30f3f6a996b68c993ef0b2d0f55e8afc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
