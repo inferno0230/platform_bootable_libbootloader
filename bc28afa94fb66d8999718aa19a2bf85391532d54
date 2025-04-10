@@ -70,6 +70,30 @@
       },
       "revId": "bc28afa94fb66d8999718aa19a2bf85391532d54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "395496bb_c9258a36",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-10T17:47:46Z",
+      "side": 1,
+      "message": "Oh interesting I had forgotten we were just ignoring all errors in the unlocked case lol. Good point I wasn\u0027t able to test this because NUC seems to actually implement the cert backend, I\u0027ll poke around a little more before submitting and see what the actual differences are, maybe this isn\u0027t necessary after all.",
+      "parentUuid": "f502f2a5_5f7043cd",
+      "range": {
+        "startLine": 342,
+        "startChar": 8,
+        "endLine": 342,
+        "endChar": 27
+      },
+      "revId": "bc28afa94fb66d8999718aa19a2bf85391532d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
