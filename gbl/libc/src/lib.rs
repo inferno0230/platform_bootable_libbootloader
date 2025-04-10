@@ -59,6 +59,18 @@ extern "Rust" {
     fn gbl_print(d: &dyn core::fmt::Display);
 }
 
+/// TODO: unsafe comments
+#[no_mangle]
+pub unsafe extern "C" fn abort() -> ! {
+    panic!("aborted");
+}
+
+/// TODO: move to boringssl deps
+#[no_mangle]
+pub unsafe extern "C" fn OPENSSL_cleanse(ptr: *mut c_void, len: usize) {
+    unsafe { memset(ptr, 0, len) };
+}
+
 /// Extended version of void *malloc(size_t size) with ptr alignment configuration support.
 /// Libraries may have a different alignment requirements.
 ///
