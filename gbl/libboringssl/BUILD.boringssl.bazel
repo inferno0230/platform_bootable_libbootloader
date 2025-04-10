@@ -14,12 +14,7 @@
 
 load(
     "@boringssl//:gen/sources.bzl",
-    "crypto_headers",
     "crypto_internal_headers",
-    "crypto_sources",
-    "ssl_headers",
-    "ssl_internal_headers",
-    "ssl_sources",
 )
 load("@gbl//toolchain:gbl_toolchain.bzl", "link_static_cc_library")
 load("@rules_cc//cc:defs.bzl", "cc_library")
@@ -30,93 +25,56 @@ package(
 
 crypto_internal_headers = ["@boringssl//:" + f for f in crypto_internal_headers]
 
-crypto_headers = ["@boringssl//:" + f for f in crypto_headers]
-
-removed_crypto_sources = [
-    "crypto/bio/file.cc",
-    "crypto/hrss/hrss.cc",
-    "crypto/rand/windows.cc",
-    "crypto/poly1305/poly1305_vec.cc",
-]
-
-crypto_sources = ["@boringssl//:" + f for f in crypto_sources if not f in removed_crypto_sources]
-
 cc_library(
-    name = "libcrypto_c_baremetal",
-    srcs = crypto_sources + crypto_internal_headers,
+    name = "libcrypto_c_headers",
+    srcs = crypto_internal_headers,
     hdrs = ["include"],
-    copts = [
-        "-Werror",
-        "-Wno-unused-parameter",
-        "-Wno-error=format",
-        "-Xclang -target-feature",
-        "-Xclang -sve",
-        "-fvisibility=hidden",
-        "-fno-lto",
-        "-DOPENSSL_SMALL",
-        "-DOPENSSL_NO_ASM",
-        "-DANDROID_BAREMETAL",
-        "-DBORINGSSL_IMPLEMENTATION",
-        "-DBORINGSSL_SHARED_LIBRARY",
-        "-DBORINGSSL_NO_STATIC_INITIALIZER",
-        "-std=c11",
-        "-include",
-        "getentropy.h",
-    ],
-    cxxopts = [
-        "-Wall",
-        "-Werror",
-        "-std=c++17",
-    ],
     includes = [
+        # Allow relative imports for fips sha components.
+        "crypto/fipsmodule/sha/",
         "include",
         "src/include",
     ],
-    linkstatic = True,
+)
+
+# boringssl fips merges multiple inc files into one C file. Prepare only required
+# components to avoid compliling unrelated code.
+genrule(
+    name = "libcrypto_c_sources",
+    srcs = [
+        ":crypto/fipsmodule/sha/sha256.cc.inc",
+        ":crypto/fipsmodule/sha/sha512.cc.inc",
+    ],
+    outs = [
+        ":crypto/fipsmodule/sha/sha256.cpp",
+        ":crypto/fipsmodule/sha/sha512.cpp",
+    ],
+    # Copy each src[i] to outs[i]
+    cmd = """
+        IFS=" " read -a srcs <<< "$(SRCS)" && \
+        IFS=" " read -a outs <<< "$(OUTS)" && \
+        for index in $${!srcs[@]}; do cp $${srcs[$$index]} $${outs[$$index]}; done
+""",
+)
+
+cc_library(
+    name = "libcrypto_c_baremetal",
+    srcs = [
+        ":crypto/sha/sha256.cc",
+        ":crypto/sha/sha512.cc",
+        ":libcrypto_c_sources",
+    ],
+    copts = [
+        "-DANDROID_BAREMETAL",
+        "-DOPENSSL_NO_ASM",
+    ],
     deps = [
-        "@gbl//libboringssl:fixed_up_headers",
+        ":libcrypto_c_headers",
         "@gbl//libc:headers",
     ],
-    # linkopts = [ "-static-libstdc++", ]  # used in baremetal build in Android.bp, unclear if really required
 )
 
 link_static_cc_library(
     name = "libcrypto_c_baremetal_static",
     cc_library = ":libcrypto_c_baremetal",
-)
-
-cc_library(
-    name = "libssl_c_baremetal",
-    srcs = ssl_sources,
-    hdrs = ssl_internal_headers + ssl_headers,
-    copts = [
-        "-Werror",
-        "-Wno-unused-parameter",
-        "-Xclang -target-feature",
-        "-Xclang -sve",
-        "-fvisibility=hidden",
-        "-fno-lto",
-        "-DOPENSSL_SMALL",
-        "-DOPENSSL_NO_ASM",
-        "-DANDROID_BAREMETAL",
-        "-DBORINGSSL_IMPLEMENTATION",
-        "-DBORINGSSL_SHARED_LIBRARY",
-        "-DBORINGSSL_NO_STATIC_INITIALIZER",
-    ],
-    cxxopts = [
-        "-Wall",
-        "-Werror",
-        "-std=c++17",
-    ],
-    includes = ["include"],
-    linkstatic = True,
-    deps = [
-        ":libcrypto_c_baremetal",
-        "@gbl//libc:headers",
-    ],
-)
-
-link_static_cc_library(
-    name = "libssl_c_baremetal_static",
-    cc_library = ":libssl_c_baremetal",
 )
