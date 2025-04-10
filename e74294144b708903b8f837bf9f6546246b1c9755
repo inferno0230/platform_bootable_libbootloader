@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8c47810_7de59ffa",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-10T16:30:06Z",
+      "side": 1,
+      "message": "I\u0027m having a bit of a hard time understanding this function, it feels like maybe it\u0027s a bit overly-generic?\n\nWhat are we trying to do here at the core, is it just copying a big-endian `usize` over a big-endian `u32` and error out if it was too large? It seems like we should be able to accomplish this without copying byte-by-byte",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 21
+      },
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe3d3fa_2121061d",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-10T16:30:06Z",
+      "side": 1,
+      "message": "Could we be a bit more explicit with the arguments? It sounds like \"slice of values\" -\u003e `values`, but it\u0027s not clear to me what `cells` and `buffer` are here from the description.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 68
+      },
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5aa6a2de_07e3f51b",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 4
@@ -31,6 +77,70 @@
       "writtenOn": "2025-04-09T20:59:28Z",
       "side": 1,
       "message": "nit: we try to avoid `as` conversions across GBL codebase unless we explicitly want to silently drop the rest of the number. Could we use `.into()` or `try_into()` instead?",
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f9c6b1_6f232450",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-10T16:30:06Z",
+      "side": 1,
+      "message": "In this case I think we would also be unable to detect if `sum` overflows, is it possible to run `sum` using `SafeNum` instead?",
+      "parentUuid": "5aa6a2de_07e3f51b",
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3206e5c_368f5e07",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-10T16:30:06Z",
+      "side": 1,
+      "message": "Probably worth using `SafeNum` for overflow here as well.",
+      "range": {
+        "startLine": 134,
+        "startChar": 22,
+        "endLine": 134,
+        "endChar": 66
+      },
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f336ba1_ce1ad6d5",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-10T16:30:06Z",
+      "side": 1,
+      "message": "What does this `cycle()` mean, shouldn\u0027t we error out if we run out of cells instead of repeating?",
+      "range": {
+        "startLine": 140,
+        "startChar": 69,
+        "endLine": 140,
+        "endChar": 76
+      },
       "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
