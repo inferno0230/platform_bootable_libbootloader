@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d8fa8c5_b7423806",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-10T16:43:38Z",
+      "side": 1,
+      "message": "Just to double check the difference. If we just return the error as it is, can the board still boot in unlocked mode?",
+      "range": {
+        "startLine": 342,
+        "startChar": 8,
+        "endLine": 342,
+        "endChar": 27
+      },
+      "revId": "bc28afa94fb66d8999718aa19a2bf85391532d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
