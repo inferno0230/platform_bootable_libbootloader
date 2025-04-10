@@ -22,6 +22,30 @@
       },
       "revId": "bc28afa94fb66d8999718aa19a2bf85391532d54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee36fbf_210ffd3c",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-10T17:10:15Z",
+      "side": 1,
+      "message": "No, libavb generally treats any error return value from an op callback as fatal no matter whether the device is locked or unlocked (there are a few exceptions e.g. NO_SUCH_VALUE for persistent named values).\n\nIn this case though, returning an error here will fail verification (https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_slot_verify.c;l\u003d896), so this code is necessary to convert the error return code into `AVB_IO_RESULT_OK` but indicating an untrusted key, which does allow booting on an unlocked device.",
+      "parentUuid": "3d8fa8c5_b7423806",
+      "range": {
+        "startLine": 342,
+        "startChar": 8,
+        "endLine": 342,
+        "endChar": 27
+      },
+      "revId": "bc28afa94fb66d8999718aa19a2bf85391532d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
