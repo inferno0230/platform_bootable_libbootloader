@@ -46,6 +46,30 @@
       },
       "revId": "bc28afa94fb66d8999718aa19a2bf85391532d54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f502f2a5_5f7043cd",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-10T17:33:13Z",
+      "side": 1,
+      "message": "I\u0027m considering more from perspective of the caller. Because we currently ignore all avb failure and just continue to boot as long as the device is unlocked . https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libgbl/src/fuchsia_boot/vboot.rs;l\u003d70-80?q\u003dvboot.rs. We can even wipe out the whole vbmeta and it won\u0027t affect it. I\u0027m merely wondering in this mode whether returning different types of result has any effect such as perhaps verify data won\u0027t be available if we don\u0027t return OK etc.",
+      "parentUuid": "8ee36fbf_210ffd3c",
+      "range": {
+        "startLine": 342,
+        "startChar": 8,
+        "endLine": 342,
+        "endChar": 27
+      },
+      "revId": "bc28afa94fb66d8999718aa19a2bf85391532d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
