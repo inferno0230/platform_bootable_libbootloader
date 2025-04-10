@@ -70,6 +70,30 @@
       },
       "revId": "d51f0ec30f3f6a996b68c993ef0b2d0f55e8afc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1508175c_695bbae0",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-10T15:58:26Z",
+      "side": 1,
+      "message": "\u003e  it seems to me that libgbl should not depend on efi_types\n\nAh hmm yeah that\u0027s a great point, I guess it should be the other way around where maybe our EFI application target verifies that the EFI protocol definitions agree with libgbl.\n\n\u003e I assume it will not support the case where we preload buffer for custom partitions verified by AVB since the partition name will be provided by a FW side\n\nYeah that was the original intention of providing arbitrary names for buffers, but it is a bit awkward that some names we predefine and some are partition names.\n\n\u003e So I think we may have to extend ImageName with something like .as_str() so we can use it here directly.\n\nYeah that could work, I filed http://b/409767810 and will take a look at this separately thanks. Leaving it hardcoded here for now is fine.",
+      "parentUuid": "d43c2a63_0177b65a",
+      "range": {
+        "startLine": 37,
+        "startChar": 38,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "d51f0ec30f3f6a996b68c993ef0b2d0f55e8afc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
