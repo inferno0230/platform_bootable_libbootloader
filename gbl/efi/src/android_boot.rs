@@ -35,7 +35,7 @@ pub fn efi_android_load(
     let entry = ops.efi_entry;
     // Prepares the OS load buffer.
     let img_type_os_load = from_utf8(GBL_IMAGE_TYPE_OS_LOAD).unwrap();
-    let load_buffer = match get_platform_buffer_info(&entry, img_type_os_load, 256 * SZ_MB) {
+    let load_buffer = match get_platform_buffer_info(&entry, img_type_os_load, 115 * SZ_MB) {
         BufferInfo::Static(v) => v,
         BufferInfo::Alloc(sz) => {
             let alloc = vec![0u8; sz];

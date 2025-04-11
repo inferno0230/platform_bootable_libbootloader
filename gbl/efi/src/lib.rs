@@ -109,9 +109,11 @@ pub fn app_main(entry: EfiEntry) -> Result<()> {
         }
         TargetOs::Android => {
             let mut ops = Ops::new(&entry, &disks[..], Some(Os::Android));
-            let (ramdisk, fdt, kernel, remains) = android_boot::efi_android_load(&mut ops)?;
+            let (ramdisk, fdt, kernel, remains) = android_boot::efi_android_load(&mut ops).unwrap();
+            efi_println!(entry, "Dropping GPT disk memory obj");
             drop(disks);
-            android_boot::efi_android_boot(entry, kernel, ramdisk, fdt, remains)?;
+            efi_println!(entry, "Entering android...");
+            android_boot::efi_android_boot(entry, kernel, ramdisk, fdt, remains).unwrap();
         }
     }
 
