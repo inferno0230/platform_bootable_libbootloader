@@ -316,7 +316,7 @@ pub fn android_load_verify<'a, 'b, 'c>(
     ops.read_from_partition_sync(&slotted_part("boot", slot)?, 0, &mut remains[..PAGE_SIZE])?;
     match BootImage::parse(&remains[..]).map_err(Error::from)? {
         BootImage::V3(_) | BootImage::V4(_) => {
-            load_verify_v3_and_v4(ops, slot, &partitions, add, &mut res, remains)?
+            load_verify_v3_and_v4(ops, slot, &partitions, add, &mut res, remains).unwrap()
         }
         _ => load_verify_v2_and_lower(ops, slot, &partitions, add, &mut res, remains)?,
     };
@@ -562,6 +562,7 @@ fn load_verify_v3_and_v4<'a, 'b, 'c>(
     })?;
     let bootconfig_size = bootconfig_builder.config_bytes().len();
     let (bootconfig, remains) = remains.split_at_mut(bootconfig_size);
+    // gbl_println!(ops, "Final bootconfig: {}", core::str::from_utf8(bootconfig).unwrap());
 
     // Relocates kernel to tail.
     let kernel = boot.get(boot_img_info.kernel_range.clone()).unwrap();

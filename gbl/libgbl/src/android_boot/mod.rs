@@ -61,7 +61,7 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     load: &'a mut [u8],
 ) -> Result<(&'a mut [u8], &'a mut [u8], &'a mut [u8], &'a mut [u8])> {
     let load_addr = load.as_ptr() as usize;
-    let images = android_load_verify(ops, slot, is_recovery, load)?;
+    let images = android_load_verify(ops, slot, is_recovery, load).unwrap();
 
     let mut components = DeviceTreeComponentsRegistry::new();
     let fdt_load = &mut images.unused[..];
@@ -172,6 +172,7 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     // TODO(b/353272981): Make a copy of current device tree and verify provided fixup.
     // TODO(b/353272981): Handle buffer too small
     ops.fixup_device_tree(fdt.as_mut())?;
+    gbl_println!(ops, "Shrinking FDT to fit");
     fdt.shrink_to_fit()?;
 
     // Moves the kernel forward to reserve as much space as possible. This is in case there is not
@@ -183,10 +184,12 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     let kernel_len = images.kernel.len();
     let mut kernel_new = (SafeNum::from(fdt_off) + fdt_len).try_into().map_err(Error::from)?;
     kernel_new += aligned_offset(&mut load[kernel_new..], KERNEL_ALIGNMENT)?;
+    gbl_println!(ops, "Copying kernel...");
     load.copy_within(kernel_off..kernel_off + kernel_len, kernel_new);
     let ([_, ramdisk, fdt, kernel], unused) =
         split_chunks(load, &[ramdisk_off, fdt_off - ramdisk_off, kernel_new - fdt_off, kernel_len]);
     let ramdisk = &mut ramdisk[..usize::try_from(ramdisk_end - ramdisk_addr).unwrap()];
+    gbl_println!(ops, "Done loading android kernel...");
     Ok((ramdisk, fdt, kernel, unused))
 }
 
@@ -322,11 +325,11 @@ pub fn android_main<'a, 'b, 'c, G: GblOps<'a, 'b>>(
     let (bcb_buffer, _) = load
         .split_at_mut_checked(BootloaderMessage::SIZE_BYTES)
         .ok_or(Error::BufferTooSmall(Some(BootloaderMessage::SIZE_BYTES)))
-        .inspect_err(|e| gbl_println!(ops, "Buffer too small for reading misc. {e}"))?;
+        .inspect_err(|e| gbl_println!(ops, "Buffer too small for reading misc. {e}")).unwrap();
     ops.read_from_partition_sync("misc", 0, bcb_buffer)
-        .inspect_err(|e| gbl_println!(ops, "Failed to read misc partition {e}"))?;
+        .inspect_err(|e| gbl_println!(ops, "Failed to read misc partition {e}")).unwrap();
     let bcb = BootloaderMessage::from_bytes_ref(bcb_buffer)
-        .inspect_err(|e| gbl_println!(ops, "Failed to parse bootloader messgae {e}"))?;
+        .inspect_err(|e| gbl_println!(ops, "Failed to parse bootloader messgae {e}")).unwrap();
     let boot_mode = bcb
         .boot_mode()
         .inspect_err(|e| gbl_println!(ops, "Failed to parse BCB boot mode {e}. Ignored"))
