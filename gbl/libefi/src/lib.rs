@@ -479,6 +479,29 @@ impl<'a> BootServices<'a> {
         Ok(Event::new(self.efi_entry, efi_event, Some(notify.cb)))
     }
 
+    /// Same as `create_event_with_notification` but with NOOP notification function. The API is
+    /// safe.
+    pub fn create_event_with_noop_notification<'e>(
+        &self,
+        event_type: EventType,
+        tpl: Tpl,
+    ) -> Result<Event<'a, 'static>> {
+        let mut efi_event: EfiEvent = null_mut();
+        // SAFETY:
+        // * `efi_event` is for output only. It outlives the call and will not be retained.
+        unsafe {
+            efi_call!(
+                self.boot_services.create_event,
+                event_type as u32,
+                tpl as usize,
+                Some(efi_event_cb_noop),
+                null_mut(),
+                &mut efi_event
+            )?;
+        }
+        Ok(Event::new(self.efi_entry, efi_event, None))
+    }
+
     /// Wrapper of `EFI_BOOT_SERVICE.CloseEvent()`.
     fn close_event(&self, event: &Event) -> Result<()> {
         // SAFETY: EFI_BOOT_SERVICES method call.
@@ -708,6 +731,10 @@ unsafe extern "C" fn efi_event_cb(event: EfiEvent, ctx: *mut core::ffi::c_void) 
     let event_cb = unsafe { (ctx as *mut EventNotify).as_mut() }.unwrap();
     (event_cb.cb)(event);
 }
+
+/// Noop event notify function entry for EFI events.
+#[no_mangle]
+extern "C" fn efi_event_cb_noop(_: EfiEvent, _: *mut core::ffi::c_void) {}
 
 /// A type for accessing memory map.
 #[derive(Debug)]
@@ -1626,6 +1653,35 @@ mod test {
                         efi_cb,
                         &mut cb as *mut _ as *mut _
                     )]
+                )
+            });
+            // Verify close_event is called.
+            EFI_CALL_TRACES
+                .with(|traces| assert_eq!(traces.borrow_mut().close_event_trace.inputs, [event]));
+        });
+    }
+
+    #[test]
+    fn test_create_event_with_noop_notify_fn() {
+        run_test(|image_handle, systab_ptr| {
+            let efi_entry = EfiEntry { image_handle, systab_ptr };
+            let event: EfiEvent = 1234usize as _;
+            EFI_CALL_TRACES.with(|traces| {
+                traces.borrow_mut().create_event_trace.outputs.push_back(event);
+            });
+            {
+                // SAFETY: event notifications are always safe in unittests.
+                let _ = efi_entry
+                    .system_table()
+                    .boot_services()
+                    .create_event_with_noop_notification(EventType::Timer, Tpl::Callback)
+                    .unwrap();
+            }
+            let efi_cb: EfiEventNotify = Some(efi_event_cb_noop);
+            EFI_CALL_TRACES.with(|traces| {
+                assert_eq!(
+                    traces.borrow_mut().create_event_trace.inputs,
+                    [(EventType::Timer as _, Tpl::Callback as _, efi_cb, null_mut(),)]
                 )
             });
             // Verify close_event is called.

@@ -25,8 +25,11 @@ use core::{
 use efi::{
     efi_print, efi_println,
     local_session::LocalFastbootSession,
-    protocol::{gbl_efi_fastboot_usb::GblFastbootUsbProtocol, Protocol},
-    EfiEntry,
+    protocol::{
+        edk2_android_fastboot_transport::Edk2AndroidFastbootTransportProtocol,
+        gbl_efi_fastboot_usb::GblFastbootUsbProtocol, Protocol,
+    },
+    EfiEntry, Event, EventType, Tpl,
 };
 use efi_types::GBL_IMAGE_TYPE_FASTBOOT;
 use fastboot::Transport;
@@ -232,6 +235,51 @@ fn init_usb(efi_entry: &EfiEntry) -> Result<UsbTransport> {
     }
 }
 
+///
+#[allow(dead_code)]
+pub struct Edk2AndroidFastbootTransport<'a> {
+    protocol: Protocol<'a, Edk2AndroidFastbootTransportProtocol>,
+    receive_event: Event<'a, 'static>,
+}
+
+impl<'a> Edk2AndroidFastbootTransport<'a> {
+    /// Creates a new instance
+    #[allow(dead_code)]
+    pub fn new(entry: &'a EfiEntry) -> Result<Self> {
+        let protocol = entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<Edk2AndroidFastbootTransportProtocol>()?;
+        let receive_event = entry
+            .system_table()
+            .boot_services()
+            .create_event_with_noop_notification(EventType::TimerNotifySignal, Tpl::Callback)?;
+        protocol.start(&receive_event)?;
+        Ok(Self { protocol, receive_event })
+    }
+}
+
+impl Transport for Edk2AndroidFastbootTransport<'_> {
+    async fn receive_packet(&mut self, out: &mut [u8]) -> Result<usize> {
+        Ok(self.protocol.receive(out)?)
+    }
+
+    async fn send_packet(&mut self, packet: &[u8]) -> Result<()> {
+        Ok(self.protocol.send(packet)?)
+    }
+}
+
+impl GblUsbTransport for Edk2AndroidFastbootTransport<'_> {
+    fn has_packet(&mut self) -> bool {
+        self.protocol
+            .efi_entry()
+            .system_table()
+            .boot_services()
+            .check_event(&self.receive_event)
+            .unwrap_or(false)
+    }
+}
+
 // Wrapper of vector of pinned futures.
 #[derive(Default)]
 struct VecPinFut<'a>(Vec<Pin<Box<dyn Future<Output = ()> + 'a>>>);
@@ -282,36 +330,46 @@ pub(crate) fn efi_gbl_fastboot_entry<'a, 'b, G: GblOps<'a, 'b>>(
         .inspect_err(|e| efi_println!(entry, "Failed to start Fastboot over USB. {:?}.", e))
         .ok();
 
-    #[cfg(not(feature = "gbl_dev"))]
-    let tcp: Option<NoOpTcp> = None;
-
-    // This is super ugly, but the lifetimes require these objects to remain
-    // on the stack so we can't put it all in a single scope gated behind the
-    // "gbl_dev" feature. Instead each statement has to be individually gated.
-    #[cfg(feature = "gbl_dev")]
-    let ts = AtomicU64::new(0);
-    #[cfg(feature = "gbl_dev")]
-    let mut net: EfiGblNetwork = Default::default();
-    #[cfg(feature = "gbl_dev")]
-    let mut tcp = net
-        .init(entry, &ts)
-        .inspect(|v| {
-            efi_println!(entry, "Started Fastboot over TCP");
-            efi_println!(entry, "IP address:");
-            v.interface().ip_addrs().iter().for_each(|v| {
-                efi_println!(entry, "\t{}", v.address());
-            });
-        })
-        .inspect_err(|e| efi_println!(entry, "Failed to start EFI network. {:?}.", e))
+    let edk2 = Edk2AndroidFastbootTransport::new(entry)
+        .inspect(|_| efi_println!(entry, "Found EDK2 Android Fastboot Transport."))
         .ok();
+
+    let (tcp, ts, mut net, mut socket);
+    #[cfg(not(feature = "gbl_dev"))]
+    {
+        (tcp, ts, net, socket) = (None::<NoOpTcp>, (), (), ());
+        let _ = (&mut net, &mut socket, &ts); // Suppresses unused mut/var warnings.
+    }
     #[cfg(feature = "gbl_dev")]
-    let tcp = tcp.as_mut().map(|v| EfiFastbootTcpTransport::new(v));
+    {
+        ts = AtomicU64::new(0);
+        net = EfiGblNetwork::default();
+        socket = net
+            .init(entry, &ts)
+            .inspect(|v| {
+                efi_println!(entry, "Started Fastboot over TCP");
+                efi_println!(entry, "IP address:");
+                v.interface().ip_addrs().iter().for_each(|v| {
+                    efi_println!(entry, "\t{}", v.address());
+                });
+            })
+            .inspect_err(|e| efi_println!(entry, "Failed to start EFI network. {:?}.", e))
+            .ok();
+        tcp = socket.as_mut().map(|v| EfiFastbootTcpTransport::new(v));
+    }
 
     // We currently only consider 1 parallel flash + 1 parallel download.
     // This can be made configurable if necessary.
     const GBL_FB_N: usize = 2;
     let mut bufs = Vec::from_iter(buffer.chunks_exact_mut(buffer.len() / GBL_FB_N));
     let bufs = &(&mut bufs[..]).into();
-    let mut fut = Box::pin(fb.run(bufs, VecPinFut::default(), local, usb, tcp));
+    let mut fut = Box::pin(async {
+        if edk2.is_some() {
+            efi_println!(entry, "Prioritizes AndroidFastbootTransport for Fastboot over USB");
+            fb.run(bufs, VecPinFut::default(), local, edk2, tcp).await;
+        } else {
+            fb.run(bufs, VecPinFut::default(), local, usb, tcp).await;
+        }
+    });
     while poll(&mut fut).is_none() {}
 }

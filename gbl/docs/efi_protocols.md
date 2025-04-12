@@ -55,6 +55,10 @@ This logging requires all three of:
 * Device Path to Text Protocol
 * Loaded Image Protocol
 
+### Edk2AndroidFastbootTransportProtocol
+
+Opitonal EDK2 [protocol](https://github.com/tianocore/edk2/blob/master/EmbeddedPkg/Include/Protocol/AndroidFastbootTransport.h) for generic fastboot transport.
+
 ### LoadedImageProtocol
 
 * [`EFI_LOADED_IMAGE_PROTOCOL`](https://uefi.org/specs/UEFI/2.10/09_Protocols_EFI_Loaded_Image.html#efi-loaded-image-protocol)
