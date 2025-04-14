@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1a83a2_bb0f208b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-14T14:13:22Z",
+      "side": 1,
+      "message": "Propagate to GBL, cover with tests and docs once agreed on approach.",
+      "revId": "9400bc5ae53ed89b729523d63964b5f2c7e4487f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12f41795_12b3bb29",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-14T14:13:22Z",
+      "side": 1,
+      "message": "@dpursell@google.com Another option I\u0027m considering is a simple boolean like `bool is_bootconfig_presented`, which should be sufficient, though less extensible.\n\nPlease let me know what do you think?",
+      "revId": "9400bc5ae53ed89b729523d63964b5f2c7e4487f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
