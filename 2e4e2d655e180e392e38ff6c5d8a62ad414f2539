@@ -40,6 +40,30 @@
       ],
       "revId": "2e4e2d655e180e392e38ff6c5d8a62ad414f2539",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da800a2f_25d308a6",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-04-14T17:56:01Z",
+      "side": 1,
+      "message": "My first version of this change tried using a standalone genrule to do signing, but that version changes a lot more lines (all the \u003carch\u003e_(prod|dev) rules are modified)\nFeeling a bit overkill, I changed to the current version of stuffing everything into the common gbl_efi build target.\n\nYeah we can change/refactor this anytime. I don t have strong opinions about how this shall be implemented.",
+      "parentUuid": "814813cd_965d5493",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 158
+      },
+      "revId": "2e4e2d655e180e392e38ff6c5d8a62ad414f2539",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
