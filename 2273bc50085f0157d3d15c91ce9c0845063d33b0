@@ -16,6 +16,108 @@
       "message": "Thanks! 😊",
       "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9949df99_396b6fb5",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-04-14T22:21:15Z",
+      "side": 1,
+      "message": "For these `ALIGNMENT` consts to be usable in unsafe code (both here and in the Entry variant), you really ought to have sopme kind of static assert that this is larger than `core::mem::align_of::\u003cSelf\u003e`, or you need to formulate these constants as a `min(8, align_of::\u003cSelf\u003e())`\n\nWithout that, it\u0027s too easy for a change to break something in a way that introduces UB. (As it stands, C layout rules should leave you correct.)",
+      "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589da9ae_0d7e0f61",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-04-14T22:21:15Z",
+      "side": 1,
+      "message": "What you\u0027re doing here is safe, but your safety comment doesn\u0027t address it - the unsafe operation you\u0027re performing here is `write`, so you need something like\n\n\"The uninit buffer is appropriately aligned, larger than PvmfwConfHeader, live, mutable, and bytes can have any bit pattern written to them, so calling `.write` is safe\"\n\nBasically, you need to write why the unsafe operation you\u0027re doing is safe, not what you\u0027re doing in a more general sense.",
+      "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f8e5d0_a99d1c5e",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-04-14T22:21:15Z",
+      "side": 1,
+      "message": "This seems odd - isn\u0027t `uninit` exactly `PADDED_SIZE` large? Isn\u0027t this a no-op?\n\nDo you maybe mean to zero from `size_of::\u003cPvmfwConfHeader\u003e()` in order to zero the padding?",
+      "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1062ae04_7d713533",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-04-14T22:21:15Z",
+      "side": 1,
+      "message": "Since you\u0027ve got the feature for `MaybeUninit::fill` available, perhaps use `MaybeUninit::fill_from` here instead? e.g.\n\n```\nMaybeUninit::fill_from(uninit, entry);\n```",
+      "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d419643_28271f16",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-04-14T22:21:15Z",
+      "side": 1,
+      "message": "Try this instead:\n\n\n```\nlet mut buf \u003d [const { MaybeUninit::new(0xaa) }; 1000];\nlet buf_uninit \u003d \u0026mut buf[..];\n```\n\nAvoids all the hopping around.",
+      "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a32e877_916f178d",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-04-14T22:21:15Z",
+      "side": 1,
+      "message": "Same suggested trick as above.",
+      "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
