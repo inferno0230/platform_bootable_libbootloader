@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dff1788_0adb0aa6",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-04-14T22:22:32Z",
+      "side": 1,
+      "message": "(Technically, your `repr(packed)` keeps you fine here for now, because that makes these structs `align \u003d 1` as far as Rust is concerned.)",
+      "parentUuid": "9949df99_396b6fb5",
+      "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "589da9ae_0d7e0f61",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 5
