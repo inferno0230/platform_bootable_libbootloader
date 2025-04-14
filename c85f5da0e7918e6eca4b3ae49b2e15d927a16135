@@ -69,6 +69,24 @@
       "parentUuid": "dbb71d0e_dd4d1336",
       "revId": "c85f5da0e7918e6eca4b3ae49b2e15d927a16135",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7ff76f_cc8b3c69",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1004692
+      },
+      "writtenOn": "2025-04-14T20:31:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "11bc6611_200a9288",
+      "revId": "c85f5da0e7918e6eca4b3ae49b2e15d927a16135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
