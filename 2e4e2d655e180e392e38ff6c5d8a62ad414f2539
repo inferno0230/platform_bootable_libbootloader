@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "814813cd_965d5493",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-14T16:17:51Z",
+      "side": 1,
+      "message": "I think we should to write a custom bazel rule that performs the EFI signing, especially since it looks like we may need to sign with different test/prod keys in the future. But it can be done later.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 158
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "de452a6b_41e618ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/BUILD",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "            # TODO(b/355436086): Create a custom bazel rule for EFI signing.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e4e2d655e180e392e38ff6c5d8a62ad414f2539",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
