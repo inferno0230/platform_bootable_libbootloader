@@ -23,6 +23,13 @@
 
 #include "types.h"
 
+typedef enum GBL_EFI_OS_PRESENTED_CONFIGURATION {
+  // Non-bootconfig boot flow, only kernel command line is presented.
+  KERNEL_COMMAND_LINE,
+  // Bootconfig is also presented.
+  KERNEL_COMMAND_LINE_AND_BOOTCONFIG,
+} GblEfiOsPresentedConfiguration;
+
 typedef enum GBL_EFI_DEVICE_TREE_TYPE {
   // HLOS device tree.
   DEVICE_TREE,
@@ -73,8 +80,9 @@ typedef struct GblEfiOsConfigurationProtocol {
 
   // Generates fixups for the kernel command line built by GBL.
   EfiStatus (*fixup_kernel_commandline)(
-      struct GblEfiOsConfigurationProtocol* self, const char8_t* command_line,
-      char8_t* fixup, size_t* fixup_buffer_size);
+      struct GblEfiOsConfigurationProtocol* self,
+      GblEfiOsPresentedConfiguration presented_configuration,
+      const char8_t* command_line, char8_t* fixup, size_t* fixup_buffer_size);
 
   // Generates fixups for the bootconfig built by GBL.
   EfiStatus (*fixup_bootconfig)(struct GblEfiOsConfigurationProtocol* self,
