@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e1d8e3_0c1fcc64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-04-14T18:51:42Z",
+      "side": 1,
+      "message": "I don\u0027t see any provenance attached to these prebuilts - take a look at go/pickprebuilt to see the normal way to do it, but at minimum, if this prebuilt is going into a shipping google product you need:\n\n1. Provenance info (usually of the form of Busytown provenance for Android: go/provenance-examples#busytown )\n2. Attach license information to the prebuilt\n3. (Maybe) To be using a build branch that keeps its artifacts to produce the build (normal build branches eventually delete builds. I think at one point if you wanted provenance, you had to be using a release branch).\n\nSee go/android-prebuilt for Android policy. If you don\u0027t think Android policy applies to you, there are slightly looser, google-wide policies that still require some provenance but possibly not the same.",
+      "revId": "c91cd23fcea40871e7c836c22e184f96d0709160",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
