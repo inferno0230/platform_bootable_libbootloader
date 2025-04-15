@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd9e0af_69510f09",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-15T13:39:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2501e991_b4443dc9",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "e533feeb2a6d17c8e7be907c4fd37839867a1f3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe1934f6_b78a73c9",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-10T15:58:26Z",
       "side": 1,
       "message": "Would it make sense to request a buffer size based on the known `pvmfw_bin_size` instead of a hardcoded size? Maybe `pvmfw_bin_size` plus some fixed padding if we need to do any fixups or alignment?\n\nAs it is now, it\u0027s a bit awkward if `pvmfw_bin_size` \u003e 1MiB since in that case we\u0027ll be requesting a 1MiB buffer but then immediately returning an error saying that the buffer size we requested is too small.",
+      "range": {
+        "startLine": 48,
+        "startChar": 49,
+        "endLine": 48,
+        "endChar": 67
+      },
+      "revId": "e533feeb2a6d17c8e7be907c4fd37839867a1f3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "181eb198_c838310f",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-15T13:39:47Z",
+      "side": 1,
+      "message": "Configuration data also affects the required size of pvmfw_data image buffer. I will use only the size of pvmfw binary here (padded to 4k alignment), and add the size of config data in the CL that appends it to pvmfw binary.",
+      "parentUuid": "fe1934f6_b78a73c9",
       "range": {
         "startLine": 48,
         "startChar": 49,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df5a517_31eddc52",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-15T13:39:47Z",
+      "side": 1,
+      "message": "As discussed, I have replaced `write` calls with `copy_from_slice`.",
+      "parentUuid": "d558289f_b90a7138",
+      "revId": "e533feeb2a6d17c8e7be907c4fd37839867a1f3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9793650_82e35666",
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f84e012d_7c748627",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-15T13:39:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9793650_82e35666",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 17
+      },
+      "revId": "e533feeb2a6d17c8e7be907c4fd37839867a1f3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42991d3e_2e55e1ef",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-04-10T15:58:26Z",
       "side": 1,
       "message": "optional: in unittests since we have `Vec` it\u0027s often easier to use that rather than raw arrays. Here it might be something like:\n\n```\nlet partition: Vec\u003cu8\u003e \u003d vec![\n   0x41, 0x4e, 0x44, 0x52, // magic\n   ...\n];\npartition.resize(4096, 0);\npartition.append(vec![fill_value; 0xC00]);\n```",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 17
+      },
+      "revId": "e533feeb2a6d17c8e7be907c4fd37839867a1f3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "932849e9_8b7f98b7",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-15T13:39:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42991d3e_2e55e1ef",
       "range": {
         "startLine": 96,
         "startChar": 0,
