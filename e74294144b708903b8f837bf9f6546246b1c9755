@@ -43,6 +43,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62311ed6_90748ab1",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T11:46:22Z",
+      "side": 1,
+      "message": "This function copies a BE value into a destination slice that represents one or more `u32` cells.\n\n- If the `src` fits into the `dst`, we right-align and copy it directly.\n- If `src` is longer than `dst`, we copy only the least-significant (trailing) bytes, but require that any excess bytes are all zero.\n\nI have now simplified the implementation for clarity.",
+      "parentUuid": "f8c47810_7de59ffa",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 21
+      },
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8cb3198_79bfd9d5",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T11:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47cfe9c1_27377945",
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fe3d3fa_2121061d",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 4
@@ -54,6 +96,30 @@
       "writtenOn": "2025-04-10T16:30:06Z",
       "side": 1,
       "message": "Could we be a bit more explicit with the arguments? It sounds like \"slice of values\" -\u003e `values`, but it\u0027s not clear to me what `cells` and `buffer` are here from the description.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 68
+      },
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d2784e_f337d6d4",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T11:46:22Z",
+      "side": 1,
+      "message": "I have updated the names to be more descriptive and added a doc comment.",
+      "parentUuid": "7fe3d3fa_2121061d",
       "range": {
         "startLine": 119,
         "startChar": 0,
@@ -99,6 +165,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "765aea93_5105ac99",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T11:46:22Z",
+      "side": 1,
+      "message": "I have removed this check. I will use `.get_mut()` on the buffer instead of direct indexing. IMO, it\u0027s a nicer way to handle this error.",
+      "parentUuid": "82f9c6b1_6f232450",
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3206e5c_368f5e07",
@@ -112,6 +196,30 @@
       "writtenOn": "2025-04-10T16:30:06Z",
       "side": 1,
       "message": "Probably worth using `SafeNum` for overflow here as well.",
+      "range": {
+        "startLine": 134,
+        "startChar": 22,
+        "endLine": 134,
+        "endChar": 66
+      },
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a347970f_8d0ea16d",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T11:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3206e5c_368f5e07",
       "range": {
         "startLine": 134,
         "startChar": 22,
@@ -147,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c817fc3_eb2b53d0",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T11:46:22Z",
+      "side": 1,
+      "message": "The values of eg `reg` property form pairs (address, size). Each element of the pair is encoded into one or more u32 cells. The number of cells per element is determined by parent node property (`#address-cell`, `#size-cell`). The property may contain multiple pairs (or n-tuples) of values, so I\u0027m using `cycle` here to associate each value with its corresponding cell size. \n\nI have updated the doc comment with a detailed description and example.",
+      "parentUuid": "2f336ba1_ce1ad6d5",
+      "range": {
+        "startLine": 140,
+        "startChar": 69,
+        "endLine": 140,
+        "endChar": 76
+      },
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9080587_d2e6b6e2",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 4
@@ -158,6 +290,24 @@
       "writtenOn": "2025-04-09T20:59:28Z",
       "side": 1,
       "message": "nit: we prefer to use `SafeNum` rather then `checked_` family. Could we migrate to it?",
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c7cbb44_a46bc753",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T11:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9080587_d2e6b6e2",
       "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -175,6 +325,24 @@
       "writtenOn": "2025-04-09T20:59:28Z",
       "side": 1,
       "message": "Currently, we only need this API to get a single u32 property from DT. Could we support only this case (have `Result\u003cu32\u003e` return type) rather then return iterator over u32 chunks?\n\nWhy I think it\u0027s useful:\n\n1. I do not expect GBL will ever use this API to parse u32 chunks.  Please correct me if I\u0027m wrong.\n2. This will allow to ensure DT property has exactly 32 bytes of data, so we can fail if it\u0027s not the case. With the current approach we\u0027re silently taking 32 bytes prefix, which can be dangerous for some cases.",
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714d894a_6d9e9225",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T11:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf6733d5_301651d4",
       "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
