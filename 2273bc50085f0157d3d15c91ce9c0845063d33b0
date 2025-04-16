@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "321cd123_cb2d8de4",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T17:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dff1788_0adb0aa6",
+      "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "589da9ae_0d7e0f61",
@@ -66,6 +84,24 @@
       "writtenOn": "2025-04-14T22:21:15Z",
       "side": 1,
       "message": "What you\u0027re doing here is safe, but your safety comment doesn\u0027t address it - the unsafe operation you\u0027re performing here is `write`, so you need something like\n\n\"The uninit buffer is appropriately aligned, larger than PvmfwConfHeader, live, mutable, and bytes can have any bit pattern written to them, so calling `.write` is safe\"\n\nBasically, you need to write why the unsafe operation you\u0027re doing is safe, not what you\u0027re doing in a more general sense.",
+      "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d161d75a_5dbc4674",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T17:31:17Z",
+      "side": 1,
+      "message": "Ack, I have updated the comment.",
+      "parentUuid": "589da9ae_0d7e0f61",
       "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -87,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca93eab_b8d8b172",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T17:31:17Z",
+      "side": 1,
+      "message": "Yes, correct. I have updated this to zero the padding correctly.",
+      "parentUuid": "c7f8e5d0_a99d1c5e",
+      "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1062ae04_7d713533",
@@ -100,6 +154,24 @@
       "writtenOn": "2025-04-14T22:21:15Z",
       "side": 1,
       "message": "Since you\u0027ve got the feature for `MaybeUninit::fill` available, perhaps use `MaybeUninit::fill_from` here instead? e.g.\n\n```\nMaybeUninit::fill_from(uninit, entry);\n```",
+      "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14b9b55_4f01066d",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T17:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1062ae04_7d713533",
       "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -121,6 +193,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8280d21c_923a6ced",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T17:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d419643_28271f16",
+      "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a32e877_916f178d",
@@ -134,6 +224,24 @@
       "writtenOn": "2025-04-14T22:21:15Z",
       "side": 1,
       "message": "Same suggested trick as above.",
+      "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf3a52c_7bbdc98b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-16T17:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a32e877_916f178d",
       "revId": "2273bc50085f0157d3d15c91ce9c0845063d33b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
