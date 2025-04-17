@@ -29,7 +29,6 @@ rust_library(
     deps = [
         "@arrayvec",
         "@avb",
-        "@boringssl//:libcrypto_c_baremetal_static",
         "@gbl//libasync",
         "@gbl//libasync:cyclic_executor",
         "@gbl//libboot",
@@ -97,7 +96,9 @@ rust_binary(
     deps = [
         ":libgbl_efi",
         "@avb//:avb_crypto_ops_sha_impl_staticlib",
+        "@boringssl//:libcrypto_c_baremetal_static",
         "@gbl//libavb:sysdeps",
+        "@gbl//libboringssl:sysdeps",
         "@gbl//libefi",
         "@gbl//libefi_types",
     ] + select(

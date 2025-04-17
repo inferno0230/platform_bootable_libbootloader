@@ -261,6 +261,7 @@ gbl_clang_cc_toolchain(
         # "movsd (%esp),%xmm0" which likely isn't enabled during the bootloader stage and causes
         # crash as a result.
         "-mgeneral-regs-only",
+        "-mno-stack-arg-probe",
     ],
     target_cpu = "x86_64",
     target_system_triple = "x86_64-unknown-windows-msvc",
@@ -288,6 +289,7 @@ gbl_clang_cc_toolchain(
         # "movsd (%esp),%xmm0" which likely isn't enabled during the bootloader stage and causes
         # crash as a result.
         "-march=i686",
+        "-mno-stack-arg-probe",
     ],
     # Safe Exception Handlers is not applicable to EFI systems.
     ld_flags = ["/SAFESEH:no"],
