@@ -33,6 +33,24 @@
       "message": "@dpursell@google.com Another option I\u0027m considering is a simple boolean like `bool is_bootconfig_presented`, which should be sufficient, though less extensible.\n\nPlease let me know what do you think?",
       "revId": "9400bc5ae53ed89b729523d63964b5f2c7e4487f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a618b279_a9e25cd8",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T16:50:12Z",
+      "side": 1,
+      "message": "Yeah I think it seems reasonable to leave this more flexible in case we want to add more information later, either an enum or a bitflag seems good to me thanks.",
+      "parentUuid": "12f41795_12b3bb29",
+      "revId": "9400bc5ae53ed89b729523d63964b5f2c7e4487f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
