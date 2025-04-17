@@ -271,6 +271,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6001c98_2b358c72",
+        "filename": "gbl/libstack/src/lib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T22:58:21Z",
+      "side": 1,
+      "message": "Neither canary definition nor function can be static or the linker fails. I think there is some protection from not exposing the names in rust, though.",
+      "parentUuid": "56694f84_8c38beda",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b327004_65ef1a4b",
