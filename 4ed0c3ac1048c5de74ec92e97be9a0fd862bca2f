@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c319123_a7301e1c",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-17T17:01:43Z",
+      "side": 1,
+      "message": "Sure that\u0027s fine too.",
+      "parentUuid": "2e1658a9_f81e2076",
+      "revId": "4ed0c3ac1048c5de74ec92e97be9a0fd862bca2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03afc018_d533dd51",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-17T16:50:48Z",
       "side": 1,
       "message": "@zyecheng@google.com have to add it to avoid linking against `_chkstk()` added by windows toolchain for big stack cases. Do you have any better ideas?",
+      "revId": "4ed0c3ac1048c5de74ec92e97be9a0fd862bca2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76bb2a40_fe316651",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-17T17:01:43Z",
+      "side": 1,
+      "message": "Ah I see. Didn\u0027t know this can be turned completely off. For AVB, I was using https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libavb/BUILD.avb.bazel;l\u003d109. But I think this should be fine too.",
+      "parentUuid": "03afc018_d533dd51",
       "revId": "4ed0c3ac1048c5de74ec92e97be9a0fd862bca2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
