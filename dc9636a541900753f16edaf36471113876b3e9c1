@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bafb1374_ddc14d75",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "I\u0027m 90% sure there\u0027s a way to get a somewhat random value dynamicall for aarch64, but will do for this CL. Let me know if you figure out a way to make it work!",
+      "parentUuid": "f903d931_08d6eeae",
+      "revId": "dc9636a541900753f16edaf36471113876b3e9c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e50a08b5_0dd278f5",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-16T23:45:39Z",
       "side": 1,
       "message": "Looks like the sentence got cut off.",
+      "revId": "dc9636a541900753f16edaf36471113876b3e9c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61954bdd_464feff0",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "e50a08b5_0dd278f5",
       "revId": "dc9636a541900753f16edaf36471113876b3e9c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23c9c9c_65f30598",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea0f1753_28bb204f",
+      "revId": "dc9636a541900753f16edaf36471113876b3e9c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d936360_79409ca3",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-04-16T23:45:39Z",
       "side": 1,
       "message": "Same thing here.",
+      "revId": "dc9636a541900753f16edaf36471113876b3e9c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca0a0a2_4ccb3845",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d936360_79409ca3",
       "revId": "dc9636a541900753f16edaf36471113876b3e9c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1813eb67_033bb67c",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "I was thinking of a \"leak memory by printing it\" attack, but good point about format string.",
+      "parentUuid": "fd633d01_fd7e6b86",
+      "revId": "dc9636a541900753f16edaf36471113876b3e9c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1ffb7b8_e1fb6abd",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-04-16T23:45:39Z",
       "side": 1,
       "message": "Make this its own paragraph (add a blank line).",
+      "revId": "dc9636a541900753f16edaf36471113876b3e9c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c21738_b8e78d6c",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1ffb7b8_e1fb6abd",
       "revId": "dc9636a541900753f16edaf36471113876b3e9c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

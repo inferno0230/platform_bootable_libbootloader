@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad5aed9_ccb62611",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "I\u0027ll add it back in as a special fastboot command and gate it behind dev mode.",
+      "parentUuid": "4c700cb6_dd4dff4c",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66cd5cc5_20a4fb1c",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19691d87_5ca7ccba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "That\u0027s correct. Crossing a foreign function pointer boundary escapes the canary checks, but it also doesn\u0027t cause any problems. I was concerned for a few days that this represented an ABI mismatch, but it does not.",
+      "parentUuid": "66cd5cc5_20a4fb1c",
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0614fe7_d858d443",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-04-17T20:47:24Z",
       "side": 1,
       "message": "I would lean towards normal variable names here whenever possible and only use the dunder prefix for specific symbols required by the compiler.",
+      "range": {
+        "startLine": 49,
+        "startChar": 23,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6768a4_207f80ee",
+        "filename": "gbl/libstack/src/lib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0614fe7_d858d443",
       "range": {
         "startLine": 49,
         "startChar": 23,
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a36ad1_44b57877",
+        "filename": "gbl/libstack/src/lib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "I\u0027ll add a spin at the end. That seems like the safest thing to do.",
+      "parentUuid": "4d8f7094_c745650f",
+      "range": {
+        "startLine": 56,
+        "startChar": 36,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b48729cd_6360ecde",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-04-17T20:47:24Z",
       "side": 1,
       "message": "nit: why a separate `has_set` variable rather than just checking against `NULL`?",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1eff74_9f49a317",
+        "filename": "gbl/libstack/src/lib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "I did `set_canary` first and reused the pattern, no other reason.",
+      "parentUuid": "b48729cd_6360ecde",
       "range": {
         "startLine": 61,
         "startChar": 14,
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56694f84_8c38beda",
+        "filename": "gbl/libstack/src/lib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "I think I ran into compiler issues with making the canary vars static, but I\u0027ll try again.",
+      "parentUuid": "fc2dec66_5ad03f52",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b327004_65ef1a4b",
@@ -146,6 +284,24 @@
       "writtenOn": "2025-04-17T20:47:24Z",
       "side": 1,
       "message": "optional: do you think it would be useful to gate the two different approaches behind some conditional compilation e.g. `#ifdef __riscv`? It might help provide some in-code documentation about why we have both, though the comments above do a good job providing context so it\u0027s not totally necessary.",
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a03ad9_c292fbd3",
+        "filename": "gbl/libstack/src/lib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "The fact that RISC-V uses `__stack_chk_guard` and `__stack_chk_fail` is an implementation detail of our hack. It seems cleaner to just have both and let the linker choose the correct one; then if RISC-V ever gets official support in PE/COFF we have fewer mandatory changes to make, and we can clean up the extra symbols at our leisure.",
+      "parentUuid": "2b327004_65ef1a4b",
       "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -173,6 +329,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7722016f_63ffffab",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "That seems reasonable, it makes it impossible to call them out of order.",
+      "parentUuid": "abd96e6c_628329b5",
+      "range": {
+        "startLine": 26,
+        "startChar": 49,
+        "endLine": 26,
+        "endChar": 66
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07363c54_a2dab98c",
@@ -186,6 +366,30 @@
       "writtenOn": "2025-04-17T20:47:24Z",
       "side": 1,
       "message": "Out of curiosity, if we in-line reset the cookie back to 0 (i.e. not in a function call) would we then be allowed to return?",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da54492_d59f7de1",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T21:49:24Z",
+      "side": 1,
+      "message": "As in\n```\nfn main() {\n  unsafe { set_canary(\u003cval\u003e); }\n  // do stuff\n  __security_cookie \u003d 0;\n}\n```\n?\n\nThat should prevent the canary check from failing, but it is definitely safer not to expose the symbol at all.",
+      "parentUuid": "07363c54_a2dab98c",
       "range": {
         "startLine": 32,
         "startChar": 8,
