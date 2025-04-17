@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf222f5f_2d1387ca",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T18:23:40Z",
+      "side": 1,
+      "message": "optional: it can be slightly cleaner to just chop up the buffer as we go rather than tracking indices, e.g. something like:\n\n```\nfor (value, cells) in ... {\n  let encoding_bytes \u003d (SafeNum::from(*cells) * FDT_CELL_SIZE).try_into()?;\n  (encoding_buffer, out_buffer) \u003d out_buffer.split_at_mut_checked(encoding_bytes).ok_or(...)?;\n  copy_bytes_right_align(\u0026value.to_be_bytes(), encoding_buffer)?;\n}\n```",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 89
+      },
+      "revId": "33409f70ce97d301b01b77c1946be9f51a6d21c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbf0b0a_c304c49c",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T18:23:40Z",
+      "side": 1,
+      "message": "nit: with `BufferTooSmall`, we want to provide the total required bytes rather than wherever we first run out of space - the idea being that a caller should know immediately how large they need to resize their buffer, rather than having to repeatedly resize then retry until it works.\n\nIf it\u0027s easy enough to return the actual required size here that would be ideal, but if it\u0027s complicated let\u0027s maybe just return `BufferTooSmall(None)` here which indicates that we don\u0027t know the required size and it\u0027s up to the caller to figure it out.",
+      "range": {
+        "startLine": 164,
+        "startChar": 41,
+        "endLine": 164,
+        "endChar": 68
+      },
+      "revId": "33409f70ce97d301b01b77c1946be9f51a6d21c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8869d367_627f9f31",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T18:23:40Z",
+      "side": 1,
+      "message": "It might be useful to have a few quick tests for the failure cases as well",
+      "revId": "33409f70ce97d301b01b77c1946be9f51a6d21c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

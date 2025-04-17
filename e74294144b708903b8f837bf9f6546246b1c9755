@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05087fd7_423845b1",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T18:23:40Z",
+      "side": 1,
+      "message": "Great that feels much more readable, thank you!",
+      "parentUuid": "62311ed6_90748ab1",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 21
+      },
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fe3d3fa_2121061d",
@@ -267,6 +291,30 @@
       "side": 1,
       "message": "The values of eg `reg` property form pairs (address, size). Each element of the pair is encoded into one or more u32 cells. The number of cells per element is determined by parent node property (`#address-cell`, `#size-cell`). The property may contain multiple pairs (or n-tuples) of values, so I\u0027m using `cycle` here to associate each value with its corresponding cell size. \n\nI have updated the doc comment with a detailed description and example.",
       "parentUuid": "2f336ba1_ce1ad6d5",
+      "range": {
+        "startLine": 140,
+        "startChar": 69,
+        "endLine": 140,
+        "endChar": 76
+      },
+      "revId": "e74294144b708903b8f837bf9f6546246b1c9755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efa9639_1b8219e6",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T18:23:40Z",
+      "side": 1,
+      "message": "Great thanks the docs are very helpful",
+      "parentUuid": "5c817fc3_eb2b53d0",
       "range": {
         "startLine": 140,
         "startChar": 69,
