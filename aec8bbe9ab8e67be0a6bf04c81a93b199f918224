@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47872524_8ae5efa1",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-17T18:50:04Z",
+      "side": 1,
+      "message": "nit: Both `#address-cells` and `#size-cells` are seems the standard way to define such fields. What do you think on defining cstring constants inside `libfdt` module?\n\nThe same thing for c\"compatible\", c\"reg\" and c\"no-map\" from below.",
+      "revId": "aec8bbe9ab8e67be0a6bf04c81a93b199f918224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a156b38_f380f242",
+        "filename": "gbl/libgbl/testdata/min_dt.dtb",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-17T18:50:04Z",
+      "side": 1,
+      "message": "Where this binary is coming from? Could you please provide dts file as well with some compilation steps?\n\nIf it\u0027s more convenient, you should be also able to define it inside `libfdt` and import from there.",
+      "revId": "aec8bbe9ab8e67be0a6bf04c81a93b199f918224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
