@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b7eaa95_8cf85606",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T21:26:40Z",
+      "side": 1,
+      "message": "nit: would the compiler let us omit this lifetime?",
+      "range": {
+        "startLine": 58,
+        "startChar": 35,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "aec8bbe9ab8e67be0a6bf04c81a93b199f918224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d20c19_a0491a12",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T21:26:40Z",
+      "side": 1,
+      "message": "IIUC this is checking each ancestor for address-cells and size-cells, but https://devicetree-specification.readthedocs.io/en/stable/devicetree-basics.html#address-cells-and-size-cells says these parameters are not inherited:\n\n\u003e The #address-cells and #size-cells properties are not inherited from ancestors in the devicetree. They shall be explicitly defined.\n\nBased on this it seems like we should only need to check `/reserved-memory` for these params, or am I misreading?",
+      "range": {
+        "startLine": 74,
+        "startChar": 18,
+        "endLine": 74,
+        "endChar": 55
+      },
+      "revId": "aec8bbe9ab8e67be0a6bf04c81a93b199f918224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47872524_8ae5efa1",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 6
