@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e1658a9_f81e2076",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-17T16:50:48Z",
+      "side": 1,
+      "message": "@zyecheng@google.com are you ok with this approach?",
+      "revId": "4ed0c3ac1048c5de74ec92e97be9a0fd862bca2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03afc018_d533dd51",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-17T16:50:48Z",
+      "side": 1,
+      "message": "@zyecheng@google.com have to add it to avoid linking against `_chkstk()` added by windows toolchain for big stack cases. Do you have any better ideas?",
+      "revId": "4ed0c3ac1048c5de74ec92e97be9a0fd862bca2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
