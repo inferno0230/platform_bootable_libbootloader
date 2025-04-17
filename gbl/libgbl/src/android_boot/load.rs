@@ -14,7 +14,9 @@
 
 use super::{avb_verify_slot, cstr_bytes_to_str};
 use crate::{
-    android_boot::avf::{DEFAULT_PVMFW_PART_NAME, DEFAULT_PVMFW_PART_NAME_CSTR},
+    android_boot::avf::{
+        avf_update_bootconfig, DEFAULT_PVMFW_PART_NAME, DEFAULT_PVMFW_PART_NAME_CSTR,
+    },
     android_boot::PartitionsToVerify,
     constants::{FDT_ALIGNMENT, KERNEL_ALIGNMENT, PAGE_SIZE},
     decompress::decompress_kernel,
@@ -300,7 +302,8 @@ pub fn android_load_verify<'a, 'b, 'c>(
     // Load pvmfw partition if it exists
     let pvmfw_part = slotted_part(DEFAULT_PVMFW_PART_NAME, slot)?;
     let (pvmfw, remains) = load_entire_part(ops, &pvmfw_part, &mut remains[..])?;
-    if !pvmfw.is_empty() {
+    let has_avf = !pvmfw.is_empty();
+    if has_avf {
         partitions.try_push_preloaded(DEFAULT_PVMFW_PART_NAME_CSTR, &pvmfw[..])?;
     }
 
@@ -315,6 +318,9 @@ pub fn android_load_verify<'a, 'b, 'c>(
         v.add("androidboot.gbl.version=0\n")?;
 
         write!(v, "androidboot.gbl.build_number={BUILD_NUMBER}\n")?;
+        if has_avf {
+            avf_update_bootconfig(v)?;
+        }
         Ok(())
     };
 
