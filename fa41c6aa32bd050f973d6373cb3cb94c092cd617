@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66cd5cc5_20a4fb1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T20:47:24Z",
+      "side": 1,
+      "message": "This is great! This allows us to successfully call into other code e.g. UEFI protocols at runtime without requiring the other side do anything particular to support it, right? (I assume we just don\u0027t get stack protection for free on their code, they would have to implement it independently)",
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0614fe7_d858d443",
+        "filename": "gbl/libstack/src/lib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T20:47:24Z",
+      "side": 1,
+      "message": "I would lean towards normal variable names here whenever possible and only use the dunder prefix for specific symbols required by the compiler.",
+      "range": {
+        "startLine": 49,
+        "startChar": 23,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8f7094_c745650f",
+        "filename": "gbl/libstack/src/lib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T20:47:24Z",
+      "side": 1,
+      "message": "Should we check the return code here, and if it\u0027s not successful maybe attempt to debug print then spin forever (or potentially just unconditionally spin forever after this call)? I\u0027m worried that returning here might just let an attacker get away with whatever they\u0027re trying to do.",
+      "range": {
+        "startLine": 56,
+        "startChar": 36,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b48729cd_6360ecde",
+        "filename": "gbl/libstack/src/lib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T20:47:24Z",
+      "side": 1,
+      "message": "nit: why a separate `has_set` variable rather than just checking against `NULL`?",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2dec66_5ad03f52",
+        "filename": "gbl/libstack/src/lib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T20:47:24Z",
+      "side": 1,
+      "message": "nit: can this one be `static` if the compiler isn\u0027t trying to access it directly?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b327004_65ef1a4b",
+        "filename": "gbl/libstack/src/lib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T20:47:24Z",
+      "side": 1,
+      "message": "optional: do you think it would be useful to gate the two different approaches behind some conditional compilation e.g. `#ifdef __riscv`? It might help provide some in-code documentation about why we have both, though the comments above do a good job providing context so it\u0027s not totally necessary.",
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd96e6c_628329b5",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T20:47:24Z",
+      "side": 1,
+      "message": "Do they need to be separate functions or would it be easier to have a single call that will fully initialize the stack protection mechanism?",
+      "range": {
+        "startLine": 26,
+        "startChar": 49,
+        "endLine": 26,
+        "endChar": 66
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07363c54_a2dab98c",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T20:47:24Z",
+      "side": 1,
+      "message": "Out of curiosity, if we in-line reset the cookie back to 0 (i.e. not in a function call) would we then be allowed to return?",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
