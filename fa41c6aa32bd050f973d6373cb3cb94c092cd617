@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c700cb6_dd4dff4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T20:48:28Z",
+      "side": 1,
+      "message": "Is it possible to check this code in? Even if it\u0027s too difficult to run as part of the Bazel tests, it would be neat to have a proof of concept that we can manually run.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66cd5cc5_20a4fb1c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
