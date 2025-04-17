@@ -440,6 +440,30 @@
       },
       "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27bc615b_a050d707",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-17T22:01:46Z",
+      "side": 1,
+      "message": "One workaround would be to write a new bootloader entrypoint in C that is responsible for initializing the canary values. That way we don\u0027t have to expose any hooks at all to rust, and the bootloader can exit without munging its own canary because it doesn\u0027t have one.\nMy initial experiments with making a parallel rust toolchain that did not do canary checks was not a success, but that could possibly work instead.\n\nThe **proper** solution would be for the UEFI loader to set the canary value, but that\u0027s not something we can require. It may also be possible to initialize the canary using pre-start code, but that doesn\u0027t seem portable or easy, and I haven\u0027t tried that at all yet.",
+      "parentUuid": "d386ca2f_5ba6d0c7",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
