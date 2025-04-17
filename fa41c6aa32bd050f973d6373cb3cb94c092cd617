@@ -306,6 +306,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65844f84_295cb056",
+        "filename": "gbl/libstack/src/lib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T21:54:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e2a03ad9_c292fbd3",
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abd96e6c_628329b5",
@@ -390,6 +408,30 @@
       "side": 1,
       "message": "As in\n```\nfn main() {\n  unsafe { set_canary(\u003cval\u003e); }\n  // do stuff\n  __security_cookie \u003d 0;\n}\n```\n?\n\nThat should prevent the canary check from failing, but it is definitely safer not to expose the symbol at all.",
       "parentUuid": "07363c54_a2dab98c",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "fa41c6aa32bd050f973d6373cb3cb94c092cd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d386ca2f_5ba6d0c7",
+        "filename": "gbl/libstack/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-17T21:54:30Z",
+      "side": 1,
+      "message": "Ack thanks just curious if it\u0027s possible if we do need to return back to UEFI for some reason",
+      "parentUuid": "7da54492_d59f7de1",
       "range": {
         "startLine": 32,
         "startChar": 8,
