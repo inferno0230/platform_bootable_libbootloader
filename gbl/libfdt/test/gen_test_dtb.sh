@@ -21,6 +21,8 @@ readonly DATA_DIR="${SCRIPT_DIR}/data/"
 
 dtc -@ -I dts -O dtb -o ${DATA_DIR}/base.dtb ${SCRIPT_DIR}/base.dts
 
+dtc -@ -I dts -O dtb -o ${DATA_DIR}/min_dt.dtb ${SCRIPT_DIR}/min_dt.dts
+
 dtc -@ -I dts -O dtb -o ${DATA_DIR}/overlay_by_path.dtbo ${SCRIPT_DIR}/overlay_by_path.dts
 dtc -@ -I dts -O dtb -o ${DATA_DIR}/overlay_2_by_path.dtbo ${SCRIPT_DIR}/overlay_2_by_path.dts
 
