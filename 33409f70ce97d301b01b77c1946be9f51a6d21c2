@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56d81f8a_4defaea1",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-18T22:23:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf222f5f_2d1387ca",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 89
+      },
+      "revId": "33409f70ce97d301b01b77c1946be9f51a6d21c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcbf0b0a_c304c49c",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64713fd5_841bd5ff",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-18T22:23:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcbf0b0a_c304c49c",
+      "range": {
+        "startLine": 164,
+        "startChar": 41,
+        "endLine": 164,
+        "endChar": 68
+      },
+      "revId": "33409f70ce97d301b01b77c1946be9f51a6d21c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8869d367_627f9f31",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-04-17T18:23:40Z",
       "side": 1,
       "message": "It might be useful to have a few quick tests for the failure cases as well",
+      "revId": "33409f70ce97d301b01b77c1946be9f51a6d21c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc8ab8b_8921762e",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-04-18T22:23:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8869d367_627f9f31",
       "revId": "33409f70ce97d301b01b77c1946be9f51a6d21c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
