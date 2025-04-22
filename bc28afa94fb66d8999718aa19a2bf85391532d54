@@ -94,6 +94,30 @@
       },
       "revId": "bc28afa94fb66d8999718aa19a2bf85391532d54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9619a8f_5724bfc2",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-22T21:07:42Z",
+      "side": 1,
+      "message": "After some consideration, I think it\u0027s still valuable to do this, because it allows us to be more precise about expected vs unexpected errors during verification. Uploaded a follow-up patch to expand on this, but will wait to get some feedback before submitting here.",
+      "parentUuid": "395496bb_c9258a36",
+      "range": {
+        "startLine": 342,
+        "startChar": 8,
+        "endLine": 342,
+        "endChar": 27
+      },
+      "revId": "bc28afa94fb66d8999718aa19a2bf85391532d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
