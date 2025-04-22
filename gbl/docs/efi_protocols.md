@@ -121,6 +121,15 @@ to specify their own custom fastboot triggers.
 Used for logging and debugging. Implementations must provide this protocol, but
 the functions may be no-ops.
 
+### RandomNumberGeneratorProtocol
+
+* [`EFI_RNG_PROTOCOL`](https://uefi.org/specs/UEFI/2.11/37_Secure_Technologies.html#random-number-generator-protocol)
+* optional: enables dynamic stack canary values
+
+If avaialable, the RandomNumberGeneratorProtocol is used to initialize
+the global stack canary value used by GBL to verify stack integrity.
+If absent a random but static value will be used instead.
+
 ## Community Protocols
 
 Protocols defined by a community and used across the ecosystem, but not officially

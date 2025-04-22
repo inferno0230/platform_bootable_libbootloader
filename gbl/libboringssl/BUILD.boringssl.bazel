@@ -47,6 +47,7 @@ cc_library(
         "-Xclang -sve",
         "-fvisibility=hidden",
         "-fno-lto",
+        "-fno-exceptions",
         "-DOPENSSL_SMALL",
         "-DOPENSSL_NO_ASM",
         "-DANDROID_BAREMETAL",
