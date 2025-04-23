@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c09d37_ee1ebc40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-23T23:06:36Z",
+      "side": 1,
+      "message": "@zyecheng@google.com\n\nI want to share steps on how to enable this feature with our partners. The easiest way I know is to add `crate_features \u003d [\"gbl_efi_enable_slot\"],` to the `rust_library` rule for `libgbl_efi`. Do you know a better way? Maybe a command-line argument for `bazel build`?",
+      "revId": "ed97f6e70176c051c870f20cd41874ac28bc6c91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
