@@ -19,8 +19,9 @@ package(default_visibility = ["//visibility:public"])
 cbor_baremetal_multialg_srcs = [
     "src/boringssl_hash_kdf_ops.c",
     "src/cbor_cert_op.c",
+    "src/boringssl_ecdsa_utils.c",
     "src/cbor_writer.c",
-    "src/boringssl_ed25519_ops.c",
+    "src/boringssl_multialg_ops.c",
     "src/dice.c",
     "src/utils.c",
     "src/clear_memory.c",
@@ -37,7 +38,7 @@ cc_library(
     includes = [
         "include",
         "include/dice/config/android",
-        "include/dice/config/boringssl_ed25519",
+        "include/dice/config/boringssl_multialg",
     ],
     deps = [
         "@boringssl//:libcrypto_c_baremetal",

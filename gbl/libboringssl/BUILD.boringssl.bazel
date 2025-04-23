@@ -26,6 +26,20 @@ package(
     default_visibility = ["//visibility:public"],
 )
 
+ecsda_crypto_sources = [
+    "crypto/ecdsa/ecdsa_asn1.cc",
+    "crypto/bytestring/cbb.cc",
+    "crypto/bytestring/cbs.cc",
+    "crypto/bytestring/asn1_compat.cc",
+    "crypto/bn/bn_asn1.cc",
+    "crypto/bn/convert.cc",
+    "crypto/asn1/posix_time.cc",
+    "crypto/stack/stack.cc",
+    "crypto/refcount.cc",
+    "crypto/ex_data.cc",
+    "crypto/engine/engine.cc",
+]
+
 crypto_sources = [
     "@gbl//libboringssl:bcm.cpp",
     "crypto/sha/sha1.cc",
@@ -37,7 +51,7 @@ crypto_sources = [
 
 cc_library(
     name = "libcrypto_c_baremetal",
-    srcs = crypto_sources,
+    srcs = crypto_sources + ecsda_crypto_sources,
     hdrs = crypto_internal_headers + crypto_headers + bcm_internal_headers,
     copts = [
         "-Werror",
