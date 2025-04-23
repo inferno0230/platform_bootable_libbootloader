@@ -20,4 +20,4 @@
 
 typedef void* mbstate_t;
 
-#endif  // __STDLIB_STDIO_H__
+#endif  // __STDLIB_MBSTATE_T_H__
