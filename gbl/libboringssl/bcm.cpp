@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#ifndef __GBL_UNISTD_H__
-#define __GBL_UNISTD_H__
+// Subset of boringssl crypto/fipsmodule/bcm.cc to allow compiling the required
+// fips modules only.
 
-#include <stddef.h>
-
-int getentropy(void *buffer, size_t length);
-
-#endif
+#include "crypto/fipsmodule/digest/digest.cc.inc"
+#include "crypto/fipsmodule/digest/digests.cc.inc"
+#include "crypto/fipsmodule/hkdf/hkdf.cc.inc"
+#include "crypto/fipsmodule/hmac/hmac.cc.inc"
+#include "crypto/fipsmodule/sha/sha1.cc.inc"
+#include "crypto/fipsmodule/sha/sha256.cc.inc"
+#include "crypto/fipsmodule/sha/sha512.cc.inc"

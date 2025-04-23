@@ -1,0 +1,80 @@
+# Copyright (C) 2025 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+load("@gbl//toolchain:gbl_toolchain.bzl", "link_static_cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+cbor_baremetal_multialg_srcs = [
+    "src/boringssl_hash_kdf_ops.c",
+    "src/cbor_cert_op.c",
+    "src/cbor_writer.c",
+    "src/boringssl_ed25519_ops.c",
+    "src/dice.c",
+    "src/utils.c",
+    "src/clear_memory.c",
+]
+
+cbor_baremetal_multialg_hdrs = glob(["include/**/*.h"]) + ["@gbl//libopendice:bindgen/dice/dice.h"]
+
+cc_library(
+    name = "libopen_dice_cbor_baremetal_multialg",
+    srcs = cbor_baremetal_multialg_srcs,
+    hdrs = cbor_baremetal_multialg_hdrs,
+    copts = ["-fno-lto"],
+    cxxopts = [],
+    includes = [
+        "include",
+        "include/dice/config/android",
+        "include/dice/config/boringssl_ed25519",
+    ],
+    deps = [
+        "@boringssl//:libcrypto_c_baremetal",
+        "@gbl//libc:headers",
+    ],
+)
+
+link_static_cc_library(
+    name = "libopen_dice_cbor_baremetal_multialg_static",
+    cc_library = ":libopen_dice_cbor_baremetal_multialg",
+)
+
+android_baremetal_multialg_srcs = [
+    "src/cbor_reader.c",
+    "src/android.c",
+]
+
+android_baremetal_multialg_hdrs = [
+    "include/dice/android.h",
+    "@gbl//libopendice:bindgen/android/android.h",
+]
+
+cc_library(
+    name = "libopen_dice_android_baremetal_multialg",
+    srcs = android_baremetal_multialg_srcs,
+    hdrs = android_baremetal_multialg_hdrs,
+    copts = ["-fno-lto"],
+    cxxopts = [],
+    includes = ["include"],
+    deps = [
+        ":libopen_dice_cbor_baremetal_multialg",
+        "@boringssl//:libcrypto_c_baremetal",
+        "@gbl//libc:headers",
+    ],
+)
+
+link_static_cc_library(
+    name = "libopen_dice_android_baremetal_multialg_static",
+    cc_library = ":libopen_dice_android_baremetal_multialg",
+)

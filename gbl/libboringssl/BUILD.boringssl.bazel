@@ -14,12 +14,10 @@
 
 load(
     "@boringssl//:gen/sources.bzl",
+    "bcm_internal_headers",
     "crypto_headers",
     "crypto_internal_headers",
     "crypto_sources",
-    "ssl_headers",
-    "ssl_internal_headers",
-    "ssl_sources",
 )
 load("@gbl//toolchain:gbl_toolchain.bzl", "link_static_cc_library")
 load("@rules_cc//cc:defs.bzl", "cc_library")
@@ -28,23 +26,19 @@ package(
     default_visibility = ["//visibility:public"],
 )
 
-crypto_internal_headers = ["@boringssl//:" + f for f in crypto_internal_headers]
-
-crypto_headers = ["@boringssl//:" + f for f in crypto_headers]
-
-removed_crypto_sources = [
-    "crypto/bio/file.cc",
-    "crypto/hrss/hrss.cc",
-    "crypto/rand/windows.cc",
-    "crypto/poly1305/poly1305_vec.cc",
+crypto_sources = [
+    "@gbl//libboringssl:bcm.cpp",
+    "crypto/sha/sha1.cc",
+    "crypto/sha/sha256.cc",
+    "crypto/sha/sha512.cc",
+    "crypto/curve25519/curve25519.cc",
+    "crypto/thread_none.cc",
 ]
-
-crypto_sources = ["@boringssl//:" + f for f in crypto_sources if not f in removed_crypto_sources]
 
 cc_library(
     name = "libcrypto_c_baremetal",
-    srcs = crypto_sources + crypto_internal_headers,
-    hdrs = ["include"],
+    srcs = crypto_sources,
+    hdrs = crypto_internal_headers + crypto_headers + bcm_internal_headers,
     copts = [
         "-Werror",
         "-Wno-unused-parameter",
@@ -59,9 +53,6 @@ cc_library(
         "-DBORINGSSL_IMPLEMENTATION",
         "-DBORINGSSL_SHARED_LIBRARY",
         "-DBORINGSSL_NO_STATIC_INITIALIZER",
-        "-std=c11",
-        "-include",
-        "getentropy.h",
     ],
     cxxopts = [
         "-Wall",
@@ -72,51 +63,12 @@ cc_library(
         "include",
         "src/include",
     ],
-    linkstatic = True,
     deps = [
-        "@gbl//libboringssl:fixed_up_headers",
         "@gbl//libc:headers",
     ],
-    # linkopts = [ "-static-libstdc++", ]  # used in baremetal build in Android.bp, unclear if really required
 )
 
 link_static_cc_library(
     name = "libcrypto_c_baremetal_static",
     cc_library = ":libcrypto_c_baremetal",
-)
-
-cc_library(
-    name = "libssl_c_baremetal",
-    srcs = ssl_sources,
-    hdrs = ssl_internal_headers + ssl_headers,
-    copts = [
-        "-Werror",
-        "-Wno-unused-parameter",
-        "-Xclang -target-feature",
-        "-Xclang -sve",
-        "-fvisibility=hidden",
-        "-fno-lto",
-        "-DOPENSSL_SMALL",
-        "-DOPENSSL_NO_ASM",
-        "-DANDROID_BAREMETAL",
-        "-DBORINGSSL_IMPLEMENTATION",
-        "-DBORINGSSL_SHARED_LIBRARY",
-        "-DBORINGSSL_NO_STATIC_INITIALIZER",
-    ],
-    cxxopts = [
-        "-Wall",
-        "-Werror",
-        "-std=c++17",
-    ],
-    includes = ["include"],
-    linkstatic = True,
-    deps = [
-        ":libcrypto_c_baremetal",
-        "@gbl//libc:headers",
-    ],
-)
-
-link_static_cc_library(
-    name = "libssl_c_baremetal_static",
-    cc_library = ":libssl_c_baremetal",
 )
