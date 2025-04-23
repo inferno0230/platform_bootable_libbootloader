@@ -40,6 +40,30 @@
       ],
       "revId": "bb3b2a928f17b226c037320d3d12fb91ff10983e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eebfd275_455882db",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-23T16:03:24Z",
+      "side": 1,
+      "message": "Yeah it\u0027s a valid point, my thinking here was that structuring it this way makes it very obvious to the reader that all the setup is *exactly* the same in prod and dev, and it\u0027s just the result that differs.\n\nBut we could probably write some helper functions or macros to accomplish this in separate tests rather than using a conditional like this, I\u0027ll file a bug to look into it thanks.",
+      "parentUuid": "cd8aa532_3dfa17f3",
+      "range": {
+        "startLine": 476,
+        "startChar": 8,
+        "endLine": 476,
+        "endChar": 38
+      },
+      "revId": "bb3b2a928f17b226c037320d3d12fb91ff10983e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
