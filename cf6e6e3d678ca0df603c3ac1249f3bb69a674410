@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f144fa7b_c3a2fa06",
+        "filename": "gbl/libc/src/format.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-23T20:26:51Z",
+      "side": 1,
+      "message": "nit: Sorry this was a test left over. I didn\u0027t really need this change.",
+      "range": {
+        "startLine": 256,
+        "startChar": 7,
+        "endLine": 256,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "02a5a74c_5c3dd54f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libc/src/format.c",
+              "range": {
+                "startLine": 256,
+                "startChar": 0,
+                "endLine": 258,
+                "endChar": 0
+              },
+              "replacement": "static void gbl_printf_buffer(const char *fmt, va_list args, char *buffer,\n                              size_t buffer_len) {\n"
+            },
+            {
+              "path": "gbl/libc/src/format.c",
+              "range": {
+                "startLine": 342,
+                "startChar": 0,
+                "endLine": 343,
+                "endChar": 0
+              },
+              "replacement": "  }\n"
+            },
+            {
+              "path": "gbl/libc/src/format.c",
+              "range": {
+                "startLine": 349,
+                "startChar": 0,
+                "endLine": 350,
+                "endChar": 0
+              },
+              "replacement": "  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf6e6e3d678ca0df603c3ac1249f3bb69a674410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe16512_f15fffbb",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-23T20:26:51Z",
+      "side": 1,
+      "message": "nit: Can made into a common var",
+      "range": {
+        "startLine": 254,
+        "startChar": 23,
+        "endLine": 258,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "13818705_e9c67a0c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/toolchain/BUILD",
+              "range": {
+                "startLine": 251,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "uefi_builtin_includes \u003d [\n    LLVM_PREBUILTS_CPP_INCLUDE,  # C++ headers must come first.\n    LLVM_PREBUILTS_C_INCLUDE,\n    GBL_EFI_SYSROOT,\n]\n\n"
+            },
+            {
+              "path": "gbl/toolchain/BUILD",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 259,
+                "endChar": 0
+              },
+              "replacement": "    builtin_includes \u003d uefi_builtin_includes,\n"
+            },
+            {
+              "path": "gbl/toolchain/BUILD",
+              "range": {
+                "startLine": 283,
+                "startChar": 0,
+                "endLine": 288,
+                "endChar": 0
+              },
+              "replacement": "    builtin_includes \u003d uefi_builtin_includes,\n"
+            },
+            {
+              "path": "gbl/toolchain/BUILD",
+              "range": {
+                "startLine": 315,
+                "startChar": 0,
+                "endLine": 320,
+                "endChar": 0
+              },
+              "replacement": "    builtin_includes \u003d uefi_builtin_includes,\n"
+            },
+            {
+              "path": "gbl/toolchain/BUILD",
+              "range": {
+                "startLine": 336,
+                "startChar": 0,
+                "endLine": 341,
+                "endChar": 0
+              },
+              "replacement": "    builtin_includes \u003d uefi_builtin_includes,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf6e6e3d678ca0df603c3ac1249f3bb69a674410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
