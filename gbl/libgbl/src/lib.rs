@@ -145,6 +145,7 @@ where
 #[cfg(test)]
 mod tests {
     extern crate avb_sysdeps;
+    extern crate boringssl_sysdeps;
     extern crate avb_test;
     extern crate libc_deps_posix;
 
