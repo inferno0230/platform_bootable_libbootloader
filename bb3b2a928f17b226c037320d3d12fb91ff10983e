@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8aa532_3dfa17f3",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-23T04:15:11Z",
+      "side": 1,
+      "message": "Not related to this patch. But I think we need to start thinking about a proper guideline for writing prod/dev specific unittest. Having conditional compilation inside unittest doesn\u0027t seem ideal. I think whenever possible, we should encourage people to separate unit tests into dev and prod versions guarded by feature.",
+      "range": {
+        "startLine": 476,
+        "startChar": 8,
+        "endLine": 476,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d2cb6312_ca18ff97",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+              "range": {
+                "startLine": 476,
+                "startChar": 0,
+                "endLine": 476,
+                "endChar": 0
+              },
+              "replacement": "        // TODO(b/335448888): Improve testing of dev/prod builds.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bb3b2a928f17b226c037320d3d12fb91ff10983e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
