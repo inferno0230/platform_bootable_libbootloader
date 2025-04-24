@@ -16,6 +16,24 @@
       "message": "@zyecheng@google.com\n\nI want to share steps on how to enable this feature with our partners. The easiest way I know is to add `crate_features \u003d [\"gbl_efi_enable_slot\"],` to the `rust_library` rule for `libgbl_efi`. Do you know a better way? Maybe a command-line argument for `bazel build`?",
       "revId": "ed97f6e70176c051c870f20cd41874ac28bc6c91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95a9465_6dacc29e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-24T01:17:06Z",
+      "side": 1,
+      "message": "The \"gbl_efi_enable_slot\" feature is a temporary flag to prevent out-of-sync issue because we recently changed the A/B slot protocol definition but haven\u0027t updated cuttlefish side, so that we don\u0027t run into undefined behavior.\n\nI was thinking to temporarily disable the protocol on cuttlefish and wait until this protocol is finalized. Then the feature flag can be removed, and we can internally maps Error::NotFound to Error::Unsupported inside efi/src/ops.rs. Sorry I haven\u0027t been able to get to that recently.",
+      "parentUuid": "b2c09d37_ee1ebc40",
+      "revId": "ed97f6e70176c051c870f20cd41874ac28bc6c91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
