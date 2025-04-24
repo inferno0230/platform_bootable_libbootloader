@@ -28,6 +28,9 @@ rust_library(
     ),
     aliases = {"@itertools_noalloc": "itertools_noalloc"},
     edition = "2021",
+    proc_macro_deps = [
+        "@gbl//libmacros",
+    ],
     rustc_flags = ANDROID_RUST_LINTS,
     visibility = ["//visibility:public"],
     deps = [

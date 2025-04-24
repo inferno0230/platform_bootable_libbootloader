@@ -450,7 +450,7 @@ mod test {
         assert_eq!(expect_rollback, ops.avb_ops.rollbacks);
     }
 
-    #[test]
+    #[libmacros::gbl_test]
     fn test_verify_with_unimplemented_ops() {
         let storage = create_storage();
         let mut ops = create_gbl_ops(&storage);
