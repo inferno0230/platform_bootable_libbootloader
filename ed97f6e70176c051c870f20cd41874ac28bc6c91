@@ -34,6 +34,24 @@
       "parentUuid": "b2c09d37_ee1ebc40",
       "revId": "ed97f6e70176c051c870f20cd41874ac28bc6c91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf91fdf_49a1bf82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-24T12:23:58Z",
+      "side": 1,
+      "message": "Thank you. I will disable it on CF u-boot side and get rid of the flag.",
+      "parentUuid": "e95a9465_6dacc29e",
+      "revId": "ed97f6e70176c051c870f20cd41874ac28bc6c91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
