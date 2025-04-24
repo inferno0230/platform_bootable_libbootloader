@@ -450,45 +450,55 @@ mod test {
         assert_eq!(expect_rollback, ops.avb_ops.rollbacks);
     }
 
-    #[test]
-    fn test_verify_with_unimplemented_ops() {
-        let storage = create_storage();
-        let mut ops = create_gbl_ops(&storage);
-        let (mut load_buffer, mut zbi_items_buffer) = create_verify_buffers(ZIRCON_A_ZBI_FILE);
-
-        // Set the AVB ops to return `NotImplemented`.
-        ops.avb_ops.unlock_state = Err(IoError::NotImplemented);
-        ops.avb_cert_read_permanent_attributes_not_implemented = true;
-        ops.avb_cert_read_permanent_attributes_hash_not_implemented = true;
-        ops.avb_ops.rollbacks.insert(TEST_ROLLBACK_INDEX_LOCATION, Err(IoError::NotImplemented));
-        ops.avb_ops.rollbacks.insert(CERT_PIK_VERSION_LOCATION, Err(IoError::NotImplemented));
-        ops.avb_ops.rollbacks.insert(CERT_PSK_VERSION_LOCATION, Err(IoError::NotImplemented));
-
-        let expect_rollback = ops.avb_ops.rollbacks.clone();
-        let result = zircon_verify_kernel(
-            &mut ops,
-            Some(SlotIndex::A),
-            true,
-            &mut load_buffer,
-            &mut ZbiContainer::new(&mut zbi_items_buffer[..]).unwrap(),
-        );
-
-        if cfg!(feature = "gbl_dev") {
-            // On dev builds, unimplemented ops should allow booting by default.
-            assert!(result.is_ok());
-
-            // The vbmeta ZBI items should be appended.
-            let mut expected_zbi_items = AlignedBuffer::new(load_buffer.len(), ZBI_ALIGNMENT_USIZE);
-            let _ = ZbiContainer::new(&mut expected_zbi_items[..]).unwrap();
-            append_cmd_line(&mut expected_zbi_items, b"vb_prop_0=val\0");
-            append_cmd_line(&mut expected_zbi_items, b"vb_prop_1=val\0");
-            assert_eq!(normalize_zbi(&zbi_items_buffer), normalize_zbi(&expected_zbi_items));
-
-            // Unimplemented rollback indices should not attempt to update.
-            assert_eq!(expect_rollback, ops.avb_ops.rollbacks);
-        } else {
-            // On prod builds, unimplemented ops should fail verification.
-            assert!(result.is_err());
+    // TODO: add some more complicated arguments that splits out dev/prod
+    // sections.
+    macro_rules! prod_dev_test {
+        {$name:ident, $($impl:tt)*} => {
+            #[test]
+            fn $name() {
+                $($impl)*
+            }
         }
+    }
+
+    prod_dev_test! {test_verify_with_unimplemented_ops,
+            let storage = create_storage();
+            let mut ops = create_gbl_ops(&storage);
+            let (mut load_buffer, mut zbi_items_buffer) = create_verify_buffers(ZIRCON_A_ZBI_FILE);
+
+            // Set the AVB ops to return `NotImplemented`.
+            ops.avb_ops.unlock_state = Err(IoError::NotImplemented);
+            ops.avb_cert_read_permanent_attributes_not_implemented = true;
+            ops.avb_cert_read_permanent_attributes_hash_not_implemented = true;
+            ops.avb_ops.rollbacks.insert(TEST_ROLLBACK_INDEX_LOCATION, Err(IoError::NotImplemented));
+            ops.avb_ops.rollbacks.insert(CERT_PIK_VERSION_LOCATION, Err(IoError::NotImplemented));
+            ops.avb_ops.rollbacks.insert(CERT_PSK_VERSION_LOCATION, Err(IoError::NotImplemented));
+
+            let expect_rollback = ops.avb_ops.rollbacks.clone();
+            let result = zircon_verify_kernel(
+                &mut ops,
+                Some(SlotIndex::A),
+                true,
+                &mut load_buffer,
+                &mut ZbiContainer::new(&mut zbi_items_buffer[..]).unwrap(),
+            );
+
+            if cfg!(feature = "gbl_dev") {
+                // On dev builds, unimplemented ops should allow booting by default.
+                assert!(result.is_ok());
+
+                // The vbmeta ZBI items should be appended.
+                let mut expected_zbi_items = AlignedBuffer::new(load_buffer.len(), ZBI_ALIGNMENT_USIZE);
+                let _ = ZbiContainer::new(&mut expected_zbi_items[..]).unwrap();
+                append_cmd_line(&mut expected_zbi_items, b"vb_prop_0=val\0");
+                append_cmd_line(&mut expected_zbi_items, b"vb_prop_1=val\0");
+                assert_eq!(normalize_zbi(&zbi_items_buffer), normalize_zbi(&expected_zbi_items));
+
+                // Unimplemented rollback indices should not attempt to update.
+                assert_eq!(expect_rollback, ops.avb_ops.rollbacks);
+            } else {
+                // On prod builds, unimplemented ops should fail verification.
+                assert!(result.is_err());
+            }
     }
 }
