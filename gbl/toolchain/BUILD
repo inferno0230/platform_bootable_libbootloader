@@ -21,13 +21,13 @@ load(
     "LLVM_PREBUILTS_C_INCLUDE",
     "gbl_llvm_tool_path",
 )
-load("@rules_rust_bindgen//:defs.bzl", "rust_bindgen_toolchain")
 load(
     "@rules_rust//rust:toolchain.bzl",
     "rust_stdlib_filegroup",
     "rust_toolchain",
     "rustfmt_toolchain",
 )
+load("@rules_rust_bindgen//:defs.bzl", "rust_bindgen_toolchain")
 load(
     ":gbl_toolchain.bzl",
     "build_with_no_rust_sysroot",
