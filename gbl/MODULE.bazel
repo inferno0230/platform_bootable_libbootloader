@@ -1,6 +1,460 @@
-###############################################################################
-# Bazel now uses Bzlmod by default to manage external dependencies.
-# Please consider migrating your external dependencies from WORKSPACE to MODULE.bazel.
-#
-# For more details, please check https://github.com/bazelbuild/bazel/issues/18958
-###############################################################################
+module(
+    name = "gbl",
+)
+
+# No version since these will take the local_path_override in the root module.
+bazel_dep(
+    name = "bazel_skylib",
+)
+bazel_dep(
+    name = "platforms",
+)
+bazel_dep(
+    name = "rules_cc",
+)
+bazel_dep(
+    name = "rules_pkg",
+)
+bazel_dep(
+    name = "rules_python",
+)
+bazel_dep(
+    name = "rules_rust",
+)
+bazel_dep(
+    name = "rules_rust_bindgen",
+)
+
+gbl_llvm_prebuilts = use_repo_rule("//toolchain:gbl_workspace_util.bzl", "gbl_llvm_prebuilts")
+
+gbl_config = use_repo_rule("//toolchain:gbl_workspace_util.bzl", "gbl_config")
+
+android_rust_prebuilts = use_repo_rule("//toolchain:gbl_workspace_util.bzl", "android_rust_prebuilts")
+
+new_local_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:local.bzl", "new_local_repository")
+
+local_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:local.bzl", "local_repository")
+
+rust_crate_build_file_ext = use_extension("//toolchain:rust_crate_build_file.bzl", "rust_crate_build_file_ext")
+
+_CLANG_VERSION = "r547379"
+
+local_repository(
+    name = "googletest",
+    path = "external/googletest",
+)
+
+new_local_repository(
+    name = "rules_rust_tinyjson",
+    build_file = "@rules_rust//util/process_wrapper:BUILD.tinyjson.bazel",
+    path = "external/rust/android-crates-io/crates/tinyjson",
+)
+
+new_local_repository(
+    name = "llvm_linux_x86_64_prebuilts",
+    build_file_content = "",
+    path = "prebuilts/clang/host/linux-x86/clang-{}".format(_CLANG_VERSION),
+)
+
+new_local_repository(
+    name = "linux_x86_64_sysroot",
+    build_file_content = """
+load("@rules_cc//cc:defs.bzl", "cc_library")
+exports_files(glob(["**/*"]))
+cc_library(
+    name = "linux_x86_64_sysroot_include",
+    hdrs = glob(["sysroot/usr/include/**/*.h"]),
+    includes = [ "sysroot/usr/include", "sysroot/usr/include/x86_64-linux-gnu" ],
+    visibility = ["//visibility:public"],
+)
+""",
+    path = "prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8",
+)
+
+android_rust_prebuilts(
+    name = "rust_prebuilts",
+    build_file = "@gbl//toolchain:BUILD.android_rust_prebuilts.bazel",
+    path = "prebuilts/rust/",
+)
+
+new_local_repository(
+    name = "bindgen",
+    build_file_content = """exports_files(["bindgen"])""",
+    path = "prebuilts/clang-tools/linux-x86/bin",
+)
+
+new_local_repository(
+    name = "elfutils",
+    build_file_content = """
+load("@rules_cc//cc:defs.bzl", "cc_library")
+cc_library(
+    name = "elf_type_header",
+    hdrs = ["libelf/elf.h"],
+    visibility = ["//visibility:public"],
+)
+""",
+    path = "external/elfutils",
+)
+
+new_local_repository(
+    name = "mkbootimg",
+    build_file_content = """
+load("@rules_cc//cc:defs.bzl", "cc_library")
+exports_files(glob(["**/*"]))
+cc_library(
+    name = "bootimg_header",
+    hdrs = ["include/bootimg/bootimg.h"],
+    includes = ["include"],
+    visibility = ["//visibility:public"],
+)
+""",
+    path = "tools/mkbootimg",
+)
+
+new_local_repository(
+    name = "libfdt_c",
+    build_file = "@gbl//libfdt:BUILD.libfdt_c.bazel",
+    path = "external/dtc/libfdt",
+)
+
+new_local_repository(
+    name = "libufdt_c",
+    build_file = "@gbl//libfdt:BUILD.libufdt_c.bazel",
+    path = "external/libufdt",
+)
+
+new_local_repository(
+    name = "libdttable_c",
+    build_file = "@gbl//libdttable:BUILD.libdttable_c.bazel",
+    path = "external/libufdt/utils/src",
+)
+
+new_local_repository(
+    name = "arm_trusted_firmware",
+    build_file = "@gbl//libboot/aarch64_cache_helper:BUILD.arm_trusted_firmware.bazel",
+    path = "external/arm-trusted-firmware",
+)
+
+new_local_repository(
+    name = "avb",
+    build_file = "@gbl//libavb:BUILD.avb.bazel",
+    path = "external/avb",
+)
+
+rust_crate_build_file_ext.new_local_repository(
+    name = "uuid",
+    path = "external/rust/android-crates-io/crates/uuid",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "spin",
+    features = [
+        "mutex",
+        "spin_mutex",
+    ],
+    path = "external/rust/android-crates-io/crates/spin",
+    rustc_flags = [
+        "-A",
+        "unused_imports",
+    ],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "static_assertions",
+    path = "external/rust/android-crates-io/crates/static_assertions",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "managed",
+    features = ["map"],
+    path = "external/rust/android-crates-io/crates/managed",
+    rustc_flags = [
+        "-A",
+        "unused_macros",
+        "-A",
+        "redundant_semicolons",
+    ],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "itertools",
+    features = [
+        "default",
+        "use_std",
+        "use_alloc",
+    ],
+    path = "external/rust/android-crates-io/crates/itertools",
+    rustc_flags = [
+        "-A",
+        "dead_code",
+    ],
+    deps = ["@either"],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "itertools_noalloc",
+    crate_name = "itertools",
+    features = [],
+    path = "external/rust/android-crates-io/crates/itertools",
+    rustc_flags = [
+        "-A",
+        "dead_code",
+    ],
+    deps = ["@either_noalloc"],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "either",
+    features = [
+        "default",
+        "use_std",
+    ],
+    path = "external/rust/android-crates-io/crates/either",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "either_noalloc",
+    crate_name = "either",
+    features = [],
+    path = "external/rust/android-crates-io/crates/either",
+)
+
+# TODO(b/383783832): migrate to android-crates-io
+new_local_repository(
+    name = "smoltcp",
+    build_file = "@gbl//smoltcp:BUILD.smoltcp.bazel",
+    path = "external/rust/crates/smoltcp",
+)
+
+rust_crate_build_file_ext.new_local_repository(
+    name = "arrayvec",
+    path = "external/rust/android-crates-io/crates/arrayvec",
+    rustc_flags = [
+        "-A",
+        "dead_code",
+    ],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "downcast",
+    features = [
+        "default",
+        "std",
+    ],
+    path = "external/rust/android-crates-io/crates/downcast",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "fragile",
+    path = "external/rust/android-crates-io/crates/fragile",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "lazy_static",
+    path = "external/rust/android-crates-io/crates/lazy_static",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "mockall",
+    path = "external/rust/android-crates-io/crates/mockall",
+    proc_macro_deps = ["@mockall_derive"],
+    deps = [
+        "@cfg_if",
+        "@downcast",
+        "@fragile",
+        "@lazy_static",
+        "@predicates",
+        "@predicates_tree",
+    ],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "mockall_derive",
+    path = "external/rust/android-crates-io/crates/mockall_derive",
+    rule = "rust_proc_macro",
+    deps = [
+        "@cfg_if",
+        "@proc_macro2",
+        "@quote",
+        "@syn",
+    ],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "predicates",
+    path = "external/rust/android-crates-io/crates/predicates",
+    deps = [
+        "@itertools",
+        "@predicates_core",
+        "@termcolor",
+    ],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "predicates_core",
+    path = "external/rust/android-crates-io/crates/predicates-core",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "predicates_tree",
+    path = "external/rust/android-crates-io/crates/predicates-tree",
+    deps = [
+        "@predicates_core",
+        "@termtree",
+    ],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "termcolor",
+    path = "external/rust/android-crates-io/crates/termcolor",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "termtree",
+    path = "external/rust/android-crates-io/crates/termtree",
+)
+
+# TODO(b/383783832): migrate to android-crates-io
+rust_crate_build_file_ext.new_local_repository(
+    name = "zune_inflate",
+    features = ["gzip"],
+    path = "external/rust/crates/zune-inflate",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "lz4_flex",
+    features = ["safe-decode"],
+    path = "external/rust/android-crates-io/crates/lz4_flex",
+    rustc_flags = [
+        "-A",
+        "dead_code",
+    ],
+)
+
+local_repository(
+    name = "zbi",
+    path = "prebuilts/fuchsia_sdk/",
+)
+
+rust_crate_build_file_ext.new_local_repository(
+    name = "zerocopy",
+    features = [
+        "derive",
+        "simd",
+        "zerocopy-derive",
+    ],
+    path = "external/rust/android-crates-io/crates/zerocopy",
+    proc_macro_deps = ["@zerocopy_derive"],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "zerocopy_derive",
+    path = "external/rust/android-crates-io/crates/zerocopy-derive",
+    rule = "rust_proc_macro",
+    deps = [
+        "@proc_macro2",
+        "@quote",
+        "@syn",
+    ],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "bitflags",
+    path = "external/rust/android-crates-io/crates/bitflags",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "byteorder",
+    path = "external/rust/android-crates-io/crates/byteorder",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "cfg_if",
+    path = "external/rust/android-crates-io/crates/cfg-if",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "crc32fast",
+    # Current version of the crate doesn't compile with newer editions.
+    edition = "2015",
+    path = "external/rust/android-crates-io/crates/crc32fast",
+    deps = ["@cfg_if"],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "hex",
+    features = [
+        "alloc",
+        "default",
+        "std",
+    ],
+    path = "external/rust/android-crates-io/crates/hex",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "quote",
+    features = [
+        "default",
+        "proc-macro",
+    ],
+    path = "external/rust/android-crates-io/crates/quote",
+    deps = ["@proc_macro2"],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "unicode_ident",
+    path = "external/rust/android-crates-io/crates/unicode-ident",
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "syn",
+    features = [
+        "clone-impls",
+        "default",
+        "derive",
+        "extra-traits",
+        "full",
+        "parsing",
+        "printing",
+        "proc-macro",
+        "quote",
+        "visit",
+        "visit-mut",
+    ],
+    path = "external/rust/android-crates-io/crates/syn",
+    deps = [
+        "@proc_macro2",
+        "@quote",
+        "@unicode_ident",
+    ],
+)
+rust_crate_build_file_ext.new_local_repository(
+    name = "proc_macro2",
+    features = [
+        "default",
+        "proc-macro",
+        "span-locations",
+    ],
+    path = "external/rust/android-crates-io/crates/proc-macro2",
+    deps = ["@unicode_ident"],
+)
+use_repo(
+    rust_crate_build_file_ext,
+    "arrayvec",
+    "bitflags",
+    "byteorder",
+    "cfg_if",
+    "crc32fast",
+    "downcast",
+    "either",
+    "either_noalloc",
+    "fragile",
+    "hex",
+    "itertools",
+    "itertools_noalloc",
+    "lazy_static",
+    "lz4_flex",
+    "managed",
+    "mockall",
+    "mockall_derive",
+    "predicates",
+    "predicates_core",
+    "predicates_tree",
+    "proc_macro2",
+    "quote",
+    "spin",
+    "static_assertions",
+    "syn",
+    "termcolor",
+    "termtree",
+    "unicode_ident",
+    "uuid",
+    "zerocopy",
+    "zerocopy_derive",
+    "zune_inflate",
+)
+
+bazel_dep(name = "boringssl")
+
+# Set up a repo to export LLVM tool/library/header/sysroot paths
+gbl_llvm_prebuilts(name = "gbl_llvm_prebuilts")
+
+# We don't register GBL toolchains here because they will be masked by toolchains from
+# `build/kleaf//:` as they are registered earlier. Instead, we will pass GBL toolchains via
+# bazel commandline argument "--extra_toolchains=@gbl//toolchain:all" when building GBL
+# targets, which allows them to be evaluated first during toolchain resolution.
+
+gbl_config(name = "gbl_config")

@@ -14,6 +14,8 @@
 
 """Generates BUILD file content for a rust crate."""
 
+load("@bazel_tools//tools/build_defs/repo:local.bzl", "new_local_repository")
+
 def rust_crate_build_file(
         name,
         rule = "rust_library",
@@ -62,3 +64,37 @@ load("@rules_rust//rust:defs.bzl", \"{rule}\")
     proc_macro_deps = {}
 )
 """.format(name, crate_name, features, rustc_flags, deps, proc_macro_deps, edition = edition, rule = rule)
+
+def _rust_crate_build_file_ext_impl(ctx):
+    for mod in ctx.modules:
+        for repository_attrs in mod.tags.new_local_repository:
+            new_local_repository(
+                name = repository_attrs.name,
+                path = repository_attrs.path,
+                build_file_content = rust_crate_build_file(
+                    name = repository_attrs.name,
+                    rule = repository_attrs.rule,
+                    crate_name = repository_attrs.crate_name,
+                    deps = repository_attrs.deps,
+                    proc_macro_deps = repository_attrs.proc_macro_deps,
+                    features = repository_attrs.features,
+                    edition = repository_attrs.edition,
+                    rustc_flags = repository_attrs.rustc_flags,
+                ),
+            )
+
+_new_local_repository = tag_class(attrs = {
+    "name": attr.string(mandatory = True),
+    "path": attr.string(mandatory = True),
+    "rule": attr.string(default = "rust_library"),
+    "crate_name": attr.string(),
+    "deps": attr.string_list(),
+    "proc_macro_deps": attr.string_list(),
+    "features": attr.string_list(),
+    "edition": attr.string(default = "2021"),
+    "rustc_flags": attr.string_list(),
+})
+rust_crate_build_file_ext = module_extension(
+    implementation = _rust_crate_build_file_ext_impl,
+    tag_classes = {"new_local_repository": _new_local_repository},
+)
