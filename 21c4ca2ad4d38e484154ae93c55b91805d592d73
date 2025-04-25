@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa8b5e12_91e30f90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-25T18:43:26Z",
+      "side": 1,
+      "message": "Note: I am not certain that the implementation of `get_rng` is safe. It is not clear that rng_algorithm will cannot be moved and invalidate the `algo` pointer. My experiments with pinning went nowhere, however.",
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
