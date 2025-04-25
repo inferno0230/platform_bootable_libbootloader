@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bac4df4a_054423e6",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-25T21:22:38Z",
+      "side": 1,
+      "message": "That seems reasonable, but it will effectively disable using and testing production builds until we can guarantee an RNG protocol implementation. OVMF doesn\u0027t implement it, and while I haven\u0027t tried them recently I would bet that the other UEFI implementations we test against don\u0027t have it either.",
+      "parentUuid": "b8bc04ed_7a2e11c3",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20d6768e_b9de7694",
         "filename": "gbl/efi/app/main.rs",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-25T20:57:12Z",
       "side": 1,
       "message": "Is this still true now that we call `initialize()` and `generate_canary()` above?",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 87
+      },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bac885f_1ef0d7fc",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-25T21:22:38Z",
+      "side": 1,
+      "message": "It\u0027s not true anymore. I had hoped to fix this, but it turns out that there isn\u0027t enough granularity to mark specific functions as being non-canary protected.",
+      "parentUuid": "20d6768e_b9de7694",
       "range": {
         "startLine": 86,
         "startChar": 9,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3242d7c9_8c06863d",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-25T21:22:38Z",
+      "side": 1,
+      "message": "The build was failing due to missing symbols related to exception handling. It could be split into its own quickfix if you think that would be cleaner.",
+      "parentUuid": "4adccac9_bc84a92e",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "347a24e5_dae6bc37",
         "filename": "gbl/libefi/src/protocol/random_number_generator.rs",
         "patchSetId": 2
@@ -100,6 +172,30 @@
       "writtenOn": "2025-04-25T20:57:12Z",
       "side": 1,
       "message": "All this algorithm support is cool, but I think it might be unnecessary complexity at the moment. Unless someone on the security side has an actual preference order of which algorithms they want us to fetch RNG from, I can\u0027t imagine GBL ever actually using anything other than `None` for the default algo.\n\nIf you want to check with our security folks quickly and see if they do have a preference that might be worthwhile, but if they don\u0027t I would probably just omit all this code for now and not even support algorithm selection.",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9285ba67_7a3187ff",
+        "filename": "gbl/libefi/src/protocol/random_number_generator.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-25T21:22:38Z",
+      "side": 1,
+      "message": "The documentation for the RNG protocol itself indicates that the list of algorithms is neither guaranteed nor exhaustive. I added both the enum and the implementation for `get_info` purely as a box-checking exercise. Removing them both, and the support for picking an algorithm in `get_rng`, simplifies things. It should be easy to add back support if we ever need it.",
+      "parentUuid": "347a24e5_dae6bc37",
       "range": {
         "startLine": 39,
         "startChar": 9,
