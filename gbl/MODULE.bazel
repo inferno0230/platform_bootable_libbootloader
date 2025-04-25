@@ -21,6 +21,9 @@ bazel_dep(
 bazel_dep(
     name = "rules_rust",
 )
+bazel_dep(
+    name = "rules_rust_bindgen",
+)
 
 gbl_llvm_prebuilts = use_repo_rule("//toolchain:gbl_workspace_util.bzl", "gbl_llvm_prebuilts")
 gbl_config = use_repo_rule("//toolchain:gbl_workspace_util.bzl", "gbl_config")
