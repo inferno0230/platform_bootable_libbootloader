@@ -127,7 +127,7 @@ def define_gbl_workspace(name = None):
 cc_library(
     name = "linux_x86_64_sysroot_include",
     hdrs = glob(["sysroot/usr/include/**/*.h"]),
-    includes = [ "sysroot/usr/include" ],
+    includes = [ "sysroot/usr/include", "sysroot/usr/include/x86_64-linux-gnu" ],
     visibility = ["//visibility:public"],
 )
 """,
@@ -160,7 +160,15 @@ cc_library(
     native.new_local_repository(
         name = "mkbootimg",
         path = "tools/mkbootimg",
-        build_file_content = """exports_files(glob(["**/*"]))""",
+        build_file_content = """
+exports_files(glob(["**/*"]))
+cc_library(
+    name = "bootimg_header",
+    hdrs = ["include/bootimg/bootimg.h"],
+    includes = ["include"],
+    visibility = ["//visibility:public"],
+)
+""",
     )
 
     native.new_local_repository(
