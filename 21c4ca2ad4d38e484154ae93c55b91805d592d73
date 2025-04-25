@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd276bdc_3067cca6",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-25T21:43:47Z",
+      "side": 1,
+      "message": "Ah good point, I think it\u0027s OK for now I expect we\u0027ll have a bit of work to do anyway if we want the prod build to boot since all the AVB protocols are mandatory now, so adding RNG to the list is probably OK (and for test platforms we could always just fake it out and return some constant).",
+      "parentUuid": "bac4df4a_054423e6",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20d6768e_b9de7694",
         "filename": "gbl/efi/app/main.rs",
         "patchSetId": 2
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "The build was failing due to missing symbols related to exception handling. It could be split into its own quickfix if you think that would be cleaner.",
       "parentUuid": "4adccac9_bc84a92e",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eddc775_0314454d",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-25T21:43:47Z",
+      "side": 1,
+      "message": "Interesting, it seems to be working fine for me, which build command are you seeing problems in?\n\nIn any case, yeah let\u0027s maybe push this to a separate CL, crypto stuff is delicate enough that it\u0027s probably useful to have a more focused git history when possible. Thanks!",
+      "parentUuid": "3242d7c9_8c06863d",
       "range": {
         "startLine": 50,
         "startChar": 8,
