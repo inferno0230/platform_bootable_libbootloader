@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9326b47_1486330a",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1004692
+      },
+      "writtenOn": "2025-04-25T22:50:40Z",
+      "side": 1,
+      "message": "typo: \"available\"",
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "138669eb_ba18e748",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1004692
+      },
+      "writtenOn": "2025-04-25T22:50:40Z",
+      "side": 1,
+      "message": "Might be worth documenting that doing so makes the stack protection borderline meaningless as an exploit mitigation and is thus suitable for testing only.",
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8bc04ed_7a2e11c3",
         "filename": "gbl/efi/app/main.rs",
         "patchSetId": 2
@@ -85,6 +119,47 @@
         "endLine": 70,
         "endChar": 22
       },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a97c7d5f_18eae283",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1004692
+      },
+      "writtenOn": "2025-04-25T22:50:40Z",
+      "side": 1,
+      "message": "I agree with both pushing the baseline forward and with falling back to a static value for testing, for now. But! That\u0027s why we should be loud in documentation about the fact that falling back is bad. I\u0027d add something about that in the `efi_println!` message, like \"SECURITY WARNING: ...\" or whatever.",
+      "parentUuid": "fd276bdc_3067cca6",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f1dd06_f0c5aff1",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1004692
+      },
+      "writtenOn": "2025-04-25T22:50:40Z",
+      "side": 1,
+      "message": "Are any particular aspects of those specs especially relevant here?",
       "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -274,6 +349,23 @@
         "endLine": 39,
         "endChar": 21
       },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b9eb07_e868d237",
+        "filename": "gbl/libefi/src/protocol/random_number_generator.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1004692
+      },
+      "writtenOn": "2025-04-25T22:50:40Z",
+      "side": 1,
+      "message": "Might add \"and the callee is guaranteed to be able to handle null.\" (assuming that\u0027s true).",
       "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
