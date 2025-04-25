@@ -16,6 +16,98 @@
       "message": "Note: I am not certain that the implementation of `get_rng` is safe. It is not clear that rng_algorithm will cannot be moved and invalidate the `algo` pointer. My experiments with pinning went nowhere, however.",
       "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8bc04ed_7a2e11c3",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-25T20:57:12Z",
+      "side": 1,
+      "message": "I was actually talking to Ram this week about this, and he suggested that on production builds we should make the RNG protocol a requirement, meaning we panic here if we can\u0027t properly initialize the canary.\n\nHis thinking was that while in some cases we want to be flexible and allow devices to choose whether to opt-in to certain features, in cases of security feature like this we instead want to use GBL to push the baseline forward and start making some of these things standard across the fleet.\n\nWDYT? We can also start a chat thread to discuss further if it would be helpful",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d6768e_b9de7694",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-25T20:57:12Z",
+      "side": 1,
+      "message": "Is this still true now that we call `initialize()` and `generate_canary()` above?",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 87
+      },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4adccac9_bc84a92e",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-25T20:57:12Z",
+      "side": 1,
+      "message": "Is this part of this CL or just leftover from testing?",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347a24e5_dae6bc37",
+        "filename": "gbl/libefi/src/protocol/random_number_generator.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-25T20:57:12Z",
+      "side": 1,
+      "message": "All this algorithm support is cool, but I think it might be unnecessary complexity at the moment. Unless someone on the security side has an actual preference order of which algorithms they want us to fetch RNG from, I can\u0027t imagine GBL ever actually using anything other than `None` for the default algo.\n\nIf you want to check with our security folks quickly and see if they do have a preference that might be worthwhile, but if they don\u0027t I would probably just omit all this code for now and not even support algorithm selection.",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
