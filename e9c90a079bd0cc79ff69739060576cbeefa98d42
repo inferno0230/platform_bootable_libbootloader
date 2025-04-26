@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee981196_52778449",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-26T00:02:35Z",
+      "side": 1,
+      "message": "Hmmm is gnu causing errors? Because for the host toolchain the sysroot we are using looks like is for linux-gnu from the naming https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/toolchain/gbl_workspace_util.bzl;drc\u003d1ff4916d48a32c7ac309deb54357f0084227bb41;l\u003d77. It will be  better to keep them consistent if possible.",
+      "range": {
+        "startLine": 232,
+        "startChar": 49,
+        "endLine": 232,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6db305ff_3bd2cd62",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/toolchain/BUILD",
+              "range": {
+                "startLine": 221,
+                "startChar": 0,
+                "endLine": 222,
+                "endChar": 0
+              },
+              "replacement": "    name \u003d \"x86_64-unknown-linux-gnu\",\n"
+            },
+            {
+              "path": "gbl/toolchain/BUILD",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "    target_system_triple \u003d \"x86_64-unknown-linux-gnu\",\n"
+            },
+            {
+              "path": "gbl/toolchain/BUILD",
+              "range": {
+                "startLine": 236,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": "    name \u003d \"x86_64-unknown-linux-gnu_toolchain\",\n"
+            },
+            {
+              "path": "gbl/toolchain/BUILD",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": "    toolchain \u003d \":x86_64-unknown-linux-gnu\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9c90a079bd0cc79ff69739060576cbeefa98d42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
