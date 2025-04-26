@@ -70,6 +70,30 @@
       ],
       "revId": "e9c90a079bd0cc79ff69739060576cbeefa98d42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6812980b_5e69251e",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-26T00:05:48Z",
+      "side": 1,
+      "message": "You\u0027re correct. `x86_64-unknown-linux-msvc` seems doesn\u0027t exist. Reverted this part.",
+      "parentUuid": "ee981196_52778449",
+      "range": {
+        "startLine": 232,
+        "startChar": 49,
+        "endLine": 232,
+        "endChar": 53
+      },
+      "revId": "e9c90a079bd0cc79ff69739060576cbeefa98d42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
