@@ -16,6 +16,24 @@
       "message": "What do you guys think about this? I\u0027m not super happy with how unwieldy the helper function is, especially the giant return value tuple (it could be a struct, but that would add more boilerplate).\n\nI\u0027m on the fence, I\u0027m somewhat inclined to just leave it as-is with conditional compilation, but if there\u0027s a strong preference for this approach I\u0027ll clean it up and land it.",
       "revId": "2c79720cb1c53fdd6ddf64eca77c2a4cc9abdcef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd346c4_eb391fc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-28T21:15:04Z",
+      "side": 1,
+      "message": "As a general cognitive overload personal preference, I\u0027m more in favor of big struct/large tuple return values and having big blocks of conditional compilation instead of lots of little `#ifdef/`#[cfg(...)]` scattered throughout a file.\n\nIt\u0027s tricky for this example; the control flow is flatter, but separating the setup logic for the `dev` case feels forced. On the other hand, having different tests with different names definitely helps disambiguate error lines on failure. I would argue this disambiguation is a sufficient argument for going with something like the proposed split.\n\nMaybe the logic and structs can be tweaked?\n```rust\nstruct UnimplementedOpsHelper\u003c\u0027a\u003e {\n  ops: FakeGblOps\u003c\u0027a, \u0027static\u003e,\n  initial_rollbacks: HashMap\u003cusize, IoResult\u003cu64\u003e\u003e,\n  load_buffer: AlignedBuffer,\n  zbi_items_buffer: AlignedBuffer,\n}\n\nfn setup_unverified_ops\u003c\u0027a\u003e(storage: \u0026\u0027a FakeGblOpsStorage) -\u003e GblResult\u003cUnimplementedOpsHelper\u003e {\n   ...\n   zircon_verify_kernel(\n      \u0026mut ops,\n      Some(SlotIndex::A),\n      true,\n      \u0026mut load_buffer,\n      \u0026mut ZbiContainer::new(\u0026mut zbi_items_buffer[..]).unwrap(),\n   ).map(|_| UnimplmentedOpsHelper{ops, initial_rollbacks, load_buffer, zbi_items_buffer})\n}\n```\n\nIt\u0027s not particularly better, but it kinda cleans up the call site and result check?",
+      "parentUuid": "c0aa2b50_483b2b78",
+      "revId": "2c79720cb1c53fdd6ddf64eca77c2a4cc9abdcef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
