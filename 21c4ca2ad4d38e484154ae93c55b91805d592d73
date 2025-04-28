@@ -242,6 +242,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2f523f_68bb88ac",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-28T20:44:00Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "ce565c89_ce6f6c82",
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20d6768e_b9de7694",

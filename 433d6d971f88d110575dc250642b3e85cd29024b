@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed701c3_0622b594",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-28T20:44:00Z",
+      "side": 1,
+      "message": "Leaving as is; I\u0027m intending to do a general cleanup pass some time this week.",
+      "parentUuid": "ef6a77a6_57f6dcd1",
+      "range": {
+        "startLine": 62,
+        "startChar": 22,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "433d6d971f88d110575dc250642b3e85cd29024b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e61115b_9afa6a5a",
