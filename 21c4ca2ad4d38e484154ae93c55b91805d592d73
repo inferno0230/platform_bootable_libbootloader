@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a98083ba_af7e7824",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-28T18:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9326b47_1486330a",
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "138669eb_ba18e748",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-25T22:50:40Z",
       "side": 1,
       "message": "Might be worth documenting that doing so makes the stack protection borderline meaningless as an exploit mitigation and is thus suitable for testing only.",
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61f2802_f6dac516",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-28T18:03:09Z",
+      "side": 1,
+      "message": "I\u0027m in agreement with David: if possible, we should **require** RNG protocol except for dev. Rewriting this text to carry that assertion.",
+      "parentUuid": "138669eb_ba18e748",
       "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -147,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14c5710_dd77eda6",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-28T18:03:09Z",
+      "side": 1,
+      "message": "Going with both: required RNG protocol, panic on canary generation failure in prod, and a big scary warning on failure in dev.",
+      "parentUuid": "a97c7d5f_18eae283",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4f1dd06_f0c5aff1",
@@ -160,6 +220,24 @@
       "writtenOn": "2025-04-25T22:50:40Z",
       "side": 1,
       "message": "Are any particular aspects of those specs especially relevant here?",
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce565c89_ce6f6c82",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-28T18:03:09Z",
+      "side": 1,
+      "message": "Not really. They\u0027re implicitly trusted pointers to big global data structures that the UEFI runtime passes to freshly started applications.",
+      "parentUuid": "d4f1dd06_f0c5aff1",
       "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -306,6 +384,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d08c250_cfa9787d",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-28T18:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "979198b5_1ed7bff6",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "347a24e5_dae6bc37",
@@ -366,6 +468,24 @@
       "writtenOn": "2025-04-25T22:50:40Z",
       "side": 1,
       "message": "Might add \"and the callee is guaranteed to be able to handle null.\" (assuming that\u0027s true).",
+      "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c66cd3e_86936247",
+        "filename": "gbl/libefi/src/protocol/random_number_generator.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-04-28T18:03:09Z",
+      "side": 1,
+      "message": "Will add.",
+      "parentUuid": "62b9eb07_e868d237",
       "revId": "21c4ca2ad4d38e484154ae93c55b91805d592d73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
