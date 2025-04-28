@@ -36,6 +36,7 @@ use gbl_async::block_on;
 use liberror::Error;
 use libutils::{aligned_offset, aligned_subslice};
 use misc::{AndroidBootMode, BootloaderMessage};
+use opendice::bcc_main_flow;
 use safemath::SafeNum;
 
 mod vboot;
@@ -67,6 +68,12 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
 
     let mut components = DeviceTreeComponentsRegistry::new();
     let fdt_load = &mut images.unused[..];
+
+    // TODO(WIP): remove
+    if false {
+        bcc_main_flow().unwrap();
+    }
+
     // TODO(b/353272981): Remove get_custom_device_tree
     let (fdt_load, base, overlays) = match ops.get_custom_device_tree() {
         Some(v) => (fdt_load, v, &[][..]),
