@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4575a61_15c4b071",
+        "filename": "gbl/libfdt/test/min_dt.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-04-28T13:00:26Z",
+      "side": 1,
+      "message": "nit: `min_dts` is a bit too generic. Could we make it something like `res_mem_min_dt.dts`?",
+      "revId": "f49b7b8059a260e047fd83a2408a863fd046ccf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
