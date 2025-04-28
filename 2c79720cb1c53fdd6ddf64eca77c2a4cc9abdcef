@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0aa2b50_483b2b78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-28T20:09:07Z",
+      "side": 1,
+      "message": "What do you guys think about this? I\u0027m not super happy with how unwieldy the helper function is, especially the giant return value tuple (it could be a struct, but that would add more boilerplate).\n\nI\u0027m on the fence, I\u0027m somewhat inclined to just leave it as-is with conditional compilation, but if there\u0027s a strong preference for this approach I\u0027ll clean it up and land it.",
+      "revId": "2c79720cb1c53fdd6ddf64eca77c2a4cc9abdcef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
