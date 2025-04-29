@@ -34,6 +34,24 @@
       "parentUuid": "c0aa2b50_483b2b78",
       "revId": "2c79720cb1c53fdd6ddf64eca77c2a4cc9abdcef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d7dd9e8_80955739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-04-29T17:41:54Z",
+      "side": 1,
+      "message": "For this case, I was thinking more to treat dev and prod variant as unrelated tests and only make the `zircon_verify_kernel` call logic a common helper:\n```\nfn test_call_zircon_verify_kernel(\n    ops: \u0026mut FakeGblOps,\n) -\u003e GblResult\u003c(AlignedBuffer, AlignedBuffer)\u003e {\n    let (mut load_buffer, mut zbi_items_buffer) \u003d create_verify_buffers(ZIRCON_A_ZBI_FILE);\n    zircon_verify_kernel(\n        ops,\n        Some(SlotIndex::A),\n        true,\n        \u0026mut load_buffer,\n        \u0026mut ZbiContainer::new(\u0026mut zbi_items_buffer[..]).unwrap(),\n    )?;\n    Ok((load_buffer, zbi_items_buffer))\n}\n\n#[cfg(feature \u003d \"gbl_dev\")]\n#[test]\nfn test_verify_with_unimplemented_ops_success_on_dev() {\n    let storage \u003d create_storage();\n    let mut ops \u003d create_gbl_ops(\u0026storage);\n\n    // Set the AVB ops to return `NotImplemented`.\n    ops.avb_ops.unlock_state \u003d Err(IoError::NotImplemented);\n    ops.avb_cert_read_permanent_attributes_not_implemented \u003d true;\n    ops.avb_cert_read_permanent_attributes_hash_not_implemented \u003d true;\n    ops.avb_ops.rollbacks.insert(TEST_ROLLBACK_INDEX_LOCATION, Err(IoError::NotImplemented));\n    ops.avb_ops.rollbacks.insert(CERT_PIK_VERSION_LOCATION, Err(IoError::NotImplemented));\n    ops.avb_ops.rollbacks.insert(CERT_PSK_VERSION_LOCATION, Err(IoError::NotImplemented));\n\n    let expect_rollback \u003d ops.avb_ops.rollbacks.clone();\n    let (load_buffer, zbi_items_buffer) \u003d test_call_zircon_verify_kernel(\u0026mut ops).unwrap();\n\n    // The vbmeta ZBI items should be appended.\n    let mut expected_zbi_items \u003d AlignedBuffer::new(load_buffer.len(), ZBI_ALIGNMENT_USIZE);\n    let _ \u003d ZbiContainer::new(\u0026mut expected_zbi_items[..]).unwrap();\n    append_cmd_line(\u0026mut expected_zbi_items, b\"vb_prop_0\u003dval\\0\");\n    append_cmd_line(\u0026mut expected_zbi_items, b\"vb_prop_1\u003dval\\0\");\n    assert_eq!(normalize_zbi(\u0026zbi_items_buffer), normalize_zbi(\u0026expected_zbi_items));\n    // Unimplemented rollback indices should not attempt to update.\n    assert_eq!(expect_rollback, ops.avb_ops.rollbacks);\n}\n\n#[cfg(not(feature \u003d \"gbl_dev\"))]\n#[test]\nfn test_verify_with_unimplemented_unlock_fails_on_prod() {\n    let storage \u003d create_storage();\n    let mut ops \u003d create_gbl_ops(\u0026storage);\n    ops.avb_ops.unlock_state \u003d Err(IoError::NotImplemented);\n    assert!(test_call_zircon_verify_kernel(\u0026mut ops).is_err());\n}\n\n#[cfg(not(feature \u003d \"gbl_dev\"))]\n#[test]\nfn test_verify_with_unimplemented_read_perm_fails_on_prod() {\n    let storage \u003d create_storage();\n    let mut ops \u003d create_gbl_ops(\u0026storage);\n    ops.avb_cert_read_permanent_attributes_not_implemented \u003d true;\n    assert!(test_call_zircon_verify_kernel(\u0026mut ops).is_err());\n}\n\n// Test alike for other unimplemented ops on prod\n```\n\nBut for this case, I don\u0027t think there is any big issue in term of understanability, which is what style guide aims to prevent. Thus Leaving it as it is is fine. \n\nI guess we can push judgement to individual tests and see which one makes sense.",
+      "parentUuid": "1cd346c4_eb391fc9",
+      "revId": "2c79720cb1c53fdd6ddf64eca77c2a4cc9abdcef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
