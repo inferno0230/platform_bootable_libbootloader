@@ -34,6 +34,24 @@
       ],
       "revId": "b48455725c789286a3f019df1bd911bcc93cd9f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a0dca0_8b12f650",
+        "filename": "gbl/integration/aosp_uefi-gbl-mainline/workspace.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-04-29T04:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc2dbe46_f746be37",
+      "revId": "b48455725c789286a3f019df1bd911bcc93cd9f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
