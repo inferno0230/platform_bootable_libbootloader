@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3b0232_08f6009d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1961395
+      },
+      "writtenOn": "2025-04-29T09:57:23Z",
+      "side": 1,
+      "message": "It seems the new repo name requires loading reordering to make buildifier happy.",
+      "revId": "d22f452c072f162c503d7c272f1fc78b4c14d69b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
