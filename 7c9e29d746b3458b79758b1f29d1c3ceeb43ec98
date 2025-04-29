@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4feebe_edd47b5e",
+        "filename": "gbl/libbootimg/bootimg_bindgen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1961395
+      },
+      "writtenOn": "2025-04-29T10:54:27Z",
+      "side": 1,
+      "message": "nit: `2025`?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "58c6a544_4d98e031",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libbootimg/bootimg_bindgen.h",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " * Copyright (C) 2025 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7c9e29d746b3458b79758b1f29d1c3ceeb43ec98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
