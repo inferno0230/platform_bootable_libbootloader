@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2dbe46_f746be37",
+        "filename": "gbl/integration/aosp_uefi-gbl-mainline/workspace.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-04-29T00:17:04Z",
+      "side": 1,
+      "message": "This needs a load() from rules-cc",
+      "fixSuggestions": [
+        {
+          "fixId": "7805c365_440c4994",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/integration/aosp_uefi-gbl-mainline/workspace.bzl",
+              "range": {
+                "startLine": 164,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "load(\"@rules_cc//cc:defs.bzl\", \"cc_library\")\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b48455725c789286a3f019df1bd911bcc93cd9f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
