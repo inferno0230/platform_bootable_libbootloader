@@ -47,11 +47,8 @@ use zerocopy::{Immutable, IntoBytes, KnownLayout, FromBytes};
 """,
     ],
     cc_lib = "@libfdt_c",
-    # For x86_32, we need to explicitly specify 32bit architecture.
-    clang_flags = select({
-        "@gbl//toolchain:gbl_rust_uefi_x86_32": ["-m32"],
-        "//conditions:default": ["-m64"],
-    }) + [
+    clang_flags = [
+        "-m64",
         "-I{}".format(LLVM_PREBUILTS_C_INCLUDE),
         "-nostdinc",
     ],
@@ -74,11 +71,8 @@ rust_bindgen(
 """,
     ],
     cc_lib = "@libufdt_c",
-    # For x86_32, we need to explicitly specify 32bit architecture.
-    clang_flags = select({
-        "@gbl//toolchain:gbl_rust_uefi_x86_32": ["-m32"],
-        "//conditions:default": ["-m64"],
-    }) + [
+    clang_flags = [
+        "-m64",
         "-I{}".format(LLVM_PREBUILTS_C_INCLUDE),
         "-nostdinc",
     ],
