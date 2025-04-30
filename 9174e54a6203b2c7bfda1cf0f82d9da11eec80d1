@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a1060b_05f1bbe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-30T18:43:09Z",
+      "side": 1,
+      "message": "LGTM, adding @rammuthiah@google.com just to confirm that we are good to remove this.",
+      "revId": "9174e54a6203b2c7bfda1cf0f82d9da11eec80d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
