@@ -67,7 +67,7 @@ cc_library(
         "libavb/boringssl/",
     ],
     deps = [
-        "@boringssl//:libcrypto_c_baremetal",
+        "@gbl//libboringssl:libcrypto_c_baremetal",
         "@gbl//libc:headers",
     ],
 )
@@ -127,7 +127,7 @@ cc_library(
     copts = ["-DAVB_COMPILATION"],
     deps = [
         ":headers",
-        "@boringssl//:libcrypto_c_baremetal",
+        "@gbl//libboringssl:libcrypto_c_baremetal",
     ],
 )
 
