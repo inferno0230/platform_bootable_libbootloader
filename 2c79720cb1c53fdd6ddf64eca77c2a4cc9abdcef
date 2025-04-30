@@ -52,6 +52,24 @@
       "parentUuid": "1cd346c4_eb391fc9",
       "revId": "2c79720cb1c53fdd6ddf64eca77c2a4cc9abdcef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6e21de_49b4e16d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-04-30T17:19:53Z",
+      "side": 1,
+      "message": "Thanks for the feedback, that\u0027s very helpful.\n\nIn this case it\u0027s a good point that we really want to verify that any one of the operations being not implemented should fail, rather than all of them, so splitting into multiple more focused tests without relying on so much common setup does seem valuable.\n\nThis kind of punts on the general approach for how to handle common setup, so if it comes up again later I will re-visit using this feedback. Thanks!",
+      "parentUuid": "7d7dd9e8_80955739",
+      "revId": "2c79720cb1c53fdd6ddf64eca77c2a4cc9abdcef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
