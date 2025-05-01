@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "379c0d1e_d3162a44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-01T17:22:55Z",
+      "side": 1,
+      "message": "\u003e The diff is tricky to read because so much code moved around\n\nYeah I think relocating the `copy_items_after_kernel_success()` test to the top was my mistake, it\u0027s unrelated to the other tests so I wanted to separate it but it made the diff viewer totally lose track of everything else. I\u0027ll remember that for next time",
+      "parentUuid": "71afeced_dffc3852",
+      "revId": "dc3e0f95cf4eb9f80451cc9076c67191161321ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1fa4883_fbbde260",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-05-01T17:15:59Z",
       "side": 1,
       "message": "Outrageously small nit: `VerifyKernel` sounds like a verb phrase. What about `KernelState`?",
+      "range": {
+        "startLine": 260,
+        "startChar": 9,
+        "endLine": 260,
+        "endChar": 21
+      },
+      "revId": "dc3e0f95cf4eb9f80451cc9076c67191161321ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0bce3c3_2f51cbae",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-01T17:22:55Z",
+      "side": 1,
+      "message": "Yeah that works better, thanks.",
+      "parentUuid": "e1fa4883_fbbde260",
       "range": {
         "startLine": 260,
         "startChar": 9,
