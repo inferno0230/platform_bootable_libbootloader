@@ -16,6 +16,46 @@
       "message": "This pushes more complexity into the common test verification function, but I think it\u0027s worth it to make each individual test a lot more readable.",
       "revId": "dc3e0f95cf4eb9f80451cc9076c67191161321ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71afeced_dffc3852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-01T17:15:59Z",
+      "side": 1,
+      "message": "LGTM, one minor nit. The diff is tricky to read because so much code moved around, even though most of the code was preserved and it doesn\u0027t look like much was added. Cleanup is definitely an improvement.",
+      "revId": "dc3e0f95cf4eb9f80451cc9076c67191161321ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1fa4883_fbbde260",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-01T17:15:59Z",
+      "side": 1,
+      "message": "Outrageously small nit: `VerifyKernel` sounds like a verb phrase. What about `KernelState`?",
+      "range": {
+        "startLine": 260,
+        "startChar": 9,
+        "endLine": 260,
+        "endChar": 21
+      },
+      "revId": "dc3e0f95cf4eb9f80451cc9076c67191161321ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
