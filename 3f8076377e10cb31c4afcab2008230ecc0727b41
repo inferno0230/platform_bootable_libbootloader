@@ -16,6 +16,24 @@
       "message": "https://android-build.corp.google.com/builds/abtd/run/L20100030011715971",
       "revId": "3f8076377e10cb31c4afcab2008230ecc0727b41",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40eac327_097e8677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-05-01T16:37:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0583a5d9_9470f0bb",
+      "revId": "3f8076377e10cb31c4afcab2008230ecc0727b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
