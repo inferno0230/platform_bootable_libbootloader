@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11cbd744_68e3c140",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-01T11:52:03Z",
+      "side": 1,
+      "message": "You\u0027re currently relying on the fact that `pvmfw_bin_size` is `PAGE_SIZE`-aligned at line #50, and also implicitly assuming that `ALIGNMENT` is exactly the same as `PAGE_SIZE` when checking tail alignment at line #179.\n\nIs this 4KB alignment requirement specifically tied to the page size? If so, I think we should consistently use `PAGE_SIZE`. If it\u0027s not, then we should use the `ALIGNMENT` constant in both places for clarity and consistency.",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c95c53b_ad70e8fc",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-01T11:52:03Z",
+      "side": 1,
+      "message": "nit: could we introduce something like `const fn align_up_const()` to make it a bit more clear what exactly we\u0027re trying to do?",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bff5816_ec9bf1b0",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-01T11:52:03Z",
+      "side": 1,
+      "message": "It looks like we know the version at compile time, so we should be able to use `const fn` here?",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526d3ca9_128465f3",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-01T11:52:03Z",
+      "side": 1,
+      "message": "nit: I guess we should be able to drop the `\u0026 0xffff` part since we always upcast from u16 to u32?",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12108636_aaa3f7c1",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-01T11:52:03Z",
+      "side": 1,
+      "message": "nit: use `///` for consistency with other functions?",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
