@@ -55,6 +55,12 @@ def define_gbl_workspace(name = None):
         path = "external/bazelbuild-rules_license",
     )
 
+    maybe(
+        repo_rule = native.local_repository,
+        name = "build_bazel_apple_support",
+        path = "external/bazelbuild-apple_support",
+    )
+
     native.local_repository(
         name = "googletest",
         path = "external/googletest",
