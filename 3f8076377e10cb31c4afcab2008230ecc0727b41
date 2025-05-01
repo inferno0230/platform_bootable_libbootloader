@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0583a5d9_9470f0bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-05-01T01:32:10Z",
+      "side": 1,
+      "message": "https://android-build.corp.google.com/builds/abtd/run/L20100030011715971",
+      "revId": "3f8076377e10cb31c4afcab2008230ecc0727b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
