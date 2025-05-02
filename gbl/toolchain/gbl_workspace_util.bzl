@@ -133,22 +133,20 @@ gbl_llvm_prebuilts = repository_rule(
 # prebuilts is uploaded to https://android.googlesource.com/platform/prebuilts/rust/
 GBL_RUST_VERSION = "1.83.0"
 
-def _android_rust_prebuilts_impl(repo_ctx):
-    """Assemble a rust toolchain repo from the Android rust prebuilts repo.
+def _gbl_new_local_repository_impl(repo_ctx):
+    """Assemble a new local repository with a custom top-level BUILD file
 
-    The Android rust prebuilts repo is expected to be from
-    https://android.googlesource.com/platform/prebuilts/rust/.
+    Unlike "new_local_repository" from "@bazel//tools/build_defs/repo:local.bzl", this ignores
+    existing BUILD files in path.
 
     Attributes:
-        path (String): Relative path to the Android rust prebuilts repo.
+        path (String): Relative path to the source repo.
         build_file (Label): Label of the build file to use.
     """
 
-    # We only support linux x86 platform.
-    path = repo_ctx.workspace_root.get_child(repo_ctx.attr.path).get_child("linux-x86")
+    path = repo_ctx.workspace_root.get_child(repo_ctx.attr.path)
 
     # Symlink everything into the assembled repo.
-    path = path.get_child(GBL_RUST_VERSION)
     for entry in path.readdir():
         # Ignore native BUILD file as we'll use override from `ctx.attr.build_file` instead.
         if entry.basename == "BUILD" or entry.basename == "BUILD.bazel":
@@ -158,8 +156,8 @@ def _android_rust_prebuilts_impl(repo_ctx):
     # Symlink the provided build file
     repo_ctx.symlink(repo_ctx.attr.build_file, "BUILD")
 
-android_rust_prebuilts = repository_rule(
-    implementation = _android_rust_prebuilts_impl,
+gbl_new_local_repository = repository_rule(
+    implementation = _gbl_new_local_repository_impl,
     attrs = {
         "path": attr.string(mandatory = True),
         "build_file": attr.label(mandatory = True),
