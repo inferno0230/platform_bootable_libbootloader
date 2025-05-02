@@ -221,6 +221,92 @@
       },
       "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85cad793_15003292",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-02T01:04:02Z",
+      "side": 1,
+      "message": "`align_offset(...) !\u003d 0` is used to check that uninit pointer address is `PvmfwConfHeader::ALIGNMENT` aligned. So I guess we do not cut the buffer here. Am I wrong?",
+      "parentUuid": "a5d92daf_d068ad21",
+      "range": {
+        "startLine": 179,
+        "startChar": 23,
+        "endLine": 179,
+        "endChar": 35
+      },
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdfdce46_ba3712f1",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-02T01:04:02Z",
+      "side": 1,
+      "message": "We can get rid of this pointer logic by using zerocopy trait on header structures and pre filling the buffer to work with raw \u0026[u8] slice.\n\n```\nuse zerocopy::{FromBytes, Immutable, IntoBytes};\n\n#[repr(C, packed)]\n#[derive(Copy, Clone, Default, PartialEq, Immutable, IntoBytes, FromBytes)]\nstruct PvmfwConfEntry {\n    offset: u32,\n    size: u32,\n}\n\n#[repr(C, packed)]\n#[derive(Copy, Clone, Default, PartialEq, Immutable, IntoBytes, FromBytes)]\nstruct PvmfwConfHeader {\n    magic: u32,\n    version: u32,\n    total_size: u32,\n    flags: u32,\n    entries: [PvmfwConfEntry; 4],\n}\n\nfn write_pvmfw_config(...) {\n    // ...\n    let header \u003d PvmfwConfHeader::new(entries)?;\n    let inited \u003d MaybeUninit::fill(uninit, 0u8);\n    inited[..size_of::\u003cPvmfwConfHeader\u003e()].copy_from_slice(\u0026header.as_bytes());\n\n    // SAFETY: successfully initialized buffer by creating config header + padding\n    unsafe { imgbuf.advance_used(PvmfwConfHeader::PADDED_SIZE) }?;\n    /// ...\n}\n```\n\nOr I guess even better something like this:\n\n```\nfn write_pvmfw_config(...) {\n    // ...\n    let header \u003d PvmfwConfHeader::new(entries)?;\n    let (_, pad) \u003d MaybeUninit::fill_from(uninit, header.as_bytes().iter().copied());\n    MaybeUninit::fill(pad, 0u8);\n\n    // SAFETY: successfully initialized buffer by creating config header + padding\n    unsafe { imgbuf.advance_used(PvmfwConfHeader::PADDED_SIZE) }?;\n    /// ...\n}\n```\n\nWhat do you think?",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9d73e6_364db463",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-02T01:04:02Z",
+      "side": 1,
+      "message": "Can do `let mut buf \u003d ConfBuffer([MaybeUninit::uninit(); 1000]);` here and below",
+      "fixSuggestions": [
+        {
+          "fixId": "b3c4b2e8_e8dcbbcb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 314,
+                "startChar": 0,
+                "endLine": 315,
+                "endChar": 0
+              },
+              "replacement": "        let mut buf \u003d ConfBuffer([MaybeUninit::uninit(); 1000]);\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 361,
+                "startChar": 0,
+                "endLine": 362,
+                "endChar": 0
+              },
+              "replacement": "        let mut buf \u003d ConfBuffer([MaybeUninit::uninit(); 1000]);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
