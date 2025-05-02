@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ca73a12_c7bb2386",
+        "filename": "gbl/toolchain/gbl_new_local_repository.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-05-02T18:35:38Z",
+      "side": 1,
+      "message": "nit: Path to the source repo, relative to the workspace root \n\n\n(since you use workspace_root.get_child() below)",
+      "range": {
+        "startLine": 26,
+        "startChar": 37,
+        "endLine": 26,
+        "endChar": 55
+      },
+      "revId": "f5818ac4c6e90920872d2c0da23f7ab7fd00458e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22a8d52e_896b134f",
         "filename": "gbl/toolchain/gbl_new_local_repository.bzl",
         "patchSetId": 4
