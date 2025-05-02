@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a373ff10_4563b156",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-02T21:47:08Z",
+      "side": 1,
+      "message": "If it\u0027s ELF only and the PECOFF format doesn\u0027t carry that information, then it should probably be removed. It would be a different story if the UEFI loader could reasonably be expected to determine if a section was readonly and set the MMU.",
+      "parentUuid": "1b2840b1_11a3efca",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 13
+      },
+      "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0d3eb49_44cd2b41",
         "filename": "gbl/toolchain/BUILD",
         "patchSetId": 3
