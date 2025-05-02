@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b17ee0f_2dcf056a",
+        "filename": "gbl/toolchain/gbl_workspace_util.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-05-02T18:20:50Z",
+      "side": 1,
+      "message": "nit: Please explain how this is different from the regular new_local_repository(), e.g. `unlike \"new_local_repository\" from \"@bazel//tools/build_defs/repo:local.bzl\", this ignores existing BUILD files in path.`\n\n... so that future readers know which one to use.",
+      "fixSuggestions": [
+        {
+          "fixId": "e77eacb9_4171cf4b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/toolchain/gbl_workspace_util.bzl",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "    Unlike \"new_local_repository\" from \"@bazel//tools/build_defs/repo:local.bzl\", this ignores\n    existing BUILD files in the source repo and always use the provided `build_file` instead.\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0518447c7a33308e89e27d63390b7199b54c0639",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
