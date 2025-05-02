@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c34a2a44_455ada92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-02T21:35:17Z",
+      "side": 1,
+      "message": "Yes, it\u0027s quite magical. You can see that it\u0027s hooking into the same machinery by turning off rust stack protection and removing the dependency on libstack for the efi application: the C libraries fail to link because they\u0027re missing the exact symbols that libstack provides.",
+      "parentUuid": "0bc35b9c_37f32c2f",
+      "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac80e841_7edd92cf",
         "filename": "gbl/toolchain/BUILD",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-02T21:02:11Z",
       "side": 1,
       "message": "Does this actually have any effect in our build? I didn\u0027t think any of our libraries depend on the C standard libraries but we had to provide all the implementations ourselves.",
+      "range": {
+        "startLine": 235,
+        "startChar": 7,
+        "endLine": 235,
+        "endChar": 24
+      },
+      "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab466237_c3fcb7f9",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-02T21:35:17Z",
+      "side": 1,
+      "message": "Good catch, I remembered that we had some libc functionality that we implemented ourselves, but of course the flag only matters if we use those defines in our implementation.",
+      "parentUuid": "ac80e841_7edd92cf",
       "range": {
         "startLine": 235,
         "startChar": 7,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19bb4981_5ff1469e",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-02T21:35:17Z",
+      "side": 1,
+      "message": "Ooh, it looks like it. I\u0027ll do a first pass and ask Yecheng for help when I get stuck.",
+      "parentUuid": "d7d86016_02efef65",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 13
+      },
+      "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0d3eb49_44cd2b41",
         "filename": "gbl/toolchain/BUILD",
         "patchSetId": 3
@@ -77,6 +143,30 @@
       "writtenOn": "2025-05-02T21:02:11Z",
       "side": 1,
       "message": "Have you come across anything about how the global Bazel `-c opt` flag interacts with Rust builds? We define it as a default at https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/bazel.bazelrc;l\u003d70, but the general Bazel docs only talk about this affecting C++ builds and I don\u0027t see anything in the Rust Bazel docs about this arg.\n\nI think it\u0027s fine to leave this here just to be safe, it\u0027s just a bit unfortunate that we define the C++ optimization level and the Rust optimization level in totally different places. Maybe worth removing the `-c opt` flag and moving it into this file as a more explicit toolchain flag instead? But if that seems tricky or nonstandard it\u0027s fine to leave as-is.",
+      "range": {
+        "startLine": 403,
+        "startChar": 4,
+        "endLine": 403,
+        "endChar": 17
+      },
+      "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c1808b_d65b16bd",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-02T21:35:17Z",
+      "side": 1,
+      "message": "I haven\u0027t read anything about how the global Bazel optlevel translates to non C/C++ toolchains, so I can\u0027t say either way. \n\nI\u0027m planning on a much more comprehensive optimization flag/config CL as a side effect of optimization. It\u0027s a good smoke test for benchmarking: how much do the obvious flags matter? If you think that\u0027s a better place to move it I can remove the line from here.",
+      "parentUuid": "c0d3eb49_44cd2b41",
       "range": {
         "startLine": 403,
         "startChar": 4,
