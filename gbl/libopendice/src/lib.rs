@@ -28,6 +28,7 @@ use opendice_android_bindgen::{
 pub mod dice;
 use dice::{context, Cdi, CdiValues, InputValues};
 
+mod clear_memory;
 mod error;
 use error::{check_result, Result};
 
