@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a8d52e_896b134f",
+        "filename": "gbl/toolchain/gbl_new_local_repository.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-05-02T18:32:42Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t catch this before.\n\nThis should go into `repository_rule(doc\u003d)` and `attr.X(doc\u003d...)`\n\nhttps://github.com/bazelbuild/stardoc/blob/master/docs/writing_stardoc.md#rule-documentation\n\nhttps://bazel.build/rules/lib/globals/bzl.html#parameters_9",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "f5818ac4c6e90920872d2c0da23f7ab7fd00458e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

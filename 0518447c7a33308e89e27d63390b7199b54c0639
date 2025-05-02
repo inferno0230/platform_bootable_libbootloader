@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58518d30_07e3a214",
+        "filename": "gbl/toolchain/gbl_workspace_util.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-05-02T18:32:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b17ee0f_2dcf056a",
+      "revId": "0518447c7a33308e89e27d63390b7199b54c0639",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b474978_902e62ff",
@@ -84,6 +102,24 @@
       "writtenOn": "2025-05-02T18:31:04Z",
       "side": 1,
       "message": "Done. Added to a new file `gbl_new_local_repository.bzl`",
+      "parentUuid": "9b474978_902e62ff",
+      "revId": "0518447c7a33308e89e27d63390b7199b54c0639",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63843a6e_2943fe2d",
+        "filename": "gbl/toolchain/gbl_workspace_util.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-05-02T18:32:42Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "9b474978_902e62ff",
       "revId": "0518447c7a33308e89e27d63390b7199b54c0639",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
