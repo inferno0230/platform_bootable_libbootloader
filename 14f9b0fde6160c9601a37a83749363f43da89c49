@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dfa5240_854e8355",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-02T21:59:29Z",
+      "side": 1,
+      "message": "I remember seeing clang sets .reloc section read-only for PECOFF by default . https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/efi/arch/riscv64/riscv64_efi_header.S;l\u003d148-151. Maybe try with and without this flag and see if the permission of this section change in the PECOFF header.",
+      "parentUuid": "a373ff10_4563b156",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 13
+      },
+      "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0d3eb49_44cd2b41",
         "filename": "gbl/toolchain/BUILD",
         "patchSetId": 3
