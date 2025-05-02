@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc35b9c_37f32c2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-02T21:02:11Z",
+      "side": 1,
+      "message": "Very cool, does this just automatically hook into the cookie values we set in the Rust entry point since it uses the same symbol name?\n\nJust +1 for now in case @zyecheng@google.com wants to take a look since he\u0027s more of the toolchain expert, but I\u0027ll bump it to +2 Monday if not.",
+      "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac80e841_7edd92cf",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-02T21:02:11Z",
+      "side": 1,
+      "message": "Does this actually have any effect in our build? I didn\u0027t think any of our libraries depend on the C standard libraries but we had to provide all the implementations ourselves.",
+      "range": {
+        "startLine": 235,
+        "startChar": 7,
+        "endLine": 235,
+        "endChar": 24
+      },
+      "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d86016_02efef65",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-02T21:02:11Z",
+      "side": 1,
+      "message": "Does this also require any support in our RISC-V ELF -\u003e COFF loader (https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libelf/relocation.cpp)?",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 13
+      },
+      "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d3eb49_44cd2b41",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-02T21:02:11Z",
+      "side": 1,
+      "message": "Have you come across anything about how the global Bazel `-c opt` flag interacts with Rust builds? We define it as a default at https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/bazel.bazelrc;l\u003d70, but the general Bazel docs only talk about this affecting C++ builds and I don\u0027t see anything in the Rust Bazel docs about this arg.\n\nI think it\u0027s fine to leave this here just to be safe, it\u0027s just a bit unfortunate that we define the C++ optimization level and the Rust optimization level in totally different places. Maybe worth removing the `-c opt` flag and moving it into this file as a more explicit toolchain flag instead? But if that seems tricky or nonstandard it\u0027s fine to leave as-is.",
+      "range": {
+        "startLine": 403,
+        "startChar": 4,
+        "endLine": 403,
+        "endChar": 17
+      },
+      "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
