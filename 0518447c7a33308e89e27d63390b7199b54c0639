@@ -34,6 +34,23 @@
       ],
       "revId": "0518447c7a33308e89e27d63390b7199b54c0639",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b474978_902e62ff",
+        "filename": "gbl/toolchain/gbl_workspace_util.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-05-02T18:22:35Z",
+      "side": 1,
+      "message": "Could you also please put it in a separate .bzl file so it can be easily converted to Bzlmod module extension?\n\nhttps://bazel.build/external/extension#put_each_extension_in_a_separate_file",
+      "revId": "0518447c7a33308e89e27d63390b7199b54c0639",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
