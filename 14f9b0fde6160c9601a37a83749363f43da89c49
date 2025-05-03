@@ -247,6 +247,30 @@
       },
       "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab08ac6_8082a8d5",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-03T00:02:43Z",
+      "side": 1,
+      "message": "I\u0027ll leave it up to you, I think it\u0027s probably fine to leave as-is for now.",
+      "parentUuid": "38c1808b_d65b16bd",
+      "range": {
+        "startLine": 403,
+        "startChar": 4,
+        "endLine": 403,
+        "endChar": 17
+      },
+      "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
