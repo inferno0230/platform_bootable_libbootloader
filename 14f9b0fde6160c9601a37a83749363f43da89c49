@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9921ad1b_2aa09552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-05T16:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c34a2a44_455ada92",
+      "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac80e841_7edd92cf",
@@ -192,6 +210,30 @@
       "side": 1,
       "message": "I remember seeing clang sets .reloc section read-only for PECOFF by default . https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/efi/arch/riscv64/riscv64_efi_header.S;l\u003d148-151. Maybe try with and without this flag and see if the permission of this section change in the PECOFF header.",
       "parentUuid": "a373ff10_4563b156",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 13
+      },
+      "revId": "14f9b0fde6160c9601a37a83749363f43da89c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c9a31d_3ea09a98",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-05T16:40:00Z",
+      "side": 1,
+      "message": "It looks like `.reloc` section gets set readonly by default, or at least it doesn\u0027t change with the presence or absence of the flag. I\u0027ll remove it.",
+      "parentUuid": "8dfa5240_854e8355",
       "range": {
         "startLine": 241,
         "startChar": 0,
