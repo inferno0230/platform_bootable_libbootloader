@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f8ab7f_e1fa23bd",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-06T17:07:44Z",
+      "side": 1,
+      "message": "Yes the file just holds internal helpers for mod.rs, which already has a set of tests that cover the same behavior.\n\nThe helpers in this file will soon get reworked to use avb loaded partitions. We can consider moving them into mod.rs or continue to put in loads.rs but probably tested in a different way. This clean up is to prepare for that transition.",
+      "parentUuid": "9860e095_2419cf6c",
+      "revId": "83375a22313bf277a3353cd73805c6938d8f633c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d36cda7b_2a7fdced",
@@ -65,6 +83,30 @@
           ]
         }
       ],
+      "revId": "83375a22313bf277a3353cd73805c6938d8f633c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ce0993_2a20ada1",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-06T17:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d36cda7b_2a7fdced",
+      "range": {
+        "startLine": 1074,
+        "startChar": 12,
+        "endLine": 1074,
+        "endChar": 33
+      },
       "revId": "83375a22313bf277a3353cd73805c6938d8f633c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
