@@ -46,6 +46,30 @@
       },
       "revId": "182d30582f112fb1bee33a27a06dc99f5d24a932",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c12316_2818dc32",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-06T16:45:00Z",
+      "side": 1,
+      "message": "Ah gotcha. FWIW ordering can unfortunately matter in derives so alphabetical isn\u0027t always correct (https://github.com/rust-lang/rustfmt/issues/1867#issuecomment-321412488) but I don\u0027t think we use any derives that do care about ordering so this is probably going to be OK.",
+      "parentUuid": "44137a10_1a8efe0f",
+      "range": {
+        "startLine": 86,
+        "startChar": 33,
+        "endLine": 86,
+        "endChar": 53
+      },
+      "revId": "182d30582f112fb1bee33a27a06dc99f5d24a932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
