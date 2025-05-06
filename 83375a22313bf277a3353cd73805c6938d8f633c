@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9860e095_2419cf6c",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-06T16:53:22Z",
+      "side": 1,
+      "message": "I\u0027m trying to grasp the structure of these modules, it seems wrong that a 700-line file doesn\u0027t have its own unittests. But I guess this module is basically just internal helpers for `mod.rs` so the tests aren\u0027t useful at this level, only at the top verification level?\n\nDo you think this implies that this file should actually be collapsed into `mod.rs`? Though that would make the file quite large, not sure that\u0027s helpful.\n\nOr should we have unittests here, but the problem was that these were more integration-style tests that are already validated at a higher level?",
+      "revId": "83375a22313bf277a3353cd73805c6938d8f633c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36cda7b_2a7fdced",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-06T16:53:22Z",
+      "side": 1,
+      "message": "nit: this could be folded into the below block now",
+      "range": {
+        "startLine": 1074,
+        "startChar": 12,
+        "endLine": 1074,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6428269d_a4b7d934",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1074,
+                "startChar": 0,
+                "endLine": 1075,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1077,
+                "startChar": 0,
+                "endLine": 1078,
+                "endChar": 0
+              },
+              "replacement": "                default_test_gbl_ops, read_test_data,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "83375a22313bf277a3353cd73805c6938d8f633c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
