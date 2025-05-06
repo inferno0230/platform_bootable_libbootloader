@@ -70,6 +70,30 @@
       },
       "revId": "182d30582f112fb1bee33a27a06dc99f5d24a932",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d6be64_acbf16b5",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-06T16:49:24Z",
+      "side": 1,
+      "message": "It\u0027s not alphabetical, it\u0027s a vague semantic ordering that I\u0027ve come to by rough empirical analysis.\n\nHere\u0027s the ordering it enforces:\n```\n    \"Copy\",\n    \"Clone\",\n    \"Debug\",\n    \"Default\",\n    \"PartialEq\",\n    \"Eq\",\n    \"PartialOrd\",\n    \"Ord\",\n    \"Hash\",\n    \"Immutable\",\n    \"AsBytes\",\n    \"FromBytes\",\n    \"FromZeroes\",\n    \"IntoBytes\",\n    \"KnownLayout\",\n```\n\nAnything unknown gets flagged and forces a manual addition.",
+      "parentUuid": "90c12316_2818dc32",
+      "range": {
+        "startLine": 86,
+        "startChar": 33,
+        "endLine": 86,
+        "endChar": 53
+      },
+      "revId": "182d30582f112fb1bee33a27a06dc99f5d24a932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
