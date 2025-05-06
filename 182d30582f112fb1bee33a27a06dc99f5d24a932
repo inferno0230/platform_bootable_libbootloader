@@ -22,6 +22,30 @@
       },
       "revId": "182d30582f112fb1bee33a27a06dc99f5d24a932",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44137a10_1a8efe0f",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-06T16:41:35Z",
+      "side": 1,
+      "message": "It\u0027s an artifact. I have a \"sort derives\" script as a subtask of my presubmit format hook, so it triggers only on files I\u0027ve touched in a commit.",
+      "parentUuid": "2717a16f_9972b4d8",
+      "range": {
+        "startLine": 86,
+        "startChar": 33,
+        "endLine": 86,
+        "endChar": 53
+      },
+      "revId": "182d30582f112fb1bee33a27a06dc99f5d24a932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
