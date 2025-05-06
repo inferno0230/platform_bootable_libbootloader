@@ -1071,7 +1071,7 @@ pub(crate) mod test {
     use super::*;
     use crate::{
         android_boot::{
-            load::tests::read_test_data,
+            tests::read_test_data,
             tests::{
                 checks_loaded_v2_slot_a_normal_mode, checks_loaded_v2_slot_b_normal_mode,
                 default_test_gbl_ops,
