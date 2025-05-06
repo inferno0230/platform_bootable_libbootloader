@@ -61,6 +61,7 @@ pub mod libc;
 
 #[cfg(not(test))]
 pub use allocation::EfiAllocator;
+use safemath::SafeNum;
 
 /// The Android EFI protocol implementation of an A/B slot manager.
 pub mod ab_slots;
@@ -73,12 +74,12 @@ pub mod utils;
 #[cfg(not(test))]
 use core::{fmt::Write, panic::PanicInfo};
 
-use core::{marker::PhantomData, ptr::null_mut, slice::from_raw_parts, time::Duration};
+use core::{marker::PhantomData, ops::Sub, ptr::null_mut, slice::from_raw_parts, time::Duration};
 use efi_types::{
     EfiBootService, EfiConfigurationTable, EfiEvent, EfiGuid, EfiHandle,
     EfiMemoryAttributesTableHeader, EfiMemoryDescriptor, EfiMemoryType, EfiRuntimeService,
-    EfiSystemTable, EfiTimerDelay, EFI_EVENT_TYPE_NOTIFY_SIGNAL, EFI_EVENT_TYPE_NOTIFY_WAIT,
-    EFI_EVENT_TYPE_RUNTIME, EFI_EVENT_TYPE_SIGNAL_EXIT_BOOT_SERVICES,
+    EfiSystemTable, EfiTime, EfiTimeCapabilities, EfiTimerDelay, EFI_EVENT_TYPE_NOTIFY_SIGNAL,
+    EFI_EVENT_TYPE_NOTIFY_WAIT, EFI_EVENT_TYPE_RUNTIME, EFI_EVENT_TYPE_SIGNAL_EXIT_BOOT_SERVICES,
     EFI_EVENT_TYPE_SIGNAL_VIRTUAL_ADDRESS_CHANGE, EFI_EVENT_TYPE_TIMER,
     EFI_LOCATE_HANDLE_SEARCH_TYPE_BY_PROTOCOL, EFI_OPEN_PROTOCOL_ATTRIBUTE_BY_HANDLE_PROTOCOL,
     EFI_RESET_TYPE, EFI_RESET_TYPE_EFI_RESET_COLD, EFI_STATUS, EFI_STATUS_SUCCESS,
@@ -181,7 +182,7 @@ pub fn exit_boot_services(entry: EfiEntry, mmap_buffer: &mut [u8]) -> Result<Efi
 }
 
 /// `SystemTable` provides methods for accessing fields in `EFI_SYSTEM_TABLE`.
-#[derive(Clone, Copy)]
+#[derive(Copy, Clone)]
 pub struct SystemTable<'a> {
     efi_entry: &'a EfiEntry,
     table: &'a EfiSystemTable,
@@ -254,7 +255,7 @@ impl<'a> SystemTable<'a> {
 }
 
 /// `BootServices` provides methods for accessing various EFI_BOOT_SERVICES interfaces.
-#[derive(Clone, Copy)]
+#[derive(Copy, Clone)]
 pub struct BootServices<'a> {
     efi_entry: &'a EfiEntry,
     boot_services: &'a EfiBootService,
@@ -517,12 +518,73 @@ impl<'a> BootServices<'a> {
 }
 
 /// `RuntimeServices` provides methods for accessing various EFI_RUNTIME_SERVICES interfaces.
-#[derive(Clone, Copy)]
+#[derive(Copy, Clone)]
 pub struct RuntimeServices {
     runtime_services: EfiRuntimeService,
 }
 
+/// Wrapper for EfiTime
+#[derive(Copy, Clone, Debug, Default, PartialEq)]
+pub struct EfiInstant(EfiTime);
+
+impl EfiInstant {
+    // Ignore year / month / timezone / dst
+    fn as_safe_nanos(self: EfiInstant) -> SafeNum {
+        let t = self.0;
+        (((SafeNum::from(t.day) * 24 + t.hour) * 60 + t.minute) * 3600 + t.second) * 1_000_000_000
+            + t.nanosecond
+    }
+}
+
+impl Sub<EfiInstant> for EfiInstant {
+    type Output = Result<Duration>;
+
+    fn sub(self, rhs: Self) -> Self::Output {
+        if self.0.year != rhs.0.year
+            || self.0.month != rhs.0.month
+            || self.0.timezone != rhs.0.timezone
+            || self.0.daylight != rhs.0.daylight
+        {
+            return Err(Error::Unsupported);
+        }
+
+        Ok(Duration::from_nanos((self.as_safe_nanos() - rhs.as_safe_nanos()).try_into()?))
+    }
+}
+
 impl RuntimeServices {
+    /// Wrapper of `EFI_RUNTIME_SERVICES.GetTime()`.
+    pub fn get_time(&self) -> Result<EfiInstant> {
+        let mut time: EfiTime = Default::default();
+
+        // SAFETY:
+        // * `&mut time` is an output parameter.
+        //   It outlives the call and will not be retained.
+        // * The `capabilities` parameter is optional; NULL is a permitted value.
+        unsafe {
+            efi_call!(self.runtime_services.get_time, &mut time, core::ptr::null_mut())?;
+        }
+
+        Ok(EfiInstant(time))
+    }
+
+    /// Wraper of `EFI_RUNTIME_SERVICES.GetTime() variant that returns capabilities.`
+    pub fn get_time_capabilities(&self) -> Result<EfiTimeCapabilities> {
+        let mut time: EfiTime = Default::default();
+        let mut capabilities = Default::default();
+
+        // SAFETY:
+        // * `&mut time` is an output parameter.
+        //   It outlives the call and will not be retained.
+        // * `&mut capabilities` is an output parameter.
+        //   It outlives the call and will not be retained.
+        unsafe {
+            efi_call!(self.runtime_services.get_time, &mut time, &mut capabilities)?;
+        }
+
+        Ok(capabilities)
+    }
+
     /// Wrapper of `EFI_RUNTIME_SERVICES.GetVariable()`.
     pub fn get_variable(&self, guid: &EfiGuid, name: &str, out: &mut [u8]) -> Result<usize> {
         let mut size = out.len();
@@ -863,7 +925,7 @@ impl<'a> IntoIterator for &EfiMemoryAttributesTable<'a> {
 }
 
 /// A type representing a UEFI handle to a UEFI device.
-#[derive(Debug, Copy, Clone, PartialEq)]
+#[derive(Copy, Clone, Debug, PartialEq)]
 pub struct DeviceHandle(EfiHandle);
 
 impl DeviceHandle {
