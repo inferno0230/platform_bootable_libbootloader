@@ -219,3 +219,12 @@ pub(crate) fn take_os_load_buffer(entry: &EfiEntry, default: usize) -> &'static 
         }
     }
 }
+
+pub(crate) fn get_timestamp_ms(entry: &EfiEntry) -> Result<u64> {
+    use efi::protocol::timestamp::TimestampProtocol;
+    Ok(entry
+        .system_table()
+        .boot_services()
+        .find_first_and_open::<TimestampProtocol>()?
+        .get_timestamp_ms()?)
+}

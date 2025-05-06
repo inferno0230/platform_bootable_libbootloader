@@ -96,11 +96,13 @@ pub fn app_main(entry: EfiEntry) -> Result<()> {
     use libutils::get_sp;
     efi_println!(entry, "****Generic Bootloader Application****");
     efi_println!(entry, "Board type: {}", BOARD_TYPE_STR);
+    let start = utils::get_timestamp_ms(&entry).unwrap_or(0);
     if let Ok(v) = loaded_image_path(&entry) {
         efi_println!(entry, "Image path: {}", v);
     }
 
     let disks = find_block_devices(&entry)?;
+    efi_println!(entry, "Time elapsed: {}", utils::get_timestamp_ms(&entry).unwrap_or(0) - start);
     match get_target_os(&entry, &disks) {
         TargetOs::Fuchsia => {
             let mut ops = Ops::new(&entry, &disks[..], Some(Os::Fuchsia), get_sp());
