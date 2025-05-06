@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f64352_708e065d",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 13
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-06T17:27:46Z",
+      "side": 1,
+      "message": "\"page\" isn\u0027t defined anywhere else in this document that I can tell, we should either indicate exactly how many bytes this is or link to other docs that have this information",
+      "range": {
+        "startLine": 245,
+        "startChar": 63,
+        "endLine": 245,
+        "endChar": 67
+      },
+      "revId": "2c43bdef66f048a611572351498e09b78d1bd645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "225407a7_c864fc46",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-06T17:27:46Z",
+      "side": 1,
+      "message": "Would it be reasonable to return an error here instead of panicking?",
+      "range": {
+        "startLine": 92,
+        "startChar": 71,
+        "endLine": 92,
+        "endChar": 77
+      },
+      "revId": "2c43bdef66f048a611572351498e09b78d1bd645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
