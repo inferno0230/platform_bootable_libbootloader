@@ -27,26 +27,31 @@ use crate::{
     ops::RebootReason,
     GblOps, Result,
 };
-use bootparams::commandline::CommandlineBuilder;
-use core::{array::from_fn, ffi::CStr};
+use bootparams::{
+    bootconfig::BootConfigBuilder, commandline::CommandlineBuilder, entry::CommandlineParser,
+};
+use core::{array::from_fn, ffi::CStr, fmt::Write};
 use dttable::DtTableImage;
 use fastboot::local_session::LocalSession;
 use fdt::{Fdt, FdtHeader};
 use gbl_async::block_on;
+use libbuild_number::BUILD_NUMBER;
 use liberror::Error;
 use libutils::{aligned_offset, aligned_subslice};
 use misc::{AndroidBootMode, BootloaderMessage};
 use safemath::SafeNum;
 
 mod avf;
-use avf::{pkvm_describe_pvmfw_resvmem, pvmfw_place_in_memory};
+use avf::{pkvm_describe_pvmfw_resvmem, pvmfw_place_in_memory, DEFAULT_PVMFW_PART_NAME_CSTR};
 
-mod vboot;
-use vboot::{avb_verify_slot, PartitionsToVerify};
+pub mod vboot;
+pub use vboot::{avb_verify_slot, PartitionsToVerify};
 
 pub(crate) mod load;
-use load::split_chunks;
-pub use load::{android_load_verify, get_kernel};
+pub(crate) use load::get_kernel;
+use load::{
+    android_load_unverified, android_load_verified, slotted_part, split, split_chunks, SlotSuffix,
+};
 
 /// Device tree bootargs property to store kernel command line.
 pub const BOOTARGS_PROP: &CStr = c"bootargs";
@@ -66,10 +71,70 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     load: &'a mut [u8],
 ) -> Result<(&'a mut [u8], &'a mut [u8], &'a mut [u8], &'a mut [u8])> {
     let load_addr = load.as_ptr() as usize;
-    let images = android_load_verify(ops, slot, is_recovery, load)?;
+
+    // Performs libavb verification first.
+
+    let mut partitions = PartitionsToVerify::default();
+    // Adds all standard partitions on this device to verification. AVB will only verify
+    // partitions that have a hash descriptor in the vbmeta. Others will be ignored.
+    for part in
+        [c"dtbo", c"dtb", DEFAULT_PVMFW_PART_NAME_CSTR, c"boot", c"init_boot", c"vendor_boot"]
+    {
+        if ops.partition_size(&slotted_part(part.to_str().unwrap(), slot)?)?.is_some() {
+            partitions.try_push(part)?;
+        }
+    }
+    let (verify_data, color, unlocked) = avb_verify_slot(ops, slot, &partitions)?;
+
+    // Loads partitions.
+    let images = match android_load_verified(ops, &verify_data, load) {
+        Err(e) if unlocked => {
+            gbl_println!(
+                ops,
+                "Verification passes but verified images failed to be loaded {e}. Vbmeta may be \
+                incorrectly generated or mismatched."
+            );
+            gbl_println!(ops, "Device is unlocked. Try loading all images unverified.");
+            android_load_unverified(ops, slot, load)?
+        }
+        Err(e) => return Err(e.into()),
+        Ok(v) => v,
+    };
+
+    // Fixes up bootconfig.
+
+    let mut bootconfig_builder = BootConfigBuilder::new(images.unused)?;
+    for entry in CommandlineParser::new(verify_data.cmdline().to_str().unwrap()) {
+        write!(bootconfig_builder, "{}\n", entry?).map_err(Error::from)?;
+    }
+    write!(bootconfig_builder, "androidboot.verifiedbootstate={}\n", color).map_err(Error::from)?;
+    if !is_recovery {
+        bootconfig_builder.add("androidboot.force_normal_boot=1\n")?;
+    }
+    write!(bootconfig_builder, "androidboot.slot_suffix={}\n", &SlotSuffix::new(slot)? as &str)
+        .map_err(Error::from)?;
+    // Placeholder value for now. Userspace can use this value to tell if device is booted with GBL.
+    // TODO(yochiang): Generate useful value like version, build_incremental in the bootconfig.
+    bootconfig_builder.add("androidboot.gbl.version=0\n")?;
+    write!(bootconfig_builder, "androidboot.gbl.build_number={BUILD_NUMBER}\n")
+        .map_err(Error::from)?;
+    // Adds platform-specific bootconfig.
+    bootconfig_builder.add_with(|bytes, out| {
+        Ok(ops.fixup_bootconfig(&bytes, out)?.map(|slice| slice.len()).unwrap_or(0))
+    })?;
+    // Add bootconfig from vendor_boot
+    bootconfig_builder.add_with(|_, out| {
+        out.get_mut(..images.vendor_bootconfig.len())
+            .ok_or(Error::BufferTooSmall(Some(images.vendor_bootconfig.len())))?
+            .clone_from_slice(images.vendor_bootconfig);
+        Ok(images.vendor_bootconfig.len())
+    })?;
+    let bootconfig_sz = bootconfig_builder.config_bytes().len();
+
+    // Fixes up FDT.
 
     let mut components = DeviceTreeComponentsRegistry::new();
-    let fdt_load = &mut images.unused[..];
+    let (_, fdt_load) = split(images.unused, bootconfig_sz)?;
     // TODO(b/353272981): Remove get_custom_device_tree
     let (fdt_load, base, overlays) = match ops.get_custom_device_tree() {
         Some(v) => (fdt_load, v, &[][..]),
@@ -87,7 +152,6 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
                 }
                 _ => fdt_load,
             };
-
             if images.dtb.len() > 0 {
                 gbl_println!(ops, "Handling device tree from boot/vendor_boot");
                 remains = if FdtHeader::from_bytes_ref(images.dtb).is_ok() {
@@ -139,13 +203,14 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     let fdt_load = aligned_subslice(fdt_load, FDT_ALIGNMENT)?;
     let mut fdt = Fdt::new_from_init(&mut fdt_load[..], base)?;
 
-    // Adds ramdisk range to FDT
     let ramdisk_addr: u64 = (images.ramdisk.as_ptr() as usize).try_into().map_err(Error::from)?;
-    let ramdisk_end: u64 = ramdisk_addr + u64::try_from(images.ramdisk.len()).unwrap();
+    let ramdisk_end = ramdisk_addr + u64::try_from(images.ramdisk.len() + bootconfig_sz)?;
     fdt.set_property("chosen", c"linux,initrd-start", &ramdisk_addr.to_be_bytes())?;
     fdt.set_property("chosen", c"linux,initrd-end", &ramdisk_end.to_be_bytes())?;
     gbl_println!(ops, "linux,initrd-start: {:#x}", ramdisk_addr);
     gbl_println!(ops, "linux,initrd-end: {:#x}", ramdisk_end);
+
+    // Fixes up commnadline in FDT.
 
     // Updates the FDT commandline.
     let device_tree_commandline_length = match fdt.get_property("chosen", BOOTARGS_PROP) {
@@ -153,7 +218,7 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
         Err(_) => 0,
     };
 
-    // Reserves 1024 bytes for separators and fixup.
+    // Reserves 1024 bytes for separators and fixup
     let final_commandline_len = device_tree_commandline_length
         + images.boot_cmdline.len()
         + images.vendor_cmdline.len()
