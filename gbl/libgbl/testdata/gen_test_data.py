@@ -558,9 +558,27 @@ androidboot.config_2=val_2
                     ]
                     gen_android_test_vbmeta(parts, vbmeta_out)
 
+        # Generates a "wildcard" vbmeta image that contains hash descriptors
+        # for all possible partitions but won't verify for any of them.
+        null_file = temp_dir / "null"
+        null_file.write_bytes(b"\x00" * 4096)  # Makes it one page.
+        all_parts = [
+            (v, null_file)
+            for v in [
+                "boot",
+                "init_boot",
+                "vendor_boot",
+                "dtb",
+                "dtbo",
+                "pvmfw",
+            ]
+        ]
+        gen_android_test_vbmeta(all_parts, out_dir / f"vbmeta_wildcard.img")
+
     # Generates a vbmeta image that doesn't verify any partition and will just
     # trivially succeed.
     gen_android_test_vbmeta([], out_dir / f"vbmeta_noop.img")
+
 
 
 def gen_zircon_test_images(zbi_tool):
