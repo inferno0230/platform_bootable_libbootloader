@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf40202a_3478e956",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-06T12:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4475769_ddb210d2",
+      "range": {
+        "startLine": 35,
+        "startChar": 37,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c73e3bbf_ce9de354",
@@ -71,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac0429e_e29f2784",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-06T12:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53fe11db_840ddc3a",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 60
+      },
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f23a35f7_e3c9b29a",
@@ -84,6 +132,24 @@
       "writtenOn": "2025-05-01T17:50:30Z",
       "side": 1,
       "message": "It may be helpful to add a comment indicating the source of these structs for easy reference - maybe https://cs.android.com/android/platform/superproject/main/+/main:packages/modules/Virtualization/guest/pvmfw/README.md?\n\nSide note looking at the docs - are these structs the same as https://cs.android.com/android/platform/superproject/main/+/main:packages/modules/Virtualization/guest/pvmfw/src/config.rs? If so, is there any way we could pull them into a common lib that both GBL and pvmfw could use to make sure we have a single soruce-of-truth (not necessarily as part of this CL, but sometime in the future)?",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7553c751_ea27c46d",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-06T12:46:23Z",
+      "side": 1,
+      "message": "Updated with a comment.\n\nYes, these represent the same data as the structs from the `Virtualization` package, although pvmfw code is focused on loading/parsing the config, while GBL assembles and writes the config data. It might be possible to centralize them in a common library for both later on, maybe even include config entry related logic as well.",
+      "parentUuid": "f23a35f7_e3c9b29a",
       "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -139,6 +205,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ee5c8d_e090547d",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-06T12:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e26eba6e_c46edeaf",
+      "range": {
+        "startLine": 105,
+        "startChar": 31,
+        "endLine": 105,
+        "endChar": 40
+      },
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11cbd744_68e3c140",
@@ -152,6 +242,42 @@
       "writtenOn": "2025-05-01T11:52:03Z",
       "side": 1,
       "message": "You\u0027re currently relying on the fact that `pvmfw_bin_size` is `PAGE_SIZE`-aligned at line #50, and also implicitly assuming that `ALIGNMENT` is exactly the same as `PAGE_SIZE` when checking tail alignment at line #179.\n\nIs this 4KB alignment requirement specifically tied to the page size? If so, I think we should consistently use `PAGE_SIZE`. If it\u0027s not, then we should use the `ALIGNMENT` constant in both places for clarity and consistency.",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb57f5ac_977871a4",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-06T12:46:23Z",
+      "side": 1,
+      "message": "Good point, I have updated this to make a better distinction between `ALI",
+      "parentUuid": "11cbd744_68e3c140",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07aa4ff_f949c7ab",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-06T12:46:23Z",
+      "side": 1,
+      "message": "Good point, in this case, `ALIGNMENT` should be used instead of `PAGE_SIZE`.",
+      "parentUuid": "11cbd744_68e3c140",
       "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -173,6 +299,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3ca16e_2d63c94b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-06T12:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c95c53b_ad70e8fc",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bff5816_ec9bf1b0",
@@ -186,6 +330,24 @@
       "writtenOn": "2025-05-01T11:52:03Z",
       "side": 1,
       "message": "It looks like we know the version at compile time, so we should be able to use `const fn` here?",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c391caa8_84ddb1a0",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-06T12:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bff5816_ec9bf1b0",
       "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -207,6 +369,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e17dee_d6b3a2f8",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-06T12:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "526d3ca9_128465f3",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12108636_aaa3f7c1",
@@ -220,6 +400,24 @@
       "writtenOn": "2025-05-01T11:52:03Z",
       "side": 1,
       "message": "nit: use `///` for consistency with other functions?",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abda662_cecb1030",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-06T12:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12108636_aaa3f7c1",
       "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -321,6 +519,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a896410b_d1f7fd3b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-06T12:46:23Z",
+      "side": 1,
+      "message": "I have updated the doc string for `pvmfw_place_in_memory` with an explanation and reference to pvmfw docs.",
+      "parentUuid": "88495b4e_5fc1b34c",
+      "range": {
+        "startLine": 179,
+        "startChar": 23,
+        "endLine": 179,
+        "endChar": 35
+      },
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bdfdce46_ba3712f1",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 12
@@ -332,6 +554,24 @@
       "writtenOn": "2025-05-02T01:04:02Z",
       "side": 1,
       "message": "We can get rid of this pointer logic by using zerocopy trait on header structures and pre filling the buffer to work with raw \u0026[u8] slice.\n\n```\nuse zerocopy::{FromBytes, Immutable, IntoBytes};\n\n#[repr(C, packed)]\n#[derive(Copy, Clone, Default, PartialEq, Immutable, IntoBytes, FromBytes)]\nstruct PvmfwConfEntry {\n    offset: u32,\n    size: u32,\n}\n\n#[repr(C, packed)]\n#[derive(Copy, Clone, Default, PartialEq, Immutable, IntoBytes, FromBytes)]\nstruct PvmfwConfHeader {\n    magic: u32,\n    version: u32,\n    total_size: u32,\n    flags: u32,\n    entries: [PvmfwConfEntry; 4],\n}\n\nfn write_pvmfw_config(...) {\n    // ...\n    let header \u003d PvmfwConfHeader::new(entries)?;\n    let inited \u003d MaybeUninit::fill(uninit, 0u8);\n    inited[..size_of::\u003cPvmfwConfHeader\u003e()].copy_from_slice(\u0026header.as_bytes());\n\n    // SAFETY: successfully initialized buffer by creating config header + padding\n    unsafe { imgbuf.advance_used(PvmfwConfHeader::PADDED_SIZE) }?;\n    /// ...\n}\n```\n\nOr I guess even better something like this:\n\n```\nfn write_pvmfw_config(...) {\n    // ...\n    let header \u003d PvmfwConfHeader::new(entries)?;\n    let (_, pad) \u003d MaybeUninit::fill_from(uninit, header.as_bytes().iter().copied());\n    MaybeUninit::fill(pad, 0u8);\n\n    // SAFETY: successfully initialized buffer by creating config header + padding\n    unsafe { imgbuf.advance_used(PvmfwConfHeader::PADDED_SIZE) }?;\n    /// ...\n}\n```\n\nWhat do you think?",
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "865d032f_19ffac41",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-06T12:46:23Z",
+      "side": 1,
+      "message": "Agreed, I have updated this to use `fill_from`.",
+      "parentUuid": "bdfdce46_ba3712f1",
       "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -377,6 +617,24 @@
           ]
         }
       ],
+      "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3f8952_d577416f",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-06T12:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e9d73e6_364db463",
       "revId": "aeb2d79d5e34449c17f0b4d10a5efb3a15f1c2d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
