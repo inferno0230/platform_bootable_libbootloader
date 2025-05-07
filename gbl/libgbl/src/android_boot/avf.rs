@@ -15,13 +15,13 @@
 //! Android virtualization framework support for GBL
 
 use super::load::BootImageV3Info;
-use crate::constants::{ImageType, PAGE_SIZE};
-use crate::image_buffer::ImageBuffer;
+use crate::android_boot::load::split;
 use crate::{gbl_println, GblOps, KiB, Result};
+use avb::SlotVerifyData;
 use bootparams::bootconfig::BootConfigBuilder;
 use core::ffi::CStr;
 use core::fmt::Write;
-use core::mem::{align_of, size_of, MaybeUninit};
+use core::mem::{align_of, size_of};
 use fdt::{fdt_encode_cell_sized_property, std_props, Fdt};
 use liberror::Error;
 use safemath::SafeNum;
@@ -30,8 +30,6 @@ use zerocopy::{Immutable, IntoBytes};
 
 pub const DEFAULT_PVMFW_PART_NAME_CSTR: &CStr = c"pvmfw";
 const NUM_PVMFW_CONFIG_ENTRIES: usize = 4;
-
-type EntryBufsArray<'a> = [&'a [u8]; NUM_PVMFW_CONFIG_ENTRIES];
 
 fn align_up(size: usize, alignment: usize) -> Result<usize> {
     Ok(SafeNum::from(size).round_up(alignment).try_into().map_err(Error::ArithmeticOverflow)?)
@@ -60,48 +58,59 @@ const fn align_up_const(size: usize, alignment: usize) -> usize {
 ///
 /// # Arguments
 ///
+/// * `output_buffer` - the location the final pvmfw binary and config data will be written to
 /// * `ops` - an implementation of `GblOps`
 /// * `pvmfw_partition_buf` - a byte slice containing a preloaded pvmfw partition
-/// * `entries` - an array of individual pvmfw configuration entries (as byte slices) - appended to
-/// the configuration header unchanged
+/// * `vendor_digest` - a `HashtreeDigest` implementation (eg `SlotVerifyData`) used to extract
+/// the vendor hashtree digest
+/// * `host_fdt` - the host device tree
 ///
 /// # Returns
 ///
-/// * `Ok(ImageBuffer)` - on success, the newly allocated image buffer containing the final pvmfw
-/// data structure (the binary and appended configuration data)
+/// * `Ok(usize)` - on success; the final binary + configuration data is written to memory, and
+/// total size is returned
 /// * `Err(InvalidArgument)` - if the pvmfw partition cannot be parsed
 /// * `Err(BadBufferSize)` - if pvmfw binary cannot be extracted or the size data is invalid
 /// * `Err(BufferTooSmall)` - of the pvmfw binary and config data doesn't fit into the target buffer
 /// * `Err(ArithmeticOverflow)` - on overflow when calculating image buffer size
-pub fn pvmfw_place_in_memory<'a, 'b>(
+pub fn pvmfw_place_in_memory<'a, 'b, T>(
+    output_buffer: &mut [u8],
     ops: &mut impl GblOps<'a, 'b>,
     pvmfw_partition_buf: &[u8],
-    entries: EntryBufsArray,
-) -> Result<ImageBuffer<'b>> {
+    vendor_digest: &impl HashtreeDigest,
+    host_fdt: &mut Fdt<T>,
+) -> Result<usize>
+where
+    T: AsRef<[u8]> + AsMut<[u8]>,
+{
     // Parse the partition header and extract the pvmfw binary
     let info = BootImageV3Info::new(pvmfw_partition_buf)?;
     let pvmfw_bin =
         pvmfw_partition_buf.get(info.kernel_range.clone()).ok_or(Error::BadBufferSize)?;
     let pvmfw_bin_size = pvmfw_bin.len();
-    assert!(pvmfw_bin_size % PvmfwConfHeader::ALIGNMENT == 0, "expected 4k aligned buffer");
+    assert!(
+        pvmfw_bin_size % PvmfwConfHeader::ALIGNMENT == 0,
+        "expected {} aligned buffer",
+        PvmfwConfHeader::ALIGNMENT
+    );
+    let (binary, config) = output_buffer
+        .split_at_mut_checked(pvmfw_bin_size)
+        .ok_or(Error::BufferTooSmall(Some(pvmfw_bin_size)))?;
+    binary.copy_from_slice(pvmfw_bin);
 
-    // Request buffer
-    let image_size = calc_pvmfw_data_image_size(pvmfw_bin_size, &entries)?;
-    let mut target_buf = ops.get_image_buffer(ImageType::PvmfwData, image_size.try_into()?)?;
+    // Append the pvmfw configuration data and update host dt
+    let config_size = write_pvmfw_config(config, ops, vendor_digest, host_fdt)?;
+    let total_size = config_size + pvmfw_bin_size;
+    pkvm_describe_pvmfw_resvmem(host_fdt, &output_buffer[..total_size])?;
 
-    // SAFETY: the used buffer will be fully initialized by writing pvmfw binary and padding
-    unsafe { target_buf.advance_used(pvmfw_bin_size) }?;
-    target_buf.used_mut().copy_from_slice(pvmfw_bin);
-
-    // Append the rest of the configuration
-    write_pvmfw_config(&mut target_buf, entries)?;
-    Ok(target_buf)
+    gbl_println!(ops, "AVF: init success");
+    Ok(total_size)
 }
 
 /// Add a device tree node describing pvmfw memory carveout. This is default behavior, required for
 /// pKVM, and can be overridden for other hypervisors by removing the
 /// `/reserved-memory/pkvm_guest_firmware` node in `ops.fixup_device_tree`.
-pub fn pkvm_describe_pvmfw_resvmem<'a, T>(fdt: &mut Fdt<T>, buffer: &ImageBuffer<'a>) -> Result<()>
+fn pkvm_describe_pvmfw_resvmem<'a, T>(fdt: &mut Fdt<T>, buffer: &[u8]) -> Result<()>
 where
     T: AsMut<[u8]> + AsRef<[u8]>,
 {
@@ -118,7 +127,7 @@ where
 
     // Serialize region address and size, and write DT node properties
     let reg_bytes = fdt_encode_cell_sized_property(
-        &[(buffer.as_ref().as_ptr() as usize), buffer.capacity()],
+        &[(buffer.as_ptr() as usize), buffer.len()],
         &[addr_cells, size_cells],
         &mut reg_buf,
     )?;
@@ -169,14 +178,18 @@ impl PvmfwConfHeader {
     const PADDED_SIZE: usize = align_up_const(size_of::<Self>(), PvmfwConfEntry::ALIGNMENT);
 
     fn make_config_entries(
-        entry_bufs: EntryBufsArray,
+        entry_sizes: &[(usize, usize)],
     ) -> Result<([PvmfwConfEntry; NUM_PVMFW_CONFIG_ENTRIES], u32)> {
         let mut total_size = SafeNum::from(Self::PADDED_SIZE);
         let mut entries = [PvmfwConfEntry::default(); NUM_PVMFW_CONFIG_ENTRIES];
-        for (i, e) in entry_bufs.iter().enumerate() {
+
+        for (i, (entry_len, padded_len)) in entry_sizes.iter().copied().enumerate() {
+            if entry_len > padded_len || padded_len % PvmfwConfEntry::ALIGNMENT != 0 {
+                return Err(Error::BadBufferSize.into());
+            }
             entries[i].offset = total_size.try_into().map_err(Error::ArithmeticOverflow)?;
-            entries[i].size = e.len().try_into()?;
-            total_size += align_up(e.len(), PvmfwConfEntry::ALIGNMENT)?;
+            entries[i].size = entry_len.try_into()?;
+            total_size += padded_len;
         }
         Ok((entries, total_size.try_into().map_err(Error::ArithmeticOverflow)?))
     }
@@ -185,8 +198,11 @@ impl PvmfwConfHeader {
         ((major as u32) << 16) | (minor as u32)
     }
 
-    fn new(entries: EntryBufsArray) -> Result<Self> {
-        let (entries, total_size) = Self::make_config_entries(entries)?;
+    fn new(entry_sizes: &[(usize, usize)]) -> Result<Self> {
+        if entry_sizes.len() != NUM_PVMFW_CONFIG_ENTRIES {
+            return Err(Error::InvalidInput.into());
+        }
+        let (entries, total_size) = Self::make_config_entries(entry_sizes)?;
         Ok(Self {
             magic: Self::MAGIC,
             version: Self::encode_pvmfw_config_version(1, 2),
@@ -197,46 +213,118 @@ impl PvmfwConfHeader {
     }
 }
 
-/// Returns total size of pvmfw configuration data for given entries
-fn calc_pvmfw_data_image_size(pvmfw_bin_size: usize, entries: &EntryBufsArray) -> Result<usize> {
-    let mut total = SafeNum::from(pvmfw_bin_size) + PvmfwConfHeader::PADDED_SIZE;
-    for e in entries {
-        total += align_up(e.len(), PvmfwConfEntry::ALIGNMENT)?;
-    }
-    // Size must be aligned to the page size used by the hypervisor
-    Ok(align_up(total.try_into().map_err(Error::ArithmeticOverflow)?, PAGE_SIZE)?)
-}
-
-/// Write the pvmfw configuration to the image buffer. Creates the configuration header and appends
+/// Write the pvmfw configuration to the output buffer. Creates the configuration header and appends
 /// the configuration entries.
-fn write_pvmfw_config(imgbuf: &mut ImageBuffer, entries: EntryBufsArray) -> Result<()> {
-    let uninit = imgbuf
-        .tail()
-        .get_mut(..PvmfwConfHeader::PADDED_SIZE)
-        .ok_or(Error::BufferTooSmall(Some(PvmfwConfHeader::PADDED_SIZE)))?;
-    if uninit.as_ptr().align_offset(PvmfwConfHeader::ALIGNMENT.into()) != 0 {
+fn write_pvmfw_config<'a, 'b, T>(
+    config_out: &mut [u8],
+    ops: &mut impl GblOps<'a, 'b>,
+    vendor_digest: &impl HashtreeDigest,
+    host_fdt: &mut Fdt<T>,
+) -> Result<usize>
+where
+    T: AsRef<[u8]> + AsMut<[u8]>,
+{
+    let (header_buf, entries) = split(config_out, PvmfwConfHeader::PADDED_SIZE)?;
+    if header_buf.as_ptr().align_offset(PvmfwConfHeader::ALIGNMENT.into()) != 0 {
         return Err(Error::InvalidAlignment.into());
     }
 
-    // Initialize bytes by writing pvmfw config header bytes to uninit part
-    let header = PvmfwConfHeader::new(entries)?;
-    let (_, pad) = MaybeUninit::fill_from(uninit, header.as_bytes().iter().copied());
-    MaybeUninit::fill(pad, 0u8);
-    // SAFETY: successfully initialized buffer by creating config header + padding
-    unsafe { imgbuf.advance_used(PvmfwConfHeader::PADDED_SIZE) }?;
+    // Write pvmfw config entries
+    let (ref_dt_len, ref_dt_padded_len, _rest) =
+        pvmfw_build_reference_dt(entries, ops, vendor_digest, host_fdt)?;
+    // Empty entries except reference dt
+    let entry_sizes = [(0, 0), (0, 0), (0, 0), (ref_dt_len, ref_dt_padded_len)];
 
-    // Append the entries after the header and add padding
-    for entry in entries {
-        let entry_size = entry.len();
-        let padded_size = align_up(entry_size, PvmfwConfEntry::ALIGNMENT)?;
-        let uninit =
-            imgbuf.tail().get_mut(..padded_size).ok_or(Error::BufferTooSmall(Some(padded_size)))?;
-        let (_, pad) = MaybeUninit::fill_from(uninit, entry.into_iter().copied());
-        MaybeUninit::fill(pad, 0u8);
-        // SAFETY: successfully initialized buffer by copying the entry contents + padding
-        unsafe { imgbuf.advance_used(padded_size) }?;
+    // Finally, create header and write it with padding to the header buffer.
+    let header = PvmfwConfHeader::new(&entry_sizes)?;
+    let (header_buf, header_buf_pad) = split(header_buf, header.as_bytes().len())?;
+    header_buf.copy_from_slice(header.as_bytes());
+    header_buf_pad.fill(0u8);
+    Ok(header.total_size.try_into()?)
+}
+
+/// Represents an object that may contain a hashtree digest.
+pub trait HashtreeDigest {
+    /// Returns the object's hashtree digest if it exists.
+    fn digest(&self) -> Option<&[u8]>;
+}
+
+impl HashtreeDigest for SlotVerifyData<'_> {
+    /// Extract the vendor hashtree digest from VB meta property.
+    fn digest(&self) -> Option<&[u8]> {
+        // In order to successfully boot a Microdroid pVM with a vendor partition, the bootloader
+        // must add the hashtree digest of the vendor image as a device tree property value.
+        // See details:
+        // https://cs.android.com/android/platform/superproject/main/+/main:packages/modules/Virtualization/docs/microdroid_vendor_modules.md,
+        const HASHTREE_DIGEST_PROPNAME: &str = "com.android.build.microdroid-vendor.root_digest";
+
+        for data in self.vbmeta_data() {
+            let part_name = data.partition_name().to_str().unwrap_or_default();
+            if part_name == "vbmeta" || part_name == "vbmeta_vendor" {
+                if let Some(digest) = data.get_property_value(HASHTREE_DIGEST_PROPNAME) {
+                    return Some(digest);
+                }
+            }
+        }
+        None
     }
-    Ok(())
+}
+
+fn pad_entry_split_rest(buffer: &mut [u8], entry_size: usize) -> Result<(usize, &mut [u8])> {
+    let padded_size = align_up(entry_size, PvmfwConfEntry::ALIGNMENT)?;
+    let (padded_entry, rest) = split(buffer, padded_size)?;
+    padded_entry[entry_size..].fill(0u8);
+    Ok((padded_size, rest))
+}
+
+const REF_DT_AVF_PATH: &str = "/avf";
+const HOST_DT_AVF_PATH: &str = "/avf/reference/avf";
+const SK_PUB_KEY_PROP: &CStr = c"secretkeeper_public_key";
+const VENDOR_HASH_PROP: &CStr = c"vendor_hashtree_descriptor_root_digest";
+
+/// Write an FDT (the VM reference DT) to the output buffer and return its size, its padded size,
+/// and the unused portion of the buffer.
+fn pvmfw_build_reference_dt<'a, 'b, 'c, T, U>(
+    output_buffer: &'c mut [u8],
+    ops: &mut impl GblOps<'a, 'b>,
+    vendor_digest: &U,
+    host_dt: &mut Fdt<T>,
+) -> Result<(usize, usize, &'c mut [u8])>
+where
+    T: AsMut<[u8]> + AsRef<[u8]>,
+    U: HashtreeDigest,
+{
+    let mut ref_dt = Fdt::new_empty(&mut *output_buffer)?;
+    // Reference DT nodes must be present
+    ref_dt.ensure_node(REF_DT_AVF_PATH)?;
+    host_dt.ensure_node(HOST_DT_AVF_PATH)?;
+
+    // Write the secretkeeper public key
+    {
+        // The maximum size of a key returned from a Secretkeeper implementation depends on the
+        // type of the key, so reserve enough for the largest key. See details:
+        // https://cs.android.com/android/platform/superproject/main/+/main:external/trusty/bootloader/ql-tipc/include/trusty/secretkeeper.h;l=44
+        const SECRETKEEPER_KEY_BUFFER_SIZE: usize = 128;
+
+        let mut sk_buf = [0u8; SECRETKEEPER_KEY_BUFFER_SIZE];
+        let secretkeeper_public_key =
+            ops.avf_read_secretkeeper_public_key(&mut sk_buf).ok().flatten();
+        if let Some(sk_key) = secretkeeper_public_key {
+            ref_dt.set_property(REF_DT_AVF_PATH, SK_PUB_KEY_PROP, sk_key)?;
+            host_dt.set_property(HOST_DT_AVF_PATH, SK_PUB_KEY_PROP, sk_key)?;
+        }
+    }
+
+    // Write the vendor hashtree digest value
+    let hashtree_digest = vendor_digest.digest();
+    if let Some(digest) = hashtree_digest {
+        ref_dt.set_property(REF_DT_AVF_PATH, VENDOR_HASH_PROP, digest)?;
+        host_dt.set_property(HOST_DT_AVF_PATH, VENDOR_HASH_PROP, digest)?;
+    }
+    ref_dt.shrink_to_fit()?;
+    let entry_size = ref_dt.header_ref()?.actual_size();
+    let (entry_padded_size, rest) = pad_entry_split_rest(output_buffer, entry_size)?;
+    Ok((entry_size, entry_padded_size, rest))
 }
 
 /// Add AVF-specific parameters to bootconfig
@@ -268,10 +356,17 @@ pub fn avf_update_bootconfig<'a, 'b>(
 #[cfg(test)]
 mod test {
     use super::*;
+    use crate::constants::PAGE_SIZE;
     use crate::ops::test::{FakeGblOps, FakeGblOpsStorage};
-    use core::mem::MaybeUninit;
     use libtestutils::AlignedBuffer;
-    use std::collections::LinkedList;
+
+    struct TestHashDigest<T: AsRef<[u8]>>(Option<T>);
+
+    impl<T: AsRef<[u8]>> HashtreeDigest for TestHashDigest<T> {
+        fn digest(&self) -> Option<&[u8]> {
+            self.0.as_ref().map(|t| t.as_ref())
+        }
+    }
 
     fn dummy_pvmfw_partition(fill_value: u8) -> Vec<u8> {
         const HEADER_SIZE: usize = 4096;
@@ -295,56 +390,51 @@ mod test {
         partition
     }
 
-    fn add_image_buffer<'a, 'b: 'a>(
-        ops: &mut FakeGblOps<'_, 'a>,
-        buf: &'b mut AlignedBuffer<MaybeUninit<u8>>,
-    ) {
-        let buf_image = ImageBuffer::new(ImageType::PvmfwData, buf.as_mut()).unwrap();
-        let mut list = LinkedList::<ImageBuffer>::new();
-        list.push_back(buf_image);
-        ops.image_buffers.insert(ImageType::PvmfwData, list);
-    }
-
     #[test]
     fn test_pvmfw_place_in_memory() {
-        let mut pvmfw_buf_aligned =
-            AlignedBuffer::new_uninit(0x100000, ImageType::PvmfwData.alignment());
+        let mut out_pvmfw_buf = AlignedBuffer::new(0x100000, PAGE_SIZE);
         let storage = FakeGblOpsStorage::default();
         let mut ops = FakeGblOps::new(&storage);
-        add_image_buffer(&mut ops, &mut pvmfw_buf_aligned);
+        let testdigest = TestHashDigest(Some([1, 2, 3, 4, 5]));
+        let mut host_dt = Fdt::new_empty([0u8; 512]).unwrap();
 
         const FILL_VALUE: u8 = 0xAB;
         let mut pvmfw_partition = dummy_pvmfw_partition(FILL_VALUE);
-        let reg =
-            pvmfw_place_in_memory(&mut ops, &mut pvmfw_partition, [&[]; NUM_PVMFW_CONFIG_ENTRIES])
-                .unwrap();
-        let used_bytes = reg.used();
+        let used_bytes = pvmfw_place_in_memory(
+            &mut out_pvmfw_buf,
+            &mut ops,
+            &mut pvmfw_partition,
+            &testdigest,
+            &mut host_dt,
+        )
+        .unwrap();
 
-        assert_eq!(used_bytes.len(), PAGE_SIZE + PvmfwConfHeader::PADDED_SIZE);
-        assert!(&used_bytes[..0xc00].iter().all(|&b| b == FILL_VALUE));
+        assert!(used_bytes > PAGE_SIZE + PvmfwConfHeader::PADDED_SIZE);
+        assert!(&out_pvmfw_buf[..0xc00].iter().all(|&b| b == FILL_VALUE));
     }
 
     #[test]
     fn test_pvmfw_place_in_memory_bad_header() {
-        let mut pvmfw_buf_aligned =
-            AlignedBuffer::new_uninit(0x100000, ImageType::PvmfwData.alignment());
+        let mut out_pvmfw_buf = AlignedBuffer::new(0x100000, PAGE_SIZE);
         let storage = FakeGblOpsStorage::default();
         let mut ops = FakeGblOps::new(&storage);
-        add_image_buffer(&mut ops, &mut pvmfw_buf_aligned);
+        let testdigest = TestHashDigest(Some(&[][..]));
+        let mut host_dt = Fdt::new_empty([0u8; 256]).unwrap();
 
         let mut pvmfw_partition = [0u8; 0x1000];
         assert!(pvmfw_place_in_memory(
+            &mut out_pvmfw_buf,
             &mut ops,
             &mut pvmfw_partition,
-            [&[]; NUM_PVMFW_CONFIG_ENTRIES]
+            &testdigest,
+            &mut host_dt,
         )
         .is_err());
     }
 
     #[test]
     fn test_pkvm_describe_pvmfw_resvmem() {
-        let mut buf = AlignedBuffer::new_uninit(10, ImageType::PvmfwData.alignment());
-        let imbuf = ImageBuffer::new(ImageType::PvmfwData, buf.as_mut()).unwrap();
+        let mut buf = AlignedBuffer::new(10, PAGE_SIZE);
 
         let init = include_bytes!("../../../libfdt/test/data/res_mem_min_dt.dtb").to_vec();
         let mut fdt_buf = vec![0u8; init.len() + 512];
@@ -360,7 +450,7 @@ mod test {
         );
         assert!(fdt.get_property("/reserved-memory/pkvm_guest_firmware", std_props::REG).is_err());
 
-        assert!(pkvm_describe_pvmfw_resvmem(&mut fdt, &imbuf).is_ok());
+        assert!(pkvm_describe_pvmfw_resvmem(&mut fdt, &mut buf).is_ok());
         assert_eq!(
             fdt.get_property("/reserved-memory/pkvm_guest_firmware", std_props::COMPATIBLE)
                 .unwrap(),
@@ -372,79 +462,34 @@ mod test {
         );
         let reg_prop =
             fdt.get_property("/reserved-memory/pkvm_guest_firmware", std_props::REG).unwrap();
-        assert_eq!(&reg_prop[..8], (imbuf.as_ref().as_ptr() as usize).to_be_bytes());
-        assert_eq!(&reg_prop[8..], imbuf.capacity().to_be_bytes());
+        assert_eq!(&reg_prop[..8], (buf.as_ptr() as usize).to_be_bytes());
+        assert_eq!(&reg_prop[8..], buf.len().to_be_bytes());
     }
 
     #[test]
     fn test_write_pvmfw_config() {
-        let mut buf = AlignedBuffer::new_uninit(1000, ImageType::PvmfwData.alignment());
-        let mut imbuf = ImageBuffer::new(ImageType::PvmfwData, buf.as_mut()).unwrap();
+        let mut buf = AlignedBuffer::new(1000, PAGE_SIZE);
+        let storage = FakeGblOpsStorage::default();
+        let mut ops = FakeGblOps::new(&storage);
+        let testdigest = TestHashDigest(Some([1, 2, 3, 4, 5]));
+        let mut host_dt = Fdt::new_empty([0u8; 256]).unwrap();
 
-        const DATA_LEN: usize = 10;
-        let data_len_padded = align_up(DATA_LEN, 8).unwrap();
-
-        let data = [[1u8; DATA_LEN], [2u8; DATA_LEN], [3u8; DATA_LEN], [4u8; DATA_LEN]];
-        write_pvmfw_config(&mut imbuf, [&data[0], &data[1], &data[2], &data[3]]).unwrap();
-
-        let config = imbuf.used();
-        let header: &PvmfwConfHeader = unsafe { &*(config.as_ptr() as *const PvmfwConfHeader) };
-
+        let size = write_pvmfw_config(&mut buf, &mut ops, &testdigest, &mut host_dt).unwrap();
+        let header: &PvmfwConfHeader = unsafe { &*(buf.as_ptr() as *const PvmfwConfHeader) };
         let expected_entries = [
-            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: DATA_LEN as u32 },
-            PvmfwConfEntry {
-                offset: (PvmfwConfHeader::PADDED_SIZE + data_len_padded) as u32,
-                size: DATA_LEN as u32,
-            },
-            PvmfwConfEntry {
-                offset: (PvmfwConfHeader::PADDED_SIZE + data_len_padded * 2) as u32,
-                size: DATA_LEN as u32,
-            },
-            PvmfwConfEntry {
-                offset: (PvmfwConfHeader::PADDED_SIZE + data_len_padded * 3) as u32,
-                size: DATA_LEN as u32,
-            },
+            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 0 },
+            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 0 },
+            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 0 },
+            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 151 },
         ];
         let expected_header = PvmfwConfHeader {
             magic: PvmfwConfHeader::MAGIC,
             version: PvmfwConfHeader::encode_pvmfw_config_version(1, 2),
-            total_size: config.len() as u32,
+            total_size: size as u32,
             flags: PvmfwConfHeader::DEFAULT_FLAGS,
             entries: expected_entries,
         };
-
         assert!(header == &expected_header);
-        for i in 0..NUM_PVMFW_CONFIG_ENTRIES {
-            let offset = expected_entries[i].offset as usize;
-            let size = expected_entries[i].size as usize;
-            assert_eq!(&config[offset..offset + size], data[i]);
-            assert!(&config[offset + size..offset + data_len_padded].iter().all(|&v| v == 0u8));
-        }
-    }
-
-    #[test]
-    fn test_write_empty_pvmfw_config() {
-        let mut buf = AlignedBuffer::new_uninit(1000, ImageType::PvmfwData.alignment());
-        let mut imbuf = ImageBuffer::new(ImageType::PvmfwData, buf.as_mut()).unwrap();
-
-        write_pvmfw_config(&mut imbuf, [&[]; NUM_PVMFW_CONFIG_ENTRIES]).unwrap();
-
-        let config = imbuf.used();
-        let header: &PvmfwConfHeader = unsafe { &*(config.as_ptr() as *const PvmfwConfHeader) };
-        let expected_header = PvmfwConfHeader {
-            magic: PvmfwConfHeader::MAGIC,
-            version: PvmfwConfHeader::encode_pvmfw_config_version(1, 2),
-            total_size: config.len() as u32,
-            flags: PvmfwConfHeader::DEFAULT_FLAGS,
-            entries: [
-                PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 0 },
-                PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 0 },
-                PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 0 },
-                PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 0 },
-            ],
-        };
-        assert!(header == &expected_header);
-        assert_eq!(config.len(), PvmfwConfHeader::PADDED_SIZE);
     }
 
     #[test]
@@ -466,5 +511,51 @@ mod test {
         avf_update_bootconfig(&mut ops, &mut bootconfig).unwrap();
         assert_eq!(bootconfig.config_str().matches(protected).count(), 1);
         assert_eq!(bootconfig.config_str().matches(unprotected).count(), 1);
+    }
+
+    #[test]
+    fn test_write_reference_dt() {
+        let test_digest = [5u8; 64];
+        let digest = TestHashDigest(Some(&test_digest));
+        let sk_key = FakeGblOps::GBL_TEST_AVF_SECRET_KEEPER_PUBLIC_KEY;
+        let mut ops = FakeGblOps::new(&[][..]);
+        ops.avf_is_supported = true;
+
+        let mut hostdt_buf = AlignedBuffer::new(1024, 8);
+        let mut refdt_buf = AlignedBuffer::new(1024, 8);
+        let mut hostdt = Fdt::new_empty(&mut hostdt_buf[..]).unwrap();
+        hostdt.ensure_node("/a").unwrap();
+        hostdt.ensure_node("/b").unwrap();
+
+        let (ref_dt_size, ref_dt_padded_size, _) =
+            pvmfw_build_reference_dt(&mut refdt_buf, &mut ops, &digest, &mut hostdt).unwrap();
+        assert!(ref_dt_padded_size % 8 == 0);
+        let refdt = Fdt::new(&refdt_buf[..ref_dt_size]).unwrap();
+
+        assert_eq!(refdt.get_property(REF_DT_AVF_PATH, VENDOR_HASH_PROP).unwrap(), test_digest);
+        assert_eq!(hostdt.get_property(HOST_DT_AVF_PATH, VENDOR_HASH_PROP).unwrap(), test_digest);
+        assert_eq!(refdt.get_property(REF_DT_AVF_PATH, SK_PUB_KEY_PROP).unwrap(), sk_key);
+        assert_eq!(hostdt.get_property(HOST_DT_AVF_PATH, SK_PUB_KEY_PROP).unwrap(), sk_key);
+    }
+
+    #[test]
+    fn test_write_empty_reference_dt() {
+        let digest = TestHashDigest::<[u8; 0]>(None);
+        let mut ops = FakeGblOps::new(&[][..]);
+        ops.avf_is_supported = false;
+
+        let mut hostdt_buf = AlignedBuffer::new(1024, 8);
+        let mut refdt_buf = AlignedBuffer::new(1024, 8);
+        let mut hostdt = Fdt::new_empty(&mut hostdt_buf[..]).unwrap();
+
+        let (ref_dt_size, ref_dt_padded_size, _) =
+            pvmfw_build_reference_dt(&mut refdt_buf, &mut ops, &digest, &mut hostdt).unwrap();
+        assert!(ref_dt_padded_size % 8 == 0);
+        let refdt = Fdt::new(&refdt_buf[..ref_dt_size]).unwrap();
+
+        refdt.get_property(REF_DT_AVF_PATH, VENDOR_HASH_PROP).unwrap_err();
+        hostdt.get_property(HOST_DT_AVF_PATH, VENDOR_HASH_PROP).unwrap_err();
+        refdt.get_property(REF_DT_AVF_PATH, SK_PUB_KEY_PROP).unwrap_err();
+        hostdt.get_property(HOST_DT_AVF_PATH, SK_PUB_KEY_PROP).unwrap_err();
     }
 }

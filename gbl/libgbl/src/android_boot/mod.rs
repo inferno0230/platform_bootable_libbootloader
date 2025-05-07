@@ -15,7 +15,7 @@
 //! Android boot support.
 
 use crate::{
-    constants::{Partition, FDT_ALIGNMENT},
+    constants::{ImageType, Partition, FDT_ALIGNMENT},
     device_tree::{
         DeviceTreeComponentSource, DeviceTreeComponentType, DeviceTreeComponentsRegistry,
     },
@@ -25,14 +25,14 @@ use crate::{
     },
     gbl_println,
     ops::RebootMode,
-    GblOps, Result,
+    GblOps, KiB, MiB, Result,
 };
 use bootparams::{
     bootconfig::{extract_bootconfig, BootConfigBuilder},
     commandline::CommandlineBuilder,
     entry::CommandlineParser,
 };
-use core::{array::from_fn, ffi::CStr, fmt::Write, ops::Range};
+use core::{array::from_fn, ffi::CStr, fmt::Write, num::NonZeroUsize, ops::Range};
 use dttable::DtTableImage;
 use fastboot::local_session::LocalSession;
 use fdt::{Fdt, FdtHeader};
@@ -43,7 +43,7 @@ use libutils::aligned_subslice;
 use misc::{AndroidBootMode, BootloaderMessage};
 
 mod avf;
-use avf::{avf_update_bootconfig, pkvm_describe_pvmfw_resvmem, pvmfw_place_in_memory};
+use avf::{avf_update_bootconfig, pvmfw_place_in_memory};
 
 pub mod vboot;
 pub use vboot::{avb_verify_slot, PartitionsToVerify};
@@ -112,8 +112,6 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
 
     let (verify_data, color, unlocked) = avb_verify_slot(ops, slot, &mut partitions)?;
     let images = android_load_verified(ops, slot, unlocked, &verify_data, &mut loader)?;
-    let enable_avf = !images.pvmfw.is_empty();
-
     let kernel_len = loader.kernel_sz;
     let ramdisk_len = loader.ramdisk_sz;
 
@@ -142,7 +140,8 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
             .clone_from_slice(images.vendor_bootconfig);
         Ok(images.vendor_bootconfig.len())
     })?;
-    // Adds AVF-specific bootconfig.
+    // Adds AVF-specific bootconfig and reserves some working space for AVF data.
+    let enable_avf = !images.pvmfw.is_empty();
     if enable_avf {
         avf_update_bootconfig(ops, &mut bootconfig_builder)?;
     }
@@ -238,14 +237,17 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     // Reserves 1024 bytes for separators and fixup
     fdt_append_bootarg(ops, &mut fdt, [images.boot_cmdline, images.vendor_cmdline], 1024)?;
 
-    // TODO(b/429168146): re-enable once allocation issue is fixed
-    if false {
-        // Place pvmfw binary into reserved memory
-        if enable_avf {
-            let pvmfw_image_buf = pvmfw_place_in_memory(ops, images.pvmfw, [&[]; 4])?;
-            pkvm_describe_pvmfw_resvmem(&mut fdt, &pvmfw_image_buf)?;
-            gbl_println!(ops, "AVF: init success");
-        }
+    // Place pvmfw binary into reserved memory
+    if enable_avf {
+        const PVMFW_RESVMEM_SIZE: NonZeroUsize = NonZeroUsize::new(MiB!(2)).unwrap();
+        // TODO: remove this after image buffer refactoring
+        let mut pvmfw_image_buf = ops.get_image_buffer(ImageType::PvmfwData, PVMFW_RESVMEM_SIZE)?;
+        core::mem::MaybeUninit::fill(pvmfw_image_buf.tail(), 0);
+        // SAFETY: `pvmfw_image_buf` was initialized by writing zeroes
+        unsafe { pvmfw_image_buf.advance_used(pvmfw_image_buf.capacity()) }?;
+        let pvmfw_buf = pvmfw_image_buf.used_mut();
+
+        pvmfw_place_in_memory(pvmfw_buf, ops, images.pvmfw, &verify_data, &mut fdt)?;
     }
 
     let final_command_line = CStr::from_bytes_until_nul(fdt.get_property("chosen", BOOTARGS_PROP)?)
