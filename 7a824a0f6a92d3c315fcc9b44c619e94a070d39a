@@ -305,6 +305,24 @@
       "parentUuid": "95e18c12_eba3415f",
       "revId": "7a824a0f6a92d3c315fcc9b44c619e94a070d39a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae42deef_0b6435c5",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-07T18:27:28Z",
+      "side": 1,
+      "message": "Done. Thanks for the pointer. The no vbmeta test case is removed and changes to vboot is reserved.",
+      "parentUuid": "39dfde10_f8eb54a2",
+      "revId": "7a824a0f6a92d3c315fcc9b44c619e94a070d39a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
