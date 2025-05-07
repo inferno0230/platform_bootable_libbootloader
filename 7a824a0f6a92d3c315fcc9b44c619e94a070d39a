@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf02c0f_d57d8b80",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-07T18:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36a7d9a8_cd2b3bc5",
+      "range": {
+        "startLine": 654,
+        "startChar": 4,
+        "endLine": 654,
+        "endChar": 31
+      },
+      "revId": "7a824a0f6a92d3c315fcc9b44c619e94a070d39a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a070f92_453c0404",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-07T17:36:32Z",
       "side": 1,
       "message": "optional nit: it\u0027s a bit more idiomatic to use `Option\u003c\u0026str\u003e` to indicate this case rather than the empty string, but if that results in too much additional churn then this is fine since the function docs can help call out the empty-string case.",
+      "range": {
+        "startLine": 670,
+        "startChar": 23,
+        "endLine": 670,
+        "endChar": 31
+      },
+      "revId": "7a824a0f6a92d3c315fcc9b44c619e94a070d39a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "481da907_8874e4f0",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-07T18:21:26Z",
+      "side": 1,
+      "message": "Done. As commented by @dimorinny. Valid vbmetadata is mandatory for booting Android. We\u0027ll not test success case without vbmetadata.",
+      "parentUuid": "5a070f92_453c0404",
       "range": {
         "startLine": 670,
         "startChar": 23,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efda5410_3718a96a",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-07T18:21:26Z",
+      "side": 1,
+      "message": "Done. Obsolete",
+      "parentUuid": "ea63346a_983c50c7",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 43
+      },
+      "revId": "7a824a0f6a92d3c315fcc9b44c619e94a070d39a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7b60dee_684ae625",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ddaf171_f0257015",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-07T18:21:26Z",
+      "side": 1,
+      "message": "Done. Yes, negative tests will need to be added in the future.",
+      "parentUuid": "e7b60dee_684ae625",
+      "range": {
+        "startLine": 703,
+        "startChar": 7,
+        "endLine": 703,
+        "endChar": 37
+      },
+      "revId": "7a824a0f6a92d3c315fcc9b44c619e94a070d39a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "058a73e0_65149911",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-05-07T17:36:32Z",
       "side": 1,
       "message": "optional: since we repeat this twice, would it make sense to pull it into `test_android_load_verify_fixup()` instead?",
+      "range": {
+        "startLine": 973,
+        "startChar": 0,
+        "endLine": 987,
+        "endChar": 54
+      },
+      "revId": "7a824a0f6a92d3c315fcc9b44c619e94a070d39a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1886528a_1f956c0f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-07T18:21:26Z",
+      "side": 1,
+      "message": "Done. Moved to test_android_load_verify_fixup_success.",
+      "parentUuid": "058a73e0_65149911",
       "range": {
         "startLine": 973,
         "startChar": 0,
@@ -147,6 +267,24 @@
       "side": 1,
       "message": "I see. That\u0027s good to know. Just to double check, does that mean for Arm system ready, we\u0027ll also mandate a valid vbmeta data on disk?",
       "parentUuid": "84eca876_550589da",
+      "revId": "7a824a0f6a92d3c315fcc9b44c619e94a070d39a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bfe8709_3b3f2e89",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-07T18:21:26Z",
+      "side": 1,
+      "message": "Changes to this file are reverted.",
+      "parentUuid": "95e18c12_eba3415f",
       "revId": "7a824a0f6a92d3c315fcc9b44c619e94a070d39a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
