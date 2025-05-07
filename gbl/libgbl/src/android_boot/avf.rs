@@ -18,7 +18,9 @@ use super::load::BootImageV3Info;
 use crate::constants::PAGE_SIZE;
 use crate::image_buffer::ImageBuffer;
 use crate::{GblOps, KiB, Result};
+use bootparams::bootconfig::BootConfigBuilder;
 use core::ffi::CStr;
+use core::fmt::Write;
 use core::mem::{align_of, size_of, MaybeUninit};
 use fdt::{fdt_encode_cell_sized_property, std_props, Fdt};
 use liberror::Error;
@@ -239,6 +241,18 @@ fn write_pvmfw_config(imgbuf: &mut ImageBuffer, entries: EntryBufsArray) -> Resu
         // SAFETY: successfully initialized buffer by copying the entry contents + padding
         unsafe { imgbuf.advance_used(padded_size) }?;
     }
+    Ok(())
+}
+
+/// Add AVF-specific parameters to bootconfig
+///
+/// # Note
+/// `androidboot.hypervisor.version` is free-form and should be set by vendor via bootconfig fixup
+pub fn avf_update_bootconfig(
+    bootconfig: &mut BootConfigBuilder,
+) -> core::result::Result<(), Error> {
+    write!(bootconfig, "androidboot.hypervisor.protected_vm.supported=true\n")?;
+    write!(bootconfig, "androidboot.hypervisor.vm.supported=true\n")?;
     Ok(())
 }
 
