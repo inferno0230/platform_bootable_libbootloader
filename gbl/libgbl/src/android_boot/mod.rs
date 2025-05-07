@@ -15,7 +15,7 @@
 //! Android boot support.
 
 use crate::{
-    constants::{FDT_ALIGNMENT, KERNEL_ALIGNMENT},
+    constants::{FDT_ALIGNMENT, KERNEL_ALIGNMENT, PAGE_SIZE},
     device_tree::{
         DeviceTreeComponentSource, DeviceTreeComponentType, DeviceTreeComponentsRegistry,
     },
@@ -43,8 +43,8 @@ use safemath::SafeNum;
 
 mod avf;
 use avf::{
-    avf_update_bootconfig, pkvm_describe_pvmfw_resvmem, pvmfw_place_in_memory,
-    DEFAULT_PVMFW_PART_NAME_CSTR,
+    avf_update_bootconfig, pkvm_describe_pvmfw_resvmem, pvmfw_build_reference_dt,
+    pvmfw_place_in_memory, DEFAULT_PVMFW_PART_NAME_CSTR,
 };
 
 pub mod vboot;
@@ -96,10 +96,16 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
 
     let (verify_data, color, unlocked) = avb_verify_slot(ops, slot, &partitions)?;
     let images = android_load_verified(ops, slot, unlocked, &verify_data, &mut load)?;
+    let bootconfig_supported = images.bootconfig_supported();
+
+    // Reserve one page for AVF data at the end of unused region
+    let enable_avf = images.pvmfw.len() > 0;
+    let avf_idx = if enable_avf { images.unused.len() - PAGE_SIZE } else { images.unused.len() };
+    let (remains, avf_buf) = split(&mut *images.unused, avf_idx)?;
 
     // Fixes up bootconfig.
 
-    let mut bootconfig_builder = BootConfigBuilder::new(images.unused)?;
+    let mut bootconfig_builder = BootConfigBuilder::new(remains)?;
     for entry in CommandlineParser::new(verify_data.cmdline().to_str().unwrap()) {
         write!(bootconfig_builder, "{}\n", entry?).map_err(Error::from)?;
     }
@@ -114,10 +120,6 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     bootconfig_builder.add("androidboot.gbl.version=0\n")?;
     write!(bootconfig_builder, "androidboot.gbl.build_number={BUILD_NUMBER}\n")
         .map_err(Error::from)?;
-    // Adds AVF-specific bootconfig.
-    if images.pvmfw.len() > 0 {
-        avf_update_bootconfig(&mut bootconfig_builder)?;
-    }
     // Adds platform-specific bootconfig.
     bootconfig_builder.add_with(|bytes, out| {
         Ok(ops.fixup_bootconfig(&bytes, out)?.map(|slice| slice.len()).unwrap_or(0))
@@ -129,14 +131,18 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
             .clone_from_slice(images.vendor_bootconfig);
         Ok(images.vendor_bootconfig.len())
     })?;
+    // Adds AVF-specific bootconfig.
+    if enable_avf {
+        avf_update_bootconfig(&mut bootconfig_builder)?;
+    };
+
     let bootconfig_str_len = bootconfig_builder.config_str().len();
     let bootconfig_sz = bootconfig_builder.config_bytes().len();
-    let bootconfig_supported = images.bootconfig_supported();
 
     // Fixes up FDT.
 
     let mut components = DeviceTreeComponentsRegistry::new();
-    let (bootconfig, remains) = split(images.unused, bootconfig_sz)?;
+    let (bootconfig, remains) = split(remains, bootconfig_sz)?;
     // TODO(b/353272981): Remove get_custom_device_tree
     let (remains, base, overlays) = match ops.get_custom_device_tree() {
         Some(v) => (remains, v, &[][..]),
@@ -269,8 +275,11 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     final_commandline_buffer[cmd_len..].fill(0);
 
     // Place pvmfw binary into reserved memory
-    if images.pvmfw.len() > 0 {
-        let pvmfw_image_buf = pvmfw_place_in_memory(ops, images.pvmfw, [&[]; 4])?;
+    if enable_avf {
+        let (ref_dt, handover) = split(avf_buf, 1024)?;
+        let ref_dt = pvmfw_build_reference_dt(ops, &verify_data, &mut fdt, ref_dt)?;
+        let pvmfw_image_buf =
+            pvmfw_place_in_memory(ops, images.pvmfw, [&[], &[], &[], ref_dt])?;
         pkvm_describe_pvmfw_resvmem(&mut fdt, &pvmfw_image_buf)?;
         gbl_println!(ops, "AVF: init success");
     }
