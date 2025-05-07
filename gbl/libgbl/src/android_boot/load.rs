@@ -521,10 +521,17 @@ impl<'a> BootBufferLoader<'a> {
     }
 
     /// Loads pvmfw image.
-    pub(super) fn pvmfw_load(&mut self, img: &[u8]) -> Result<&'a mut [u8], Error> {
+    pub(super) fn pvmfw_load<'b, 'c>(
+        &mut self,
+        img: &[u8],
+        ops: &mut impl GblOps<'b, 'c>,
+        verify_data: &SlotVerifyData,
+    ) -> Result<&'a mut [u8], Error> {
         // TODO(b/429168146): Handled configuration from AVF protocols.
         Ok(match self.bufs.pvmfw_data.as_mut() {
-            Some(v) => pvmfw_place_in_memory(img, v, [&[]; 4]).map(|sz| &mut take(v)[..sz])?,
+            Some(v) => {
+                pvmfw_place_in_memory(v, ops, img, verify_data).map(|sz| &mut take(v)[..sz])?
+            }
             _ => {
                 // Split out buffer from general load for loading pvmfw.
                 // Buffer must not be used yet.
@@ -533,7 +540,8 @@ impl<'a> BootBufferLoader<'a> {
                 assert_eq!(self.general_fdt, 0..0);
                 assert_eq!(self.general_kernel, 0..0);
                 let off = aligned_offset(&self.bufs.general[..], PVMFW_DATA_ALIGNMENT)?;
-                let sz = pvmfw_place_in_memory(img, &mut self.bufs.general[off..], [&[]; 4])?;
+                let sz =
+                    pvmfw_place_in_memory(&mut self.bufs.general[off..], ops, img, verify_data)?;
                 let (pvmfw, general) = take(&mut self.bufs.general)[off..].split_at_mut(sz);
                 self.bufs.general = general;
                 pvmfw
