@@ -18,6 +18,7 @@ use super::load::BootImageV3Info;
 use crate::constants::PAGE_SIZE;
 use crate::image_buffer::ImageBuffer;
 use crate::{GblOps, KiB, Result};
+use avb::SlotVerifyData;
 use bootparams::bootconfig::BootConfigBuilder;
 use core::ffi::CStr;
 use core::fmt::Write;
@@ -242,6 +243,71 @@ fn write_pvmfw_config(imgbuf: &mut ImageBuffer, entries: EntryBufsArray) -> Resu
         unsafe { imgbuf.advance_used(padded_size) }?;
     }
     Ok(())
+}
+
+fn get_vendor_hashtree_digest<'a>(verify_data: &'a SlotVerifyData<'a>) -> Option<&'a [u8]> {
+    const HASHTREE_DIGEST_PROPNAME: &str = "com.android.build.microdroid-vendor.root_digest";
+
+    for data in verify_data.vbmeta_data() {
+        let part_name = data.partition_name().to_str().unwrap_or_default();
+        if part_name == "vbmeta" || part_name == "vbmeta_vendor" {
+            if let Some(digest) = data.get_property_value(HASHTREE_DIGEST_PROPNAME) {
+                return Some(digest);
+            }
+        }
+    }
+    None
+}
+
+// Enough space for a device tree containing hashtree digest and secretkeeper public key.
+const REF_DT_MAX_SIZE: usize = 1024;
+const REF_DT_AVF_PATH: &str = "/avf";
+const HOST_DT_AVF_PATH: &str = "/avf/reference/avf";
+const SK_PUB_KEY_PROP: &CStr = c"secretkeeper_public_key";
+const VENDOR_HASH_PROP: &CStr = c"vendor_hashtree_descriptor_root_digest";
+
+/// Return an FDT - the VM reference DT, and copy the properties to host DT.
+pub fn pvmfw_build_reference_dt<'a, 'b, T>(
+    ops: &mut impl GblOps<'a, 'b>,
+    verify_data: &SlotVerifyData,
+    host_dt: &mut Fdt<T>,
+) -> Result<Fdt<[u8; REF_DT_MAX_SIZE]>>
+where
+    T: AsMut<[u8]> + AsRef<[u8]>,
+{
+    // Create an new empty device tree
+    let dt_buf = [0u8; REF_DT_MAX_SIZE];
+    let mut ref_dt = Fdt::new_empty(dt_buf)?;
+
+    // Reference DT nodes must be present
+    ref_dt.ensure_node(REF_DT_AVF_PATH)?;
+    host_dt.ensure_node(HOST_DT_AVF_PATH)?;
+
+    // Write the secretkeeper public key
+    {
+        // The maximum size of a key returned from a Secretkeeper implementation depends on the
+        // type of the key, so reserve enough for the largest key. See details:
+        // https://cs.android.com/android/platform/superproject/main/+/main:external/trusty/bootloader/ql-tipc/include/trusty/secretkeeper.h;l=44
+        const SECRETKEEPER_KEY_BUFFER_SIZE: usize = 128;
+
+        let mut sk_buf = [0u8; SECRETKEEPER_KEY_BUFFER_SIZE];
+        let secretkeeper_public_key =
+            ops.avf_read_secretkeeper_public_key(&mut sk_buf).ok().flatten();
+        if let Some(sk_key) = secretkeeper_public_key {
+            ref_dt.set_property(REF_DT_AVF_PATH, SK_PUB_KEY_PROP, sk_key)?;
+            host_dt.set_property(HOST_DT_AVF_PATH, SK_PUB_KEY_PROP, sk_key)?;
+        }
+    }
+
+    // Write the vendor hashtree digest value
+    let hashtree_digest = get_vendor_hashtree_digest(verify_data);
+    if let Some(digest) = hashtree_digest {
+        ref_dt.set_property(REF_DT_AVF_PATH, VENDOR_HASH_PROP, digest)?;
+        host_dt.set_property(HOST_DT_AVF_PATH, VENDOR_HASH_PROP, digest)?;
+    }
+
+    ref_dt.shrink_to_fit()?;
+    Ok(ref_dt)
 }
 
 /// Add AVF-specific parameters to bootconfig
