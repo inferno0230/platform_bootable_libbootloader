@@ -25,6 +25,10 @@ use gbl_storage::{gpt_buffer_size, BlockInfo, BlockIo, Disk, Gpt, SliceMaybeUnin
 use liberror::Error;
 use libgbl::partition::GblDisk;
 
+extern crate alloc;
+use alloc::boxed::Box;
+
+
 /// `EfiBlockDeviceIo` wraps a EFI `BlockIoProtocol` or `BlockIo2Protocol` and implements the
 /// `BlockIo` interface.
 pub enum EfiBlockDeviceIo<'a> {
@@ -87,7 +91,7 @@ const MAX_GPT_ENTRIES: usize = 128;
 pub type EfiGblDisk<'a> = GblDisk<Disk<EfiBlockDeviceIo<'a>, Vec<u8>>, Gpt<Vec<u8>>>;
 
 /// Finds and returns all EFI devices supporting either EFI_BLOCK_IO or EFI_BLOCK_IO2 protocol.
-pub fn find_block_devices(efi_entry: &EfiEntry) -> Result<Vec<EfiGblDisk<'_>>, Error> {
+pub fn find_block_devices<'a>(efi_entry: &EfiEntry'a) -> Result<Vec<EfiGblDisk<'_>>, Error> {
     let bs = efi_entry.system_table().boot_services();
     let block_dev_handles = bs.locate_handle_buffer_by_protocol::<BlockIoProtocol>()?;
     let mut gbl_disks = vec![];
@@ -106,7 +110,10 @@ pub fn find_block_devices(efi_entry: &EfiEntry) -> Result<Vec<EfiGblDisk<'_>>, E
             Disk::new_alloc_scratch(blk_io).unwrap(),
             Gpt::new(vec![0u8; gpt_buffer_size]).unwrap(),
         );
-        match block_on(disk.sync_gpt()) {
+        let print_fn = |line| efi_println!(efi_entry, "{}",line);
+        efi_println!(efi_entry, "About to sync_gpt");
+        let boxed_fn = Box::new(print_fn);
+        match block_on(disk.sync_gpt(boxed_fn)) {
             Ok(Some(v)) => efi_println!(efi_entry, "Block #{idx} GPT sync result: {v}"),
             Err(e) => efi_println!(efi_entry, "Block #{idx} error while syncing GPT: {e}"),
             _ => {}

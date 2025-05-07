@@ -32,6 +32,9 @@ use zerocopy::{
     ByteSlice, FromBytes, FromZeros, Immutable, IntoBytes, KnownLayout, Ref, SplitByteSlice,
 };
 
+extern crate alloc;
+use alloc::boxed::Box;
+
 /// Number of bytes in GUID.
 pub const GPT_GUID_LEN: usize = 16;
 /// The maximum number of UTF-16 characters in a GPT partition name, including termination.
@@ -695,9 +698,10 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
     /// * Returns Ok(sync_result) if disk IO is successful, where `sync_result` contains the GPT
     ///   verification and restoration result,
     /// * Returns Err() if disk IO encounters error.
-    pub(crate) async fn load_and_sync(
+    pub(crate) async fn load_and_sync<'a>(
         &mut self,
-        disk: &mut Disk<impl BlockIo, impl DerefMut<Target = [u8]>>,
+        disk: &'a mut Disk<impl BlockIo, impl DerefMut<Target = [u8]>>,
+        print_fn: Box<Fn(&str) -> ()>,
     ) -> Result<GptSyncResult> {
         let blk_sz = disk.io().info().block_size;
         let nonzero_blk_sz = NonZeroU64::new(blk_sz).ok_or(Error::InvalidInput)?;
@@ -712,6 +716,7 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
         let primary_entries_pos = SafeNum::from(primary_entries_blk) * blk_sz;
         let primary_res = self.load_and_validate_gpt(disk, HeaderType::Primary).await;
         let secondary_res = self.load_and_validate_gpt(disk, HeaderType::Secondary).await;
+        print_fn("Finished loading GPT headers into memory");
 
         let LoadBufferRef {
             mut block_size,
