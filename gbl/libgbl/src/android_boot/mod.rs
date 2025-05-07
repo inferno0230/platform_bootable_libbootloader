@@ -42,7 +42,10 @@ use misc::{AndroidBootMode, BootloaderMessage};
 use safemath::SafeNum;
 
 mod avf;
-use avf::{pkvm_describe_pvmfw_resvmem, pvmfw_place_in_memory, DEFAULT_PVMFW_PART_NAME_CSTR};
+use avf::{
+    avf_update_bootconfig, pkvm_describe_pvmfw_resvmem, pvmfw_place_in_memory,
+    DEFAULT_PVMFW_PART_NAME_CSTR,
+};
 
 pub mod vboot;
 pub use vboot::{avb_verify_slot, PartitionsToVerify};
@@ -111,6 +114,10 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     bootconfig_builder.add("androidboot.gbl.version=0\n")?;
     write!(bootconfig_builder, "androidboot.gbl.build_number={BUILD_NUMBER}\n")
         .map_err(Error::from)?;
+    // Adds AVF-specific bootconfig.
+    if images.pvmfw.len() > 0 {
+        avf_update_bootconfig(&mut bootconfig_builder)?;
+    }
     // Adds platform-specific bootconfig.
     bootconfig_builder.add_with(|bytes, out| {
         Ok(ops.fixup_bootconfig(&bytes, out)?.map(|slice| slice.len()).unwrap_or(0))
@@ -1536,6 +1543,16 @@ androidboot.veritymode=enforcing
     #[test]
     fn test_android_load_verify_lz4_boot_v4_vendor_v4_slot_a() {
         test_android_load_verify_boot_v4_compression_slot("lz4")
+    }
+
+    #[test]
+    fn test_android_load_verify_bootconfig_with_pvmfw() {
+        // TODO: test
+    }
+
+    #[test]
+    fn test_android_load_verify_bootconfig_without_pvmfw() {
+        // TODO: test
     }
 
     fn test_android_load_verify_fixup_fails_if_vbmeta_missing_partitions(unlocked: bool) {
