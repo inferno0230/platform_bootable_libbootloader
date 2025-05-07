@@ -287,6 +287,24 @@
       "parentUuid": "95e18c12_eba3415f",
       "revId": "7a824a0f6a92d3c315fcc9b44c619e94a070d39a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39dfde10_f8eb54a2",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-07T18:23:09Z",
+      "side": 1,
+      "message": "I guess so, since we do not support non-AVB flow. [AVB doc](https://android.googlesource.com/platform/external/avb/+/master/README.md#locked-and-unlocked-mode) is explicitly mention which type of errors are treated as non-fatal for unlocked state.",
+      "parentUuid": "95e18c12_eba3415f",
+      "revId": "7a824a0f6a92d3c315fcc9b44c619e94a070d39a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
