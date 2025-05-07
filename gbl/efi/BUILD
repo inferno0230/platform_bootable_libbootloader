@@ -57,7 +57,7 @@ rust_library(
 rust_test(
     name = "test",
     crate = ":libgbl_efi",
-    data = [
+    compile_data = [
         "@gbl//libfdt/test/data:all",
     ],
     # TODO(b/355436086): mock out the rest of the libefi APIs and
