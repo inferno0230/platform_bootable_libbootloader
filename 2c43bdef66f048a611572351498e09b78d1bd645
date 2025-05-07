@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96826449_47e60fe5",
+        "filename": "gbl/docs/GBL_EFI_IMAGE_LOADING_PROTOCOL.md",
+        "patchSetId": 13
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-07T10:57:22Z",
+      "side": 1,
+      "message": "Updated to 4KiB as defined in `constants.rs`.",
+      "parentUuid": "f0f64352_708e065d",
+      "range": {
+        "startLine": 245,
+        "startChar": 63,
+        "endLine": 245,
+        "endChar": 67
+      },
+      "revId": "2c43bdef66f048a611572351498e09b78d1bd645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "225407a7_c864fc46",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-06T17:27:46Z",
       "side": 1,
       "message": "Would it be reasonable to return an error here instead of panicking?",
+      "range": {
+        "startLine": 92,
+        "startChar": 71,
+        "endLine": 92,
+        "endChar": 77
+      },
+      "revId": "2c43bdef66f048a611572351498e09b78d1bd645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "327d6312_e0401e63",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-07T10:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "225407a7_c864fc46",
       "range": {
         "startLine": 92,
         "startChar": 71,
