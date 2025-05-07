@@ -145,16 +145,17 @@ pub(crate) fn avb_verify_slot<'a, 'b, 'c>(
             (color, Some(verify_data))
         }
         // Non-fatal error, can continue booting since verify_data is available.
-        Err(ref e) if e.verification_data().is_some() && unlocked => {
+        Err(ref e) if unlocked => {
             let color = BootStateColor::Orange;
 
             gbl_println!(
                 avb_ops.gbl_ops,
                 "AVB verification failed with {e}. Device is unlocked: {unlocked}. Color: {color}. \
-                Continue current boot attempt."
+                Has verify data: {}. Continue current boot attempt.",
+                e.verification_data().is_some()
             );
 
-            (color, Some(e.verification_data().unwrap()))
+            (color, e.verification_data())
         }
         // Fatal error. Cannot boot.
         Err(ref e) => {
@@ -504,7 +505,7 @@ mod test {
     }
 
     #[test]
-    fn test_avb_verify_slot_verification_fatal_failed_unlocked() {
+    fn test_avb_verify_slot_verification_failed_wo_data_unlocked() {
         let mut partitions_to_verify = PartitionsToVerify::default();
         partitions_to_verify.try_push(c"boot").unwrap();
         partitions_to_verify.try_push(c"init_boot").unwrap();
@@ -515,26 +516,22 @@ mod test {
             (c"vendor_boot_a", "vendor_boot_v4_a.img"),
             (c"vbmeta_a", "vbmeta_v4_v4_init_boot_a.img"),
         ];
-        let expected_bootconfig = make_bootconfig("");
-
-        assert_eq!(
-            test_avb_verify_slot(
-                &partitions_data,
-                &partitions_to_verify,
-                // Unlocked result
-                Ok(true),
-                // Get rollback index is failed
-                Err(IoError::NoSuchValue),
-                // Slot
-                0,
-                // Expected color
-                Some(BootStateColor::Red),
-                // Expected bootconfig
-                &expected_bootconfig,
-            ),
-            // Fatal error, so cannot continue boot
-            Err(SlotVerifyError::Io.into()),
-        );
+        let expected_bootconfig = make_bootconfig("androidboot.verifiedbootstate=orange\n");
+        test_avb_verify_slot(
+            &partitions_data,
+            &partitions_to_verify,
+            // Unlocked result
+            Ok(true),
+            // Get rollback index is failed
+            Err(IoError::NoSuchValue),
+            // Slot
+            0,
+            // Expected color
+            Some(BootStateColor::Orange),
+            // Expected bootconfig
+            &expected_bootconfig,
+        )
+        .unwrap()
     }
 
     #[test]
