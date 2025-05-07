@@ -114,6 +114,23 @@
       },
       "revId": "7a824a0f6a92d3c315fcc9b44c619e94a070d39a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84eca876_550589da",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-07T17:53:28Z",
+      "side": 1,
+      "message": "It\u0027s part of the AVB protocol contract (only mentioned in the protocol [header](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h;l\u003d51), I\u0027ll update the AVB doc soon) that having no `verification_data` is only allowed for the Red boot state. Other types of errors are considered fatal from the AVB perspective, so we shouldn\u0027t continue with a normal boot even on an unlocked device.\n\nPartners have a requirement to use the AVB result data to initialize the secure world. Without it, Android userspace won\u0027t boot — even in the Orange (unlocked) state.",
+      "revId": "7a824a0f6a92d3c315fcc9b44c619e94a070d39a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
