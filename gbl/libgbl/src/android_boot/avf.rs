@@ -18,6 +18,7 @@ use super::load::BootImageV3Info;
 use crate::constants::PAGE_SIZE;
 use crate::image_buffer::ImageBuffer;
 use crate::{GblOps, KiB, Result};
+use avb::SlotVerifyData;
 use bootparams::bootconfig::BootConfigBuilder;
 use core::ffi::CStr;
 use core::fmt::Write;
@@ -242,6 +243,69 @@ fn write_pvmfw_config(imgbuf: &mut ImageBuffer, entries: EntryBufsArray) -> Resu
         unsafe { imgbuf.advance_used(padded_size) }?;
     }
     Ok(())
+}
+
+fn get_vendor_hashtree_digest<'a>(verify_data: &'a SlotVerifyData<'a>) -> Option<&'a [u8]> {
+    const HASHTREE_DIGEST_PROPNAME: &str = "com.android.build.microdroid-vendor.root_digest";
+
+    for data in verify_data.vbmeta_data() {
+        let part_name = data.partition_name().to_str().unwrap_or_default();
+        if part_name == "vbmeta" || part_name == "vbmeta_vendor" {
+            if let Some(digest) = data.get_property_value(HASHTREE_DIGEST_PROPNAME) {
+                return Some(digest);
+            }
+        }
+    }
+    None
+}
+
+const REF_DT_MAX_SIZE: usize = 1024;
+const REF_DT_AVF_PATH: &str = "/avf";
+const HOST_DT_AVF_PATH: &str = "/avf/reference/avf";
+const SK_PUB_KEY_PROP: &CStr = c"secretkeeper_public_key";
+const VENDOR_HASH_PROP: &CStr = c"vendor_hashtree_descriptor_root_digest";
+
+const MINDT: [u8; 72] = [
+    0xd0, 0x0d, 0xfe, 0xed, 0x00, 0x00, 0x00, 0x48, 0x00, 0x00, 0x00, 0x38, 0x00, 0x00, 0x00, 0x48,
+    0x00, 0x00, 0x00, 0x28, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x09,
+];
+
+/// Return an FDT - the VM reference DT, and copy the properties to host DT.
+pub fn pvmfw_build_reference_dt<'a, 'b, T>(
+    ops: &mut impl GblOps<'a, 'b>,
+    verify_data: &SlotVerifyData,
+    host_dt: &mut Fdt<T>,
+) -> Result<Fdt<[u8; REF_DT_MAX_SIZE]>>
+where
+    T: AsMut<[u8]> + AsRef<[u8]>,
+{
+    // The maximum size of the identity that can be returned from a Secretkeeper implementation.
+    const SECRETKEEPER_MAX_IDENTITY_SIZE: usize = 100;
+
+    // Get the secretkeeper public key
+    let mut buffer = [0u8; SECRETKEEPER_MAX_IDENTITY_SIZE];
+    let secretkeeper_public_key = ops.avf_read_secretkeeper_public_key(&mut buffer).ok().flatten();
+
+    // Get the vendor hashtree digest value
+    let hashtree_digest = get_vendor_hashtree_digest(verify_data);
+
+    let mut dt_buf = [0u8; REF_DT_MAX_SIZE];
+    dt_buf[..MINDT.len()].copy_from_slice(&MINDT);
+    let mut ref_dt = Fdt::new_mut(dt_buf)?;
+
+    if let Some(sk_key) = secretkeeper_public_key {
+        ref_dt.set_property(REF_DT_AVF_PATH, SK_PUB_KEY_PROP, sk_key)?;
+        host_dt.set_property(HOST_DT_AVF_PATH, SK_PUB_KEY_PROP, sk_key)?;
+    }
+    if let Some(digest) = hashtree_digest {
+        ref_dt.set_property(REF_DT_AVF_PATH, VENDOR_HASH_PROP, digest)?;
+        host_dt.set_property(HOST_DT_AVF_PATH, VENDOR_HASH_PROP, digest)?;
+    }
+    ref_dt.shrink_to_fit()?;
+    Ok(ref_dt)
 }
 
 /// Add AVF-specific parameters to bootconfig
