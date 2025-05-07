@@ -24,6 +24,7 @@ use gbl_storage::{
     BlockInfo, BlockIo, Disk, Gpt, GptBuilder, GptSyncResult, Partition as GptPartition,
     SliceMaybeUninit,
 };
+
 use liberror::Error;
 use safemath::SafeNum;
 
@@ -212,12 +213,15 @@ where
     ///  `sync_res` contains the GPT verification and restoration result.
     /// * Returns `Ok(None)` if partition type is not GPT.
     /// * Returns `Err` in other cases.
-    pub async fn sync_gpt(&self) -> Result<Option<GptSyncResult>, Error> {
+    pub async fn sync_gpt<F>(&self, print_fn: F) -> Result<Option<GptSyncResult>, Error>
+    where
+        F: Fn(&str) -> (),
+    {
         match self.partitions.try_borrow_mut().map_err(|_| Error::NotReady)?.deref_mut() {
             PartitionTable::Raw(_, _) => Ok(None),
             PartitionTable::Gpt(ref mut gpt) => {
                 let mut blk = self.disk.try_borrow_mut().map_err(|_| Error::NotReady)?;
-                Ok(Some(blk.sync_gpt(gpt).await?))
+                Ok(Some(blk.sync_gpt_with_print(gpt, print_fn).await?))
             }
         }
     }
@@ -411,7 +415,7 @@ pub async fn sync_gpt(
     >],
 ) -> Result<(), Error> {
     for ele in &devs[..] {
-        ele.sync_gpt().await?;
+        ele.sync_gpt(|_line| ()).await?;
     }
     Ok(())
 }

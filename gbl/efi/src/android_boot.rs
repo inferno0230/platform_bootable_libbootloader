@@ -25,7 +25,7 @@ pub fn efi_android_load(
 ) -> Result<(&'static mut [u8], &'static mut [u8], &'static mut [u8], &'static mut [u8])> {
     let entry = ops.efi_entry;
     // Prepares the OS load buffer.
-    let load_buffer = take_os_load_buffer(entry, 256 * 1024 * 1024);
+    let load_buffer = take_os_load_buffer(entry, 128 * 1024 * 1024);
 
     let mut fastboot_buffer_info = None;
     gbl_println!(ops, "Try booting as Android");

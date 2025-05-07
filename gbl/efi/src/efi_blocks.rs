@@ -106,7 +106,8 @@ pub fn find_block_devices(efi_entry: &EfiEntry) -> Result<Vec<EfiGblDisk<'_>>, E
             Disk::new_alloc_scratch(blk_io).unwrap(),
             Gpt::new(vec![0u8; gpt_buffer_size]).unwrap(),
         );
-        match block_on(disk.sync_gpt()) {
+        efi_println!(efi_entry, "About to sync_gpt");
+        match block_on(disk.sync_gpt(|line| efi_println!(efi_entry, "{}", line))) {
             Ok(Some(v)) => efi_println!(efi_entry, "Block #{idx} GPT sync result: {v}"),
             Err(e) => efi_println!(efi_entry, "Block #{idx} error while syncing GPT: {e}"),
             _ => {}

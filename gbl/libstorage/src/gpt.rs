@@ -695,10 +695,14 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
     /// * Returns Ok(sync_result) if disk IO is successful, where `sync_result` contains the GPT
     ///   verification and restoration result,
     /// * Returns Err() if disk IO encounters error.
-    pub(crate) async fn load_and_sync(
+    pub(crate) async fn load_and_sync<'a, F>(
         &mut self,
-        disk: &mut Disk<impl BlockIo, impl DerefMut<Target = [u8]>>,
-    ) -> Result<GptSyncResult> {
+        disk: &'a mut Disk<impl BlockIo, impl DerefMut<Target = [u8]>>,
+        print_fn: F,
+    ) -> Result<GptSyncResult>
+    where
+        F: Fn(&str) -> (),
+    {
         let blk_sz = disk.io().info().block_size;
         let nonzero_blk_sz = NonZeroU64::new(blk_sz).ok_or(Error::InvalidInput)?;
         let total_blocks: SafeNum = disk.io().info().num_blocks.into();
@@ -712,6 +716,7 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
         let primary_entries_pos = SafeNum::from(primary_entries_blk) * blk_sz;
         let primary_res = self.load_and_validate_gpt(disk, HeaderType::Primary).await;
         let secondary_res = self.load_and_validate_gpt(disk, HeaderType::Secondary).await;
+        print_fn("Finished loading GPT headers into memory");
 
         let LoadBufferRef {
             mut block_size,

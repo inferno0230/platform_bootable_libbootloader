@@ -332,11 +332,23 @@ impl<T: BlockIo, S: DerefMut<Target = [u8]>> Disk<T, S> {
     /// * Returns Ok(sync_result) if disk IO is successful, where `sync_result` contains the GPT
     ///   verification and restoration result.
     /// * Returns Err() if disk IO encounters errors.
+    pub async fn sync_gpt_with_print<'a, F>(
+        &mut self,
+        gpt: &'a mut Gpt<impl DerefMut<Target = [u8]>>,
+        print_fn: F,
+    ) -> Result<GptSyncResult>
+    where
+        F: Fn(&str) -> (),
+    {
+        gpt.load_and_sync(self, print_fn).await
+    }
+
+    /// Loads and syncs GPT from a block device.
     pub async fn sync_gpt(
         &mut self,
         gpt: &mut Gpt<impl DerefMut<Target = [u8]>>,
     ) -> Result<GptSyncResult> {
-        gpt.load_and_sync(self).await
+        gpt.load_and_sync(self, |_line| ()).await
     }
 
     /// Updates GPT to the block device and sync primary and secondary GPT.
