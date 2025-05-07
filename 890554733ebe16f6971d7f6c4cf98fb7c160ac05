@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42a33a7_15e291d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-07T18:36:32Z",
+      "side": 1,
+      "message": "nit: needs updating",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "890554733ebe16f6971d7f6c4cf98fb7c160ac05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0d944ecb_05241b15",
