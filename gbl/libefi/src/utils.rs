@@ -14,7 +14,7 @@
 
 //! This file provides some utilities built on EFI APIs.
 
-use crate::{EfiEntry, Event, EventType};
+use crate::{protocol::timestamp::TimestampProtocol, EfiEntry, Event, EventType};
 use core::{future::Future, time::Duration};
 use efi_types::{EFI_TIMER_DELAY_TIMER_PERIODIC, EFI_TIMER_DELAY_TIMER_RELATIVE};
 use gbl_async::{select, yield_now};
@@ -104,4 +104,13 @@ impl<'a> RecurringTimer<'a> {
         }
         Ok(())
     }
+}
+
+/// Returns the elapsed time since `base` in milli seconds, using EFI_TIMESTAMP_PROTOCOL.
+pub fn efi_timestamp_ms(entry: &EfiEntry, base: u64) -> Result<u64> {
+    Ok(entry
+        .system_table()
+        .boot_services()
+        .find_first_and_open::<TimestampProtocol>()?
+        .get_timestamp_ms(base)?)
 }
