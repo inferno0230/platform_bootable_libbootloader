@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfc41bc0_7b1b867e",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-08T20:22:46Z",
+      "side": 1,
+      "message": "Not really. Getting:\n\n```\nerror[E0521]: borrowed data escapes outside of function\n    --\u003e external/gbl/efi/src/ops.rs:1155:9\n     |\n1148 |           handover_to_apply: \u0026[u8],\n     |           -----------------  - let\u0027s call the lifetime of this reference `\u00271`\n     |           |\n     |           `handover_to_apply` is a reference that is only valid in the function body\n...\n1155 | /         avf.expect_read_vendor_dice_handover().return_once(move |buffer| {\n1156 | |             if let ProtocolCallStatus::ProtocolCallError(err) \u003d call_status_scoped {\n1157 | |                 return Err(err);\n1158 | |             }\n1159 | |             buffer[..handover_to_apply.len()].copy_from_slice(handover_to_apply);\n1160 | |             Ok(handover_to_apply.len())\n1161 | |         });\n     | |          ^\n     | |          |\n     | |__________`handover_to_apply` escapes the function body here\n     |            argument requires that `\u00271` must outlive `\u0027static`\n```\n\nI think this is mockall limitation.",
+      "parentUuid": "93573c6a_b064b24e",
+      "range": {
+        "startLine": 1137,
+        "startChar": 29,
+        "endLine": 1137,
+        "endChar": 35
+      },
+      "revId": "8cb094d595fd3fb4c199e86faf78fddb3569c8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c01c55a_1f3c4510",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-08T17:52:28Z",
       "side": 1,
       "message": "optional: having two `Option\u003cError\u003e` parameters in a row hurts readability a little bit since it\u0027s difficult to remember at the call site which is which.\n\nThis might be overkill, but WDYT about defining a small enum here instead so the call site becomes self-documenting? e.g.\n\n```\nenum AvfTest {\n  Success,\n  ProtocolLookupError(Error),\n  ProtocolCallError(Error)\n}\n\n# Call site examples\ntest_read_vendor_dice_handover(\u0026mut handover_buffer, HANDOVER_TO_APPLY, AvfTest::Success);\n\ntest_read_vendor_dice_handover(\u0026mut [], \u0026[], AvfTest::ProtocolLookupError(Error::NotFound));\n\ntest_read_secretkeeper_public_key(\u0026mut [], \u0026[], AvfTest::ProtocolCallError(Error::NotImplemented));\n```\n\nI think you could even tuck the buffers under the `Success` enum variant if you wanted, so that the function only ever takes a single enum argument. But I\u0027m not sure if that would help or hurt readability.",
+      "range": {
+        "startLine": 1138,
+        "startChar": 0,
+        "endLine": 1139,
+        "endChar": 45
+      },
+      "revId": "8cb094d595fd3fb4c199e86faf78fddb3569c8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ea4213_4a4f988d",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-08T20:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c01c55a_1f3c4510",
       "range": {
         "startLine": 1138,
         "startChar": 0,
@@ -60,6 +108,30 @@
       "writtenOn": "2025-05-08T17:52:28Z",
       "side": 1,
       "message": "optional: would it be sufficient to remove this and just attempt to use the other two APIs directly, then handle the not-implemented case as not supported?\n\nIf it benefits the code to have a specific support-check API this is fine, but since the Ops are so massive if we can get by without it that might be helpful.",
+      "range": {
+        "startLine": 313,
+        "startChar": 7,
+        "endLine": 313,
+        "endChar": 23
+      },
+      "revId": "8cb094d595fd3fb4c199e86faf78fddb3569c8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eebe4455_0c3f9eea",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-08T20:22:46Z",
+      "side": 1,
+      "message": "\u003e just attempt to use the other two APIs directly\n\nWe decide whether we need to load `pvmfw` partition on pretty early stage, which is not the best moment to request either the dice handover or SK public key.\n\nI considered another option where we expose a sub-ops object like this:\n\n```\npub trait GblAvfOps\u003c\u0027a\u003e {\n    ...\n}\n\npub trait GblOps\u003c\u0027a, \u0027d\u003e {\n    ...\n    fn avf_ops(\u0026mut self) -\u003e Result\u003cOption\u003cdyn GblAvfOps\u003c\u0027a\u003e\u003e;\n    ...\n}\n```\n\nThis would let us check if an implementation is present with something like `ops.avf_ops()?.is_some()`. But that approach doesn\u0027t work because the compiler can\u0027t determine the size of the potential `GblAvfOps` implementation. Boxing would solve it, but it\u0027s a bit ugly and involves dynamic allocation.\n\nDo you have any other ideas? Personally, having a simple `avf_is_supported()` would be good enough for me.",
+      "parentUuid": "12a6ae65_9606723a",
       "range": {
         "startLine": 313,
         "startChar": 7,
