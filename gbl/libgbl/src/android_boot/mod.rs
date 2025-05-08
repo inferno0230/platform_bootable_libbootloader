@@ -36,6 +36,8 @@ use gbl_async::block_on;
 use liberror::Error;
 use libutils::{aligned_offset, aligned_subslice};
 use misc::{AndroidBootMode, BootloaderMessage};
+use opendice::dice::{Config, DiceMode, InputValues};
+use opendice::{bcc_format_config_descriptor, dice_android_handover_main_flow, DiceConfigValues};
 use safemath::SafeNum;
 
 mod avf;
@@ -70,6 +72,32 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
 
     let mut components = DeviceTreeComponentsRegistry::new();
     let fdt_load = &mut images.unused[..];
+
+    const AUTHORITY_HASH_ANDROID: [u8; 64] = [
+        0x04, 0x25, 0x5d, 0x60, 0x5f, 0x5c, 0x45, 0x0d, 0xf2, 0x9a, 0x6e, 0x99, 0x30, 0x03, 0xb8,
+        0xd6, 0xe1, 0x99, 0x71, 0x1b, 0xf8, 0x44, 0xfa, 0xb5, 0x31, 0x79, 0x1c, 0x37, 0x68, 0x4e,
+        0x1d, 0xc0, 0x24, 0x74, 0x68, 0xf8, 0x80, 0x20, 0x3e, 0x44, 0xb1, 0x43, 0xd2, 0x9c, 0xfc,
+        0x12, 0x9e, 0x77, 0x0a, 0xde, 0x29, 0x24, 0xff, 0x2e, 0xfa, 0xc7, 0x10, 0xd5, 0x73, 0xd4,
+        0xc6, 0xdf, 0x62, 0x9f,
+    ];
+    let config_values = DiceConfigValues {
+        component_name: Some(c"Android"),
+        component_version: Some(12),
+        resettable: true,
+        security_version: Some(12),
+        ..Default::default()
+    };
+    let mut buffer = [0u8;64];
+    let conf_size = bcc_format_config_descriptor(&config_values, &mut buffer).unwrap();
+    let input_vals = InputValues::new(
+        [0u8; 64], // code_hash
+        Config::Descriptor(&buffer[..conf_size]),
+        AUTHORITY_HASH_ANDROID,
+        DiceMode::kDiceModeNormal,
+        [0u8; 64], // hidden
+    );
+    dice_android_handover_main_flow(&[][..], &input_vals, &mut [][..]).unwrap();
+
     // TODO(b/353272981): Remove get_custom_device_tree
     let (fdt_load, base, overlays) = match ops.get_custom_device_tree() {
         Some(v) => (fdt_load, v, &[][..]),
