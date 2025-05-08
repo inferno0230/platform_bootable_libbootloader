@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9cc03d3_b4c52e29",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-08T20:35:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cfc41bc0_7b1b867e",
+      "range": {
+        "startLine": 1137,
+        "startChar": 29,
+        "endLine": 1137,
+        "endChar": 35
+      },
+      "revId": "8cb094d595fd3fb4c199e86faf78fddb3569c8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c01c55a_1f3c4510",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "\u003e just attempt to use the other two APIs directly\n\nWe decide whether we need to load `pvmfw` partition on pretty early stage, which is not the best moment to request either the dice handover or SK public key.\n\nI considered another option where we expose a sub-ops object like this:\n\n```\npub trait GblAvfOps\u003c\u0027a\u003e {\n    ...\n}\n\npub trait GblOps\u003c\u0027a, \u0027d\u003e {\n    ...\n    fn avf_ops(\u0026mut self) -\u003e Result\u003cOption\u003cdyn GblAvfOps\u003c\u0027a\u003e\u003e;\n    ...\n}\n```\n\nThis would let us check if an implementation is present with something like `ops.avf_ops()?.is_some()`. But that approach doesn\u0027t work because the compiler can\u0027t determine the size of the potential `GblAvfOps` implementation. Boxing would solve it, but it\u0027s a bit ugly and involves dynamic allocation.\n\nDo you have any other ideas? Personally, having a simple `avf_is_supported()` would be good enough for me.",
       "parentUuid": "12a6ae65_9606723a",
+      "range": {
+        "startLine": 313,
+        "startChar": 7,
+        "endLine": 313,
+        "endChar": 23
+      },
+      "revId": "8cb094d595fd3fb4c199e86faf78fddb3569c8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0e4e1d_83441489",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-08T20:35:17Z",
+      "side": 1,
+      "message": "Ack that makes sense thanks, yeah let\u0027s just leave it as-is",
+      "parentUuid": "eebe4455_0c3f9eea",
       "range": {
         "startLine": 313,
         "startChar": 7,
