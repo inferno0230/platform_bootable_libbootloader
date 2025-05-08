@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6af83c6_0ce7ecb1",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-08T21:29:06Z",
+      "side": 1,
+      "message": "optional: do you think we should just do this translation globally in all the protocol-opening APIs in the boot services? Or are there cases you can think of where we need to handle `NotFound` differently?",
+      "range": {
+        "startLine": 272,
+        "startChar": 12,
+        "endLine": 272,
+        "endChar": 59
+      },
+      "revId": "29879875a65fb44eb305e39b8f7234dfcdf25b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
