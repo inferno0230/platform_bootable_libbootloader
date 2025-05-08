@@ -22,6 +22,30 @@
       },
       "revId": "29879875a65fb44eb305e39b8f7234dfcdf25b51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5961c49_683a3f1b",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-08T22:26:25Z",
+      "side": 1,
+      "message": "Yeah for the `fn fastboot_variable` interface, I think returnning \"Error::NotFound\" as it is to fastboot error message is probably clearer in the context of not being able to find a oem fastboot variable due to protocol not being implemented",
+      "parentUuid": "e6af83c6_0ce7ecb1",
+      "range": {
+        "startLine": 272,
+        "startChar": 12,
+        "endLine": 272,
+        "endChar": 59
+      },
+      "revId": "29879875a65fb44eb305e39b8f7234dfcdf25b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
