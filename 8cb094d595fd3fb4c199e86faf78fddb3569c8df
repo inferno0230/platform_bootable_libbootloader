@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93573c6a_b064b24e",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-08T17:52:28Z",
+      "side": 1,
+      "message": "Out of curiosity, would the compiler let you get away without specifying a lifetime here? It looks like `handover_to_apply` never outlives this function, but the closures make it complicated so maybe it does need to be static.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 29,
+        "endLine": 1137,
+        "endChar": 35
+      },
+      "revId": "8cb094d595fd3fb4c199e86faf78fddb3569c8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c01c55a_1f3c4510",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-08T17:52:28Z",
+      "side": 1,
+      "message": "optional: having two `Option\u003cError\u003e` parameters in a row hurts readability a little bit since it\u0027s difficult to remember at the call site which is which.\n\nThis might be overkill, but WDYT about defining a small enum here instead so the call site becomes self-documenting? e.g.\n\n```\nenum AvfTest {\n  Success,\n  ProtocolLookupError(Error),\n  ProtocolCallError(Error)\n}\n\n# Call site examples\ntest_read_vendor_dice_handover(\u0026mut handover_buffer, HANDOVER_TO_APPLY, AvfTest::Success);\n\ntest_read_vendor_dice_handover(\u0026mut [], \u0026[], AvfTest::ProtocolLookupError(Error::NotFound));\n\ntest_read_secretkeeper_public_key(\u0026mut [], \u0026[], AvfTest::ProtocolCallError(Error::NotImplemented));\n```\n\nI think you could even tuck the buffers under the `Success` enum variant if you wanted, so that the function only ever takes a single enum argument. But I\u0027m not sure if that would help or hurt readability.",
+      "range": {
+        "startLine": 1138,
+        "startChar": 0,
+        "endLine": 1139,
+        "endChar": 45
+      },
+      "revId": "8cb094d595fd3fb4c199e86faf78fddb3569c8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12a6ae65_9606723a",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-08T17:52:28Z",
+      "side": 1,
+      "message": "optional: would it be sufficient to remove this and just attempt to use the other two APIs directly, then handle the not-implemented case as not supported?\n\nIf it benefits the code to have a specific support-check API this is fine, but since the Ops are so massive if we can get by without it that might be helpful.",
+      "range": {
+        "startLine": 313,
+        "startChar": 7,
+        "endLine": 313,
+        "endChar": 23
+      },
+      "revId": "8cb094d595fd3fb4c199e86faf78fddb3569c8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
