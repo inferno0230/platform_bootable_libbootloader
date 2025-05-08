@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e773998_04bc0668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-08T23:48:47Z",
+      "side": 1,
+      "message": "I\u0027m going to remove the spurious Copy/Clone movement. If neither of you object, I\u0027d like to do a derive ordering commit and add order enforcement checking to CI.",
+      "revId": "8e08e384c9f5ac2aaddc64cdb904db74bc80d98d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
