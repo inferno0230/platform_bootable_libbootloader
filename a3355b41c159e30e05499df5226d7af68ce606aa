@@ -16,6 +16,24 @@
       "message": "@jakobvukalovic@google.com\n\nPlease confirm I\u0027m correct here.",
       "revId": "a3355b41c159e30e05499df5226d7af68ce606aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5060b1b1_8c68f6ca",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-09T19:10:35Z",
+      "side": 1,
+      "message": "Yes, for `V1`, SK public key is not required to run Microdroid.",
+      "parentUuid": "633e0138_48398b34",
+      "revId": "a3355b41c159e30e05499df5226d7af68ce606aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
