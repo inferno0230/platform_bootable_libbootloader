@@ -40,6 +40,30 @@
       ],
       "revId": "62e97421a0ad688b1f2f61f2b7763ced13423630",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "badf9470_72a9b1bb",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-09T16:09:16Z",
+      "side": 1,
+      "message": "\u003e I think is_active() is probably the right choice here in terms of indicating connection is established?\n\nAccording to the `is_active` [doc](https://docs.rs/smoltcp/latest/smoltcp/socket/tcp/struct.Socket.html#method.is_active), it\u0027s `true` if the socket is in any state other than `CLOSED`, `TIME-WAIT`, or `LISTEN`. So `SYN-SENT` and `SYN-RECEIVED`, which are possible during the handshake, are also considered active — meaning it\u0027s probably not the best fit for our case.\n\n\u003e The concern I had is that according to the doc if transmit/recv buffer is full, these API will also return false, while in fact the connection may still be active\n\nGood note — I agree.\n\n`may_send() \u0026\u0026 may_recv()` ([doc](https://docs.rs/smoltcp/latest/smoltcp/socket/tcp/struct.Socket.html#method.may_send)) could be a good alternative, since it\u0027s equivalent to the `can_` methods but ignores buffer overflows. Still, it includes states like `CLOSE-WAIT`, `FIN-WAIT-1`, and `FIN-WAIT-2`, which I think are redundant for us.\n\nWhat do you think about explicitly checking for the `ESTABLISHED` state?",
+      "parentUuid": "99f5c67c_14109891",
+      "range": {
+        "startLine": 375,
+        "startChar": 7,
+        "endLine": 375,
+        "endChar": 68
+      },
+      "revId": "62e97421a0ad688b1f2f61f2b7763ced13423630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
