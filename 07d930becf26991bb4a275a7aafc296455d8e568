@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef429d95_ad29e725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-09T00:10:35Z",
+      "side": 1,
+      "message": "Is this still useful given https://r.android.com/3622910? Or would we plan to do something like use the timestamp protocol if it\u0027s available, but then fall back to the `get_time` method if not?",
+      "revId": "07d930becf26991bb4a275a7aafc296455d8e568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
