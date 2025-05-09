@@ -356,11 +356,6 @@ impl<'a, 'b> EfiTcpSocket<'a, 'b> {
         Ok(())
     }
 
-    // Checks if the socket is listening or performing handshake.
-    pub fn is_listening_or_handshaking(&mut self) -> bool {
-        matches!(self.get_socket().state(), State::Listen | State::SynReceived)
-    }
-
     /// Returns the amount of time elapsed since last call to `Self::listen()`. If `listen()` has
     /// never been called, `Duration::MAX` is returned.
     pub fn time_since_last_listen(&mut self) -> Duration {
@@ -372,10 +367,12 @@ impl<'a, 'b> EfiTcpSocket<'a, 'b> {
         self.interface.poll(self.instant(), self.efi_net_dev, &mut self.socket_set);
     }
 
-    /// Polls network and check if the socket is in an active state.
-    pub fn check_active(&mut self) -> bool {
-        self.poll();
-        self.get_socket().is_active()
+    /// Checks if the socket connection is established.
+    ///
+    /// Recommended way by:
+    /// https://docs.rs/smoltcp/0.12.0/smoltcp/socket/tcp/struct.Socket.html#method.is_active
+    pub fn check_connection_is_established(&mut self) -> bool {
+        self.get_socket().can_send() && self.get_socket().can_recv()
     }
 
     /// Gets a reference to the smoltcp socket object.
@@ -386,7 +383,7 @@ impl<'a, 'b> EfiTcpSocket<'a, 'b> {
     }
 
     /// Checks whether a socket is closed.
-    fn is_closed(&mut self) -> bool {
+    pub fn is_closed(&mut self) -> bool {
         return !self.get_socket().is_open() || self.get_socket().state() == State::CloseWait;
     }
 
