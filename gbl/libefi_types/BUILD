@@ -49,6 +49,9 @@ rust_bindgen(
         "--with-derive-default",
         "--with-derive-custom-struct=EfiMemoryDescriptor=Immutable,IntoBytes,FromBytes,KnownLayout",
         "--with-derive-custom-struct=EfiMemoryAttributesTableHeader=Immutable,IntoBytes,FromBytes,KnownLayout",
+        # newtype-global-enum allows us to implement traits on EFI_STATUS but
+        # still use the EFI_STATUS_* codes as unscoped constants.
+        "--newtype-global-enum=EFI_STATUS",
         "--override-abi",
         ".*=efiapi",
         "--allowlist-type",
