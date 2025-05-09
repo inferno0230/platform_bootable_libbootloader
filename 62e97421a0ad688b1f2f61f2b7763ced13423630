@@ -64,6 +64,30 @@
       },
       "revId": "62e97421a0ad688b1f2f61f2b7763ced13423630",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "009eb3cd_987e3b37",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-09T17:30:35Z",
+      "side": 1,
+      "message": "Ah I kind of remember the purpose of this interface. One thing is that `accept_new` needs to discard existing connection and always start a new one. Because the previous fastboot session may be ended due to device-side errors instead of disconnection, in which case the old connection may still be active when we try to establish a new one. I think this probably should be more like a state machine:\n\n```\nfn accept_new(\u0026mut self) -\u003e bool {\n if !self.started_new {\n    self.socket.listen(FASTBOOT_TCP_PORT); // Always start a new listen.\n    self.started_new \u003d true;\n    return false;\n } else {\n    if connected {\n        self.started_new \u003d false; // Resets for the next call\n        return true;\n    } else if timeout {\n        self.socket.listen(FASTBOOT_TCP_PORT); \n    }\n    return false;\n }\n}\n```\nWould this work?",
+      "parentUuid": "badf9470_72a9b1bb",
+      "range": {
+        "startLine": 375,
+        "startChar": 7,
+        "endLine": 375,
+        "endChar": 68
+      },
+      "revId": "62e97421a0ad688b1f2f61f2b7763ced13423630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
