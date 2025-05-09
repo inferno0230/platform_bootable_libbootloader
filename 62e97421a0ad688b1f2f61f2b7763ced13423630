@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f5c67c_14109891",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-09T03:10:25Z",
+      "side": 1,
+      "message": "The concern I had is that according to the doc if transmit/recv buffer is full, these API will also return false, while in fact the connection may still be active. I think `is_active()` is probably the right choice here in terms of indicating connection is established?",
+      "range": {
+        "startLine": 375,
+        "startChar": 7,
+        "endLine": 375,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d640a16_bed61f21",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/net.rs",
+              "range": {
+                "startLine": 375,
+                "startChar": 0,
+                "endLine": 376,
+                "endChar": 0
+              },
+              "replacement": "        self.get_socket().is_active()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62e97421a0ad688b1f2f61f2b7763ced13423630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
