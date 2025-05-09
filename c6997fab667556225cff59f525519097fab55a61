@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "18438bf4_c8ee1489",
+        "filename": "gbl/libefi/src/protocol/timestamp.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-09T16:57:38Z",
+      "side": 1,
+      "message": "Done. Clarified that `get_timestamp.as_ref().ok_or()` checks null pointer. And we assume UEFI firmware is implemented correctly by the vendor.",
+      "parentUuid": "52d65a4d_42d4e3de",
+      "revId": "c6997fab667556225cff59f525519097fab55a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "52ba687c_9b4ca361",
         "filename": "gbl/libefi/src/utils.rs",
         "patchSetId": 5
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-09T16:14:47Z",
       "side": 1,
       "message": "Just curious, why make `Timestamp` wrap a Result instead of returning a `Result\u003cTimestamp\u003e`?",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 41
+      },
+      "revId": "c6997fab667556225cff59f525519097fab55a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "810f6d10_a073e8f4",
+        "filename": "gbl/libefi/src/utils.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-09T16:57:38Z",
+      "side": 1,
+      "message": "Because time logging is optional. This is so that caller doesn\u0027t have to bother checking error multiple times such as follows if they only want to log it, which can be inconvenient.\n```\nlet t \u003d Timestamp::new(entry);\n\n// Do something\n\nmatch t {\n    Ok(v) \u003d\u003e match t.elapsed(entry) {\n    \tOk(v) \u003d\u003e gbl_println!(ops, \"time elapsed {v}\"),\n    \tErr(e) \u003d\u003e gbl_println!(ops, \"Error computing elapsed time: {e}\"),\n    }\n    Err(e) \u003d\u003e gbl_println!(ops, \"Error getting timestamp: {e}\"),\n}\n```\n\nThe target usage is \n```\nlet t0 \u003d Timestamp::now(entry);\n// Do something\nefi_println!(entry, \"Time elapsed: {}\", t0.elapsed(entry));\n```\nwhich can handle and print both succeeds and error cases",
+      "parentUuid": "52ba687c_9b4ca361",
       "range": {
         "startLine": 131,
         "startChar": 0,

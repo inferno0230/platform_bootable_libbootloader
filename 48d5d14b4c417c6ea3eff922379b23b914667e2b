@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d19fda7a_15cd8966",
+        "filename": "gbl/libefi/src/protocol/timestamp.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-09T16:57:38Z",
+      "side": 1,
+      "message": "Done. Created a new Timestamp object to simplify error handling.",
+      "parentUuid": "38b2d2a0_49ff6ac6",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "48d5d14b4c417c6ea3eff922379b23b914667e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1643b474_1d9b76d0",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "090923c3_747dc5c4",
+        "filename": "gbl/libefi/src/protocol/timestamp.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-09T16:57:38Z",
+      "side": 1,
+      "message": "Done. Added note in Timestamp::elapsed.",
+      "parentUuid": "1643b474_1d9b76d0",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "48d5d14b4c417c6ea3eff922379b23b914667e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e28f6e4_9a17985f",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-05-08T22:43:13Z",
       "side": 1,
       "message": "What do you think about returning a `Result\u003ccore::time::Duration\u003e`? It always feels a little risky doing manual time interpretation from raw integers.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 67
+      },
+      "revId": "48d5d14b4c417c6ea3eff922379b23b914667e2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5956ff9d_d8752757",
+        "filename": "gbl/libefi/src/utils.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-09T16:57:38Z",
+      "side": 1,
+      "message": "Done. Returned by Timestamp::elapse.",
+      "parentUuid": "9e28f6e4_9a17985f",
       "range": {
         "startLine": 110,
         "startChar": 0,
