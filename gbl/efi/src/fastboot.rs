@@ -74,13 +74,17 @@ mod network_fastboot {
         fn accept_new(&mut self) -> bool {
             let efi_entry = self.socket.efi_entry;
             self.socket.poll();
+            if self.socket.check_connection_is_established() {
+                self.socket.set_io_yield_threshold(1024 * 1024); // 1MB
+                let remote = self.socket.get_socket().remote_endpoint().unwrap();
+                efi_println!(efi_entry, "TCP connection from {}", remote);
+                true
+            } else {
             // If not listenining, start listening.
-            // If not connected but it's been `DEFAULT_TIMEOUT`, restart listening in case the
-            // remote client disconnects in the middle of TCP handshake and leaves the socket in a
-            // half open state.
-            if !self.socket.is_listening_or_handshaking()
-                || (!self.socket.check_active()
-                    && self.socket.time_since_last_listen() > DEFAULT_TIMEOUT)
+                // If it's been `DEFAULT_TIMEOUT` in any other state, restart listening in case the
+                // remote client disconnects in the middle of TCP handshake and leaves the socket in
+                // a half open state.
+                if self.socket.is_closed() || self.socket.time_since_last_listen() > DEFAULT_TIMEOUT
             {
                 let _ = self
                     .socket
@@ -89,13 +93,9 @@ mod network_fastboot {
 
                 // TODO(b/368647237): Enable only in Fuchsia context.
                 self.socket.broadcast_fuchsia_fastboot_mdns();
-            } else if self.socket.check_active() {
-                self.socket.set_io_yield_threshold(1024 * 1024); // 1MB
-                let remote = self.socket.get_socket().remote_endpoint().unwrap();
-                efi_println!(efi_entry, "TCP connection from {}", remote);
-                return true;
             }
             false
+            }
         }
     }
 }
