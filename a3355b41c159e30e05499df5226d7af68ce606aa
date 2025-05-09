@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633e0138_48398b34",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-09T01:49:20Z",
+      "side": 1,
+      "message": "@jakobvukalovic@google.com\n\nPlease confirm I\u0027m correct here.",
+      "revId": "a3355b41c159e30e05499df5226d7af68ce606aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
