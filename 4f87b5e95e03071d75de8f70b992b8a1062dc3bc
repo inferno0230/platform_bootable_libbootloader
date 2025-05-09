@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60269ec3_83a58187",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-09T20:43:04Z",
+      "side": 1,
+      "message": "nit: Let\u0027s broadcast the fuchsia mdns packet after here as well. `self.socket.broadcast_fuchsia_fastboot_mdns();`",
+      "range": {
+        "startLine": 97,
+        "startChar": 20,
+        "endLine": 100,
+        "endChar": 95
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0285e7f9_5c3bb2b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "                    // TODO(b/368647237): Enable only in Fuchsia context.\n                    self.socket.broadcast_fuchsia_fastboot_mdns();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f87b5e95e03071d75de8f70b992b8a1062dc3bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
