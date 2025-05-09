@@ -16,6 +16,29 @@
       "message": "How do you know that it is non-null, and valid? The safety comment should explain how and why you know this, not just state it.",
       "revId": "c6997fab667556225cff59f525519097fab55a61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ba687c_9b4ca361",
+        "filename": "gbl/libefi/src/utils.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-09T16:14:47Z",
+      "side": 1,
+      "message": "Just curious, why make `Timestamp` wrap a Result instead of returning a `Result\u003cTimestamp\u003e`?",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 41
+      },
+      "revId": "c6997fab667556225cff59f525519097fab55a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
