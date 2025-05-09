@@ -88,6 +88,30 @@
       },
       "revId": "62e97421a0ad688b1f2f61f2b7763ced13423630",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9efef8b8_72479897",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-09T20:33:20Z",
+      "side": 1,
+      "message": "I see, it\u0027s mentioned in the `accept_new()` doc, I missed that.\n\n\u003e Would this work?\n\nYes, it works well. Uploaded a bit adopted version of your proposal, please take a look.",
+      "parentUuid": "009eb3cd_987e3b37",
+      "range": {
+        "startLine": 375,
+        "startChar": 7,
+        "endLine": 375,
+        "endChar": 68
+      },
+      "revId": "62e97421a0ad688b1f2f61f2b7763ced13423630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
