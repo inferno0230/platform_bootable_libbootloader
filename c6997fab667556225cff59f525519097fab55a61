@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d65a4d_42d4e3de",
+        "filename": "gbl/libefi/src/protocol/timestamp.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2025-05-09T10:48:04Z",
+      "side": 1,
+      "message": "How do you know that it is non-null, and valid? The safety comment should explain how and why you know this, not just state it.",
+      "revId": "c6997fab667556225cff59f525519097fab55a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
