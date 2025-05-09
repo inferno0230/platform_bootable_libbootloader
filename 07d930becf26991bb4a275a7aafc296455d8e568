@@ -34,6 +34,24 @@
       "parentUuid": "ef429d95_ad29e725",
       "revId": "07d930becf26991bb4a275a7aafc296455d8e568",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a1dd84_30ea77be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-09T00:20:56Z",
+      "side": 1,
+      "message": "Interesting, hadn\u0027t thought about that.\n\nRight now we are avoiding using any runtime services as actual runtime services (i.e. after exiting boot services) because it becomes *much* more complicated for an implementation to support - the device now has to carve out some reserved memory space and leave a subset of the UEFI stack running forever. I would lean towards omitting this for now - assuming the timestamp protocol is a preferred timing mechanism - and we can re-visit if we do need to change our minds about runtime services.\n\nBut if there\u0027s another use case during normal GBL operation we can definitely bring this in still.",
+      "parentUuid": "81c4000f_0a8709af",
+      "revId": "07d930becf26991bb4a275a7aafc296455d8e568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
