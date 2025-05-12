@@ -1,0 +1,117 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b76fa59_b9947a18",
+        "filename": "gbl/libopendice/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-12T21:18:44Z",
+      "side": 1,
+      "message": "Actually, the subset of required APIs may differ between Android and GBL, so we might not need to match the flags with Soong here. For example, I don’t see most of the exposed methods/types (i.e  `DicePrincipal`, `DiceDeriveCdiPrivateKeySeed`, `DiceDeriveCdiCertificateId`, etc) being used by the uploaded (next CL) wrappers.\n\nCould we shrink it down to include only the required subset?",
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ebc0c3_57737afe",
+        "filename": "gbl/libopendice/BUILD.open_dice.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-12T21:18:44Z",
+      "side": 1,
+      "message": "nit: remove empty `cxxopts` here and on line 39?",
+      "fixSuggestions": [
+        {
+          "fixId": "a6c45c02_99a1fc33",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libopendice/BUILD.open_dice.bazel",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libopendice/BUILD.open_dice.bazel",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3956687a_ed201d5a",
+        "filename": "gbl/libopendice/bindgen/android/android.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-12T21:18:44Z",
+      "side": 1,
+      "message": "Let\u0027s use AOSP license to be consistent\n\n```\n// Copyright 2025, The Android Open Source Project\n//\n// Licensed under the Apache License, Version 2.0 (the \"License\");\n// you may not use this file except in compliance with the License.\n// You may obtain a copy of the License at\n//\n//     http://www.apache.org/licenses/LICENSE-2.0\n//\n// Unless required by applicable law or agreed to in writing, software\n// distributed under the License is distributed on an \"AS IS\" BASIS,\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n// See the License for the specific language governing permissions and\n// limitations under the License.\n```",
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f2ab56_940c1a82",
+        "filename": "gbl/libopendice/bindgen/android/android.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-12T21:18:44Z",
+      "side": 1,
+      "message": "Do you expect this wrapper file to be extended (e.g., include more headers) in the future?\n\nIf not, we should be able to get rid of it by exposing headers via `exports_files(glob([\"include/**/*.h\"]))` in `BUILD.open_dice.bazel`. Then we can reference it directly as `header \u003d \"@open_dice//:include/dice/android.h\"` in the `libopen_dice_android_bindgen_nostd` Rust bindgen target.",
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616d7117_4ecbe0f8",
+        "filename": "gbl/libopendice/bindgen/dice/dice.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-12T21:18:44Z",
+      "side": 1,
+      "message": "Let\u0027s use AOSP license to be consistent:\n\n```\n// Copyright 2025, The Android Open Source Project\n//\n// Licensed under the Apache License, Version 2.0 (the \"License\");\n// you may not use this file except in compliance with the License.\n// You may obtain a copy of the License at\n//\n//     http://www.apache.org/licenses/LICENSE-2.0\n//\n// Unless required by applicable law or agreed to in writing, software\n// distributed under the License is distributed on an \"AS IS\" BASIS,\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n// See the License for the specific language governing permissions and\n// limitations under the License.\n```",
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
