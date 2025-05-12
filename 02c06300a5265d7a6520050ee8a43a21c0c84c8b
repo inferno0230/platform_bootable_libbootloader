@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb9843d_5643b499",
+        "filename": "gbl/libopendice/src/dice.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-12T21:43:38Z",
+      "side": 1,
+      "message": "Could you please add a link to the original file with a TODO to move bindings into opendice? Applicable to all 3 files added by this CL.",
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac59786c_f38308c6",
+        "filename": "gbl/libopendice/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-12T21:43:38Z",
+      "side": 1,
+      "message": "Should we use `pub mod error` here, or do a `pub use err::{...}` later to ensure that external clients have access to `libopendice::Result`, since it\u0027s part of the public interface?",
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
