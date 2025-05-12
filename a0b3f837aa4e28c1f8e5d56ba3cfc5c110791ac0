@@ -56,6 +56,24 @@
       "message": "Comments after derive lines are lost, and spacing is standardized.\n```suggestion\ndef extract_comment(line: str) -\u003e tuple[str, str]:\n    if \"#\" in line:\n        parts \u003d line.split(\"#\", 1)\n        return parts[0].rstrip(), \"#\" + parts[1].rstrip()\n    return line.rstrip(), \"\"\n\n            base_line, comment \u003d extract_comment(line)\nnew_derive_line \u003d f\"{base_line}#[derive({sorted_derives})]{comment}\\n\"\n```",
       "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc0d58a_230737ad",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-12T18:39:49Z",
+      "side": 1,
+      "message": "Which model do you use for analyzing CLs? Cursor, Claude, something else? How do you hook it in?",
+      "parentUuid": "2d5e022d_8dd4799d",
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
