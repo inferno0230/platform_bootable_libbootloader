@@ -188,6 +188,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2eee63d_938e14cc",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-12T20:55:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ec58262a_8f275b1f",
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be487e4f_00942888",
@@ -201,6 +219,30 @@
       "writtenOn": "2025-05-12T18:14:13Z",
       "side": 1,
       "message": "```suggestion\n    lines_iter \u003d iter(enumerate(f, start\u003d1))\nfor linum, line in lines_iter:\n    if \"#[derive(\" not in line:\n        all_lines.append(line)\n        continue\n\n    derive_block \u003d collect_derive_block(line, lines_iter)\n    match \u003d derive_re.fullmatch(derive_block)\n    if not match:\n        all_lines.append(derive_block)\n        continue\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 41
+      },
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "941479cb_2e36a0aa",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-12T20:55:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "be487e4f_00942888",
       "range": {
         "startLine": 58,
         "startChar": 0,
@@ -414,6 +456,24 @@
       "side": 1,
       "message": "Will add a trailing group to catch anything after the closing bracket.\n\nThis does highlight something else: the regex doesn\u0027t hit on multi-line derive blocks, e.g.\n```\n#[derive(\n    Debug, Default, Copy, Clone, Immutable, IntoBytes, FromBytes, KnownLayout, PartialEq, Eq,\n)]\n```\n\nThere are a few of these in GBL already, but handling them complicates the script. The regex match is fairly straightforward to modify, but it\u0027s no longer possible to modify the file line-by-line, and tracking unexpected derives becomes trickier.\n\nEven though they aren\u0027t an edge case, I\u0027m inclined to ignore multi-line derives for the time being. They aren\u0027t _common_, and it\u0027s a reasonable followup change to make.",
       "parentUuid": "001a75e2_83e3c602",
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96420c65_def8bfa2",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-12T20:55:30Z",
+      "side": 1,
+      "message": "Marking this chain as resolved. Catching and preserving leading and trailing text is trivial.",
+      "parentUuid": "31267f59_d97a1a25",
       "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
