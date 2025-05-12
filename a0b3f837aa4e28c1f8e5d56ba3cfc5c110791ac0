@@ -3,6 +3,128 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "627c1285_7239c6f8",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T19:49:39Z",
+      "side": 1,
+      "message": "nit: global constants should use UPPER_SNAKE naming (https://google.github.io/styleguide/pyguide.html#3164-guidelines-derived-from-guidos-recommendations)",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0bacfe4d_c54596a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/tools/sort_derives.py",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "DERIVE_RE \u003d re.compile(r\"#\\[derive\\((?P\u003cderives\u003e.+?)\\)\\]\\n\")\n"
+            },
+            {
+              "path": "gbl/tools/sort_derives.py",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "EXPECTED_DERIVES: tuple[\n"
+            },
+            {
+              "path": "gbl/tools/sort_derives.py",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "        match \u003d DERIVE_RE.fullmatch(line)\n"
+            },
+            {
+              "path": "gbl/tools/sort_derives.py",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "        invalid_derives: list[str] \u003d [d for d in derives if d not in EXPECTED_DERIVES]\n"
+            },
+            {
+              "path": "gbl/tools/sort_derives.py",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "            sorted_derives \u003d \", \".join(ed for ed in EXPECTED_DERIVES if ed in derives)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee862f2b_245b29c0",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T19:49:39Z",
+      "side": 1,
+      "message": "optional: if we don\u0027t need to explicitly specify the number of elements here, `tuple[str, ...]` might be simpler.",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7dafc66d_ac3865f1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/tools/sort_derives.py",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "expected_derives: tuple[str, ...] \u003d (\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec58262a_8f275b1f",
         "filename": "gbl/tools/sort_derives.py",
         "patchSetId": 1
@@ -43,6 +165,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec2a62c2_1fcb024d",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T19:49:39Z",
+      "side": 1,
+      "message": "optional: for a host script dealing with relatively small input like this, I would generally lean towards simplicity over efficiency, so e.g. in this case just append to `all_lines` unconditionally since it will never make a noticeable difference during execution.\n\nBut that\u0027s personal preference, feel free to keep it in if you prefer or if it is necessary for correct execution.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c627c1_9a9ef8d8",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T19:49:39Z",
+      "side": 1,
+      "message": "nit: I think this can be simplified to `match.group(\"derives\")`",
+      "range": {
+        "startLine": 69,
+        "startChar": 31,
+        "endLine": 69,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2e3dd8d2_4ac8f2ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/tools/sort_derives.py",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "            d.strip() for d in match.group(\"derives\").split(\",\") if d\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d5e022d_8dd4799d",
         "filename": "gbl/tools/sort_derives.py",
         "patchSetId": 1
@@ -72,6 +258,47 @@
       "side": 1,
       "message": "Which model do you use for analyzing CLs? Cursor, Claude, something else? How do you hook it in?",
       "parentUuid": "2d5e022d_8dd4799d",
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001a75e2_83e3c602",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T19:49:39Z",
+      "side": 1,
+      "message": "I think we would probably just fail to match on the line altogether if it contains comments since our regexp looks for the trailing `\\n`.\n\nI don\u0027t necessarily think we need to handle that case unless the code already does it somewhere, but it would be nice to at least identify it. Maybe the regexp can just contain a trailing `(.*)` and if it matches anything the script just throws a not-yet-implemented error?",
+      "parentUuid": "afc0d58a_230737ad",
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6145964e_a18089ad",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T19:49:39Z",
+      "side": 1,
+      "message": "optional: it might be slightly more intuitive to reverse this logic like clang-format does, where the default behavior is to print to stdout and the `-i` flag changes it to modify the files in-place.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 5
+      },
       "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
