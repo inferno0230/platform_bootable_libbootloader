@@ -22,6 +22,30 @@
       },
       "revId": "7b0ba26dc2f31603aebc4299c768f2a2c1e2a74a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b54bb7_e7407c39",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-12T18:47:56Z",
+      "side": 1,
+      "message": "Done. Sure it works.",
+      "parentUuid": "f7522782_2e712f01",
+      "range": {
+        "startLine": 916,
+        "startChar": 0,
+        "endLine": 917,
+        "endChar": 91
+      },
+      "revId": "7b0ba26dc2f31603aebc4299c768f2a2c1e2a74a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
