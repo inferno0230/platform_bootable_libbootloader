@@ -912,7 +912,10 @@ impl Drop for LocatedHandles<'_> {
 #[macro_export]
 macro_rules! efi_print {
     ( $efi_entry:expr, $( $x:expr ),* $(,)? ) => {
-            write!($efi_entry.system_table().con_out().unwrap(), $($x,)*).unwrap()
+        {
+            let mut conout = $efi_entry.system_table().con_out().unwrap();
+            core::fmt::Write::write_fmt(&mut conout, core::format_args!($($x,)*)).unwrap();
+        }
     };
 }
 
