@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b520b8bb_db3d41c8",
+        "filename": "gbl/libopendice/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-12T21:51:33Z",
+      "side": 1,
+      "message": "After thinking about it a bit more — once we move the opendice bindings out of the Virtualization repository, it’ll be important to keep the bindgen setup in sync so that the same wrapper can be reused.",
+      "parentUuid": "6b76fa59_b9947a18",
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7ebc0c3_57737afe",
