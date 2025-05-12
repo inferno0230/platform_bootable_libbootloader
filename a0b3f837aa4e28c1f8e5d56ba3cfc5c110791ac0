@@ -323,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8904154_f8644c9b",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-12T20:41:20Z",
+      "side": 1,
+      "message": "Turns out the parameter for `group` is a default, not a key. `groupdict` is the correct method to call.",
+      "parentUuid": "7274f4a6_532f786b",
+      "range": {
+        "startLine": 69,
+        "startChar": 31,
+        "endLine": 69,
+        "endChar": 59
+      },
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d5e022d_8dd4799d",
