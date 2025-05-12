@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d980cf_b702d736",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-12T20:22:52Z",
+      "side": 1,
+      "message": "Done. Been a while since I wrote G idiomatic python :P",
+      "parentUuid": "627c1285_7239c6f8",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee862f2b_245b29c0",
@@ -119,6 +143,30 @@
           ]
         }
       ],
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77ea9b5_8c8be281",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-12T20:22:52Z",
+      "side": 1,
+      "message": "It\u0027s a mildly annoying side effect of python typing annotations. Tuples are both de-facto immutable lists and field-name-free structs, and the annotation convention is geared more towards the latter.",
+      "parentUuid": "ee862f2b_245b29c0",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 1
+      },
       "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -186,6 +234,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd2abe9_1faeb8ca",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-12T20:22:52Z",
+      "side": 1,
+      "message": "Simplicity over performance it is.",
+      "parentUuid": "ec2a62c2_1fcb024d",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61c627c1_9a9ef8d8",
@@ -223,6 +295,30 @@
           ]
         }
       ],
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7274f4a6_532f786b",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-12T20:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c627c1_9a9ef8d8",
+      "range": {
+        "startLine": 69,
+        "startChar": 31,
+        "endLine": 69,
+        "endChar": 59
+      },
       "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -282,6 +378,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31267f59_d97a1a25",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-12T20:22:52Z",
+      "side": 1,
+      "message": "Will add a trailing group to catch anything after the closing bracket.\n\nThis does highlight something else: the regex doesn\u0027t hit on multi-line derive blocks, e.g.\n```\n#[derive(\n    Debug, Default, Copy, Clone, Immutable, IntoBytes, FromBytes, KnownLayout, PartialEq, Eq,\n)]\n```\n\nThere are a few of these in GBL already, but handling them complicates the script. The regex match is fairly straightforward to modify, but it\u0027s no longer possible to modify the file line-by-line, and tracking unexpected derives becomes trickier.\n\nEven though they aren\u0027t an edge case, I\u0027m inclined to ignore multi-line derives for the time being. They aren\u0027t _common_, and it\u0027s a reasonable followup change to make.",
+      "parentUuid": "001a75e2_83e3c602",
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6145964e_a18089ad",
         "filename": "gbl/tools/sort_derives.py",
         "patchSetId": 1
@@ -293,6 +407,30 @@
       "writtenOn": "2025-05-12T19:49:39Z",
       "side": 1,
       "message": "optional: it might be slightly more intuitive to reverse this logic like clang-format does, where the default behavior is to print to stdout and the `-i` flag changes it to modify the files in-place.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 5
+      },
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757ce4bd_e72a084a",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-12T20:22:52Z",
+      "side": 1,
+      "message": "A quick straw poll shows that `-i/--in-place` is preferred to modifying files by default.",
+      "parentUuid": "6145964e_a18089ad",
       "range": {
         "startLine": 102,
         "startChar": 0,
