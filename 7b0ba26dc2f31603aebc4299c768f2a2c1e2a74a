@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7522782_2e712f01",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T18:39:55Z",
+      "side": 1,
+      "message": "nit: would it work to import Write locally here, e.g. something like:\n\n```\n{\n  use core::fmt::Write as _;\n  write!(...);\n}\n```\n\nJust because https://doc.rust-lang.org/core/fmt/trait.Write.html#method.write_fmt says:\n\n\u003e This method should generally not be invoked manually, but rather through the write! macro itself\n\nbut it sounds like this is more of a recommendation than a warning, so if this is cleanest way to accomplish this it\u0027s fine.",
+      "range": {
+        "startLine": 916,
+        "startChar": 0,
+        "endLine": 917,
+        "endChar": 91
+      },
+      "revId": "7b0ba26dc2f31603aebc4299c768f2a2c1e2a74a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
