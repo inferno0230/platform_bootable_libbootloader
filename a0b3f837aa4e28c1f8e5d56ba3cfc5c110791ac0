@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec58262a_8f275b1f",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1889142
+      },
+      "writtenOn": "2025-05-12T18:14:13Z",
+      "side": 1,
+      "message": "def collect_derive_block(start_line: str, lines_iter) -\u003e str:\n    block \u003d [start_line]\n    while not block[-1].strip().endswith(\")]\"):\n        try:\n            block.append(next(lines_iter))\n        except StopIteration:\n            break  # incomplete derive block\n    return \"\".join(block)",
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be487e4f_00942888",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1889142
+      },
+      "writtenOn": "2025-05-12T18:14:13Z",
+      "side": 1,
+      "message": "```suggestion\n    lines_iter \u003d iter(enumerate(f, start\u003d1))\nfor linum, line in lines_iter:\n    if \"#[derive(\" not in line:\n        all_lines.append(line)\n        continue\n\n    derive_block \u003d collect_derive_block(line, lines_iter)\n    match \u003d derive_re.fullmatch(derive_block)\n    if not match:\n        all_lines.append(derive_block)\n        continue\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 41
+      },
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d5e022d_8dd4799d",
+        "filename": "gbl/tools/sort_derives.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1889142
+      },
+      "writtenOn": "2025-05-12T18:14:13Z",
+      "side": 1,
+      "message": "Comments after derive lines are lost, and spacing is standardized.\n```suggestion\ndef extract_comment(line: str) -\u003e tuple[str, str]:\n    if \"#\" in line:\n        parts \u003d line.split(\"#\", 1)\n        return parts[0].rstrip(), \"#\" + parts[1].rstrip()\n    return line.rstrip(), \"\"\n\n            base_line, comment \u003d extract_comment(line)\nnew_derive_line \u003d f\"{base_line}#[derive({sorted_derives})]{comment}\\n\"\n```",
+      "revId": "a0b3f837aa4e28c1f8e5d56ba3cfc5c110791ac0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
