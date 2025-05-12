@@ -20,6 +20,180 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1d5a9b3_85a2cdfb",
+        "filename": "gbl/libopendice/src/dice.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T23:46:41Z",
+      "side": 1,
+      "message": "nit: prefer to group imports together when possible",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f5a95ae7_63587b0a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libopendice/src/dice.rs",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "use crate::{check_result, error::DiceError};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f264ae77_21dd16f9",
+        "filename": "gbl/libopendice/src/dice.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T23:46:41Z",
+      "side": 1,
+      "message": "optional nit: I usually find it helps readability to separate `use` and `pub use` blocks with a newline to visually call out what we\u0027re publicly exporting.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6074ec4_3de970df",
+        "filename": "gbl/libopendice/src/dice.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T23:46:41Z",
+      "side": 1,
+      "message": "optional nit: it may be difficult to remember when to use `CDI_SIZE` vs `DICE_CDI_SIZE` constants, it could help to not bring the bindgen names into scope at all so that only one of these exists e.g.:\n\n```\nconst CDI_SIZE: usize \u003d opendice_cbor_bindgen::DICE_CDI_SIZE as usize;\n```\n\n(same for other constants and structs below)",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c7eb1f5_9601fa49",
+        "filename": "gbl/libopendice/src/dice.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T23:46:41Z",
+      "side": 1,
+      "message": "Just to check my own understanding, this appears to only be true for `Config::Descriptor`, but `Config::Inline` gets copied into our `DiceInputValues.config_value` field instead is that correct?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3804c869_7cc7670a",
+        "filename": "gbl/libopendice/src/dice.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T23:46:41Z",
+      "side": 1,
+      "message": "nit: @dovs@google.com just landed a little Python script at https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/tools/sort_derives.py which you can run to apply some common recommended ordering to your derive traits, it\u0027s not a huge deal but if you can remember to run it that would be helpful (we have a bug filed to look into automation and/or presubmit checks but right now it\u0027s just manual, no big deal if it gets missed though)",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 38
+      },
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abab1ae9_74b04d9b",
+        "filename": "gbl/libopendice/src/error.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T23:46:41Z",
+      "side": 1,
+      "message": "same re: grouping imports",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ba67f70_927cec4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libopendice/src/error.rs",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "use core::{fmt, result};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac59786c_f38308c6",
         "filename": "gbl/libopendice/src/lib.rs",
         "patchSetId": 1
@@ -31,6 +205,29 @@
       "writtenOn": "2025-05-12T21:43:38Z",
       "side": 1,
       "message": "Should we use `pub mod error` here, or do a `pub use err::{...}` later to ensure that external clients have access to `libopendice::Result`, since it\u0027s part of the public interface?",
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824b79d5_b3ef350c",
+        "filename": "gbl/libopendice/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-12T23:46:41Z",
+      "side": 1,
+      "message": "This looks a bit odd, why can\u0027t we just pass `ctx` directly (or even just `core::ptr::null_mut()`)?\n\nBy taking the address `\u0026mut ctx` here aren\u0027t we creating a `void**` then casting it back to `void*` - is that the intention, that the context is supposed to be a valid (non-null) pointer which itself points to a null pointer?",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 60
+      },
       "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
