@@ -40,6 +40,30 @@
       ],
       "revId": "bfc570651daeec3bf8f12dc28c4dd375672b5a5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c6d2b6_a751b10c",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-13T16:39:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "818efa14_648d9c33",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 338,
+        "endChar": 39
+      },
+      "revId": "bfc570651daeec3bf8f12dc28c4dd375672b5a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
