@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4808abd9_cd587894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2057296
+      },
+      "writtenOn": "2025-05-13T17:22:40Z",
+      "side": 1,
+      "message": "rust unsafe lgtm",
+      "revId": "2ca4da041e937c4a964ecc835a1af96e41c05ab8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
