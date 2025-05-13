@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6176b234_574c30df",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-13T13:57:26Z",
+      "side": 1,
+      "message": "Done. Also moved it under `tcp.is_some() || usb.is_some()` to avoid unnecessary reset in case no transport is available.",
+      "parentUuid": "ab1ca97a_169d8de3",
+      "range": {
+        "startLine": 309,
+        "startChar": 8,
+        "endLine": 309,
+        "endChar": 14
+      },
+      "revId": "7082478aaef988b34306b61076668acc53f575fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97ce176b_0c9a8d5b",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "7082478aaef988b34306b61076668acc53f575fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbe5444_3604cb69",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-13T13:57:26Z",
+      "side": 1,
+      "message": "Added a bit mentioning `watchdog_data` being null is safe in case of 0 `data_size`.",
+      "parentUuid": "97ce176b_0c9a8d5b",
+      "range": {
+        "startLine": 538,
+        "startChar": 19,
+        "endLine": 538,
+        "endChar": 49
+      },
       "revId": "7082478aaef988b34306b61076668acc53f575fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
