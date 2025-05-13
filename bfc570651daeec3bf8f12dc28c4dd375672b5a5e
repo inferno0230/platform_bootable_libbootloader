@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818efa14_648d9c33",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-13T14:58:57Z",
+      "side": 1,
+      "message": "nit: Lets add the `local` channel here as well.",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 338,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8688d517_d0f42c15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 338,
+                "startChar": 0,
+                "endLine": 339,
+                "endChar": 0
+              },
+              "replacement": "    if usb.is_some() || tcp.is_some() || local.is_some() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bfc570651daeec3bf8f12dc28c4dd375672b5a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
