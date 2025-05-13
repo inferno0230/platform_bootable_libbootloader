@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1ca97a_169d8de3",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-13T01:37:33Z",
+      "side": 1,
+      "message": "nit: Can be `let _ \u003d entry. ....`",
+      "range": {
+        "startLine": 309,
+        "startChar": 8,
+        "endLine": 309,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d501f0a2_481d1bf6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "    let _ \u003d entry\n"
+            },
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 310,
+                "endChar": 0
+              },
+              "replacement": "        .inspect_err(|e| efi_println!(entry, \"Failed to reset watchdog. {:?}.\", e));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7082478aaef988b34306b61076668acc53f575fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ce176b_0c9a8d5b",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-13T01:37:33Z",
+      "side": 1,
+      "message": "We haven\u0027t been very thorough in the safety comment in this file. I think here we can say all parameters are valid and no memory is retained by the API.",
+      "range": {
+        "startLine": 538,
+        "startChar": 19,
+        "endLine": 538,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9db53905_fc3ef74f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 538,
+                "startChar": 0,
+                "endLine": 539,
+                "endChar": 0
+              },
+              "replacement": "        // SAFETY: All parameters are valid and no memory is retained by the API.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7082478aaef988b34306b61076668acc53f575fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
