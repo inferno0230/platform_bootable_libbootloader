@@ -13,7 +13,7 @@
 # limitations under the License.
 
 load("@gbl//toolchain:gbl_workspace_util.bzl", "ANDROID_RUST_LINTS")
-load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_proc_macro", "rust_test")
 
 package(
     default_visibility = ["//visibility:public"],
@@ -36,6 +36,17 @@ rust_library(
         "@gbl//libutils",
         "@spin",
         "@zerocopy",
+    ],
+)
+
+rust_proc_macro(
+    name = "libefi_gbl_macros",
+    srcs = glob(["macros/**/*.rs"]),
+    rustc_flags = ANDROID_RUST_LINTS,
+    deps = [
+        "@proc_macro2",
+        "@quote",
+        "@syn",
     ],
 )
 
