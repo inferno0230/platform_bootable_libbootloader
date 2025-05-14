@@ -57,6 +57,24 @@
       "parentUuid": "fb847e22_908d86bc",
       "revId": "7a3ad44b6fa06154c0edb79ddf9b68115fe3ecff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce28388_e5753820",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-14T16:47:52Z",
+      "side": 1,
+      "message": "I think that does document the type a little more precisely so I like the idea, but I do have a few small concerns:\n\n1. Would this make it harder for UEFI firmware to implement? It looks like `char8_t` is only standard starting in C23 (http://go/cppref/c/string/multibyte/char8_t), so I doubt most firmware codebases will support it natively. However, it\u0027s probably not too hard for them to just do something like `typedef uint8_t char8_t`?\n\n2. We should be consistent with upstream protocols - it looks like https://uefi.org/specs/UEFI/2.10/02_Overview.html#data-types defines `CHAR8` for ASCII strings but it\u0027s not defined as far as I can tell what C type they think `CHAR8` should map to. Are you able to tell what underlying C type the compiler uses for `CHAR8`?",
+      "parentUuid": "fb847e22_908d86bc",
+      "revId": "7a3ad44b6fa06154c0edb79ddf9b68115fe3ecff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
