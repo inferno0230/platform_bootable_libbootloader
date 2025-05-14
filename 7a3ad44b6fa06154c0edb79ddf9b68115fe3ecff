@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb847e22_908d86bc",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-14T00:05:30Z",
+      "side": 1,
+      "message": "nit: Im thinking about changing `const uint8_t* subreason` to `const char8_t* subreason` to make it a bit easier to read. Any reasons not to do so?",
+      "revId": "7a3ad44b6fa06154c0edb79ddf9b68115fe3ecff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
