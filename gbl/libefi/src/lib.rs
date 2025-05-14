@@ -70,6 +70,9 @@ pub mod local_session;
 pub mod protocol;
 pub mod utils;
 
+/// EFI backed implementations for profiling framework.
+pub mod profiling;
+
 #[cfg(not(test))]
 use core::{fmt::Write, panic::PanicInfo};
 

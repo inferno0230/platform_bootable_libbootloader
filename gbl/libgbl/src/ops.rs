@@ -21,6 +21,7 @@ use crate::{
     gbl_avb::state::{BootStateColor, KeyValidationStatus},
     gbl_println,
     partition::{check_part_unique, read_unique_partition, write_unique_partition, GblDisk},
+    profiling::ProfileBackend,
 };
 pub use abr::{set_one_shot_bootloader, set_one_shot_recovery, SlotIndex};
 use core::{ffi::CStr, fmt::Write, num::NonZeroUsize, ops::DerefMut, result::Result};
@@ -482,6 +483,9 @@ pub trait GblOps<'a, 'd> {
         };
         gbl_println!(self, "{s}");
     }
+
+    /// Provides backend specific hooks for profiling.
+    fn get_profiling_backend(&self) -> impl ProfileBackend;
 }
 
 /// Prints the stack usage at the callsite.
@@ -781,6 +785,10 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
     ) -> Result<(), Error> {
         // Ramboot should not need this.
         unreachable!();
+    }
+
+    fn get_profiling_backend(&self) -> impl ProfileBackend {
+        self.ops.get_profiling_backend()
     }
 }
 
