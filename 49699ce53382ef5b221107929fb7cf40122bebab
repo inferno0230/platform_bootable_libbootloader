@@ -173,6 +173,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc9a804d_cf5cd38f",
+        "filename": "gbl/libefi/macros/gbl_profile.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-15T20:22:09Z",
+      "side": 1,
+      "message": "One problem with proc macros that I have been completely unable to figure out is that something in our toolchain seems to be dropping line numbers, such that any function decorated by this macro will lose its line information and only report the `#[gbl_profile]` line number. Given that some Android folks are working on enabling debugging GBL, I think this might become problematic and we\u0027d have to solve this before using proc macros.\n\nWhat does this macro give us that we can\u0027t do just by instantiating a `Profiler` object ourselves in any function we want to trace?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 18
+      },
+      "revId": "49699ce53382ef5b221107929fb7cf40122bebab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef6f48c5_defb0e38",
         "filename": "gbl/libefi/src/profiling.rs",
         "patchSetId": 5
