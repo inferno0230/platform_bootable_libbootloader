@@ -34,6 +34,24 @@
       "parentUuid": "394574e6_61f8a909",
       "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d59839_beaf3169",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-15T20:42:07Z",
+      "side": 1,
+      "message": "I\u0027m not too sure TBH, I haven\u0027t done much with secure erasing of data from memory.\n\nI think as much as possible we should use existing libraries though since this seems like fairly delicate stuff. The OpenDice comments indicate that BoringSSL has a `OPENSSL_cleanse` function, do we have access to that?",
+      "parentUuid": "a9c95115_ce26d9bb",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
