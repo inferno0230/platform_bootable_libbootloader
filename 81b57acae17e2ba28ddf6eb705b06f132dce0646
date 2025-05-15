@@ -81,6 +81,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a320c3b_4add665d",
+        "filename": "gbl/libopendice/BUILD.open_dice.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-15T14:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ebc0c3_57737afe",
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3956687a_ed201d5a",
@@ -98,6 +116,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "555e1879_ad015b89",
+        "filename": "gbl/libopendice/bindgen/android/android.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-15T14:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3956687a_ed201d5a",
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d20feb0c_0bdb1770",
@@ -111,6 +147,30 @@
       "writtenOn": "2025-05-12T21:42:45Z",
       "side": 1,
       "message": "I\u0027m not exactly sure what caused it, but working with libavb I saw bindgen throw this warning when using `#pragma once`:\n\n```\nclang diag: external/avb/rust/bindgen/avb.h:17:9: warning: #pragma once in main\n```\n\nso I switched to `#ifndef` guards instead - might be worth doing the same here too just in case it matters.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9faec4d6_641b6b0e",
+        "filename": "gbl/libopendice/bindgen/android/android.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-15T14:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d20feb0c_0bdb1770",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -173,6 +233,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab73cf1_0c261b67",
+        "filename": "gbl/libopendice/bindgen/android/android.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-15T14:17:26Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "79932b00_1d7a349d",
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3434b1d_6de336fd",
+        "filename": "gbl/libopendice/bindgen/android/android.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-15T14:17:26Z",
+      "side": 1,
+      "message": "IMO, it can be removed.",
+      "parentUuid": "d2f2ab56_940c1a82",
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "616d7117_4ecbe0f8",
@@ -190,6 +286,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c62f23_4fddd124",
+        "filename": "gbl/libopendice/bindgen/dice/dice.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-15T14:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "616d7117_4ecbe0f8",
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f48cc39_051f2ea8",
@@ -203,6 +317,24 @@
       "writtenOn": "2025-05-12T21:42:45Z",
       "side": 1,
       "message": "Same re: `#ifndef`",
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cca4032_ec887a46",
+        "filename": "gbl/libopendice/bindgen/dice/dice.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-15T14:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f48cc39_051f2ea8",
       "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -238,6 +370,24 @@
           ]
         }
       ],
+      "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80129d7_b35b2fad",
+        "filename": "gbl/libopendice/bindgen/dice/dice.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-05-15T14:17:26Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "77c77bf1_74d2be28",
       "revId": "81b57acae17e2ba28ddf6eb705b06f132dce0646",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
