@@ -16,14 +16,23 @@
 
 use crate::{android_boot::load::split, constants::PAGE_SIZE, gbl_println, GblOps, KiB};
 use avb::SlotVerifyData;
+use avb_bindgen::{
+    avb_vbmeta_image_header_to_host_byte_order, AvbVBMetaImageHeader, AVB_MAGIC, AVB_MAGIC_LEN,
+};
 use bootparams::bootconfig::BootConfigBuilder;
 use core::{
     ffi::CStr,
     fmt::Write,
     mem::{align_of, size_of},
 };
+use crypto::Sha512;
 use fdt::{fdt_encode_cell_sized_property, std_props, Fdt};
 use liberror::{Error, Result};
+use opendice::{
+    bcc_format_config_descriptor,
+    dice::{Config, DiceMode, InputValues, HASH_SIZE, HIDDEN_SIZE},
+    dice_android_handover_main_flow, DiceConfigValues,
+};
 use safemath::SafeNum;
 use static_assertions::const_assert;
 use zerocopy::{FromBytes, Immutable, IntoBytes, KnownLayout};
@@ -44,6 +53,33 @@ const fn align_up_const(size: usize, alignment: usize) -> usize {
 pub(crate) trait AVFVerificationData {
     /// Returns the vendor hashtree digest if it exists.
     fn vendor_hashtree_digest(&self) -> Option<&[u8]>;
+
+    /// Returns the root vbmeta hash.
+    fn vbmeta_digest(&self) -> [u8; HASH_SIZE];
+
+    /// Returns the hash of the vbmeta public key
+    fn public_key_digest(&self) -> Result<[u8; HASH_SIZE]>;
+}
+
+fn parse_vbmeta_header(data: &[u8]) -> Result<(AvbVBMetaImageHeader, &[u8])> {
+    let (header_raw, rest) =
+        data.split_at_checked(size_of::<AvbVBMetaImageHeader>()).ok_or(Error::InvalidInput)?;
+    if !header_raw.starts_with(&AVB_MAGIC[..AVB_MAGIC_LEN as usize]) {
+        return Err(Error::InvalidInput.into());
+    }
+    let mut header = AvbVBMetaImageHeader::default();
+    // SAFETY: `header_raw` is at least `AVB_VBMETA_HEADER_SIZE` bytes long, so it is valid for
+    // reads of that size. It is aligned and corresponds to a valid serialized
+    // `AvbVBMetaImageHeader`. `header` is a properly initialized `AvbVBMetaImageHeader` and its
+    // mutable reference is valid. The C function is not expected to read or write outside of
+    // `AVB_VBMETA_HEADER_SIZE`.
+    unsafe {
+        avb_vbmeta_image_header_to_host_byte_order(
+            header_raw.as_ptr() as *const AvbVBMetaImageHeader,
+            &mut header,
+        )
+    };
+    Ok((header, rest))
 }
 
 impl AVFVerificationData for SlotVerifyData<'_> {
@@ -55,6 +91,27 @@ impl AVFVerificationData for SlotVerifyData<'_> {
         // https://cs.android.com/android/platform/superproject/main/+/main:packages/modules/Virtualization/docs/microdroid_vendor_modules.md,
         const HASHTREE_DIGEST_PROPNAME: &str = "com.android.build.microdroid-vendor.root_digest";
         self.vbmeta_data().iter().find_map(|data| data.get_property_value(HASHTREE_DIGEST_PROPNAME))
+    }
+
+    fn vbmeta_digest(&self) -> [u8; HASH_SIZE] {
+        self.calculate_sha512_digest()
+    }
+
+    fn public_key_digest(&self) -> Result<[u8; HASH_SIZE]> {
+        let mut ctx = Sha512::new();
+        for data in self.vbmeta_data().into_iter().filter(|d| {
+            matches!(d.partition_name().to_str().unwrap_or_default(), "vbmeta" | "vbmeta_system")
+        }) {
+            let (header, rest) = parse_vbmeta_header(data.data())?;
+            let pk_start =
+                SafeNum::from(header.authentication_data_block_size) + header.public_key_offset;
+            let pk_end: usize = (pk_start + header.public_key_size)
+                .try_into()
+                .map_err(Error::ArithmeticOverflow)?;
+            let pk_start: usize = pk_start.try_into().map_err(Error::ArithmeticOverflow)?;
+            ctx.update(rest.get(pk_start..pk_end).ok_or(Error::OutOfRange)?);
+        }
+        Ok(ctx.finish())
     }
 }
 
@@ -239,10 +296,9 @@ fn write_pvmfw_config<'a, 'b>(
     let (header, entries) = PvmfwConfHeader::init_padded_prefix_mut(config_out)?;
 
     // Write pvmfw config entries
-    let (ref_dt_len, ref_dt_padded_len, _rest) =
-        pvmfw_build_reference_dt(ops, entries, verify_data)?;
-    // Empty entries except reference dt
-    let entry_sizes = [(0, 0), (0, 0), (0, 0), (ref_dt_len, ref_dt_padded_len)];
+    let (bcc_len, bcc_padded_len, rest) = pvmfw_build_dice_handover(ops, entries, verify_data)?;
+    let (ref_dt_len, ref_dt_padded_len, _) = pvmfw_build_reference_dt(ops, rest, verify_data)?;
+    let entry_sizes = [(bcc_len, bcc_padded_len), (0, 0), (0, 0), (ref_dt_len, ref_dt_padded_len)];
 
     // Finally, update header config entries
     header.set_config_entries(entry_sizes)?;
@@ -351,6 +407,55 @@ pub fn avf_update_bootconfig<'a, 'b>(
     Ok(())
 }
 
+/// Prepare the DICE handover config entry of pvmfw
+fn pvmfw_build_dice_handover<'a, 'b, 'c>(
+    ops: &mut impl GblOps<'a, 'b>,
+    output_buffer: &'c mut [u8],
+    verify_data: &impl AVFVerificationData,
+) -> Result<(usize, usize, &'c mut [u8])> {
+    const MAX_CONFIG_SIZE: usize = 64; // Enough for our config descriptor
+    const VENDOR_HANDOVER_SIZE: usize = KiB!(1); // Enough for vendor DICE handover
+
+    // Get vendor handover
+    let mut vendor_handover_buffer = [0u8; VENDOR_HANDOVER_SIZE];
+    let vendor_handover = ops.avf_read_vendor_dice_handover(&mut vendor_handover_buffer)?;
+
+    // Determine dice mode
+    let mode = match ops
+        .avb_read_is_device_unlocked()
+        .map_err(|_| Error::Other(Some("error reading device unlock state")))?
+    {
+        true => DiceMode::kDiceModeMaintenance,
+        false => DiceMode::kDiceModeNormal,
+    };
+
+    let code = verify_data.vbmeta_digest();
+    let authority = verify_data.public_key_digest()?;
+    let hidden = [0u8; HIDDEN_SIZE]; // Leave hidden input empty.
+
+    // Create config
+    let config_values = DiceConfigValues {
+        component_name: Some(c"pvmfw"),
+        resettable: true,
+        rkp_vm_marker: true,
+        ..Default::default()
+    };
+
+    let mut conf_desc_buffer = [0u8; MAX_CONFIG_SIZE];
+    let conf_size = bcc_format_config_descriptor(&config_values, &mut conf_desc_buffer)
+        .map_err(Error::DiceError)?;
+    let config_desc = Config::Descriptor(&conf_desc_buffer[..conf_size]);
+
+    // Get next handover
+    let input_values = InputValues::new(code, config_desc, authority, mode, hidden);
+    let entry_size =
+        dice_android_handover_main_flow(&vendor_handover, &input_values, output_buffer)
+            .map_err(Error::DiceError)?;
+
+    let (entry_padded_size, rest) = pad_entry_split_rest(output_buffer, entry_size)?;
+    Ok((entry_size, entry_padded_size, rest))
+}
+
 #[cfg(test)]
 pub(crate) mod test {
     use super::*;
@@ -362,9 +467,23 @@ pub(crate) mod test {
 
     struct TestVerifyData<T: AsRef<[u8]>>(Option<T>);
 
+    fn sha512(data: &[u8]) -> [u8; HASH_SIZE] {
+        let mut ctx = Sha512::new();
+        ctx.update(data);
+        ctx.finish()
+    }
+
     impl<T: AsRef<[u8]>> AVFVerificationData for TestVerifyData<T> {
         fn vendor_hashtree_digest(&self) -> Option<&[u8]> {
             self.0.as_ref().map(|t| t.as_ref())
+        }
+
+        fn vbmeta_digest(&self) -> [u8; HASH_SIZE] {
+            sha512(&[1, 2, 3, 4, 5])
+        }
+
+        fn public_key_digest(&self) -> Result<[u8; HASH_SIZE]> {
+            Ok(sha512(&[5, 4, 3, 2, 1]))
         }
     }
 
@@ -397,11 +516,28 @@ pub(crate) mod test {
         (partition, align_up(fill_count, PAGE_SIZE).unwrap() + PvmfwConfHeader::PADDED_SIZE)
     }
 
+    pub(crate) const DUMMY_VENDOR_HANDOVER: [u8; 99] = [
+        0xa3, // CDI attest
+        0x01, 0x58, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, // CDI seal
+        0x02, 0x58, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, // DICE chain
+        0x03, 0x82, 0xa6, 0x01, 0x02, 0x03, 0x27, 0x04, 0x02, 0x20, 0x01, 0x21, 0x40, 0x22, 0x40,
+        0x84, 0x40, 0xa0, 0x40, 0x40,
+        // 8-bytes of trailing data that aren't part of the DICE chain.
+        0x84, 0x41, 0x55, 0xa0, 0x42, 0x11, 0x22, 0x40,
+    ];
+
     #[test]
     fn test_build_pvmfw_data_region() {
         let mut out_pvmfw_buf = AlignedBuffer::new(0x100000, PVMFW_DATA_ALIGNMENT);
         let storage = FakeGblOpsStorage::default();
         let mut ops = FakeGblOps::new(&storage);
+        ops.avf_is_supported = true;
+        ops.avb_ops.unlock_state = Ok(true);
+        ops.avf_vendor_dice_handover = Some(&DUMMY_VENDOR_HANDOVER[..]);
         let testdigest = TestVerifyData(Some([1, 2, 3, 4, 5]));
 
         const FILL_VALUE: u8 = 0xAB;
@@ -458,16 +594,23 @@ pub(crate) mod test {
         let storage = FakeGblOpsStorage::default();
         let mut ops = FakeGblOps::new(&storage);
         ops.avf_is_supported = true;
+        ops.avb_ops.unlock_state = Ok(true);
+        ops.avf_vendor_dice_handover = Some(&DUMMY_VENDOR_HANDOVER[..]);
         let testdigest = TestVerifyData(Some([1, 2, 3, 4, 5]));
 
         let sz = write_pvmfw_config(&mut ops, &mut buf, &testdigest).unwrap();
         let header = PvmfwConfHeader::ref_from_prefix(&buf).unwrap().0;
+
         let exp_refdt_size = 0xd3u32;
+        let exp_handover_size = 0x243u32;
+        let exp_refdt_offset = (PvmfwConfHeader::PADDED_SIZE
+            + align_up(exp_handover_size as usize, PvmfwConfEntry::ALIGNMENT).unwrap())
+            as u32;
         let expected_entries = [
-            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 0 },
-            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 0 },
-            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 0 },
-            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: exp_refdt_size },
+            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: exp_handover_size },
+            PvmfwConfEntry { offset: exp_refdt_offset, size: 0 },
+            PvmfwConfEntry { offset: exp_refdt_offset, size: 0 },
+            PvmfwConfEntry { offset: exp_refdt_offset, size: exp_refdt_size },
         ];
         let expected_header = PvmfwConfHeader {
             magic: PvmfwConfHeader::MAGIC,
