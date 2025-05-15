@@ -16,14 +16,21 @@
 
 use super::load::BootImageV3Info;
 use crate::android_boot::load::split;
-use crate::{gbl_println, GblOps, KiB, Result};
+use crate::{constants::PAGE_SIZE, gbl_println, GblOps, KiB, Result};
 use avb::SlotVerifyData;
+use avb_bindgen::{avb_vbmeta_image_header_to_host_byte_order, AvbVBMetaImageHeader};
 use bootparams::bootconfig::BootConfigBuilder;
 use core::ffi::CStr;
 use core::fmt::Write;
 use core::mem::{align_of, size_of};
+use crypto::Sha512Ctx;
 use fdt::{fdt_encode_cell_sized_property, std_props, Fdt};
 use liberror::Error;
+use opendice::{
+    bcc_format_config_descriptor,
+    dice::{Config, DiceMode, InputValues, HASH_SIZE, HIDDEN_SIZE},
+    dice_android_handover_main_flow, DiceConfigValues,
+};
 use safemath::SafeNum;
 use static_assertions::const_assert;
 use zerocopy::{Immutable, IntoBytes};
@@ -77,7 +84,7 @@ pub fn pvmfw_place_in_memory<'a, 'b, T>(
     output_buffer: &mut [u8],
     ops: &mut impl GblOps<'a, 'b>,
     pvmfw_partition_buf: &[u8],
-    vendor_digest: &impl HashtreeDigest,
+    vendor_digest: &impl AVBVerificationData,
     host_fdt: &mut Fdt<T>,
 ) -> Result<usize>
 where
@@ -100,7 +107,13 @@ where
 
     // Append the pvmfw configuration data and update host dt
     let config_size = write_pvmfw_config(config, ops, vendor_digest, host_fdt)?;
-    let total_size = config_size + pvmfw_bin_size;
+    // Size must be aligned to the page size used by the hypervisor
+    let total_size = align_up(
+        (SafeNum::from(pvmfw_bin_size) + config_size)
+            .try_into()
+            .map_err(Error::ArithmeticOverflow)?,
+        PAGE_SIZE,
+    )?;
     pkvm_describe_pvmfw_resvmem(host_fdt, &output_buffer[..total_size])?;
 
     gbl_println!(ops, "AVF: init success");
@@ -218,7 +231,7 @@ impl PvmfwConfHeader {
 fn write_pvmfw_config<'a, 'b, T>(
     config_out: &mut [u8],
     ops: &mut impl GblOps<'a, 'b>,
-    vendor_digest: &impl HashtreeDigest,
+    vendor_digest: &impl AVBVerificationData,
     host_fdt: &mut Fdt<T>,
 ) -> Result<usize>
 where
@@ -230,28 +243,58 @@ where
     }
 
     // Write pvmfw config entries
-    let (ref_dt_len, ref_dt_padded_len, _rest) =
-        pvmfw_build_reference_dt(entries, ops, vendor_digest, host_fdt)?;
-    // Empty entries except reference dt
-    let entry_sizes = [(0, 0), (0, 0), (0, 0), (ref_dt_len, ref_dt_padded_len)];
+    let (bcc_len, bcc_padded_len, rest) = pvmfw_build_dice_handover(entries, ops, vendor_digest)?;
+    let (ref_dt_len, ref_dt_padded_len, _) =
+        pvmfw_build_reference_dt(rest, ops, vendor_digest, host_fdt)?;
+    let entry_sizes = [(bcc_len, bcc_padded_len), (0, 0), (0, 0), (ref_dt_len, ref_dt_padded_len)];
 
     // Finally, create header and write it with padding to the header buffer.
     let header = PvmfwConfHeader::new(&entry_sizes)?;
     let (header_buf, header_buf_pad) = split(header_buf, header.as_bytes().len())?;
     header_buf.copy_from_slice(header.as_bytes());
     header_buf_pad.fill(0u8);
+
     Ok(header.total_size.try_into()?)
 }
 
-/// Represents an object that may contain a hashtree digest.
-pub trait HashtreeDigest {
-    /// Returns the object's hashtree digest if it exists.
-    fn digest(&self) -> Option<&[u8]>;
+/// Represents an object contains AVB verification data
+pub(crate) trait AVBVerificationData {
+    /// Returns the vendor hashtree digest if it exists.
+    fn vendor_hashtree_digest(&self) -> Option<&[u8]>;
+
+    /// Returns the root vbmeta hash.
+    fn vbmeta_digest(&self) -> [u8; HASH_SIZE];
+
+    /// Returns the hash of the vbmeta public key
+    fn public_key_digest(&self) -> Result<[u8; HASH_SIZE]>;
 }
 
-impl HashtreeDigest for SlotVerifyData<'_> {
+fn parse_vbmeta_header(data: &[u8]) -> Result<(AvbVBMetaImageHeader, &[u8])> {
+    const AVB_VBMETA_HEADER_SIZE: usize = size_of::<AvbVBMetaImageHeader>();
+    const AVB_VBMETA_HEADER_MAGIC: &[u8; 4] = b"AVB0";
+
+    if data.len() < AVB_VBMETA_HEADER_SIZE || !data.starts_with(AVB_VBMETA_HEADER_MAGIC) {
+        return Err(Error::InvalidInput.into());
+    }
+    let (header_raw, rest) = data.split_at(AVB_VBMETA_HEADER_SIZE);
+    let mut header = AvbVBMetaImageHeader::default();
+    // SAFETY: `header_raw` is at least `AVB_VBMETA_HEADER_SIZE` bytes long, so it is valid for
+    // reads of that size. It is aligned and corresponds to a valid serialized
+    // `AvbVBMetaImageHeader`. `header` is a properly initialized `AvbVBMetaImageHeader` and its
+    // mutable reference is valid. The C function is not expected to read or write outside of
+    // `AVB_VBMETA_HEADER_SIZE`.
+    unsafe {
+        avb_vbmeta_image_header_to_host_byte_order(
+            header_raw.as_ptr() as *const AvbVBMetaImageHeader,
+            &mut header,
+        )
+    };
+    Ok((header, rest))
+}
+
+impl AVBVerificationData for SlotVerifyData<'_> {
     /// Extract the vendor hashtree digest from VB meta property.
-    fn digest(&self) -> Option<&[u8]> {
+    fn vendor_hashtree_digest(&self) -> Option<&[u8]> {
         // In order to successfully boot a Microdroid pVM with a vendor partition, the bootloader
         // must add the hashtree digest of the vendor image as a device tree property value.
         // See details:
@@ -267,6 +310,29 @@ impl HashtreeDigest for SlotVerifyData<'_> {
             }
         }
         None
+    }
+
+    fn vbmeta_digest(&self) -> [u8; HASH_SIZE] {
+        self.calculate_sha512_digest()
+    }
+
+    fn public_key_digest(&self) -> Result<[u8; HASH_SIZE]> {
+        let mut ctx = Sha512Ctx::new();
+        for data in self.vbmeta_data() {
+            let part_name = data.partition_name().to_str().unwrap_or_default();
+            if part_name != "vbmeta" && part_name != "vbmeta_system" {
+                continue;
+            }
+            let (header, rest) = parse_vbmeta_header(data.data())?;
+            let pk_start =
+                SafeNum::from(header.authentication_data_block_size) + header.public_key_offset;
+            let pk_end: usize = (pk_start + header.public_key_size)
+                .try_into()
+                .map_err(Error::ArithmeticOverflow)?;
+            let pk_start: usize = pk_start.try_into().map_err(Error::ArithmeticOverflow)?;
+            ctx.update(&rest.get(pk_start..pk_end).ok_or(Error::OutOfRange)?);
+        }
+        Ok(ctx.finish())
     }
 }
 
@@ -284,15 +350,14 @@ const VENDOR_HASH_PROP: &CStr = c"vendor_hashtree_descriptor_root_digest";
 
 /// Write an FDT (the VM reference DT) to the output buffer and return its size, its padded size,
 /// and the unused portion of the buffer.
-fn pvmfw_build_reference_dt<'a, 'b, 'c, T, U>(
+fn pvmfw_build_reference_dt<'a, 'b, 'c, T>(
     output_buffer: &'c mut [u8],
     ops: &mut impl GblOps<'a, 'b>,
-    vendor_digest: &U,
+    verify_data: &impl AVBVerificationData,
     host_dt: &mut Fdt<T>,
 ) -> Result<(usize, usize, &'c mut [u8])>
 where
     T: AsMut<[u8]> + AsRef<[u8]>,
-    U: HashtreeDigest,
 {
     let mut ref_dt = Fdt::new_empty(&mut *output_buffer)?;
     // Reference DT nodes must be present
@@ -316,7 +381,7 @@ where
     }
 
     // Write the vendor hashtree digest value
-    let hashtree_digest = vendor_digest.digest();
+    let hashtree_digest = verify_data.vendor_hashtree_digest();
     if let Some(digest) = hashtree_digest {
         ref_dt.set_property(REF_DT_AVF_PATH, VENDOR_HASH_PROP, digest)?;
         host_dt.set_property(HOST_DT_AVF_PATH, VENDOR_HASH_PROP, digest)?;
@@ -353,6 +418,53 @@ pub fn avf_update_bootconfig<'a, 'b>(
     Ok(())
 }
 
+/// Prepare the DICE handover config entry of pvmfw
+fn pvmfw_build_dice_handover<'a, 'b, 'c>(
+    output_buffer: &'c mut [u8],
+    ops: &mut impl GblOps<'a, 'b>,
+    verify_data: &impl AVBVerificationData,
+) -> Result<(usize, usize, &'c mut [u8])> {
+    const MAX_CONFIG_SIZE: usize = 64; // Enough for our config descriptor
+    const VENDOR_HANDOVER_SIZE: usize = KiB!(1); // Enough for vendor DICE handover
+
+    // Get vendor handover
+    let mut vendor_handover_buffer = [0u8; VENDOR_HANDOVER_SIZE];
+    let vendor_handover = ops.avf_read_vendor_dice_handover(&mut vendor_handover_buffer)?;
+
+    // Determine dice mode
+    let mode = if ops.avb_read_is_device_unlocked()? {
+        DiceMode::kDiceModeMaintenance
+    } else {
+        DiceMode::kDiceModeNormal
+    };
+
+    let code = verify_data.vbmeta_digest();
+    let authority = verify_data.public_key_digest()?;
+    let hidden = [0u8; HIDDEN_SIZE]; // Leave hidden input empty.
+
+    // Create config
+    let config_values = DiceConfigValues {
+        component_name: Some(c"pvmfw"),
+        resettable: true,
+        rkp_vm_marker: true,
+        ..Default::default()
+    };
+
+    let mut conf_desc_buffer = [0u8; MAX_CONFIG_SIZE];
+    let conf_size = bcc_format_config_descriptor(&config_values, &mut conf_desc_buffer)
+        .map_err(Error::DiceError)?;
+    let config_desc = Config::Descriptor(&conf_desc_buffer[..conf_size]);
+
+    // Get next handover
+    let input_values = InputValues::new(code, config_desc, authority, mode, hidden);
+    let entry_size =
+        dice_android_handover_main_flow(&vendor_handover, &input_values, output_buffer)
+            .map_err(Error::DiceError)?;
+
+    let (entry_padded_size, rest) = pad_entry_split_rest(output_buffer, entry_size)?;
+    Ok((entry_size, entry_padded_size, rest))
+}
+
 #[cfg(test)]
 mod test {
     use super::*;
@@ -360,11 +472,25 @@ mod test {
     use crate::ops::test::{FakeGblOps, FakeGblOpsStorage};
     use libtestutils::AlignedBuffer;
 
-    struct TestHashDigest<T: AsRef<[u8]>>(Option<T>);
+    struct TestVerifyData<T: AsRef<[u8]>>(Option<T>);
 
-    impl<T: AsRef<[u8]>> HashtreeDigest for TestHashDigest<T> {
-        fn digest(&self) -> Option<&[u8]> {
+    fn sha512(data: &[u8]) -> [u8; HASH_SIZE] {
+        let mut ctx = Sha512Ctx::new();
+        ctx.update(data);
+        ctx.finish()
+    }
+
+    impl<T: AsRef<[u8]>> AVBVerificationData for TestVerifyData<T> {
+        fn vendor_hashtree_digest(&self) -> Option<&[u8]> {
             self.0.as_ref().map(|t| t.as_ref())
+        }
+
+        fn vbmeta_digest(&self) -> [u8; HASH_SIZE] {
+            sha512(&[1, 2, 3, 4, 5])
+        }
+
+        fn public_key_digest(&self) -> Result<[u8; HASH_SIZE]> {
+            Ok(sha512(&[5, 4, 3, 2, 1]))
         }
     }
 
@@ -390,12 +516,29 @@ mod test {
         partition
     }
 
+    const DUMMY_HANDOVER: [u8; 99] = [
+        0xa3, // CDI attest
+        0x01, 0x58, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, // CDI seal
+        0x02, 0x58, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, // DICE chain
+        0x03, 0x82, 0xa6, 0x01, 0x02, 0x03, 0x27, 0x04, 0x02, 0x20, 0x01, 0x21, 0x40, 0x22, 0x40,
+        0x84, 0x40, 0xa0, 0x40, 0x40,
+        // 8-bytes of trailing data that aren't part of the DICE chain.
+        0x84, 0x41, 0x55, 0xa0, 0x42, 0x11, 0x22, 0x40,
+    ];
+
     #[test]
     fn test_pvmfw_place_in_memory() {
         let mut out_pvmfw_buf = AlignedBuffer::new(0x100000, PAGE_SIZE);
         let storage = FakeGblOpsStorage::default();
         let mut ops = FakeGblOps::new(&storage);
-        let testdigest = TestHashDigest(Some([1, 2, 3, 4, 5]));
+        ops.avf_is_supported = true;
+        ops.avb_ops.unlock_state = Ok(true);
+        ops.avf_vendor_dice_handover = Some(&DUMMY_HANDOVER[..]);
+        let testdigest = TestVerifyData(Some([1, 2, 3, 4, 5]));
         let mut host_dt = Fdt::new_empty([0u8; 512]).unwrap();
 
         const FILL_VALUE: u8 = 0xAB;
@@ -418,7 +561,7 @@ mod test {
         let mut out_pvmfw_buf = AlignedBuffer::new(0x100000, PAGE_SIZE);
         let storage = FakeGblOpsStorage::default();
         let mut ops = FakeGblOps::new(&storage);
-        let testdigest = TestHashDigest(Some(&[][..]));
+        let testdigest = TestVerifyData(Some(&[][..]));
         let mut host_dt = Fdt::new_empty([0u8; 256]).unwrap();
 
         let mut pvmfw_partition = [0u8; 0x1000];
@@ -468,19 +611,28 @@ mod test {
 
     #[test]
     fn test_write_pvmfw_config() {
-        let mut buf = AlignedBuffer::new(1000, PAGE_SIZE);
+        let mut buf = AlignedBuffer::new(1024, PAGE_SIZE);
         let storage = FakeGblOpsStorage::default();
         let mut ops = FakeGblOps::new(&storage);
-        let testdigest = TestHashDigest(Some([1, 2, 3, 4, 5]));
+        ops.avf_is_supported = true;
+        ops.avb_ops.unlock_state = Ok(true);
+        ops.avf_vendor_dice_handover = Some(&DUMMY_HANDOVER[..]);
+        let testdigest = TestVerifyData(Some([1, 2, 3, 4, 5]));
         let mut host_dt = Fdt::new_empty([0u8; 256]).unwrap();
 
         let size = write_pvmfw_config(&mut buf, &mut ops, &testdigest, &mut host_dt).unwrap();
         let header: &PvmfwConfHeader = unsafe { &*(buf.as_ptr() as *const PvmfwConfHeader) };
+
+        let exp_refdt_size = 0xd3u32;
+        let exp_handover_size = 0x243u32;
+        let exp_refdt_offset = (PvmfwConfHeader::PADDED_SIZE
+            + align_up(exp_handover_size as usize, PvmfwConfEntry::ALIGNMENT).unwrap())
+            as u32;
         let expected_entries = [
-            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 0 },
-            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 0 },
-            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 0 },
-            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: 151 },
+            PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: exp_handover_size },
+            PvmfwConfEntry { offset: exp_refdt_offset, size: 0 },
+            PvmfwConfEntry { offset: exp_refdt_offset, size: 0 },
+            PvmfwConfEntry { offset: exp_refdt_offset, size: exp_refdt_size },
         ];
         let expected_header = PvmfwConfHeader {
             magic: PvmfwConfHeader::MAGIC,
@@ -516,7 +668,7 @@ mod test {
     #[test]
     fn test_write_reference_dt() {
         let test_digest = [5u8; 64];
-        let digest = TestHashDigest(Some(&test_digest));
+        let digest = TestVerifyData(Some(&test_digest));
         let sk_key = FakeGblOps::GBL_TEST_AVF_SECRET_KEEPER_PUBLIC_KEY;
         let mut ops = FakeGblOps::new(&[][..]);
         ops.avf_is_supported = true;
@@ -540,7 +692,7 @@ mod test {
 
     #[test]
     fn test_write_empty_reference_dt() {
-        let digest = TestHashDigest::<[u8; 0]>(None);
+        let digest = TestVerifyData::<[u8; 0]>(None);
         let mut ops = FakeGblOps::new(&[][..]);
         ops.avf_is_supported = false;
 
