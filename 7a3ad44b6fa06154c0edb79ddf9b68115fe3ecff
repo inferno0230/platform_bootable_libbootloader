@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d60d0d38_e063eecc",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-15T00:52:43Z",
+      "side": 1,
+      "message": "Thank you for the pointer. This is an ABI-breaking change, and since I’m planning some boot_reason-related breaking changes soon, I’ll group them together to avoid making such changes too frequently.",
+      "parentUuid": "e7208f72_2331155a",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 29
+      },
+      "revId": "7a3ad44b6fa06154c0edb79ddf9b68115fe3ecff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb847e22_908d86bc",
@@ -127,6 +151,24 @@
       "side": 1,
       "message": "Makes sense to me, let\u0027s go ahead and change it over then thanks!",
       "parentUuid": "b1048fcf_08948667",
+      "revId": "7a3ad44b6fa06154c0edb79ddf9b68115fe3ecff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7f5197_1c0a50c9",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-15T00:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47dcc70c_6819cba5",
       "revId": "7a3ad44b6fa06154c0edb79ddf9b68115fe3ecff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
