@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "822220d5_ab011846",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-15T14:52:31Z",
+      "side": 1,
+      "message": "We have Arm Trusted Firmware library available to use in GBL, which is already [used](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libboot/src/aarch64.rs;l\u003d58) by libboot to flush regions before we jump into the kernel. Could we reuse it here as well?",
+      "revId": "f60f4c2e55933bfdefcf2e1d869f17355fa21384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c7fd66_e1cddcfc",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-15T14:52:31Z",
+      "side": 1,
+      "message": "https://doc.rust-lang.org/std/macro.unimplemented.html#panics\n\n```\nThis will always panic! because unimplemented! is just a shorthand for panic! with a fixed, specific message.\n```\n\nWouldn\u0027t it always cause a panic on non-aarch64 targets?",
+      "revId": "f60f4c2e55933bfdefcf2e1d869f17355fa21384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2dede0d_a4b0744d",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-15T14:52:31Z",
+      "side": 1,
+      "message": "Just a question. Is my understanding correct that we use `write_volatile` to avoid compiler doing dead store elimination?",
+      "revId": "f60f4c2e55933bfdefcf2e1d869f17355fa21384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
