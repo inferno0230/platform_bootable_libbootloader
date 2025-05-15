@@ -54,6 +54,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45d20d48_91263408",
+        "filename": "gbl/libefi/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-15T18:54:55Z",
+      "side": 1,
+      "message": "I\u0027ll add it to this review. A complication is that creating timestamps from a u64 directly uncouples it from the frequency and end_value. I\u0027m guessing this is why you made `elapsed` a method on `Timestamp` with the `entry` parameter.",
+      "parentUuid": "526606db_62567354",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "49699ce53382ef5b221107929fb7cf40122bebab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "879f0dc2_89bb995f",
         "filename": "gbl/libefi/macros/gbl_profile.rs",
         "patchSetId": 5
@@ -113,6 +137,30 @@
       "side": 1,
       "message": "I\u0027m not quite sure. Suppose I want to suppress the time log for `fn find_block_devices` in prod build, where should I put `#[cfg(gbl_dev)]`?",
       "parentUuid": "4748db14_90732933",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "49699ce53382ef5b221107929fb7cf40122bebab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3995f965_2459d854",
+        "filename": "gbl/libefi/macros/gbl_profile.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-15T18:54:55Z",
+      "side": 1,
+      "message": "It depends on what kind of granularity we want for disabling profiling. If we only want to be able to toggle profiling for all functions at one time, then the having the cfg check in the macro definition works. If we want to be able to enable or disable profiling only for particular functions with more complex logic than dev/prod, then we would need something else.",
+      "parentUuid": "d6a8581b_0de914f3",
       "range": {
         "startLine": 26,
         "startChar": 7,
