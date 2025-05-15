@@ -16,6 +16,24 @@
       "message": "Is it possible to use the zeroize crate to replace some or all of this custom implementation? Looks like it should already be available in Android (https://cs.android.com/android/kernel/superproject/+/common-android-mainline:external/rust/android-crates-io/crates/zeroize)",
       "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9c95115_ce26d9bb",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-15T19:57:48Z",
+      "side": 1,
+      "message": "\u003e some or all of this custom implementation?\n\nThe library is very helpful to replace the `write_volatile`/ordering part of the proposed solution but while it\u0027s mainly about compiler semantics, I guess we still need to make sure that our writes are flushed as well. Please correct me if I\u0027m wrong.",
+      "parentUuid": "394574e6_61f8a909",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
