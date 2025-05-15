@@ -230,6 +230,30 @@
       },
       "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ccde52_d1cc078b",
+        "filename": "gbl/libopendice/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 2057296
+      },
+      "writtenOn": "2025-05-15T17:56:09Z",
+      "side": 1,
+      "message": "Agreed that this looks incorrect. The safety comment claims that it\u0027s a pointer to a valid DiceContext_ object, which this probably isn\u0027t. The other function like this calls `context()` to get what I assume is a context handle, so maybe this should be as well?",
+      "parentUuid": "824b79d5_b3ef350c",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 60
+      },
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

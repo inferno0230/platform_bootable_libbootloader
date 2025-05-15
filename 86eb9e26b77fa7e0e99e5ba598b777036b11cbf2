@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b34cc8b6_d3464931",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2057296
+      },
+      "writtenOn": "2025-05-15T17:56:09Z",
+      "side": 1,
+      "message": "Other than the mismatch in the safety comment David pointed out, rust unsafe comments LGTM.",
+      "revId": "86eb9e26b77fa7e0e99e5ba598b777036b11cbf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
