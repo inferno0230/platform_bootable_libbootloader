@@ -196,6 +196,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "235bb9f3_26b2d937",
+        "filename": "gbl/libefi/macros/gbl_profile.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-15T21:13:09Z",
+      "side": 1,
+      "message": "Practically, it\u0027s more foolproof. It instantiates the `Profiler` at the top of the annotated function regardless of setup or other code changes. None of the functions in gbl are decorated heavily, so the `Profiler` won\u0027t be displaced by other macro attributes. It also provides a more convenient single point of customization: enabling/disabling based on config features, printing timing info to the console vs adding it to a global table, and anything else we may want to tweak.\n\nLess practically, it was a forced learning experience. The documentation, crates, and examples around proc macros are frustrating to work with. This seemed like a small, well scoped problem to solve with proc macros and gain some experience.",
+      "parentUuid": "dc9a804d_cf5cd38f",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 18
+      },
+      "revId": "49699ce53382ef5b221107929fb7cf40122bebab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef6f48c5_defb0e38",
         "filename": "gbl/libefi/src/profiling.rs",
         "patchSetId": 5
