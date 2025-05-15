@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "526606db_62567354",
+        "filename": "gbl/libefi/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-15T18:05:42Z",
+      "side": 1,
+      "message": "Now thinking of it. We probably should have a timestamp interface in GblOps and move the Timestamp, proc macro logic into libgbl. Otherwise libgbl will need to depend on libefi if we want to profile internal APIs, which is awkward.",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cfc830cb_f5452478",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/BUILD",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "load(\"@rules_rust//rust:defs.bzl\", \"rust_library\", \"rust_test\")\n"
+            },
+            {
+              "path": "gbl/libefi/BUILD",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "49699ce53382ef5b221107929fb7cf40122bebab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "879f0dc2_89bb995f",
         "filename": "gbl/libefi/macros/gbl_profile.rs",
         "patchSetId": 5
@@ -38,6 +89,30 @@
       "side": 1,
       "message": "That should be straightforward, but there are a few different places where the flag can be used to prevent console spam.\n\nWhat do you think about putting the flag in the macro? The whole of the macro logic can become conditional, and the flag only operates on one block.\n\n```\nif #[cfg(gbl_dev)] {\n    // macro logic\n    ...\n} else {\n    input\n}\n```",
       "parentUuid": "879f0dc2_89bb995f",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "49699ce53382ef5b221107929fb7cf40122bebab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a8581b_0de914f3",
+        "filename": "gbl/libefi/macros/gbl_profile.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-15T18:05:42Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure. Suppose I want to suppress the time log for `fn find_block_devices` in prod build, where should I put `#[cfg(gbl_dev)]`?",
+      "parentUuid": "4748db14_90732933",
       "range": {
         "startLine": 26,
         "startChar": 7,
@@ -113,6 +188,30 @@
       "side": 1,
       "message": "For the caller to get the elapsed time as a value, instead of just printing it to the console? That should be possible. I have an experiment where the value gets inserted into a global table when the Profiler is dropped; would that work for what you want?",
       "parentUuid": "ef6f48c5_defb0e38",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "49699ce53382ef5b221107929fb7cf40122bebab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f231dc_c78c9fa6",
+        "filename": "gbl/libefi/src/profiling.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-15T18:05:42Z",
+      "side": 1,
+      "message": "On estelle, we have a firmware test that assert boot time does not exceed certain limit to prevent regression. i\u0027m thinking we might be doing something similar, such as asserting that the time for a specific operation being profiled should not exceed an empirical limit, which would require access to the actual time elapsed. \n\nBut this is not super urgent, we can wait and see the global table approach or fallback to manually measure time if really needed.",
+      "parentUuid": "954aba1c_84be4cd3",
       "range": {
         "startLine": 46,
         "startChar": 8,
