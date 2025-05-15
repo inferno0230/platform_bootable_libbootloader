@@ -27,6 +27,7 @@ use core::{
 use crc32fast::Hasher;
 use gbl_async::block_on;
 use liberror::{Error, GptError};
+use libutils::aligned_offset;
 use safemath::SafeNum;
 use zerocopy::{
     ByteSlice, FromBytes, FromZeros, Immutable, IntoBytes, KnownLayout, Ref, SplitByteSlice,
@@ -341,11 +342,6 @@ const GPT_MAX_NUM_ENTRIES_SIZE: usize = GPT_MAX_NUM_ENTRIES * GPT_ENTRY_SIZE;
 /// GPT header magic bytes ("EFI PART" in ASCII).
 pub const GPT_MAGIC: u64 = 0x5452415020494645;
 
-enum HeaderType {
-    Primary,
-    Secondary,
-}
-
 /// `Partition` contains information about a GPT partition.
 #[derive(Copy, Clone, Debug, PartialEq)]
 pub struct Partition {
@@ -516,7 +512,7 @@ struct LoadBufferRef<B: ByteSlice> {
 
 impl<B: SplitByteSlice> LoadBufferRef<B> {
     fn from(buffer: B) -> Self {
-        let n = min(GPT_MAX_NUM_ENTRIES, max_supported_entries(&buffer[..]).unwrap());
+        let n = max_supported_entries(&buffer[..]).unwrap();
         let (block_size, rest) = Ref::new_from_prefix(buffer).unwrap();
         let (primary_header, rest) = Ref::new_from_prefix(rest).unwrap();
         let (secondary_header, rest) = Ref::new_from_prefix(rest).unwrap();
@@ -553,6 +549,67 @@ fn max_supported_entries(buf: &[u8]) -> Result<usize> {
     }
 }
 
+/// Loads and validates primary/secondary GPT from disk.
+async fn load_and_validate_gpt(
+    disk: &mut Disk<impl BlockIo, impl DerefMut<Target = [u8]>>,
+    is_primary: bool,
+    load: &mut LoadBufferRef<&mut [u8]>,
+) -> Result<()> {
+    let blk_sz = disk.io().info().block_size;
+    let disk_sz = disk.io().info().total_size()?;
+    // Determines destination header, load buffer and GPT header offset.
+    let (header, buffer, header_off) = match is_primary {
+        true => (&mut load.primary_header, load.primary_entries.as_bytes_mut(), blk_sz),
+        _ => (&mut load.secondary_header, load.secondary_entries.as_bytes_mut(), disk_sz - blk_sz),
+    };
+
+    // Because GPT data are only small size structures, the overhead of performing a Block IO can be
+    // relatively expensive. Thus, to optimize, when loading GPT header, we preload additional data
+    // as much as possible hoping that it covers the GPT entries as well so that we don't need to
+    // make separate disk reads.
+
+    // Preloads into aligned address to avoid additional Block IO.
+    let buf_off = aligned_offset(buffer, disk.io().info().alignment)?;
+    // Preloads in the unit of blocks to avoid additional Block IO.
+    let preload_len =
+        (SafeNum::from(buffer.len()) - buf_off).round_down(blk_sz).try_into().unwrap_or(0);
+    // Preloads no more than the disk size minus the MBR block.
+    let preload_len = min(preload_len, disk_sz - blk_sz);
+    // Computes preload starting offset.
+    let preload_off = match is_primary {
+        true => blk_sz,             // For primary GPT, preloads from after MBR block.
+        _ => disk_sz - preload_len, // For secondary GPT, preloads from backward.
+    };
+    if preload_len < blk_sz {
+        // If preload range cannot cover GPT header block, loads directly.
+        disk.read(header_off, header.as_bytes_mut()).await?;
+    } else {
+        // Otherwise preloads as much as possible.
+        disk.read(preload_off, &mut buffer[buf_off..][..preload_len.try_into().unwrap()]).await?;
+        let hdr_off = usize::try_from(header_off - preload_off)?;
+        **header = *GptHeader::ref_from_prefix(&buffer[buf_off + hdr_off..]).unwrap().0;
+    }
+    check_header(disk.io(), header, is_primary)?;
+    let entries_size = SafeNum::from(header.entries_count) * GPT_ENTRY_SIZE;
+    let entries_offset = SafeNum::from(header.entries) * blk_sz;
+    // Checks if preload range covers the GPT entries range.
+    if preload_off > u64::try_from(entries_offset)?
+        || preload_off + preload_len < u64::try_from(entries_offset + entries_size)?
+    {
+        // If not, loads entries directly.
+        let out = buffer.get_mut(..entries_size.try_into().unwrap()).ok_or(
+            Error::BufferTooSmall(Some(gpt_buffer_size(header.entries_count.try_into().unwrap())?)),
+        )?;
+        disk.read(entries_offset.try_into()?, out).await?;
+    } else {
+        // Moves entries content to the front of the buffer to complete the load.
+        buffer.copy_within(usize::try_from(entries_offset - preload_off + buf_off).unwrap().., 0);
+    }
+    // Validates entries.
+    check_entries(header, buffer)?;
+    Ok(())
+}
+
 /// [Gpt] manages a buffer for loading, verifying and syncing GPT.
 pub struct Gpt<B> {
     buffer: B,
@@ -576,6 +633,12 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
     ///   unless you have full control of GPT generation in your entire system where you can always
     ///   ensure a smaller bound on it, it is recommended to always provide enough buffer for
     ///   loading 128 entries.
+    ///
+    ///   Internally, the API can reduce the number of Disk IO access if it detects that the
+    ///   provided buffer is large enough to load a single span that covers both the GPT header and
+    ///   entries block. The actual amount depends on the block size, starting offset of GPT
+    ///   entries. But for typical scenarios where entries and header block are adjacent with each
+    ///   other `gpt_buffer_size(128) + 4 * block_size` is enough to enable the optimization.
     ///
     /// # Returns
     ///
@@ -656,40 +719,6 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
         Ok(LoadBufferRef::from(&self.buffer[..]).block_size.0.ok_or(Error::InvalidState)?.get())
     }
 
-    /// Helper function for loading and validating GPT header and entries.
-    async fn load_and_validate_gpt(
-        &mut self,
-        disk: &mut Disk<impl BlockIo, impl DerefMut<Target = [u8]>>,
-        hdr_type: HeaderType,
-    ) -> Result<()> {
-        let blk_sz = disk.io().info().block_size;
-        let load = LoadBufferRef::from(&mut self.buffer[..]);
-        let (header_start, mut header, mut entries) = match hdr_type {
-            HeaderType::Primary => (blk_sz, load.primary_header, load.primary_entries),
-            HeaderType::Secondary => (
-                ((SafeNum::from(disk.io().info().num_blocks) - 1) * blk_sz).try_into()?,
-                load.secondary_header,
-                load.secondary_entries,
-            ),
-        };
-
-        // Loads the header
-        disk.read(header_start, Ref::bytes_mut(&mut header)).await?;
-        // Checks header.
-        check_header(disk.io(), &header, matches!(hdr_type, HeaderType::Primary))?;
-        // Loads the entries.
-        let entries_size = SafeNum::from(header.entries_count) * GPT_ENTRY_SIZE;
-        let entries_offset = SafeNum::from(header.entries) * blk_sz;
-        let out = entries.as_bytes_mut().get_mut(..entries_size.try_into().unwrap()).ok_or(
-            Error::BufferTooSmall(Some(
-                gpt_buffer_size(header.entries_count.try_into().unwrap()).unwrap(),
-            )),
-        )?;
-        disk.read(entries_offset.try_into().unwrap(), out).await?;
-        // Checks entries.
-        check_entries(&header, entries.as_bytes())
-    }
-
     /// Loads and syncs GPT from a block device.
     ///
     /// * Returns Ok(sync_result) if disk IO is successful, where `sync_result` contains the GPT
@@ -710,16 +739,17 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
         // Entries position for restoring.
         let primary_entries_blk = 2;
         let primary_entries_pos = SafeNum::from(primary_entries_blk) * blk_sz;
-        let primary_res = self.load_and_validate_gpt(disk, HeaderType::Primary).await;
-        let secondary_res = self.load_and_validate_gpt(disk, HeaderType::Secondary).await;
 
+        let mut load = LoadBufferRef::from(&mut self.buffer[..]);
+        let primary_res = load_and_validate_gpt(disk, true, &mut load).await;
+        let secondary_res = load_and_validate_gpt(disk, false, &mut load).await;
         let LoadBufferRef {
-            mut block_size,
-            mut primary_header,
-            mut secondary_header,
-            mut primary_entries,
-            mut secondary_entries,
-        } = LoadBufferRef::from(&mut self.buffer[..]);
+            block_size,
+            primary_header,
+            secondary_header,
+            primary_entries,
+            secondary_entries,
+        } = &mut load;
         block_size.0 = None;
         let primary_entries = primary_entries.as_bytes_mut();
         let secondary_entries = secondary_entries.as_bytes_mut();
@@ -1150,6 +1180,15 @@ pub(crate) mod test {
         assert!(gpt.partition_iter().is_err());
         assert!(gpt.find_partition("boot_a").is_err());
         assert!(gpt.find_partition("boot_b").is_err());
+    }
+
+    #[test]
+    fn test_load_and_sync_only_two_readss_if_enough_buffer() {
+        let mut dev = test_disk(include_bytes!("../test/gpt_test_1.bin"));
+        // 33 blocks per primary/secondary header + entries. One additional block for alignment.
+        let mut gpt = Gpt::new(vec![0u8; 34 * 2 * 512]).unwrap();
+        block_on(gpt.load_and_sync(&mut dev)).unwrap();
+        assert_eq!(dev.io().num_reads, 2);
     }
 
     #[test]

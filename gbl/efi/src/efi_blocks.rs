@@ -103,10 +103,12 @@ pub fn find_block_devices(efi_entry: &EfiEntry) -> Result<Vec<EfiGblDisk<'_>>, E
         if blk_io.media().logical_partition {
             continue;
         }
+        // Provides additional 4 blocks worth of memory to optimize Disk IO access.
+        let extra_gpt_buf = usize::try_from(blk_io.media().block_size).unwrap() * 4;
         // TODO(b/357688291): Support raw partition based on device path info.
         let disk = GblDisk::new_gpt(
             Disk::new_alloc_scratch(blk_io).unwrap(),
-            Gpt::new(vec![0u8; gpt_buffer_size]).unwrap(),
+            Gpt::new(vec![0u8; gpt_buffer_size + extra_gpt_buf]).unwrap(),
         );
         match block_on(disk.sync_gpt()) {
             Ok(Some(v)) => efi_println!(efi_entry, "Block #{idx} GPT sync result: {v}"),
