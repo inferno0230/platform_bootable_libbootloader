@@ -93,6 +93,24 @@
       "parentUuid": "cce28388_e5753820",
       "revId": "7a3ad44b6fa06154c0edb79ddf9b68115fe3ecff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1048fcf_08948667",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-15T00:28:42Z",
+      "side": 1,
+      "message": "I\u0027m sorry. My message got overrided by the old revision. Here is the full one.\n\n\u003e 2. We should be consistent with upstream protocols - it looks like https://uefi.org/specs/UEFI/2.10/02_Overview.html#data-types defines CHAR8 for ASCII strings but it\u0027s not defined, as far as I can tell, what C type they expect CHAR8 to map to. Are you able to tell what underlying C type the compiler uses for CHAR8?\n\nI checked EDK2, and it looks like `CHAR8` is always an alias for `char` across all architectures — [aarch64](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/AArch64/ProcessorBind.h#L86), [x86_64](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/X64/ProcessorBind.h), and [riscv64](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/RiscV64/ProcessorBind.h#L66).\n\nThat said, `char` can still be either signed or unsigned internally. On aarch64, it\u0027s [explicitly forced](https://github.com/tianocore/edk2/blob/master/BaseTools/Conf/tools_def.template#L928) to be unsigned via `-funsigned-char`, but most other targets seem to follow the compiler\u0027s default, which may vary.\n\n\u003e 1. Would this make it harder for UEFI firmware to implement? It looks like char8_t is only standard starting in C23 (http://go/cppref/c/string/multibyte/char8_t), so I doubt most firmware codebases will support it natively. However, it\u0027s probably not too hard for them to just do something like typedef uint8_t char8_t?\n\nI get the concern. That said, I still think having an explicit, self-documenting type (similar to what EDK2 does) is more valuable in this case. I wouldn\u0027t expect our protocol headers to be 100% portable without some integration work anyway.",
+      "parentUuid": "82795968_2ba4071d",
+      "revId": "7a3ad44b6fa06154c0edb79ddf9b68115fe3ecff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
