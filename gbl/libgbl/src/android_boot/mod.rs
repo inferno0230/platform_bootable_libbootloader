@@ -43,8 +43,8 @@ use safemath::SafeNum;
 
 mod avf;
 use avf::{
-    avf_update_bootconfig, pkvm_describe_pvmfw_resvmem, pvmfw_build_reference_dt,
-    pvmfw_place_in_memory, DEFAULT_PVMFW_PART_NAME_CSTR,
+    avf_update_bootconfig, pkvm_describe_pvmfw_resvmem, pvmfw_build_dice_handover,
+    pvmfw_build_reference_dt, pvmfw_place_in_memory, DEFAULT_PVMFW_PART_NAME_CSTR,
 };
 
 pub mod vboot;
@@ -278,8 +278,9 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     if enable_avf {
         let (ref_dt, handover) = split(avf_buf, 1024)?;
         let ref_dt = pvmfw_build_reference_dt(ops, &verify_data, &mut fdt, ref_dt)?;
+        let handover = pvmfw_build_dice_handover(ops, &verify_data, handover)?;
         let pvmfw_image_buf =
-            pvmfw_place_in_memory(ops, images.pvmfw, [&[], &[], &[], ref_dt])?;
+            pvmfw_place_in_memory(ops, images.pvmfw, [handover, &[], &[], ref_dt])?;
         pkvm_describe_pvmfw_resvmem(&mut fdt, &pvmfw_image_buf)?;
         gbl_println!(ops, "AVF: init success");
     }

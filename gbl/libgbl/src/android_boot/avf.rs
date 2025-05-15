@@ -17,14 +17,21 @@
 use super::load::BootImageV3Info;
 use crate::constants::{ImageType, PAGE_SIZE};
 use crate::image_buffer::ImageBuffer;
-use crate::{GblOps, KiB, Result};
+use crate::{gbl_avb::ops::AVB_DIGEST_KEY, GblOps, KiB, Result};
 use avb::SlotVerifyData;
-use bootparams::bootconfig::BootConfigBuilder;
+use avb_bindgen::{avb_vbmeta_image_header_to_host_byte_order, AvbVBMetaImageHeader};
+use bootparams::{bootconfig::BootConfigBuilder, entry::CommandlineParser};
 use core::ffi::CStr;
 use core::fmt::Write;
 use core::mem::{align_of, size_of, MaybeUninit};
+use crypto::Sha512Ctx;
 use fdt::{fdt_encode_cell_sized_property, std_props, Fdt};
 use liberror::Error;
+use opendice::{
+    bcc_format_config_descriptor,
+    dice::{Config, DiceMode, InputValues, HASH_SIZE, HIDDEN_SIZE},
+    dice_android_handover_main_flow, DiceConfigValues,
+};
 use safemath::SafeNum;
 use static_assertions::const_assert;
 use zerocopy::{Immutable, IntoBytes};
@@ -316,6 +323,116 @@ pub fn avf_update_bootconfig(
     write!(bootconfig, "androidboot.hypervisor.protected_vm.supported=true\n")?;
     write!(bootconfig, "androidboot.hypervisor.vm.supported=true\n")?;
     Ok(())
+}
+
+fn get_code_hash(verify_data: &SlotVerifyData) -> Result<[u8; HASH_SIZE]> {
+    let mut bytes = [0u8; HASH_SIZE];
+
+    // Use the VBMeta hash which was set by avb_slot_verify
+    let cmdline = verify_data.cmdline().to_str().map_err(|_| Error::InvalidInput)?;
+    let digest = CommandlineParser::new(cmdline)
+        .find_map(|v| v.ok().filter(|v| v.key == AVB_DIGEST_KEY))
+        .map(|v| v.value)
+        .flatten()
+        .ok_or(Error::InvalidInput)?;
+
+    // Convert hex string to byte array
+    if digest.len() % 2 != 0 {
+        return Err(Error::InvalidInput.into());
+    }
+    for i in (0..digest.len()).step_by(2) {
+        let val = u8::from_str_radix(&digest[i..i + 2], 16).map_err(|_| Error::InvalidInput)?;
+        *(bytes.get_mut(i / 2).ok_or(Error::OutOfRange)?) = val;
+    }
+
+    Ok(bytes)
+}
+
+fn parse_vbmeta_header(data: &[u8]) -> Result<(AvbVBMetaImageHeader, &[u8])> {
+    const AVB_VBMETA_HEADER_SIZE: usize = size_of::<AvbVBMetaImageHeader>();
+    const AVB_VBMETA_HEADER_MAGIC: &[u8; 4] = b"AVB0";
+
+    if data.len() < AVB_VBMETA_HEADER_SIZE || !data.starts_with(AVB_VBMETA_HEADER_MAGIC) {
+        return Err(Error::InvalidInput.into());
+    }
+    let (header_raw, rest) = data.split_at(AVB_VBMETA_HEADER_SIZE);
+    let mut header = AvbVBMetaImageHeader::default();
+    // SAFETY: `header_raw` is at least `AVB_VBMETA_HEADER_SIZE` bytes long, so it is valid for
+    // reads of that size. It is aligned and corresponds to a valid serialized
+    // `AvbVBMetaImageHeader`. `header` is a properly initialized `AvbVBMetaImageHeader` and its
+    // mutable reference is valid. The C function is not expected to read or write outside of
+    // `AVB_VBMETA_HEADER_SIZE`.
+    unsafe {
+        avb_vbmeta_image_header_to_host_byte_order(
+            header_raw.as_ptr() as *const AvbVBMetaImageHeader,
+            &mut header,
+        )
+    };
+    Ok((header, rest))
+}
+
+fn get_authority_hash(verify_data: &SlotVerifyData) -> Result<[u8; HASH_SIZE]> {
+    let mut ctx = Sha512Ctx::new();
+    for data in verify_data.vbmeta_data() {
+        let part_name = data.partition_name().to_str().unwrap_or_default();
+        if part_name != "vbmeta" && part_name != "vbmeta_system" {
+            continue;
+        }
+        let (header, rest) = parse_vbmeta_header(data.data())?;
+        let pk_start =
+            SafeNum::from(header.authentication_data_block_size) + header.public_key_offset;
+        let pk_end: usize =
+            (pk_start + header.public_key_size).try_into().map_err(Error::ArithmeticOverflow)?;
+        let pk_start: usize = pk_start.try_into().map_err(Error::ArithmeticOverflow)?;
+        ctx.update(&rest.get(pk_start..pk_end).ok_or(Error::OutOfRange)?);
+    }
+    Ok(ctx.finish())
+}
+
+/// Prepare the DICE handover config entry of pvmfw
+pub fn pvmfw_build_dice_handover<'a, 'b, 'c>(
+    ops: &mut impl GblOps<'a, 'b>,
+    verify_data: &SlotVerifyData,
+    output_buffer: &'c mut [u8],
+) -> Result<&'c [u8]> {
+    const MAX_CONFIG_SIZE: usize = 64; // Enough for our config descriptor
+    const VENDOR_HANDOVER_SIZE: usize = KiB!(1); // Enough for vendor DICE handover
+
+    // Get vendor handover
+    let mut vendor_handover_buffer = [0u8; VENDOR_HANDOVER_SIZE];
+    let vendor_handover = ops.avf_read_vendor_dice_handover(&mut vendor_handover_buffer)?;
+
+    // Determine dice mode
+    let mode = if ops.avb_read_is_device_unlocked()? {
+        DiceMode::kDiceModeMaintenance
+    } else {
+        DiceMode::kDiceModeNormal
+    };
+
+    let code = get_code_hash(verify_data)?;
+    let authority = get_authority_hash(verify_data)?;
+    let hidden = [0u8; HIDDEN_SIZE]; // Leave hidden input empty.
+
+    // Create config
+    let config_values = DiceConfigValues {
+        component_name: Some(c"pvmfw"),
+        resettable: true,
+        rkp_vm_marker: true,
+        ..Default::default()
+    };
+
+    let mut conf_desc_buffer = [0u8; MAX_CONFIG_SIZE];
+    let conf_size = bcc_format_config_descriptor(&config_values, &mut conf_desc_buffer)
+        .map_err(Error::DiceError)?;
+    let config_desc = Config::Descriptor(&conf_desc_buffer[..conf_size]);
+
+    // Get next handover
+    let input_values = InputValues::new(code, config_desc, authority, mode, hidden);
+    let next_handover_size =
+        dice_android_handover_main_flow(&vendor_handover, &input_values, output_buffer)
+            .map_err(Error::DiceError)?;
+
+    Ok(&output_buffer[..next_handover_size])
 }
 
 #[cfg(test)]
