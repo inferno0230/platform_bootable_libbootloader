@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "394574e6_61f8a909",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-15T15:52:57Z",
+      "side": 1,
+      "message": "Is it possible to use the zeroize crate to replace some or all of this custom implementation? Looks like it should already be available in Android (https://cs.android.com/android/kernel/superproject/+/common-android-mainline:external/rust/android-crates-io/crates/zeroize)",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
