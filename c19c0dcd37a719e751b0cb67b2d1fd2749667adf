@@ -52,6 +52,41 @@
       "parentUuid": "a9c95115_ce26d9bb",
       "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab7d2d3_45bbada9",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1004692
+      },
+      "writtenOn": "2025-05-15T22:13:46Z",
+      "side": 1,
+      "message": "I think `OPENSSL_cleanse` is basically the same as `write_volatile`.\n\nhttps://boringssl.googlesource.com/boringssl/+/refs/heads/main/crypto/mem.cc#298\n\nhttps://github.com/rust-lang/rust/blob/master/library/core/src/ptr/mod.rs#L1891\n\nIf we want to zap the cache too, that seems good and thorough. But can we unit test it?\n\nGiven the complexity of virtual memory systems and compilers (both of which may copy and move data around as they see fit), and given the existence (hopefully) of encrypted swap space, I am not a huge believer in zeroing secrets. It\u0027s certainly nice to do as a defense in depth against high-capability forensic attackers and timing side-channel attackers. But at a certain point a complex implementation starts to feel questionable.",
+      "parentUuid": "91d59839_beaf3169",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73dcdf19_49c0f696",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1004692
+      },
+      "writtenOn": "2025-05-15T22:13:46Z",
+      "side": 1,
+      "message": "Do we need `x` to be cache-aligned? (I don\u0027t know the answer; just wondering. I didn\u0027t see mention of that when skimming the Arm docs, but maybe I missed it.)",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
