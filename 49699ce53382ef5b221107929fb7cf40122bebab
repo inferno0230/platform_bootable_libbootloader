@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4748db14_90732933",
+        "filename": "gbl/libefi/macros/gbl_profile.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-15T17:38:29Z",
+      "side": 1,
+      "message": "That should be straightforward, but there are a few different places where the flag can be used to prevent console spam.\n\nWhat do you think about putting the flag in the macro? The whole of the macro logic can become conditional, and the flag only operates on one block.\n\n```\nif #[cfg(gbl_dev)] {\n    // macro logic\n    ...\n} else {\n    input\n}\n```",
+      "parentUuid": "879f0dc2_89bb995f",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "49699ce53382ef5b221107929fb7cf40122bebab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef6f48c5_defb0e38",
         "filename": "gbl/libefi/src/profiling.rs",
         "patchSetId": 5
@@ -71,6 +95,30 @@
           ]
         }
       ],
+      "revId": "49699ce53382ef5b221107929fb7cf40122bebab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954aba1c_84be4cd3",
+        "filename": "gbl/libefi/src/profiling.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-15T17:38:29Z",
+      "side": 1,
+      "message": "For the caller to get the elapsed time as a value, instead of just printing it to the console? That should be possible. I have an experiment where the value gets inserted into a global table when the Profiler is dropped; would that work for what you want?",
+      "parentUuid": "ef6f48c5_defb0e38",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 53
+      },
       "revId": "49699ce53382ef5b221107929fb7cf40122bebab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
