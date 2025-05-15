@@ -87,11 +87,13 @@ unsafe impl<T: DerefMut<Target = [u8]>> BlockIo for RamBlockIo<T> {
     ) -> Result<(), Error> {
         let offset = self.checks(blk_offset, out).await?;
         let out_len = out.len();
+        self.num_reads += 1;
         Ok(out.clone_from_slice(&self.storage[offset..][..out_len]))
     }
 
     async fn write_blocks(&mut self, blk_offset: u64, data: &mut [u8]) -> Result<(), Error> {
         let offset = self.checks(blk_offset, &mut *data).await?;
+        self.num_writes += 1;
         Ok(self.storage[offset..][..data.len()].clone_from_slice(data))
     }
 }
