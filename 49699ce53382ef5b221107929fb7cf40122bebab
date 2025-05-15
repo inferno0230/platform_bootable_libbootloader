@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "879f0dc2_89bb995f",
+        "filename": "gbl/libefi/macros/gbl_profile.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-15T16:23:49Z",
+      "side": 1,
+      "message": "It may be worthwhile to add a `dev_only` flag to allow some logging to be only in dev and avoid spamming the console in prod build. But this can be revisited later.",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "49699ce53382ef5b221107929fb7cf40122bebab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6f48c5_defb0e38",
+        "filename": "gbl/libefi/src/profiling.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-15T16:23:49Z",
+      "side": 1,
+      "message": "Is there a way for the caller to get the elapsed time?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c70376f7_92319448",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/profiling.rs",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\n    /// Get the elapsed time since the profiler was created.\n    pub fn elapsed(\u0026self) -\u003e Timestamp {\n        self.start.elapsed(self.entry)\n    }\n"
+            },
+            {
+              "path": "gbl/libefi/src/profiling.rs",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "        let elapsed \u003d self.elapsed();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "49699ce53382ef5b221107929fb7cf40122bebab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
