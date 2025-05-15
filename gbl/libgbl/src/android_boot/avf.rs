@@ -23,8 +23,14 @@ use bootparams::bootconfig::BootConfigBuilder;
 use core::ffi::CStr;
 use core::fmt::Write;
 use core::mem::{align_of, size_of, MaybeUninit};
+use crypto::sha512sum;
 use fdt::{fdt_encode_cell_sized_property, std_props, Fdt};
 use liberror::Error;
+use opendice::{
+    bcc_format_config_descriptor,
+    dice::{Config, DiceMode, InputValues, HASH_SIZE, HIDDEN_SIZE},
+    dice_android_handover_main_flow, DiceConfigValues,
+};
 use safemath::SafeNum;
 use static_assertions::const_assert;
 use zerocopy::{Immutable, IntoBytes};
@@ -318,6 +324,79 @@ pub fn avf_update_bootconfig(
     write!(bootconfig, "androidboot.hypervisor.protected_vm.supported=true\n")?;
     write!(bootconfig, "androidboot.hypervisor.vm.supported=true\n")?;
     Ok(())
+}
+
+// Use the VBMeta sha512 digest as the code hash.
+// Use a sha512 hash of the RoT key for the authority hash.
+
+fn get_code_hash(_verify_data: &SlotVerifyData) -> Result<[u8; HASH_SIZE]> {
+    let bytes: [u8; HASH_SIZE] = [
+        0x1f, 0xa2, 0x3b, 0x4c, 0x5d, 0x6e, 0x7f, 0x80, 0x91, 0xa0, 0xb2, 0xc3, 0xd4, 0xe5, 0xf6,
+        0x07, 0x18, 0x29, 0x3a, 0x4b, 0x5c, 0x6d, 0x7e, 0x8f, 0x90, 0xa1, 0xb3, 0xc4, 0xd5, 0xe6,
+        0xf7, 0x08, 0x19, 0x2a, 0x3c, 0x4d, 0x5e, 0x6f, 0x70, 0x81, 0x92, 0xa3, 0xb4, 0xc5, 0xd6,
+        0xe7, 0xf8, 0x09, 0x1a, 0x2b, 0x3d, 0x4e, 0x5f, 0x60, 0x71, 0x82, 0x93, 0xa4, 0xb5, 0xc6,
+        0xd7, 0xe8, 0xf9, 0x0a,
+    ];
+    Ok(bytes)
+}
+
+fn get_authority_hash(_verify_data: &SlotVerifyData) -> Result<[u8; HASH_SIZE]> {
+    let authority: [u8; HASH_SIZE] = [
+        0x04, 0x25, 0x5d, 0x60, 0x5f, 0x5c, 0x45, 0x0d, 0xf2, 0x9a, 0x6e, 0x99, 0x30, 0x03, 0xb8,
+        0xd6, 0xe1, 0x99, 0x71, 0x1b, 0xf8, 0x44, 0xfa, 0xb5, 0x31, 0x79, 0x1c, 0x37, 0x68, 0x4e,
+        0x1d, 0xc0, 0x24, 0x74, 0x68, 0xf8, 0x80, 0x20, 0x3e, 0x44, 0xb1, 0x43, 0xd2, 0x9c, 0xfc,
+        0x12, 0x9e, 0x77, 0x0a, 0xde, 0x29, 0x24, 0xff, 0x2e, 0xfa, 0xc7, 0x10, 0xd5, 0x73, 0xd4,
+        0xc6, 0xdf, 0x62, 0x9f,
+    ];
+    let mut result = [0u8; HASH_SIZE];
+    sha512sum(&authority, &mut result);
+    Ok(result)
+}
+
+/// Prepare the DICE handover config entry of pvmfw
+pub fn pvmfw_build_dice_handover<'a, 'b, 'c>(
+    ops: &mut impl GblOps<'a, 'b>,
+    verify_data: &SlotVerifyData,
+    output_buffer: &'c mut [u8],
+) -> Result<&'c [u8]> {
+    const CONFIG_SIZE: usize = 64; // TODO: got this from DICE source
+    const VENDOR_HANDOVER_SIZE: usize = KiB!(3); // TODO: got this from ABL source
+
+    // Get vendor handover
+    let mut vendor_handover_buffer = [0u8; VENDOR_HANDOVER_SIZE];
+    let vendor_handover = ops.avf_read_vendor_dice_handover(&mut vendor_handover_buffer)?;
+
+    // Determine dice mode
+    let mode = if ops.avb_read_is_device_unlocked()? {
+        DiceMode::kDiceModeMaintenance
+    } else {
+        DiceMode::kDiceModeNormal
+    };
+
+    let code = get_code_hash(verify_data)?;
+    let authority = get_authority_hash(verify_data)?;
+    let hidden = [0u8; HIDDEN_SIZE]; // Leave hidden input empty.
+
+    // Create config
+    let config_values = DiceConfigValues {
+        component_name: Some(c"pvmfw"),
+        resettable: true,
+        rkp_vm_marker: true,
+        ..Default::default()
+    };
+
+    let mut conf_desc_buffer = [0u8; CONFIG_SIZE];
+    let conf_size = bcc_format_config_descriptor(&config_values, &mut conf_desc_buffer)
+        .map_err(Error::DiceError)?;
+    let config_desc = Config::Descriptor(&conf_desc_buffer[..conf_size]);
+
+    // Get next handover
+    let input_values = InputValues::new(code, config_desc, authority, mode, hidden);
+    let next_handover =
+        dice_android_handover_main_flow(&vendor_handover, &input_values, output_buffer)
+            .map_err(Error::DiceError)?;
+
+    Ok(&output_buffer[..next_handover])
 }
 
 #[cfg(test)]
