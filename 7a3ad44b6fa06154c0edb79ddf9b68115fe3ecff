@@ -75,6 +75,24 @@
       "parentUuid": "fb847e22_908d86bc",
       "revId": "7a3ad44b6fa06154c0edb79ddf9b68115fe3ecff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82795968_2ba4071d",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-15T00:26:51Z",
+      "side": 1,
+      "message": "Thank you for the feedback.\n\n\u003e We should be consistent with upstream protocols - it looks like https://uefi.org/specs/UEFI/2.10/02_Overview.html#data-types defines CHAR8 for ASCII strings but it\u0027s not defined as far as I can tell what C type they think CHAR8 should map to. Are you able to tell what underlying C type the compiler uses for CHAR8?\n\nI checked EDK2 and it looks to me `CHAR8` is always alias for `char` for all: [aarch64](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/AArch64/ProcessorBind.h#L86), [x86_64](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/X64/ProcessorBind.h) and [riscv64](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/RiscV64/ProcessorBind.h#L66).\n\nBut it still can be both signed or unsiged internally. Aarch64 [forces](https://github.com/tianocore/edk2/blob/master/BaseTools/Conf/tools_def.template#L928) it to be unsigned using `-funsigned-char`, but majority of targets seems to be following the default behaviour which may vary?\n\n\u003e Would this make it harder for UEFI firmware to implement? It looks like char8_t is only standard starting in C23 (http://go/cppref/c/string/multibyte/char8_t), so I doubt most firmware codebases will support it natively. However, it\u0027s probably not too hard for them to just do something like typedef uint8_t char8_t?\n\nI see the concern",
+      "parentUuid": "cce28388_e5753820",
+      "revId": "7a3ad44b6fa06154c0edb79ddf9b68115fe3ecff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
