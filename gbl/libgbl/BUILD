@@ -43,6 +43,7 @@ rust_library(
         "@gbl//libboot",
         "@gbl//libbootimg",
         "@gbl//libbootparams",
+        "@gbl//libboringssl",
         "@gbl//libbuild_number",
         "@gbl//libdttable",
         "@gbl//liberror",
