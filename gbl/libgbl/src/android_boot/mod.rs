@@ -625,7 +625,7 @@ pub(crate) mod tests {
             PartitionBuffer,
         },
     };
-    use avf::test::dummy_pvmfw_partition;
+    use avf::test::{dummy_pvmfw_partition, DUMMY_VENDOR_HANDOVER};
     use bootparams::bootconfig::{BootConfigBuilder, BOOTCONFIG_TRAILER_SIZE};
     use fdt::std_props;
     use libbuild_number::BUILD_NUMBER;
@@ -1862,6 +1862,8 @@ androidboot.veritymode=enforcing
         // Rollback required by `vbmeta_disabled.img`.
         ops.avb_ops.rollbacks = HashMap::from([(0, Ok(0))]);
         ops.avf_is_supported = true;
+        ops.avb_ops.unlock_state = Ok(true);
+        ops.avf_vendor_dice_handover = Some(&DUMMY_VENDOR_HANDOVER[..]);
         let (ramdisk, fdt, _, _) =
             android_load_verify_fixup(&mut ops, 0, false, boot_buffer).unwrap();
 
