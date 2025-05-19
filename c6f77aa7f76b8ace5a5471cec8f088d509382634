@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d5961f_48431655",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T21:29:45Z",
+      "side": 0,
+      "message": "Do we need to replicate these tests somewhere else, or is this logic already unittested in another module?",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 21
+      },
+      "revId": "c6f77aa7f76b8ace5a5471cec8f088d509382634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

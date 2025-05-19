@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7bcefb_6a4738c9",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T21:29:45Z",
+      "side": 1,
+      "message": "It is feasible to use `Option` here so we can use `None` rather than the empty slice to more explicitly indicate the absence of data?",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 32
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b44384_f9cfaaae",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T21:29:45Z",
+      "side": 1,
+      "message": "optional nit: does the compiler let you elide these lifetimes and/or use `\u0027_`?",
+      "range": {
+        "startLine": 267,
+        "startChar": 25,
+        "endLine": 267,
+        "endChar": 31
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c3dff42_ced5f5d6",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T21:29:45Z",
+      "side": 1,
+      "message": "optional: this seems generic enough to push into `bootimg.rs` as some helper function so that here it might look like:\n\n```\ngbl_println!(ops, \"Boot image v{}\", bootimg.version());\n```\n\nBut if this is the only usage site we expect it\u0027s fine to leave it here as well.",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 6
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46192c7a_15fecf08",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T21:29:45Z",
+      "side": 1,
+      "message": "These feel like two very different cases. If the vbmeta doesn\u0027t say to verify the dtb partition that\u0027s fine, but is this saying that we will also keep trying to boot if the dtb partition has been corrupted?\n\nIn what case would we even get here, if there\u0027s a vbmeta hash descriptor for this partition which does not match, but the device doesn\u0027t ask us to validate that partition in the first place?",
+      "range": {
+        "startLine": 291,
+        "startChar": 50,
+        "endLine": 291,
+        "endChar": 64
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b316e0_b016391b",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T21:29:45Z",
+      "side": 1,
+      "message": "This feels pretty similar to what libavb would do if we allow verification errors - could we use that instead? I\u0027m thinking there may be some additional logic that\u0027s still useful to retain in unlocked mode e.g. commandline modifications or other vbmeta descriptors that might need processing?",
+      "range": {
+        "startLine": 313,
+        "startChar": 14,
+        "endLine": 313,
+        "endChar": 37
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1812f5c6_71862348",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T21:29:45Z",
+      "side": 1,
+      "message": "Let\u0027s keep the arg documentation, it\u0027s not totally clear what they all do. e.g. what\u0027s the expected contents of `load` when the function returns? Does `images` have to be intialized at all or is it purely output?\n\nRelated, it seems like at the call site we already have the full boot image loaded into `images`, do we actually need both parameters? Or if we do, could `boot` be the `BootImageV2Info` so we don\u0027t have to parse it again here?",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 34
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a76803_f4a1403b",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T21:29:45Z",
+      "side": 1,
+      "message": "optional: not sure how feasible this is, but it would be nice if we could somehow add some checks to make sure these unverified functions can only be called when the device is unlocked. I\u0027m not sure what that would look like, maybe some token that is only created when `ops` reports unlocked?\n\nIt\u0027s not critical, but it does seem like it might be easy to accidentally typo `*_unverified()` when you meant to use `*_verified()`, and that might be easy to overlook in a review as well.\n\nBut I guess as long as we have unittests it\u0027s probably not worth it unless you can think of some clean way to do this.",
+      "range": {
+        "startLine": 381,
+        "startChar": 3,
+        "endLine": 381,
+        "endChar": 30
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f68ed38_d863ef85",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T21:29:45Z",
+      "side": 1,
+      "message": "Same re: arg documentation",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 34
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9acf7e03_6a03e2d0",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T21:29:45Z",
+      "side": 1,
+      "message": "optional: would it be useful/feasible to iterate over all verified partitions once at the beginning and create a fully-populated `LoadedImages`, to consolidate this `SlotVerifyData` -\u003e `LoadedImages` conversion logic?",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 87
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607a3198_33c90637",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T21:29:45Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused by this logic - what if e.g. `device_unlocked` is `IoError::Io`, but there\u0027s some bug and `avb_verify_slot()` returns `unlocked \u003d\u003d true`? It looks like this verification logic would still allow that since it\u0027s basically ignoring `device_unlocked` if it\u0027s supposed to be an error?",
+      "range": {
+        "startLine": 281,
+        "startChar": 29,
+        "endLine": 281,
+        "endChar": 64
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a19e2e9_7113be25",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T21:29:45Z",
+      "side": 1,
+      "message": "Why did this color change, was this test incorrect previously? If so we should change the test name, `verification_fatal_failed` makes it sound like it should be red according to https://source.android.com/docs/security/features/verifiedboot/boot-flow#communicating-verified-boot-state-to-users - maybe just remove the \"fatal\" part if this is supposed to boot still?",
+      "range": {
+        "startLine": 428,
+        "startChar": 16,
+        "endLine": 428,
+        "endChar": 45
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
