@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f85e34d6_cc6a2879",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-19T18:28:12Z",
+      "side": 1,
+      "message": "Thanks for taking a look.\n\nThe slowdown issue should no longer be a problem we can consider proceeding with it.",
+      "parentUuid": "f310ac02_2301051b",
+      "revId": "218649f4aa9d7d5d6f63f025052d081e2c352296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "26c3d628_debe135a",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 3
