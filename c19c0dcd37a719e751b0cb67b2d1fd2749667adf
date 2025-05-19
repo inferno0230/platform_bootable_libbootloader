@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6195c982_dd023216",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-19T13:22:23Z",
+      "side": 1,
+      "message": "Thank you David, Chris!\n\nIn this case, I think we may fully rely on `zeroize`. It’ll be subject to a future security review, so we may need to revisit — which is totally fine.\n\nBy the way, `OPENSSL_cleanse` is already [implemented by GBL](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libboringssl/src/lib.rs;l\u003d69), but not in a secure way. Could we update it with this implementation and reuse it for opendice?",
+      "parentUuid": "1ab7d2d3_45bbada9",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73dcdf19_49c0f696",
         "filename": "gbl/libopendice/src/clear_memory.rs",
         "patchSetId": 2
