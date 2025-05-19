@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9721bb9_1e6ae59c",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-05-19T18:54:36Z",
+      "side": 1,
+      "message": "`OPENSSL_cleanse` is *NOT* a sysdep for BoringSSL. `OPENSSL_cleanse` is implemented within BoringSSL and we do not support swapping out random functions. See go/boringssl-on-new-platform for how to port BoringSSL.\n\nb/417685487#comment7 describes what happens when you all port BoringSSL in an unsupported way. (This port made it so that Android can\u0027t update BoringSSL anymore, couldn\u0027t apply a performance fix for a partner, *and* introduced a security bug.)",
+      "parentUuid": "1f226487_7567e895",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73dcdf19_49c0f696",
         "filename": "gbl/libopendice/src/clear_memory.rs",
         "patchSetId": 2
