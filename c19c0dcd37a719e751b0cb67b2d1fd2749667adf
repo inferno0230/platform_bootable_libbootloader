@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f226487_7567e895",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T15:50:29Z",
+      "side": 1,
+      "message": "\u003e In this case, I think we may fully rely on zeroize. It’ll be subject to a future security review, so we may need to revisit — which is totally fine.\n\nThat sounds good to me, thanks!\n\n\u003e By the way, OPENSSL_cleanse is already implemented by GBL, but not in a secure way. Could we update it with this implementation and reuse it for opendice?\n\nAh I didn\u0027t realize this was a sysdep we were providing. Yeah I think we definitely want to consolidate on a single implementation, but I don\u0027t have a preference which library it lives in.",
+      "parentUuid": "6195c982_dd023216",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73dcdf19_49c0f696",
         "filename": "gbl/libopendice/src/clear_memory.rs",
         "patchSetId": 2
