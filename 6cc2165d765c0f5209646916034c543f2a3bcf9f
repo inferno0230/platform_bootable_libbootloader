@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa538e2_8877efd3",
+        "filename": "gbl/fake_modules/apple_support/MODULE.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-05-19T19:34:10Z",
+      "side": 1,
+      "message": "In the ideal world this should be apple_support, I think. build_bazel_apple_support is the \"apparent\" name (that is, rules_rust refers to apple_support as build_bazel_apple_support), not the real name of the module itself. But feel free to fix it incrementally when you complete the bzlmod migration.",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aff35f0a_a13e5ec5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/fake_modules/apple_support/MODULE.bazel",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "module(name \u003d \"apple_support\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6cc2165d765c0f5209646916034c543f2a3bcf9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
