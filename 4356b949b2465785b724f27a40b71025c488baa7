@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659ec201_c6a7d5ab",
+        "filename": "gbl/libefi/src/profiling.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T17:10:08Z",
+      "side": 1,
+      "message": "Can this be `Timestamp::now(efi_entry)`?",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "da1ecf2f_760853a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/profiling.rs",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "        Self {\n            start: Timestamp::now(efi_entry),\n            efi_entry,\n        }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4356b949b2465785b724f27a40b71025c488baa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c8eda3_ae6ca188",
+        "filename": "gbl/libgbl/src/profiling.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T17:10:08Z",
+      "side": 1,
+      "message": "Instead of requiring the implementation to carry a `Result`, could we just check a `Result` as needed in the macro? e.g. so it produces something like:\n\n```\nfn foo() {\n  let timer \u003d ProfileBackend::new_timer().inspect_err(|e| match {\n    NotFound \u003d\u003e // log a warning, maybe just silently omit in prod build?\n    _ \u003d\u003e // log an error\n  });\n  \n  // ... function ...\n  \n  if let Some(t) \u003d timer {\n    match timer.elapsed() {\n      Ok() \u003d\u003e // log time\n      Err() \u003d\u003e // log error\n    };\n  }\n```",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "4356b949b2465785b724f27a40b71025c488baa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

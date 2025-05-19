@@ -266,6 +266,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f53056_68c3f1db",
+        "filename": "gbl/libefi/macros/gbl_profile.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T17:10:08Z",
+      "side": 1,
+      "message": "Ack, as long as we can solve the debugging issue I\u0027m fine with it. I think more generally we\u0027re looking into providing debug symbols so maybe the line numbers will just fix themselves at some point, but if they don\u0027t we might have to then come back and convert this to a more RAII-style implementation instead.",
+      "parentUuid": "235bb9f3_26b2d937",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 18
+      },
+      "revId": "49699ce53382ef5b221107929fb7cf40122bebab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef6f48c5_defb0e38",
