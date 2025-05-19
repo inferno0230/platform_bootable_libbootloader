@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f310ac02_2301051b",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-19T00:01:47Z",
+      "side": 1,
+      "message": "just note: having this `verify_data` exposed is very useful",
+      "revId": "218649f4aa9d7d5d6f63f025052d081e2c352296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c3d628_debe135a",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-19T00:01:47Z",
+      "side": 1,
+      "message": "just note: bulding bootconfig here is also helpful, thank you",
+      "revId": "218649f4aa9d7d5d6f63f025052d081e2c352296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
