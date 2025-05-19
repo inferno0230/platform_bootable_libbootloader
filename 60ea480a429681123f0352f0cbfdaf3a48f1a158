@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7381ee62_0b5dab75",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-19T23:50:12Z",
+      "side": 1,
+      "message": "Could we pass the unlocked flag to `get_verified_partition`, so we can allow partition verification error here?\n\nI think it should help to fully switch from loading partitions manually (not from `SlotVerifyData`).",
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85b44384_f9cfaaae",
         "filename": "gbl/libgbl/src/android_boot/load.rs",
         "patchSetId": 6
@@ -210,6 +227,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27d7b2ef_32327750",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-19T23:50:12Z",
+      "side": 1,
+      "message": "This check (and all following) are ignored if `avb_verify_slot` returns an error because of the added `?`.",
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "607a3198_33c90637",
         "filename": "gbl/libgbl/src/android_boot/vboot.rs",
         "patchSetId": 6
@@ -244,6 +278,30 @@
       "writtenOn": "2025-05-19T21:29:45Z",
       "side": 1,
       "message": "Why did this color change, was this test incorrect previously? If so we should change the test name, `verification_fatal_failed` makes it sound like it should be red according to https://source.android.com/docs/security/features/verifiedboot/boot-flow#communicating-verified-boot-state-to-users - maybe just remove the \"fatal\" part if this is supposed to boot still?",
+      "range": {
+        "startLine": 428,
+        "startChar": 16,
+        "endLine": 428,
+        "endChar": 45
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "787a1b26_4e17faf8",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-19T23:50:12Z",
+      "side": 1,
+      "message": "Yes, the proper color is `BootStateColor::Red` for this case. I think the test is passing because color check is skipped due to verification fatal error (see my comment inside `test_avb_verify_slot`).",
+      "parentUuid": "3a19e2e9_7113be25",
       "range": {
         "startLine": 428,
         "startChar": 16,
