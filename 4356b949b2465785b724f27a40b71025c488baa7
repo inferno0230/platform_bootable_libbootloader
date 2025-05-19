@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b264f3_e215f3f9",
+        "filename": "gbl/libefi/src/profiling.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-19T21:51:07Z",
+      "side": 1,
+      "message": "Yes it can. Looks like some gunk got caught during refactoring.",
+      "parentUuid": "659ec201_c6a7d5ab",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "4356b949b2465785b724f27a40b71025c488baa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2c8eda3_ae6ca188",
@@ -79,6 +103,30 @@
       "side": 1,
       "message": "IIUC the new attribute macro can only be applied to functions. If we want to profile local blocks of code we still need to manually create timer, which will probably be too tedious if we have to manually check errors like this at every callsite.\n\nBut since we are now making it part of a trait, it might be better for `Elapsed` to be an internal detail if possible so that trait are kept simple and backend don\u0027t have to understand additional structures. I wonder if it makes sense that within trait, the interfaces uses `Result\u003cDuration\u003e` but the way it is logged is either handled by ligbl internally or pushed to Reporter::report defined by vendors.",
       "parentUuid": "e2c8eda3_ae6ca188",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "4356b949b2465785b724f27a40b71025c488baa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52bd025_abd0ebb4",
+        "filename": "gbl/libgbl/src/profiling.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-19T21:51:07Z",
+      "side": 1,
+      "message": "\u003e the new attribute macro can only be applied to functions.\n\nThis is correct. If we want to profile smaller blocks of code, we would either have to set up the prelude manually or refactor the block into a separate function.\n\n\u003e it might be better for `Elapsed` to be an internal detail if possible\n\nIIRC, your argument for making `Elapsed` wrap `Result\u003cDuration\u003e` was to hide errors when the Timestamp protocol is not available. This still seems reasonable. The purpose of the indirection in the most recent patch series was to break the dependency on EFI types.",
+      "parentUuid": "7b8644f1_be85a851",
       "range": {
         "startLine": 27,
         "startChar": 23,
