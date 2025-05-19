@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51a81641_8212e0ea",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1004692
+      },
+      "writtenOn": "2025-05-19T18:55:06Z",
+      "side": 1,
+      "message": "I do think you can implement a hopefully-not-flaky unit test for the cache clearing: read the cache line, see if the stuff you want to clear is in there (still passing if it\u0027s not, because who knows what the cache weather is like at any given time), and then ensuring that it\u0027s not in there after clearing it.\n\nAs for GBL, yeah, you definitely want the `volatile` block, and to get it by using Boring\u0027s implementation (or, for pure Rust, `zeroize`).",
+      "parentUuid": "1f226487_7567e895",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73dcdf19_49c0f696",
         "filename": "gbl/libopendice/src/clear_memory.rs",
         "patchSetId": 2
