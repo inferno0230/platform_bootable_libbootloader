@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2c36c6_c3b2bd05",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T16:42:14Z",
+      "side": 1,
+      "message": "Let\u0027s update this comment since `BlockIoProtocol` is now required, and maybe a small bit of context on how to best use it (e.g. async has overhead so prefer sync for small reads/writes)",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "ab927c0942088b35bcf3d8256f7bea40b92b36e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9032d31b_8a75224b",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T16:42:14Z",
+      "side": 1,
+      "message": "nit: double-colon",
+      "range": {
+        "startLine": 137,
+        "startChar": 17,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "ab927c0942088b35bcf3d8256f7bea40b92b36e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da3406b6_43e50f84",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-19T16:42:14Z",
+      "side": 1,
+      "message": "This is the same function name - should one of them be `write_blocks_sync()`? (Same below)",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 67
+      },
+      "revId": "ab927c0942088b35bcf3d8256f7bea40b92b36e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
