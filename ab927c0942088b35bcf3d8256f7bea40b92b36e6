@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "087656e4_e48799b4",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-19T17:03:15Z",
+      "side": 1,
+      "message": "Done. Added additional docs.",
+      "parentUuid": "5d2c36c6_c3b2bd05",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "ab927c0942088b35bcf3d8256f7bea40b92b36e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9032d31b_8a75224b",
@@ -65,6 +89,54 @@
         "startChar": 9,
         "endLine": 137,
         "endChar": 67
+      },
+      "revId": "ab927c0942088b35bcf3d8256f7bea40b92b36e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce17d1f_4526b7fd",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-19T17:03:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3406b6_43e50f84",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 67
+      },
+      "revId": "ab927c0942088b35bcf3d8256f7bea40b92b36e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53fa4cdc_3fdf2654",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-19T17:03:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9032d31b_8a75224b",
+      "range": {
+        "startLine": 137,
+        "startChar": 17,
+        "endLine": 137,
+        "endChar": 18
       },
       "revId": "ab927c0942088b35bcf3d8256f7bea40b92b36e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
