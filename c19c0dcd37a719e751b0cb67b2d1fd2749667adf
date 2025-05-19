@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "105f9c22_8f38dad4",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-05-19T18:58:15Z",
+      "side": 1,
+      "message": "Re BoringSSL vs pure Rust, BoringSSL has no opinion whether non-BoringSSL Rust code calls into BoringSSL\u0027s `OPENSSL_cleanse` or a `zeroize`, though obviously we can\u0027t help you with whether or not `zeroize` is actually correct. However, the `OPENSSL_cleanse` symbol itself, as called from other parts of BoringSSL *must* be implemented by *exactly* the implementation that ships with the rest of BoringSSL you\u0027re using, per our porting policies. I.e. if you want to use BoringSSL in GBL, you have to import it as an atomic unit.\n\nOtherwise you will cause problems as code changes, and also risk getting assumptions subtly wrong, as in the security bug that GBL introduced.",
+      "parentUuid": "51a81641_8212e0ea",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73dcdf19_49c0f696",
         "filename": "gbl/libopendice/src/clear_memory.rs",
         "patchSetId": 2
