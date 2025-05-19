@@ -40,6 +40,30 @@
       ],
       "revId": "6cc2165d765c0f5209646916034c543f2a3bcf9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1929e82_050b79d3",
+        "filename": "gbl/fake_modules/apple_support/MODULE.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-19T21:21:50Z",
+      "side": 1,
+      "message": "Done. Thanks for the clarification.",
+      "parentUuid": "0aa538e2_8877efd3",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "6cc2165d765c0f5209646916034c543f2a3bcf9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
