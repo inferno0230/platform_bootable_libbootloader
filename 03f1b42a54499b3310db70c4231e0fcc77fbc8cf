@@ -52,6 +52,24 @@
       "parentUuid": "97da5fec_774ce46f",
       "revId": "03f1b42a54499b3310db70c4231e0fcc77fbc8cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a54d493_c1f0845e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-20T17:48:44Z",
+      "side": 1,
+      "message": "Another thing to clarify. The only change for unlocked flow is that verification for `vbmeta`/`requested_partitions` may fail (because we pass `AVB_SLOT_VERIFY_FLAGS_ALLOW_VERIFICATION_ERROR`), but all the partitions still have to be loaded or it\u0027s RED, so boot failed.",
+      "parentUuid": "bc28fc49_f290fd57",
+      "revId": "03f1b42a54499b3310db70c4231e0fcc77fbc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
