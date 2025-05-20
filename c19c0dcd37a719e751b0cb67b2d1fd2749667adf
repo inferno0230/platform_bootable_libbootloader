@@ -200,6 +200,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac0cb6f5_a057b7b2",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-20T17:58:07Z",
+      "side": 1,
+      "message": "You\u0027re correct. BoringSSL upstream is getting automerged into `main-kernel`, which will break the GBL from time to time. We\u0027re OK with that and intended to temporary handle by reverting the change on `main-kernel` and re-land once GBL side is fixed. This process shouldn\u0027t affect the upstream BoringSSL development since `main-kernel` is only used by us (Kernel, GBL).\n\nFor example here is [re-land](https://android-review.git.corp.google.com/c/platform/external/boringssl/+/3631933) for the BoringSSL change we hit the GBL [problem](https://b.corp.google.com/issues/417685487) recently with.",
+      "parentUuid": "b47acc36_63f7c80b",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73dcdf19_49c0f696",
         "filename": "gbl/libopendice/src/clear_memory.rs",
         "patchSetId": 2
