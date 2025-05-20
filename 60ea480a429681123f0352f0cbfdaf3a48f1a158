@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf56aa77_034af737",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T01:41:45Z",
+      "side": 1,
+      "message": "I gave it a try and found it more difficult to handle. For example, if the size field in the header for a component is 0, even if the parent image exists, it can still end up with being a `Some(\u003cempty slice\u003e)` if not careful. The caller either have to check twice or the load API needs to do a lot of size\u003d\u003d0 checks to enforce Some(\u003cnon empty slice\u003e), which seems more error-prone and chaotic.",
+      "parentUuid": "cd7bcefb_6a4738c9",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 32
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7381ee62_0b5dab75",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "991e4abf_932d06df",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T01:41:45Z",
+      "side": 1,
+      "message": "Hopefully it\u0027ll be allowed soon in the future\n```\nerror[E0658]: anonymous lifetimes in `impl Trait` are unstable\n   --\u003e external/gbl/libgbl/src/android_boot/load.rs:268:27\n    |\n268 |     ops: \u0026mut impl GblOps\u003c\u0027_, \u0027_\u003e,\n    |                           ^^ expected named lifetime parameter\n    |\n    \u003d help: add `#![feature(anonymous_lifetime_in_impl_trait)]` to the crate attributes to enable\n    \u003d note: this compiler was built on 2024-11-26; consider upgrading it if it is out of date\n\n```",
+      "parentUuid": "85b44384_f9cfaaae",
+      "range": {
+        "startLine": 267,
+        "startChar": 25,
+        "endLine": 267,
+        "endChar": 31
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c3dff42_ced5f5d6",
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a90a63_73448c00",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T01:41:45Z",
+      "side": 1,
+      "message": "Sure if we see more of this usage, we can move the helper upstream.",
+      "parentUuid": "8c3dff42_ced5f5d6",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 6
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46192c7a_15fecf08",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-05-19T21:29:45Z",
       "side": 1,
       "message": "These feel like two very different cases. If the vbmeta doesn\u0027t say to verify the dtb partition that\u0027s fine, but is this saying that we will also keep trying to boot if the dtb partition has been corrupted?\n\nIn what case would we even get here, if there\u0027s a vbmeta hash descriptor for this partition which does not match, but the device doesn\u0027t ask us to validate that partition in the first place?",
+      "range": {
+        "startLine": 291,
+        "startChar": 50,
+        "endLine": 291,
+        "endChar": 64
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b36020_d95ededa",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T01:41:45Z",
+      "side": 1,
+      "message": "If dtb fails to verify or it doesn\u0027t have a hash descriptor in the vbmeta, then this error will trigger. More specifically:\n\n1. if dtb doesn\u0027t exist, ignore dtb.\n2. if dtb exists but vbmeta doesn\u0027t say to verify dtb, ignore dtb.\n3. if dtb exists, and vbmeta says to verify dtb, but verfication doesn\u0027t pass, `avb_slot_verify` should have failed already before reaching here in locked mode.\n4. if dtb exists, vbmeta says to verify dtb, and verfication passes, then use dtb.\n\nThe same for all other images.",
+      "parentUuid": "46192c7a_15fecf08",
       "range": {
         "startLine": 291,
         "startChar": 50,
@@ -215,6 +311,30 @@
       "writtenOn": "2025-05-19T21:29:45Z",
       "side": 1,
       "message": "optional: would it be useful/feasible to iterate over all verified partitions once at the beginning and create a fully-populated `LoadedImages`, to consolidate this `SlotVerifyData` -\u003e `LoadedImages` conversion logic?",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 87
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc23adb_0c2f812d",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T01:41:45Z",
+      "side": 1,
+      "message": "Haven\u0027t been able to find a good way. Unlike common partitions such as \"dtb\", \"dtbo\" etc for which we can just take the whole image, we need to parse and take different parts of these boot/init_boot/vendor_boot images and re-assemble it together.",
+      "parentUuid": "9acf7e03_6a03e2d0",
       "range": {
         "startLine": 477,
         "startChar": 0,

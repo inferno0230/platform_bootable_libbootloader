@@ -16,6 +16,24 @@
       "message": "Have a related comment inside `get_verified_partition`, but want to clarify.\n\nWhat is the reason behind the unverified flow? I think we should be able to avoid it.\n\nAt this line, it\u0027s guaranteed that `verify_data` is available, so no fatal errors happened during AVB (boot state isn\u0027t `red`). All requested partitions must be loaded as well, since `AVB_SLOT_VERIFY_RESULT_ERROR_IO` is [considered fatal](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_slot_verify.c;l\u003d64). I checked the vendor code, and it relies on the partitions are always loaded too — if not, it\u0027s `red` boot state as well, so boot fails.",
       "revId": "03f1b42a54499b3310db70c4231e0fcc77fbc8cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97da5fec_774ce46f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T01:41:45Z",
+      "side": 1,
+      "message": "I see. Just to double check, does it mean even when unlocked, we should still only use the partitions specified in vbmeta? I was mainly thinking the situation where vbmeta is missing some mandatory partitions. For example, if I put `libgbl/testdata/android/vbmeta_noop.img` (generated with no partition descriptors) on disk, avb verification always succeeds and produces a verified data. But no partitions will be loaded in it. So in this case, we should still refuse to boot and tell user to re-generate a valid vbmeta instead of trying to load everything we see?",
+      "parentUuid": "0b385715_eac3047c",
+      "revId": "03f1b42a54499b3310db70c4231e0fcc77fbc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
