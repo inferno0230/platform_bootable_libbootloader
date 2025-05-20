@@ -70,6 +70,24 @@
       "parentUuid": "bc28fc49_f290fd57",
       "revId": "03f1b42a54499b3310db70c4231e0fcc77fbc8cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75caa8a5_e17f1596",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T18:40:43Z",
+      "side": 1,
+      "message": "Done. Thanks for the clarification. That actually makes more sense. I\u0027ve removed the _unverified code path and added unittest for the case we discussed: \n\n`test_android_load_verify_fixup_fails_if_vbmeta_missing_partitions_unlocked`\n`test_android_load_verify_fixup_fails_if_vbmeta_missing_partitions_locked`",
+      "parentUuid": "6a54d493_c1f0845e",
+      "revId": "03f1b42a54499b3310db70c4231e0fcc77fbc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

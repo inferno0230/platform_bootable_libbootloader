@@ -65,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6cc5d9_480e704a",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T18:40:43Z",
+      "side": 1,
+      "message": "Done. Passed unlocked and optional flag and log different failure reason.",
+      "parentUuid": "7381ee62_0b5dab75",
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85b44384_f9cfaaae",
@@ -206,6 +224,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac57e79_181a7acc",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T18:40:43Z",
+      "side": 1,
+      "message": "3. if dtb exists, and vbmeta says to verify dtb, but verfication doesn\u0027t pass, avb_slot_verify should have failed already before reaching here in locked mode. In unlocked mode, partition continue to be used",
+      "parentUuid": "f0b36020_d95ededa",
+      "range": {
+        "startLine": 291,
+        "startChar": 50,
+        "endLine": 291,
+        "endChar": 64
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31b316e0_b016391b",
@@ -219,6 +261,30 @@
       "writtenOn": "2025-05-19T21:29:45Z",
       "side": 1,
       "message": "This feels pretty similar to what libavb would do if we allow verification errors - could we use that instead? I\u0027m thinking there may be some additional logic that\u0027s still useful to retain in unlocked mode e.g. commandline modifications or other vbmeta descriptors that might need processing?",
+      "range": {
+        "startLine": 313,
+        "startChar": 14,
+        "endLine": 313,
+        "endChar": 37
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac693706_33665987",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T18:40:43Z",
+      "side": 1,
+      "message": "Done. Obsolete. As pointed out by Dimmitry, whether locked or unlocked, we should always only use what avb loads",
+      "parentUuid": "31b316e0_b016391b",
       "range": {
         "startLine": 313,
         "startChar": 14,
@@ -252,6 +318,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4b8f16_96b5ad22",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T18:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1812f5c6_71862348",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 34
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5a76803_f4a1403b",
@@ -275,6 +365,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7661ad86_d3675ab7",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T18:40:43Z",
+      "side": 1,
+      "message": "Done. Obsolete",
+      "parentUuid": "c5a76803_f4a1403b",
+      "range": {
+        "startLine": 381,
+        "startChar": 3,
+        "endLine": 381,
+        "endChar": 30
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f68ed38_d863ef85",
@@ -288,6 +402,30 @@
       "writtenOn": "2025-05-19T21:29:45Z",
       "side": 1,
       "message": "Same re: arg documentation",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 34
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3cb24a_d81f8b22",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T18:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f68ed38_d863ef85",
       "range": {
         "startLine": 455,
         "startChar": 0,
@@ -362,6 +500,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15384c4_03c5c6e3",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T18:40:43Z",
+      "side": 1,
+      "message": "Done. Moved later and always check color before checking result.",
+      "parentUuid": "27d7b2ef_32327750",
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "607a3198_33c90637",
@@ -375,6 +531,30 @@
       "writtenOn": "2025-05-19T21:29:45Z",
       "side": 1,
       "message": "I\u0027m a bit confused by this logic - what if e.g. `device_unlocked` is `IoError::Io`, but there\u0027s some bug and `avb_verify_slot()` returns `unlocked \u003d\u003d true`? It looks like this verification logic would still allow that since it\u0027s basically ignoring `device_unlocked` if it\u0027s supposed to be an error?",
+      "range": {
+        "startLine": 281,
+        "startChar": 29,
+        "endLine": 281,
+        "endChar": 64
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f8e4aa_97e8fc6b",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T18:40:43Z",
+      "side": 1,
+      "message": "Done. Rework the check. If device_unlocked is IoError, the test helper should return failure already. If it reaches here, device_unlocked is asserted to be some Ok(bool)",
+      "parentUuid": "607a3198_33c90637",
       "range": {
         "startLine": 281,
         "startChar": 29,
@@ -422,6 +602,30 @@
       "side": 1,
       "message": "Yes, the proper color is `BootStateColor::Red` for this case. I think the test is passing because color check is skipped due to verification fatal error (see my comment inside `test_avb_verify_slot`).",
       "parentUuid": "3a19e2e9_7113be25",
+      "range": {
+        "startLine": 428,
+        "startChar": 16,
+        "endLine": 428,
+        "endChar": 45
+      },
+      "revId": "60ea480a429681123f0352f0cbfdaf3a48f1a158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf032fc_c2388754",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T18:40:43Z",
+      "side": 1,
+      "message": "Done. Fixed in test helper.",
+      "parentUuid": "787a1b26_4e17faf8",
       "range": {
         "startLine": 428,
         "startChar": 16,
