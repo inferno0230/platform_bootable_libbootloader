@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e957db3_bc2ba711",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-20T01:40:58Z",
+      "side": 1,
+      "message": "Thank you very much, David, for your feedback. Very appreciate it.\n\ngo/android-gbl is still under active development, and we don\u0027t expect any production usage in the near future. GBL will also go through a security review, so we\u0027re definitely committed to properly porting it using go/boringssl-on-new-platform with full respect to go/boringssl-is-underwater,\n\nI\u0027m keeping track of all your notes in the [related bug](https://b.corp.google.com/issues/413054304#comment6). I\u0027m planning to resume work on the GBL BoringSSL port soon, and hopefully I\u0027ll be able to address the issues you\u0027ve pointed out.\n\nThe current GBL BoringSSL port allows us to continue developing AVF-GBL integration, which involves external partners.\n\n\u003e This port made it so that Android can\u0027t update BoringSSL anymore\n\nWe\u0027re not building against upstream BoringSSL (only using `main-kernel` fork that we support), so I don\u0027t expect GBL port to cause such issues. Please correct me if I\u0027m wrong.\n\n---\n\n@jakobvukalovic@google.com\n\nPlease ignore my last comment. Let\u0027s avoid touching `OPENSSL_cleanse`, I\u0027m going to get rid of it.",
+      "parentUuid": "105f9c22_8f38dad4",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73dcdf19_49c0f696",
         "filename": "gbl/libopendice/src/clear_memory.rs",
         "patchSetId": 2
