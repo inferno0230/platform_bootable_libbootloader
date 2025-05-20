@@ -182,6 +182,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b47acc36_63f7c80b",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2025-05-20T16:01:40Z",
+      "side": 1,
+      "message": "\u003e We\u0027re not building against upstream BoringSSL (only using main-kernel fork that we support), so I don\u0027t expect GBL port to cause such issues. Please correct me if I\u0027m wrong.\n\nOh, was it an automerger that got it onto `main-kernel`? I may have misunderstood. It seemed that some change, done for another part of Android, had to get rolled back, which is usually the cause of such things.",
+      "parentUuid": "0e957db3_bc2ba711",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73dcdf19_49c0f696",
         "filename": "gbl/libopendice/src/clear_memory.rs",
         "patchSetId": 2
