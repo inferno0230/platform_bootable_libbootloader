@@ -159,6 +159,30 @@
       },
       "revId": "4356b949b2465785b724f27a40b71025c488baa7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8fd62b_65220fee",
+        "filename": "gbl/libgbl/src/profiling.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-20T18:08:08Z",
+      "side": 1,
+      "message": "For the sake of making the interface more simple and explicit, I\u0027m leaning towards making it the implementation\u0027s responsibility to log any errors and return a 0 duration.",
+      "parentUuid": "0b5e5c02_ffc70cc4",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "4356b949b2465785b724f27a40b71025c488baa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
