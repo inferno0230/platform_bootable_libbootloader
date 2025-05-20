@@ -34,6 +34,24 @@
       "parentUuid": "0b385715_eac3047c",
       "revId": "03f1b42a54499b3310db70c4231e0fcc77fbc8cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc28fc49_f290fd57",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-20T17:25:21Z",
+      "side": 1,
+      "message": "\u003e Just to double check, does it mean even when unlocked, we should still only use the partitions specified in vbmeta?\n\nYes, I checked libavb and for both locked/unlocked flows it tries to load/verify the partition only if it satisfies the both following citerias:\n\n1. [Has a corresponding](https://cs.android.com/android/platform/superproject/+/android15-qpr2-release:external/avb/libavb/avb_slot_verify.c;l\u003d989) `AVB_DESCRIPTOR_TAG_HASH` provided by `vbmeta` or chained partition. So it\u0027s guarantied that all the loaded partitions are actually verified.\n\n2. [Presented](https://cs.android.com/android/platform/superproject/+/android15-qpr2-release:external/avb/libavb/avb_slot_verify.c;l\u003d320-326) in `requested_partitions` array. So `libavb` doesn\u0027t try to load/verify unspecified partitions.\n\n\u003e For example, if I put libgbl/testdata/android/vbmeta_noop.img (generated with no partition descriptors) on disk, avb verification always succeeds and produces a verified data. But no partitions will be loaded in it. So in this case, we should still refuse to boot and tell user to re-generate a valid vbmeta instead of trying to load everything we see?\n\nIn this case `libavb` will not load any partitions mentioned in `requested_partitions` since corresponding `AVB_DESCRIPTOR_TAG_HASH` isn\u0027t presented in vbmeta or chained partitions, so we should treat it as partition doesn\u0027t exist case, so reject to boot.\n\n---\n\nI checked how different ABLs do this and they:\n\n1. Read `boot` header first to understand whether they need to load/verify `vendor_boot` and potentially `init_boot` (add them to `requested_partitions`).\n2. Check existence of optional partitions such as `dtb`, `dtbo`, `pvmfw`. If they presented they are placed into `requested_partitions`, so have to be loaded/verified.\n3. Do the `avb_slot_verify` with checking that all the `requested_partitions` are presented in the result `slot_data` (so, been verified).\n4. Then use such loaded buffers to do the `v2` or `v3+` boot.",
+      "parentUuid": "97da5fec_774ce46f",
+      "revId": "03f1b42a54499b3310db70c4231e0fcc77fbc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
