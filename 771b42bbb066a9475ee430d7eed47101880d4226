@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2cd5d2e5_1e893e98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-20T21:14:45Z",
+      "side": 1,
+      "message": "Confirmed it works on `sun`.",
+      "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2ae30d0d_980eec93",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -61,6 +78,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66ee71bb_8d4b7ea8",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-20T21:14:45Z",
+      "side": 1,
+      "message": "nit: can we name this `vendor_boot` instead of `data`?",
+      "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87888fbc_0b873a47",
         "filename": "gbl/libgbl/src/android_boot/load.rs",
         "patchSetId": 9
@@ -106,6 +140,23 @@
           ]
         }
       ],
+      "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01257d99_79fc2019",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-20T21:14:45Z",
+      "side": 1,
+      "message": "nit: can we name this `boot` instead of `data`?",
       "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -211,6 +262,23 @@
           ]
         }
       ],
+      "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc534a05_64f54fa9",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-20T21:14:45Z",
+      "side": 1,
+      "message": "fyi: I saw vendor\u0027s ABL code checking the `vendor_boot`, `init_boot` valid header before trying to verify this. But even if partition is presented (isn\u0027t used) I don\u0027t expect it to be mentioned in `vbmeta` so this seems like a proper way to handle such cases.",
       "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
