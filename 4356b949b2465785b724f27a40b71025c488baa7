@@ -135,6 +135,30 @@
       },
       "revId": "4356b949b2465785b724f27a40b71025c488baa7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5e5c02_ffc70cc4",
+        "filename": "gbl/libgbl/src/profiling.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T03:00:48Z",
+      "side": 1,
+      "message": "Yes. what I mean to is make Elapsed either internal to libgbl or push it to backend so that it doesn\u0027t become part of the interface.\n\n```\npub trait ProfileTimer {\n    fn elapsed(\u0026self) -\u003e Option\u003cDuration\u003e;\n}\n\npub trait Reporter {\n    fn report(\u0026mut self, .., elapsed: Option\u003cDuration\u003e);\n}\n```\n\nSuppose we decide backend should do the printing, then in efi code:\n```\nstruct Elapsed(Option\u003cDuration\u003e);\n\nimpl Display for Elapsed {}\n\nimpl\u003c\u0027a\u003e Reporter for ConsoleProfileReporter\u003c\u0027a\u003e {\n    fn report(\u0026mut self, .., elapsed: Elapsed) {\n        efi_println!(self.efi_entry, \"{}:{}: {}\", filename, funcname, Elapsed(elapsed))\n    }\n}\n```\n\nOne benefit is that backend can be more specific why it is not supported, i.e. EFI_TIMESTAMP_PROTOCOL is not implemented.",
+      "parentUuid": "b52bd025_abd0ebb4",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "4356b949b2465785b724f27a40b71025c488baa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
