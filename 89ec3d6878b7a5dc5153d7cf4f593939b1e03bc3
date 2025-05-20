@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a993b8_5046df43",
+        "filename": "gbl/libefi/src/profiling.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-20T22:02:01Z",
+      "side": 1,
+      "message": "nit: I would say either EfiTimestampProtocol or EFI_TIMESTAMP_PROTOCOL to indicate this is uptream EFI protocol so that other teams know what to do when they see the log.",
+      "range": {
+        "startLine": 39,
+        "startChar": 50,
+        "endLine": 39,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46fb4514_0cf2a4c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/profiling.rs",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "            .inspect_err(|_| efi_println!(entry, \"EFI_TIMESTAMP_PROTOCOL not supported\"))\n"
+            },
+            {
+              "path": "gbl/libefi/src/profiling.rs",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "            .inspect_err(|_| efi_println!(entry, \"EFI_TIMESTAMP_PROTOCOL not supported\"))?;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "89ec3d6878b7a5dc5153d7cf4f593939b1e03bc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
