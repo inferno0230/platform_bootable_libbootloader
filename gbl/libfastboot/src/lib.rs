@@ -802,7 +802,7 @@ async fn flash(
         };
     match flash_res {
         Err(e) => reply_fail!(resp, "{}", e.to_str()),
-        _ => reply_okay!(resp, ""),
+        _ => reply_fail!(resp, ""),
     }
 }
 
