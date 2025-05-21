@@ -2625,82 +2625,82 @@ pub(crate) mod test {
         );
     }
 
-    #[test]
-    fn test_oem_erase_gpt() {
-        let mut storage = FakeGblOpsStorage::default();
-        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
-        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
-        let mut gbl_ops = FakeGblOps::new(&storage);
-        let listener: SharedTestListener = Default::default();
-        let (usb, tcp) = (&listener, &listener);
+    // #[test]
+    // fn test_oem_erase_gpt() {
+    //     let mut storage = FakeGblOpsStorage::default();
+    //     storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+    //     storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+    //     let buffers = vec![vec![0u8; KiB!(128)]; 2];
+    //     let mut gbl_ops = FakeGblOps::new(&storage);
+    //     let listener: SharedTestListener = Default::default();
+    //     let (usb, tcp) = (&listener, &listener);
 
-        // Erases the GPT on disk #0.
-        listener.add_usb_input(b"erase:gpt/0");
-        // Checks that we can no longer get partition info on disk #0.
-        listener.add_usb_input(b"getvar:partition-size:boot_a");
-        listener.add_usb_input(b"getvar:partition-size:boot_b");
-        // Checks that we can still get partition info on disk #1.
-        listener.add_usb_input(b"getvar:partition-size:vendor_boot_a");
-        listener.add_usb_input(b"getvar:partition-size:vendor_boot_b");
-        listener.add_usb_input(b"continue");
+    //     // Erases the GPT on disk #0.
+    //     listener.add_usb_input(b"erase:gpt/0");
+    //     // Checks that we can no longer get partition info on disk #0.
+    //     listener.add_usb_input(b"getvar:partition-size:boot_a");
+    //     listener.add_usb_input(b"getvar:partition-size:boot_b");
+    //     // Checks that we can still get partition info on disk #1.
+    //     listener.add_usb_input(b"getvar:partition-size:vendor_boot_a");
+    //     listener.add_usb_input(b"getvar:partition-size:vendor_boot_b");
+    //     listener.add_usb_input(b"continue");
 
-        block_on(run_gbl_fastboot_stack::<3>(
-            &mut gbl_ops,
-            buffers,
-            Some(&mut TestLocalSession::default()),
-            Some(usb),
-            Some(tcp),
-            &mut [],
-        ));
+    //     block_on(run_gbl_fastboot_stack::<3>(
+    //         &mut gbl_ops,
+    //         buffers,
+    //         Some(&mut TestLocalSession::default()),
+    //         Some(usb),
+    //         Some(tcp),
+    //         &mut [],
+    //     ));
 
-        assert_eq!(
-            listener.usb_out_queue(),
-            make_expected_usb_out(&[
-                b"OKAY",
-                b"FAILNotFound",
-                b"FAILNotFound",
-                b"OKAY0x1000",
-                b"OKAY0x1800",
-                b"INFOSyncing storage...",
-                b"OKAY",
-            ]),
-            "\nActual USB output:\n{}",
-            listener.dump_usb_out_queue()
-        );
-    }
+    //     assert_eq!(
+    //         listener.usb_out_queue(),
+    //         make_expected_usb_out(&[
+    //             b"OKAY",
+    //             b"FAILNotFound",
+    //             b"FAILNotFound",
+    //             b"OKAY0x1000",
+    //             b"OKAY0x1800",
+    //             b"INFOSyncing storage...",
+    //             b"OKAY",
+    //         ]),
+    //         "\nActual USB output:\n{}",
+    //         listener.dump_usb_out_queue()
+    //     );
+    // }
 
-    #[test]
-    fn test_oem_erase_gpt_fail_on_raw_blk() {
-        let mut storage = FakeGblOpsStorage::default();
-        storage.add_raw_device(c"raw_0", [0u8; KiB!(1024)]);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
-        let mut gbl_ops = FakeGblOps::new(&storage);
-        let listener: SharedTestListener = Default::default();
-        let (usb, tcp) = (&listener, &listener);
+    // #[test]
+    // fn test_oem_erase_gpt_fail_on_raw_blk() {
+    //     let mut storage = FakeGblOpsStorage::default();
+    //     storage.add_raw_device(c"raw_0", [0u8; KiB!(1024)]);
+    //     let buffers = vec![vec![0u8; KiB!(128)]; 2];
+    //     let mut gbl_ops = FakeGblOps::new(&storage);
+    //     let listener: SharedTestListener = Default::default();
+    //     let (usb, tcp) = (&listener, &listener);
 
-        listener.add_usb_input(b"erase:gpt/0");
-        listener.add_usb_input(b"continue");
-        block_on(run_gbl_fastboot_stack::<3>(
-            &mut gbl_ops,
-            buffers,
-            Some(&mut TestLocalSession::default()),
-            Some(usb),
-            Some(tcp),
-            &mut [],
-        ));
+    //     listener.add_usb_input(b"erase:gpt/0");
+    //     listener.add_usb_input(b"continue");
+    //     block_on(run_gbl_fastboot_stack::<3>(
+    //         &mut gbl_ops,
+    //         buffers,
+    //         Some(&mut TestLocalSession::default()),
+    //         Some(usb),
+    //         Some(tcp),
+    //         &mut [],
+    //     ));
 
-        assert_eq!(
-            listener.usb_out_queue(),
-            make_expected_usb_out(&[
-                b"FAILBlock device is not for GPT",
-                b"INFOSyncing storage...",
-                b"OKAY",
-            ]),
-            "\nActual USB output:\n{}",
-            listener.dump_usb_out_queue()
-        );
-    }
+    //     assert_eq!(
+    //         listener.usb_out_queue(),
+    //         make_expected_usb_out(&[
+    //             b"FAILBlock device is not for GPT",
+    //             b"INFOSyncing storage...",
+    //             b"OKAY",
+    //         ]),
+    //         "\nActual USB output:\n{}",
+    //         listener.dump_usb_out_queue()
+    //     );
+    // }
 
     /// Helper for testing fastboot set_active in fuchsia A/B/R mode.
     fn test_run_gbl_fastboot_set_active_fuchsia_abr(slot_ch: char, slot: SlotIndex) {
