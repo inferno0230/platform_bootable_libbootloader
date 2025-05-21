@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c87d4b9_964ce995",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-21T04:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd0d14cd_5b6b5293",
+      "range": {
+        "startLine": 329,
+        "startChar": 8,
+        "endLine": 329,
+        "endChar": 9
+      },
+      "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ee71bb_8d4b7ea8",
@@ -89,6 +113,24 @@
       "writtenOn": "2025-05-20T21:14:45Z",
       "side": 1,
       "message": "nit: can we name this `vendor_boot` instead of `data`?",
+      "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4e6332_4b5f109a",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-21T04:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ee71bb_8d4b7ea8",
       "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -144,6 +186,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01dbab12_f43fa995",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-21T04:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87888fbc_0b873a47",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 453,
+        "endChar": 51
+      },
+      "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01257d99_79fc2019",
@@ -161,6 +227,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28276b66_3ed2112c",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-21T04:10:52Z",
+      "side": 1,
+      "message": "Done. Renamed to generic_ramdisk",
+      "parentUuid": "01257d99_79fc2019",
+      "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df89bc4c_bff1fa38",
@@ -174,6 +258,30 @@
       "writtenOn": "2025-05-20T21:06:52Z",
       "side": 1,
       "message": "optional: would it be worth having this function take a reference so we don\u0027t have to clone the Range?",
+      "range": {
+        "startLine": 461,
+        "startChar": 72,
+        "endLine": 461,
+        "endChar": 93
+      },
+      "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89069702_9fd3940c",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-21T04:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df89bc4c_bff1fa38",
       "range": {
         "startLine": 461,
         "startChar": 72,
@@ -268,6 +376,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3e76cb45_7e12b824",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-21T04:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "622d9b14_1ec08dfa",
+      "range": {
+        "startLine": 479,
+        "startChar": 15,
+        "endLine": 479,
+        "endChar": 19
+      },
+      "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41e49c6_0833a558",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-21T04:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cd52137_ec124c4b",
+      "range": {
+        "startLine": 479,
+        "startChar": 36,
+        "endLine": 479,
+        "endChar": 45
+      },
+      "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fc534a05_64f54fa9",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 9
@@ -279,6 +435,24 @@
       "writtenOn": "2025-05-20T21:14:45Z",
       "side": 1,
       "message": "fyi: I saw vendor\u0027s ABL code checking the `vendor_boot`, `init_boot` valid header before trying to verify this. But even if partition is presented (isn\u0027t used) I don\u0027t expect it to be mentioned in `vbmeta` so this seems like a proper way to handle such cases.",
+      "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e59b7c_32fa9599",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-21T04:10:52Z",
+      "side": 1,
+      "message": "I see. That\u0027s good to know. Perhaps the goal is to reduce hashing time in failure case. We can revisit this if this turns out significant.",
+      "parentUuid": "fc534a05_64f54fa9",
       "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -296,6 +470,30 @@
       "writtenOn": "2025-05-20T21:06:52Z",
       "side": 1,
       "message": "Do we need to check for partition existence, if libavb will just ignore it anyway if it\u0027s not hashed in vbmeta?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 9
+      },
+      "revId": "771b42bbb066a9475ee430d7eed47101880d4226",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8431a14d_7fb9663c",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-21T04:10:52Z",
+      "side": 1,
+      "message": "I think it\u0027s technically possible to have an optional partition hashed in vbmeta that may not exist for all board configs. As long as the bootloader doesn\u0027t use it and it is not part of any chained partitions, it probably should be allowed not to verify. If it is part of a chain, avb will verify it regardless of whether caller explicitly request it or not.",
+      "parentUuid": "a0543895_86b6f1d6",
       "range": {
         "startLine": 81,
         "startChar": 0,

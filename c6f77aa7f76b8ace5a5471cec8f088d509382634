@@ -22,6 +22,30 @@
       },
       "revId": "c6f77aa7f76b8ace5a5471cec8f088d509382634",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c34ab02_09a236fa",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-21T04:10:52Z",
+      "side": 0,
+      "message": "Done. Yes there are unit tests that cover the same bootconfig construction logic.",
+      "parentUuid": "96d5961f_48431655",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 21
+      },
+      "revId": "c6f77aa7f76b8ace5a5471cec8f088d509382634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
