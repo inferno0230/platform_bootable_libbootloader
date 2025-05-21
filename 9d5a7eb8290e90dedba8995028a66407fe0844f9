@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4c677a_ad2262b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-21T15:56:00Z",
+      "side": 1,
+      "message": "Hi @zhangkelvin@google.com, after this patch, there can be a surge of heap memory allocation due to libavb allocating and loading partitions. I remember somewhere you need to locally reduce memory buffer size to make it work on LK. FYI just in case.",
+      "revId": "9d5a7eb8290e90dedba8995028a66407fe0844f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
