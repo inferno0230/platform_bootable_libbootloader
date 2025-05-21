@@ -16,6 +16,29 @@
       "message": "Open review bump, need a fresh +2 after uploading a fix for the mocks.",
       "revId": "65b84c79b5ab5eab28adfac44a77860b4bf84075",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da36e9da_46497ee7",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-21T17:38:45Z",
+      "side": 1,
+      "message": "Since this CL is done this can be a follow-up suggestion, but now that we have the mocks in place now, would it be relatively straightforward to add some tests for `gbl_profile` with this backend? Maybe something like this:\n\n```\nmod test {\n  #[gbl_profile(backend \u003d EfiProfileBackend::new(efi_entry))]\n  fn no_op_profile(efi_entry: \u0026EfiEntry) {}\n  \n  #[test]\n  fn profile_success() {\n    // Set up mocks such that everything should work\n    no_op_profile(\u0026efi_entry);\n    // Verify that the expected mock functions were called\n  }\n  \n  #[test]\n  fn profile_unavailable() {\n    // Set up mocks such that the EFI protocol is not available\n    no_op_profile(\u0026efi_entry);\n    // Verify that the expected mock functions were called\n  }\n}\n```",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 59
+      },
+      "revId": "65b84c79b5ab5eab28adfac44a77860b4bf84075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
