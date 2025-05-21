@@ -39,6 +39,30 @@
       },
       "revId": "65b84c79b5ab5eab28adfac44a77860b4bf84075",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc94c78_5e91120d",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-21T17:42:57Z",
+      "side": 1,
+      "message": "Will add as part of the followup.",
+      "parentUuid": "da36e9da_46497ee7",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 59
+      },
+      "revId": "65b84c79b5ab5eab28adfac44a77860b4bf84075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
