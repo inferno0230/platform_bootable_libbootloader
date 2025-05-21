@@ -63,6 +63,30 @@
       },
       "revId": "65b84c79b5ab5eab28adfac44a77860b4bf84075",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a917963_a6df0b8e",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-21T17:45:09Z",
+      "side": 1,
+      "message": "SG thanks!",
+      "parentUuid": "4fc94c78_5e91120d",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 59
+      },
+      "revId": "65b84c79b5ab5eab28adfac44a77860b4bf84075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
