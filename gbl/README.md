@@ -65,8 +65,9 @@ to bazel-output dir, and you are most likely editing source files in
 incorrectly. To fix this, run
 
 ```
-python3 bootable/libbootloader/gbl/rewrite_rust_project_path.py rust-project.json
+python3 bootable/libbootloader/gbl/rewrite_rust_project_path.py rust-project.json <arch>
 ```
+where `<arch>` is one of `x86_64`, `aarch64`, `riscv64`.
 
 And reload your IDE.
 
