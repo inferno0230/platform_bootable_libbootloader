@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c456460e_45f6347b",
+        "filename": "gbl/rewrite_rust_project_path.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-05-22T17:08:40Z",
+      "side": 1,
+      "message": "use 2 spaces, as the file was previously set to.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6fc30e1b_46d14215",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/rewrite_rust_project_path.py",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "  if isinstance(obj, dict):\n    for key, val in obj.items():\n      if key \u003d\u003d \"root_module\" or key \u003d\u003d \"CARGO_MANIFEST_DIR\":\n        obj[key] \u003d os.path.realpath(val)\n        continue\n      elif key \u003d\u003d \"include_dirs\" or key \u003d\u003d \"exclude_dirs\":\n        obj[key] \u003d [os.path.realpath(d) for d in val]\n        continue\n      elif key \u003d\u003d \"cfg\" and isinstance(val, list):\n        obj[key] \u003d [o for o in val if o !\u003d \"test\"]\n        continue\n      elif key \u003d\u003d \"CARGO_CFG_TARGET_OS\":\n        obj[key] \u003d \"uefi\"\n      elif key \u003d\u003d \"CARGO_CFG_TARGET_ARCH\":\n        obj[key] \u003d arch\n      elif key \u003d\u003d \"target\":\n        obj[key] \u003d ARCH_TARGET[arch]\n      traverse(val, arch)\n  elif isinstance(obj, list):\n    for item in obj:\n      traverse(item, arch)\n"
+            },
+            {
+              "path": "gbl/rewrite_rust_project_path.py",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "  args \u003d _parse_args()\n"
+            },
+            {
+              "path": "gbl/rewrite_rust_project_path.py",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "  logging.basicConfig(level\u003dlogging.INFO)\n  rust_project_json_path \u003d args.file\n  project_root_path \u003d os.path.dirname(rust_project_json_path)\n  logging.info(\"Using %s as project root path\", project_root_path)\n  with open(rust_project_json_path, \"r\") as fp:\n    data \u003d json.load(fp)\n    traverse(data, args.arch)\n"
+            },
+            {
+              "path": "gbl/rewrite_rust_project_path.py",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "  with tempfile.NamedTemporaryFile(\"w+\", delete\u003dFalse) as fp:\n    json.dump(data, fp.file, indent\u003dTrue)\n    tmp_path \u003d fp.name\n  shutil.move(tmp_path, rust_project_json_path)\n"
+            },
+            {
+              "path": "gbl/rewrite_rust_project_path.py",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "  main()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bdd3dfdddb26106214d16f647d0d68ef847bc4f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
