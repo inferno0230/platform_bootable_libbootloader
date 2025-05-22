@@ -80,6 +80,30 @@
       ],
       "revId": "bdd3dfdddb26106214d16f647d0d68ef847bc4f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ec41ee_7a3e9c5c",
+        "filename": "gbl/rewrite_rust_project_path.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-22T17:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c456460e_45f6347b",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 4
+      },
+      "revId": "bdd3dfdddb26106214d16f647d0d68ef847bc4f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
