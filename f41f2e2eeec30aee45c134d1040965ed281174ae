@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bae332c_be9c4b4b",
+        "filename": "gbl/signtool/testdata/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-05-23T16:52:18Z",
+      "side": 1,
+      "message": "If this is guaranteed by fastboot, then I think this feature should be tested in fastboot unit test  not here.\n\nHere we should be testing the opposite case, where extra data is appended behind the AVB hashfooter, so the footer is _not_ at the end of the partition. We should have a fallback method to discover the AVB hash footer in this case (the 4k page scan method I propose), and the test here should verify that gblsigntool can discover the AVB footer embedded in the middle of file.",
+      "revId": "f41f2e2eeec30aee45c134d1040965ed281174ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
