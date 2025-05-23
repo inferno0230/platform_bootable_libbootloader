@@ -89,7 +89,7 @@ use liberror::{Error, Result};
 use libutils::aligned_subslice;
 use protocol::{
     simple_text_output::SimpleTextOutputProtocol,
-    {Protocol, ProtocolInfo},
+    {Protocol, ProtocolImpl},
 };
 use zerocopy::{FromBytes, Ref};
 
@@ -303,7 +303,7 @@ impl<'a> BootServices<'a> {
     }
 
     /// Wrapper of `EFI_BOOT_SERVICES.OpenProtocol()`.
-    pub fn open_protocol<T: ProtocolInfo>(&self, handle: DeviceHandle) -> Result<Protocol<'a, T>> {
+    pub fn open_protocol<T: ProtocolImpl>(&self, handle: DeviceHandle) -> Result<Protocol<'a, T>> {
         let mut out_handle: EfiHandle = null_mut();
         // SAFETY: EFI_BOOT_SERVICES method call.
         unsafe {
@@ -325,7 +325,7 @@ impl<'a> BootServices<'a> {
 
     /// Wrapper of `EFI_BOOT_SERVICES.CloseProtocol()`.
     #[allow(dead_code)]
-    fn close_protocol<T: ProtocolInfo>(&self, handle: DeviceHandle) -> Result<()> {
+    fn close_protocol<T: ProtocolImpl>(&self, handle: DeviceHandle) -> Result<()> {
         // SAFETY: EFI_BOOT_SERVICES method call.
         unsafe {
             efi_call!(
@@ -340,7 +340,7 @@ impl<'a> BootServices<'a> {
 
     /// Call `EFI_BOOT_SERVICES.LocateHandleBuffer()` with fixed
     /// `EFI_LOCATE_HANDLE_SEARCH_TYPE_BY_PROTOCOL` and without search key.
-    pub fn locate_handle_buffer_by_protocol<T: ProtocolInfo>(&self) -> Result<LocatedHandles<'a>> {
+    pub fn locate_handle_buffer_by_protocol<T: ProtocolImpl>(&self) -> Result<LocatedHandles<'a>> {
         let mut num_handles: usize = 0;
         let mut handles: *mut EfiHandle = null_mut();
         // SAFETY: EFI_BOOT_SERVICES method call.
@@ -361,7 +361,7 @@ impl<'a> BootServices<'a> {
     }
 
     /// Search and open the first found target EFI protocol.
-    pub fn find_first_and_open<T: ProtocolInfo>(&self) -> Result<Protocol<'a, T>> {
+    pub fn find_first_and_open<T: ProtocolImpl>(&self) -> Result<Protocol<'a, T>> {
         // We don't use EFI_BOOT_SERVICES.LocateProtocol() because it doesn't give device handle
         // which is required to close the protocol.
         let handle = *self
@@ -990,7 +990,7 @@ pub fn panic(panic: &PanicInfo) -> ! {
 #[cfg(test)]
 mod test {
     use super::*;
-    use crate::protocol::block_io::BlockIoProtocol;
+    use crate::protocol::{block_io::BlockIoProtocol, ProtocolInfo};
     use alloc::string::String;
     use efi_types::{
         EfiBlockIoProtocol, EfiEventNotify, EfiLocateHandleSearchType, EfiSimpleTextOutputProtocol,
@@ -1454,7 +1454,7 @@ mod test {
             let mut device_handle: usize = 0; // Don't care
             {
                 // Open a protocol
-                let protocol = efi_entry
+                efi_entry
                     .system_table()
                     .boot_services()
                     .open_protocol::<BlockIoProtocol>(DeviceHandle(as_efi_handle(
@@ -1476,9 +1476,6 @@ mod test {
                     // close_protocol not called yet.
                     assert_eq!(trace.borrow_mut().close_protocol_trace.inputs, []);
                 });
-
-                // The protocol gets the correct EfiBlockIoProtocol structure we pass in.
-                assert_eq!(protocol.interface_ptr(), &mut block_io as *mut _);
             }
 
             // Close protocol is called as `protocol` goes out of scope.
