@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "110e5d4c_43571548",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_image_loading_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-27T21:19:47Z",
+      "side": 0,
+      "message": "Remove remaining related code once high-level approach is agreed",
+      "revId": "ee029242f777f7950cce729da8920c25cb5d5f27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

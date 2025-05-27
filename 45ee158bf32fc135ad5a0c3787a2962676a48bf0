@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc6b75a_5e3df4ed",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-27T21:19:47Z",
+      "side": 1,
+      "message": "@dovs@google.com @dpursell@google.com\n\nThe original image loading protocol\u0027s approach allowed FW to request a dynamic number of partition name buffers. I think setting a reasonable fixed limit (e.g. 32, 64, or 128) should be enough.\n\nThe main reason I want to avoid extendable length is to avoid dynamic memory allocation on the EFI-specific GBL-ops side. Unlike the UEFI-agnostic (`libgbl`) side, the UEFI-specific layer can\u0027t access a pre-allocated buffer to slice it. So it only has two options to allocate memory for the `GblEfiAvbPartition` list:\n\n1. Stack — not applicable with dynamic length\n2. UEFI allocator — possible, but we try to avoid it\n\nThis is the same reason we decided to have limitation on amount of device trees to be provided for selection by [OsConfigProtocol.select_device_trees](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d633).\n\nPlease let me know your opinion.",
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
