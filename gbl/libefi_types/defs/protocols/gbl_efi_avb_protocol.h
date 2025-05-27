@@ -22,6 +22,12 @@
 
 #include "types.h"
 
+// Maximum number of partitions that can be read by `read_partitions_to_verify`.
+#define GBL_EFI_PARTITIONS_TO_VERIFY_MAX 64
+
+// Maximum length of a partition name provided by `read_partitions_to_verify`.
+#define GBL_EFI_PARTITION_NAME_MAX_LEN 32
+
 // Os boot state color.
 //
 // https://source.android.com/docs/security/features/verifiedboot/boot-flow#communicating-verified-boot-state-to-users
@@ -62,8 +68,17 @@ typedef struct {
   const char8_t* vendor_security_patch;
 } GblEfiAvbVerificationResult;
 
+typedef struct {
+  char8_t name[GBL_EFI_PARTITION_NAME_MAX_LEN];
+} GblEfiAvbPartition;
+
 typedef struct GblEfiAvbProtocol {
   uint64_t revision;
+
+  EfiStatus (*read_partitions_to_verify)(
+      struct GblEfiAvbProtocol* self,
+      /* out */ GblEfiAvbPartition partitions[GBL_EFI_PARTITIONS_TO_VERIFY_MAX],
+      /* out */ size_t* num_partitions);
 
   EfiStatus (*read_is_dm_verity_error)(struct GblEfiAvbProtocol* self,
                                        /* out */ bool* is_dm_verity_error);
