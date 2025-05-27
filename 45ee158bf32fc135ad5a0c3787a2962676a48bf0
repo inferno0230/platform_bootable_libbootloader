@@ -20,6 +20,149 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc6e4756_61362729",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-27T22:09:26Z",
+      "side": 1,
+      "message": "I think this is reasonable, but I\u0027m slightly worried about throwing a multi-KiB buffer on the stack right before verification which is also somewhat stack-intensive.\n\nWorking with mutable static vars in Rust is painful, but it may be worth considering here so this data lives in static memory rather than the heap. That\u0027s more of an internal implementation detail though.",
+      "parentUuid": "ddc6b75a_5e3df4ed",
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c983ed69_1510bb0a",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-27T22:09:26Z",
+      "side": 1,
+      "message": "nit: should this be 36 to match GPT name lengths?",
+      "range": {
+        "startLine": 29,
+        "startChar": 39,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7766782f_f3d659dc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "#define GBL_EFI_PARTITION_NAME_MAX_LEN 36\n"
+            }
+          ]
+        }
+      ],
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5c47e7_79161c92",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-27T22:09:26Z",
+      "side": 1,
+      "message": "I think we might want to use `char16_t` here - it\u0027s annoying for us, but GPT and UEFI use UTF-16 for partition names, so we should probably do the same for consistency. We\u0027ll have to convert to UTF-8 internally before sending them over to libavb, but since we own the buffers we should be able to do it in-place - technically it\u0027s possible that a UTF-8 conversion could be bigger than the UTF-16 name and we would fail to convert, but for ASCII characters it will always work so I think we should probably be OK.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9f7cc2fe_1dc512b4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "  char16_t name[GBL_EFI_PARTITION_NAME_MAX_LEN];\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "                                     /* in */ const char16_t* name,\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "                                      /* in */ const char16_t* name,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958cab23_a8c1aaec",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-27T22:09:26Z",
+      "side": 1,
+      "message": "If we expect the firmware to null-terminate the strings, this should be `GBL_EFI_PARTITION_NAME_MAX_LEN + 1`. Otherwise, we\u0027ll need a `length` field in this struct as well.",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 45
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "746f5c82_bfa9e6ae",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
         "patchSetId": 2
@@ -31,6 +174,24 @@
       "writtenOn": "2025-05-27T21:39:55Z",
       "side": 1,
       "message": "@dovs@google.com @dpursell@google.com\n\nI think this is something useful to agree, since it may affect other methods and protocols.\n\nThe originally proposed method uses reversed argument order: `len, data`, which I assume follows the UEFI spec style. For example:\n\n1. https://uefi.org/specs/UEFI/2.10/07_Services_Boot_Services.html#efi-boot-services-getmemorymap  \n2. https://uefi.org/specs/UEFI/2.10/07_Services_Boot_Services.html#efi-boot-services-allocatepool  \n3. https://uefi.org/specs/UEFI/2.10_A/21_Protocols_String_Services.html#efi-unicode-collation-protocol-strtofat  \n4. https://uefi.org/specs/UEFI/2.10/13_Protocols_Media_Access.html#efi-block-io-protocol-writeblocks  \n\nHowever, EDK2 seems to favor the more traditional `data, len` order. Examples:\n\n1. https://github.com/tianocore/edk2/blob/master/MdeModulePkg/Include/Protocol/UsbEthernetProtocol.h#L612-L613  \n2. https://github.com/tianocore/edk2/blob/master/MdeModulePkg/Include/Protocol/IpmiProtocol.h#L49-L50  \n3. https://github.com/tianocore/edk2/blob/master/MdeModulePkg/Include/Protocol/Print2.h#L208-L209\n\nAccording to my understanding GBLs upstream target is EDK2 (not UEFI spec), so I think using the traditional ordering is preferable. For this protocol, for example, it helps keep the APIs consistent with `libavb`.\n\nPlease let me know your opinion.",
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad52f70_8ebc6593",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-27T22:09:26Z",
+      "side": 1,
+      "message": "Although I prefer (data, len) myself, I think we should align with the UEFI spec (len, data).\n\nAlthough we do plan to upstream GBL protocols to EDK2, this is just a convenience for firmware that chooses to use EDK2 - our real API boundary is the UEFI spec, so it\u0027s better to follow that as a guideline IMO.",
+      "parentUuid": "746f5c82_bfa9e6ae",
       "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
