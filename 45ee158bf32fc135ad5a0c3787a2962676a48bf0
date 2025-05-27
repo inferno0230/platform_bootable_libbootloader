@@ -38,6 +38,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5f677ac_9abd145b",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-27T23:12:41Z",
+      "side": 1,
+      "message": "+1 to mutable static.\n\nThere have already been a few cases where we exhaust the stack when creating large structures.",
+      "parentUuid": "cc6e4756_61362729",
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "071e4d3f_00b8913f",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-27T23:12:41Z",
+      "side": 1,
+      "message": "It would be helpful if the comment, or better yet the name of the define, specified the encoding and the fact that we\u0027re working with uint16_t elements.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 78
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c983ed69_1510bb0a",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
         "patchSetId": 2
@@ -151,6 +192,30 @@
       "writtenOn": "2025-05-27T22:09:26Z",
       "side": 1,
       "message": "If we expect the firmware to null-terminate the strings, this should be `GBL_EFI_PARTITION_NAME_MAX_LEN + 1`. Otherwise, we\u0027ll need a `length` field in this struct as well.",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 45
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "856bd6b2_8f22cfa9",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-27T23:12:41Z",
+      "side": 1,
+      "message": "Vote for bytes+len instead of null-termination. It\u0027s much, much easier to manipulate in both C and rust.",
+      "parentUuid": "958cab23_a8c1aaec",
       "range": {
         "startLine": 72,
         "startChar": 15,
