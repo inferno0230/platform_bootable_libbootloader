@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52eb51e3_ebe591a9",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-28T17:08:28Z",
+      "side": 1,
+      "message": "We can also consider carving out a few kilobytes of space from the load buffer to construct the array of strings and pointers, which can address the space and dynamic length issue.",
+      "parentUuid": "e284cede_1153ad0e",
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "071e4d3f_00b8913f",
@@ -306,6 +324,30 @@
       "side": 1,
       "message": "My thinking is that libavb is an internal GBL library so the API surface shouldn\u0027t dictate our protocols - a lot of times we will mirror the internal API because it makes the most sense, but in the future libavb API could change at any time and we need to keep a consistent protocol interface regardless.\n\nThe advantage of UTF-16 is that partners are often going to be developing this UEFI firmware for a variety of platforms, not just Android. In particular, I expect more and more SoCs to just implement the SystemReady requirements, and then if they want to support Android they\u0027ll also tack our custom protocols on top.\n\nIf that\u0027s true, then the majority of the vendor codebase will be following UEFI standards, which is to use UTF-16 everywhere, and forcing them to switch to UTF-8 for a few GBL APIs feels like it will be annoying and error-prone.\n\nHowever I do see arguments for both. Looping in @zyecheng@google.com, what do you think? It might also be useful to ask Leif his opinion next time we\u0027re in a meeting with him.\n\n\u003e I guess it means we should also update fastboot protocol\n\nGood catch, yes I think we should be consistent for partition names across all our protocols. Fastboot input however e.g. `run_oem_function` should probably stick with char8_t since it\u0027s defined by the fastboot protocol to be ASCII.",
       "parentUuid": "b81dcb36_953ef09e",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 9
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "326d37dd_96fc787a",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-28T17:08:28Z",
+      "side": 1,
+      "message": "If we don\u0027t expect vendors to read/write/query these partitions on GPT themselves, I think they probably will just hardcode an array of string constant to return. UTF16 or ASCII probably doesn\u0027t matter much in this case. But if we do expect them to do so, they likely will have a hardcoded UTF16 constant for the partition somewhere already. Using UTF16 can be more convenient for them and save them a conversion or duplicate definition. But from the API perspective, I can also see a concern that it is a little awkward to accept a UTF16 arg when we actually don\u0027t allow UTF16 in general, which might also be somewhat misleading.",
+      "parentUuid": "37a7914d_2f1122df",
       "range": {
         "startLine": 72,
         "startChar": 2,
