@@ -444,6 +444,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "499f46ea_d2e9d026",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-28T21:56:27Z",
+      "side": 1,
+      "message": "Would it be feasible to use pointers rather than fixed-sized arrays here, for both the partitions entries and the names?\n\nReason being that then we can change the sizes later on in a backwards-compatible way, otherwise it\u0027s an ABI breakage.",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 39
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "746f5c82_bfa9e6ae",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
         "patchSetId": 2
