@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57b6df9_3113d9ff",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-28T15:59:41Z",
+      "side": 1,
+      "message": "N/m you mention below that 32 bytes is an internal limitation of libavb so we can\u0027t do 36 at this time",
+      "parentUuid": "c983ed69_1510bb0a",
+      "range": {
+        "startLine": 29,
+        "startChar": 39,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db5c47e7_79161c92",
@@ -258,6 +282,30 @@
       "side": 1,
       "message": "Thank you for sharing that.\n\nI\u0027m trying to understand what is the exact reason for us to follow GPT and UEFI way to represent partition names in this case?\n\nGblAvbProtocol is AVB-specific, so it looks reasonable to imply `partition` as avb partition rather then UEFI/GPT partition in this exact context, so it may:\n\n1. Behave differently - `libavb` and this protocol expects partition name without slot, so it\u0027s technically partition base name.\n2. Has different format - ASCII, instead of UTF-16.\n3. Has different max size - 32 bytes instead of 36\n\nI\u0027m fine with UTF-16 (I guess it means we should also update [fastboot protocol](https://cs.android.com/android/kernel/superproject/+/3fa0d918e62e2cdc34c937a507498d3dcc84bba3:bootable/libbootloader/gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h;l\u003d99)), just want to understand, since it\u0027s not clear to me why following UEFI/GPT is important in this case.",
       "parentUuid": "db5c47e7_79161c92",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 9
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a7914d_2f1122df",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-28T15:59:41Z",
+      "side": 1,
+      "message": "My thinking is that libavb is an internal GBL library so the API surface shouldn\u0027t dictate our protocols - a lot of times we will mirror the internal API because it makes the most sense, but in the future libavb API could change at any time and we need to keep a consistent protocol interface regardless.\n\nThe advantage of UTF-16 is that partners are often going to be developing this UEFI firmware for a variety of platforms, not just Android. In particular, I expect more and more SoCs to just implement the SystemReady requirements, and then if they want to support Android they\u0027ll also tack our custom protocols on top.\n\nIf that\u0027s true, then the majority of the vendor codebase will be following UEFI standards, which is to use UTF-16 everywhere, and forcing them to switch to UTF-8 for a few GBL APIs feels like it will be annoying and error-prone.\n\nHowever I do see arguments for both. Looping in @zyecheng@google.com, what do you think? It might also be useful to ask Leif his opinion next time we\u0027re in a meeting with him.\n\n\u003e I guess it means we should also update fastboot protocol\n\nGood catch, yes I think we should be consistent for partition names across all our protocols. Fastboot input however e.g. `run_oem_function` should probably stick with char8_t since it\u0027s defined by the fastboot protocol to be ASCII.",
+      "parentUuid": "b81dcb36_953ef09e",
       "range": {
         "startLine": 72,
         "startChar": 2,
