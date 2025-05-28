@@ -126,6 +126,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c251e593_d7781f8d",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-28T23:32:17Z",
+      "side": 1,
+      "message": "\u003e I\u0027m still curious in the possibility of using load buffer for the output so as to avoid stack or global mutable static. But that can be an implementation detail.\n\nYes, as discussed with David on separate comment, let\u0027s avoid this limitation on API level. We should be able to overcome this on implementation level.",
+      "parentUuid": "f887e6be_1e69ff60",
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "071e4d3f_00b8913f",
@@ -204,6 +222,30 @@
       "side": 1,
       "message": "N/m you mention below that 32 bytes is an internal limitation of libavb so we can\u0027t do 36 at this time",
       "parentUuid": "c983ed69_1510bb0a",
+      "range": {
+        "startLine": 29,
+        "startChar": 39,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8ab850_d1831cb5",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-28T23:32:17Z",
+      "side": 1,
+      "message": "Yes, it\u0027s also [mentioned](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:external/avb/libavb/avb_cmdline.h;l\u003d39) on the `libavb` side that this must be enough space for libavb to append the slot. So technically we should allow no more then 29 bytes for FW to modify to make sure we\u0027re compatible.",
+      "parentUuid": "b57b6df9_3113d9ff",
       "range": {
         "startLine": 29,
         "startChar": 39,
@@ -444,6 +486,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c2793c0_ebf9b4b8",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-28T23:32:17Z",
+      "side": 1,
+      "message": "I\u0027m agree. Done so, but also changed `name` to be a pointer since we already provide `len` as a separate arg.\n\nIt\u0027s more inline with the way we handle it in UEFI arguments.\n\nAlso useful because smaller allocation and helps to avoid both copying between UEFI-specific and `libgbl`-specific representations. Otherwise we will need to execute a copy to reflect changes FW has done in embedded buffer.\n\nPlease let me know your opinion.",
+      "parentUuid": "856bd6b2_8f22cfa9",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 45
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674d5810_d3dc55e6",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-28T23:32:17Z",
+      "side": 1,
+      "message": "\u003e nit: I believe the GPT spec does require a nul-terminated partition name as well (https://uefi.org/specs/UEFI/2.10/05_GUID_Partition_Table_Format.html#gpt-partition-entry-array).\n\nThank you, missed this.\n\n\u003e or as long as we\u0027re making changes maybe go all the way and use a 106-byte buffer so we can represent any GPT partition name\n\nJust for my interest isn\u0027t it 72 bytes according to the link you shared?\n\n\u003e But you are correct that if we match GPT we should also update libavb to support 36-char names\n\nIt should be doable, 32 is artificial `libavb` limitation to avoid stack allocation. Vbmeta `AvbHashDecriptor` structure [allows](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:external/avb/libavb/avb_hash_descriptor.h;l\u003d68) unlimited partition name len. Actual partition name data is appended to the struct.\n\nFor UTF-16, `libavb` will still require `UTF-16 -\u003e UTF-8` conversion to be able to compare with partition_name from `vbmeta`, so it\u0027s probably easier to keep the conversion inside GBL.\n\n\u003e But please do ask about this when uploading to EDK2, that will be very helpful to have feedback from an expert.\n\nSure, will inform you once it happened so you can also participate.",
+      "parentUuid": "99e95a20_bc0c7141",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 9
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "499f46ea_d2e9d026",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
         "patchSetId": 2
@@ -455,6 +545,30 @@
       "writtenOn": "2025-05-28T21:56:27Z",
       "side": 1,
       "message": "Would it be feasible to use pointers rather than fixed-sized arrays here, for both the partitions entries and the names?\n\nReason being that then we can change the sizes later on in a backwards-compatible way, otherwise it\u0027s an ABI breakage.",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 39
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0cbd84_9aba833b",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-28T23:32:17Z",
+      "side": 1,
+      "message": "Agree. It\u0027s also inline with the way we handle the same case in [OsConfig.select_device_trees()](https://cs.android.com/android/kernel/superproject/+/3fa0d918e62e2cdc34c937a507498d3dcc84bba3:bootable/libbootloader/gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h;l\u003d85) while still having the limitation.",
+      "parentUuid": "499f46ea_d2e9d026",
       "range": {
         "startLine": 78,
         "startChar": 14,
@@ -496,6 +610,24 @@
       "side": 1,
       "message": "Although I prefer (data, len) myself, I think we should align with the UEFI spec (len, data).\n\nAlthough we do plan to upstream GBL protocols to EDK2, this is just a convenience for firmware that chooses to use EDK2 - our real API boundary is the UEFI spec, so it\u0027s better to follow that as a guideline IMO.",
       "parentUuid": "746f5c82_bfa9e6ae",
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "901fb646_11acb14b",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-28T23:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fad52f70_8ebc6593",
       "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
