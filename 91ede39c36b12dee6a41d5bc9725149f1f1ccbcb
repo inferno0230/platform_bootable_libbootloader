@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67adb57_2eb42c7b",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-28T22:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "473375bc_633cf96e",
+      "range": {
+        "startLine": 465,
+        "startChar": 48,
+        "endLine": 465,
+        "endChar": 54
+      },
+      "revId": "91ede39c36b12dee6a41d5bc9725149f1f1ccbcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c932f6c3_67f01e02",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-28T19:36:29Z",
       "side": 1,
       "message": "optional: can we just use `HashMap` everywhere for simplicity?",
+      "range": {
+        "startLine": 492,
+        "startChar": 22,
+        "endLine": 492,
+        "endChar": 30
+      },
+      "revId": "91ede39c36b12dee6a41d5bc9725149f1f1ccbcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44660453_1126bb54",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-28T22:00:48Z",
+      "side": 1,
+      "message": "Because libavb adds digest bootconfig in lexicographical order of the partiiton name. Using BTreeMap makes it easier to construct the expected bootconfig.",
+      "parentUuid": "c932f6c3_67f01e02",
       "range": {
         "startLine": 492,
         "startChar": 22,
