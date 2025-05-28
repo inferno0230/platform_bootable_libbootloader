@@ -90,6 +90,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb60f66_baae91c4",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-28T19:00:53Z",
+      "side": 1,
+      "message": "\u003e We can also consider carving out a few kilobytes of space from the load buffer to construct the array of strings and pointers, which can address the space and dynamic length issue.\n\nUEFI-agnostic part of the GBL isn\u0027t aware of the UEFI-specific types, so it\u0027s impossible to predict amount of space UEFI GBL-ops may need for that, so this approach is possible but can be fragile.",
+      "parentUuid": "52eb51e3_ebe591a9",
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "071e4d3f_00b8913f",
@@ -348,6 +366,30 @@
       "side": 1,
       "message": "If we don\u0027t expect vendors to read/write/query these partitions on GPT themselves, I think they probably will just hardcode an array of string constant to return. UTF16 or ASCII probably doesn\u0027t matter much in this case. But if we do expect them to do so, they likely will have a hardcoded UTF16 constant for the partition somewhere already. Using UTF16 can be more convenient for them and save them a conversion or duplicate definition. But from the API perspective, I can also see a concern that it is a little awkward to accept a UTF16 arg when we actually don\u0027t allow UTF16 in general, which might also be somewhat misleading.",
       "parentUuid": "37a7914d_2f1122df",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 9
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028fb73e_e8901258",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-28T19:00:53Z",
+      "side": 1,
+      "message": "Thank you David, Yecheng for additional context.\n\n\u003e If that\u0027s true, then the majority of the vendor codebase will be following UEFI standards, which is to use UTF-16 everywhere, and forcing them to switch to UTF-8 for a few GBL APIs feels like it will be annoying and error-prone.\n\n\u003e But if we do expect them to do so, they likely will have a hardcoded UTF16 constant for the partition somewhere already. Using UTF16 can be more convenient for them and save them a conversion or duplicate definition.\n\nIt can be a bit more convenient for the vendors to reuse existing constants, I agree, but this behaviour may be even a bit misleading since AVB understanding of the partition name is different from what GPT expect:\n\n1. Max 32 symbols length (even 31 since null terminator is required for AVB partitions, which is not the case for GPT), so we need to save 1 byte to ensure it\u0027s terminated.\n2. No slot suffix\n\nI also checked vendor\u0027s code and they do prefer to use UTF-16 for GPT-related methods, but their AVB-specific constants are getting defined as ASCII following the `libavb` requirements:\n\n```\nstatic CHAR8 *avb_verify_partition_name[] \u003d {\n     \"boot\",\n     \"dtbo\",\n     \"vbmeta\",\n     \"recovery\",\n     \"vendor_boot\",\n     \"init_boot\",\n     \"pvmfw\"\n};\n```\n\nTaking all of that I still think that requesting `ASCII` is practical in our case. For GBL it means no `UTF-16 -\u003e ASCII` conversion which we\u0027re 100% sure we\u0027ll have to do, which is additional complication and performance (even minor) penalty. For FW side it should not be much difference as Yecheng mentioned.\n\n\u003e It might also be useful to ask Leif his opinion next time we\u0027re in a meeting with him.\n\nThey ask us to upload our protocols as a EDK2 PR by the end of this week, so they can pull it in in their UEFI FW avoiding the legal issues. I\u0027m going to do so once I\u0027m done with this CL. So I can specifically ask about using ASCII in this case once it\u0027s uploaded.\n\n@dpursell@google.com Please let me know if you still prefer UTF-16, we can also start with that if you think the proposed approach is too `libavb` specific. In that case I think we should fully follow GPT, so have 36 symbols as a maximum size and fail in case it\u0027s too long. Mixing GPT and AVB format by requesting UTF-16 but 31 max length feels weird from my perspective.",
+      "parentUuid": "326d37dd_96fc787a",
       "range": {
         "startLine": 72,
         "startChar": 2,
