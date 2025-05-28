@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e284cede_1153ad0e",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-28T01:00:55Z",
+      "side": 1,
+      "message": "Didn\u0027t know about this option. Thank you. Will make sure I do so on the next one. Not covering GBL-ops with this CL.",
+      "parentUuid": "c5f677ac_9abd145b",
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "071e4d3f_00b8913f",
@@ -221,6 +239,30 @@
         "startChar": 15,
         "endLine": 72,
         "endChar": 45
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81dcb36_953ef09e",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-28T01:00:55Z",
+      "side": 1,
+      "message": "Thank you for sharing that.\n\nI\u0027m trying to understand what is the exact reason for us to follow GPT and UEFI way to represent partition names in this case?\n\nGblAvbProtocol is AVB-specific, so it looks reasonable to imply `partition` as avb partition rather then UEFI/GPT partition in this exact context, so it may:\n\n1. Behave differently - `libavb` and this protocol expects partition name without slot, so it\u0027s technically partition base name.\n2. Has different format - ASCII, instead of UTF-16.\n3. Has different max size - 32 bytes instead of 36\n\nI\u0027m fine with UTF-16 (I guess it means we should also update [fastboot protocol](https://cs.android.com/android/kernel/superproject/+/3fa0d918e62e2cdc34c937a507498d3dcc84bba3:bootable/libbootloader/gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h;l\u003d99)), just want to understand, since it\u0027s not clear to me why following UEFI/GPT is important in this case.",
+      "parentUuid": "db5c47e7_79161c92",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 9
       },
       "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
