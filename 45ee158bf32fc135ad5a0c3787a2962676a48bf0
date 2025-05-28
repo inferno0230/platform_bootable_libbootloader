@@ -400,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e95a20_bc0c7141",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-28T21:08:36Z",
+      "side": 1,
+      "message": "\u003e Max 32 symbols length (even 31 since null terminator is required for AVB partitions, which is not the case for GPT)\n\nnit: I believe the GPT spec does require a nul-terminated partition name as well (https://uefi.org/specs/UEFI/2.10/05_GUID_Partition_Table_Format.html#gpt-partition-entry-array). But you are correct that if we match GPT we should also update libavb to support 36-char names (or as long as we\u0027re making changes maybe go all the way and use a 106-byte buffer so we can represent any GPT partition name?)\n\n\u003e Taking all of that I still think that requesting ASCII is practical in our case\n\nSG, since we\u0027re on the fence here let\u0027s just do this since it\u0027s easiest for us and most directly maps to libavb. But please do ask about this when uploading to EDK2, that will be very helpful to have feedback from an expert.\n\nThanks!",
+      "parentUuid": "028fb73e_e8901258",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 9
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "746f5c82_bfa9e6ae",
