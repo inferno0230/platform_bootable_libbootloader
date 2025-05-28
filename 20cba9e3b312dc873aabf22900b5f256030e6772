@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e368826e_6ad84eb8",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-28T17:50:13Z",
+      "side": 1,
+      "message": "Note: We are approaching the internal partition limit of [slot_verify](https://cs.android.com/android/platform/superproject/+/android15-qpr2-release:external/avb/rust/src/verify.rs;l\u003d420)",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bc1a750e_3522e9ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/mod.rs",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "// Note: We are approaching the internal partition limit of\n// [slot_verify](https://cs.android.com/android/platform/superproject/+/android15-qpr2-release:external/avb/rust/src/verify.rs;l\u003d420)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "20cba9e3b312dc873aabf22900b5f256030e6772",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
