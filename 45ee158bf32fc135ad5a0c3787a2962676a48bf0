@@ -532,6 +532,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "950f4764_f3280709",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-28T23:40:54Z",
+      "side": 1,
+      "message": "LGTM thanks!",
+      "parentUuid": "0c2793c0_ebf9b4b8",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 45
+      },
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "499f46ea_d2e9d026",
