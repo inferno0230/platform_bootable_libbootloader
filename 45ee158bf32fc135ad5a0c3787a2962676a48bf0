@@ -108,6 +108,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f887e6be_1e69ff60",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-28T21:49:01Z",
+      "side": 1,
+      "message": "I see. I was under the impression that `num_partitions` is an in-out param and if array is too samll, it will be set to the required number, so that can peek the size. Fixed size works too. I\u0027m still curious in the possibility of using load buffer for the output so as to avoid stack or global mutable static. But that can be an implementation detail.",
+      "parentUuid": "4bb60f66_baae91c4",
+      "revId": "45ee158bf32fc135ad5a0c3787a2962676a48bf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "071e4d3f_00b8913f",
