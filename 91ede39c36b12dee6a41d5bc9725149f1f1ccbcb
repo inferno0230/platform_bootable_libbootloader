@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473375bc_633cf96e",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-28T19:36:29Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 465,
+        "startChar": 48,
+        "endLine": 465,
+        "endChar": 54
+      },
+      "revId": "91ede39c36b12dee6a41d5bc9725149f1f1ccbcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c932f6c3_67f01e02",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-28T19:36:29Z",
+      "side": 1,
+      "message": "optional: can we just use `HashMap` everywhere for simplicity?",
+      "range": {
+        "startLine": 492,
+        "startChar": 22,
+        "endLine": 492,
+        "endChar": 30
+      },
+      "revId": "91ede39c36b12dee6a41d5bc9725149f1f1ccbcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
