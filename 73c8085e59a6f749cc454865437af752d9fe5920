@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbfd0ac_efca173f",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot_usb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-29T20:17:07Z",
+      "side": 1,
+      "message": "optional: could we just re-set `data` here so we don\u0027t need the `curr` variable at all?",
+      "range": {
+        "startLine": 158,
+        "startChar": 21,
+        "endLine": 158,
+        "endChar": 44
+      },
+      "revId": "73c8085e59a6f749cc454865437af752d9fe5920",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
