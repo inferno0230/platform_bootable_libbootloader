@@ -34,6 +34,24 @@
       "parentUuid": "49e5bd61_6a5fb5c9",
       "revId": "fa35f31e4825013759b8e9dc74ad81735bd96be2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86226ba_8b888462",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-30T17:31:03Z",
+      "side": 1,
+      "message": "Thank for sharing that, very interesting. Could you add some quick comment here to document this behaviour?",
+      "parentUuid": "93f9a2e4_ae9d65c1",
+      "revId": "fa35f31e4825013759b8e9dc74ad81735bd96be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
