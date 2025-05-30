@@ -84,6 +84,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cbe95a7_7a042b55",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-05-30T20:43:41Z",
+      "side": 1,
+      "message": "\u003e I\u0027m trying to keep methods in the same order they are getting called by GBL (at least somehow represents the flow), \n\nMake sense, let\u0027s proceed with this approach.",
+      "parentUuid": "a4db5678_64106187",
+      "revId": "75ffe1cc1711bb8e05212a3fa5b74dad829ef35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6993770_a71c0e7c",
