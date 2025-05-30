@@ -34,6 +34,24 @@
       "parentUuid": "f36fc0a7_fcace8a8",
       "revId": "c6b022722829be0b67a18e2c67c296c3f9a90570",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35da41b9_c59c3397",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-30T19:20:46Z",
+      "side": 1,
+      "message": "Thank you for the note. Added unlocked information.",
+      "parentUuid": "7de726f6_3e553c10",
+      "revId": "c6b022722829be0b67a18e2c67c296c3f9a90570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
