@@ -343,6 +343,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f34dae5a_cf0cb334",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-30T19:58:49Z",
+      "side": 1,
+      "message": "LGTM thanks, yeah given the internal limitations of libavb partition length just failing out is kind of all we can do here. I don\u0027t think this would ever happen unexpectedly in the field since nobody should be changing real devices to a partition layout that was never tested so we don\u0027t need to be super runtime-flexible here.",
+      "parentUuid": "e3d41420_db150062",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 180,
+        "endChar": 13
+      },
+      "revId": "75ffe1cc1711bb8e05212a3fa5b74dad829ef35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d027f83_0c05e23f",
@@ -439,6 +463,30 @@
       "side": 1,
       "message": "\u003e I think we will need to mark this function as unsafe and document that the caller must ensure the GblEfiAvbPartition structs are properly initialized, or have the caller also pass in the backing memory and we can initialize the partition structs here ourselves to ensure it\u0027s safe.\n\nGood catch, thank you, added safety comment and updated test usages.\n\n\u003e We can explicitly check that the name fields are non-null, but validity and length would still be a precondition.\n\nWe can do so, but it\u0027s probably the caller\u0027s responsibility to guarantee it since validity and length requirement from safety comment already imply buffer not to be null.",
       "parentUuid": "cb555a52_f6e17279",
+      "range": {
+        "startLine": 58,
+        "startChar": 47,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "75ffe1cc1711bb8e05212a3fa5b74dad829ef35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9cfb8fe_8b9bd3bc",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-30T19:58:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b0583f10_ef2c3d32",
       "range": {
         "startLine": 58,
         "startChar": 47,
