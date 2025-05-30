@@ -3,6 +3,71 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a27f9df_fdb3974a",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-05-30T17:34:54Z",
+      "side": 1,
+      "message": "adding new protocol at the beginning of struct would break existing users. Is there a reason we made this a breaking change?(rather than appending at the end which is non-breaking",
+      "fixSuggestions": [
+        {
+          "fixId": "bb87ce67_f9e08dcb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  GBL_EFI_AVB_READ_PARTITIONS_TO_VERIFY ReadPartitionsToVerify;\n  GBL_EFI_AVB_READ_IS_DM_VERITY_ERROR ReadIsDmVerityError;\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "#### ReadPartitionsToVerify\n\nGets the list of additional partitions to be verified, beyond the standard set\nloaded and verified by GBL.\n[`GetVerifyPartitions()`](#gbl_efi_image_loading_protocolreadpartitionstoverify).\n\n#### ReadIsDmVerityError\n\nGets whether the device is rebooted due to dm-verity error.\n[`ReadIsDmVerityError()`](#gbl_efi_avb_protocolreadisdmverityerror).\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "75ffe1cc1711bb8e05212a3fa5b74dad829ef35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6993770_a71c0e7c",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 6
