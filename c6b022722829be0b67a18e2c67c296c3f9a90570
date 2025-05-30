@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36fc0a7_fcace8a8",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-05-30T00:51:13Z",
+      "side": 1,
+      "message": "@dpursell@google.com\n\nAn alternative approach is to ignore such cases, but I\u0027m leaning towards mandating because it\u0027s getting explicitly requested by FW.",
+      "revId": "c6b022722829be0b67a18e2c67c296c3f9a90570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
