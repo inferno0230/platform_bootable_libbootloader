@@ -16,6 +16,24 @@
       "message": "Since `dcsw_op_all` flushes the entire cache, could we get rid of manual `flush_dcache_buffer`?",
       "revId": "fa35f31e4825013759b8e9dc74ad81735bd96be2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f9a2e4_ae9d65c1",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-30T16:42:00Z",
+      "side": 1,
+      "message": "I read this post before https://community.arm.com/support-forums/f/architectures-and-processors-forum/11287/armv7-a-cache-maintenance-operation-by-va-performance. It seems to indicate that flushing by set/way works for local CPU. But if system is already in multiprocessor mode, it may not work. The [slide link](https://events.static.linuxfound.org/sites/events/files/slides/slides_10.pdf) mentions that some cache such as system cache does not implement set/way. Thus for memory that we want to guarantee, we still need to flush by VA.",
+      "parentUuid": "49e5bd61_6a5fb5c9",
+      "revId": "fa35f31e4825013759b8e9dc74ad81735bd96be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
