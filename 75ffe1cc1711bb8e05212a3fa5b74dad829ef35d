@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6993770_a71c0e7c",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-30T16:10:52Z",
+      "side": 1,
+      "message": "We should document the list of standard partitions so readers know what might need to be an additional partition here.\n\nThe tricky part will be making sure the list doesn\u0027t get out-of-date with the code. Maybe just add a comment to the code (https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/mod.rs;l\u003d62) that if the list ever changes this doc should be updated too?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 27
+      },
+      "revId": "75ffe1cc1711bb8e05212a3fa5b74dad829ef35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f331dd_0d6f08fb",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-30T16:10:52Z",
+      "side": 1,
+      "message": "nit: do you think this should be considered `IN OUT` since the caller does provide the name buffer length information as input?",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 5
+      },
+      "revId": "75ffe1cc1711bb8e05212a3fa5b74dad829ef35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697d12a5_8cea2f1f",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-30T16:10:52Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 152,
+        "startChar": 54,
+        "endLine": 152,
+        "endChar": 103
+      },
+      "revId": "75ffe1cc1711bb8e05212a3fa5b74dad829ef35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d0a694b_02ccfdbc",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-30T16:10:52Z",
+      "side": 1,
+      "message": "What do we expect the implementation to do if `NameLen` is too small for a partition name? I don\u0027t expect this to happen, but since we don\u0027t intend for any runtime support of this case we should indicate something like the implementation should return some other error - maybe `EFI_BAD_BUFFER_SIZE`?",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 180,
+        "endChar": 13
+      },
+      "revId": "75ffe1cc1711bb8e05212a3fa5b74dad829ef35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d027f83_0c05e23f",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-30T16:10:52Z",
+      "side": 1,
+      "message": "optional: it may be worth mentioning that we don\u0027t require nul termination here. It\u0027s kind of implied by the existence of the `NameLen` field, but if I were implementing this protocol I would probably guess that I have to terminate anyway unless the docs tell me otherwise",
+      "revId": "75ffe1cc1711bb8e05212a3fa5b74dad829ef35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c3669ea_bd4022c7",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-30T16:10:52Z",
+      "side": 1,
+      "message": "I don\u0027t think this is guaranteed by the `GblEfiAvbPartition` struct, since `name` is just a raw pointer. I think we will need to mark this function as `unsafe` and document that the caller must ensure the `GblEfiAvbPartition` structs are properly initialized, or have the caller also pass in the backing memory and we can initialize the partition structs here ourselves to ensure it\u0027s safe.",
+      "range": {
+        "startLine": 58,
+        "startChar": 47,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "75ffe1cc1711bb8e05212a3fa5b74dad829ef35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

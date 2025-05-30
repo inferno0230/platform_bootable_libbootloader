@@ -16,6 +16,24 @@
       "message": "@dpursell@google.com\n\nAn alternative approach is to ignore such cases, but I\u0027m leaning towards mandating because it\u0027s getting explicitly requested by FW.",
       "revId": "c6b022722829be0b67a18e2c67c296c3f9a90570",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de726f6_3e553c10",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-05-30T16:10:52Z",
+      "side": 1,
+      "message": "Yeah I always found it unnecessarily complicated that libavb requires setting partitions both in the vbmeta descriptor and when calling into verification. I get the additional flexibility, but IMO it\u0027s too easy to accidentally not verify a partition that you actually meant to verify.\n\nSo I agree, let\u0027s be explicit here and if they request something that we can\u0027t verify it should be an error, though if the device is unlocked we should probably be orange rather than red.",
+      "parentUuid": "f36fc0a7_fcace8a8",
+      "revId": "c6b022722829be0b67a18e2c67c296c3f9a90570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
