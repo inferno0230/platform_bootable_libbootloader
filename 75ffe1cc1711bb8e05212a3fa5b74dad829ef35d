@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b5adaff_5d01286b",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-30T17:13:25Z",
+      "side": 1,
+      "message": "Wording: this is a little confusingly phrased. What do you think about\n\nIf a requested partition does not have a corresponding hash descriptor in \\`vbmeta\\` or chained partition then it cannot be verified. GBL will treat it as a \\`RED\\` boot status color and will fail to boot.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "75ffe1cc1711bb8e05212a3fa5b74dad829ef35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d0a694b_02ccfdbc",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 6
@@ -83,6 +106,30 @@
       "writtenOn": "2025-05-30T16:10:52Z",
       "side": 1,
       "message": "What do we expect the implementation to do if `NameLen` is too small for a partition name? I don\u0027t expect this to happen, but since we don\u0027t intend for any runtime support of this case we should indicate something like the implementation should return some other error - maybe `EFI_BAD_BUFFER_SIZE`?",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 180,
+        "endChar": 13
+      },
+      "revId": "75ffe1cc1711bb8e05212a3fa5b74dad829ef35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880bfd35_335f4a88",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-30T17:13:25Z",
+      "side": 1,
+      "message": "A combination of returning `EFI_BAD_BUFFER_SIZE` and setting `NumberOfPartitions` to the index of the problematic entry could be helpful.",
+      "parentUuid": "0d0a694b_02ccfdbc",
       "range": {
         "startLine": 180,
         "startChar": 6,
@@ -123,6 +170,30 @@
       "writtenOn": "2025-05-30T16:10:52Z",
       "side": 1,
       "message": "I don\u0027t think this is guaranteed by the `GblEfiAvbPartition` struct, since `name` is just a raw pointer. I think we will need to mark this function as `unsafe` and document that the caller must ensure the `GblEfiAvbPartition` structs are properly initialized, or have the caller also pass in the backing memory and we can initialize the partition structs here ourselves to ensure it\u0027s safe.",
+      "range": {
+        "startLine": 58,
+        "startChar": 47,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "75ffe1cc1711bb8e05212a3fa5b74dad829ef35d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb555a52_f6e17279",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-05-30T17:13:25Z",
+      "side": 1,
+      "message": "We can explicitly check that the `name` fields are non-null, but validity and length would still be a precondition.",
+      "parentUuid": "5c3669ea_bd4022c7",
       "range": {
         "startLine": 58,
         "startChar": 47,
