@@ -52,6 +52,24 @@
       "parentUuid": "93f9a2e4_ae9d65c1",
       "revId": "fa35f31e4825013759b8e9dc74ad81735bd96be2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f358dc91_1f56a2dc",
+        "filename": "gbl/libboot/src/aarch64.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-05-30T17:45:52Z",
+      "side": 1,
+      "message": "Done. Added doc and resource for future references.",
+      "parentUuid": "b86226ba_8b888462",
+      "revId": "fa35f31e4825013759b8e9dc74ad81735bd96be2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
