@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81db0a0f_477de62a",
+        "filename": "gbl/libefi/src/profiling.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-02T20:55:23Z",
+      "side": 1,
+      "message": "nit: I think for `thread_local` a plain `u64` works just as well and is simpler",
+      "range": {
+        "startLine": 146,
+        "startChar": 42,
+        "endLine": 146,
+        "endChar": 51
+      },
+      "revId": "feab549b04013c7e2a3c377f1dd327812ede42f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d27c4df9_b141a5d6",
+        "filename": "gbl/libefi/src/profiling.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-02T20:55:23Z",
+      "side": 1,
+      "message": "nit: up here should be the `/// # Safety` function documentation, this `// SAFETY:` documentation goes immediately above the `unsafe` call",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 45
+      },
+      "revId": "feab549b04013c7e2a3c377f1dd327812ede42f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59380adc_c423cd4a",
+        "filename": "gbl/libefi/src/profiling.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-02T20:55:23Z",
+      "side": 1,
+      "message": "optional: it\u0027s difficult at first glance to tell what\u0027s different in the code that makes this error case different than the above - maybe add a quick one-line comment wherever we set up the error in these tests to make it a bit more obvious?",
+      "range": {
+        "startLine": 274,
+        "startChar": 7,
+        "endLine": 274,
+        "endChar": 35
+      },
+      "revId": "feab549b04013c7e2a3c377f1dd327812ede42f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
