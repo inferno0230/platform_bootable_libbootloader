@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9f1202a_712d15a0",
+        "filename": "gbl/libefi/src/profiling.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-02T21:20:50Z",
+      "side": 1,
+      "message": "The counter needs to be mutated, both by the `get_timestamp` protocol method to denote the passing of time, and by the initialization of the tests. The `thread_local!` macro only allows shared references, so the counter either needs to be atomic, a Cell, or a mutex. The macro errors out if it sees the `mut` keyword in the delcaration.",
+      "parentUuid": "81db0a0f_477de62a",
+      "range": {
+        "startLine": 146,
+        "startChar": 42,
+        "endLine": 146,
+        "endChar": 51
+      },
+      "revId": "feab549b04013c7e2a3c377f1dd327812ede42f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d27c4df9_b141a5d6",
         "filename": "gbl/libefi/src/profiling.rs",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-02T20:55:23Z",
       "side": 1,
       "message": "nit: up here should be the `/// # Safety` function documentation, this `// SAFETY:` documentation goes immediately above the `unsafe` call",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 45
+      },
+      "revId": "feab549b04013c7e2a3c377f1dd327812ede42f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ead85a6_de3d1d0d",
+        "filename": "gbl/libefi/src/profiling.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-02T21:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d27c4df9_b141a5d6",
       "range": {
         "startLine": 153,
         "startChar": 0,
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-02T20:55:23Z",
       "side": 1,
       "message": "optional: it\u0027s difficult at first glance to tell what\u0027s different in the code that makes this error case different than the above - maybe add a quick one-line comment wherever we set up the error in these tests to make it a bit more obvious?",
+      "range": {
+        "startLine": 274,
+        "startChar": 7,
+        "endLine": 274,
+        "endChar": 35
+      },
+      "revId": "feab549b04013c7e2a3c377f1dd327812ede42f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b424991a_6b0f2e95",
+        "filename": "gbl/libefi/src/profiling.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-02T21:20:50Z",
+      "side": 1,
+      "message": "Added comments above both protocol structure definitions.",
+      "parentUuid": "59380adc_c423cd4a",
       "range": {
         "startLine": 274,
         "startChar": 7,
