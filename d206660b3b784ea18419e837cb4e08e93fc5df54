@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2907ce68_fc34f023",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-03T21:16:27Z",
+      "side": 1,
+      "message": "Tested on Sorrel and QEMU. EFI Timestamp Protocol is not supported on either platform, but the profiling console output now happens after the function call ends.",
+      "revId": "d206660b3b784ea18419e837cb4e08e93fc5df54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
