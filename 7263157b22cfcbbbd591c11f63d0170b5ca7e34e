@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f28388_c7b0a74d",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T17:33:27Z",
+      "side": 1,
+      "message": "nit: each unsafe block needs its own `// SAFETY` doc",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "7263157b22cfcbbbd591c11f63d0170b5ca7e34e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
