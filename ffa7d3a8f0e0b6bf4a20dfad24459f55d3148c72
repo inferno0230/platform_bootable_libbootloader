@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa4294c_4c5ff3b5",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T20:39:25Z",
+      "side": 1,
+      "message": "Good idea that makes sense",
+      "parentUuid": "e46ed3cc_bab60d76",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 43
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a3e0f9a_7f726a2c",
@@ -242,6 +266,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c1feca_a6d3fa8d",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T20:39:25Z",
+      "side": 1,
+      "message": "Sounds good thanks",
+      "parentUuid": "8f8d67c1_131e7abb",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 60
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1c9fe74_5e72f62d",
@@ -371,6 +419,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "758374a5_2f351849",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T20:39:25Z",
+      "side": 1,
+      "message": "Interesting, no problem this works too.",
+      "parentUuid": "5b527892_6c0e283e",
+      "range": {
+        "startLine": 147,
+        "startChar": 37,
+        "endLine": 147,
+        "endChar": 76
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e91bc9b2_7fc8e8ff",
@@ -408,6 +480,30 @@
       "side": 1,
       "message": "This needs to return a EFI error code. UnexpectedEfiError is our own invention and not an EFI error code. The closest one I can find that sounds generic is EFI_STATUS_DEVICE_ERROR",
       "parentUuid": "e91bc9b2_7fc8e8ff",
+      "range": {
+        "startLine": 373,
+        "startChar": 28,
+        "endLine": 373,
+        "endChar": 51
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b577fcd_49327839",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T20:39:25Z",
+      "side": 1,
+      "message": "Doesn\u0027t `UnexpectedEfiError` wrap a raw EFI error code though? I\u0027m thinking something like:\n\n```\nmatch res {\n  Ok(()) \u003d\u003e efi::EFI_STATUS_SUCCESS,\n  Err(UnexpectedEfiError(e)) \u003d\u003e e,\n  Err(e) \u003d\u003e EFI_STATUS_TO_ERR_TABLE\n      .iter()\n      .find_map(...)\n      .unwrap()  // unconditional unwrap now that we\u0027re handling all cases\n}\n```",
+      "parentUuid": "3775f171_70967592",
       "range": {
         "startLine": 373,
         "startChar": 28,
