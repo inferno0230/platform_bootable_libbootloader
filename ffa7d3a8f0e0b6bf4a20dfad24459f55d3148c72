@@ -536,6 +536,30 @@
       },
       "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e069bf5_4c98f809",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T20:53:46Z",
+      "side": 1,
+      "message": "Yeah I suppose that\u0027s true, but we\u0027re never generating these ourselves, only forwarding them on if we get them from the firmware itself right? If they generate a custom error code they be able to handle it too. Snapping any error code GBL doesn\u0027t understand to `DEVICE_ERROR` seems likely to be more confusing than propagating those codes.\n\nBut in this context it probably doesn\u0027t really matter, we\u0027re not likely to use this too often in GBL so it\u0027s fine to snap unknown codes for now.",
+      "parentUuid": "9b3ae7df_fc46b89c",
+      "range": {
+        "startLine": 373,
+        "startChar": 28,
+        "endLine": 373,
+        "endChar": 51
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
