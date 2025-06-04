@@ -188,6 +188,30 @@
       },
       "revId": "0e60686bb8691bad30cfe9453c3b352bde7ba520",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b12c84_44cdadf6",
+        "filename": "gbl/libprofile/macros/profile.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T18:31:12Z",
+      "side": 1,
+      "message": "Ack, maybe for now let\u0027s just mention in the function docs that it will print the entire expression so callers know to keep it small",
+      "parentUuid": "d8ba675d_e65e85a7",
+      "range": {
+        "startLine": 140,
+        "startChar": 35,
+        "endLine": 140,
+        "endChar": 40
+      },
+      "revId": "0e60686bb8691bad30cfe9453c3b352bde7ba520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
