@@ -560,6 +560,30 @@
       },
       "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afda611_e7530e37",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-04T21:13:54Z",
+      "side": 1,
+      "message": "Makes sense. I\u0027ve added the branch that forwards the code as it is if it is an error code (high bit set). This is necessary because many UEFI code base will [check](http://google3/third_party/ipmctl/src/MdePkg/Include/Base.h?l\u003d955) the high bit to confirm it\u0027s an error code, and ignore others, which will give a surprise.",
+      "parentUuid": "1e069bf5_4c98f809",
+      "range": {
+        "startLine": 373,
+        "startChar": 28,
+        "endLine": 373,
+        "endChar": 51
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
