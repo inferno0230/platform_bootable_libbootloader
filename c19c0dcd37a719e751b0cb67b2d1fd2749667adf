@@ -216,6 +216,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2145cbe_779ab442",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-06-04T12:41:55Z",
+      "side": 1,
+      "message": "Updated - using zeroize crate instead.",
+      "parentUuid": "ac0cb6f5_a057b7b2",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73dcdf19_49c0f696",
@@ -229,6 +247,24 @@
       "writtenOn": "2025-05-15T22:13:46Z",
       "side": 1,
       "message": "Do we need `x` to be cache-aligned? (I don\u0027t know the answer; just wondering. I didn\u0027t see mention of that when skimming the Arm docs, but maybe I missed it.)",
+      "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47aebb33_fac45be0",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-06-04T12:41:55Z",
+      "side": 1,
+      "message": "As suggested by Dmitrii, I have removed this and use the implementation from ARM trusted firmware library instead.",
+      "parentUuid": "73dcdf19_49c0f696",
       "revId": "c19c0dcd37a719e751b0cb67b2d1fd2749667adf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

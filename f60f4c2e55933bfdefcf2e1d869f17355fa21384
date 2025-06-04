@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d76b74_223cd727",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-06-04T12:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "822220d5_ab011846",
+      "revId": "f60f4c2e55933bfdefcf2e1d869f17355fa21384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8c7fd66_e1cddcfc",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-15T14:52:31Z",
       "side": 1,
       "message": "https://doc.rust-lang.org/std/macro.unimplemented.html#panics\n\n```\nThis will always panic! because unimplemented! is just a shorthand for panic! with a fixed, specific message.\n```\n\nWouldn\u0027t it always cause a panic on non-aarch64 targets?",
+      "revId": "f60f4c2e55933bfdefcf2e1d869f17355fa21384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a2e726_9a188367",
+        "filename": "gbl/libopendice/src/clear_memory.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-06-04T12:41:55Z",
+      "side": 1,
+      "message": "Updated to use default implementation.",
+      "parentUuid": "a8c7fd66_e1cddcfc",
       "revId": "f60f4c2e55933bfdefcf2e1d869f17355fa21384",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
