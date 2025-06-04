@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51e6c27_f02c370c",
+        "filename": "gbl/libopendice/src/dice.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-06-04T12:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deb9843d_5643b499",
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1d5a9b3_85a2cdfb",
@@ -59,6 +77,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2496315_143e0239",
+        "filename": "gbl/libopendice/src/dice.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-06-04T12:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1d5a9b3_85a2cdfb",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f264ae77_21dd16f9",
@@ -72,6 +114,30 @@
       "writtenOn": "2025-05-12T23:46:41Z",
       "side": 1,
       "message": "optional nit: I usually find it helps readability to separate `use` and `pub use` blocks with a newline to visually call out what we\u0027re publicly exporting.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "645c0bdd_72d16cf4",
+        "filename": "gbl/libopendice/src/dice.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-06-04T12:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f264ae77_21dd16f9",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -105,6 +171,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7718031_9736b2ee",
+        "filename": "gbl/libopendice/src/dice.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-06-04T12:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6074ec4_3de970df",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c7eb1f5_9601fa49",
@@ -128,6 +218,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22dcbac4_27ca7fd0",
+        "filename": "gbl/libopendice/src/dice.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-06-04T12:37:38Z",
+      "side": 1,
+      "message": "Yes, for inline config `config_value` will have the config, while `config_descriptor` will be null. For `Config::Descriptor` `config_descriptor` will have the pointer to the descriptor, while `config_value` will be zeroed.",
+      "parentUuid": "0c7eb1f5_9601fa49",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3804c869_7cc7670a",
@@ -141,6 +255,30 @@
       "writtenOn": "2025-05-12T23:46:41Z",
       "side": 1,
       "message": "nit: @dovs@google.com just landed a little Python script at https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/tools/sort_derives.py which you can run to apply some common recommended ordering to your derive traits, it\u0027s not a huge deal but if you can remember to run it that would be helpful (we have a bug filed to look into automation and/or presubmit checks but right now it\u0027s just manual, no big deal if it gets missed though)",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 38
+      },
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9528c3_773db016",
+        "filename": "gbl/libopendice/src/dice.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-06-04T12:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3804c869_7cc7670a",
       "range": {
         "startLine": 101,
         "startChar": 0,
@@ -192,6 +330,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21745a8_92ad0f82",
+        "filename": "gbl/libopendice/src/error.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-06-04T12:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abab1ae9_74b04d9b",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac59786c_f38308c6",
@@ -205,6 +367,24 @@
       "writtenOn": "2025-05-12T21:43:38Z",
       "side": 1,
       "message": "Should we use `pub mod error` here, or do a `pub use err::{...}` later to ensure that external clients have access to `libopendice::Result`, since it\u0027s part of the public interface?",
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb326e77_731220cc",
+        "filename": "gbl/libopendice/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-06-04T12:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac59786c_f38308c6",
       "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -246,6 +426,30 @@
       "side": 1,
       "message": "Agreed that this looks incorrect. The safety comment claims that it\u0027s a pointer to a valid DiceContext_ object, which this probably isn\u0027t. The other function like this calls `context()` to get what I assume is a context handle, so maybe this should be as well?",
       "parentUuid": "824b79d5_b3ef350c",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 60
+      },
+      "revId": "02c06300a5265d7a6520050ee8a43a21c0c84c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2bf356b_73c591db",
+        "filename": "gbl/libopendice/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-06-04T12:37:38Z",
+      "side": 1,
+      "message": "Updated - passing `null_mut` directly, and added a comment to explain.",
+      "parentUuid": "68ccde52_d1cc078b",
       "range": {
         "startLine": 92,
         "startChar": 16,
