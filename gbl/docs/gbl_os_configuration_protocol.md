@@ -11,15 +11,16 @@ This protocol provides a mechanism for the EFI firmware to build and update OS
 configuration data:
 
 * device tree (select components to build the final one)
-* kernel commandline (append fixups)
 * bootconfig (append fixups)
 
-GBL will load and verify the base data from disk, and then call these protocol
-functions to give the firmware a chance to construct and adjust the data as needed
-for the particular device. Device tree fixup is handled by `EFI_DT_FIXUP` protocol.
+GBL will load and verify the data provided by boot partitions, and then call
+these protocol functions to give the firmware a chance to construct and adjust
+the data as needed for the particular device. Device tree fixup (including
+Kernel command line) is handled by `EFI_DT_FIXUP` protocol.
 
 If no runtime modifications are necessary, this protocol may be left
-unimplemented.
+unimplemented. This is only supported when the device's boot partitions contain
+only single device tree. No overlays will be applied.
 
 ### GUID
 
@@ -47,7 +48,6 @@ backwards-incompatible ways.
 ```c
 typedef struct _GBL_EFI_OS_CONFIGURATION_PROTOCOL {
   UINT64                            Revision;
-  GBL_EFI_FIXUP_KERNEL_COMMAND_LINE FixupKernelCommandline;
   GBL_EFI_FIXUP_BOOTCONFIG          FixupBootConfig;
   GBL_EFI_SELECT_DEVICE_TREES       SelectDeviceTrees;
   GBL_EFI_FIXUP_ZBI                 FixupZbi;
@@ -57,109 +57,28 @@ typedef struct _GBL_EFI_OS_CONFIGURATION_PROTOCOL {
 ### Parameters
 
 #### Revision
+
 The revision to which the `GBL_EFI_OS_CONFIGURATION_PROTOCOL` adheres. All
 future revisions must be backwards compatible. If a future version is not
 backwards compatible, a different GUID must be used.
 
-#### FixupKernelCommandline
-Applies kernel commandline fixups. See
-[`FixupKernelCommandline()`](#FixupKernelCommandline).
-
 #### FixupBootConfig
-Applies bootconfig fixups. See [`FixupBootConfig()`](#FixupBootConfig).
+
+Applies bootconfig fixups.
+See [`FixupBootConfig()`](#gbl_efi_os_configuration_protocolfixupbootconfig).
 
 #### SelectDeviceTrees
-Select components such as base device tree, overlays to build the final device tree.
-See [`SelectDeviceTrees()`](#SelectDeviceTrees).
+
+Select components such as base device tree, overlays to build the final device
+tree.
+See [`SelectDeviceTrees()`](#gbl_efi_os_configuration_protocolselectdevicetrees).
 
 #### FixupZbi
-Applies ZBI fixups (Fuchsia kernels only). See [`FixupZbi()`](#FixupZbi).
 
-## GBL_EFI_OS_CONFIGURATION_PROTOCOL.FixupKernelCommandline() {#FixupKernelCommandline}
+Applies ZBI fixups (Fuchsia kernels only).
+See [`FixupZbi()`](#gbl_efi_os_configuration_protocolfixupzbi).
 
-### Summary
-
-Provides runtime fixups to the kernel command line.
-
-### Prototype
-
-```c
-typedef EFI_STATUS (EFIAPI *GBL_EFI_FIXUP_KERNEL_COMMAND_LINE)(
-  IN GBL_EFI_OS_CONFIGURATION_PROTOCOL *This,
-  IN CONST CHAR8                       *CommandLine,
-  OUT CHAR8                            *Fixup,
-  IN OUT UINTN                         *FixupBufferSize
-  );
-```
-
-### Parameters
-
-Ownership of all the parameters is loaned only for the duration of the function call, and
-must not be retained by the protocol after returning.
-
-#### This
-A pointer to the `GBL_EFI_OS_CONFIGURATION_PROTOCOL` instance.
-
-#### CommandLine [in]
-A pointer to the ASCII nul-terminated command line built by GBL.
-
-#### Fixup [out]
-Pointer to a pre-allocated buffer to store the generated command line fixup.
-GBL verifies and appends provided data into the final command line. FW may
-leave this unchanged if no fixup is required.
-
-The FW implementation can generate a fixup with the following restrictions:
-* on return, the data must be valid ASCII encoding with nul termination
-* the data and termination byte must never exceed the provided `FixupBufferSize`
-* no libavb arguments may be provided (see Security below)
-
-#### FixupBufferSize [in, out]
-On function call, this points to the fixup buffer size provided by `Fixup`. The
-implementation is free to provide fixup data up to this size, including the
-termination byte.
-
-If the buffer is not large enough to fit the fixups, the function should update
-`FixupBufferSize` with the required size and return `EFI_BUFFER_TOO_SMALL`;
-GBL will then allocate a larger buffer, discard all modifications and repeat
-the `FixupKernelCommandline` call.
-
-`FixupBufferSize` does not need to be updated on success, GBL will determine the
-fixup command line data size via the nul terminator.
-
-### Description
-
-GBL will call this function after loading and verifying the base kernel command
-line, to give the device an opportunity to supply some of the runtime fixups.
-
-Since the device tree selection affects the base kernel command line, GBL will
-call `SelectDeviceTrees` first before calling `FixupKernelCommandline`.
-
-#### Security
-
-To ensure the integrity of verified boot data, this protocol will not be
-allowed to append any command line parameters provided by
-[libavb](https://source.android.com/docs/security/features/verifiedboot/avb).
-If any of these parameters are provided, GBL will treat this as a failed boot
-attempt:
-* `androidboot.veritymode*`
-* `androidboot.vbmeta*`
-* `dm`
-* `root`
-
-Additionally, all data used to apply fixups to the command line must be trusted.
-In particular, if the protocol loads any data from non-secure storage, it should
-verify that data before use.
-
-#### Status Codes Returned
-
-|                         |                                                                                     |
-| ----------------------- | ----------------------------------------------------------------------------------- |
-| `EFI_SUCCESS`           | Command line fixup provided.                                                        |
-| `EFI_INVALID_PARAMETER` | A parameter is invalid.                                                             |
-| `EFI_BUFFER_TOO_SMALL`  | The buffer is too small; `FixupBufferSize` has been updated with the required size. |
-| `EFI_DEVICE_ERROR`      | Internal error while providing the command line fixup.                              |
-
-## GBL_EFI_OS_CONFIGURATION_PROTOCOL.FixupBootConfig() {#FixupBootConfig}
+## GBL_EFI_OS_CONFIGURATION_PROTOCOL.FixupBootConfig()
 
 ### Summary
 
@@ -179,61 +98,81 @@ typedef EFI_STATUS (EFIAPI *GBL_EFI_FIXUP_BOOTCONFIG)(
 
 ### Parameters
 
-Ownership of all the parameters is loaned only for the duration of the function call, and
-must not be retained by the protocol after returning.
+Ownership of all the parameters is loaned only for the duration of the function
+call, and must not be retained by the protocol after returning.
 
 #### This
+
 A pointer to the `GBL_EFI_OS_CONFIGURATION_PROTOCOL` instance.
 
 #### BootConfig [in]
+
 Pointer to the bootconfig built by GBL. Trailing data isn't provided.
 
 #### BootConfigSize [in]
+
 Size of the bootconfig built by GBL.
 
 #### Fixup [out]
-Pointer to a pre-allocated buffer to store the generated bootconfig fixup.
-GBL verifies and appends provided data into the final bootconfig. FW may
-leave this unchanged if no fixup is required. `FixupBufferSize` must be
-updated to `0` in this case.
+
+Pointer to a pre-allocated buffer to store the generated bootconfig fixup. GBL
+verifies and appends provided data into the final bootconfig. FW may leave this
+unchanged if no fixup is required. `FixupBufferSize` must be updated to `0` in
+this case.
 
 The FW implementation can generate a fixup with the following restrictions:
+
 * on return, the data must be valid bootconfig (trailer is optional)
-* the data must never exceed the provided `FixupBufferSize`
+* provided data must never exceed the provided `FixupBufferSize`
 * no libavb arguments may be provided (see Security below)
 
 #### FixupBufferSize [in, out]
+
 On function call, this points to the fixup buffer size provided by `Fixup`. The
 implementation is free to provide fixup data up to this size.
 
-If the buffer is not large enough to fit the fixups, the function should update
-`FixupBufferSize` with the required size and return `EFI_BUFFER_TOO_SMALL`;
-GBL will then allocate a larger buffer, discard all modifications and repeat
-the `FixupBootConfig` call.
+If the buffer is not large enough to fit the fixup, implementation must update
+`FixupBufferSize` with the required size and return `EFI_BUFFER_TOO_SMALL`; GBL
+will then allocate a larger buffer, discard all modifications and repeat the
+`FixupBootConfig` call.
 
-`FixupBufferSize` must be updated on success to let GBL determine the bootconfig fixup size.
+`FixupBufferSize` must be updated on success to let GBL determine the provided
+bootconfig fixup size.
 
 ### Description
 
-[Bootconfig](https://source.android.com/docs/core/architecture/bootloader/implementing-bootconfig)
-is very similar to the kernel command line, but the format is slightly
-different, and the contents are intended for user space consumption rather than
-kernel.
+[Bootconfig][bootconfig] as a format is similar to the Kernel command line, but
+intended for user space consumption rather than Kernel.
 
-This protocol only needs to provide the bootconfig parameters, GBL will automatically update
-the bootconfig trailer metadata afterwards.
+Implementation should only append the bootconfig parameters, GBL will
+automatically update the bootconfig trailer metadata afterwards. Override
+bootconfig operator `:=` may be used to re-define some of the values provided by
+GBL.
 
 #### Security
 
-This function's security guidelines are exactly identical to
-[`FixupKernelCommandline`](#FixupKernelCommandline); see those docs for details.
+To ensure the integrity of verified boot data, this protocol will not be
+allowed to append any bootconfig provided by [libavb][libavb]. If any of these
+parameters are provided, GBL will treat this as a failed boot attempt:
+
+* `androidboot.veritymode*`
+* `androidboot.vbmeta*`
+* `:=` may be only used to re-define `androidboot.mode`
+
+Additionally, all data used to apply fixups to the bootconfig must be trusted.
+In particular, if the protocol loads any data from non-secure storage, it must
+verify that data before use.
 
 #### Status Codes Returned
 
-This function's status return codes are exactly identical to
-[`FixupKernelCommandline`](#FixupKernelCommandline); see those docs for details.
+|                         |                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------- |
+| `EFI_SUCCESS`           | Bootconfig fixup provided.                                                          |
+| `EFI_INVALID_PARAMETER` | Unexpected params.                                                                  |
+| `EFI_BUFFER_TOO_SMALL`  | The buffer is too small; `FixupBufferSize` has been updated with the required size. |
+| `EFI_DEVICE_ERROR`      | Internal error while providing a bootconfig fixup.                                  |
 
-## GBL_EFI_OS_CONFIGURATION_PROTOCOL.SelectDeviceTrees() {#SelectDeviceTrees}
+## GBL_EFI_OS_CONFIGURATION_PROTOCOL.SelectDeviceTrees()
 
 ### Summary
 
@@ -289,6 +228,7 @@ Ownership of all the parameters is loaned only for the duration of the function 
 must not be retained by the protocol after returning.
 
 #### This
+
 A pointer to the `GBL_EFI_OS_CONFIGURATION_PROTOCOL` instance.
 
 #### DeviceTrees [in, out]
@@ -321,9 +261,11 @@ distinguish between different types of device tree components:
 3. Device assignment overlays (`PVM_DA_OVERLAY`) — Overlays to be applied to pVMs
    managed by [AVF][avf]. Device assignment overlay is distingueshed from the regular
    host overlay by 31st bit of `dttable` `entry.id`:
-   ```
+
+   ```c
    bool entry_is_vm = (entry.id >> 31) & 0x1;
    ```
+
    It also affects the exposed `GBL_EFI_DEVICE_TREE_METADATA.Id` value since it's
    a pure copy of coresponding `entry.id`.
 
@@ -346,8 +288,10 @@ Selection is performed by setting `GBL_EFI_VERIFIED_DEVICE_TREE.Selected` to
 | `EFI_SUCCESS`           | Base device tree, overlays has been selected.                           |
 | `EFI_INVALID_PARAMETER` | A parameter is invalid. For example, incorrect device trees, alignment. |
 
-## GBL_EFI_OS_CONFIGURATION_PROTOCOL.FixupZbi() {#FixupZbi}
+## GBL_EFI_OS_CONFIGURATION_PROTOCOL.FixupZbi()
 
 TODO(b/353272981)
 
-[avf]:https://source.android.com/docs/core/virtualization
+[avf]: https://source.android.com/docs/core/virtualization
+[bootconfig]: https://source.android.com/docs/core/architecture/bootloader/implementing-bootconfig
+[libavb]: https://source.android.com/docs/security/features/verifiedboot/avb
