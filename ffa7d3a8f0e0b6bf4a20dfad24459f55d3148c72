@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35fb1d8_47f98b23",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-04T19:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e005500e_5c3a5470",
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56ab2960_edae2800",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e46ed3cc_bab60d76",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-04T19:51:10Z",
+      "side": 1,
+      "message": "Thanks for bringing up that we haven\u0027t considered `fastboot get_staged`. I think for that command, it\u0027s probably better to have a different `get_staged()` EFI API in this protocol and provide a upload callback. This way backend can upload by streaming and not affected by buffer size.",
+      "parentUuid": "56ab2960_edae2800",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 43
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a3e0f9a_7f726a2c",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2025-06-04T16:57:37Z",
       "side": 1,
       "message": "optional: I might name this something like `SenderContext` to be a little more explicit\n\nAlso, personally it feels like context and sender params should be swapped in order, since sender is the main object and context is a modifier. But if you think this way is more standard or makes more sense it\u0027s fine.",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 309,
+        "endChar": 8
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "993a5475_8ceb7468",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-04T19:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a3e0f9a_7f726a2c",
       "range": {
         "startLine": 309,
         "startChar": 1,
@@ -105,6 +171,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64fb6c92_5282f04a",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-04T19:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1412a9e_7e718957",
+      "range": {
+        "startLine": 317,
+        "startChar": 65,
+        "endLine": 317,
+        "endChar": 67
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb6fc08d_0585cb08",
@@ -118,6 +208,30 @@
       "writtenOn": "2025-06-04T16:57:37Z",
       "side": 1,
       "message": "Do OKAY and FAIL need to be the last messages sent? I think after those messages control shifts to the host, and the OEM function backend has no way to handle the next request. And are these required, or will GBL automatically send a final OKAY/FAIL if the protocol doesn\u0027t?\n\nIf so, would it make sense for OKAY/FAIL to be more of a stored state that GBL will send on function return (or will default to empty OKAY/FAIL based on return value if not set), and only INFO gets sent immediately?",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 60
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8d67c1_131e7abb",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-04T19:51:10Z",
+      "side": 1,
+      "message": "Yes caller that provides the callback should guarantee that no other message is sent after OKAY/FAIL. If backend attempts to do this, an error code should be returned by the callback. And if none is sent, caller should send a default one based on returns result. I\u0027ve added this requirement to the argument doc. GBL will make sure to meet them.\n\nThe main reason for switching away from storing result is that vendor may not return from this API for oem commands such as platform specific reboot (i.e. oem reboot-android-bootloader on sorrel), shutdown or booting platform specific payload (debug app etc). Thus the sender callback is more flexible for vendor to handle these needs.",
+      "parentUuid": "eb6fc08d_0585cb08",
       "range": {
         "startLine": 357,
         "startChar": 0,
@@ -145,6 +259,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e159bde_25913a0a",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-04T19:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1c9fe74_5e72f62d",
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41d3f644_2c180401",
@@ -158,6 +290,30 @@
       "writtenOn": "2025-06-04T16:57:37Z",
       "side": 1,
       "message": "Are there any length maximums the user should be aware of?",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 19
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad8c7c6_e105a64b",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-04T19:51:10Z",
+      "side": 1,
+      "message": "Done. Explained that it depends on transport which is controlled by UEFI firmware as well.",
+      "parentUuid": "41d3f644_2c180401",
       "range": {
         "startLine": 365,
         "startChar": 0,
@@ -193,6 +349,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b527892_6c0e283e",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-04T19:51:10Z",
+      "side": 1,
+      "message": "I wasn\u0027t able to achieve this. Because that require propagating T to `unsafe extern \"efiapi\" fn message_sender` which causes mismatch to C declaration. Compiler doesn\u0027t allow me to use type param from outer rim to type/function in inner rim.",
+      "parentUuid": "03e2875b_8440b986",
+      "range": {
+        "startLine": 147,
+        "startChar": 37,
+        "endLine": 147,
+        "endChar": 76
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e91bc9b2_7fc8e8ff",
         "filename": "gbl/liberror/src/lib.rs",
         "patchSetId": 1
@@ -204,6 +384,30 @@
       "writtenOn": "2025-06-04T16:57:37Z",
       "side": 1,
       "message": "Is it possible to grab the original error out of `UnexpectedEfiError` here rather than defaulting to DEVICE_ERROR?",
+      "range": {
+        "startLine": 373,
+        "startChar": 28,
+        "endLine": 373,
+        "endChar": 51
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3775f171_70967592",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-04T19:51:10Z",
+      "side": 1,
+      "message": "This needs to return a EFI error code. UnexpectedEfiError is our own invention and not an EFI error code. The closest one I can find that sounds generic is EFI_STATUS_DEVICE_ERROR",
+      "parentUuid": "e91bc9b2_7fc8e8ff",
       "range": {
         "startLine": 373,
         "startChar": 28,
