@@ -512,6 +512,30 @@
       },
       "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3ae7df_fc46b89c",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-04T20:48:34Z",
+      "side": 1,
+      "message": "The issue is that `UnexpectedEfiError` may wrap an invalid error code that is not defined by UEFI requirement. It might be part of a reserved range or may not even be an error code(high bit not set and thus warning only). Using it to interact with real UEFI complied vendor firmware can cause unexpected behavior.",
+      "parentUuid": "9b577fcd_49327839",
+      "range": {
+        "startLine": 373,
+        "startChar": 28,
+        "endLine": 373,
+        "endChar": 51
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
