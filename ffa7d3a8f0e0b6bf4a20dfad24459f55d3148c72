@@ -1,0 +1,217 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e005500e_5c3a5470",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T16:57:37Z",
+      "side": 1,
+      "message": "nit: missing comma",
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ab2960_edae2800",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T16:57:37Z",
+      "side": 1,
+      "message": "Should we provide the upload buffer as well e.g. for things like smart display `oem vx-get-unlock-challenge`?",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 43
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a3e0f9a_7f726a2c",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T16:57:37Z",
+      "side": 1,
+      "message": "optional: I might name this something like `SenderContext` to be a little more explicit\n\nAlso, personally it feels like context and sender params should be swapped in order, since sender is the main object and context is a modifier. But if you think this way is more standard or makes more sense it\u0027s fine.",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 309,
+        "endChar": 8
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1412a9e_7e718957",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T16:57:37Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 317,
+        "startChar": 65,
+        "endLine": 317,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dc3bfaa7_e9a9a60e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_protocol.md",
+              "range": {
+                "startLine": 317,
+                "startChar": 0,
+                "endLine": 318,
+                "endChar": 0
+              },
+              "replacement": "arguments, it takes the `Context` pointer passed to this function, the message\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6fc08d_0585cb08",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T16:57:37Z",
+      "side": 1,
+      "message": "Do OKAY and FAIL need to be the last messages sent? I think after those messages control shifts to the host, and the OEM function backend has no way to handle the next request. And are these required, or will GBL automatically send a final OKAY/FAIL if the protocol doesn\u0027t?\n\nIf so, would it make sense for OKAY/FAIL to be more of a stored state that GBL will send on function return (or will default to empty OKAY/FAIL based on return value if not set), and only INFO gets sent immediately?",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 60
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c9fe74_5e72f62d",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T16:57:37Z",
+      "side": 1,
+      "message": "We should indicate whether termination is necessary or not (I assume not since there\u0027s also a length parameter, but best to be explicit)",
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d3f644_2c180401",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T16:57:37Z",
+      "side": 1,
+      "message": "Are there any length maximums the user should be aware of?",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 19
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e2875b_8440b986",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T16:57:37Z",
+      "side": 1,
+      "message": "Why do we use `dyn` here when the function knows the exact generic type via `impl`? Could we use the generic type in both places e.g. something like this?\n\n```\npub fn run_oem_function\u003cT\u003e(..., mut sender: T) -\u003e Result\u003c()\u003e\n    where T: FnMut(EfiFastbootMessageType, \u0026str) -\u003e Result\u003c()\u003e {\n  struct SenderCtx\u003c\u0027a\u003e(\u0026\u0027a mut T);\n  ...\n}\n```",
+      "range": {
+        "startLine": 147,
+        "startChar": 37,
+        "endLine": 147,
+        "endChar": 76
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91bc9b2_7fc8e8ff",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-04T16:57:37Z",
+      "side": 1,
+      "message": "Is it possible to grab the original error out of `UnexpectedEfiError` here rather than defaulting to DEVICE_ERROR?",
+      "range": {
+        "startLine": 373,
+        "startChar": 28,
+        "endLine": 373,
+        "endChar": 51
+      },
+      "revId": "ffa7d3a8f0e0b6bf4a20dfad24459f55d3148c72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
