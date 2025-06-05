@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d958092c_71066d21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-05T16:36:04Z",
+      "side": 1,
+      "message": "Very nice thanks!",
+      "revId": "a13b658514f1dec1299d61de14c01f67fe66ff6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa579dc8_ad56ffc2",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-05T16:36:04Z",
+      "side": 1,
+      "message": "optional nit: instead of `match` here it might be a little cleaner to chain calls if possible e.g.\n\n```\nlet (mut buffer, range) \u003d self.take_download().unwrap_or(([], ..));\nOk(self.gbl_ops.fastboot_run_oem(cmd_str, \u0026mut buffer[range], responder)?)\n```\n\nbut if the compiler doesn\u0027t like this or you prefer the current approach it\u0027s fine as well.",
+      "range": {
+        "startLine": 863,
+        "startChar": 17,
+        "endLine": 863,
+        "endChar": 46
+      },
+      "revId": "a13b658514f1dec1299d61de14c01f67fe66ff6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8af667_0b4c2863",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 2309,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-05T16:36:04Z",
+      "side": 1,
+      "message": "Since these strings are defined in a different file, ideally they should be constants if possible - I was confused looking at this file where the \"oem-info\" string was coming from.\n\nIf it\u0027s difficult to make it into a constant, then adding a comment would be fine as well.",
+      "range": {
+        "startLine": 2309,
+        "startChar": 22,
+        "endLine": 2309,
+        "endChar": 30
+      },
+      "revId": "a13b658514f1dec1299d61de14c01f67fe66ff6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
