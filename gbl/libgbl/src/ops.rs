@@ -420,6 +420,23 @@ pub trait GblOps<'a, 'd> {
         cb: impl FnMut(&[&CStr], &CStr),
     ) -> Result<(), Error>;
 
+    /// Reads out data staged by the platform to upload to the host during `fastboot get_staged`.
+    ///
+    /// # Args
+    ///
+    /// * `out`: The output buffer.
+    ///
+    /// # Returns
+    ///
+    /// * On success, returns the size of the actual read data and size of remaining data.
+    ///
+    /// Implementation must keep total size consistent while the staged data is being read out. That
+    /// is, the size of previously read data and the size of remaining data must always sum up to
+    /// the total size of the orginally staged data. Otherwise fastboot sequence may break.
+    fn fastboot_get_staged(&mut self, _out: &mut [u8]) -> Result<(usize, usize), Error> {
+        Ok((0, 0))
+    }
+
     /// Returns a [SlotsMetadata] for the platform.
     fn slots_metadata(&mut self) -> Result<SlotsMetadata, Error>;
 
@@ -991,6 +1008,10 @@ pub(crate) mod test {
 
         /// For returned by `avf_is_supported`
         pub avf_is_supported: bool,
+
+        /// Handler of `fastboot_get_staged`
+        pub get_staged_handler:
+            Option<&'a mut dyn FnMut(&mut [u8]) -> Result<(usize, usize), Error>>,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -1339,6 +1360,10 @@ pub(crate) mod test {
                 CString::new(format!("{}:2", Self::GBL_TEST_VAR_VAL)).unwrap().as_c_str(),
             );
             Ok(())
+        }
+
+        fn fastboot_get_staged(&mut self, out: &mut [u8]) -> Result<(usize, usize), Error> {
+            (self.get_staged_handler.as_mut().unwrap())(out)
         }
 
         fn slots_metadata(&mut self) -> Result<SlotsMetadata, Error> {
