@@ -16,6 +16,92 @@
       "message": "TODO:\n\n* update `sun` and actually check it\n* update EDK2 upstream PR",
       "revId": "b464bcb9305a8e937359540c32f351b13c6de6c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83b07d6_7afacee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-05T16:47:41Z",
+      "side": 1,
+      "message": "Yeah this feels much better, thanks for working through this!",
+      "revId": "b464bcb9305a8e937359540c32f351b13c6de6c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b672c15_51dfceb0",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-05T16:47:41Z",
+      "side": 1,
+      "message": "We may want to mention the order these functions will be called in, or if we want to reserve the right to change the order later we could explicitly say the order is not stable and may change, so that vendors don\u0027t start depending on it.",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 11
+      },
+      "revId": "b464bcb9305a8e937359540c32f351b13c6de6c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1fc82b_381ce258",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-05T16:47:41Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think \"kernel\" needs to capitalized (same throughout the file)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "b464bcb9305a8e937359540c32f351b13c6de6c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ae2d9a_e140eef5",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-05T16:47:41Z",
+      "side": 1,
+      "message": "optional: somewhat unrelated to this CL, but WDYT about having the implementation return `EFI_STATUS_UNSUPPORTED` instead in this case? Setting the size to 0 feels a bit confusing since it could also mean that the protocol is attempting to delete the bootconfig entirely (which of course isn\u0027t valid, but that\u0027s what a reader might assume), whereas `EFI_STATUS_UNSUPPORTED` is more explicit.",
+      "range": {
+        "startLine": 120,
+        "startChar": 35,
+        "endLine": 121,
+        "endChar": 10
+      },
+      "revId": "b464bcb9305a8e937359540c32f351b13c6de6c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
