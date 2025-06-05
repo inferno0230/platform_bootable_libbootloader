@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab7b2d6_2654afc9",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-05T17:05:26Z",
+      "side": 1,
+      "message": "Done. Changed to chain call.",
+      "parentUuid": "fa579dc8_ad56ffc2",
+      "range": {
+        "startLine": 863,
+        "startChar": 17,
+        "endLine": 863,
+        "endChar": 46
+      },
+      "revId": "a13b658514f1dec1299d61de14c01f67fe66ff6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e8af667_0b4c2863",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-05T16:36:04Z",
       "side": 1,
       "message": "Since these strings are defined in a different file, ideally they should be constants if possible - I was confused looking at this file where the \"oem-info\" string was coming from.\n\nIf it\u0027s difficult to make it into a constant, then adding a comment would be fine as well.",
+      "range": {
+        "startLine": 2309,
+        "startChar": 22,
+        "endLine": 2309,
+        "endChar": 30
+      },
+      "revId": "a13b658514f1dec1299d61de14c01f67fe66ff6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f50f9ef_fc3248eb",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 2309,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-05T17:05:26Z",
+      "side": 1,
+      "message": "Done. Added a constant.",
+      "parentUuid": "7e8af667_0b4c2863",
       "range": {
         "startLine": 2309,
         "startChar": 22,
