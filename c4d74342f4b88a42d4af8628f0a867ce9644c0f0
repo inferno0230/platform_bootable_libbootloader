@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98eb0a2b_4994331e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-05T20:08:44Z",
+      "side": 1,
+      "message": "nit: does `as_ref()` work here instead? The error message buffer is 256 bytes so if we can avoid making another one it would be better.",
+      "range": {
+        "startLine": 800,
+        "startChar": 37,
+        "endLine": 800,
+        "endChar": 42
+      },
+      "revId": "c4d74342f4b88a42d4af8628f0a867ce9644c0f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
