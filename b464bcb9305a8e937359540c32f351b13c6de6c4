@@ -100,6 +100,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e5e1e3_055b9548",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-05T22:52:33Z",
+      "side": 1,
+      "message": "Works for me thanks!",
+      "parentUuid": "cf373c62_40a83b68",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 11
+      },
+      "revId": "b464bcb9305a8e937359540c32f351b13c6de6c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe1fc82b_381ce258",
@@ -184,6 +208,30 @@
       "side": 1,
       "message": "Good note. We use this approach for extra avb partitions, so it\u0027s useful to be consistent. Updated doc by mentioning both approaches (the same as avb doc), also adjusted implementation a bit to support that.",
       "parentUuid": "25ae2d9a_e140eef5",
+      "range": {
+        "startLine": 120,
+        "startChar": 35,
+        "endLine": 121,
+        "endChar": 10
+      },
+      "revId": "b464bcb9305a8e937359540c32f351b13c6de6c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a99f60a_0a1f62e9",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-05T22:52:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "34afadea_42b56d6e",
       "range": {
         "startLine": 120,
         "startChar": 35,

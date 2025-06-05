@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c134a99_fd297497",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-05T22:52:33Z",
+      "side": 1,
+      "message": "Should this be `Error::Unsupported` instead? I think that\u0027s the one that maps to `EFI_STATUS_UNSUPPORTED` looking at https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/liberror/src/lib.rs;l\u003d349",
+      "range": {
+        "startLine": 590,
+        "startChar": 20,
+        "endLine": 590,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8db9f851_a78a1373",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/ops.rs",
+              "range": {
+                "startLine": 590,
+                "startChar": 0,
+                "endLine": 591,
+                "endChar": 0
+              },
+              "replacement": "                Err(Error::Unsupported) \u003d\u003e Ok(None),\n"
+            },
+            {
+              "path": "gbl/efi/src/ops.rs",
+              "range": {
+                "startLine": 1518,
+                "startChar": 0,
+                "endLine": 1519,
+                "endChar": 0
+              },
+              "replacement": "                Some(Error::Unsupported),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "154bb3f294b575cc95be94f312f40d48755d5044",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
