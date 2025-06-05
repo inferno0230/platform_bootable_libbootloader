@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7dfaea_1353f478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-05T21:01:28Z",
+      "side": 1,
+      "message": "Seen when trying to boot fuchsia boot shim: https://cs.opensource.google/fuchsia/fuchsia/+/main:src/sys/component_manager/lib/builtins/src/arguments.rs;l\u003d113",
+      "revId": "4ee6b5b55ddf2ca91a11d202abaab8e4b86cb2c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
