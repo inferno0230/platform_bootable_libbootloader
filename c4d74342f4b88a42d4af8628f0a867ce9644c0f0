@@ -22,6 +22,30 @@
       },
       "revId": "c4d74342f4b88a42d4af8628f0a867ce9644c0f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138cc15f_250e5b16",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-05T20:26:08Z",
+      "side": 1,
+      "message": "Done. changed to as_ref().cloned(), the error E becomes \u0026E. This should avoid the copy of 256 bytes.",
+      "parentUuid": "98eb0a2b_4994331e",
+      "range": {
+        "startLine": 800,
+        "startChar": 37,
+        "endLine": 800,
+        "endChar": 42
+      },
+      "revId": "c4d74342f4b88a42d4af8628f0a867ce9644c0f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
