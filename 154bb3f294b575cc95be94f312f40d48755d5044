@@ -50,6 +50,30 @@
       ],
       "revId": "154bb3f294b575cc95be94f312f40d48755d5044",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3047752_2f2f7f30",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-05T23:17:50Z",
+      "side": 1,
+      "message": "It would be annoying to catch. Thank you!",
+      "parentUuid": "2c134a99_fd297497",
+      "range": {
+        "startLine": 590,
+        "startChar": 20,
+        "endLine": 590,
+        "endChar": 35
+      },
+      "revId": "154bb3f294b575cc95be94f312f40d48755d5044",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
