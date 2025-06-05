@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4cd4d966_ad235f74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-05T22:01:35Z",
+      "side": 1,
+      "message": "Adjusted FW-side for `sun`, confirmed it\u0027s booted with a proper command line. EDK2 upstream and Keystone patch will be updated once this CL is merged.",
+      "parentUuid": "66adba0a_e62c88bd",
+      "revId": "b464bcb9305a8e937359540c32f351b13c6de6c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c83b07d6_7afacee3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf373c62_40a83b68",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-05T22:01:35Z",
+      "side": 1,
+      "message": "Added empty `gbl_android_flow.md` to document the whole boot flow (including UEFI calls ordering) once I\u0027m done with protocols changes for the incoming release. Is it ok?",
+      "parentUuid": "4b672c15_51dfceb0",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 11
+      },
+      "revId": "b464bcb9305a8e937359540c32f351b13c6de6c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe1fc82b_381ce258",
         "filename": "gbl/docs/gbl_os_configuration_protocol.md",
         "patchSetId": 1
@@ -71,6 +113,30 @@
       "writtenOn": "2025-06-05T16:47:41Z",
       "side": 1,
       "message": "nit: I don\u0027t think \"kernel\" needs to capitalized (same throughout the file)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "b464bcb9305a8e937359540c32f351b13c6de6c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b91e0ff9_073a65e1",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-05T22:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1fc82b_381ce258",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -94,6 +160,30 @@
       "writtenOn": "2025-06-05T16:47:41Z",
       "side": 1,
       "message": "optional: somewhat unrelated to this CL, but WDYT about having the implementation return `EFI_STATUS_UNSUPPORTED` instead in this case? Setting the size to 0 feels a bit confusing since it could also mean that the protocol is attempting to delete the bootconfig entirely (which of course isn\u0027t valid, but that\u0027s what a reader might assume), whereas `EFI_STATUS_UNSUPPORTED` is more explicit.",
+      "range": {
+        "startLine": 120,
+        "startChar": 35,
+        "endLine": 121,
+        "endChar": 10
+      },
+      "revId": "b464bcb9305a8e937359540c32f351b13c6de6c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34afadea_42b56d6e",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-05T22:01:35Z",
+      "side": 1,
+      "message": "Good note. We use this approach for extra avb partitions, so it\u0027s useful to be consistent. Updated doc by mentioning both approaches (the same as avb doc), also adjusted implementation a bit to support that.",
+      "parentUuid": "25ae2d9a_e140eef5",
       "range": {
         "startLine": 120,
         "startChar": 35,
