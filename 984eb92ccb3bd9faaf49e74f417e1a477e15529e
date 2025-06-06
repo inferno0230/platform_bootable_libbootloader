@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "340f7fd6_739d7634",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-06T15:01:33Z",
+      "side": 1,
+      "message": "Done. Moved into a separate if branch",
+      "parentUuid": "cf456b0f_d09c3a23",
+      "range": {
+        "startLine": 225,
+        "startChar": 10,
+        "endLine": 225,
+        "endChar": 73
+      },
+      "revId": "984eb92ccb3bd9faaf49e74f417e1a477e15529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c872ec6c_db1e4416",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-06T14:44:04Z",
       "side": 1,
       "message": "I think there are some other subtle syntax differences as well, e.g. bootconfig uses `:\u003d` assignment for value overrides whereas kernel commandline just re-assigns normally IIRC.\n\nBut this might work fine in the majority of cases, and I guess allows a bit more flexibility than not providing it at all. Maybe just a quick comment here that this is a simple translation and might not work 100%?",
+      "range": {
+        "startLine": 239,
+        "startChar": 7,
+        "endLine": 239,
+        "endChar": 60
+      },
+      "revId": "984eb92ccb3bd9faaf49e74f417e1a477e15529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd4d0eb_ad9b5d2f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-06T15:01:33Z",
+      "side": 1,
+      "message": "Done. Added note and print a warning if it contains \":\u003d\"",
+      "parentUuid": "c872ec6c_db1e4416",
       "range": {
         "startLine": 239,
         "startChar": 7,
