@@ -16,6 +16,41 @@
       "message": "Please keep the licensing discussions on email. Thank you.",
       "revId": "9dffd5cc01d8cb392b1b5af5da0034b98453b40b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12728877_be291305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-06T00:04:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da26cfee_88565b85",
+      "revId": "9dffd5cc01d8cb392b1b5af5da0034b98453b40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39114d9c_f0dd62bd",
+        "filename": "gbl/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-06T00:04:20Z",
+      "side": 1,
+      "message": "Will add license checks in the following CLs.",
+      "revId": "9dffd5cc01d8cb392b1b5af5da0034b98453b40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
