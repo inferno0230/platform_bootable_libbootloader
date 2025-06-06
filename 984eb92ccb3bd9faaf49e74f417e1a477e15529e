@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf456b0f_d09c3a23",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-06T14:44:04Z",
+      "side": 1,
+      "message": "optional: IMO this is a little hard to read, I think maybe because it feels like inverse logic\n\nI would either modify the variable name to invert the logic e.g. something like:\n\n```\nlet copy_bootconfig_to_commandline \u003d !images.bootconfig_supported();\n...\nlet final_commandline_len \u003d ...\n  + copy_bootconfig_to_commandline.then_some(bootconfig_str_len).unwrap_or(0)\n```\n\nor we could just explicitly match, chaining on bools in Rust is never quite as clean as I want it to be. But this is a little ugly too:\n\n```\nlet final_commandline_len \u003d ...\n  + match bootconfig_supported {\n    true \u003d\u003e 0,\n    false \u003d\u003e bootconfig_str_len\n};\n```",
+      "range": {
+        "startLine": 225,
+        "startChar": 10,
+        "endLine": 225,
+        "endChar": 73
+      },
+      "revId": "984eb92ccb3bd9faaf49e74f417e1a477e15529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c872ec6c_db1e4416",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-06T14:44:04Z",
+      "side": 1,
+      "message": "I think there are some other subtle syntax differences as well, e.g. bootconfig uses `:\u003d` assignment for value overrides whereas kernel commandline just re-assigns normally IIRC.\n\nBut this might work fine in the majority of cases, and I guess allows a bit more flexibility than not providing it at all. Maybe just a quick comment here that this is a simple translation and might not work 100%?",
+      "range": {
+        "startLine": 239,
+        "startChar": 7,
+        "endLine": 239,
+        "endChar": 60
+      },
+      "revId": "984eb92ccb3bd9faaf49e74f417e1a477e15529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
