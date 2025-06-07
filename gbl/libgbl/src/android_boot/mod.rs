@@ -267,6 +267,12 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
         gbl_println!(ops, "AVF: init success");
     }
 
+    // In dev build, adds user defined files staged by `fastboot oem add-staged-bootloader-files` to
+    // the device tree.
+    #[cfg(feature = "gbl_dev")]
+    let _ = dt_add_bootloader_files(ops, &mut fdt)
+        .inspect_err(|e| gbl_println!(ops, "Fail to add bootloader file: {e}"));
+
     // Make sure we provide an actual device tree size, so FW can calculate amount of space
     // available for fixup.
     fdt.shrink_to_fit()?;
@@ -293,6 +299,37 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
         split_chunks(load, &[ramdisk_off, fdt_off - ramdisk_off, kernel_new - fdt_off, kernel_len]);
     let ramdisk = &mut ramdisk[..usize::try_from(ramdisk_end - ramdisk_addr).unwrap()];
     Ok((ramdisk, fdt, kernel, unused))
+}
+
+// In dev mode, allow passing addiitonal user defined files staged by fastboot to the device tree.
+// It's upto the OS and vendor modules to decide how it should be used.
+#[cfg(feature = "gbl_dev")]
+fn dt_add_bootloader_files<'a, 'b, T: AsMut<[u8]> + AsRef<[u8]>>(
+    ops: &mut impl GblOps<'a, 'b>,
+    fdt: &mut Fdt<T>,
+) -> Result<()> {
+    use libutils::snprintf;
+    use zbi::{ZbiContainer, ZbiType};
+    let Some(buffer) = ops.get_zbi_bootloader_files_buffer_aligned() else {
+        return Ok(()); // Ignored.
+    };
+
+    let zbi = ZbiContainer::parse(&buffer[..])?;
+    for (i, item) in
+        zbi.iter().filter(|v| v.header.type_ == ZbiType::BootloaderFile.into()).enumerate()
+    {
+        let name_len = usize::from(item.payload[0]);
+        if name_len == 0 {
+            return Err(Error::Other(Some("Empty bootloader file name.")).into());
+        }
+        let (name, file) =
+            item.payload.split_at_checked(1 + name_len).ok_or(Error::InvalidInput)?;
+        let mut path_buf = [0u8; 64];
+        let path = snprintf!(path_buf, "chosen/google/bootloader-files/gbl-file-{i}");
+        fdt.set_property(path, c"data", file)?;
+        fdt.set_property(path, c"id", &name[1..])?;
+    }
+    Ok(())
 }
 
 /// Gets the target slot to boot.
@@ -1835,5 +1872,68 @@ androidboot.veritymode=enforcing
             "\nActual USB output:\n{}",
             listener.dump_usb_out_queue()
         );
+    }
+
+    #[cfg(feature = "gbl_dev")]
+    #[test]
+    fn test_android_main_add_staged_bootloader_file() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
+        storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
+        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        let mut ops = default_test_gbl_ops(&storage);
+        ops.stop_in_fastboot = Some(Ok(true));
+        ops.current_slot = Some(Ok(slot('a')));
+
+        let listener: SharedTestListener = Default::default();
+        let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let (ramdisk, fdt, kernel, _) = android_main(&mut ops, &mut load_buffer, |fb| {
+            listener.add_usb_input(b"download:b");
+            listener.add_usb_input(b"fb staged 1");
+            listener.add_usb_input(b"oem add-staged-bootloader-file file_1");
+            listener.add_usb_input(b"download:b");
+            listener.add_usb_input(b"fb staged 2");
+            listener.add_usb_input(b"oem add-staged-bootloader-file file_2");
+            listener.add_usb_input(b"continue");
+            fb.run_n::<2>(
+                &mut vec![0u8; 256 * 1024],
+                Some(&mut TestLocalSession::default()),
+                Some(&listener),
+                Some(&listener),
+            )
+        })
+        .unwrap();
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"DATA0000000b",
+                b"OKAY",
+                b"OKAY",
+                b"DATA0000000b",
+                b"OKAY",
+                b"OKAY",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+
+        checks_loaded_v2_slot_a_normal_mode(ramdisk, kernel);
+
+        let fdt = Fdt::new(fdt).unwrap();
+        let prefix = "chosen/google/bootloader-files/gbl-file-";
+        // See FakeGblOps::TEST_BOOTLOADER_FILE_1
+        assert_eq!(fdt.get_property(&format!("{prefix}0"), c"id").unwrap(), b"test_1");
+        assert_eq!(fdt.get_property(&format!("{prefix}0"), c"data").unwrap(), b"foo");
+        // See FakeGblOps::TEST_BOOTLOADER_FILE_2
+        assert_eq!(fdt.get_property(&format!("{prefix}1"), c"id").unwrap(), b"test_2");
+        assert_eq!(fdt.get_property(&format!("{prefix}1"), c"data").unwrap(), b"bar");
+        // Following are staged by fastboot.
+        assert_eq!(fdt.get_property(&format!("{prefix}2"), c"id").unwrap(), b"file_1");
+        assert_eq!(fdt.get_property(&format!("{prefix}2"), c"data").unwrap(), b"fb staged 1");
+        assert_eq!(fdt.get_property(&format!("{prefix}3"), c"id").unwrap(), b"file_2");
+        assert_eq!(fdt.get_property(&format!("{prefix}3"), c"data").unwrap(), b"fb staged 2");
     }
 }
