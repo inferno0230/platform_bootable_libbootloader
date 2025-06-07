@@ -187,3 +187,53 @@ $ fastboot boot zircon_fastboot.img
 
 Note: In unlocked mode, it's possible to omit the vbmeta image. Verification
 will fail as expected, but boot will proceed since it is unlocked.
+
+## Add Custom Data to Devicetree
+
+In dev build, GBL provides a reserved OEM command
+`oem add-staged-bootloader-file` for adding user defined data from files to the
+device tree. The added data is available to the OS just as other device tree
+items. The command can be used as a way to configure OS without rebuilding the
+system. Usage:
+
+```sh
+$ fastboot stage <file>
+$ fastboot oem add-staged-bootloader-file <ID>
+```
+`<file>` is the path to the file on the host. `<ID>` is a string for
+identifying the payload. The above commands download `<file>` to GBL and
+associate it with a string id `<ID>`. It can be run multiple times to add
+multiple files. For each file, GBL creates a new device tree node
+`"/chosen/google/bootloader-files/gbl-file-<n>"`, where `n` is a zero-based
+index representing the order it is added, that contains an `id` and `data`
+property that stores the `<ID>` and file content respectively.
+
+Example:
+
+```
+$ fastboot stage <file1>
+$ fastboot oem add-staged-bootloader-file foo
+$ fastboot stage <file2>
+$ fastboot oem add-staged-bootloader-file bar
+```
+The above commands result in the following device tree:
+
+```
+/ {
+    chosen {
+        google {
+            bootloader-files {
+                gbl-file-0 {
+                  id = foo
+                  data = <bytes content of `file1`>
+                }
+                gbl-file-1 {
+                  id = bar
+                  data = <bytes content of `file2`>
+                }
+            };
+        };
+    };
+};
+
+```
