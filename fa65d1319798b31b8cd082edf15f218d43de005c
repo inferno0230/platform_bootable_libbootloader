@@ -22,6 +22,30 @@
       },
       "revId": "fa65d1319798b31b8cd082edf15f218d43de005c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55715c3_8ef14752",
+        "filename": "gbl/libefi_types/license.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-09T16:28:57Z",
+      "side": 1,
+      "message": "Thank you for the review. Tried `sh_test` and it works as expected with something like this:\n\n```\nfilegroup(\n    name \u003d \"bsd2_licensed_protocols\",\n    srcs \u003d glob([\"**/gbl_efi_*_protocol.h\"]),\n)\n\nsh_test(\n    name \u003d \"gbl_protocols_license_test\",\n    srcs \u003d [\"license.sh\"],\n    args \u003d [\n        \"--in\",\n        \"\\\"$(locations :bsd2_licensed_protocols)\\\"\",\n        \"--out\",\n        \"output.txt\",\n        \"--expected-spdx\",\n        \"\\\"Apache-2.0 OR BSD-2-Clause-Patent\\\"\",\n    ],\n    data \u003d [\":bsd2_licensed_protocols\"],\n)\n```\n\nPersonally, I prefer having a small native Starlark wrapper handling arguments which is a bit less error-prone. It\u0027s also more inline with how we do similar things across the project already, see [readme check](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/readme.bzl).",
+      "parentUuid": "83710b17_7aa5f153",
+      "range": {
+        "startLine": 95,
+        "startChar": 20,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "fa65d1319798b31b8cd082edf15f218d43de005c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
