@@ -46,6 +46,30 @@
       },
       "revId": "fa65d1319798b31b8cd082edf15f218d43de005c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "044fa028_06cf5ff6",
+        "filename": "gbl/libefi_types/license.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-09T16:41:43Z",
+      "side": 1,
+      "message": "Thanks for checking.\n\nMy thought is that creating custom rules seems deceptively challenging, e.g. seeing the guidance at https://bazel.build/rules/challenges. In this case though our rule is 1) simple and 2) not intended to be general-purpose, so I think keeping it as-is is fine if you prefer.",
+      "parentUuid": "e55715c3_8ef14752",
+      "range": {
+        "startLine": 95,
+        "startChar": 20,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "fa65d1319798b31b8cd082edf15f218d43de005c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
