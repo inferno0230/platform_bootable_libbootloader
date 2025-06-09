@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83710b17_7aa5f153",
+        "filename": "gbl/libefi_types/license.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-09T15:40:52Z",
+      "side": 1,
+      "message": "optional: instead of creating a custom rule here, would it be simpler/possible to use an existing test rule e.g. maybe `sh_test` or `py_test` and send the source files in as `data`?",
+      "range": {
+        "startLine": 95,
+        "startChar": 20,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "fa65d1319798b31b8cd082edf15f218d43de005c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
