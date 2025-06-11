@@ -16,6 +16,24 @@
       "message": "@dovs@google.com @dpursell@google.com\n\nMy opinion is we should avoid explicitly ask FW side to clear the boot mode using `NONE` state. The main reason for that is GBL isn\u0027t aware of all possible boot modes, so FW side wouldn\u0027t be able to rely on such call to clear their custom one-shot boot modes GBL isn\u0027t aware of. The proposed approach instead is to clear one-shot modes at the moment it\u0027s getting provided to GBL (during `AB_SLOT_PROTOCOL.get_boot_mode()`). In this case we must ensure `get_boot_mode` is called only once per boot which I already stated in the related doc.\n\nThe only open question I\u0027m not sure about is how such `get_boot_mode` implementation relate to `AB_SLOT_PROTOCOL.reinitialize()` and `AB_SLOT_PROTOCOL.flush()` methods.\n\n---\n\nBoth Android and Fuchsia uses GBL_OPS directly (not using this wrapper). I\u0027m planning to re-iterate and migrate to this one once we\u0027re ready. This change is protocol-related, so making some minimal change.",
       "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848c4a50_3bf1c441",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-11T18:27:51Z",
+      "side": 1,
+      "message": "Can you expand on the issue of how `get_boot_mode` interacts with `AB_SLOT_PROTOCOL.reinitialize()` and `flush`? Are their semantics unclear, or are you seeing corner cases that may arise, or something else?",
+      "parentUuid": "b69af7cd_f7bddeef",
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
