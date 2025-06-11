@@ -34,6 +34,24 @@
       "parentUuid": "b69af7cd_f7bddeef",
       "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72de4f6e_0b581dca",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-11T18:47:19Z",
+      "side": 1,
+      "message": "Sure. If `boot_mode` is considered a part of the slot metadata, according to the doc it suppose to be persisted when GBL calls into `AB_SLOT_PROTOCOL.Flush()`. \n\nIf we propose to reset one-shot boot modes during `get_boot_mode` it\u0027s not clear whether FW side needs to persist it straight away, or wait for following `AB_SLOT_PROTOCOL.Flush()`. I assume both works since `Flush()` is mainly for optimization?\n\nAs for `AB_SLOT_PROTOCOL.Reinitialize()`, I\u0027m trying to understand whether it suppose to reset `boot_mode` to default value as well or only slot metadata?",
+      "parentUuid": "848c4a50_3bf1c441",
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
