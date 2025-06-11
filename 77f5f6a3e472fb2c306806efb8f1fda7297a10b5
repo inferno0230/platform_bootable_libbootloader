@@ -134,6 +134,30 @@
       },
       "revId": "77f5f6a3e472fb2c306806efb8f1fda7297a10b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "431b31eb_65dbea32",
+        "filename": "gbl/libefi_types/src/status.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-11T21:46:49Z",
+      "side": 1,
+      "message": "Ooh that\u0027s nice, done.",
+      "parentUuid": "41feaec9_55cd9c48",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 9
+      },
+      "revId": "77f5f6a3e472fb2c306806efb8f1fda7297a10b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
