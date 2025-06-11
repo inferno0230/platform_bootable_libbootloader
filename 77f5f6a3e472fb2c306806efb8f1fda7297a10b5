@@ -87,6 +87,53 @@
       },
       "revId": "77f5f6a3e472fb2c306806efb8f1fda7297a10b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b552ed_278a8a66",
+        "filename": "gbl/libefi_types/src/status.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-11T21:43:33Z",
+      "side": 1,
+      "message": "Agree, make it mandatory.",
+      "parentUuid": "4a565971_fb0578d6",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "77f5f6a3e472fb2c306806efb8f1fda7297a10b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41feaec9_55cd9c48",
+        "filename": "gbl/libefi_types/src/status.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-11T21:43:33Z",
+      "side": 1,
+      "message": "Code golf nit: what about \n`matches!(self, Self::Other(code) \u003d\u003e code.leading_zeroes() \u003e 0)`\n?",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 9
+      },
+      "revId": "77f5f6a3e472fb2c306806efb8f1fda7297a10b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
