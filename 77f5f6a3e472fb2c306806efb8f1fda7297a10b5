@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a565971_fb0578d6",
+        "filename": "gbl/libefi_types/src/status.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-11T21:37:38Z",
+      "side": 1,
+      "message": "This is `Option\u003cusize\u003e` in liberror, but I think making it mandatory is correct here because UEFI doesn\u0027t have any concept of \"unknown\" for the buffer size - it always requires a value. LMK if you disagree.",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "77f5f6a3e472fb2c306806efb8f1fda7297a10b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
