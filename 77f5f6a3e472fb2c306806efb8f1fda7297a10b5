@@ -1,6 +1,47 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf59d75_3d507d79",
+        "filename": "gbl/libefi_types/src/status.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-11T21:41:28Z",
+      "side": 1,
+      "message": "nit:2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1de95f1_033d7f42",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/src/status.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright 2025, The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "77f5f6a3e472fb2c306806efb8f1fda7297a10b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4a565971_fb0578d6",
