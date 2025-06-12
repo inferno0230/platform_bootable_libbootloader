@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d69dc84_515d28aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T16:58:41Z",
+      "side": 1,
+      "message": "Sorry this CL is a bit hairy with all the unsafe, but the idea is that we do the bulk of the unsafe C/Rust glue here once and then won\u0027t have to worry about it again.\n\nPlease LMK if documentation is unclear, or especially if any of the safety stuff seem incorrect or confusing.",
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
