@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70fae360_cb8b672f",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-12T21:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df75b9a5_9cb73399",
+      "range": {
+        "startLine": 85,
+        "startChar": 39,
+        "endLine": 85,
+        "endChar": 43
+      },
+      "revId": "e867b3a6623ac250294ddb1b98c4a5d6a0eea4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4633791_c7a48726",
@@ -100,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d734ff85_560b88b0",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-12T21:55:57Z",
+      "side": 1,
+      "message": "Done. Fixed.",
+      "parentUuid": "d4633791_c7a48726",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 48
+      },
+      "revId": "e867b3a6623ac250294ddb1b98c4a5d6a0eea4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5e8967e_958300b8",
@@ -117,6 +165,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a806a64_fcbd6c3d",
+        "filename": "gbl/qemu_gdb_example/launch_qemu_gdb.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-12T21:55:57Z",
+      "side": 1,
+      "message": "For now this is mainly for giving a reference solution. I suspect this will be reworked as we have more requirements coming in for different arch/on-device support and vendor requests. Once those are clear, we probably can rewrite this in python.",
+      "parentUuid": "f5e8967e_958300b8",
+      "revId": "e867b3a6623ac250294ddb1b98c4a5d6a0eea4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0623c2aa_1df3fccd",
@@ -130,6 +196,30 @@
       "writtenOn": "2025-06-12T17:58:54Z",
       "side": 1,
       "message": "nit: quote path all variables (same throughout file)",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "e867b3a6623ac250294ddb1b98c4a5d6a0eea4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c79aa0a_fe057627",
+        "filename": "gbl/qemu_gdb_example/launch_qemu_gdb.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-12T21:55:57Z",
+      "side": 1,
+      "message": "Done. Fixed for all.",
+      "parentUuid": "0623c2aa_1df3fccd",
       "range": {
         "startLine": 29,
         "startChar": 6,
@@ -181,6 +271,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7cead2_a8cbdda5",
+        "filename": "gbl/qemu_gdb_example/launch_qemu_gdb.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-12T21:55:57Z",
+      "side": 1,
+      "message": "Done. removed",
+      "parentUuid": "b6e8bfbb_bb1b6e80",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "e867b3a6623ac250294ddb1b98c4a5d6a0eea4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f9a3b16_10bfcb7e",
@@ -194,6 +308,30 @@
       "writtenOn": "2025-06-12T17:58:54Z",
       "side": 1,
       "message": "Does this mean we should force a clean build each time so we\u0027re sure we\u0027re getting all the right .dwo files? It\u0027ll slow down build time but I\u0027m a little nervous about unpredictable behavior if e.g. someone deletes the `dwo` directory.",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 69,
+        "endChar": 78
+      },
+      "revId": "e867b3a6623ac250294ddb1b98c4a5d6a0eea4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5de14a7_608a5ed6",
+        "filename": "gbl/qemu_gdb_example/launch_qemu_gdb.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-12T21:55:57Z",
+      "side": 1,
+      "message": "I think it\u0027s ok. bazel only touches \u003cbuild out\u003e/bazel directory. If somehow the dwo dir got deleted, gdb will produce error messages saying it can\u0027t find certain dwo files being referenced. If some dwo files are updated due to code changes, it\u0027ll be re-generated during the build and we can copy as usual and just make sure to override previous ones.",
+      "parentUuid": "4f9a3b16_10bfcb7e",
       "range": {
         "startLine": 66,
         "startChar": 22,
