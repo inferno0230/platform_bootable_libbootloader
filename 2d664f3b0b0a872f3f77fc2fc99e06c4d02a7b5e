@@ -88,6 +88,24 @@
       "parentUuid": "3b2776c3_48d8051b",
       "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86154ea_12e190ad",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-12T19:42:18Z",
+      "side": 1,
+      "message": "I\u0027m generally against having implicit read-on-clear; it makes the API non-idempotent, and it moves more policy away from the client (bootloader) and into the service (protocol implementation).\n\nWhat is the downside of making the protocol implementation aware of oneshots? Is there a particular reason to avoid it, or do we just want to minimize complexity as much as possible.",
+      "parentUuid": "99777c01_8eff9b89",
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
