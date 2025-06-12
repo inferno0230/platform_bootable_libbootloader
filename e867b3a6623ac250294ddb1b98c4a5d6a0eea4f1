@@ -1,0 +1,207 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0526f6cc_0d86a953",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T17:58:54Z",
+      "side": 1,
+      "message": "Super cool! Thank you so much for digging into this!",
+      "revId": "e867b3a6623ac250294ddb1b98c4a5d6a0eea4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df75b9a5_9cb73399",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T17:58:54Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 85,
+        "startChar": 39,
+        "endLine": 85,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "afddd425_dcda8fa3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/app/main.rs",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "/// execution break and passing of GBL load address in memory, which is needed for GDB to load\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e867b3a6623ac250294ddb1b98c4a5d6a0eea4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4633791_c7a48726",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T17:58:54Z",
+      "side": 1,
+      "message": "nit: is this leading period intentional or a typo?",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af2fad6c_21fdd255",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/utils.rs",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "        .inspect_err(|e| efi_println!(entry, \"Can\u0027t get image base address: {e}\"))?)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e867b3a6623ac250294ddb1b98c4a5d6a0eea4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e8967e_958300b8",
+        "filename": "gbl/qemu_gdb_example/launch_qemu_gdb.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T17:58:54Z",
+      "side": 1,
+      "message": "optional: IMO this is complex enough to warrant using Python instead, but if you think shell is more appropriate here I won\u0027t block on it",
+      "revId": "e867b3a6623ac250294ddb1b98c4a5d6a0eea4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0623c2aa_1df3fccd",
+        "filename": "gbl/qemu_gdb_example/launch_qemu_gdb.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T17:58:54Z",
+      "side": 1,
+      "message": "nit: quote path all variables (same throughout file)",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "e867b3a6623ac250294ddb1b98c4a5d6a0eea4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e8bfbb_bb1b6e80",
+        "filename": "gbl/qemu_gdb_example/launch_qemu_gdb.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T17:58:54Z",
+      "side": 1,
+      "message": "nit: do we still need this arg? Our root `bazel.bazelrc` file has this:\n\n```\ncommon --extra_toolchains\u003d@gbl//toolchain:all\n```\n\nwhich makes me think it should be applied automatically",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dc847a35_f62f0c7d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/qemu_gdb_example/launch_qemu_gdb.sh",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e867b3a6623ac250294ddb1b98c4a5d6a0eea4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f9a3b16_10bfcb7e",
+        "filename": "gbl/qemu_gdb_example/launch_qemu_gdb.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T17:58:54Z",
+      "side": 1,
+      "message": "Does this mean we should force a clean build each time so we\u0027re sure we\u0027re getting all the right .dwo files? It\u0027ll slow down build time but I\u0027m a little nervous about unpredictable behavior if e.g. someone deletes the `dwo` directory.",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 69,
+        "endChar": 78
+      },
+      "revId": "e867b3a6623ac250294ddb1b98c4a5d6a0eea4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
