@@ -16,6 +16,184 @@
       "message": "Sorry this CL is a bit hairy with all the unsafe, but the idea is that we do the bulk of the unsafe C/Rust glue here once and then won\u0027t have to worry about it again.\n\nPlease LMK if documentation is unclear, or especially if any of the safety stuff seem incorrect or confusing.",
       "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1d45b8_ab73aa54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-12T19:41:42Z",
+      "side": 1,
+      "message": "First pass, going to need another to fully wrap my head around everything.",
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69349f9e_a8ed99db",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-12T19:41:42Z",
+      "side": 1,
+      "message": "Typo: pointer",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 44
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf01bac6_a22cf0f5",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-12T19:41:42Z",
+      "side": 1,
+      "message": "Grammar: which properly initializes",
+      "range": {
+        "startLine": 64,
+        "startChar": 75,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89fe61cf_b3633f43",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-12T19:41:42Z",
+      "side": 1,
+      "message": "Is \u0027vend\u0027 the intended word here? It kind of makes sense in context, but it\u0027s not entirely clear what you mean.",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 66
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995fd738_621c0f08",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-12T19:41:42Z",
+      "side": 1,
+      "message": "I have a hunch that we might run into this sooner rather than later.",
+      "range": {
+        "startLine": 176,
+        "startChar": 24,
+        "endLine": 177,
+        "endChar": 20
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62386e7b_4d52992b",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-12T19:41:42Z",
+      "side": 1,
+      "message": "This is nifty. Does it require additional constraints on the caller, or is it adding constraints during the call such that `self` is immovable?",
+      "range": {
+        "startLine": 189,
+        "startChar": 31,
+        "endLine": 189,
+        "endChar": 45
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348f1af4_28796a60",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-12T19:41:42Z",
+      "side": 1,
+      "message": "Grammar weenie nit: drop the comma.",
+      "range": {
+        "startLine": 230,
+        "startChar": 50,
+        "endLine": 230,
+        "endChar": 70
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1094d4fb_cb095889",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-12T19:41:42Z",
+      "side": 1,
+      "message": "This seems like it should require a `repr(C)` or ManuallyDrop if we care about the order: https://doc.rust-lang.org/std/mem/struct.ManuallyDrop.html",
+      "range": {
+        "startLine": 363,
+        "startChar": 8,
+        "endLine": 364,
+        "endChar": 58
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
