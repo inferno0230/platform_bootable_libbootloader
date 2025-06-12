@@ -241,6 +241,24 @@
       "parentUuid": "67cd64f5_bb9177c3",
       "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4182b938_d9c2103b",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-12T23:32:16Z",
+      "side": 1,
+      "message": "\u003e but GBL doesn\u0027t know which is which so can\u0027t decide whether to reset or not?\n\nYes, exactly. That’s the main issue. Right now, per this file, GBL only treats `BOOTLOADER` as a one-shot mode. But vendors could have some internal boot mode that maps to `NORMAL` in terms of GBL but still needs to be cleared after use.\n\n\u003e It could be during the protocol call if they want\n\nAre you suggesting that GBL always calls `set_boot_mode(None)` regardless of the value returned by `get_boot_mode()`? Or are you proposing extending the `AB_SLOT.boot_mode` type to include some `one-shot` metadata, so GBL can decide whether to instruct the firmware to clear it?",
+      "parentUuid": "b2dfcc09_308c9858",
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
