@@ -205,6 +205,24 @@
       "parentUuid": "f86154ea_12e190ad",
       "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67cd64f5_bb9177c3",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-12T21:42:40Z",
+      "side": 1,
+      "message": "\u003e what if they can read the mode but it fails to clear, do we need to document how to handle this case or should they have to decide?\n\nI\u0027m thinking of FW clearing it following their logic during `get_boot_mode` as the most straightforward option to verbally propose, but I don\u0027t think we need to explicitly cover it in the protocol doc.\n\n\u003e The exception would be if we think there is hardware that genuinely is one-time-read-only, like if the boot reason is stored in a PMIC maybe it automatically clears it after reading once?\n\nI do not expect that, but having FW-specific `boot_mode` exposed to Kernel using runtime services, so must outlives GBL, is something I could imagine.",
+      "parentUuid": "e6177f78_cb1e411f",
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
