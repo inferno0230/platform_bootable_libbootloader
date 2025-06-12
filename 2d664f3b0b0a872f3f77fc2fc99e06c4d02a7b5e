@@ -259,6 +259,24 @@
       "parentUuid": "b2dfcc09_308c9858",
       "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0e815c_6b91959a",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T23:39:31Z",
+      "side": 1,
+      "message": "No, I was thinking that GBL doesn\u0027t mention oneshots at all or do any explicit resetting of boot mode.\n\nIn some cases, this may result in what you suggest above, that the implementation will end up doing its own reset within the protocol function, e.g. if the boot mode information was stored on-disk.\n\nIn other cases where the boot mode is stored in a register or PMIC, there\u0027s no \"reset\" operation needed at all - the register will automatically clear on power-off, the main responsibility of the protocol is that if GBL has explicitly set a boot mode (e.g. bootloader) then it has to set that first before rebooting.",
+      "parentUuid": "4182b938_d9c2103b",
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
