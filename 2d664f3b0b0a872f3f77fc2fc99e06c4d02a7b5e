@@ -223,6 +223,24 @@
       "parentUuid": "e6177f78_cb1e411f",
       "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2dfcc09_308c9858",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T23:07:33Z",
+      "side": 1,
+      "message": "Sorry I think I\u0027m not quite following the custom one-shot states. Is the issue that they might have some boot modes which are one-shot and some that are not, but GBL doesn\u0027t know which is which so can\u0027t decide whether to reset or not?\n\nMaybe we can just make this the implementation\u0027s problem - the protocol doesn\u0027t mention oneshots or resetting the boot mode at all, and doesn\u0027t guarantee that the call will only be made once. If the device needs to do something explicit to reset a one-shot, it\u0027s up the firmware to figure out when to do it. It could be during the protocol call if they want, or they could just pre-load and reset the boot reason before even starting GBL.",
+      "parentUuid": "67cd64f5_bb9177c3",
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
