@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "091793aa_9db5b403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T20:35:07Z",
+      "side": 1,
+      "message": "Nice cleanup! Only having to worry about a small subset of boot modes and be able to ignore the other stuff feels much simpler",
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35eaa8cb_2c03f478",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T20:35:07Z",
+      "side": 1,
+      "message": "optional: as long as we\u0027re here let\u0027s maybe clarify this section as well - to me \"persistent storage\" indicates disk or NVRAM, but it\u0027s common for this mode information to be stashed in a register that survives warm-reboot, so this might cause confusion.\n\nI think the gist we want to get across here is just that `ShouldStopInFastboot()` is different in that it should check user-activated physical hardware triggers e.g. holding down a button.",
+      "range": {
+        "startLine": 646,
+        "startChar": 39,
+        "endLine": 647,
+        "endChar": 7
+      },
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e106e7ab_172d5cf9",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T20:35:07Z",
+      "side": 1,
+      "message": "We should clarify here, it needs to be persisted across warm reboot, not a full power-off.",
+      "range": {
+        "startLine": 696,
+        "startChar": 36,
+        "endLine": 696,
+        "endChar": 45
+      },
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b69af7cd_f7bddeef",
@@ -104,6 +167,24 @@
       "side": 1,
       "message": "I\u0027m generally against having implicit read-on-clear; it makes the API non-idempotent, and it moves more policy away from the client (bootloader) and into the service (protocol implementation).\n\nWhat is the downside of making the protocol implementation aware of oneshots? Is there a particular reason to avoid it, or do we just want to minimize complexity as much as possible.",
       "parentUuid": "99777c01_8eff9b89",
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20294f37_7ca0872b",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-12T20:35:07Z",
+      "side": 1,
+      "message": "+1 I\u0027m not against read-on-clear for internal APIs within GBL, but I think it\u0027s an area where it would be easy for a vendor to make mistakes and forget to do it when implementing the protocol. It can also cause complications when something fails - e.g. what if they can read the mode but it fails to clear, do we need to document how to handle this case or should they have to decide?\n\nSplitting them up into separate functions pushes more decisions onto GBL and less onto the vendors which I like in general, and then we don\u0027t need the \"one time only\" clause in the documentation.\n\nThe exception would be if we think there is hardware that genuinely is one-time-read-only, like if the boot reason is stored in a PMIC maybe it automatically clears it after reading once? But I asked Gemini and it says usually PMICs also need to have the reboot reason explicitly cleared as a separate operation, and I trust it like...70%? :)",
+      "parentUuid": "f86154ea_12e190ad",
       "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
