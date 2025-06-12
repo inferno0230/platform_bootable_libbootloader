@@ -70,6 +70,24 @@
       "parentUuid": "72de4f6e_0b581dca",
       "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99777c01_8eff9b89",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-12T14:31:47Z",
+      "side": 1,
+      "message": "Thank you for providing these details, very useful.\n\n---\n\nUnrelated to `Flush` and `Reinitialize` — what\u0027s your opinion on having the FW side clear one-shot boot modes inside `get_boot_mode()` itself, so that from the protocol\u0027s perspective, there\u0027s no concept of a one-shot boot mode?",
+      "parentUuid": "3b2776c3_48d8051b",
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
