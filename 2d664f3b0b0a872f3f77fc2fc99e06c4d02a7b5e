@@ -187,6 +187,24 @@
       "parentUuid": "f86154ea_12e190ad",
       "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6177f78_cb1e411f",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-12T21:14:38Z",
+      "side": 1,
+      "message": "\u003e What is the downside of making the protocol implementation aware of oneshots?\n\nThe main reason for that is `boot_mode` enum may be not comprehensive enough to cover all possible combinations of boot targets and `one-shot/not one-shot` flags. At this moment we consider `BOOTLOADER` as only 1 possible one-shot mode, but vendors may have different combinations. For example FW may have some `NORMAL_DIAGNOSTIC_ONE_SHOT` mode which is not possible to pass with the current GBL AB_SLOT protocol.\n\nWe have 2 options to solve that:\n\n1. Allow FW to pass one-shot metadata (by extending enum or introducing `out bool` flag). This would work, but it creates direct dependency between FW passes ONE_SHOT flag and we call into `set_boot_mode(None)`, which feels redundant?\n\n2. The second option is the proposed approach. The idea is to treat `boot_mode` as both ways instruction (not entity with state), so do not explicitly manage its lifecycle from GBL.\n\nManaging boot_mode lifecycle from GBL also opens some questions like in which moment of boot GBL needs to instruct FW to clear boot mode. Vendors would probably want us doing so in the very end since their protocols implementations may depend on current boot mode.\n\nSo taking all of that I think it should be useful for both sides GBL not to manage `boot_mode` lifecycle explicitly. Please let me know your opinion.",
+      "parentUuid": "f86154ea_12e190ad",
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
