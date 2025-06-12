@@ -194,6 +194,30 @@
       },
       "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bbb4565_ea20beb1",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-12T19:44:50Z",
+      "side": 1,
+      "message": "Nevermind, it says in the documentation of ManuallyDrop that the last declared field is dropped last.",
+      "parentUuid": "1094d4fb_cb095889",
+      "range": {
+        "startLine": 363,
+        "startChar": 8,
+        "endLine": 364,
+        "endChar": 58
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
