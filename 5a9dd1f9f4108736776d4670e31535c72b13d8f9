@@ -127,6 +127,29 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "132fed7a_6a11243d",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-12T20:54:39Z",
+      "side": 1,
+      "message": "I think UEFI allows opening the same protocol multiple times without closing if using attributes `EFI_OPEN_PROTOCOL_BY_HANDLE_PROTOCOL`. If we don\u0027t want to support this then we have to restrict only to `EFI_OPEN_PROTOCOL_EXCLUSIVE`. However it\u0027s uncertain if GBL can switch to that because vendor UEFI firmware may expect certain protocols to be opened non-exclusively. I tried to migrate to it once and seem to break some qcom boards (https://r.android.com/3207031).\n\nIt may be beneficial to consider integrating it early. Additionally, if we can get away with \u0027static lifetime for all R (i.e. requiring `rust_impl_: \u0026\u0027static Mutex\u003cR\u003e` in provider), I think we might be able to eliminate many unsafe, since we only need to perform const dereference from static pointers.",
+      "range": {
+        "startLine": 176,
+        "startChar": 31,
+        "endLine": 177,
+        "endChar": 20
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "62386e7b_4d52992b",
