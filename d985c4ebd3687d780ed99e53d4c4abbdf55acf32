@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9aae942_c4947d7c",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-13T16:43:07Z",
+      "side": 1,
+      "message": "I think if we write `fn to_ptr(\u0026\u0027a mut self) -\u003e *mut C`, this effectively pinned Self on memory and prevent this API from ever being callable again. This might relax the unsafe requirement. But this is if we only need to get the pointer once. if we need to call `to_ptr()` multiple times this will not work.",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ed0da41a_4d675771",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "use core::marker::PhantomPinned;\n"
+            },
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 175,
+                "endChar": 0
+              },
+              "replacement": "    /// The returned pointer should be treated as taking exclusive ownership of `self`.\n    /// Specifically, the returned pointer must only have a single copy in use at a time.\n    /// This is because when a client calls into the protocol, it converts back to a `\u0026mut`\n    /// reference, and having multiple `\u0026mut` to the same backing provider would violate\n    /// the Rust ownership model and cause undefined behavior.\n"
+            },
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": "    pub fn to_ptr(\u0026mut self) -\u003e *mut C {\n"
+            },
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": "        self as *mut Self as *mut C\n"
+            },
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 373,
+                "startChar": 0,
+                "endLine": 373,
+                "endChar": 0
+              },
+              "replacement": "        // We must keep track of whether we\u0027ve already called `to_ptr()`\n        // because it consumes the provider.\n        provider_consumed: bool,\n"
+            },
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 380,
+                "startChar": 0,
+                "endLine": 381,
+                "endChar": 0
+              },
+              "replacement": "            // * `provider` outlives `client`\n"
+            },
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 382,
+                "startChar": 0,
+                "endLine": 383,
+                "endChar": 0
+              },
+              "replacement": "            let c_interface \u003d provider.as_mut().to_ptr();\n"
+            },
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 389,
+                "startChar": 0,
+                "endLine": 390,
+                "endChar": 0
+              },
+              "replacement": "            Self { client, _provider: provider, provider_consumed: true }\n"
+            },
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 395,
+                "startChar": 0,
+                "endLine": 395,
+                "endChar": 0
+              },
+              "replacement": "\n        #[allow(dead_code)] // TODO: remove this when we have a use case.\n        pub(super) fn provider_mut(\u0026mut self) -\u003e Option\u003c\u0026mut Provider\u003c\u0027a, C, R\u003e\u003e {\n            if self.provider_consumed {\n                None\n            } else {\n                Some(self._provider.as_mut())\n            }\n        }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d985c4ebd3687d780ed99e53d4c4abbdf55acf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0639d368_f54e0869",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-13T16:43:07Z",
+      "side": 1,
+      "message": "Shall we mention the aliasing requirement to *mut C as well?",
+      "range": {
+        "startLine": 203,
+        "startChar": 5,
+        "endLine": 204,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1eac435f_88d4e138",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "    ///\n    /// Additionally, `this` must be the sole mutable reference to the\n    /// underlying [Provider] object.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d985c4ebd3687d780ed99e53d4c4abbdf55acf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
