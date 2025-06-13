@@ -272,6 +272,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b8fe9303_35fe89ea",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-13T16:14:06Z",
+      "side": 1,
+      "message": "\u003e use it as the integer key value to look for the \u0026\u0027static Mutex\u003cR\u003e in the table so there is nothing needed to be dereferenced\n\nAh that\u0027s a neat idea, I hadn\u0027t considered that. I *think* in this case it\u0027s worth a bit more unsafe code and complexity here to give the implementation more freedom to have more flexible lifetimes, but I will definitely keep that approach in mind as this evolves.",
+      "parentUuid": "e4cb937d_cf48041f",
+      "range": {
+        "startLine": 176,
+        "startChar": 31,
+        "endLine": 177,
+        "endChar": 20
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "62386e7b_4d52992b",
         "filename": "gbl/libefi_types/src/protocol/mod.rs",
         "patchSetId": 1
