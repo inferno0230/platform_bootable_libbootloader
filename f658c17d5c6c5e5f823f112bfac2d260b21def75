@@ -16,6 +16,24 @@
       "message": "Oops, I thought this was unnecessary since the unit tests and build was still working locally. Does this fail on a postsubmit build somewhere?\n\nThanks for fixing!",
       "revId": "f658c17d5c6c5e5f823f112bfac2d260b21def75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c200bb6e_3e96e9c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-13T18:30:32Z",
+      "side": 1,
+      "message": "postsubmit is fine. It\u0027s just when I run a rust-fmt pass on all sources, it fails on this file.",
+      "parentUuid": "536eb3cb_210b7560",
+      "revId": "f658c17d5c6c5e5f823f112bfac2d260b21def75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
