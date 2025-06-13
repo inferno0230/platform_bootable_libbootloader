@@ -182,6 +182,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f18778d_1e2960fc",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-13T23:59:24Z",
+      "side": 1,
+      "message": "Oh dang! For some reason I thought you had to tie lifetimes to return values, but that does seem to work. Rust is crazy.\n\nIt makes it a bit harder to make convenient test functions that set up the Client and Provider, but I\u0027ll mess around with it more next week, I think it\u0027s worth a little extra test pain to make the client API simpler and more safe.\n\nThanks!",
+      "parentUuid": "ceb7ce63_32b5ff6c",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 58
+      },
+      "revId": "d985c4ebd3687d780ed99e53d4c4abbdf55acf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0639d368_f54e0869",
         "filename": "gbl/libefi_types/src/protocol/mod.rs",
         "patchSetId": 3
