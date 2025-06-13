@@ -248,6 +248,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e4cb937d_cf48041f",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-13T00:39:37Z",
+      "side": 1,
+      "message": "Sure since we control this implementation we can enforce exclusive opening internally.\n\n\u003e I think it would put too much burden on the UEFI firmware, working with static variables is so painful especially in nostd.\n\nyeah static mutable is notoriously frustrating. static Mutex\u003c\u003e might be ok since it\u0027s not mut. I was imagining that earlier firmware will either declares a series of `static Mutex\u003cR\u003e` or allocates and leaks a series of Box\u003cMutex\u003cR\u003e\u003e,  then jump to GBL, which will become permanently available resource. Since we don\u0027t expect GBL to return, we probably don\u0027t need to worry about resource leaking.\n\n\u003e Can you elaborate - isn\u0027t it always unsafe to convert pointers -\u003e reference even if they are static?\n\nI was imagining that if everything is `\u0026\u0027static C` or `\u0026\u0027static Mutex\u003cR\u003e`, we might not even need to dereference a `*mut C`. We could just create a global static table that store the mapping of `*mut C` as a integer key value to a `\u0026\u0027static Mutex\u003cR\u003e`. Then in the implementation of the UEFI function pointer `fn send_buffer_wrapper(this: *mut CInterface,...`, we cast `this as usize`, use it as the integer key value to look for the `\u0026\u0027static Mutex\u003cR\u003e` in the table so there is nothing needed to be dereferenced.",
+      "parentUuid": "6edfee71_413632fb",
+      "range": {
+        "startLine": 176,
+        "startChar": 31,
+        "endLine": 177,
+        "endChar": 20
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "62386e7b_4d52992b",
         "filename": "gbl/libefi_types/src/protocol/mod.rs",
         "patchSetId": 1
