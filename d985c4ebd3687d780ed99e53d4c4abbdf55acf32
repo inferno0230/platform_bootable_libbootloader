@@ -158,6 +158,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ceb7ce63_32b5ff6c",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-13T21:37:58Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t think this holds any borrow on self since the lifetime doesn\u0027t exist in the returned pointer.\n\nI think it should because \u0026\u0027a is what self captures. `fn to_ptr(\u0026\u0027a mut self) -\u003e *mut C` basically says in order to produce a *mut C, self needs to be borrowed for `\u0026\u0027a` which is as long as `\u0026\u0027a rust_impl`. It effectively locks down self forever. Here\u0027s the example updated with this approach https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2024\u0026gist\u003d82b7ca5a1a0f06fa1902b44916dae058, which should prevent user from making the mistake.",
+      "parentUuid": "e36e6743_ee3bf7c8",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 58
+      },
+      "revId": "d985c4ebd3687d780ed99e53d4c4abbdf55acf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0639d368_f54e0869",
         "filename": "gbl/libefi_types/src/protocol/mod.rs",
         "patchSetId": 3
@@ -235,6 +259,30 @@
       "side": 1,
       "message": "I ended up referring back to `to_ptr()` which I think simplifies things, and already encapsulates the alignment/validity requirements in the safety docs. LMK if you think this should still be called out explicitly here though.",
       "parentUuid": "5db6dc7f_1fda5f32",
+      "range": {
+        "startLine": 203,
+        "startChar": 5,
+        "endLine": 204,
+        "endChar": 40
+      },
+      "revId": "d985c4ebd3687d780ed99e53d4c4abbdf55acf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f25ac46c_3b3f8641",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-13T21:37:58Z",
+      "side": 1,
+      "message": "Looks good.",
+      "parentUuid": "6aa583d0_5df75db0",
       "range": {
         "startLine": 203,
         "startChar": 5,
