@@ -134,6 +134,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e36e6743_ee3bf7c8",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-13T21:16:04Z",
+      "side": 1,
+      "message": "\u003e if we write fn to_ptr(\u0026\u0027a mut self) -\u003e *mut C, this effectively pinned Self on memory and prevent this API from ever being callable again\n\nI don\u0027t think this holds any borrow on `self` since the lifetime doesn\u0027t exist in the returned pointer.\n\nMy main goal here was to prevent users accidentally moving `self` after creating the pointer - I created a small example at https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2024\u0026gist\u003d51ec5ac9ea3f09009a7d8c789e21086b to show what I\u0027m worried about.\n\n`Pin` doesn\u0027t 100% solve the problem in the compiler, because the user could still drop the `Provider`, so we have to just leave that up to the safety documentation. But at least `Pin` allows the compiler to prevent accidental moves\n\nDoes that make sense, or am I misunderstanding what you\u0027re suggesting?",
+      "parentUuid": "a9aae942_c4947d7c",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 58
+      },
+      "revId": "d985c4ebd3687d780ed99e53d4c4abbdf55acf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0639d368_f54e0869",
         "filename": "gbl/libefi_types/src/protocol/mod.rs",
         "patchSetId": 3
@@ -169,6 +193,30 @@
           ]
         }
       ],
+      "revId": "d985c4ebd3687d780ed99e53d4c4abbdf55acf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db6dc7f_1fda5f32",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-13T21:16:04Z",
+      "side": 1,
+      "message": "Yeah good call, I was thinking that this was covered by proper use of the protocol but it should be called out explicitly. Done.",
+      "parentUuid": "0639d368_f54e0869",
+      "range": {
+        "startLine": 203,
+        "startChar": 5,
+        "endLine": 204,
+        "endChar": 40
+      },
       "revId": "d985c4ebd3687d780ed99e53d4c4abbdf55acf32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
