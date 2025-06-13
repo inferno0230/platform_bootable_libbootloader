@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25bfd89_5ff15a3b",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-13T00:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69349f9e_a8ed99db",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 44
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf01bac6_a22cf0f5",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2b7520_f0c99e89",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-13T00:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf01bac6_a22cf0f5",
+      "range": {
+        "startLine": 64,
+        "startChar": 75,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89fe61cf_b3633f43",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-06-12T19:41:42Z",
       "side": 1,
       "message": "Is \u0027vend\u0027 the intended word here? It kind of makes sense in context, but it\u0027s not entirely clear what you mean.",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 66
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e0514d1_7d3221f3",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-13T00:03:00Z",
+      "side": 1,
+      "message": "Ack yeah it\u0027s a bit of an uncommon usage, I\u0027ll change it for clarity thanks.",
+      "parentUuid": "89fe61cf_b3633f43",
       "range": {
         "startLine": 174,
         "startChar": 8,
@@ -150,6 +222,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6edfee71_413632fb",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-13T00:03:00Z",
+      "side": 1,
+      "message": "\u003e If we don\u0027t want to support this then we have to restrict only to EFI_OPEN_PROTOCOL_EXCLUSIVE\n\nMy thought was that the open mode can still be whatever, just actually attempting to open a protocol multiple times might result in an error.\n\nFor our GBL-specific protocols, nobody is going to be using them except us, so I think in this case this will be totally fine.\n\nFor things like I/O which are probably going to be needed by multiple clients, I agree that built-in support will be useful though. I think I\u0027ll look into it in a future CL though if that seems OK, this one is already plenty complicated.\n\n\u003e if we can get away with \u0027static lifetime for all R\n\nI think it would put too much burden on the UEFI firmware, working with static variables is so painful especially in nostd. I would like to enable creating the protocol backends on the stack and then launching the UEFI app with them.\n\n\u003e eliminate many unsafe, since we only need to perform const dereference from static pointers.\n\nCan you elaborate - isn\u0027t it always unsafe to convert pointers -\u003e reference even if they are static?",
+      "parentUuid": "132fed7a_6a11243d",
+      "range": {
+        "startLine": 176,
+        "startChar": 31,
+        "endLine": 177,
+        "endChar": 20
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "62386e7b_4d52992b",
@@ -173,6 +269,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a627133e_a7f83e0c",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-13T00:03:00Z",
+      "side": 1,
+      "message": "It adds constraints on the caller, such that they must have somehow created a Pinned reference to this object, which requires them making promises about it staying valid and unmoved.\n\nThe most common ways to achieve this are on the stack with the `pin!()` macro, or on the heap with `Box::pin()`, both of which are safe. Otherwise, the caller has to manually ensure these guarantees via `unsafe Pin::new_unchecked()`.",
+      "parentUuid": "62386e7b_4d52992b",
+      "range": {
+        "startLine": 189,
+        "startChar": 31,
+        "endLine": 189,
+        "endChar": 45
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "348f1af4_28796a60",
@@ -186,6 +306,30 @@
       "writtenOn": "2025-06-12T19:41:42Z",
       "side": 1,
       "message": "Grammar weenie nit: drop the comma.",
+      "range": {
+        "startLine": 230,
+        "startChar": 50,
+        "endLine": 230,
+        "endChar": 70
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "007f5dc6_e9d274ed",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-13T00:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "348f1af4_28796a60",
       "range": {
         "startLine": 230,
         "startChar": 50,
@@ -233,6 +377,30 @@
       "side": 1,
       "message": "Nevermind, it says in the documentation of ManuallyDrop that the last declared field is dropped last.",
       "parentUuid": "1094d4fb_cb095889",
+      "range": {
+        "startLine": 363,
+        "startChar": 8,
+        "endLine": 364,
+        "endChar": 58
+      },
+      "revId": "5a9dd1f9f4108736776d4670e31535c72b13d8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4358f7_149699d3",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-13T00:03:00Z",
+      "side": 1,
+      "message": "I\u0027ll add a link here since it\u0027s not a well-known thing (I had to look it up too)",
+      "parentUuid": "6bbb4565_ea20beb1",
       "range": {
         "startLine": 363,
         "startChar": 8,
