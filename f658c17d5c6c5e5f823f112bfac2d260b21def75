@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "536eb3cb_210b7560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-13T18:26:17Z",
+      "side": 1,
+      "message": "Oops, I thought this was unnecessary since the unit tests and build was still working locally. Does this fail on a postsubmit build somewhere?\n\nThanks for fixing!",
+      "revId": "f658c17d5c6c5e5f823f112bfac2d260b21def75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
