@@ -219,6 +219,30 @@
       },
       "revId": "d985c4ebd3687d780ed99e53d4c4abbdf55acf32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa583d0_5df75db0",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-13T21:22:53Z",
+      "side": 1,
+      "message": "I ended up referring back to `to_ptr()` which I think simplifies things, and already encapsulates the alignment/validity requirements in the safety docs. LMK if you think this should still be called out explicitly here though.",
+      "parentUuid": "5db6dc7f_1fda5f32",
+      "range": {
+        "startLine": 203,
+        "startChar": 5,
+        "endLine": 204,
+        "endChar": 40
+      },
+      "revId": "d985c4ebd3687d780ed99e53d4c4abbdf55acf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
