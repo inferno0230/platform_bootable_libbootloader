@@ -204,6 +204,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab7b34c7_98422894",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-16T20:33:57Z",
+      "side": 1,
+      "message": "That seems to work nicely, good idea thanks",
+      "parentUuid": "7f18778d_1e2960fc",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 58
+      },
+      "revId": "d985c4ebd3687d780ed99e53d4c4abbdf55acf32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0639d368_f54e0869",
