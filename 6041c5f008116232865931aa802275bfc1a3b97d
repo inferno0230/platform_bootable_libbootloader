@@ -86,6 +86,24 @@
       "parentUuid": "5480d73b_8cbd7ff7",
       "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deead28a_69ec3701",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-16T23:25:39Z",
+      "side": 1,
+      "message": "Sorry, my last statement isn\u0027t very clear.\nFor armv8, for all of sha1, sha256, and sha512, there are three possible implementations:\n1) C software\n2) Handwritten asm\n3) Handwritten asm with specialized instructions\n\nIncluding the `sha512-armv8-win.S` file makes both handwritten asm implementations available, and the `OPENSSL_STATIC_ARMCAMP_*` defines toggle whether the specialized instructions are available.\n\nUsing the handwritten asm implementation is still a speed boost of ~1.75x for sha256; that will probably be comparable for sha512.\n\n\u003e What would happen if we enable it here but the chip doesn\u0027t support it?\n\nMaking an educated guess, that would be an illegal instruction panic. There\u0027s logic in the C wrappers to dispatch based on cpuid flags, but if I\u0027m reading the defines correctly that requires more operating system support than we have in the UEFI environment.\n\nIf we can mandate armv8.4-A as a minimum target, then great! If not, we still get the handwritten asm implementation for sha512.",
+      "parentUuid": "5480d73b_8cbd7ff7",
+      "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
