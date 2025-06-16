@@ -26,6 +26,21 @@ package(
     default_visibility = ["//visibility:public"],
 )
 
+aarch64_asm_sources = [
+    "gen/bcm/sha1-armv8-win.S",
+    "gen/bcm/sha256-armv8-win.S",
+    "gen/bcm/sha512-armv8-win.S",
+]
+
+x86_64_asm_sources = [
+    # TODO(b/425395210): define minimum extension support, fix x86_64 assembly build
+    # "gen/bcm/sha1-x86_64-win.asm",
+    # "gen/bcm/sha256-x86_64-win.asm",
+    # "gen/bcm/sha512-x86_64-win.asm",
+]
+
+riscv64_asm_sources = []
+
 crypto_sources = [
     "@gbl//libboringssl:bcm.cpp",
     "crypto/sha/sha1.cc",
@@ -35,25 +50,61 @@ crypto_sources = [
     "crypto/thread_none.cc",
 ]
 
+aarch64_defines = [
+    # aarch64 requires sha1 and sha256 acceleration, which is all we care about.
+    "-UNEED_CPUID",
+    "-DOPENSSL_AARCH64",
+    "-DOPENSSL_STATIC_ARMCAP",
+    "-DOPENSSL_STATIC_ARMCAP_SHA1",
+    "-DOPENSSL_STATIC_ARMCAP_SHA256",
+    # SHA512 hw support is optional for ARMv8
+]
+
+x86_64_defines = [
+    # TODO(b/425395210): define minimum extension support.
+    "-DOPENSSL_NO_ASM",
+    "-DOPENSSL_X86_64",
+]
+
+riscv64_defines = [
+    "-DOPENSSL_NO_ASM",
+]
+
 cc_library(
     name = "libcrypto_c_baremetal",
-    srcs = crypto_sources,
+    srcs = crypto_sources + select(
+        {
+            "@platforms//cpu:aarch64": aarch64_asm_sources,
+            "@platforms//cpu:x86_64": x86_64_asm_sources,
+            "@platforms//cpu:riscv64": riscv64_asm_sources,
+            "//conditions:default": [],
+        },
+    ),
     hdrs = crypto_internal_headers + crypto_headers + bcm_internal_headers,
     copts = [
         "-Werror",
         "-Wno-unused-parameter",
+        "-Wno-unused-command-line-argument",
         "-Wno-error=format",
         "-Xclang -target-feature",
         "-Xclang -sve",
         "-fvisibility=hidden",
         "-fno-lto",
         "-DOPENSSL_SMALL",
-        "-DOPENSSL_NO_ASM",
         "-DANDROID_BAREMETAL",
         "-DBORINGSSL_IMPLEMENTATION",
         "-DBORINGSSL_SHARED_LIBRARY",
         "-DBORINGSSL_NO_STATIC_INITIALIZER",
-    ],
+    ] + select(
+        {
+            "@platforms//cpu:aarch64": aarch64_defines,
+            "@platforms//cpu:x86_64": x86_64_defines,
+            "@platforms//cpu:riscv64": riscv64_defines,
+            "//conditions:default": [
+                "-DOPENSSL_NO_ASM",
+            ],
+        },
+    ),
     cxxopts = [
         "-Wall",
         "-Werror",
