@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7897177e_0ebd2a30",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2025-06-16T18:40:48Z",
+      "side": 1,
+      "message": "I guess you should also say something about it being valid for at least the lifetime `\u0027a`.",
+      "revId": "09a3641b57f1a980f2a69a7944f1d48be683cb93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
