@@ -50,6 +50,24 @@
       "message": "Libavb `vbmeta.hash_descriptor` [may have a sha512 value](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_slot_verify.c;l\u003d405) as well, so I guess we also need to support that?",
       "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5480d73b_8cbd7ff7",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-16T22:29:10Z",
+      "side": 1,
+      "message": "SHA512 is still supported, but it won\u0027t be hardware accelerated. SHA512 instructions are part of the ARMv8.4-A extension: https://en.wikipedia.org/wiki/AArch64#ARMv8.4-A\n\nIf we require that extension we would need to document it.",
+      "parentUuid": "c037a64b_519ecad8",
+      "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
