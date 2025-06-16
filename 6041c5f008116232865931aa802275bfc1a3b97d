@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c5c14cfc_3b2cfc93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-16T21:59:29Z",
+      "side": 1,
+      "message": "I also gave it a try some time ago, but didn\u0027t went this far, thank you. Confirmed `sun` is booted.",
+      "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8210d73e_71f577cf",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +31,23 @@
       "writtenOn": "2025-06-16T20:53:27Z",
       "side": 1,
       "message": "Seems OK to me but IIRC there are some tricky parts around boringssl and upstream support so letting @dimorinny@google.com give the final review",
+      "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c037a64b_519ecad8",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-16T21:59:29Z",
+      "side": 1,
+      "message": "Libavb `vbmeta.hash_descriptor` [may have a sha512 value](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_slot_verify.c;l\u003d405) as well, so I guess we also need to support that?",
       "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
