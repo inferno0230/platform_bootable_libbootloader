@@ -78,12 +78,25 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
                 // TODO(b/384964561, b/374336105): Investigate if we can avoid additional copy.
                 true => {
                     gbl_println!(ops, "Handling overlays from dtbo");
-                    components.append_from_dttable(
-                        DeviceTreeComponentSource::Dtbo,
-                        DeviceTreeComponentType::Overlay,
-                        &DtTableImage::from_bytes(images.dtbo)?,
-                        fdt_load,
-                    )?
+                    match DtTableImage::from_bytes(images.dtbo) {
+                        Ok(_table) => {
+                            components.append_from_dttable(
+                                DeviceTreeComponentSource::Dtbo,
+                                DeviceTreeComponentType::Overlay,
+                                &DtTableImage::from_bytes(images.dtbo)?,
+                                fdt_load,
+                            )?
+                        }
+                        _ => {
+                            components.append_from_fitbin(
+                                ops,
+                                DeviceTreeComponentSource::FitBin,
+                                DeviceTreeComponentType::FitBinFdt,
+                                images.dtbo,
+                                fdt_load,
+                            )?
+                        }
+                    }
                 }
                 _ => fdt_load,
             };

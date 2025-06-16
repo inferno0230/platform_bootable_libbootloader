@@ -105,6 +105,7 @@ fn dt_component_to_efi_dt(component: &DeviceTreeComponent) -> GblEfiVerifiedDevi
                 }
                 DeviceTreeComponentSource::Dtb => efi_types::GBL_EFI_DEVICE_TREE_SOURCE_DTB,
                 DeviceTreeComponentSource::Dtbo => efi_types::GBL_EFI_DEVICE_TREE_SOURCE_DTBO,
+                DeviceTreeComponentSource::FitBin => efi_types::GBL_EFI_DEVICE_TREE_SOURCE_FIT_BIN,
             } as _,
             type_: match component.component_type {
                 DeviceTreeComponentType::DeviceTree => {
@@ -114,6 +115,7 @@ fn dt_component_to_efi_dt(component: &DeviceTreeComponent) -> GblEfiVerifiedDevi
                 DeviceTreeComponentType::PvmDeviceAssignmentOverlay => {
                     efi_types::GBL_EFI_DEVICE_TREE_TYPE_PVM_DA_OVERLAY
                 }
+                DeviceTreeComponentType::FitBinFdt => efi_types::GBL_EFI_DEVICE_TREE_TYPE_FIT_BIN_FDT,
             } as _,
             id: metadata.id,
             rev: metadata.rev,
@@ -578,13 +580,25 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
                             efi_println!(
                                 self.efi_entry,
                                 "Device tree component at index {} got selected by UEFI call. \
-                                Source: {}. Type: {}",
+                                Source: {}. Type: {} UEFI Source: {} UEFI Type: {}",
                                 index,
                                 component.component_source,
                                 component.component_type,
+                                uefi_component.metadata.source,
+                                uefi_component.metadata.type_,
                             );
                         }
                         component.selected = uefi_component.selected;
+
+                        if component.component_source == DeviceTreeComponentSource::FitBin {
+                            if uefi_component.metadata.type_ == (efi_types::GBL_EFI_DEVICE_TREE_TYPE_DEVICE_TREE as u32) {
+                                component.component_type = DeviceTreeComponentType::DeviceTree
+                            };
+
+                            if uefi_component.metadata.type_ == (efi_types::GBL_EFI_DEVICE_TREE_TYPE_OVERLAY as u32) {
+                                component.component_type = DeviceTreeComponentType::Overlay
+                            };
+                        };
                     });
 
                 Ok(())

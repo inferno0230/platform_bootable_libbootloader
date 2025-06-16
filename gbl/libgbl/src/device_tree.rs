@@ -40,6 +40,8 @@ pub enum DeviceTreeComponentSource {
     Dtb,
     /// Loaded from DTBO partition.
     Dtbo,
+    /// FIT binary
+    FitBin,
 }
 
 /// The device tree component type.
@@ -51,6 +53,8 @@ pub enum DeviceTreeComponentType {
     Overlay,
     /// Device assignment overlay to be applied to pVM
     PvmDeviceAssignmentOverlay,
+    /// FDT from FIT binary
+    FitBinFdt,
 }
 
 impl core::fmt::Display for DeviceTreeComponentSource {
@@ -60,6 +64,7 @@ impl core::fmt::Display for DeviceTreeComponentSource {
             DeviceTreeComponentSource::VendorBoot => write!(f, "VendorBoot"),
             DeviceTreeComponentSource::Dtb => write!(f, "Dtb"),
             DeviceTreeComponentSource::Dtbo => write!(f, "Dtbo"),
+            DeviceTreeComponentSource::FitBin => write!(f, "FitBin"),
         }
     }
 }
@@ -70,6 +75,7 @@ impl core::fmt::Display for DeviceTreeComponentType {
             DeviceTreeComponentType::DeviceTree => write!(f, "DTB"),
             DeviceTreeComponentType::Overlay => write!(f, "DTBO"),
             DeviceTreeComponentType::PvmDeviceAssignmentOverlay => write!(f, "PVM_DA_OVERLAY"),
+            DeviceTreeComponentType::FitBinFdt => write!(f, "FitBin"),
         }
     }
 }
@@ -252,6 +258,36 @@ impl<'a> DeviceTreeComponentsRegistry<'a> {
         });
 
         // TODO(b/363244924): Remove after partners migrated to dttable.
+        self.append_from_multifdt_buffer(ops, component_source, component_type, fdt_remains, buffer)
+    }
+
+    /// Append device tree components from the provided buffer, where they are stored in FIT binary
+    /// format. The first fdt buffer corresponds to FIT ITS configuration table, second fdt buffer
+    /// corresponds to FIT metadata and the `fdt` are placed sequentially. Ensure each of the
+    /// components are 8 bytes aligned by using provided `buffer` to cut from. Returns remain
+    /// buffer.
+    pub fn append_from_fitbin<'b, 'c>(
+        &mut self,
+        ops: &mut impl GblOps<'b, 'c>,
+        component_source: DeviceTreeComponentSource,
+        component_type: DeviceTreeComponentType,
+        fdt: &'a [u8],
+        buffer: &'a mut [u8],
+    ) -> Result<&'a mut [u8]> {
+        if self.components.is_full() {
+            return Err(Error::Other(Some(MAXIMUM_DEVICE_TREE_COMPONENTS_ERROR_MSG)));
+        }
+
+        let header = FdtHeader::from_bytes_ref(fdt)?;
+        let (fdt_buffer, fdt_remains) = fdt.split_at(header.totalsize());
+        self.components.push(DeviceTreeComponent {
+            component_source: component_source,
+            component_type: component_type,
+            metadata: None,
+            dt: fdt_buffer,
+            selected: false,
+        });
+
         self.append_from_multifdt_buffer(ops, component_source, component_type, fdt_remains, buffer)
     }
 

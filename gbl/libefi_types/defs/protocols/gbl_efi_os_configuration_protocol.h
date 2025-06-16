@@ -30,6 +30,8 @@ typedef enum GBL_EFI_DEVICE_TREE_TYPE {
   OVERLAY,
   // pVM device assignment overlay.
   PVM_DA_OVERLAY,
+  // FIT Binary FDTs.
+  FIT_BIN_FDT,
 } GblEfiDeviceTreeType;
 
 typedef enum GBL_EFI_DEVICE_TREE_SOURCE {
@@ -41,6 +43,8 @@ typedef enum GBL_EFI_DEVICE_TREE_SOURCE {
   DTBO,
   // Device tree loaded from dtb partition.
   DTB,
+  // FIT binary loaded from dtbo partition.
+  FIT_BIN,
 } GblEfiDeviceTreeSource;
 
 typedef struct {
