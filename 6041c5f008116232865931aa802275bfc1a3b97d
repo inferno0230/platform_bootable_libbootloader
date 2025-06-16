@@ -68,6 +68,24 @@
       "parentUuid": "c037a64b_519ecad8",
       "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725c2dac_9e1d1377",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-16T22:32:21Z",
+      "side": 1,
+      "message": "What would happen if we enable it here but the chip doesn\u0027t support it? Is it a graceful failure that we could fall back to software hashing or does it cause some sort of panic/abort?",
+      "parentUuid": "5480d73b_8cbd7ff7",
+      "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
