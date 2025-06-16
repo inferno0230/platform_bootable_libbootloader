@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1adf785a_2fe06535",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-16T16:20:15Z",
+      "side": 1,
+      "message": "As mentioned in another comment, I explicitly specified what do we mean by persistent storage in the beginning of the document. So kept `persistent` here as-is, but expand `ShouldStopInFastboot` a bit.",
+      "parentUuid": "35eaa8cb_2c03f478",
+      "range": {
+        "startLine": 646,
+        "startChar": 39,
+        "endLine": 647,
+        "endChar": 7
+      },
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e106e7ab_172d5cf9",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-06-12T20:35:07Z",
       "side": 1,
       "message": "We should clarify here, it needs to be persisted across warm reboot, not a full power-off.",
+      "range": {
+        "startLine": 696,
+        "startChar": 36,
+        "endLine": 696,
+        "endChar": 45
+      },
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0ece6c_31fd1e24",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-16T16:20:15Z",
+      "side": 1,
+      "message": "We refer to `persistent` storage in this doc plenty of times (including error handling) so it may be a bit too verbose to mention this every time. I added a quick glossary in the beginning of the doc to explicitly mention what we mean by `persistent` storage. An alternative is to minimize `persistent` mentions across the doc, so we can in-place specify what do we mean. Please let me know.",
+      "parentUuid": "e106e7ab_172d5cf9",
       "range": {
         "startLine": 696,
         "startChar": 36,
@@ -292,6 +340,24 @@
       "side": 1,
       "message": "No, I was thinking that GBL doesn\u0027t mention oneshots at all or do any explicit resetting of boot mode.\n\nIn some cases, this may result in what you suggest above, that the implementation will end up doing its own reset within the protocol function, e.g. if the boot mode information was stored on-disk.\n\nIn other cases where the boot mode is stored in a register or PMIC, there\u0027s no \"reset\" operation needed at all - the register will automatically clear on power-off, the main responsibility of the protocol is that if GBL has explicitly set a boot mode (e.g. bootloader) then it has to set that first before rebooting.",
       "parentUuid": "4182b938_d9c2103b",
+      "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e27b2d_3f0ecbab",
+        "filename": "gbl/libefi/src/ab_slots.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-16T16:20:15Z",
+      "side": 1,
+      "message": "I see, I\u0027m sorry for missing the point.\n\n\u003e and doesn\u0027t guarantee that the call will only be made once\n\nI initially saw it as a convenience for the firmware side to avoid them mistakenly relying on the assumption that this call only happens once. But you\u0027re correct — it\u0027s definitely possible to handle that on their side. In that case, I assume we should clearly document that this method may be called multiple times during the same boot session, and the same value is expected unless it\u0027s explicitly changed via `set_boot_mode()`. Does that sound accurate?",
+      "parentUuid": "9f0e815c_6b91959a",
       "revId": "2d664f3b0b0a872f3f77fc2fc99e06c4d02a7b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
