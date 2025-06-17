@@ -100,6 +100,30 @@
       ],
       "revId": "5842b3a4209bcd7bcba63dbd709cf7a00c02c88b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647f673c_a8653881",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-17T23:01:58Z",
+      "side": 1,
+      "message": "The way I\u0027m thinking of it is that from the Client side here, we have no guarantees except for the UEFI spec. The other side is (probably) not Rust so isn\u0027t adhering to our specific safety requirements, but if it supports `EFI_OPEN_PROTOCOL_ATTRIBUTE_BY_HANDLE_PROTOCOL` then it *must* ensure safe access e.g. synchronization, raising TPL for critical sections, whatever it has to do.\n\nIs the new implementation handling this differently than before? In both cases we\u0027re just wrapping the raw pointer from UEFI in a Rust struct, and trusting that the UEFI implementation has implemented its side properly. Is there a difference in doing the pointer-\u003e\u0026mut conversion once on initialization vs doing it on each individual call?",
+      "parentUuid": "a5277bde_be014ada",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 87
+      },
+      "revId": "5842b3a4209bcd7bcba63dbd709cf7a00c02c88b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
