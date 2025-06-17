@@ -253,6 +253,24 @@
       "parentUuid": "bfe7cac1_65749643",
       "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5019d226_abd5484b",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-17T23:05:11Z",
+      "side": 1,
+      "message": "Runtime detection wound up being a lot easier, less hacky, and less invasive than I had feared.",
+      "parentUuid": "aa6aa434_2be7a3bc",
+      "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
