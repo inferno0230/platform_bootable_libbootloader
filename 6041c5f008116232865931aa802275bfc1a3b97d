@@ -163,6 +163,24 @@
       "parentUuid": "deead28a_69ec3701",
       "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6902525_18118ac4",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-17T17:48:02Z",
+      "side": 1,
+      "message": "\u003e I think these crypto extensions are optional.\n\nGoing to the official documentation, it looks like you are correct: https://developer.arm.com/documentation/109697/0100/Feature-descriptions/The-Armv8-0-architecture-extension?lang\u003den#md445-the-armv80-architecture-extension__FEAT_SHA256\n\nThere are four paths forward:\n1) Make the extensions mandatory requirements for GBL\n2) Distribute multiple binaries and let the vendors figure it out for themselves\n3) Conduct our own runtime check hacked into boringssl\n4) Settle for the handwritten asm without the crypto extensions\n\nEven though it seems tricky and fragile, 3 seems like a reasonable option. The speedup is non-trivial, and there aren\u0027t any other obvious optimization targets.",
+      "parentUuid": "42164b9f_9c10f7bb",
+      "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
