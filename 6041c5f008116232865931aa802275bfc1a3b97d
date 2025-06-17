@@ -199,6 +199,24 @@
       "parentUuid": "e6902525_18118ac4",
       "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607b415a_18e3520d",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-17T21:38:40Z",
+      "side": 1,
+      "message": "I think If we don\u0027t define `OPENSSL_STATIC_ARMCAP`, boringssl will ask us to implement the backend `OPENSSL_get_armcap` which returns flag indicating whether the extension is supported. This is where we can implement runtime detection, for example, using the `ID_AA64ISAR0_EL1` register like Fuchsia does. Then we don\u0027t need to modify boringssl.",
+      "parentUuid": "934a8d64_d45b49c7",
+      "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
