@@ -104,6 +104,30 @@
       },
       "revId": "e75a58d846047a34a844fa34abff6090c8d2d599",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa99982_8b8a04f6",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-17T20:16:12Z",
+      "side": 1,
+      "message": "Played around with this a bit, I like the idea but in this case I think I\u0027ll leave it as-is\n\nMy thinking is that we have the `to_ptr()`/`to_rust()` function pair to convert between C \u003c-\u003e Rust. `to_rust()` is internal to the library i.e. we convert the raw pointer to Rust ourselves and then make calls on the user-provided Rust backend, so we have to justify the `unsafe` for that function, not the user.\n\nBut the justification for `to_rust()` has to rely on the user properly keeping the requirements around `to_ptr()`. And IMO it\u0027s too unreliable to have an `unsafe` justification block depend on a user maintaining additional requirements around a safe function, no matter how clearly we document them.\n\nTL;DR, yes technically only `to_rust()` is unsafe in isolation, but we can\u0027t actually provide safety justification for using `to_rust()` in our library without applying some safety requirements to `to_ptr()` as well.\n\nLMK if you disagree though! Definitely happy to discuss further.",
+      "parentUuid": "0100ddee_ae392e74",
+      "range": {
+        "startLine": 209,
+        "startChar": 8,
+        "endLine": 209,
+        "endChar": 24
+      },
+      "revId": "e75a58d846047a34a844fa34abff6090c8d2d599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
