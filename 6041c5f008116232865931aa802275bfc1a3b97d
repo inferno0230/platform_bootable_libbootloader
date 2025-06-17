@@ -37,6 +37,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98feff24_257eea68",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-17T17:41:19Z",
+      "side": 1,
+      "message": "Can we add the reference link to this?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 80
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d9cc3874_a325c915",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libboringssl/BUILD.boringssl.bazel",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "    # https://boringssl.googlesource.com/boringssl/+/refs/heads/master/crypto/internal.h#107\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c037a64b_519ecad8",
         "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
         "patchSetId": 1
