@@ -235,6 +235,24 @@
       "parentUuid": "607b415a_18e3520d",
       "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa6aa434_2be7a3bc",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-17T22:26:27Z",
+      "side": 1,
+      "message": "Experiment was a success, now I need to figure out how to manage the custom source within the build system.",
+      "parentUuid": "bfe7cac1_65749643",
+      "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
