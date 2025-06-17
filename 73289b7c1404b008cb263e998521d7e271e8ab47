@@ -52,6 +52,24 @@
       "parentUuid": "49a92d8b_b8a1cfb0",
       "revId": "73289b7c1404b008cb263e998521d7e271e8ab47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f5d3835_5c9a22ec",
+        "filename": "gbl/libboringssl/cpu_aarch64_uefi.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-17T23:42:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f28fd95_58619d8d",
+      "revId": "73289b7c1404b008cb263e998521d7e271e8ab47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
