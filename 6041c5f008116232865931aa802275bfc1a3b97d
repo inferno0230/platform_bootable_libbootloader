@@ -181,6 +181,24 @@
       "parentUuid": "42164b9f_9c10f7bb",
       "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934a8d64_d45b49c7",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-17T21:21:01Z",
+      "side": 1,
+      "message": "\u003e 3) Conduct our own runtime check hacked into boringssl\n\nModifying boringssl source itself will likely cause merge conflicts and increase our maintenance burden - could we do the checks in the libavb hash hooks instead, and then if supported use boringssl otherwise fall back to handwritten asm?\n\nAlternatively, the original plan for GBL was to use the hash/hash2 protocols to let the vendor provide their own backend if they want (which could still be useful if some SoCs have custom hardware blocks that are not integrated into ISA support). Maybe we could do something like use the protocol if it exists, and otherwise we expect boringssl hardware acceleration to work? That way it\u0027s sort of encouraged but not a hard requirement.",
+      "parentUuid": "e6902525_18118ac4",
+      "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
