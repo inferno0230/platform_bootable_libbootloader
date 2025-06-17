@@ -16,6 +16,24 @@
       "message": "I just noticed that `src/crypto/cpu_aarch64_sysreg.cc` might have already done this for you. Let\u0027s see if we can get it working",
       "revId": "73289b7c1404b008cb263e998521d7e271e8ab47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a92d8b_b8a1cfb0",
+        "filename": "gbl/libboringssl/cpu_aarch64_uefi.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-17T23:20:28Z",
+      "side": 1,
+      "message": "One problem it doesn\u0027t solve is the symbols provided and expected by crypto.cc.\nThere\u0027s a lot of extra symbols and functionality that get pulled in, most of which are not needed in a singlethreaded, UEFI context, and they prevent linking. Some of the symbols are necessary, and those I copied into `cpu_aarch64_uefi.cc`, but adding stubs for the others would introduce a lot of complexity that isn\u0027t needed for our use case.",
+      "parentUuid": "28f36731_9fed6f6b",
+      "revId": "73289b7c1404b008cb263e998521d7e271e8ab47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
