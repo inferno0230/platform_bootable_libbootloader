@@ -1,5 +1,87 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99827e49_13a16816",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-17T16:46:00Z",
+      "side": 1,
+      "message": "Forgot to mention, I was wondering if this API really needs to be unsafe. Because it is very similar to the case of slice::as_mut_ptr(), which is not marked unsafe. I guess returning a pointer doesn\u0027t make the function itself unsafe, Caller trying to dereference the pointer is unsafe. However it should then be the caller to justify that pointer is still valid at the use site and it has not create multiple copies.",
+      "range": {
+        "startLine": 209,
+        "startChar": 8,
+        "endLine": 209,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4a1f6b27_d15c2e9d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "    /// # struct MyC {}\n    /// # trait MyR {}\n"
+            },
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "    /// fn to_ptr_twice\u003c\u0027a, C: \u0027a + Identified, R: MyR\u003e(provider: \u0026\u0027a mut Provider\u003c\u0027a, C, R\u003e) {\n    ///   let _ \u003d provider.to_ptr();\n"
+            },
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "    ///   let _ \u003d provider.to_ptr();\n"
+            },
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 209,
+                "startChar": 0,
+                "endLine": 210,
+                "endChar": 0
+              },
+              "replacement": "    pub fn to_ptr(\u0026\u0027a mut self) -\u003e *mut C {\n"
+            },
+            {
+              "path": "gbl/libefi_types/src/protocol/mod.rs",
+              "range": {
+                "startLine": 525,
+                "startChar": 0,
+                "endLine": 526,
+                "endChar": 0
+              },
+              "replacement": "            let c_interface \u003d provider.to_ptr();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e75a58d846047a34a844fa34abff6090c8d2d599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
