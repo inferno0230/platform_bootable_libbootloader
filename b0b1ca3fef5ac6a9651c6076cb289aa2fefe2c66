@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd34fd45_f5f1fb1b",
+        "filename": "gbl/liberror/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-17T17:12:24Z",
+      "side": 1,
+      "message": "Just double-checking - this was the intent of the original code right? Wanted to make sure I\u0027m not accidentally changing behavior here.",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 389,
+        "endChar": 86
+      },
+      "revId": "b0b1ca3fef5ac6a9651c6076cb289aa2fefe2c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
