@@ -1,0 +1,105 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5277bde_be014ada",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-17T22:44:44Z",
+      "side": 1,
+      "message": "This won\u0027t meet the exclusive ownership requirement because handle are open with `EFI_OPEN_PROTOCOL_ATTRIBUTE_BY_HANDLE_PROTOCOL` attributes which allows multiple copies from either UEFI firmware or app. We need to switch to EFI_OPEN_PROTOCOL_ATTRIBUTE_EXCLUSIVE to have that guarantee. But this will break some of the bring up board as previously attempted.\n\nBut I think we do have the guarantee that at any time there can be at most one entity dereferencing the pointer, because vendor we\u0027ve seen so far are aware of using synchronization when protocols needs to be used in interrupts/thread. This should be good enough too.",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 87
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "416829dd_49009a70",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "    EFI_OPEN_PROTOCOL_ATTRIBUTE_EXCLUSIVE,\n"
+            },
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 306,
+                "startChar": 0,
+                "endLine": 307,
+                "endChar": 0
+              },
+              "replacement": "    ///\n    /// Opens a protocol with exclusive access.\n    pub fn open_protocol_exclusive\u003cT: ProtocolImpl\u003e(\n        \u0026self,\n        handle: DeviceHandle,\n    ) -\u003e Result\u003cProtocol\u003c\u0027a, T\u003e\u003e {\n"
+            },
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 317,
+                "startChar": 0,
+                "endLine": 318,
+                "endChar": 0
+              },
+              "replacement": "                EFI_OPEN_PROTOCOL_ATTRIBUTE_EXCLUSIVE\n"
+            },
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 372,
+                "startChar": 0,
+                "endLine": 373,
+                "endChar": 0
+              },
+              "replacement": "        self.open_protocol_exclusive::\u003cT\u003e(handle)\n"
+            },
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 1460,
+                "startChar": 0,
+                "endLine": 1461,
+                "endChar": 0
+              },
+              "replacement": "                    .open_protocol_exclusive::\u003cBlockIoProtocol\u003e(DeviceHandle(as_efi_handle(\n"
+            },
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 1509,
+                "startChar": 0,
+                "endLine": 1510,
+                "endChar": 0
+              },
+              "replacement": "                .open_protocol_exclusive::\u003cBlockIoProtocol\u003e(DeviceHandle(as_efi_handle(\u0026mut device_handle)))\n"
+            },
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 1531,
+                "startChar": 0,
+                "endLine": 1532,
+                "endChar": 0
+              },
+              "replacement": "                .open_protocol_exclusive::\u003cBlockIoProtocol\u003e(DeviceHandle(as_efi_handle(\u0026mut device_handle)))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5842b3a4209bcd7bcba63dbd709cf7a00c02c88b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
