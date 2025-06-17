@@ -80,6 +80,30 @@
       ],
       "revId": "e75a58d846047a34a844fa34abff6090c8d2d599",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0100ddee_ae392e74",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-17T17:07:29Z",
+      "side": 1,
+      "message": "Yeah it\u0027s a good point, I was debating that myself. It\u0027s true that this function itself can\u0027t produce undefined behavior, but I was looking at `UninitSlice::as_uninit_slice_mut()` here as a reference (https://docs.rs/bytes/latest/bytes/buf/struct.UninitSlice.html#method.as_uninit_slice_mut), which is similarly marked \"unsafe\" even though the code itself is safe.\n\nBut that\u0027s a 3P crate whereas `slice::as_mut_ptr()` is standard Rust, so maybe I should be using that as a reference instead. I\u0027ll look to change this, thanks.",
+      "parentUuid": "99827e49_13a16816",
+      "range": {
+        "startLine": 209,
+        "startChar": 8,
+        "endLine": 209,
+        "endChar": 24
+      },
+      "revId": "e75a58d846047a34a844fa34abff6090c8d2d599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
