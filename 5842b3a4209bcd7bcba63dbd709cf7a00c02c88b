@@ -124,6 +124,30 @@
       },
       "revId": "5842b3a4209bcd7bcba63dbd709cf7a00c02c88b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710913e3_1569e00f",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-17T23:13:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure. We might need to ask rust safety expert. The kind of argument I heard is that if compiler sees a `\u0026mut` created, it assumes the binding has exclusive ownership for the memory, that nothing else changes it when it\u0027s in scope and it will exploit that for optimization, which may lead to incorrect result if assumption is false. But I was never able to find an example.",
+      "parentUuid": "647f673c_a8653881",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 87
+      },
+      "revId": "5842b3a4209bcd7bcba63dbd709cf7a00c02c88b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
