@@ -104,6 +104,24 @@
       "parentUuid": "5480d73b_8cbd7ff7",
       "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42164b9f_9c10f7bb",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-17T17:33:20Z",
+      "side": 1,
+      "message": "I think these crypto extensions are optional. If we can\u0027t mandate all vendors to provide them, we\u0027ll either have to agree on an interface for vendor to pass the information or do the dynamic detection ourselves. Otherwise it will trigger instruction fault. I did a quick search on Fuchsia code, it seems to read the ID_AA64ISAR0_EL1 register to determine whether these extensions are supported. I haven\u0027t looked too deep into it, but might be an option.",
+      "parentUuid": "deead28a_69ec3701",
+      "revId": "6041c5f008116232865931aa802275bfc1a3b97d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
