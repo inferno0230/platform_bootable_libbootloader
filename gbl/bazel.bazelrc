@@ -4,6 +4,9 @@ build --incompatible_strict_action_env
 # By default, output all the logs to stdout/stderr by disabling the console limit
 build --experimental_ui_max_stdouterr_bytes=-1
 
+# Some RISC-V info messages from portable_atomic clog the log.
+build --ui_event_filters=-INFO
+
 # Make output directories writable so `rm -rf out/` works.
 build --experimental_writable_outputs
 
