@@ -40,6 +40,30 @@
       ],
       "revId": "f2c6f5d4cf2a768190e09ed6a219936ccd7c73a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c26282_aa2cd7bc",
+        "filename": "gbl/bazel.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-18T22:10:45Z",
+      "side": 1,
+      "message": "Good point about the `gbl_efi_testkey` targets. However, having the INFO messages present also pollutes CI/CQ logs and can make diagnosing failures more difficult, and for the most part the `gbl_efi_testkey` is also noise.\n\nThe bazel documentation discourages writing general information to stdout/stdeerr: https://bazel.build/reference/be/general#general-advice\n\nArguably the digest should also be an explicit output of the tool.",
+      "parentUuid": "53096f6a_32780d7b",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 30
+      },
+      "revId": "f2c6f5d4cf2a768190e09ed6a219936ccd7c73a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
