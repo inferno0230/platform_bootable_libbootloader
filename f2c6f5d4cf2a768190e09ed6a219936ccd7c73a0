@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53096f6a_32780d7b",
+        "filename": "gbl/bazel.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-18T21:50:25Z",
+      "side": 1,
+      "message": "can we document or maybe log this as a tip message and let developer to add this locally, such as `bazel run --ui_event_filters\u003d-INFO...`? Because INFO also contains useful log from genrule script (i.e. `@@gbl//efi:gbl_efi_testkey`) which other folks might have added on purpose. My other worry that this will turn off all INFO messages in CI/CQ task, which can potentially make diagnosing CI/CQ failures more difficult.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f9591672_96a6ab09",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/bazel.bazelrc",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 8,
+                "endChar": 0
+              },
+              "replacement": "# If you are interested in removing INFO messages, you can uncomment the\n# following line.\n# Tip: You can also use the command line flag: --ui_event_filters\u003d-INFO\n#\n# Example: bazel build --ui_event_filters\u003d-INFO //...\n#\n# build --ui_event_filters\u003d-INFO\n\n# Make output directories writable so `rm -rf out/` works.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f2c6f5d4cf2a768190e09ed6a219936ccd7c73a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
