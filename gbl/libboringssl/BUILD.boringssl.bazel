@@ -54,6 +54,13 @@ crypto_sources = [
 
 aarch64_flags = [
     "-DOPENSSL_AARCH64",
+    # Note: Android soong also adds "-Xclang -target-feature -Xclang -sve" to prevent compiler
+    # from optimizing code using SVE on ARM. But since our aarch64 clang toolchain explicitly
+    # specifies "-march=armv8-a" instead of "-march=armv8-a+sve", this can be ommitted.
+    # Otherwise llvm emits lots of warning about seeing a feature option not supported on the
+    # target.
+    "-Xclang -target-feature",
+    "-Xclang -sve",
 ]
 
 x86_64_flags = [
@@ -82,8 +89,6 @@ cc_library(
         "-Wno-unused-parameter",
         "-Wno-unused-command-line-argument",
         "-Wno-error=format",
-        "-Xclang -target-feature",
-        "-Xclang -sve",
         "-fvisibility=hidden",
         "-fno-lto",
         "-DOPENSSL_SMALL",
