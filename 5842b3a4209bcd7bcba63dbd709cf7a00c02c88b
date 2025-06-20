@@ -148,6 +148,30 @@
       },
       "revId": "5842b3a4209bcd7bcba63dbd709cf7a00c02c88b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbb49df_7454f6bc",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-20T16:11:36Z",
+      "side": 1,
+      "message": "Thanks for the feedback!\n\nRust unsafe reviewers: please ignore this CL for now, I\u0027m looking into alternatives using interior mutability",
+      "parentUuid": "710913e3_1569e00f",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 87
+      },
+      "revId": "5842b3a4209bcd7bcba63dbd709cf7a00c02c88b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
