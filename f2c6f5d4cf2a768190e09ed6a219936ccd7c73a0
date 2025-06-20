@@ -64,6 +64,30 @@
       },
       "revId": "f2c6f5d4cf2a768190e09ed6a219936ccd7c73a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb1702e_00f1ea30",
+        "filename": "gbl/bazel.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-20T17:14:07Z",
+      "side": 1,
+      "message": "I took a look at it. Turns out these are not noise messages. They actually indicate issues in our compiler configurations. I\u0027ve detailed them in https://r.android.com/3668538. These kind of INFO messages can be relevant and important enough that we should treat them with care instead of hiding.\n\n\u003e The bazel documentation discourages writing general information to stdout/stdeerr: https://bazel.build/reference/be/general#general-advice\n\nI can agree with this for user defined rules. We can file a bug to ask android to remove the gbl_efi_testkey log and see what they think. But this apparently doesn\u0027t apply to logs emitted by bazel/rules_rust themselves. As in this case, these messages suggest possibility of issues and are intended to be seen and investigated.",
+      "parentUuid": "c6c26282_aa2cd7bc",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 30
+      },
+      "revId": "f2c6f5d4cf2a768190e09ed6a219936ccd7c73a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
