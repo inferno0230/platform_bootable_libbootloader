@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393693eb_7990cfaa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-22T21:22:07Z",
+      "side": 1,
+      "message": "Thank you for submitting it, really appreciate your help.\n\nCould you also provide the proposed FIT format documentation in `fit.md` under the GBL [docs folder](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/docs)? This would help us understand the proposed FIT layout and how it correlates with the existing [FIT format](https://fitspec.osfw.foundation/) defined by U-Boot.",
+      "revId": "9cbd44a5bbaabd87eed7655c88fc5f6db277f637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6054fd_09083fbe",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-22T21:22:07Z",
+      "side": 1,
+      "message": "Please, use `rustfmt` to ensure formatting is correct. You can rely on IDE integration ([rust-analyzer](https://rust-analyzer.github.io/) based) or do so manually like this: `rustfmt --verbose --config-path rustfmt.toml efi/src/ops.rs`. Please let me know if you have any problems with that.\n\nAlso applicable to the rest of the CL.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "9cbd44a5bbaabd87eed7655c88fc5f6db277f637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06cf0d2_a39399ef",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-22T21:22:07Z",
+      "side": 1,
+      "message": "Could you please help me understand why do we need to pass FIT table (`its`) for a selection? It\u0027s not clear what GBL is supposed to do if it\u0027s got selected by FW.\n\nIf you doing so to pass metadata to FW for selection, please parse FIT table within GBL and provide required data using `GblEfiDeviceTreeMetadata`\u0027s existing `id` and `rev` fields or extend.\n\nIn this case you can continue relying on existing types.",
+      "revId": "9cbd44a5bbaabd87eed7655c88fc5f6db277f637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dead34e9_b5c946bb",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-22T21:22:07Z",
+      "side": 1,
+      "message": "It has been agreed that all DT blobs provided within a FIT image must be 8-byte aligned to avoid GBL performing additional allocations or relocations, which can be quite expensive—especially considering the `vendor_boot` size for `sun`.\n\nSince the DTs in this case are appended sequentially, this alignment cannot be guaranteed, so an additional buffer is currently used to handle that.\n\nIs there any way we can avoid this?\n\nNote: this seems impossible with existing [FIT](https://fitspec.osfw.foundation/) format since blob is provided as binary `data` value embedded into FIT. According to what I see FDT binary values are 4 bytes aligned (not 8).",
+      "revId": "9cbd44a5bbaabd87eed7655c88fc5f6db277f637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
