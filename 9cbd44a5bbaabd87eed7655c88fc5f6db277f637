@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48ba349a_9ecebb1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-22T22:55:31Z",
+      "side": 1,
+      "message": "\u003e FIT image will have a configuration table FDT, metadata FDT and DTB and DTBO binaries stacked together.\n\nCould you also clarify what you mean by `metadata FDT` in your proposal? From what I see, you\u0027re currently extracting the `FIT configuration table` and then parsing the sequentially placed DTBs and DTBOs after it.",
+      "parentUuid": "393693eb_7990cfaa",
+      "revId": "9cbd44a5bbaabd87eed7655c88fc5f6db277f637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e6054fd_09083fbe",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 1
@@ -54,6 +72,24 @@
       "writtenOn": "2025-06-22T21:22:07Z",
       "side": 1,
       "message": "Could you please help me understand why do we need to pass FIT table (`its`) for a selection? It\u0027s not clear what GBL is supposed to do if it\u0027s got selected by FW.\n\nIf you doing so to pass metadata to FW for selection, please parse FIT table within GBL and provide required data using `GblEfiDeviceTreeMetadata`\u0027s existing `id` and `rev` fields or extend.\n\nIn this case you can continue relying on existing types.",
+      "revId": "9cbd44a5bbaabd87eed7655c88fc5f6db277f637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e7c437_386276cc",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-06-22T22:55:31Z",
+      "side": 1,
+      "message": "\u003e All the DTBs and DTBOs are coming from the same source, so it is difficult to differentiate between the binaries without actually parsing the metadata FDT, which can be an overhead and duplication as parsing is also being performed within UEFI. To circumvent this issue, the changes adds a new source \"FitBinFdt\", which is passed for all the FDTs during devicetree component registry. The onus is on UEFI to update the type of FDT as devicetree or overlay while marking the selected field.\n\nAs mentioned in the comment above, GBL should be aware of the FIT format so that it can differentiate between base device trees and overlays on its own. Any additional context (e.g., for firmware selection) should be passed as metadata, similar to how it\u0027s currently handled by the protocol for dttable-formatted `dtb` partition data.",
+      "parentUuid": "a06cf0d2_a39399ef",
       "revId": "9cbd44a5bbaabd87eed7655c88fc5f6db277f637",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
