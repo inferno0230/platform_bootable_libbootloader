@@ -188,13 +188,17 @@ Used to provide an interface for
 * Lock-contingent partition permission information
 * User data erasure
 
-### GblFastbootUsbProtocol
+### GblFastbootTransportProtocol
 
 * [`GBL_EFI_FASTBOOT_USB_PROTOCOL`](./GBL_EFI_FASTBOOT_USB_PROTOCOL.md)
 * optional: enables fastboot over USB
 
 Used to provide fastboot over USB. This can be enabled by itself, or in
 addition to fastboot over TCP.
+
+### GblFastbootTransportProtocol
+
+Used to provide generic fastboot channel, mainly for USB.
 
 ### GblOsConfigurationProtocol
 
