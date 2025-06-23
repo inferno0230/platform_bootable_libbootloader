@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21838afb_b1e642cd",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-23T19:50:26Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 18,
+        "startChar": 47,
+        "endLine": 18,
+        "endChar": 55
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b799a9_9fa81c3a",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-23T19:50:26Z",
+      "side": 1,
+      "message": "Could a board support multiple transport channels? Would that just be multiple instances of this protocol, and if so should we have some sort of identifier to differentiate them e.g. a enum or string name?",
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f75b5bf_bef06374",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-23T19:50:26Z",
+      "side": 1,
+      "message": "optional: would it be useful to define a new GUID here so we don\u0027t get version skew with boards that support the existing USB protocol?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791f461f_b10cdd4e",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-23T19:50:26Z",
+      "side": 1,
+      "message": "IIRC there was some indication that copying images to a separate buffer could significantly affect flash speeds - as long as we\u0027re reworking the fastboot protocol anyway, should we somehow support using the firmware\u0027s USB buffer rather than forcing them to copy data into ours?\n\nOr maybe rather than directly supporting that here, it could be an option with the ImageLoading protocol? i.e. if the \"fastboot_rx\" ImageLoading buffer exists, we send that as `buffer` here so that if alignment/location is important then the firmware can provide it.\n\nIt could also not be worth the trouble at this point if it\u0027s not a significant performance factor.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 16
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4278d3_a2c91ea1",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-23T19:50:26Z",
+      "side": 1,
+      "message": "Is the implementation supposed to set this value to the number of bytes received, or `buf_sz - bytes_received` as suggested below?",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 29
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342983af_dc8b861d",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-23T19:50:26Z",
+      "side": 1,
+      "message": "I think this example might not be too helpful, in particular I had assumed this would include logic for partial reads which seems important, so I was confused at first why we weren\u0027t advancing any indices. IMO we should either provide a full example with partial reads, or remove it entirely.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 13
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a97c7ee_b3fa697a",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-23T19:50:26Z",
+      "side": 1,
+      "message": "Less important here since uploading partition contents is debug-only and not performance-critical, but would it be feasible to say the firmware borrows the buffer until the transfer completes?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 53
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de21a90_863bbd68",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-23T19:50:26Z",
+      "side": 1,
+      "message": "GBL seems to only ever TX then immediately flush - could we make `Send()` blocking and require that it transmit all the data? That seems like it would be a simpler implementation for the protocol, and also make it easier for them to borrow the TX buffer and not have to copy the data.",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 46
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb376c3a_8aed8ed9",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-23T19:50:26Z",
+      "side": 1,
+      "message": "optional: it looks like this is the only time we call `stop()`, should we also call it when we exit the fastboot loop?",
+      "range": {
+        "startLine": 248,
+        "startChar": 10,
+        "endLine": 248,
+        "endChar": 23
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
