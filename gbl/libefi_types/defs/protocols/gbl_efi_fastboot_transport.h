@@ -31,16 +31,21 @@
 
 #include "types.h"
 
-typedef struct GblEfiFastbootUsbProtocol {
+typedef enum GBL_EFI_FASTBOOT_PHASE {
+  COMMAND = 0,
+  DATA,
+} GblEfiFastbootPhase;
+
+typedef struct GblEfiFastbootTransportProtocol {
   uint64_t revision;
-  EfiStatus (*fastboot_usb_interface_start)(struct GblEfiFastbootUsbProtocol* self,
-                                            size_t* max_packet_size);
-  EfiStatus (*fastboot_usb_interface_stop)(struct GblEfiFastbootUsbProtocol* self);
-  EfiStatus (*fastboot_usb_receive)(struct GblEfiFastbootUsbProtocol* self,
-                                    size_t* buffer_size, void* buffer);
-  EfiStatus (*fastboot_usb_send)(struct GblEfiFastbootUsbProtocol* self,
-                                 size_t* buffer_size, const void* buffer);
-  EfiEvent wait_for_send_completion;
-} GblEfiFastbootUsbProtocol;
+  EfiStatus (*start)(struct GblEfiFastbootTransportProtocol* self);
+  EfiStatus (*stop)(struct GblEfiFastbootTransportProtocol* self);
+  EfiStatus (*receive)(struct GblEfiFastbootTransportProtocol* self,
+                       size_t* buffer_size, void* buffer, GblEfiFastbootPhase phase);
+  EfiStatus (*send)(struct GblEfiFastbootTransportProtocol* self,
+                    size_t* buffer_size, const void* buffer);
+  EfiStatus (*flush)(struct GblEfiFastbootTransportProtocol* self);
+  const char* (*description)(struct GblEfiFastbootTransportProtocol* self);
+} GblEfiFastbootTransportProtocol;
 
 #endif  //__GBL_EFI_FASTBOOT_USB_H__
