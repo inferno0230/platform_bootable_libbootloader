@@ -413,6 +413,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9456fe15_23dd93b5",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T17:29:42Z",
+      "side": 1,
+      "message": "The problem is when caller tries to call this Send() for large number of small chunks. If the API is blocking, then driver is forced to perform many USB transaction which can negatively impact performance performance. If allows non-blocking, Send()/Flush() can implement buffered strategy to pack multiple chunks into a big USB request. On sorrel, sending by single 512 usb packet versus 16mb USB request can be 7X difference.",
+      "parentUuid": "8b71d23e_d1c22b6a",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 46
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb376c3a_8aed8ed9",
