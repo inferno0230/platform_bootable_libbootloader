@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf6bcd3_c3fc81bc",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T04:59:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21838afb_b1e642cd",
+      "range": {
+        "startLine": 18,
+        "startChar": 47,
+        "endLine": 18,
+        "endChar": 55
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76b799a9_9fa81c3a",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d19d35b_64f0e353",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T04:59:52Z",
+      "side": 1,
+      "message": "Done. Yes it can be multiple channels. I added a `description()` API for returning a static NULL-terminated ASCII string.",
+      "parentUuid": "76b799a9_9fa81c3a",
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f75b5bf_bef06374",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-06-23T19:50:26Z",
       "side": 1,
       "message": "optional: would it be useful to define a new GUID here so we don\u0027t get version skew with boards that support the existing USB protocol?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "715473f2_c176c6cf",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T04:59:52Z",
+      "side": 1,
+      "message": "Done. Generated a new GUID.",
+      "parentUuid": "0f75b5bf_bef06374",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44be2911_eb72d8b1",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T04:59:52Z",
+      "side": 1,
+      "message": "The regression observed previously was due to doing usb receive and copy sequentially. But because we pass the total remaining size via `BufferSize`. The implementation can initiate the next receive asynchronously before copying data to user so that the two run in parallel. On pixel watch, this approach effective eliminates the additional overhead. I\u0027ve updated the doc to mention this as a recommendation.\n\nBut it is still possible to extend the protocol later with a ReceiveEx()/AllocateTransferBuffer() etc to support this usage if necessary.",
+      "parentUuid": "791f461f_b10cdd4e",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 16
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e4278d3_a2c91ea1",
         "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
         "patchSetId": 2
@@ -100,6 +190,30 @@
       "writtenOn": "2025-06-23T19:50:26Z",
       "side": 1,
       "message": "Is the implementation supposed to set this value to the number of bytes received, or `buf_sz - bytes_received` as suggested below?",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 29
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7331bd_e3054206",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T04:59:52Z",
+      "side": 1,
+      "message": "Done. The receive API now passes the fastboot phase info and requirement on `BufferSize` is clarified for different phase.",
+      "parentUuid": "7e4278d3_a2c91ea1",
       "range": {
         "startLine": 187,
         "startChar": 0,
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2cf68e_7a482f2d",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T04:59:52Z",
+      "side": 1,
+      "message": "Done. Removed.",
+      "parentUuid": "342983af_dc8b861d",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 13
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a97c7ee_b3fa697a",
@@ -146,6 +284,30 @@
       "writtenOn": "2025-06-23T19:50:26Z",
       "side": 1,
       "message": "Less important here since uploading partition contents is debug-only and not performance-critical, but would it be feasible to say the firmware borrows the buffer until the transfer completes?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 53
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0279ccdc_0fe1ec49",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T04:59:52Z",
+      "side": 1,
+      "message": "This would make sense if we are using the driver\u0027s transfer buffer, which usually has specific requirement on alignment and cacheability. If it is arbitrary user buffer, the driver probably needs to copy to the dedicated buffer still. Thus for this API, we might as well make it explicit that no assumption should be made on the user managed buffer.\n\nBut we can still extend this in the future with SendEx() etc to support this usage if necessary.",
+      "parentUuid": "9a97c7ee_b3fa697a",
       "range": {
         "startLine": 250,
         "startChar": 0,
@@ -181,6 +343,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb781f4a_202637cb",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T04:59:52Z",
+      "side": 1,
+      "message": "GBL repeatedly TX in a loop for large buffer and only do one Flush() after the last TX. Within the loop, it checks for `EFI_NOT_READY` to tell if driver is busy and try again next iteration. The Send()/Flush() allows implementation to adopt queue strategy to parallelize copy/send if they find it helpful. If blocking, then queuing is not possible and it can only be sequential send-copy. But I\u0027ve updated the doc and clarified that non-blocking is optional and implementation can still choose to implement all interfaces blocking, where Flush() can be ignored, if they don\u0027t have issues with performance.",
+      "parentUuid": "6de21a90_863bbd68",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 46
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb376c3a_8aed8ed9",
         "filename": "gbl/efi/src/fastboot.rs",
         "patchSetId": 2
@@ -192,6 +378,30 @@
       "writtenOn": "2025-06-23T19:50:26Z",
       "side": 1,
       "message": "optional: it looks like this is the only time we call `stop()`, should we also call it when we exit the fastboot loop?",
+      "range": {
+        "startLine": 248,
+        "startChar": 10,
+        "endLine": 248,
+        "endChar": 23
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff538d84_f331be0b",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T04:59:52Z",
+      "side": 1,
+      "message": "Done. Added a Drop implementation for UsbTransport",
+      "parentUuid": "fb376c3a_8aed8ed9",
       "range": {
         "startLine": 248,
         "startChar": 10,
