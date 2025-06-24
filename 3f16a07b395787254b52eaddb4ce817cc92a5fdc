@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9026a8_6b8e51c9",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T17:24:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96a2328e_e65af139",
+      "range": {
+        "startLine": 116,
+        "startChar": 37,
+        "endLine": 116,
+        "endChar": 50
+      },
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cee0ec7_40b442d6",
@@ -83,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00d0f80_d05586f5",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T17:24:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cee0ec7_40b442d6",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 13
+      },
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85058495_bd7f11d1",
@@ -96,6 +144,30 @@
       "writtenOn": "2025-06-24T16:03:21Z",
       "side": 1,
       "message": "Since we allow partial receive, could the implementation just copy whatever fits and then retain the rest for the following call? It seems a bit odd to support both partial RX and `EFI_BUFFER_TOO_SMALL` (and so far GBL doesn\u0027t do a very good job handling `EFI_BUFFER_TOO_SMALL`, I think we just die)",
+      "range": {
+        "startLine": 205,
+        "startChar": 67,
+        "endLine": 209,
+        "endChar": 15
+      },
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f97faf7_2b563c9f",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T17:24:58Z",
+      "side": 1,
+      "message": "Done. The requirement is relaxed. Backend can retain the data for future read.",
+      "parentUuid": "85058495_bd7f11d1",
       "range": {
         "startLine": 205,
         "startChar": 67,
@@ -147,6 +219,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bad80bd_9b641c00",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T17:24:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7509ea99_a51ab5a1",
+      "range": {
+        "startLine": 218,
+        "startChar": 40,
+        "endLine": 218,
+        "endChar": 53
+      },
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eb86c60_778c4f95",
@@ -160,6 +256,30 @@
       "writtenOn": "2025-06-24T16:03:21Z",
       "side": 1,
       "message": "If the host is the one not sending the ZLP, this would cause the device to hang not the host right?",
+      "range": {
+        "startLine": 220,
+        "startChar": 6,
+        "endLine": 220,
+        "endChar": 10
+      },
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a129aae5_817484d9",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T17:24:58Z",
+      "side": 1,
+      "message": "Done. The problem is that the host driver will hold the non-short packet until it sees a short-packet or ZLP. Thus the final packet never arrives at the device. The doc is updated.",
+      "parentUuid": "9eb86c60_778c4f95",
       "range": {
         "startLine": 220,
         "startChar": 6,
@@ -193,6 +313,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eec03fc_f33c573b",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T17:24:58Z",
+      "side": 1,
+      "message": "Done. Changed and updated the doc.",
+      "parentUuid": "147f3cca_f3965754",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 7
+      },
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15894d0f_8ad296de",
@@ -206,6 +350,30 @@
       "writtenOn": "2025-06-24T16:03:21Z",
       "side": 1,
       "message": "optional: const data seems reasonable to provide directly as well, e.g. as a `CONST CHAR8 *` field rather than a function call, but either way is fine",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 52
+      },
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf1b795_10d224f9",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-24T17:24:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15894d0f_8ad296de",
       "range": {
         "startLine": 337,
         "startChar": 0,
