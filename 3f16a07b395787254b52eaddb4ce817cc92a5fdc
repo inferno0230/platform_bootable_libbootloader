@@ -1,0 +1,219 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a2328e_e65af139",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-24T16:03:21Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 116,
+        "startChar": 37,
+        "endLine": 116,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "198a2863_c264b820",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "| EFI_SUCCESS | Transport is started successfully. |\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cee0ec7_40b442d6",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-24T16:03:21Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "48bf1c2d_44d72164",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 206,
+                "endChar": 0
+              },
+              "replacement": "Implementation does not need to block until buffer is fully filled. If provided\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85058495_bd7f11d1",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-24T16:03:21Z",
+      "side": 1,
+      "message": "Since we allow partial receive, could the implementation just copy whatever fits and then retain the rest for the following call? It seems a bit odd to support both partial RX and `EFI_BUFFER_TOO_SMALL` (and so far GBL doesn\u0027t do a very good job handling `EFI_BUFFER_TOO_SMALL`, I think we just die)",
+      "range": {
+        "startLine": 205,
+        "startChar": 67,
+        "endLine": 209,
+        "endChar": 15
+      },
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7509ea99_a51ab5a1",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-24T16:03:21Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 218,
+        "startChar": 40,
+        "endLine": 218,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b102b4c4_0ecf9455",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": "Note: For USB implementation, some host implementation (i.e. upstream Android)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb86c60_778c4f95",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-24T16:03:21Z",
+      "side": 1,
+      "message": "If the host is the one not sending the ZLP, this would cause the device to hang not the host right?",
+      "range": {
+        "startLine": 220,
+        "startChar": 6,
+        "endLine": 220,
+        "endChar": 10
+      },
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147f3cca_f3965754",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-24T16:03:21Z",
+      "side": 1,
+      "message": "optional: I\u0027m wondering if it might be helpful to frame this in terms of behavior rather than fastboot phase, e.g. something like:\n\n```\nenum GBL_EFI_FASTBOOT_RX_MODE {\n  SINGLE_PACKET,  // Receive a single packet of any length\n  FIXED_LENGTH    // Pre-fetch the next packet if applicable\n}\n```\n\nMostly I\u0027m thinking that this text might be a little confusing for folks who aren\u0027t very familiar with the fastboot protocol. Alternatively, we could keep the enum names the same but provide a quick summary for easier reference. Something like this?\n\n```\n* Command mode:\n  * RX a single packet of any length\n  * No prefetch\n* Data mode:\n  * RX any number of packets up to the given length\n  * Prefetch up to the remaining length\n```",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 7
+      },
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15894d0f_8ad296de",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-24T16:03:21Z",
+      "side": 1,
+      "message": "optional: const data seems reasonable to provide directly as well, e.g. as a `CONST CHAR8 *` field rather than a function call, but either way is fine",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 52
+      },
+      "revId": "3f16a07b395787254b52eaddb4ce817cc92a5fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

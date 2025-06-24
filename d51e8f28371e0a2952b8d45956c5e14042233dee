@@ -177,6 +177,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d2df3b_669ecbd5",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-24T16:03:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "44be2911_eb72d8b1",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 16
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e4278d3_a2c91ea1",
@@ -355,6 +379,30 @@
       "side": 1,
       "message": "GBL repeatedly TX in a loop for large buffer and only do one Flush() after the last TX. Within the loop, it checks for `EFI_NOT_READY` to tell if driver is busy and try again next iteration. The Send()/Flush() allows implementation to adopt queue strategy to parallelize copy/send if they find it helpful. If blocking, then queuing is not possible and it can only be sequential send-copy. But I\u0027ve updated the doc and clarified that non-blocking is optional and implementation can still choose to implement all interfaces blocking, where Flush() can be ignored, if they don\u0027t have issues with performance.",
       "parentUuid": "6de21a90_863bbd68",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 46
+      },
+      "revId": "d51e8f28371e0a2952b8d45956c5e14042233dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b71d23e_d1c22b6a",
+        "filename": "gbl/docs/gbl_efi_fastboot_transport_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-24T16:03:21Z",
+      "side": 1,
+      "message": "\u003e The Send()/Flush() allows implementation to adopt queue strategy to parallelize copy/send if they find it helpful. If blocking, then queuing is not possible and it can only be sequential send-copy.\n\nI don\u0027t quite see the advantage here for the protocol backend vs just calling a blocking `Send()` once with the entire buffer - couldn\u0027t they just chunk and parallelize the buffer internally? It doesn\u0027t seem like we\u0027re offering the backend any advantage with the async API.\n\nBut it could be a benefit for the caller, e.g. if we want to allow eventually parallelizing disk reads \u0026 fastboot TX for performance reasons, that seems like a valid reason to maintain the async interface here. So keeping it seems OK, especially since the backend can just choose to make everything synchronous if they want.",
+      "parentUuid": "cb781f4a_202637cb",
       "range": {
         "startLine": 275,
         "startChar": 0,
