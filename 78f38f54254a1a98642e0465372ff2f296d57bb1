@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cb57312_d7f319c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-25T22:15:59Z",
+      "side": 1,
+      "message": "Gah I didn\u0027t think about that! You\u0027re right this would absolutely trigger UB if they got dropped out of order.\n\nI\u0027ve added some additional safety documentation, and a separate type for stacking `TplScope`s. I\u0027m not totally sure this is the cleanest way to do it, it\u0027s possible it would have been better to just expand the safety requirements to prohibit the user from dropping them out-of-order, but the compile-time enforcement is nice.\n\nLMK if this seems like it solves your concerns or not, but I\u0027m going to be OOO for a week and a half so no rush. Thanks!",
+      "parentUuid": "1cef4e35_d6df9130",
+      "revId": "78f38f54254a1a98642e0465372ff2f296d57bb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e1a874f_7f489112",
         "filename": "gbl/libefi_types/src/tpl.rs",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-25T17:17:48Z",
       "side": 1,
       "message": "Does it need to call from the most *recent* call to `raise_tpl`, or just any?",
+      "revId": "78f38f54254a1a98642e0465372ff2f296d57bb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609e9e2f_a52b1d75",
+        "filename": "gbl/libefi_types/src/tpl.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-25T22:15:59Z",
+      "side": 1,
+      "message": "Raise/restore calls can be nested but need to be paired in LIFO order, so the most recent which has not already been restored.",
+      "parentUuid": "7e1a874f_7f489112",
       "revId": "78f38f54254a1a98642e0465372ff2f296d57bb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2025-06-25T17:17:48Z",
       "side": 1,
       "message": "This is technically not safe assuming my guess earlier about `restore_tpl` needing to provide the most *recent* result as an argument.\n```\nlet x: impl TplControl;\n// SAFETY: Let\u0027s assume we already know TPL is 0 to start\nlet scope1 \u003d unsafe { TplScope::new(\u0026x, 1) };\n// SAFETY: We know the TPL is now 1\nlet scope2 \u003d unsafe { TplScope::new(\u0026x, 2) };\n\ndrop(scope1);\n// UB here!\ndrop(scope2);\n```",
+      "revId": "78f38f54254a1a98642e0465372ff2f296d57bb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef02975_0e812494",
+        "filename": "gbl/libefi_types/src/tpl.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-25T22:15:59Z",
+      "side": 1,
+      "message": "Thank you for pointing this out! Replying to top-level comment.",
+      "parentUuid": "b90ca00e_38feab7b",
       "revId": "78f38f54254a1a98642e0465372ff2f296d57bb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
