@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9241d3_f402e516",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-25T18:30:42Z",
+      "side": 1,
+      "message": "oops sorry forget to update. This is replaced by https://r.android.com/3632315",
+      "revId": "7c4858409c22db8174b1635b994529b851a5be70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
