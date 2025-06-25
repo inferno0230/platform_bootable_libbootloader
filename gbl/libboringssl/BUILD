@@ -13,7 +13,9 @@
 # limitations under the License.
 
 load("@gbl//toolchain:gbl_workspace_util.bzl", "ANDROID_RUST_LINTS")
+load("@gbl_llvm_prebuilts//:info.bzl", "LLVM_PREBUILTS_C_INCLUDE")
 load("@rules_rust//rust:defs.bzl", "rust_library")
+load("@rules_rust_bindgen//:defs.bzl", "rust_bindgen")
 
 package(
     default_visibility = ["//visibility:public"],
@@ -23,11 +25,57 @@ exports_files(glob(["**/*"]))
 
 rust_library(
     name = "sysdeps",
-    srcs = glob(["**/*.rs"]),
+    srcs = glob(["sysdeps/src/**/*.rs"]),
     crate_name = "boringssl_sysdeps",
     edition = "2021",
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
         "@gbl//libc",
     ],
+)
+
+rust_library(
+    name = "libboringssl",
+    srcs = glob(["wrapper/src/**/*.rs"]),
+    crate_name = "crypto",
+    edition = "2021",
+    rustc_flags = ANDROID_RUST_LINTS,
+    deps = [
+        ":crypto_bindgen",
+        ":sysdeps",
+        "@boringssl//:libcrypto_c_baremetal_static",
+    ],
+)
+
+rust_library(
+    name = "crypto_bindgen",
+    srcs = [":libcrypto_bindgen_nostd"],
+    rustc_flags = [
+        "--allow=non_snake_case",
+        "--allow=non_camel_case_types",
+        "--allow=non_upper_case_globals",
+    ],
+)
+
+rust_bindgen(
+    name = "libcrypto_bindgen_nostd",
+    bindgen_flags = [
+        "--use-core",
+        "--raw-line=#![no_std]",
+        "--ctypes-prefix=core::ffi",
+        "--allowlist-function=SHA512_Init",
+        "--allowlist-function=SHA512_Update",
+        "--allowlist-function=SHA512_Final",
+        "--with-derive-default",
+        "--allowlist-type=SHA512_CTX",
+        "--allowlist-var=SHA512_DIGEST_LENGTH",
+    ],
+    cc_lib = "@boringssl//:libcrypto_c_baremetal",
+    clang_flags = select({
+        "//conditions:default": ["-m64"],
+    }) + [
+        "-I{}".format(LLVM_PREBUILTS_C_INCLUDE),
+        "-nostdinc",
+    ],
+    header = "bindgen/crypto.h",
 )
