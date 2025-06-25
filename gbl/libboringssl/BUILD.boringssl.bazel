@@ -78,7 +78,7 @@ cc_library(
             "//conditions:default": [],
         },
     ),
-    hdrs = crypto_internal_headers + crypto_headers + bcm_internal_headers,
+    hdrs = crypto_internal_headers + crypto_headers + bcm_internal_headers + ["@gbl//libboringssl:bindgen/crypto.h"],
     copts = [
         "-Werror",
         "-Wno-unused-parameter",
