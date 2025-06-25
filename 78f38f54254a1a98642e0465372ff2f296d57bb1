@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cef4e35_d6df9130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-06-25T17:17:48Z",
+      "side": 1,
+      "message": "Please double check that you don\u0027t need strict nesting of scopes (e.g. is the example I gave actually OK?). If you do, you may need to leverage unique borrows, with the ability to take a unique borrow from a scope in order to enforce the safety properties you want.",
+      "revId": "78f38f54254a1a98642e0465372ff2f296d57bb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e1a874f_7f489112",
+        "filename": "gbl/libefi_types/src/tpl.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-06-25T17:17:48Z",
+      "side": 1,
+      "message": "Does it need to call from the most *recent* call to `raise_tpl`, or just any?",
+      "revId": "78f38f54254a1a98642e0465372ff2f296d57bb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90ca00e_38feab7b",
+        "filename": "gbl/libefi_types/src/tpl.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-06-25T17:17:48Z",
+      "side": 1,
+      "message": "This is technically not safe assuming my guess earlier about `restore_tpl` needing to provide the most *recent* result as an argument.\n```\nlet x: impl TplControl;\n// SAFETY: Let\u0027s assume we already know TPL is 0 to start\nlet scope1 \u003d unsafe { TplScope::new(\u0026x, 1) };\n// SAFETY: We know the TPL is now 1\nlet scope2 \u003d unsafe { TplScope::new(\u0026x, 2) };\n\ndrop(scope1);\n// UB here!\ndrop(scope2);\n```",
+      "revId": "78f38f54254a1a98642e0465372ff2f296d57bb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
