@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55d8a749_aeda502c",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-25T20:01:31Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 306,
+        "startChar": 48,
+        "endLine": 306,
+        "endChar": 57
+      },
+      "revId": "ac44916052b146b4b95dc22d031b0ca8fe2f4e0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d50b467_08dfa102",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-25T20:01:31Z",
+      "side": 1,
+      "message": "Could we support `f` also for consistency with Fuchsia?\n\nNot a huge deal either way, but it might be convenient to not have to implement this protocol on Fuchsia just to add `f` support.",
+      "range": {
+        "startLine": 306,
+        "startChar": 48,
+        "endLine": 306,
+        "endChar": 61
+      },
+      "revId": "ac44916052b146b4b95dc22d031b0ca8fe2f4e0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5c6a43a_b10f87e8",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 2
@@ -36,6 +82,29 @@
         "startChar": 20,
         "endLine": 314,
         "endChar": 21
+      },
+      "revId": "ac44916052b146b4b95dc22d031b0ca8fe2f4e0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62160588_7c5f14c6",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-06-25T20:01:31Z",
+      "side": 1,
+      "message": "As long as we\u0027re here can we fix this TODO since I think we have this UEFI -\u003e liberror support now?",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 78
       },
       "revId": "ac44916052b146b4b95dc22d031b0ca8fe2f4e0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
