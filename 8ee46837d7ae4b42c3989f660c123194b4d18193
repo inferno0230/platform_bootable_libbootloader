@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63fa2a06_4397329b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-06-25T23:18:24Z",
+      "side": 1,
+      "message": "Looks fine. If you wanted to improve further, you could make it so that you record the level you raised to. `new` would still be unsafe, but `new_stacked` could be safe, so only the initial `new` in any region would ever need to be unsafe.",
+      "revId": "8ee46837d7ae4b42c3989f660c123194b4d18193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
