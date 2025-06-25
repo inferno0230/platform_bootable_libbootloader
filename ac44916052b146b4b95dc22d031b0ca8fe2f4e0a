@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a84452_73e9ef62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-25T18:11:34Z",
+      "side": 1,
+      "message": "Pretty slick!",
+      "revId": "ac44916052b146b4b95dc22d031b0ca8fe2f4e0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c6a43a_b10f87e8",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-06-25T18:11:34Z",
+      "side": 1,
+      "message": "Subjective readability nit: what do you think about lifting this into a nested function?\n\n```rust\nfn is_backspace(key: EfiInputKey) -\u003e bool {\n  key.unicode_char \u003d\u003d 0x08 || (key.unicode_char \u003d 0x0 \u0026\u0026 key.scan_code \u003d\u003d 0x08)\n}\n...\n\nlet found \u003d wait_key_stroke(self.efi_entry, is_backspace, Duration::from_secs(2));\n```\n\nI just find lambdas and logic chains a little hard to read quickly if they split lines unevenly.",
+      "range": {
+        "startLine": 311,
+        "startChar": 20,
+        "endLine": 314,
+        "endChar": 21
+      },
+      "revId": "ac44916052b146b4b95dc22d031b0ca8fe2f4e0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
