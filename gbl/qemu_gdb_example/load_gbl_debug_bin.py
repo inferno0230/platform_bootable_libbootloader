@@ -19,6 +19,35 @@ import argparse
 import os
 import time
 import gdb
+import sys
+from ctypes import sizeof
+
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'edk2', 'BaseTools', 'Scripts'))
+
+from efi_debugging import patch_ctypes
+
+# tell efi_debugging how to walk data structures with pointers
+try:
+    pointer_width = gdb.lookup_type('int').pointer().sizeof
+except ValueError:
+    pointer_width = 8
+try:
+    if (not hasattr(EFI_SYSTEM_TABLE, '_fields_')):
+        patch_ctypes(pointer_width)
+except NameError:
+    patch_ctypes(pointer_width)
+    pass
+
+from efi_debugging import EfiConfigurationTable
+from efi_debugging import EfiDevicePath
+from efi_debugging import EFI_SYSTEM_TABLE, EFI_SYSTEM_TABLE_POINTER
+from efi_debugging import EFI_DEBUG_IMAGE_INFO_TABLE_HEADER
+from efi_debugging import EFI_DEBUG_IMAGE_INFO_NORMAL
+from efi_debugging import EFI_LOADED_IMAGE_PROTOCOL
+from efi_debugging import EFI_DEBUG_IMAGE_INFO
+from efi_debugging import PeTeImage
+from gdb_efi_apps import EfiCmd, EfiLoadSymbolsCmd, EfiShowVendorCmd, EfiTestCmd
 
 # Must be kept in sync with `efi/app/main.rs`
 MAGIC = 0x166EB3328561CFE7
@@ -71,11 +100,14 @@ class LoadGblDebugBinCommand(gdb.Command):
     # always set to 0x140000000 by the compiler. So far this has been the case.
     # If this no longer holds, we need to parse the PE image to get it.
     offset = (rcx - 0x0000000140000000) % (1 << 64)
-    gdb.execute(f"add-symbol-file {arg} -o {offset:#x}")
+    gdb.execute(f"efi loadsymbols -m BOOTX64.EFI {arg} {arg}")
     gdb.execute("set $rax = 0")  # Exits the wait loop in `wait_gdb()`
     gdb.execute("frame")  # Shows current exeuctaion code location
     print("You can now run `next`, `step`, 'hb' etc to start debugging.")
     gdb.execute("set pagination on")
 
-
+EfiCmd()
+EfiShowVendorCmd()
+EfiLoadSymbolsCmd()
+EfiTestCmd()
 LoadGblDebugBinCommand()
