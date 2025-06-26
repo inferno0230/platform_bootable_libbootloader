@@ -89,7 +89,9 @@ fn wait_gdb(entry: &EfiEntry) -> libgbl::Result<()> {
     // Our debug script `qemu_gdb_example/load_gbl_debug_bin.py` looks for this magic to determine
     // if GBL is ready for debug. Must be kept in sync with
     // `qemu_gdb_example/load_gbl_debug_bin.py`.
+    #[allow(dead_code)]
     const GDB_MAGIC: u64 = 0x166eb3328561cfe7;
+    #[allow(unused_imports)]
     use core::arch::asm;
     let image_base = gbl_efi::utils::image_base(entry)?;
     efi_println!(entry, "Image base: {:#x}", image_base);
@@ -113,6 +115,15 @@ fn wait_gdb(entry: &EfiEntry) -> libgbl::Result<()> {
             );
         }
         efi_println!(entry, "gdb connected!");
+    }
+    #[cfg(target_arch = "aarch64")]
+    {
+        efi_println!(entry, "Wait for 10 seconds for gdb.");
+        gbl_efi::utils::wait_key_stroke(
+            entry,
+            |key| key.unicode_char == 0x08,
+            core::time::Duration::from_secs(10),
+        )?;
     }
 
     Ok(())
