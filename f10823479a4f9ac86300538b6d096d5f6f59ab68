@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e5a7d3_2ef02a20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-27T01:46:54Z",
+      "side": 1,
+      "message": "I think this seems a bit too much complexity and dependencies. Other than passing app address, do we have other feature requirements that needs these utils? I can see that the EDK2 script is useful for debugging arbitrary EFI app. But since we only focus on GBL, using a GBL-specific approach such as per-arch register which requires less dependencies and assumptions on host/device might be easier for users.\n\nBut anyway if we do want these scripts/commands in the future, I think the right way is to upstream our new changes to and import EDK2 into GBL, which is cleaner.",
+      "revId": "f10823479a4f9ac86300538b6d096d5f6f59ab68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e0d758e_06e9cf65",
+        "filename": "gbl/qemu_gdb_example/edk2/BaseTools/Scripts/efi_debugging.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-27T01:46:54Z",
+      "side": 1,
+      "message": "I think the correct way is to import the EDK repo into android and include it in the GBL manifest.",
+      "revId": "f10823479a4f9ac86300538b6d096d5f6f59ab68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98cdcfee_32ca5e42",
+        "filename": "gbl/qemu_gdb_example/edk2/BaseTools/Scripts/efi_debugging.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1804,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-27T01:46:54Z",
+      "side": 1,
+      "message": "Is this generally true? If firmware uses heap allocated memory, this might be in the high address range. At some point we might need to make it configurable, but then users have to figure it out which makes it more difficult to use.",
+      "range": {
+        "startLine": 1803,
+        "startChar": 7,
+        "endLine": 1804,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "593a1395_70e5af5c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/qemu_gdb_example/edk2/BaseTools/Scripts/efi_debugging.py",
+              "range": {
+                "startLine": 1803,
+                "startChar": 0,
+                "endLine": 1803,
+                "endChar": 0
+              },
+              "replacement": "        # TODO: This address range may not be true for all firmware.\n        #       It should be configurable.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f10823479a4f9ac86300538b6d096d5f6f59ab68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49badd1d_41a8898f",
+        "filename": "gbl/qemu_gdb_example/gdb_efi_apps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-27T01:46:54Z",
+      "side": 1,
+      "message": "Same with this file. I think the logic here is better suited for EDK2 upstream and then be imported into GBL. Currently the file contains a mix of copied and custom code. I don\u0027t think we can do this .",
+      "revId": "f10823479a4f9ac86300538b6d096d5f6f59ab68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "582f7dfc_e3089c10",
+        "filename": "gbl/qemu_gdb_example/gdb_efi_apps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-27T01:46:54Z",
+      "side": 1,
+      "message": "Is there a way to avoid the use of this module? i.e. extending `PeTeImage`. Because on corp machines, custom module must be installed in virtual environment. But GDB script disregards virtual environment of the launcher. There is a workaround to manually modify `sys.path`, but it\u0027ll make the script more difficult to use.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4e0f2062_1f28f47f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/qemu_gdb_example/gdb_efi_apps.py",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/qemu_gdb_example/gdb_efi_apps.py",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "class PeSection:\n    def __init__(self, name, virtual_address):\n        self.Name \u003d name.encode(\u0027utf-8\u0027)\n        self.VirtualAddress \u003d virtual_address\n\nclass PeFile:\n    def __init__(self, sections):\n        self.sections \u003d sections\n\n    def close(self):\n        pass\n\n"
+            },
+            {
+              "path": "gbl/qemu_gdb_example/gdb_efi_apps.py",
+              "range": {
+                "startLine": 394,
+                "startChar": 0,
+                "endLine": 395,
+                "endChar": 0
+              },
+              "replacement": "                        # pe \u003d pefile.PE(peFilename)\n                        # Simulate pefile.PE to avoid install pefile module\n                        pe \u003d PeFile([\n                            PeSection(\".text\", 0x1000),\n                            PeSection(\".data\", 0x2000),\n                            PeSection(\".rdata\", 0x3000)\n                        ])\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f10823479a4f9ac86300538b6d096d5f6f59ab68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d51db4_82fbe72f",
+        "filename": "gbl/qemu_gdb_example/gdb_efi_apps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-06-27T01:46:54Z",
+      "side": 1,
+      "message": "Can we calculate and pass the relative load offset using the \"-o\" option instead? (as currently done in load_efi_debug_bin.py) I think it automatically fixes all section address. Then we only need to parse the ImageBase field in the PeCoff image instead of all sections, which should make it easier to avoid pefile module.",
+      "range": {
+        "startLine": 409,
+        "startChar": 34,
+        "endLine": 409,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3864bdfd_e64d9e54",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/qemu_gdb_example/gdb_efi_apps.py",
+              "range": {
+                "startLine": 408,
+                "startChar": 0,
+                "endLine": 409,
+                "endChar": 0
+              },
+              "replacement": "                        loadOffset \u003d loadAddress - textAddress\n                        print (\"PE load offset: 0x%x\"%(loadOffset))\n"
+            },
+            {
+              "path": "gbl/qemu_gdb_example/gdb_efi_apps.py",
+              "range": {
+                "startLine": 410,
+                "startChar": 0,
+                "endLine": 419,
+                "endChar": 0
+              },
+              "replacement": "                                  \u0027 -o \u0027 + hex(loadOffset)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f10823479a4f9ac86300538b6d096d5f6f59ab68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
