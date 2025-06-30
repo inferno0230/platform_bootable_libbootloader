@@ -13,7 +13,7 @@
 // limitations under the License.
 
 use crate::{EfiEntry, RuntimeServices};
-use efi_types::EFI_MEMORY_TYPE_LOADER_DATA;
+use efi_types::{EFI_ALLOCATOR_TYPE_ALLOCATE_ANY_PAGES, EFI_MEMORY_TYPE_LOADER_DATA};
 
 use core::mem::size_of_val;
 use core::ptr::null_mut;
@@ -139,6 +139,9 @@ pub(crate) unsafe fn exit_efi_global_alloc() {
     }
 }
 
+// Page size of AllocatePages() by UEFI spec.
+const EFI_PAGE_SIZE: usize = 4096;
+
 impl EfiAllocator {
     /// Creates a new instance.
     pub const fn new() -> Self {
@@ -150,66 +153,76 @@ impl EfiAllocator {
         (self.state.efi_entry(), self.runtime_services.as_ref())
     }
 
-    /// Allocate memory via EFI_BOOT_SERVICES.
+    /// Computes the number of pages with a total size no smaller than `size`.
+    fn pages(size: usize) -> Result<usize> {
+        Ok(usize::try_from(SafeNum::from(size).round_up(EFI_PAGE_SIZE))? / EFI_PAGE_SIZE)
+    }
+
+    /// Allocates memory and checks result.
+    fn allocate_checked(&self, size: usize) -> Result<*mut u8> {
+        let entry = self.state.efi_entry().ok_or(Error::InvalidState)?;
+        let bs = entry.system_table_checked()?.boot_services_checked()?;
+        let ptr = bs.allocate_pages(
+            EFI_ALLOCATOR_TYPE_ALLOCATE_ANY_PAGES,
+            EFI_MEMORY_TYPE_LOADER_DATA,
+            Self::pages(size)?,
+        )?;
+        Ok(ptr as _)
+    }
+
+    /// Allocates memory via EFI_BOOT_SERVICES.
     fn allocate(&self, size: usize) -> *mut u8 {
-        self.state
-            .efi_entry()
-            .ok_or(Error::InvalidState)
-            .and_then(|v| v.system_table_checked())
-            .and_then(|v| v.boot_services_checked())
-            .and_then(|v| v.allocate_pool(EFI_MEMORY_TYPE_LOADER_DATA, size))
-            .inspect_err(|e| efi_try_print!("failed to allocate: {e}"))
+        self.allocate_checked(size)
+            .inspect_err(|e| efi_try_print!("failed to allocate: {e}\r\n"))
             .unwrap_or(null_mut()) as _
     }
 
     /// Deallocate memory previously allocated by `Self::allocate()`.
     ///
     /// Errors are logged but ignored.
-    fn deallocate(&self, ptr: *mut u8) {
-        match self.state.efi_entry() {
-            Some(ref entry) => {
-                let _ = entry
-                    .system_table_checked()
-                    .and_then(|v| v.boot_services_checked())
-                    .and_then(|v| v.free_pool(ptr as *mut _))
-                    .inspect_err(|e| efi_try_print!("failed to deallocate: {e}"));
-            }
+    fn deallocate(&self, ptr: *mut u8, size: usize) {
+        let Some(ref entry) = self.state.efi_entry() else {
             // After EFI_BOOT_SERVICES.ExitBootServices(), all allocated memory is considered
             // leaked and under full ownership of subsequent OS loader code.
-            _ => {}
-        }
+            return;
+        };
+        let _ = entry
+            .system_table_checked()
+            .and_then(|v| v.boot_services_checked())
+            .and_then(|v| v.free_pages(ptr as *mut _, Self::pages(size).unwrap()))
+            .inspect_err(|e| efi_try_print!("failed to deallocate: {e}\r\n"));
+    }
+
+    /// Computes the total size including the extra space for storing the aligned starting offset
+    // for an allocation that requires higher alignment than EFI_PAGE_SIZE.
+    fn fixup_alloc_size(layout: &Layout) -> Result<usize> {
+        Ok((SafeNum::from(layout.align()) + size_of::<usize>() + layout.size()).try_into()?)
     }
 }
-
-// Alignment guaranteed by EFI AllocatePoll()
-const EFI_ALLOCATE_POOL_ALIGNMENT: usize = 8;
 
 unsafe impl GlobalAlloc for EfiAllocator {
     unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
         (|| -> Result<*mut u8> {
             let align = layout.align();
 
-            // EFI AllocatePoll() must be at 8-bytes aligned so we can just use returned pointer.
-            if align <= EFI_ALLOCATE_POOL_ALIGNMENT {
+            // EFI AllocatePage() is guaranteed 4096 aligned.
+            if align <= EFI_PAGE_SIZE {
                 let ptr = self.allocate(layout.size());
-                assert_eq!(ptr as usize % EFI_ALLOCATE_POOL_ALIGNMENT, 0);
+                assert_eq!(ptr as usize % EFI_PAGE_SIZE, 0);
                 return Ok(ptr);
             }
 
-            // If requested alignment is > EFI_ALLOCATE_POOL_ALIGNMENT then make sure to allocate
+            // If requested alignment is > EFI_PAGE_SIZE then make sure to allocate
             // bigger buffer and adjust ptr to be aligned.
-            let mut offset: usize = 0usize;
-            let extra_size = SafeNum::from(align) + size_of_val(&offset);
-            let size = SafeNum::from(layout.size()) + extra_size;
 
             // TODO(300168989):
             // `AllocatePool()` can be slow for allocating large buffers. In this case,
             // `AllocatePages()` is recommended.
-            let unaligned_ptr = self.allocate(size.try_into()?);
+            let unaligned_ptr = self.allocate(Self::fixup_alloc_size(&layout)?);
             if unaligned_ptr.is_null() {
                 return Err(Error::Other(Some("Allocation failed")));
             }
-            offset = align - (unaligned_ptr as usize % align);
+            let offset = align - (unaligned_ptr as usize % align);
 
             // SAFETY:
             // - `unaligned_ptr` is guaranteed to point to buffer big enough to contain offset+size
@@ -227,9 +240,9 @@ unsafe impl GlobalAlloc for EfiAllocator {
     }
 
     unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
-        // If alignment is EFI_ALLOCATE_POOL_ALIGNMENT or less, then we can just used ptr directly
-        if layout.align() <= EFI_ALLOCATE_POOL_ALIGNMENT {
-            self.deallocate(ptr);
+        // If alignment is EFI_PAGE_SIZE or less, then we can just used ptr directly.
+        if layout.align() <= EFI_PAGE_SIZE {
+            self.deallocate(ptr, layout.size());
             return;
         }
 
@@ -247,6 +260,6 @@ unsafe impl GlobalAlloc for EfiAllocator {
         // SAFETY:
         // (`ptr` - `offset`) must be valid unaligned pointer to buffer allocated by `alloc`
         let real_start_ptr = unsafe { ptr.sub(offset) };
-        self.deallocate(real_start_ptr);
+        self.deallocate(real_start_ptr, Self::fixup_alloc_size(&layout).unwrap());
     }
 }
