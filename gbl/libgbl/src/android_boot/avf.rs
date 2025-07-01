@@ -320,8 +320,9 @@ where
 pub fn avf_update_bootconfig(
     bootconfig: &mut BootConfigBuilder,
 ) -> core::result::Result<(), Error> {
-    write!(bootconfig, "androidboot.hypervisor.protected_vm.supported=true\n")?;
+    //write!(bootconfig, "androidboot.hypervisor.protected_vm.supported=true\n")?;
     write!(bootconfig, "androidboot.hypervisor.vm.supported=true\n")?;
+    write!(bootconfig, "androidboot.hypervisor.version=GBLAVF\n")?;
     Ok(())
 }
 
