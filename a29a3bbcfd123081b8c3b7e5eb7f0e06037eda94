@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b5ff53_e7ba6032",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-01T22:58:37Z",
+      "side": 1,
+      "message": "Done. Now `AllocatePages` is used only when size is multiple of pages.",
+      "parentUuid": "1d21f350_acf0b574",
+      "revId": "a29a3bbcfd123081b8c3b7e5eb7f0e06037eda94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76fdb9d4_0d35e72a",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-07-01T12:39:05Z",
       "side": 1,
       "message": "nit: remove TODO?",
+      "revId": "a29a3bbcfd123081b8c3b7e5eb7f0e06037eda94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ccc6b3_98ab6564",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-01T22:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76fdb9d4_0d35e72a",
       "revId": "a29a3bbcfd123081b8c3b7e5eb7f0e06037eda94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
