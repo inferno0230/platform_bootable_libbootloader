@@ -415,6 +415,7 @@ pub fn avf_update_bootconfig<'a, 'b>(
             write!(bootconfig, "{prop}=true\n")?;
         }
     }
+    write!(bootconfig, "androidboot.hypervisor.version=GBLAVF\n")?;
     Ok(())
 }
 
