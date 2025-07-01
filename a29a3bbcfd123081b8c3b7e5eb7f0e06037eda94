@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d21f350_acf0b574",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-07-01T20:31:14Z",
+      "side": 1,
+      "message": "Agree, I recommend continue using `allocate_pool` for small allocations, and only use `allocate_pages` if you know your allocation is multiple of page size.",
+      "parentUuid": "c729229f_61052b59",
+      "revId": "a29a3bbcfd123081b8c3b7e5eb7f0e06037eda94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76fdb9d4_0d35e72a",
         "filename": "gbl/libefi/src/allocation.rs",
         "patchSetId": 2
