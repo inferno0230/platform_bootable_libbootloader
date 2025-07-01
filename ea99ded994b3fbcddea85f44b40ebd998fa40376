@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f77925_465c1486",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-01T18:05:28Z",
+      "side": 1,
+      "message": "Oops sorry, new file touched. Need a code review vote again.",
+      "revId": "ea99ded994b3fbcddea85f44b40ebd998fa40376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
