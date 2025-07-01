@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c729229f_61052b59",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-01T12:39:05Z",
+      "side": 1,
+      "message": "nit: I could imagine the case 3d party code is doing allocations much smaller then page size, which may lead to RAM waste. Could we somehow track such allocations for dev GBL?",
+      "revId": "a29a3bbcfd123081b8c3b7e5eb7f0e06037eda94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76fdb9d4_0d35e72a",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-01T12:39:05Z",
+      "side": 1,
+      "message": "nit: remove TODO?",
+      "revId": "a29a3bbcfd123081b8c3b7e5eb7f0e06037eda94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
