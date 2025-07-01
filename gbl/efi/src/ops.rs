@@ -623,7 +623,7 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
     }
 
     fn fixup_device_tree(&mut self, device_tree: &mut [u8]) -> Result<()> {
-        const MIN_SUPPORTED_REVISION: u64 = 0x00010000;
+        const MIN_SUPPORTED_REVISION: u64 = 0x00000000;
 
         match self.efi_entry.system_table().boot_services().find_first_and_open::<DtFixupProtocol>()
         {
