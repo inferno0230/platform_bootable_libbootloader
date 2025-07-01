@@ -267,14 +267,18 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     let cmd_len = commandline_builder.as_str().len();
     final_commandline_buffer[cmd_len..].fill(0);
 
+    let mut pvmfw_addr: *const u8 = core::ptr::null_mut();
+    let mut pvmfw_size = 0usize;
     // Place pvmfw binary into reserved memory
     if images.pvmfw.len() > 0 {
         let ref_dt = pvmfw_build_reference_dt(ops, &verify_data, &mut fdt)?;
         let ref_dt_truncated = &ref_dt.as_ref()[..ref_dt.header_ref()?.actual_size()];
         let mut handover_buffer = [0u8; 4096];
         let handover = pvmfw_build_dice_handover(ops, &verify_data, &mut handover_buffer)?;
-        let pvmfw_image_buf =
+        let (pvmfw_image_buf, sz) =
             pvmfw_place_in_memory(ops, images.pvmfw, [handover, &[], &[], &ref_dt_truncated])?;
+        pvmfw_size = sz;
+        pvmfw_addr = pvmfw_image_buf.used().as_ptr();
         pkvm_describe_pvmfw_resvmem(&mut fdt, &pvmfw_image_buf)?;
         gbl_println!(ops, "AVF: init success");
     }
@@ -286,6 +290,7 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     // TODO(b/353272981): Handle buffer too small
     ops.fixup_device_tree(fdt.as_mut())?;
     fdt.shrink_to_fit()?;
+    ops.avf_register_pvmfw(pvmfw_addr, pvmfw_size)?;
 
     let final_command_line = CStr::from_bytes_until_nul(fdt.get_property("chosen", BOOTARGS_PROP)?)
         .map_err(Error::from)?;

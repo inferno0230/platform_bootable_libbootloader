@@ -375,6 +375,10 @@ mod test {
             unimplemented!();
         }
 
+        fn avf_register_pvmfw(&mut self, _b: *const u8, _s: usize) -> Result<()> {
+            unimplemented!();
+        }
+
         fn get_image_buffer(
             &mut self,
             _image_name: &str,

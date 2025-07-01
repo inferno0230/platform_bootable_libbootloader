@@ -407,6 +407,9 @@ pub mod gbl_efi_avf {
 
             /// Wraps `GBL_EFI_AVF_PROTOCOL.read_secretkeeper_public_key()`.
             pub fn read_secretkeeper_public_key(&self, key_buffer: &mut [u8]) -> Result<usize>;
+
+            /// Wraps `GBL_EFI_AVF_PROTOCOL.read_secretkeeper_public_key()`.
+            pub fn register_pvmfw(&self, buf: *const u8, sz: usize) -> Result<()>;
         }
     }
 

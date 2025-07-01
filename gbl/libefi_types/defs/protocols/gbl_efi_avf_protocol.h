@@ -43,6 +43,10 @@ typedef struct GblEfiAvfProtocol {
       /* in-out */ size_t* public_key_size,
       /* out */ uint8_t* public_key);
 
+  EfiStatus (*register_pvmfw)(
+      struct GblEfiAvfProtocol* self,
+      uint8_t* pvmfw_addr,
+      size_t pvmfw_size);
 } GblEfiAvfProtocol;
 
 #endif  //__GBL_AVF_PROTOCOL_H__

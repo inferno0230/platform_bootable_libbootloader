@@ -328,6 +328,9 @@ pub trait GblOps<'a, 'd> {
         buffer: &'c mut [u8],
     ) -> Result<&'c [u8], Error>;
 
+    /// Register pvmfw with hypervisor
+    fn avf_register_pvmfw(&mut self, addr: *const u8, size: usize) -> Result<(), Error>;
+
     /// Returns the Secret Keeper public key.
     ///
     /// To be placed into the reference DT, which is built by GBL and passed to HLOS
@@ -777,6 +780,10 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         buffer: &'c mut [u8],
     ) -> Result<&'c [u8], Error> {
         self.ops.avf_read_vendor_dice_handover(buffer)
+    }
+
+    fn avf_register_pvmfw(&mut self, addr: *const u8, size: usize) -> Result<(), Error> {
+        self.ops.avf_register_pvmfw(addr, size)
     }
 
     fn avf_read_secretkeeper_public_key<'c>(
@@ -1278,6 +1285,10 @@ pub(crate) mod test {
             let (out, _) = buffer.split_at_mut(Self::GBL_TEST_AVF_VENDOR_DICE_HANDOVER.len());
             out.copy_from_slice(Self::GBL_TEST_AVF_VENDOR_DICE_HANDOVER);
             Ok(out)
+        }
+
+        fn avf_register_pvmfw(&mut self, _b: *const u8, _s: usize) -> Result<(), Error> {
+            return Ok(())
         }
 
         fn avf_read_secretkeeper_public_key<'c>(

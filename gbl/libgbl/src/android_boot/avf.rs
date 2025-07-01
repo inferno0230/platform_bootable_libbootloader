@@ -84,7 +84,7 @@ pub fn pvmfw_place_in_memory<'a, 'b>(
     ops: &mut impl GblOps<'a, 'b>,
     pvmfw_partition_buf: &[u8],
     entries: EntryBufsArray,
-) -> Result<ImageBuffer<'b>> {
+) -> Result<(ImageBuffer<'b>, usize)> {
     const PVMFW_RESVMEM_NAME: &str = "pvmfw_data";
 
     // Parse the partition header an extract the pvmfw binary
@@ -107,7 +107,7 @@ pub fn pvmfw_place_in_memory<'a, 'b>(
 
     // Append the rest of the configuration
     write_pvmfw_config(&mut target_buf, entries)?;
-    Ok(target_buf)
+    Ok((target_buf, image_size))
 }
 
 /// Add a device tree node describing pvmfw memory carveout. This is default behavior, required for
@@ -323,8 +323,9 @@ where
 pub fn avf_update_bootconfig(
     bootconfig: &mut BootConfigBuilder,
 ) -> core::result::Result<(), Error> {
-    write!(bootconfig, "androidboot.hypervisor.protected_vm.supported=true\n")?;
+    //write!(bootconfig, "androidboot.hypervisor.protected_vm.supported=true\n")?;
     write!(bootconfig, "androidboot.hypervisor.vm.supported=true\n")?;
+    write!(bootconfig, "androidboot.hypervisor.version=GBLAVF\n")?;
     Ok(())
 }
 
@@ -451,7 +452,7 @@ mod test {
 
         const FILL_VALUE: u8 = 0xAB;
         let mut pvmfw_partition = dummy_pvmfw_partition(FILL_VALUE);
-        let reg =
+        let (reg, _) =
             pvmfw_place_in_memory(&mut ops, &mut pvmfw_partition, [&[]; NUM_PVMFW_CONFIG_ENTRIES])
                 .unwrap();
         let used_bytes = reg.used();

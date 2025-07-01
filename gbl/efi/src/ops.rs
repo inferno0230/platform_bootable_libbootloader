@@ -547,6 +547,16 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         }
     }
 
+    fn avf_register_pvmfw(&mut self, addr: *const u8, size: usize) -> Result<()> {
+        self.efi_entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<GblAvfProtocol>()?
+            .register_pvmfw(addr, size)?;
+
+        Ok(())
+    }
+
     fn get_image_buffer(
         &mut self,
         image_name: &str,

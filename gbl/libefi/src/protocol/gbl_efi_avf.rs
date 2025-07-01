@@ -79,6 +79,24 @@ impl Protocol<'_, GblAvfProtocol> {
 
         Ok(used_size)
     }
+
+    /// Wraps `GBL_EFI_AVF_PROTOCOL.register_pvmwf()`.
+    pub fn register_pvmfw(&self, addr: *const u8, size: usize) -> Result<()> {
+        if size == 0 || addr.is_null() {
+            return Err(Error::InvalidInput);
+        }
+
+        unsafe {
+            efi_call!(
+                self.interface()?.register_pvmfw,
+                self.interface,
+                addr as _,
+                size,
+            )?;
+        }
+
+        Ok(())
+    }
 }
 
 #[cfg(test)]
