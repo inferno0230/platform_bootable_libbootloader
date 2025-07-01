@@ -22,7 +22,7 @@ load("@gbl//toolchain:gbl_new_local_repository.bzl", "gbl_new_local_repository")
 load("@gbl//toolchain:gbl_workspace_util.bzl", "GBL_RUST_VERSION", "gbl_config", "gbl_llvm_prebuilts")
 load("@gbl//toolchain:rust_crate_build_file.bzl", "rust_crate_build_file")
 
-_CLANG_VERSION = "r547379"
+_CLANG_VERSION = "r563880"
 
 def define_gbl_workspace(name = None):
     """Set up worksapce dependencies for GBL
