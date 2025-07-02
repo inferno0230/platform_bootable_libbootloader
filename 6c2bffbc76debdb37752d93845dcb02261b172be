@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a721c91a_da5e47d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-02T19:22:05Z",
+      "side": 1,
+      "message": "The change reduces the number of API methods, but it makes the control flow more awkward for GBL when changing device lock status. It makes us do read+modify+write instead of a single set or clear. It\u0027s also not clear that it will necessarily simplify the backend.",
+      "revId": "6c2bffbc76debdb37752d93845dcb02261b172be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0362355e_eb365398",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-02T19:22:05Z",
+      "side": 1,
+      "message": "This is a gap in the original API, but it may be helpful to add a specific error return code if `critical` is true and `has_critical_lock` is false. The existing documentation for ACCESS_DENIED indicates that the requested call to `set_lock` is prohibited, not that it\u0027s impossible.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "6c2bffbc76debdb37752d93845dcb02261b172be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
