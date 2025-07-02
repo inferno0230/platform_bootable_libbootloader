@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb6cf3c_dd18aed8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-02T22:26:22Z",
+      "side": 1,
+      "message": "Good point. I was planning to separate integration into follow up patches. But without whole picture it is indeed more difficult to evaluate. I\u0027ve added the rest of the fastboot integration code to this CL. I think the usage is still relatively straightforward. Whenenver we see `fastboot lock|unlock(_critical)` we simply make one call `set_lock(....)` which should be enough.",
+      "parentUuid": "a721c91a_da5e47d3",
+      "revId": "6c2bffbc76debdb37752d93845dcb02261b172be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0362355e_eb365398",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-07-02T19:22:05Z",
       "side": 1,
       "message": "This is a gap in the original API, but it may be helpful to add a specific error return code if `critical` is true and `has_critical_lock` is false. The existing documentation for ACCESS_DENIED indicates that the requested call to `set_lock` is prohibited, not that it\u0027s impossible.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "6c2bffbc76debdb37752d93845dcb02261b172be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20528bd3_91bf4678",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-02T22:26:22Z",
+      "side": 1,
+      "message": "I updated the doc to note that if unlocking/locking of device/critical partition is not allowed, function should return EFI_ACCESS_DENIED.",
+      "parentUuid": "0362355e_eb365398",
       "range": {
         "startLine": 101,
         "startChar": 2,
