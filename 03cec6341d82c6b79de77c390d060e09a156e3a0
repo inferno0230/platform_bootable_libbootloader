@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b901af_c504df73",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-02T22:47:36Z",
+      "side": 1,
+      "message": "Nit: for a method that modifies the device lock state.",
+      "range": {
+        "startLine": 520,
+        "startChar": 53,
+        "endLine": 521,
+        "endChar": 22
+      },
+      "revId": "03cec6341d82c6b79de77c390d060e09a156e3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d33d19_2f9ec312",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-02T22:47:36Z",
+      "side": 1,
+      "message": "WDYT about splitting off the `flashing ` prefix here to simplify `flashing()` a little?",
+      "range": {
+        "startLine": 1052,
+        "startChar": 58,
+        "endLine": 1052,
+        "endChar": 65
+      },
+      "revId": "03cec6341d82c6b79de77c390d060e09a156e3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9af9362_505737e6",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-02T22:47:36Z",
+      "side": 1,
+      "message": "Judgement call, feel free to ignore.\n\nThe two `bool` arguments make `fastboot_set_lock` a little hard to read in the caller. What do you think about turning them into `LockType` and `LockState` enums?\n \nIt\u0027s another judgment call whether the EFI interface should do something similar. Either way, the EFI call becomes a little more complicated, but the interface and backend complexity seem pretty similar either way.",
+      "range": {
+        "startLine": 412,
+        "startChar": 4,
+        "endLine": 430,
+        "endChar": 75
+      },
+      "revId": "03cec6341d82c6b79de77c390d060e09a156e3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
