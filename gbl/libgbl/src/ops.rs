@@ -409,6 +409,26 @@ pub trait GblOps<'a, 'd> {
         cb: impl FnMut(&[&CStr], &CStr),
     ) -> Result<(), Error>;
 
+    /// Handler for `fastboot flashing lock|unlock` and
+    /// `fastboot flashing lock_critical|unlock_critical`.
+    ///
+    /// # Args
+    ///
+    /// * `critical`: Whether the operation is for critical partitions.
+    /// * `lock`: True to lock, false to unlock.
+    fn fastboot_set_lock(&mut self, critical: bool, lock: bool) -> Result<(), Error>;
+
+    /// Query the current lock state
+    ///
+    /// # Args
+    ///
+    /// * `critical`: Whether to query for critical partitions.
+    ///
+    /// # Returns
+    ///
+    /// Ok(True) if locked, Ok(false) if unlocked.
+    fn fastboot_get_lock(&mut self, critical: bool) -> Result<bool, Error>;
+
     /// Executes a fastboot oem command.
     ///
     /// # Args
@@ -854,6 +874,16 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         unreachable!();
     }
 
+    fn fastboot_set_lock(&mut self, _: bool, _: bool) -> Result<(), Error> {
+        // Ramboot should not need this.
+        unreachable!();
+    }
+
+    fn fastboot_get_lock(&mut self, _: bool) -> Result<bool, Error> {
+        // Ramboot should not need this.
+        unreachable!();
+    }
+
     fn get_profiling_backend(&self) -> impl ProfileBackend {
         self.ops.get_profiling_backend()
     }
@@ -1030,6 +1060,9 @@ pub(crate) mod test {
         /// Handler of `fastboot_get_staged`
         pub get_staged_handler:
             Option<&'a mut dyn FnMut(&mut [u8]) -> Result<(usize, usize), Error>>,
+
+        /// Stores the inputs of `fastboot_set_lock()` call.
+        pub set_lock_traces: Vec<(bool, bool)>,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -1399,6 +1432,15 @@ pub(crate) mod test {
 
         fn fastboot_get_staged(&mut self, out: &mut [u8]) -> Result<(usize, usize), Error> {
             (self.get_staged_handler.as_mut().unwrap())(out)
+        }
+
+        fn fastboot_set_lock(&mut self, critical: bool, lock: bool) -> Result<(), Error> {
+            self.set_lock_traces.push((critical, lock));
+            Ok(())
+        }
+
+        fn fastboot_get_lock(&mut self, _: bool) -> Result<bool, Error> {
+            unimplemented!()
         }
 
         fn slots_metadata(&mut self) -> Result<SlotsMetadata, Error> {

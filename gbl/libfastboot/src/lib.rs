@@ -429,6 +429,15 @@ pub trait FastbootImplementation {
         res: &mut [u8],
     ) -> CommandResult<()>;
 
+    /// Handler for `fastboot flashing lock|unlock` and
+    /// `fastboot flashing lock_critical|unlock_critical`.
+    ///
+    /// # Args
+    ///
+    /// * `critical`: Whether the operation is for critical partitions.
+    /// * `lock`: True to lock, false to unlock.
+    async fn flashing_set_lock(&mut self, critical: bool, lock: bool) -> CommandResult<()>;
+
     // TODO(b/322540167): Add methods for other commands.
 }
 
@@ -978,6 +987,27 @@ async fn oem(
     }
 }
 
+/// Handler for "fastboot flashing ..."
+async fn flashing(
+    cmd: &str,
+    transport: &mut impl Transport,
+    fb_impl: &mut impl FastbootImplementation,
+) -> Result<()> {
+    let mut resp = Responder::new(transport);
+    let res = match cmd.split(' ').skip(1).next() {
+        Some("lock") => fb_impl.flashing_set_lock(false, true).await,
+        Some("lock_critical") => fb_impl.flashing_set_lock(true, true).await,
+        Some("unlock") => fb_impl.flashing_set_lock(false, false).await,
+        Some("unlock_critical") => fb_impl.flashing_set_lock(true, false).await,
+        Some(_) => Err("Invalid flashing arg".into()),
+        None => Err("missing argument".into()),
+    };
+    match res {
+        Ok(()) => reply_okay!(resp, ""),
+        Err(e) => reply_fail!(resp, "{}", e.to_str()),
+    }
+}
+
 /// Process the next Fastboot command from  the transport.
 ///
 /// # Returns
@@ -1019,6 +1049,7 @@ pub async fn process_next_command(
         "reboot-recovery" => reboot(RebootMode::Recovery, transport, fb_impl).await,
         "set_active" => set_active(args, transport, fb_impl).await,
         "upload" => upload(transport, fb_impl).await,
+        _ if cmd_str.starts_with("flashing ") => flashing(cmd_str, transport, fb_impl).await,
         _ if cmd_str.starts_with("oem ") => oem(&cmd_str[4..], transport, fb_impl).await,
         _ => transport.send_packet(fastboot_fail!(packet, "Command not found")).await,
     }?;
@@ -1115,6 +1146,7 @@ mod test {
         reboot_mode: Option<RebootMode>,
         active_slot: Option<String>,
         boot_result: Option<CommandResult<()>>,
+        last_set_lock_call: Option<(bool, bool)>,
     }
 
     impl FastbootImplementation for FastbootTest {
@@ -1228,6 +1260,11 @@ mod test {
                 _ => {}
             }
             res.take().unwrap_or(Ok(()))
+        }
+
+        async fn flashing_set_lock(&mut self, critical: bool, lock: bool) -> CommandResult<()> {
+            self.last_set_lock_call = Some((critical, lock));
+            Ok(())
         }
     }
 
@@ -1905,5 +1942,45 @@ mod test {
         transport.add_input(b"set_active");
         block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
         assert_eq!(transport.out_queue, VecDeque::<Vec<u8>>::from([b"FAILMissing slot".into()]));
+    }
+
+    #[test]
+    fn test_flashing_lock() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        let mut transport = TestTransport::new();
+        transport.add_input(b"flashing lock");
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
+        assert_eq!(transport.out_queue, VecDeque::<Vec<u8>>::from([b"OKAY".into()]));
+        assert_eq!(fastboot_impl.last_set_lock_call, Some((false, true)));
+    }
+
+    #[test]
+    fn test_flashing_unlock() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        let mut transport = TestTransport::new();
+        transport.add_input(b"flashing unlock");
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
+        assert_eq!(transport.out_queue, VecDeque::<Vec<u8>>::from([b"OKAY".into()]));
+        assert_eq!(fastboot_impl.last_set_lock_call, Some((false, false)));
+    }
+
+    #[test]
+    fn test_flashing_lock_critical() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        let mut transport = TestTransport::new();
+        transport.add_input(b"flashing lock_critical");
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
+        assert_eq!(transport.out_queue, VecDeque::<Vec<u8>>::from([b"OKAY".into()]));
+        assert_eq!(fastboot_impl.last_set_lock_call, Some((true, true)));
+    }
+
+    #[test]
+    fn test_flashing_unlock_critical() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        let mut transport = TestTransport::new();
+        transport.add_input(b"flashing unlock_critical");
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
+        assert_eq!(transport.out_queue, VecDeque::<Vec<u8>>::from([b"OKAY".into()]));
+        assert_eq!(fastboot_impl.last_set_lock_call, Some((true, false)));
     }
 }

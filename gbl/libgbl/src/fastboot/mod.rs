@@ -913,6 +913,10 @@ where
             _ => self.boot_android(&img[..sz], resp).await,
         }
     }
+
+    async fn flashing_set_lock(&mut self, critical: bool, lock: bool) -> CommandResult<()> {
+        Ok(self.gbl_ops.fastboot_set_lock(critical, lock)?)
+    }
 }
 
 #[cfg(feature = "gbl_dev")]
@@ -3432,5 +3436,46 @@ pub(crate) mod test {
             "\nActual USB output:\n{}",
             listener.dump_usb_out_queue()
         );
+    }
+
+    #[test]
+    fn test_fastboot_flashing_lock_unlock() {
+        let storage = FakeGblOpsStorage::default();
+        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+        listener.add_usb_input(b"flashing lock");
+        listener.add_usb_input(b"flashing unlock");
+        listener.add_usb_input(b"flashing lock_critical");
+        listener.add_usb_input(b"flashing unlock_critical");
+        listener.add_usb_input(b"continue");
+        block_on(run_gbl_fastboot_stack::<3>(
+            &mut gbl_ops,
+            buffers,
+            Some(&mut TestLocalSession::default()),
+            Some(usb),
+            Some(tcp),
+            &mut [],
+        ));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"OKAY",
+                b"OKAY",
+                b"OKAY",
+                b"OKAY",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+
+        assert_eq!(
+            gbl_ops.set_lock_traces,
+            vec![(false, true), (false, false), (true, true), (true, false),]
+        )
     }
 }

@@ -432,6 +432,14 @@ mod test {
             unimplemented!()
         }
 
+        fn fastboot_set_lock(&mut self, _: bool, _: bool) -> Result<()> {
+            unreachable!();
+        }
+
+        fn fastboot_get_lock(&mut self, _: bool) -> Result<bool> {
+            unreachable!();
+        }
+
         fn slots_metadata(&mut self) -> Result<SlotsMetadata> {
             unimplemented!();
         }
