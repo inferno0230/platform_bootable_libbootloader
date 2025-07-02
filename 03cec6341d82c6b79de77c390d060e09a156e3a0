@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87ea0d2_2e84609a",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-02T23:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63b901af_c504df73",
+      "range": {
+        "startLine": 520,
+        "startChar": 53,
+        "endLine": 521,
+        "endChar": 22
+      },
+      "revId": "03cec6341d82c6b79de77c390d060e09a156e3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d33d19_2f9ec312",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1962124_70897c3f",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-02T23:24:21Z",
+      "side": 1,
+      "message": "Done. used strip_prefix.",
+      "parentUuid": "87d33d19_2f9ec312",
+      "range": {
+        "startLine": 1052,
+        "startChar": 58,
+        "endLine": 1052,
+        "endChar": 65
+      },
+      "revId": "03cec6341d82c6b79de77c390d060e09a156e3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9af9362_505737e6",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-07-02T22:47:36Z",
       "side": 1,
       "message": "Judgement call, feel free to ignore.\n\nThe two `bool` arguments make `fastboot_set_lock` a little hard to read in the caller. What do you think about turning them into `LockType` and `LockState` enums?\n \nIt\u0027s another judgment call whether the EFI interface should do something similar. Either way, the EFI call becomes a little more complicated, but the interface and backend complexity seem pretty similar either way.",
+      "range": {
+        "startLine": 412,
+        "startChar": 4,
+        "endLine": 430,
+        "endChar": 75
+      },
+      "revId": "03cec6341d82c6b79de77c390d060e09a156e3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0213c58_4ff4e0f7",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-02T23:24:21Z",
+      "side": 1,
+      "message": "Done. Added `LockType/LockState` in libfastboot and switch all GBL side of code to use it instead of bool.",
+      "parentUuid": "e9af9362_505737e6",
       "range": {
         "startLine": 412,
         "startChar": 4,
