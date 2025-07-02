@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3836b414_5dcaddfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2057296
+      },
+      "writtenOn": "2025-07-02T21:58:15Z",
+      "side": 1,
+      "message": "unsafe rust lgtm",
+      "revId": "6c2bffbc76debdb37752d93845dcb02261b172be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0362355e_eb365398",
