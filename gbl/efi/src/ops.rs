@@ -669,6 +669,22 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         }
     }
 
+    fn fastboot_set_lock(&mut self, critical: bool, lock: bool) -> Result<()> {
+        self.efi_entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<GblFastbootProtocol>()?
+            .set_lock(critical, lock)
+    }
+
+    fn fastboot_get_lock(&mut self, critical: bool) -> Result<bool> {
+        self.efi_entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<GblFastbootProtocol>()?
+            .get_lock(critical)
+    }
+
     fn fastboot_run_oem(
         &mut self,
         cmd: &str,
