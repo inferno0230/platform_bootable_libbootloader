@@ -38,6 +38,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8084a6c_3a3f7a6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-07-02T08:27:24Z",
+      "side": 1,
+      "message": "Sure, I can add a fit.md file.\n\nmetadata FDT is a DT containing fields such as msm-id, board-id etc. which will used for comparing the compatibles present in FIT configuration table against the HW.\n\nYou can refer Multi-DTB selection using FIT (v5).pdf attachment from 385690995 buagnizer.",
+      "parentUuid": "48ba349a_9ecebb1d",
+      "revId": "9cbd44a5bbaabd87eed7655c88fc5f6db277f637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec6cce5_afb4da71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-07-02T08:27:24Z",
+      "side": 1,
+      "message": "Marked as unresolved.",
+      "revId": "9cbd44a5bbaabd87eed7655c88fc5f6db277f637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e6054fd_09083fbe",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 1
@@ -96,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a8934ab_14b61155",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-07-02T08:27:24Z",
+      "side": 1,
+      "message": "\u003e Could you please help me understand why do we need to pass FIT table (its) for a selection? It\u0027s not clear what GBL is supposed to do if it\u0027s got selected by FW.\n\nFIT table would contain the entries for each possible DT and corresponding compatible string. The compatible string will comprise of substrings representing different HW properties.\n\nFor eg. \"qcom,qcs9100-ride\" represents a DT which is suitable for soc - qcs9100 and board - ride. \n\n\u003e If you doing so to pass metadata to FW for selection, please parse FIT table within GBL and provide required data using GblEfiDeviceTreeMetadata\u0027s existing id and rev fields or extend.\n\nMetadata FDT here represents the HW metadata which will be used by FW for selecting the DT. \n\nFor eg. Metadata DT will contain msm-id corresponding to qcs9100 and board-id corresponding to ride board.\nFW will read the compatible from FIT configuration data and look into the metadata to get the msm-id and board-id and further use it for comparison wrt the HW.",
+      "parentUuid": "58e7c437_386276cc",
+      "revId": "9cbd44a5bbaabd87eed7655c88fc5f6db277f637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dead34e9_b5c946bb",
         "filename": "gbl/libgbl/src/device_tree.rs",
         "patchSetId": 1
@@ -107,6 +160,24 @@
       "writtenOn": "2025-06-22T21:22:07Z",
       "side": 1,
       "message": "It has been agreed that all DT blobs provided within a FIT image must be 8-byte aligned to avoid GBL performing additional allocations or relocations, which can be quite expensive—especially considering the `vendor_boot` size for `sun`.\n\nSince the DTs in this case are appended sequentially, this alignment cannot be guaranteed, so an additional buffer is currently used to handle that.\n\nIs there any way we can avoid this?\n\nNote: this seems impossible with existing [FIT](https://fitspec.osfw.foundation/) format since blob is provided as binary `data` value embedded into FIT. According to what I see FDT binary values are 4 bytes aligned (not 8).",
+      "revId": "9cbd44a5bbaabd87eed7655c88fc5f6db277f637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02bc64f9_48a22261",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-07-02T08:27:24Z",
+      "side": 1,
+      "message": "All the DTs are being packed by mkimage tool. We are first compiling the DTs such that they 8-byte aligned and further we are passing the parameters to mkimage tool to make sure that the FIT image is created such that all the DTs are 8-byte aligned.",
+      "parentUuid": "dead34e9_b5c946bb",
       "revId": "9cbd44a5bbaabd87eed7655c88fc5f6db277f637",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
