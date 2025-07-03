@@ -62,7 +62,7 @@ unsafe fn slice_assume_init_ref<T>(slice: &[MaybeUninit<T>]) -> &[T] {
     unsafe { &*(slice as *const [MaybeUninit<T>] as *const [T]) }
 }
 
-impl ImageBuffer<'_> {
+impl<'a> ImageBuffer<'a> {
     /// Create new ImageBuffer from buffer and used_bytes
     pub fn new(image_type: ImageType, buffer: &mut [MaybeUninit<u8>]) -> Result<ImageBuffer> {
         if buffer.as_ptr().align_offset(image_type.alignment()) != 0 {
@@ -138,6 +138,21 @@ impl ImageBuffer<'_> {
     pub fn tail(&mut self) -> &mut [MaybeUninit<u8>] {
         let (_, tail) = self.get_split_mut();
         tail
+    }
+
+    /// Returns the initialized slice of the buffer, consuming it from this `ImageBuffer`.
+    ///
+    /// The ImageBuffer instance is left in an empty, unusable state.
+    pub fn take_used(&mut self) -> &'a [u8] {
+        let (used, _) = self.buffer.take().unwrap().split_at_mut(self.used_bytes);
+        self.used_bytes = 0;
+        self.image_type = None;
+
+        // SAFETY:
+        //
+        // ImageBuffer user guaranties that changing used elements means they were initialized.
+        // And object assumes initialized only for slice [..used_bytes]
+        unsafe { slice_assume_init_mut(used) }
     }
 }
 
@@ -322,5 +337,30 @@ mod test {
             ),
             Err(Error::InvalidAlignment)
         );
+    }
+
+    #[test]
+    fn test_image_buffer_get_type() {
+        assert_eq!(
+            ImageBuffer::new(
+                ImageType::Boot,
+                &mut AlignedBuffer::new_uninit(0, ImageType::Boot.alignment())
+            )
+            .unwrap()
+            .image_type(),
+            ImageType::Boot,
+        );
+    }
+
+    #[test]
+    fn test_take_used() {
+        let mut buffer = TestImageBuffer::new_with_data(ImageType::Boot, &[0u8, 1, 2]);
+        let mut image_buffer = buffer.get();
+
+        // SAFETY:
+        // Buffer is initialised on creation.
+        unsafe { image_buffer.advance_used(3).unwrap() };
+
+        assert_eq!(image_buffer.take_used(), &[0u8, 1, 2]);
     }
 }
