@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced74eba_9ff548f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-07-03T11:38:51Z",
+      "side": 1,
+      "message": "From offline conversation\n\nDebug symbols don\u0027t add that much size. Let\u0027s make the developer config have debug symbols by default. Additionally - let\u0027s have entering the wait-for-gdb entry controlled by a EFI variable so GDB can be enabled at runtime on the developer configs.\n\nFYI @dimorinny@google.com + @dpursell@google.com",
+      "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
