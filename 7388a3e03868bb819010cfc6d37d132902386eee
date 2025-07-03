@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec64773_19d8c4f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-07-03T21:37:46Z",
+      "side": 1,
+      "message": "Unsafe Rust Review +1",
+      "revId": "7388a3e03868bb819010cfc6d37d132902386eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16773802_aefaba63",
+        "filename": "gbl/libgbl/src/image_buffer.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-07-03T21:37:46Z",
+      "side": 1,
+      "message": "spelling: \"guarantees\"",
+      "revId": "7388a3e03868bb819010cfc6d37d132902386eee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
