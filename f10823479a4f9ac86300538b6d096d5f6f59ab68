@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2672211d_68603ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-04T12:22:01Z",
+      "side": 1,
+      "message": "I\u0027m agree with that. I assume it\u0027s possible to bring such code this way (after legal review, which is possible since we already have BSD code in the GBL), but if we do so, we need to ensure our custom changes to such scripts are upstreamed or at least isolated, so we can pull-in a new version once we need.",
+      "parentUuid": "60e5a7d3_2ef02a20",
+      "revId": "f10823479a4f9ac86300538b6d096d5f6f59ab68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e0d758e_06e9cf65",
         "filename": "gbl/qemu_gdb_example/edk2/BaseTools/Scripts/efi_debugging.py",
         "patchSetId": 1
