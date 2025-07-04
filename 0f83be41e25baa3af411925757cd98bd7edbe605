@@ -34,6 +34,75 @@
       "parentUuid": "ced74eba_9ff548f1",
       "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b011a6_3b74468b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-04T14:42:02Z",
+      "side": 1,
+      "message": "I agree with Ram’s proposal — enabling debugging capabilities by default on the `dev` target is consistent with how debugging is handled at both the Android platform and app levels.\n\nOne additional idea: we could introduce a `dev_prod` target (similar to `userdebug` in Android), where we use the `dev` toolchain but treat it as a `prod` target from GBL’s code perspective. In that case, we’d still need the `gdb_debug` feature to determine whether to initialize or wait for the debugger.\n\nCC @zyecheng@google.com, since he introduced `debug` targets for x86",
+      "parentUuid": "634d000d_3eaf0e5f",
+      "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fad4d5c_599e42ed",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-04T14:42:02Z",
+      "side": 1,
+      "message": "We can get rid of this `#[allow(dead_code)]` and added `#[allow(unused_imports)]` below by moving it into `#[cfg(target_arch \u003d \"x86_64\")]` block.",
+      "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c6527d_8ada97cf",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-04T14:42:02Z",
+      "side": 1,
+      "message": "Q: On x86, `rcx` is used to pass `image_base` from the debugger to GBL. I cannot see anything similar here, how is this expected to work on aarch64? Should we wait for x86 as well?",
+      "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697f7dbd_2eea47f3",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-04T14:42:02Z",
+      "side": 1,
+      "message": "This optimization [was introduced](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/toolchain/BUILD;l\u003d219-220) for dev target specifically to address software hashing being too slow, which is not the thing anymore since we [migrated](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3665271/) to HW accelerated hashing.\n\nIf we decide to enable debugging for the GBL dev target, we should explicitly define `-O0` instead of removing it this way — the current approach could be a bit fragile.",
+      "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
