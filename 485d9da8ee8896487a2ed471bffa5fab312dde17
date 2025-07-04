@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3a3799_2f62dc32",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-07-04T06:23:29Z",
+      "side": 1,
+      "message": "this is still de-sync with bootable/libbootloader/gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h\n\nbecause the *local_session  methods are missing\n\nEven if the methods are not ready to use, I think we should at least document the reserved fields here, as those methods change the offset of wipe_user_data and should_stop_in_fastboot, thus contributes to the ABI of the entire protocol, even if they are unused.",
+      "revId": "485d9da8ee8896487a2ed471bffa5fab312dde17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
