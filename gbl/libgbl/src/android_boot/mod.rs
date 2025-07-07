@@ -15,7 +15,7 @@
 //! Android boot support.
 
 use crate::{
-    constants::{FDT_ALIGNMENT, KERNEL_ALIGNMENT},
+    constants::{BufferType, Image, FDT_ALIGNMENT, KERNEL_ALIGNMENT},
     device_tree::{
         DeviceTreeComponentSource, DeviceTreeComponentType, DeviceTreeComponentsRegistry,
     },
@@ -42,14 +42,14 @@ use misc::{AndroidBootMode, BootloaderMessage};
 use safemath::SafeNum;
 
 mod avf;
-use avf::{pkvm_describe_pvmfw_resvmem, pvmfw_place_in_memory, DEFAULT_PVMFW_PART_NAME_CSTR};
+use avf::{pkvm_describe_pvmfw_resvmem, pvmfw_place_in_memory};
 
 pub mod vboot;
 pub use vboot::{avb_verify_slot, PartitionsToVerify};
 
 pub(crate) mod load;
 pub(crate) use load::get_kernel;
-use load::{android_load_verified, slotted_part, split, split_chunks, SlotSuffix};
+use load::{android_load_verified, split, split_chunks, SlotSuffix};
 
 /// Device tree bootargs property to store kernel command line.
 pub const BOOTARGS_PROP: &CStr = c"bootargs";
@@ -61,21 +61,50 @@ fn cstr_bytes_to_str(data: &[u8]) -> core::result::Result<&str, Error> {
 
 /// If this list is modified, make sure to update the `ReadPartitionsToVerify` documentation in
 /// `gbl/docs/gbl_efi_avb_protocol.md` accordingly.
-const STANDARD_PARTITIONS: &[&CStr] = &[
-    c"dtbo",
-    c"dtb",
-    DEFAULT_PVMFW_PART_NAME_CSTR,
-    c"boot",
-    c"init_boot",
-    c"vendor_boot",
-    c"vendor_kernel_boot",
+const STANDARD_PARTITIONS: &[Image] = &[
+    Image::Boot,
+    Image::VendorBoot,
+    Image::VendorKernelBoot,
+    Image::InitBoot,
+    Image::Dtb,
+    Image::Dtbo,
+    Image::Pvmfw,
 ];
+
+/// A helper function for finding buffers and calling a closure if found.
+///
+/// # Args
+///
+/// * `ops`: An implementation of GblOps.
+/// * `get_buffer`: This should always be `G::get_buffer`. It serves as an identity function so
+///   that we can name the hidden type of the buffer as `T` in this function's signature.
+/// * `buffer`: BufferType
+/// * `size_hint`: Size hint
+///
+/// # Returns
+///
+/// * Ok(Some(_)) if buffer is found.
+/// * Ok(None) if buffer is not found.
+/// * Err(_) otherwise.
+fn get_buffer_then<'a, 'b, 'c, G: GblOps<'a, 'b>, T, R>(
+    ops: &'c mut G,
+    get_buffer: fn(&'c G, BufferType, usize) -> core::result::Result<T, Error>,
+    buffer: BufferType,
+    size_hint: usize,
+    f: impl FnOnce(T) -> R,
+) -> Result<Option<R>> {
+    match get_buffer(ops, buffer, size_hint) {
+        Ok(v) => return Ok(Some(f(v))),
+        Err(Error::NotFound) => Ok(None),
+        Err(e) => Err(e.into()),
+    }
+}
 
 /// Loads Android images from the given slot on disk and fixes up bootconfig, commandline, and FDT.
 ///
 /// On success, returns a tuple of (ramdisk, fdt, kernel, unused buffer).
-pub fn android_load_verify_fixup<'a, 'b, 'c>(
-    ops: &mut impl GblOps<'b, 'c>,
+pub fn android_load_verify_fixup<'a, 'b, 'c, G: GblOps<'b, 'c>>(
+    ops: &mut G,
     slot: u8,
     is_recovery: bool,
     load: &'a mut [u8],
@@ -84,12 +113,26 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
 
     // Performs libavb verification first.
 
-    let mut partitions = PartitionsToVerify::default();
+    // Collects preloaded partition buffers from the platform.
+    // We need to first store all buffers and then create slices from them. Because they are
+    // opaque objects that need to be dereferenced to yield slices.
+    // TODO(b/430068343): Also include vendor provided partitions for verification and update max
+    // array size.
+    let mut preloaded = arrayvec::ArrayVec::<_, { vboot::MAX_NUM_PARTITION }>::new();
+    for part in STANDARD_PARTITIONS {
+        let buf_type = BufferType::preloaded(*part, slot);
+        get_buffer_then(ops, G::get_buffer, buf_type, 0, |v| preloaded.push((part, v)))?;
+    }
+
     // Adds all standard partitions on this device to verification. AVB will only verify
     // partitions that have a hash descriptor in the vbmeta. Others will be ignored.
+    let mut partitions = PartitionsToVerify::default();
     for part in STANDARD_PARTITIONS {
-        if ops.partition_size(&slotted_part(part.to_str().unwrap(), slot)?)?.is_some() {
-            partitions.try_push(part)?;
+        let slotted = part.slotted(slot)?;
+        if let Some((n, b)) = preloaded.iter().find(|(n, _)| *n == part) {
+            partitions.try_push_preloaded(n.name_cstr(), &b)?;
+        } else if ops.partition_size(&slotted)?.is_some() {
+            partitions.try_push(part.name_cstr())?;
         }
     }
 
@@ -508,13 +551,14 @@ pub(crate) mod tests {
     use crate::{
         fastboot::test::{make_expected_usb_out, SharedTestListener, TestLocalSession},
         gbl_avb::state::{BootStateColor, KeyValidationStatus},
-        ops::test::{slot, FakeGblOps, FakeGblOpsStorage},
+        ops::test::{into_refmut_bytes, slot, FakeGblOps, FakeGblOpsStorage},
         tests::AlignedBuffer,
     };
     use bootparams::bootconfig::{BootConfigBuilder, BOOTCONFIG_TRAILER_SIZE};
     use libbuild_number::BUILD_NUMBER;
     use std::{
         ascii::escape_default,
+        cell::RefCell,
         collections::{BTreeMap, HashMap},
         ffi::CString,
         fs,
@@ -729,10 +773,24 @@ androidboot.veritymode=enforcing
         from_utf8(s).unwrap().split('\n').filter(|v| !v.is_empty()).collect::<Vec<_>>().join(" ")
     }
 
-    /// Helper for testing `android_load_verify_fixup` given a partition layout, target slot.
+    /// Tests `android_load_verify_fixup` succeeds with the given setup.
+    ///
+    /// # Args
+    ///
+    /// * `slot_nr`: Slot number.
+    /// * `partitions`: Partition data for disk.
+    /// * `preloaded`: Preloaded partitions.
+    /// * `unlock`: Unlock state.
+    /// * `rollback_idx`: Rollback index at location TEST_ROLLBACK_INDEX_LOCATION.
+    /// * `expected_kernel`: Expected loaded kernel.
+    /// * `expected_ramdisk`: Expected loaded ramdisk.
+    /// * `expected_bootconfig`: Expected fixed-up bootconfig.
+    /// * `expected_bootargs`: Expected fixed-up bootargs.
+    /// * `expected_fdt_property`: Expected fixed-up FDT properties.
     fn test_android_load_verify_fixup(
         slot_nr: u8,
         partitions: &[(String, String)],
+        preloaded: &[(String, String)],
         unlock: bool,
         rollback_idx: u64,
         expected_kernel: &[u8],
@@ -746,7 +804,15 @@ androidboot.veritymode=enforcing
         for (part, file) in partitions.filter(|(_, f)| !f.is_empty()) {
             storage.add_raw_device(&part, read_test_data(file));
         }
+        let buffers = HashMap::<String, RefCell<Vec<u8>>>::from_iter(
+            preloaded.iter().map(|(p, f)| (p.to_owned() + "_preloaded", read_test_data(f).into())),
+        );
+        let get_buffer_handler = |n: BufferType, _| {
+            let k = String::from(&n.name().unwrap() as &str);
+            Ok(into_refmut_bytes(buffers.get(&k).ok_or(Error::NotFound)?.borrow_mut()))
+        };
         let mut ops = FakeGblOps::new(&storage);
+        ops.get_buffer_handler = Some(&get_buffer_handler);
         let slot_suffix = char::from_u32('a' as u32 + slot_nr as u32).unwrap();
         ops.current_slot = Some(Ok(slot(slot_suffix)));
         ops.avb_ops.unlock_state = Ok(unlock);
@@ -818,11 +884,11 @@ androidboot.veritymode=enforcing
         expected_fdt_property: &[(&str, &CStr, Option<&[u8]>)],
         bootconfig_supported: bool,
     ) {
-        let mut partitions = partitions.to_vec();
-        partitions.push((format!("vbmeta_{slot}"), vbmeta.into()));
         let test_common = |unlock, color, rollback_idx| {
+            let mut disks = partitions.to_vec();
+            disks.push((format!("vbmeta_{slot}"), vbmeta.into()));
             let expected_bootconfig = make_expected_bootconfig(
-                &partitions,
+                &disks,
                 vbmeta,
                 unlock,
                 color,
@@ -833,24 +899,41 @@ androidboot.veritymode=enforcing
                 true => expected_bootargs.to_string(),
                 _ => format!("{expected_bootargs} {}", bootconfig_to_bootarg(&expected_bootconfig)),
             };
+            let slot = (u64::from(slot) - ('a' as u64)).try_into().unwrap();
+
+            // Fully loads from disk.
+            println!("\nTest loading from disk\n");
             test_android_load_verify_fixup(
-                (u64::from(slot) - ('a' as u64)).try_into().unwrap(),
-                &partitions,
+                slot,
+                &disks,
+                &[], // No preloaded partitions
                 unlock,
                 rollback_idx,
                 expected_kernel,
                 expected_ramdisk,
-                &make_expected_bootconfig(
-                    &partitions,
-                    vbmeta,
-                    unlock,
-                    color,
-                    slot,
-                    expected_vendor_bootconfig,
-                ),
+                &expected_bootconfig,
                 &expected_bootargs,
                 expected_fdt_property,
-            )
+            );
+
+            // Fully loads from preloaded partition.
+            println!("\nTest loading from preloaded partitions\n");
+            // We still need the same partitions on disk because avb may try to look for footers.
+            // Set all of them to invalid data (i.e. the vbmeta image). This tests that preloaded
+            // partition data take precedence.
+            disks.iter_mut().for_each(|(_, f)| *f = vbmeta.into());
+            test_android_load_verify_fixup(
+                slot,
+                &disks,
+                partitions,
+                unlock,
+                rollback_idx,
+                expected_kernel,
+                expected_ramdisk,
+                &expected_bootconfig,
+                &expected_bootargs,
+                expected_fdt_property,
+            );
         };
         // AVB verification passes in locked mode.
         println!("\n---sub test: AVB passes, locked mode---\n");
@@ -1398,6 +1481,7 @@ androidboot.veritymode=enforcing
         test_android_load_verify_fixup(
             0,
             &parts,
+            &[],
             false,
             0,
             &read_test_data(format!("gki_boot_{compression}_kernel_uncompressed")),

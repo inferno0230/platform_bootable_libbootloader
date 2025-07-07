@@ -61,8 +61,9 @@ use libgbl::{
     },
     gbl_avb::state::{BootStateColor, KeyValidationStatus},
     ops::{
-        AvbIoError, AvbIoResult, CertPermanentAttributes, FailSender, ImageBuffer, InfoSender,
-        LockState, LockType, OkaySender, RebootMode, Slot, SlotsMetadata, SHA256_DIGEST_SIZE,
+        AvbIoError, AvbIoResult, BufferType, CertPermanentAttributes, FailSender, ImageBuffer,
+        InfoSender, LockState, LockType, OkaySender, RebootMode, Slot, SlotsMetadata,
+        SHA256_DIGEST_SIZE,
     },
     partition::GblDisk,
     slots::{BootToken, Cursor},
@@ -560,6 +561,10 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
             }
             Err(e) => Err(e),
         }
+    }
+
+    fn get_buffer(&self, _: BufferType, _: usize) -> Result<impl DerefMut<Target = [u8]> + 'b> {
+        Err::<&mut [u8], _>(Error::NotFound)
     }
 
     fn get_image_buffer(
