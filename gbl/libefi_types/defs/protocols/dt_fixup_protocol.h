@@ -24,6 +24,12 @@
 
 #include "types.h"
 
+#if defined(__GNUC__) || defined(__clang__)
+  #define EFI_UNUSED __attribute__((unused))
+#else
+  #define EFI_UNUSED
+#endif
+
 const uint64_t EFI_DT_FIXUP_PROTOCOL_REVISION = 0x00010000;
 
 // Add nodes and update properties
@@ -34,9 +40,11 @@ const uint32_t EFI_DT_RESERVE_MEMORY = 0x00000002;
 const uint32_t EFI_DT_ALL = EFI_DT_APPLY_FIXUPS | EFI_DT_RESERVE_MEMORY;
 
 typedef struct EfiDtFixupProtocol {
-  uint64_t revision;
+  uint64_t EFI_UNUSED revision;
   EfiStatus (*fixup)(struct EfiDtFixupProtocol* self, void* fdt,
                      size_t* buffer_size, uint32_t flags);
 } EfiDtFixupProtocol;
+
+#undef EFI_UNUSED
 
 #endif  // __EFI_DT_FIXUP_PROTOCOL_H__
