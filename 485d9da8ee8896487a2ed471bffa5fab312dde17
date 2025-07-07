@@ -34,6 +34,24 @@
       "parentUuid": "0a3a3799_2f62dc32",
       "revId": "485d9da8ee8896487a2ed471bffa5fab312dde17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115e6905_4d8d3679",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-07T17:14:28Z",
+      "side": 1,
+      "message": "I agree that we probably should put *something* here for now, even if it\u0027s just 3 reserved `void*` entries. It\u0027s unclear how long the local functions will exist, and in the meantime it seems like this struct as-is will cause undefined behavior in GBL when it attempts to call `ShouldStopInFastboot` which is actually 3 pointers past the end of this struct.",
+      "parentUuid": "d41db0de_6c9def13",
+      "revId": "485d9da8ee8896487a2ed471bffa5fab312dde17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
