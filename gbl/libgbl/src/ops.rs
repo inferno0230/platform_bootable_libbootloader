@@ -337,6 +337,38 @@ pub trait GblOps<'a, 'd> {
         buffer: &'c mut [u8],
     ) -> Result<Option<&'c [u8]>, Error>;
 
+    /// Gets platform reserved buffer associated with the given name
+    ///
+    /// Implementation shoud always return the same and unique buffer for the same `name` until
+    /// `clear_buffer()` is called for the same name.
+    ///
+    /// The caller can pass a `size_hint` to suggest the size of the buffer but the actual size
+    /// is ultimately determined by the implementation.
+    ///
+    /// # Returns
+    ///
+    /// Returns `Err(Error::NotReady)`, if a previous returned instance is still in scope.
+    /// Returns `Err(Error::NotFound)`, if buffer is not found.
+    fn get_buffer(
+        &self,
+        name: &str,
+        size_hint: usize,
+    ) -> Result<impl DerefMut<Target = [u8]> + 'a, Error>;
+
+    /// Clears platform reserved buffer of the given name.
+    ///
+    /// Platform may choose to move/reallocate the buffer until get_buffer() is called again.
+    ///
+    /// # Returns
+    ///
+    /// Returns `Err(Error::NotReady)`, if the buffer is still in scope.
+    /// Returns `Err(Error::NotFound)`, if buffer is not found.
+    fn clear_buffer(&self, _: &str) -> Result<(), Error> {
+        // TODO(b/430068343): This is currently intended for cases such as allocated fastboot
+        // buffer which caller may want to release once done. Investigate necessity further.
+        unimplemented!()
+    }
+
     /// Get buffer for specific image of requested size.
     fn get_image_buffer(
         &mut self,
@@ -668,6 +700,14 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         self.ops.avb_cert_read_permanent_attributes_hash()
     }
 
+    fn get_buffer(
+        &self,
+        name: &str,
+        size_hint: usize,
+    ) -> Result<impl DerefMut<Target = [u8]> + 'a, Error> {
+        self.ops.get_buffer(name, size_hint)
+    }
+
     fn get_image_buffer(
         &mut self,
         image_name: &str,
@@ -871,6 +911,7 @@ pub(crate) mod test {
     use avb_test::TestOps as AvbTestOps;
     use bootparams::commandline::CommandlineBuilder;
     use core::{
+        cell::RefMut,
         fmt::Write,
         ops::{Deref, DerefMut},
         time::Duration,
@@ -932,6 +973,13 @@ pub(crate) mod test {
         fn deref(&self) -> &Self::Target {
             &self.0[..]
         }
+    }
+
+    /// Converts a ReMut of type that can dereference to &mut [u8] to RefMut<'_, [u8]>
+    pub(crate) fn into_refmut_bytes<'a>(
+        val: RefMut<'a, impl DerefMut<Target = [u8]>>,
+    ) -> RefMut<'a, [u8]> {
+        RefMut::map(val, |f| &mut f[..])
     }
 
     /// Fake [GblOps] implementation for testing.
@@ -1030,6 +1078,9 @@ pub(crate) mod test {
         /// Handler of `fastboot_get_staged`
         pub get_staged_handler:
             Option<&'a mut dyn FnMut(&mut [u8]) -> Result<(usize, usize), Error>>,
+
+        /// Handler for `get_buffer`
+        pub get_buffer_handler: Option<&'a dyn Fn(&str, usize) -> Result<RefMut<'a, [u8]>, Error>>,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -1291,6 +1342,14 @@ pub(crate) mod test {
             let (out, _) = buffer.split_at_mut(Self::GBL_TEST_AVF_SECRET_KEEPER_PUBLIC_KEY.len());
             out.copy_from_slice(Self::GBL_TEST_AVF_SECRET_KEEPER_PUBLIC_KEY);
             Ok(Some(out))
+        }
+
+        fn get_buffer(
+            &self,
+            name: &str,
+            size_hint: usize,
+        ) -> Result<impl DerefMut<Target = [u8]> + 'a, Error> {
+            self.get_buffer_handler.as_ref().ok_or(Error::NotFound)?(name, size_hint)
         }
 
         fn get_image_buffer(

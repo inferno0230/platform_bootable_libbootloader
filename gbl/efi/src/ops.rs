@@ -553,6 +553,14 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         }
     }
 
+    fn get_buffer(
+        &self,
+        _name: &str,
+        _size_hint: usize,
+    ) -> Result<impl DerefMut<Target = [u8]> + 'b> {
+        Ok(&mut [][..])
+    }
+
     fn get_image_buffer(
         &mut self,
         image_name: &str,

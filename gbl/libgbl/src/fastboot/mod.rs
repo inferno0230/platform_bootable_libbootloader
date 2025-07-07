@@ -1118,7 +1118,7 @@ pub(crate) mod test {
         },
         constants::KiB,
         constants::KERNEL_ALIGNMENT,
-        ops::test::{slot, FakeGblOps, FakeGblOpsStorage},
+        ops::test::{into_refmut_bytes, slot, FakeGblOps, FakeGblOpsStorage},
         slots::SlotsMetadata,
         tests::AlignedBuffer,
         Os,
@@ -1135,8 +1135,12 @@ pub(crate) mod test {
     use gbl_storage::GPT_GUID_LEN;
     use liberror::Error;
     use spin::{Mutex, MutexGuard};
-    use std::ffi::CString;
-    use std::{collections::VecDeque, io::Read};
+    use std::{
+        cell::RefCell,
+        collections::{HashMap, VecDeque},
+        ffi::CString,
+        io::Read,
+    };
     use zerocopy::IntoBytes;
 
     /// A test implementation of [InfoSender] and [OkaySender].
@@ -3164,6 +3168,84 @@ pub(crate) mod test {
         let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
         let (ramdisk, _, kernel, _) = test_fastboot_boot_slot('b', &mut load_buffer);
         checks_loaded_v2_slot_b_normal_mode(ramdisk, kernel);
+    }
+
+    #[test]
+    fn test_fastboot_boot_reentrant() {
+        // Tests that "fastboot boot" is reentrant.
+        let mut storage = FakeGblOpsStorage::default();
+        let vbmeta = CString::new(format!("vbmeta_a")).unwrap();
+        let vbmeta_img = read_test_data(format!("vbmeta_v4_v4_init_boot_a.img"));
+        storage.add_raw_device(&vbmeta, vbmeta_img);
+
+        // Use preloaded buffers so that we can test that `GblOps::get_buffer()` allows backend
+        // to handle buffer acquire and release instead of leaking.
+        let preloaded = vec![
+            ("vendor_kernel_boot_a", "vendor_kernel_boot_a.img"),
+            ("vendor_boot_a", "vendor_boot_v4_a.img"),
+            ("init_boot_a", "init_boot_a.img"),
+        ];
+        let buffers = HashMap::<&str, RefCell<Vec<u8>>>::from_iter(
+            preloaded.iter().map(|(p, f)| (p as _, read_test_data(f).into())),
+        );
+        let get_buffer_handler =
+            |n: &str, _| Ok(into_refmut_bytes(buffers.get(n).ok_or(Error::NotFound)?.borrow_mut()));
+
+        let mut gbl_ops = default_test_gbl_ops(&storage);
+        gbl_ops.get_buffer_handler = Some(&get_buffer_handler);
+        gbl_ops.current_slot = Some(Ok(slot('a')));
+        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+
+        // "fastboot boot boot_v2_a.img" should failed.
+        let data = read_test_data("boot_v2_a.img");
+        listener.add_usb_input(format!("download:{:#x}", data.len()).as_bytes());
+        listener.add_usb_input(&data);
+        listener.add_usb_input(b"boot");
+
+        // "fastboot boot boot_no_ramdisk_v4_a.img", from the same state, should succeed.
+        let data = read_test_data("boot_no_ramdisk_v4_a.img");
+        listener.add_usb_input(format!("download:{:#x}", data.len()).as_bytes());
+        listener.add_usb_input(&data);
+        listener.add_usb_input(b"boot");
+        listener.add_usb_input(b"continue");
+
+        let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let res = block_on(run_gbl_fastboot_stack::<2>(
+            &mut gbl_ops,
+            buffers,
+            Some(&mut TestLocalSession::default()),
+            Some(usb),
+            Some(tcp),
+            &mut load_buffer[..],
+        ));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"DATA00004000",
+                b"OKAY",
+                b"FAILAvbSlotVerifyError(Verification(None))",
+                b"DATA00002000",
+                b"OKAY",
+                b"INFOBoot image as Android slot a",
+                b"OKAYA",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+
+        let (ramdisk, _, kernel, _) = res.split_loaded_android(&mut load_buffer[..]).unwrap();
+        assert_eq!(kernel, read_test_data("kernel_a.img"));
+        assert!(ramdisk.starts_with(
+            &[
+                read_test_data("vendor_ramdisk_a.img"),
+                read_test_data("vendor_kernel_a.img"),
+                read_test_data("generic_ramdisk_a.img"),
+            ]
+            .concat()
+        ));
     }
 
     #[test]
