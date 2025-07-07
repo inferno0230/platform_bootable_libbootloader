@@ -16,6 +16,24 @@
       "message": "Looks fine. If you wanted to improve further, you could make it so that you record the level you raised to. `new` would still be unsafe, but `new_stacked` could be safe, so only the initial `new` in any region would ever need to be unsafe.",
       "revId": "8ee46837d7ae4b42c3989f660c123194b4d18193",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e63c15_83c04579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-07T16:03:31Z",
+      "side": 1,
+      "message": "Ack thanks, that might also add some extra requirements on the non-scoped APIs (e.g. prohibiting mix-and-match raw `TplControl` with the `TplScope` APIs, otherwise the recorded TPL in a stack might not actually be the current TPL), so for now I\u0027ll leave it as-is, but will keep this option in mind in case we end up using `new_stacked()` often enough to make this tradeoff.",
+      "parentUuid": "63fa2a06_4397329b",
+      "revId": "8ee46837d7ae4b42c3989f660c123194b4d18193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
