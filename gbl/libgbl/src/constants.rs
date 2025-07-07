@@ -17,7 +17,12 @@
 // TODO(b/380392958) Cleanup other used of the constants. Move them here as well.
 
 use arrayvec::ArrayString;
-use core::fmt::{Debug, Display, Formatter};
+use crate::partition::RawName;
+use core::{
+    ffi::CStr,
+    fmt::{Debug, Display, Formatter, Write},
+};
+use liberror::Error;
 use static_assertions::const_assert_eq;
 use zbi::ZBI_ALIGNMENT_USIZE;
 
@@ -120,5 +125,130 @@ impl ImageType {
 impl Display for ImageType {
     fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
         write!(f, "{}", self.name())
+    }
+}
+
+/// Represents a standard boot image.
+// TODO(b/430068343): Migrate `ImageType` to use this type.
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
+pub enum Image {
+    /// boot
+    Boot,
+    /// vendor_boot
+    VendorBoot,
+    /// vendor_kernel_boot
+    VendorKernelBoot,
+    /// init_boot,
+    InitBoot,
+    /// dtb
+    Dtb,
+    /// dtbo
+    Dtbo,
+    /// pVM firmware data
+    Pvmfw,
+    /// Platform specific image.
+    PlatformSpecific(RawName),
+}
+
+use crate::android_boot::load::SlotSuffix;
+
+impl Image {
+    /// Returns slotless partition name.
+    pub fn name(&self) -> &str {
+        self.name_cstr().to_str().unwrap()
+    }
+
+    /// Returns slotless partition name.
+    pub fn name_cstr(&self) -> &CStr {
+        match self {
+            Self::Boot => c"boot",
+            Self::VendorBoot => c"vendor_boot",
+            Self::VendorKernelBoot => c"vendor_kernel_boot",
+            Self::InitBoot => c"init_boot",
+            Self::Dtb => c"dtb",
+            Self::Dtbo => c"dtbo",
+            Self::Pvmfw => c"pvmfw",
+            Self::PlatformSpecific(v) => v.to_cstr(),
+        }
+    }
+
+    /// Returns the slotted name.
+    pub fn slotted(&self, slot: u8) -> Result<PartitionImageName, Error> {
+        let mut res = ArrayString::new_const();
+        write!(res, "{}{}", self.name(), &SlotSuffix::new(slot)? as &str).unwrap();
+        Ok(res)
+    }
+}
+
+/// Represents the buffer type
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
+pub enum BufferType {
+    /// Designated load buffer for individual image.
+    ImageLoad(Image),
+    /// Preloaded image by earlier firmware.
+    ImagePreloaded {
+        /// Image type
+        img: Image,
+        /// Slot
+        slot: u8,
+    },
+    /// Designated load buffer for finalized pvmfw
+    PvmfwData,
+    /// Designated load buffer for finalized kernel.
+    KernelLoad,
+    /// Designated load buffer for finalized ramdisk.
+    RamdiskLoad,
+    /// Designated load buffer for finalized FDT.
+    FdtLoad,
+    /// Designated monolithic buffer for loading everything.
+    MonolithicLoad,
+}
+
+/// Type alias buffer type name
+pub type BuferTypeName = ArrayString<{ IMAGE_NAME_MAX_LEN * 2 }>;
+
+impl BufferType {
+    /// Returns a name for the item.
+    pub fn name(&self) -> Result<BuferTypeName, Error> {
+        let mut res = ArrayString::new_const();
+        match self {
+            Self::ImageLoad(v) => write!(res, "{}_load", v.name()),
+            Self::ImagePreloaded { img, slot } => write!(res, "{}_preloaded", img.slotted(*slot)?),
+            Self::PvmfwData => write!(res, "pvmfw_data"),
+            Self::KernelLoad => write!(res, "kernel_load"),
+            Self::RamdiskLoad => write!(res, "ramdisk_load"),
+            Self::FdtLoad => write!(res, "fdt_load"),
+            Self::MonolithicLoad => write!(res, "os_load"),
+        }?;
+        Ok(res)
+    }
+
+    /// Construct a `Self::ImagePreloaded` type.
+    pub fn preloaded(img: Image, slot: u8) -> Self {
+        Self::ImagePreloaded { img, slot }
+    }
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+
+    #[test]
+    fn test_slotted_image_name() {
+        assert_eq!(&Image::Boot.slotted(0).unwrap(), "boot_a");
+        assert_eq!(&Image::Boot.slotted(1).unwrap(), "boot_b");
+    }
+
+    #[test]
+    fn test_load_preloaded_image_name() {
+        assert_eq!(&BufferType::ImageLoad(Image::Boot).name().unwrap(), "boot_load");
+        assert_eq!(
+            &BufferType::ImagePreloaded { img: Image::Boot, slot: 0 }.name().unwrap(),
+            "boot_a_preloaded"
+        );
+        assert_eq!(
+            &BufferType::ImagePreloaded { img: Image::Boot, slot: 1 }.name().unwrap(),
+            "boot_b_preloaded"
+        );
     }
 }
