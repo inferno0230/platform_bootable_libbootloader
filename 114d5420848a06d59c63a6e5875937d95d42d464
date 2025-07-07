@@ -16,6 +16,23 @@
       "message": "Please take time to review this patch, thank you very much.",
       "revId": "114d5420848a06d59c63a6e5875937d95d42d464",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a92cd3cf_990b840d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4007682
+      },
+      "writtenOn": "2025-07-07T10:44:49Z",
+      "side": 1,
+      "message": "Marked as unresolved.",
+      "revId": "114d5420848a06d59c63a6e5875937d95d42d464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
