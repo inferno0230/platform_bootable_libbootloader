@@ -52,6 +52,24 @@
       "parentUuid": "d41db0de_6c9def13",
       "revId": "485d9da8ee8896487a2ed471bffa5fab312dde17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c5abb5_36d6aac8",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-07T17:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "115e6905_4d8d3679",
+      "revId": "485d9da8ee8896487a2ed471bffa5fab312dde17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
