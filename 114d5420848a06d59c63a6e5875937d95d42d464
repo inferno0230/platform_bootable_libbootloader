@@ -33,6 +33,29 @@
       "message": "Marked as unresolved.",
       "revId": "114d5420848a06d59c63a6e5875937d95d42d464",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af61100_349288b1",
+        "filename": "gbl/libefi_types/defs/protocols/dt_fixup_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-07T16:54:19Z",
+      "side": 1,
+      "message": "Thanks for the thoroughness of your commit message!\n\nI\u0027d like to understand the context a bit more, is the compiler complaining when you try to build GBL itself, or when you use this header to build your UEFI firmware?\n\nMy main concern is that we probably *should* be using this field, i.e. GBL might want to check this value and the firmware should be setting it. If we add some code to GBL to verify that this protocol revision is \u003e\u003d the value we expect, would that solve your issue?\n\n(Apologies if you\u0027ve already spoken to Ram or Dmitrii about this, if you have feel free to ignore my comment here for now and they will fill me in)",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "114d5420848a06d59c63a6e5875937d95d42d464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
