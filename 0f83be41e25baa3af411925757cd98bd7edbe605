@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a4ed07c_df882e6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-07T16:33:06Z",
+      "side": 1,
+      "message": "One thing is that for gdb debug target, we need to turn off optimization, this will result in high stack usage and unacceptably slow fastboot-TCP for download, which may cause dev features to be unusable for dev flows. We probably still need a target with dev features but as optimized as prod build. dev_prod/userdebug sounds like a good concept.",
+      "parentUuid": "f8b011a6_3b74468b",
+      "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fad4d5c_599e42ed",
         "filename": "gbl/efi/app/main.rs",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "writtenOn": "2025-07-04T14:42:02Z",
       "side": 1,
       "message": "Q: On x86, `rcx` is used to pass `image_base` from the debugger to GBL. I cannot see anything similar here, how is this expected to work on aarch64? Should we wait for x86 as well?",
+      "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f04f68_fdafff12",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-07T16:33:06Z",
+      "side": 1,
+      "message": "My understanding is that this needs to be used with the EDK approach. Users need to manually monitor the device to make sure it already runs into the EFI app, then press Ctrl-C in gdb within 10 seconds, then run the debug script to load symbols. The script scans a particular hardcoded memory range on the system for EFI_SYSTEM_TABLE_POINTER struct to get the load address.\n\nIt is possible to adapt the same custom approach for aarch64 by using aarch64 specific registers. The gdb debug script will need to query target architecture to get/set the right registers. The debugger can similarly make itself ready without user intervention. I personally prefer this for its better automation but either way works.",
+      "parentUuid": "67c6527d_8ada97cf",
       "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
