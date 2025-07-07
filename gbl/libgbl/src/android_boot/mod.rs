@@ -15,7 +15,7 @@
 //! Android boot support.
 
 use crate::{
-    constants::{FDT_ALIGNMENT, KERNEL_ALIGNMENT},
+    constants::{Image, FDT_ALIGNMENT, KERNEL_ALIGNMENT},
     device_tree::{
         DeviceTreeComponentSource, DeviceTreeComponentType, DeviceTreeComponentsRegistry,
     },
@@ -42,14 +42,14 @@ use misc::{AndroidBootMode, BootloaderMessage};
 use safemath::SafeNum;
 
 mod avf;
-use avf::{pkvm_describe_pvmfw_resvmem, pvmfw_place_in_memory, DEFAULT_PVMFW_PART_NAME_CSTR};
+use avf::{pkvm_describe_pvmfw_resvmem, pvmfw_place_in_memory};
 
 pub mod vboot;
 pub use vboot::{avb_verify_slot, PartitionsToVerify};
 
 pub(crate) mod load;
 pub(crate) use load::get_kernel;
-use load::{android_load_verified, slotted_part, split, split_chunks, SlotSuffix};
+use load::{android_load_verified, split, split_chunks, SlotSuffix};
 
 /// Device tree bootargs property to store kernel command line.
 pub const BOOTARGS_PROP: &CStr = c"bootargs";
@@ -61,14 +61,14 @@ fn cstr_bytes_to_str(data: &[u8]) -> core::result::Result<&str, Error> {
 
 /// If this list is modified, make sure to update the `ReadPartitionsToVerify` documentation in
 /// `gbl/docs/gbl_efi_avb_protocol.md` accordingly.
-const STANDARD_PARTITIONS: &[&CStr] = &[
-    c"dtbo",
-    c"dtb",
-    DEFAULT_PVMFW_PART_NAME_CSTR,
-    c"boot",
-    c"init_boot",
-    c"vendor_boot",
-    c"vendor_kernel_boot",
+const STANDARD_PARTITIONS: &[Image] = &[
+    Image::Boot,
+    Image::VendorBoot,
+    Image::VendorKernelBoot,
+    Image::InitBoot,
+    Image::Dtb,
+    Image::Dtbo,
+    Image::Pvmfw,
 ];
 
 /// Loads Android images from the given slot on disk and fixes up bootconfig, commandline, and FDT.
@@ -82,12 +82,30 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
 ) -> Result<(&'a mut [u8], &'a mut [u8], &'a mut [u8], &'a mut [u8])> {
     // Performs libavb verification first.
 
-    let mut partitions = PartitionsToVerify::default();
+    // Collects preloaded partition buffers from the platform.
+    // We need to first store all buffers and then create slices from them. Because they are
+    // opaque objects that need to be dereferenced to yield slices.
+    // TODO(b/430068343): Also include vendor provided partitions for verification and update max
+    // array size.
+    let mut preloaded = vboot::ArrayMaxParts::new();
+    for part in STANDARD_PARTITIONS {
+        match ops.get_partition_buffer(*part) {
+            Ok((buf, pre)) => preloaded.push((part, buf, pre)),
+            Err(Error::NotFound) => {}
+            Err(e) => return Err(e.into()),
+        }
+    }
+
     // Adds all standard partitions on this device to verification. AVB will only verify
     // partitions that have a hash descriptor in the vbmeta. Others will be ignored.
+    let mut partitions = PartitionsToVerify::default();
     for part in STANDARD_PARTITIONS {
-        if ops.partition_size(&slotted_part(part.to_str().unwrap(), slot)?)?.is_some() {
-            partitions.try_push(part)?;
+        match preloaded.iter().find(|(n, _, _)| *n == part) {
+            Some((n, buf, true)) => partitions.try_push_preloaded(n.name_cstr(), &buf)?,
+            _ if ops.partition_size(&part.slotted(slot)?)?.is_some() => {
+                partitions.try_push(part.name_cstr())?
+            }
+            _ => {}
         }
     }
 
@@ -573,13 +591,14 @@ pub(crate) mod tests {
     use crate::{
         fastboot::test::{make_expected_usb_out, SharedTestListener, TestLocalSession},
         gbl_avb::state::{BootStateColor, KeyValidationStatus},
-        ops::test::{slot, FakeGblOps, FakeGblOpsStorage},
+        ops::test::{into_refmut_bytes, slot, FakeGblOps, FakeGblOpsStorage},
         tests::AlignedBuffer,
     };
     use bootparams::bootconfig::{BootConfigBuilder, BOOTCONFIG_TRAILER_SIZE};
     use libbuild_number::BUILD_NUMBER;
     use std::{
         ascii::escape_default,
+        cell::RefCell,
         collections::{BTreeMap, HashMap},
         ffi::CString,
         fs,
@@ -794,9 +813,21 @@ androidboot.veritymode=enforcing
         from_utf8(s).unwrap().split('\n').filter(|v| !v.is_empty()).collect::<Vec<_>>().join(" ")
     }
 
-    /// Helper for testing `android_load_verify_fixup` given a partition layout, target slot and
-    /// load buffer;
-    fn test_android_load_verify_fixup_with_buffer(
+    /// Tests `android_load_verify_fixup` succeeds with the given setup.
+    ///
+    /// # Args
+    ///
+    /// * `slot_nr`: Slot number.
+    /// * `partitions`: Partition data for disk.
+    /// * `preloaded`: Preloaded partitions.
+    /// * `unlock`: Unlock state.
+    /// * `rollback_idx`: Rollback index at location TEST_ROLLBACK_INDEX_LOCATION.
+    /// * `expected_kernel`: Expected loaded kernel.
+    /// * `expected_ramdisk`: Expected loaded ramdisk.
+    /// * `expected_bootconfig`: Expected fixed-up bootconfig.
+    /// * `expected_bootargs`: Expected fixed-up bootargs.
+    /// * `expected_fdt_property`: Expected fixed-up FDT properties.
+    fn test_android_load_verify_fixup_internal<'a>(
         slot_nr: u8,
         partitions: &[(String, String)],
         unlock: bool,
@@ -888,7 +919,7 @@ androidboot.veritymode=enforcing
         println!("Test loading with monolithic buffer");
         let mut load_buffer = AlignedBuffer::new(64 * 1024 * 1024, KERNEL_ALIGNMENT);
         let monolithic = LoadBuffer::Monolithic(&mut load_buffer[..]);
-        test_android_load_verify_fixup_with_buffer(
+        test_android_load_verify_fixup_internal(
             slot_nr,
             partitions,
             unlock,
@@ -907,7 +938,7 @@ androidboot.veritymode=enforcing
         let ramdisk = &mut AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
         let fdt = &mut AlignedBuffer::new(1 * 1024 * 1024, FDT_ALIGNMENT);
         let desinated = LoadBuffer::Designated { kernel, ramdisk, fdt };
-        test_android_load_verify_fixup_with_buffer(
+        test_android_load_verify_fixup_internal(
             slot_nr,
             partitions,
             unlock,
@@ -949,6 +980,7 @@ androidboot.veritymode=enforcing
                 true => expected_bootargs.to_string(),
                 _ => format!("{expected_bootargs} {}", bootconfig_to_bootarg(&expected_bootconfig)),
             };
+
             test_android_load_verify_fixup(
                 (u64::from(slot) - ('a' as u64)).try_into().unwrap(),
                 &partitions,
@@ -956,17 +988,10 @@ androidboot.veritymode=enforcing
                 rollback_idx,
                 expected_kernel,
                 expected_ramdisk,
-                &make_expected_bootconfig(
-                    &partitions,
-                    vbmeta,
-                    unlock,
-                    color,
-                    slot,
-                    expected_vendor_bootconfig,
-                ),
+                &expected_bootconfig,
                 &expected_bootargs,
                 expected_fdt_property,
-            )
+            );
         };
         // AVB verification passes in locked mode.
         println!("\n---sub test: AVB passes, locked mode---\n");
@@ -1603,6 +1628,54 @@ androidboot.veritymode=enforcing
             &[("/chosen", c"vendor_kernel", Some(b"1\0"))],
             true,
         );
+    }
+
+    #[test]
+    fn test_android_load_verify_fixup_with_image_buffers() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device(c"boot_a", vec![0; 1024]);
+        storage.add_raw_device(c"vendor_kernel_boot_a", vec![0; 1024]);
+        storage.add_raw_device(c"vendor_boot_a", read_test_data("vendor_boot_v4_a.img"));
+        storage.add_raw_device(c"init_boot_a", read_test_data("init_boot_a.img"));
+        storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v4_v4_init_boot_a.img"));
+
+        let image_buffers: Vec<(Image, RefCell<Vec<u8>>, bool)> = vec![
+            // Preloaded.
+            (Image::Boot, read_test_data("boot_no_ramdisk_v4_a.img").into(), true),
+            (Image::VendorKernelBoot, read_test_data("vendor_kernel_boot_a.img").into(), true),
+        ];
+        let get_image_load_hanlder = |img| {
+            let (_, buf, pre) = image_buffers.iter().find(|v| v.0 == img).ok_or(Error::NotFound)?;
+            Ok((into_refmut_bytes(buf.borrow_mut()), *pre))
+        };
+        let mut ops = default_test_gbl_ops(&storage);
+        ops.get_image_load_hanlder = Some(&get_image_load_hanlder);
+
+        let mut load = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let (ramdisk, _, kernel, _) =
+            android_load_verify_fixup(&mut ops, 0, false, (&mut load[..]).into()).unwrap();
+
+        let expected_bootconfig = make_expected_bootconfig(
+            &vec![
+                ("boot_a".into(), "boot_no_ramdisk_v4_a.img".into()),
+                ("vendor_kernel_boot_a".into(), "vendor_kernel_boot_a.img".into()),
+                ("vendor_boot_a".into(), "vendor_boot_v4_a.img".into()),
+                ("init_boot_a".into(), "init_boot_a.img".into()),
+            ],
+            "vbmeta_v4_v4_init_boot_a.img",
+            false,
+            BootStateColor::Green,
+            'a',
+            TEST_VENDOR_BOOTCONFIG,
+        );
+        let expected_ramdisk = &[
+            read_test_data("vendor_ramdisk_a.img"),
+            read_test_data("vendor_kernel_a.img"),
+            read_test_data("generic_ramdisk_a.img"),
+        ]
+        .concat();
+        check_ramdisk(ramdisk, expected_ramdisk, &expected_bootconfig);
+        assert_eq!(kernel, read_test_data("kernel_a.img"));
     }
 
     /// Helper for checking V2 image loaded from slot A and in normal mode.

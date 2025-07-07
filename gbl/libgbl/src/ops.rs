@@ -14,7 +14,7 @@
 
 //! GblOps trait that defines GBL callbacks.
 
-pub use crate::image_buffer::ImageBuffer;
+pub use crate::{constants::Image, image_buffer::ImageBuffer};
 use crate::{
     constants::ImageType,
     error::Result as GblResult,
@@ -337,6 +337,36 @@ pub trait GblOps<'a, 'd> {
         &mut self,
         buffer: &'c mut [u8],
     ) -> Result<Option<&'c [u8]>, Error>;
+
+    /// Gets platform reserved buffer for loading the given type of partition image.
+    ///
+    /// Implementation should always return the same and unique buffer for `img` until
+    /// `sync_partition_buffer()` is called. If caller has not dropped a previously returned
+    /// instance, implementation should return `Err(Error::NotReady)`.
+    ///
+    /// # Returns
+    ///
+    /// Returns `Err(Error::NotReady)`, if a previous returned instance is still in scope.
+    /// Returns `Err(Error::NotFound)`, if buffer is not found.
+    /// Returns `Ok((buffer, false))`, if buffer is found.
+    /// Returns `Ok((buffer, true))`, if buffer is found and contains preloaded data.
+    fn get_partition_buffer(
+        &self,
+        img: Image,
+    ) -> Result<(impl DerefMut<Target = [u8]> + 'a, bool), Error>;
+
+    /// Notifies the firmware to inspect or update memories returned by `get_partition_buffer()`.
+    ///
+    /// # Args
+    ///
+    /// * `sync_preloaded`: Set to true to request backend to re-sync preloaded partition buffer.
+    ///
+    /// # Returns
+    ///
+    /// Returns `Err(Error::NotReady)`, if some previously returned buffer is still in use.
+    fn sync_partition_buffer(&self, _sync_preloaded: bool) -> Result<(), Error> {
+        todo!()
+    }
 
     /// Get buffer for specific image of requested size.
     fn get_image_buffer(
@@ -693,6 +723,13 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         self.ops.avb_cert_read_permanent_attributes_hash()
     }
 
+    fn get_partition_buffer(
+        &self,
+        img: Image,
+    ) -> Result<(impl DerefMut<Target = [u8]> + 'a, bool), Error> {
+        self.ops.get_partition_buffer(img)
+    }
+
     fn get_image_buffer(
         &mut self,
         image_type: ImageType,
@@ -906,6 +943,7 @@ pub(crate) mod test {
     use avb_test::TestOps as AvbTestOps;
     use bootparams::commandline::CommandlineBuilder;
     use core::{
+        cell::RefMut,
         fmt::Write,
         ops::{Deref, DerefMut},
         time::Duration,
@@ -967,6 +1005,13 @@ pub(crate) mod test {
         fn deref(&self) -> &Self::Target {
             &self.0[..]
         }
+    }
+
+    /// Converts a ReMut of type that can dereference to &mut [u8] to RefMut<'_, [u8]>
+    pub(crate) fn into_refmut_bytes<'a>(
+        val: RefMut<'a, impl DerefMut<Target = [u8]>>,
+    ) -> RefMut<'a, [u8]> {
+        RefMut::map(val, |f| &mut f[..])
     }
 
     /// Fake [GblOps] implementation for testing.
@@ -1068,6 +1113,10 @@ pub(crate) mod test {
 
         /// Stores the inputs of `fastboot_set_lock()` call.
         pub set_lock_traces: Vec<(LockType, LockState)>,
+
+        /// Handler for `get_partition_buffer`
+        pub get_image_load_hanlder:
+            Option<&'a dyn Fn(Image) -> Result<(RefMut<'a, [u8]>, bool), Error>>,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -1329,6 +1378,13 @@ pub(crate) mod test {
             let (out, _) = buffer.split_at_mut(Self::GBL_TEST_AVF_SECRET_KEEPER_PUBLIC_KEY.len());
             out.copy_from_slice(Self::GBL_TEST_AVF_SECRET_KEEPER_PUBLIC_KEY);
             Ok(Some(out))
+        }
+
+        fn get_partition_buffer(
+            &self,
+            img: Image,
+        ) -> Result<(impl DerefMut<Target = [u8]> + 'a, bool), Error> {
+            self.get_image_load_hanlder.as_ref().ok_or(Error::NotFound)?(img)
         }
 
         fn get_image_buffer(
