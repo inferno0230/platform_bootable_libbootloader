@@ -376,6 +376,10 @@ mod test {
             unimplemented!();
         }
 
+        fn get_buffer(&self, _: &str, _: usize) -> Result<impl DerefMut<Target = [u8]> + 'a> {
+            Ok(&mut [][..])
+        }
+
         fn get_image_buffer(
             &mut self,
             _image_type: ImageType,
