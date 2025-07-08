@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2244fd97_10001516",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-08T17:34:27Z",
+      "side": 1,
+      "message": "Good point. In that case, we\u0027ll need to add \u0027c: \u0027a so that it can return reserved buffers as well",
+      "parentUuid": "90cb56cc_54d7ac6a",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 23
+      },
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cc3f0c0_f787ead0",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 4
@@ -96,6 +120,24 @@
       "writtenOn": "2025-07-08T14:20:08Z",
       "side": 1,
       "message": "This code always expect FW side to have the partitions preloaded which is not always correct because GBL clients may want to provide buffer for GBL to load the partition. Also having a reasonable hint is critical if ImageLoadingProtocol isn\u0027t implemented, so in-GBL allocation take place instead.\n\nAs been discussed before, we cannot do a reasonable guess on useful partition prefix size without `libavb` getting it from hash descriptor to avoid always reading the whole partition which is important for `locked` flow, so I\u0027m working now on doing this right inside avb ops `get_preloaded_partition` and going to get rid of `PartitionsToVerify` structure with preloaded data.\n\nCould we avoid handling preloaded partitions as a part of this stack, so we can do/discuss it separately?",
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b9020c_0566f959",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-08T17:34:27Z",
+      "side": 1,
+      "message": "Synced offline.\n\nWe have two scenarios to consider:\n1. UEFI firmware already preloads partitions before running GBL for optimization. \n2. UEFI firmware wants GBL to load partitions to specific memory it reserves.\n\nOne possible way to reconcile them is to either adds a flag to the returned buffer or use different name i.e. boot_a_preloaded vs boot_a_load, to indicate whether it\u0027s preloaded data or destination buffer.\n\n@dpursell@google.com",
+      "parentUuid": "7cc3f0c0_f787ead0",
       "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
