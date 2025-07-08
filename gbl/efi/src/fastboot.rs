@@ -17,7 +17,7 @@
 // `android_boot:android_boot_demo()` and `fuchsia_boot:fuchsia_boot_demo()` for
 // supported/unsupported features at the moment.
 
-use crate::utils::{get_platform_buffer_info, BufferInfo, SZ_MB};
+use crate::utils::SZ_MB;
 use alloc::{boxed::Box, vec::Vec};
 use core::{future::Future, mem::take, pin::Pin, str::from_utf8, time::Duration};
 use efi::{
@@ -287,23 +287,9 @@ impl<'a> PinFutContainer<'a> for VecPinFut<'a> {
 pub(crate) fn efi_gbl_fastboot_entry<'a, 'b, G: GblOps<'a, 'b>>(
     entry: &EfiEntry,
     fb: GblFastbootEntry<'_, G>,
-    fastboot_buffer_info: &mut Option<BufferInfo>,
 ) {
-    let img_type_fastboot = from_utf8(GBL_IMAGE_TYPE_FASTBOOT).unwrap();
-    // Checks if we have a reserved buffer for fastboot
-    // Note: `get_or_insert_with` lazily evaluates closure (only when insert is necessary).
-    let buffer = fastboot_buffer_info
-        .get_or_insert_with(|| get_platform_buffer_info(&entry, img_type_fastboot, 512 * SZ_MB));
-    let mut alloc;
-    let buffer = match buffer {
-        BufferInfo::Static(v) => &mut v[..],
-        BufferInfo::Alloc(sz) => {
-            alloc = vec![0u8; *sz];
-            efi_println!(entry, "Allocated {:#x} bytes for fastboot buffer.", alloc.len());
-            &mut alloc
-        }
-    };
-
+    let mem_name = from_utf8(GBL_IMAGE_TYPE_FASTBOOT).unwrap();
+    let mut buffer = ::efi::gbl_get_reserved_mem(mem_name, 0, 512 * SZ_MB).unwrap();
     let local = LocalFastbootSession::start(entry, Duration::from_millis(1))
         .inspect(|_| efi_println!(entry, "Starting local bootmenu."))
         .inspect_err(|e| efi_println!(entry, "Failed to start local bootmenu: {:?}", e))
@@ -351,8 +337,12 @@ pub(crate) fn efi_gbl_fastboot_entry<'a, 'b, G: GblOps<'a, 'b>>(
     // We currently only consider 1 parallel flash + 1 parallel download.
     // This can be made configurable if necessary.
     const GBL_FB_N: usize = 2;
-    let mut bufs = Vec::from_iter(buffer.chunks_exact_mut(buffer.len() / GBL_FB_N));
+    let buf_len = buffer.len();
+    let mut bufs = Vec::from_iter(buffer.chunks_exact_mut(buf_len / GBL_FB_N));
     let bufs = &(&mut bufs[..]).into();
     let mut fut = Box::pin(fb.run(bufs, VecPinFut::default(), local, usb, tcp));
     while poll(&mut fut).is_none() {}
+    drop(fut);
+    drop(buffer);
+    ::efi::gbl_release_reserved_mem(mem_name).unwrap();
 }

@@ -62,6 +62,11 @@ pub mod libc;
 #[cfg(not(test))]
 pub use allocation::EfiAllocator;
 
+#[cfg(not(test))]
+pub use protocol::gbl_efi_image_loading_managed::{
+    gbl_get_reserved_mem, gbl_release_reserved_mem, GblReservedMem,
+};
+
 /// The Android EFI protocol implementation of an A/B slot manager.
 pub mod ab_slots;
 /// Local fastboot/bootmenu support.
@@ -73,7 +78,7 @@ pub mod protocol;
 pub mod utils;
 
 #[cfg(not(test))]
-use core::{fmt::Write, panic::PanicInfo};
+use core::panic::PanicInfo;
 
 use core::{marker::PhantomData, ptr::null_mut, slice::from_raw_parts, time::Duration};
 use efi_types::{
@@ -325,10 +330,15 @@ impl<'a> BootServices<'a> {
         unsafe { efi_call!(self.boot_services.free_pages, buf as _, pages) }
     }
 
-    /// Wrapper of `EFI_BOOT_SERVICES.OpenProtocol()`.
-    pub fn open_protocol<T: ProtocolInfo>(&self, handle: DeviceHandle) -> Result<Protocol<'a, T>> {
+    /// Wrapper of `EFI_BOOT_SERVICES.OpenProtocol()` with custom open flags.
+    pub fn open_protocol_with_flags<T: ProtocolInfo>(
+        &self,
+        handle: DeviceHandle,
+        flag: u32,
+    ) -> Result<Protocol<'a, T>> {
         let mut out_handle: EfiHandle = null_mut();
-        // SAFETY: EFI_BOOT_SERVICES method call.
+        // SAFETY: `out_handle` and `image_handle` are for output/input only. They outlive the call
+        // and will not be retained.
         unsafe {
             efi_call!(
                 self.boot_services.open_protocol,
@@ -337,13 +347,18 @@ impl<'a> BootServices<'a> {
                 &mut out_handle as *mut _,
                 self.efi_entry.image_handle().0,
                 null_mut(),
-                EFI_OPEN_PROTOCOL_ATTRIBUTE_BY_HANDLE_PROTOCOL
+                flag
             )?;
         }
         // SAFETY: `EFI_SYSTEM_TABLE.OpenProtocol` returns a valid pointer to `T::InterfaceType`
         // on success. The pointer remains valid until closed by
         // `EFI_BOOT_SERVICES.CloseProtocol()` when Protocol goes out of scope.
         Ok(unsafe { Protocol::<T>::new(handle, out_handle as *mut _, self.efi_entry) })
+    }
+
+    /// Wrapper of `EFI_BOOT_SERVICES.OpenProtocol()`.
+    pub fn open_protocol<T: ProtocolInfo>(&self, handle: DeviceHandle) -> Result<Protocol<'a, T>> {
+        self.open_protocol_with_flags(handle, EFI_OPEN_PROTOCOL_ATTRIBUTE_BY_HANDLE_PROTOCOL)
     }
 
     /// Wrapper of `EFI_BOOT_SERVICES.CloseProtocol()`.

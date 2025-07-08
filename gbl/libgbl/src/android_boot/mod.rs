@@ -15,7 +15,7 @@
 //! Android boot support.
 
 use crate::{
-    constants::{FDT_ALIGNMENT, KERNEL_ALIGNMENT},
+    constants::{ImageType, FDT_ALIGNMENT, KERNEL_ALIGNMENT},
     device_tree::{
         DeviceTreeComponentSource, DeviceTreeComponentType, DeviceTreeComponentsRegistry,
     },
@@ -294,8 +294,11 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
 
     // Place pvmfw binary into reserved memory
     if images.pvmfw.len() > 0 {
-        let pvmfw_image_buf = pvmfw_place_in_memory(ops, images.pvmfw, [&[]; 4])?;
-        pkvm_describe_pvmfw_resvmem(&mut fdt, &pvmfw_image_buf)?;
+        pvmfw_place_in_memory(ops, images.pvmfw, [&[]; 4])?;
+        pkvm_describe_pvmfw_resvmem(
+            &mut fdt,
+            &ops.get_buffer(ImageType::PvmfwData.name(), 0).unwrap(),
+        )?;
         gbl_println!(ops, "AVF: init success");
     }
 

@@ -29,6 +29,7 @@ pub mod gbl_efi_avf;
 pub mod gbl_efi_fastboot;
 pub mod gbl_efi_fastboot_usb;
 pub mod gbl_efi_image_loading;
+pub mod gbl_efi_image_loading_managed;
 pub mod gbl_efi_os_configuration;
 pub mod loaded_image;
 pub mod random_number_generator;

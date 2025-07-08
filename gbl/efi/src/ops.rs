@@ -562,8 +562,19 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         }
     }
 
+    #[cfg(test)]
     fn get_buffer(&self, _: &str, _: usize) -> Result<impl DerefMut<Target = [u8]> + 'b> {
         Err::<&mut [u8], _>(Error::NotFound)
+    }
+
+    #[cfg(not(test))]
+    fn get_buffer(&self, name: &str, sz: usize) -> Result<impl DerefMut<Target = [u8]> + 'b> {
+        efi::protocol::gbl_efi_image_loading_managed::gbl_get_reserved_mem(name, sz, 0)
+    }
+
+    #[cfg(not(test))]
+    fn clear_buffer(&self, name: &str) -> Result<()> {
+        efi::protocol::gbl_efi_image_loading_managed::gbl_release_reserved_mem(name)
     }
 
     fn get_image_buffer(
