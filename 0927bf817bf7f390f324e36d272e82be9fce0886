@@ -109,6 +109,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a35251fb_0edf0423",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-08T22:37:34Z",
+      "side": 1,
+      "message": "optional: could we use `ArrayVec` here instead to simplify usage slightly?",
+      "range": {
+        "startLine": 93,
+        "startChar": 23,
+        "endLine": 93,
+        "endChar": 67
+      },
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cc3f0c0_f787ead0",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 4
@@ -138,6 +161,52 @@
       "side": 1,
       "message": "Synced offline.\n\nWe have two scenarios to consider:\n1. UEFI firmware already preloads partitions before running GBL for optimization. \n2. UEFI firmware wants GBL to load partitions to specific memory it reserves.\n\nOne possible way to reconcile them is to either adds a flag to the returned buffer or use different name i.e. boot_a_preloaded vs boot_a_load, to indicate whether it\u0027s preloaded data or destination buffer.\n\n@dpursell@google.com",
       "parentUuid": "7cc3f0c0_f787ead0",
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853c2e0e_e44ec8a3",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-08T22:37:34Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 102,
+        "startChar": 35,
+        "endLine": 102,
+        "endChar": 45
+      },
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a38468d_0609b494",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-08T22:37:34Z",
+      "side": 1,
+      "message": "This seems to put a non-trivial implementation burden on the backend, it\u0027s not a huge deal since our only real backends are UEFI and test fixtures, but could some of this responsibility be pulled into the caller? e.g. ideally the backend wouldn\u0027t have to worry about repeated calls and libgbl will only call `get_buffer()` once per usage - that way if a backend wants to allocate they can just allocate each time, and if they have a static buffer they can just return that buffer each time.",
+      "range": {
+        "startLine": 343,
+        "startChar": 8,
+        "endLine": 344,
+        "endChar": 45
+      },
       "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
