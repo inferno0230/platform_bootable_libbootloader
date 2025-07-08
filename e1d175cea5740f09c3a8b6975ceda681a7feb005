@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c851b234_472f35cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-08T17:40:13Z",
+      "side": 1,
+      "message": "This is what I experimented with for separate kernel/ramdisk/fdt support. It hasn\u0027t been adapted to the new API in https://r.android.com/3687332 I\u0027m trying to make. But since the buffer is prepared before entering android_main, the flow should be similar. PTAL, if this can meet the requirement, we can consider adding this first.",
+      "revId": "e1d175cea5740f09c3a8b6975ceda681a7feb005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
