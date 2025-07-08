@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddcf4d4f_b8866dd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-08T07:25:23Z",
+      "side": 1,
+      "message": "The next patch in chain is an example of full integration with image loading protocol",
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ffd8d9_d657dde7",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-08T07:25:23Z",
+      "side": 1,
+      "message": "Note: It\u0027s possible to get load buffer within the function using the new API. But one current difficulty is that it\u0027s not easy to return them because the type is opaque. A possible solution is to return (name, range) pair instead of buffer directly and let the caller get the slice.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "555e6f23_533ef17a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/mod.rs",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "///\n/// Note: It\u0027s possible to get load buffer within the function using the new\n/// API. But one current difficulty is that it\u0027s not easy to return them\n/// because the type is opaque. A possible solution is to return an index\n/// and length instead of slices.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
