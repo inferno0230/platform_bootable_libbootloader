@@ -251,6 +251,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5578a33c_91b2cdda",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-09T21:52:40Z",
+      "side": 1,
+      "message": "\u003e In constants.rs, I now adapted ImageType into Image to only represents standard boot images and also introduced a BufferType that allow distinguishing between various buffer types such as destination/preloaded/finalized fixup buffers. The code here now explicitly requests the preloaded buffers to avoid conflicting with designated load buffers for individual imgaes.\n\nThanks, it looks good.\n\nI have an alignment-related question. With the former `ImageBuffer` return type we were able to ensure proper alignment and size alignment is returned by `ImageBuffer`-builtin logic (so not adding additional burden on ops-backend). With the proposed approach we seems to have to do so on GBL loader app level, so this logic is getting a bit splitted, since fallback allocation on GBL-ops side is definitely needs to know the required alignment.",
+      "parentUuid": "39124fee_9648f5e4",
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "853c2e0e_e44ec8a3",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 4
