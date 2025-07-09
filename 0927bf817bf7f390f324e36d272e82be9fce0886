@@ -107,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "801bfeba_bbab8ae3",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-09T18:41:22Z",
+      "side": 1,
+      "message": "Done. It should be doable to avoid passing load buffers separately, the return type will need to be reworked. This will be investigated in the future further.",
+      "parentUuid": "2244fd97_10001516",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 23
+      },
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a35251fb_0edf0423",
@@ -120,6 +144,30 @@
       "writtenOn": "2025-07-08T22:37:34Z",
       "side": 1,
       "message": "optional: could we use `ArrayVec` here instead to simplify usage slightly?",
+      "range": {
+        "startLine": 93,
+        "startChar": 23,
+        "endLine": 93,
+        "endChar": 67
+      },
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d993cba_595aeb72",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-09T18:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35251fb_0edf0423",
       "range": {
         "startLine": 93,
         "startChar": 23,
@@ -167,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7157a00_72341a6f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-09T18:41:22Z",
+      "side": 1,
+      "message": "In constants.rs, I now adapted `ImageType` into `Image` to only represents standard boot images and also introduced a `BufferType` that allow distinguishing between various buffer types such as destination/preloaded/finalized fixup buffers. The code here now explicitly requests the preloaded buffers to avoid conflicting with designated load buffers for individual imgaes.",
+      "parentUuid": "50b9020c_0566f959",
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "853c2e0e_e44ec8a3",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 4
@@ -178,6 +244,30 @@
       "writtenOn": "2025-07-08T22:37:34Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 102,
+        "startChar": 35,
+        "endLine": 102,
+        "endChar": 45
+      },
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d00e15_e53e9146",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-09T18:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "853c2e0e_e44ec8a3",
       "range": {
         "startLine": 102,
         "startChar": 35,
@@ -213,6 +303,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02458d8c_804e0fc2",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-09T18:41:22Z",
+      "side": 1,
+      "message": "It is possible to implement a global table in libgbl to cache the return buffers so that get_buffer() is only effectively called once and data is maintained. In the current state, I find it easier to do this in backend because the usage context is clearer. For example, for unittest where everything is local, the backend is as simple as a local `HashMap\u003c\u0026str, RefCell\u003cVec\u003cu8\u003e\u003e` on stack so no global varaible needed, which makes test easier. In EFI, we are allowed to use heap/mutex to help implement global table, which would otherwise mandate these dependencies in libgbl. But if in the future we need to implement similar backend logic many times then we can consider adding generic support in libgbl",
+      "parentUuid": "9a38468d_0609b494",
+      "range": {
+        "startLine": 343,
+        "startChar": 8,
+        "endLine": 344,
+        "endChar": 45
+      },
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c379d9b4_739c4f47",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 4
@@ -224,6 +338,24 @@
       "writtenOn": "2025-07-08T14:20:08Z",
       "side": 1,
       "message": "How would the caller side understand whether the returned buffer has been initialized (e.g partition preloaded) on the FW side? The same is applicable to the protocol layer. I think image loading protocol needs to be extended to support that case.",
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bbcde96_0f9f992e",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-09T18:41:22Z",
+      "side": 1,
+      "message": "Done. Changed to BufferType which can distinguish between destination/preloaded buffers.",
+      "parentUuid": "c379d9b4_739c4f47",
       "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -241,6 +373,24 @@
       "writtenOn": "2025-07-08T14:20:08Z",
       "side": 1,
       "message": "Cound we use ImageType rather than raw string here the same way it\u0027s done for `get_image_buffer`?",
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4352e08f_1d54939a",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-09T18:41:22Z",
+      "side": 1,
+      "message": "Done. A BufferType type is introduced and used here.",
+      "parentUuid": "1cbbc020_e2b8f45a",
       "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
