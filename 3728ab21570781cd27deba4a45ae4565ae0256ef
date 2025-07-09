@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "615947a5_6a92bb63",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-09T17:03:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "82e8faee_eb3b72d9",
+      "range": {
+        "startLine": 231,
+        "startChar": 53,
+        "endLine": 231,
+        "endChar": 54
+      },
+      "revId": "3728ab21570781cd27deba4a45ae4565ae0256ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93943808_0489f101",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I think if vendor care enough to implement image loading protocol and specify any of these 3 buffers, it shouldn\u0027t be too difficult for them to specify the rest of them. It\u0027s ok if they don\u0027t have a fixed buffer because the protocol allows specifying allocation size. We don\u0027t handle the latter case for now but once I migrate to new APIs this will come naturally.",
       "parentUuid": "93943808_0489f101",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 75
+      },
+      "revId": "3728ab21570781cd27deba4a45ae4565ae0256ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69b7830_c2f372fb",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-09T17:03:31Z",
+      "side": 1,
+      "message": "Ack sg",
+      "parentUuid": "fed84c89_6bce898a",
       "range": {
         "startLine": 233,
         "startChar": 0,

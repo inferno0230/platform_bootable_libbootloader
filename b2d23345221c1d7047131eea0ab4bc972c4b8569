@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45be2e05_aeb5103b",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-09T17:03:31Z",
+      "side": 1,
+      "message": "optional: rather than 2 `unreachable!()` sections, it might help readability to combine them into a `match` e.g. something like:\n\n```\nlet load \u003d match load {\n  LoadBuffer::Designated { ... } \u003d\u003e {\n    let (ramdisk, remains) \u003d ...;\n    // We are using designated load buffers, return directly.\n    return Ok(...);\n  }\n  LoadBuffer::Monolithic(load) \u003d\u003e load\n}\n```",
+      "range": {
+        "startLine": 304,
+        "startChar": 3,
+        "endLine": 304,
+        "endChar": 68
+      },
+      "revId": "b2d23345221c1d7047131eea0ab4bc972c4b8569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
