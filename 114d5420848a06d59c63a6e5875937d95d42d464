@@ -121,6 +121,30 @@
       },
       "revId": "114d5420848a06d59c63a6e5875937d95d42d464",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8324f478_3ae51127",
+        "filename": "gbl/libefi_types/defs/protocols/dt_fixup_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2010302
+      },
+      "writtenOn": "2025-07-09T02:25:34Z",
+      "side": 1,
+      "message": "https://r.android.com/3688079\nThis solution looks good. If it can be incorporated into the official library, it should be able to effectively solve the problem.",
+      "parentUuid": "0d7b8135_7110feaa",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "114d5420848a06d59c63a6e5875937d95d42d464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
