@@ -269,6 +269,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b21b482b_2d156c1a",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-09T23:30:33Z",
+      "side": 1,
+      "message": "\u003e Flag looks like a preferable option for me. Otherwise FW side implementation will have to check image name tail which is error prone and not ideal from performance perspective.\n\nThanks for the input. I\u0027ll make a doc for us to discuss the detail further.\n\n\u003e I have an alignment-related question... \n\nLooks like we currently handle ImageBuffer alignment in efi GblOps implementation https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d224-227. We can do the same. I now added a `fn alignment()` function in advance and we\u0027ll use it later.",
+      "parentUuid": "5578a33c_91b2cdda",
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "853c2e0e_e44ec8a3",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 4

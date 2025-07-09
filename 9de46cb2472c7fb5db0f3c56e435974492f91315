@@ -16,6 +16,24 @@
       "message": "Should this be `PvmfwDataLoad` as well? I can update `sun`/`canoe` side with the new name if needed.",
       "revId": "9de46cb2472c7fb5db0f3c56e435974492f91315",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97bae684_02c6c36d",
+        "filename": "gbl/libgbl/src/constants.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-09T23:30:33Z",
+      "side": 1,
+      "message": "Done. Since now there is a possibility we need to update the API, let\u0027s wait until it\u0027s finalized.",
+      "parentUuid": "f2600088_9e30d144",
+      "revId": "9de46cb2472c7fb5db0f3c56e435974492f91315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
