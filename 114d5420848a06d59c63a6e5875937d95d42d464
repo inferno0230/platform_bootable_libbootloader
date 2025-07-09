@@ -97,6 +97,30 @@
       },
       "revId": "114d5420848a06d59c63a6e5875937d95d42d464",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7b8135_7110feaa",
+        "filename": "gbl/libefi_types/defs/protocols/dt_fixup_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-09T00:58:25Z",
+      "side": 1,
+      "message": "Thanks, I understand what the code is doing, what I\u0027m thinking is that this compiler warning is actually pointing out a valid concern - we should be using this `revision` data, so silencing the warning by telling it the data is unused is not the right approach.\n\nI\u0027ve posted a potential alternative at https://r.android.com/3688079 where we start properly checking this field in GBL, would this solve your issue?",
+      "parentUuid": "12e0103f_c3416748",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "114d5420848a06d59c63a6e5875937d95d42d464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
