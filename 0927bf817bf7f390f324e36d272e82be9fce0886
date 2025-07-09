@@ -233,6 +233,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39124fee_9648f5e4",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-09T21:41:43Z",
+      "side": 1,
+      "message": "\u003e One possible way to reconcile them is to either adds a flag to the returned buffer or use different name i.e. boot_a_preloaded vs boot_a_load, to indicate whether it\u0027s preloaded data or destination buffer.\n\nFlag looks like a preferable option for me. Otherwise FW side implementation will have to check image name tail which is error prone and not ideal from performance perspective.\n\nAnother option I can think of is to introduce separate UEFI method for preloaded buffers like `get_image_buffer_preloaded`, but use the same image name. If we do so we can avoid passing fake size by GBL which is always suppose to be 0 for preloaded buffers since heap allocation fallback doesn\u0027t make a lot of sense in this case.",
+      "parentUuid": "b7157a00_72341a6f",
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "853c2e0e_e44ec8a3",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 4
