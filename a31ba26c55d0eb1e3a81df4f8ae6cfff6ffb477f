@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbac62b2_78389b39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2010302
+      },
+      "writtenOn": "2025-07-10T00:27:45Z",
+      "side": 1,
+      "message": "Please let me know after merging, thank you.",
+      "revId": "a31ba26c55d0eb1e3a81df4f8ae6cfff6ffb477f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
