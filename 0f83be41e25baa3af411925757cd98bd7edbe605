@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "544c9114_c80291c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-10T20:38:53Z",
+      "side": 1,
+      "message": "Synced offline. We can assume users are ok with debugging optimized build. Once we have toolchain 1.87 we can investigate mergining them into one target configuration. For reasons, see comment above ` target_json \u003d \"\"\"`",
+      "parentUuid": "0a4ed07c_df882e6a",
+      "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fad4d5c_599e42ed",
