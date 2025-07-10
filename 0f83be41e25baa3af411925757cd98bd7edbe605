@@ -89,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bcc60fc_ccb9f115",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2025-07-10T10:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fad4d5c_599e42ed",
+      "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67c6527d_8ada97cf",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "My understanding is that this needs to be used with the EDK approach. Users need to manually monitor the device to make sure it already runs into the EFI app, then press Ctrl-C in gdb within 10 seconds, then run the debug script to load symbols. The script scans a particular hardcoded memory range on the system for EFI_SYSTEM_TABLE_POINTER struct to get the load address.\n\nIt is possible to adapt the same custom approach for aarch64 by using aarch64 specific registers. The gdb debug script will need to query target architecture to get/set the right registers. The debugger can similarly make itself ready without user intervention. I personally prefer this for its better automation but either way works.",
       "parentUuid": "67c6527d_8ada97cf",
+      "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48bfbfc1_3d14644a",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2025-07-10T10:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59f04f68_fdafff12",
       "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
