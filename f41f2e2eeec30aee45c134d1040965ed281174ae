@@ -16,6 +16,24 @@
       "message": "If this is guaranteed by fastboot, then I think this feature should be tested in fastboot unit test  not here.\n\nHere we should be testing the opposite case, where extra data is appended behind the AVB hashfooter, so the footer is _not_ at the end of the partition. We should have a fallback method to discover the AVB hash footer in this case (the 4k page scan method I propose), and the test here should verify that gblsigntool can discover the AVB footer embedded in the middle of file.",
       "revId": "f41f2e2eeec30aee45c134d1040965ed281174ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb47fb5_25cfbefd",
+        "filename": "gbl/signtool/testdata/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-10T18:09:00Z",
+      "side": 1,
+      "message": "\u003e We should have a fallback method to discover the AVB hash footer in this case (the 4k page scan method I propose), and the test here should verify that gblsigntool can discover the AVB footer embedded in the middle of file.\n\nI tried a full image scan approach, but it hits the AVB footer magic inside the PE sections data, so detects the end of PE file within the image to scan from there. Confirmed it works with appended data after AVB footer. PTAL.",
+      "parentUuid": "5bae332c_be9c4b4b",
+      "revId": "f41f2e2eeec30aee45c134d1040965ed281174ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

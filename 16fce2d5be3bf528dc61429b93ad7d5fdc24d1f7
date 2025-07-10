@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb00268_02508f01",
+        "filename": "gbl/signtool/testdata/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-10T18:09:00Z",
+      "side": 1,
+      "message": "Do not have this cert added as a test data anymore.",
+      "parentUuid": "d3c28b04_db6026f3",
+      "revId": "16fce2d5be3bf528dc61429b93ad7d5fdc24d1f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d8196c0_15b12e33",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-23T16:46:08Z",
       "side": 1,
       "message": "The uefi signature should be appended after the AVB hashfooter right? How can the hash footer still be at the end of the partition in this state?",
+      "revId": "16fce2d5be3bf528dc61429b93ad7d5fdc24d1f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885d2a0a_d4ba31c3",
+        "filename": "gbl/signtool/testdata/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-10T18:09:00Z",
+      "side": 1,
+      "message": "Do not have `efisp.partition` added as a test data anymore.",
+      "parentUuid": "9d8196c0_15b12e33",
       "revId": "16fce2d5be3bf528dc61429b93ad7d5fdc24d1f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
