@@ -172,6 +172,30 @@
       },
       "revId": "5842b3a4209bcd7bcba63dbd709cf7a00c02c88b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb3cdc0_ecb22f75",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-10T23:38:48Z",
+      "side": 1,
+      "message": "OK I think the new approach should hopefully be better, we don\u0027t assume exclusive access anymore and protocols can be shared, with TPL locking mechanisms to guard access to any mutable data.",
+      "parentUuid": "2bbb49df_7454f6bc",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 87
+      },
+      "revId": "5842b3a4209bcd7bcba63dbd709cf7a00c02c88b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
