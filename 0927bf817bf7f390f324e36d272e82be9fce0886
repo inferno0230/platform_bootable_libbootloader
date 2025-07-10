@@ -287,6 +287,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ba879d6_05d3991e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-10T01:54:39Z",
+      "side": 1,
+      "message": "doc created go/gbl-image-loading-protocol-buffer-type",
+      "parentUuid": "b21b482b_2d156c1a",
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "853c2e0e_e44ec8a3",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 4
