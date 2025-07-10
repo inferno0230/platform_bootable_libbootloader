@@ -175,6 +175,24 @@
       "message": "This optimization [was introduced](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/toolchain/BUILD;l\u003d219-220) for dev target specifically to address software hashing being too slow, which is not the thing anymore since we [migrated](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3665271/) to HW accelerated hashing.\n\nIf we decide to enable debugging for the GBL dev target, we should explicitly define `-O0` instead of removing it this way — the current approach could be a bit fragile.",
       "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c4aadc_3c550a63",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2025-07-10T10:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "697f7dbd_2eea47f3",
+      "revId": "0f83be41e25baa3af411925757cd98bd7edbe605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
