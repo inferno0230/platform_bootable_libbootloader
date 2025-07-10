@@ -58,6 +58,7 @@ build_and_run_tests(
         "@gbl//libsafemath:libsafemath_test",
         "@gbl//libstorage:libstorage_test",
         "@gbl//libutils:test",
+        "@gbl//signtool:gblsigntool_test",
         "@zbi//:zbi_test",
     ],
 )
