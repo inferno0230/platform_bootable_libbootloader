@@ -34,6 +34,24 @@
       "parentUuid": "4fce01d6_d280230e",
       "revId": "41e5c6810c2c845c0d00b5c00cc006c8d9f1eb03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890231fb_9f2c412b",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-11T18:39:43Z",
+      "side": 1,
+      "message": "I see, AVB footer is always at the end of 4k aligned section, thanks for pointing this out. Reworked the solution to utilize this.\n\nStill checking the end of the buffer first, since once GBL is flashed (so footer is relocated), we have 2 avb footers within the image.",
+      "parentUuid": "773ab78c_dc04e604",
+      "revId": "41e5c6810c2c845c0d00b5c00cc006c8d9f1eb03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
