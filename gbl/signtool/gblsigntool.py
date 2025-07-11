@@ -56,6 +56,23 @@ OFFSET_SECTION_HEADER_POINTER_TO_RAW_DATA = 20
 
 CERTIFICATE_TABLE_IDX = 4
 
+BLOCK_SIZE = 4096
+
+
+def align_up(num, align):
+  """Return num rounded up to the next multiple of align."""
+  return (num + align - 1) // align * align
+
+
+def get_avb_footer(slice):
+  """Extract AVB footer from the end of the slice"""
+  if len(slice) >= AvbFooter.SIZE:
+    try:
+      return AvbFooter(slice[-AvbFooter.SIZE:])
+    except (LookupError, struct.error):
+      pass
+  return None
+
 
 def unpack_word(buf, off):
   """Unpacks a little-endian 2-byte word."""
@@ -142,6 +159,27 @@ class OptionalHeader:
     return unpack_int(self._buf, OFFSET_OPTIONAL_HDR_SIZE_OF_HEADERS)
 
 
+class SectionHeaders:
+  """Helper class for PE32/PE32+ section headers."""
+
+  def __init__(self, buf, number_of_sections):
+    self._buf = buf
+    self.number_of_sections = number_of_sections
+
+  def sections_data_offsets(self):
+    """Yields (start, end) for each section"""
+
+    for idx in range(self.number_of_sections):
+      off = idx * 40
+      data = unpack_int(
+          self._buf, off + OFFSET_SECTION_HEADER_POINTER_TO_RAW_DATA
+      )
+      size = unpack_int(
+          self._buf, off + OFFSET_SECTION_HEADER_SIZE_OF_RAW_DATA)
+
+      yield (data, data + size)
+
+
 class PEImage:
   """PE file parser."""
 
@@ -163,6 +201,13 @@ class PEImage:
     self._optional_header = OptionalHeader(
         self._buf[self._optional_header_offset:]
     )
+    self._section_headers = SectionHeaders(
+        self._buf[self._section_headers_offset:],
+        self._pe_header.number_of_sections())
+
+    # Ensure AVB footer can be found even if not at the image end
+    self.avb_footer = self._get_avb_footer_and_shrink()
+
     if self._optional_header.number_of_data_entries() < 5:
       raise PEError('PE Optional header data directories table is too small')
 
@@ -187,14 +232,6 @@ class PEImage:
   def erase_checksum(self):
     self._buf[self._checksum_offset:self._checksum_offset + 4] = 4 * b'\x00'
 
-  def get_avb_footer(self):
-    if len(self._buf) >= AvbFooter.SIZE:
-      try:
-        return AvbFooter(self._buf[-AvbFooter.SIZE:])
-      except (LookupError, struct.error):
-        pass
-    return None
-
   def authenticode_digest(self):
     data_directory_certificate_table_offset = (
         self._optional_header_offset
@@ -212,13 +249,7 @@ class PEImage:
             self._optional_header.size_of_headers(),
         ),
     ]
-    for idx in range(self._pe_header.number_of_sections()):
-      off = self._section_headers_offset + idx * 40
-      size = unpack_int(self._buf, off + OFFSET_SECTION_HEADER_SIZE_OF_RAW_DATA)
-      data = unpack_int(
-          self._buf, off + OFFSET_SECTION_HEADER_POINTER_TO_RAW_DATA
-      )
-      regions.append((data, data + size))
+    regions.extend(self._section_headers.sections_data_offsets())
     regions.sort(key=lambda e: e[0])
 
     # End junk
@@ -228,6 +259,45 @@ class PEImage:
     for begin, end in regions:
       hasher.update(self._buf[begin:end])
     return hasher.hexdigest()
+
+  def _pe_end_offset(self):
+    """
+    Returns the end offset of a PE file.
+
+    This is the maximum of:
+    - The end of the last section
+    - The end of the certificate table (if present)
+    """
+    cert_offset, cert_size = self._optional_header.data_entry(
+        CERTIFICATE_TABLE_IDX)
+    certs_end_offset = cert_offset + cert_size
+    sections_end_offset = max(
+        end for _, end in self._section_headers.sections_data_offsets())
+    return max(certs_end_offset, sections_end_offset)
+
+  def _get_avb_footer_and_shrink(self):
+    """
+    Searches for an AVB footer after the PE image and trims the buffer if found.
+    Handles cases where extra data is appended after flashing.
+    """
+    # Avoid scanning inside the PE binary
+    pe_end_offset_aligned = align_up(self._pe_end_offset(), BLOCK_SIZE)
+
+    # AVB footer must be at the end of a block-aligned slice
+    for offset in range(pe_end_offset_aligned, len(self._buf) + 1, BLOCK_SIZE):
+      footer = get_avb_footer(self._buf[:offset])
+      if footer is not None:
+        self._buf = self._buf[:offset]
+        if offset != len(self._buf):
+          print('WARNING: AVB footer found in the middle of the image, shrinking...')
+        return footer
+
+    # Fallback: check unaligned end
+    footer = get_avb_footer(self._buf)
+    if footer is not None:
+      print('WARNING: AVB footer found at a non-page-aligned buffer end')
+
+    return footer
 
 
 def gbl_info(args):
@@ -239,15 +309,14 @@ def gbl_info(args):
   gbl_image.erase_checksum()
   print('Authenticode digest (sha256):', gbl_image.authenticode_digest())
 
-  avb_footer = gbl_image.get_avb_footer()
-  if not avb_footer:
+  if not gbl_image.avb_footer:
     raise ValueError('No AVB footer found, image is unsigned')
 
   with tempfile.TemporaryDirectory() as temp_dir:
     gbl_efi = os.path.join(temp_dir, 'gbl.efi')
     with open(gbl_efi, 'wb') as f:
       f.write(gbl_image._buf)
-    gbl_image._buf = gbl_image._buf[:avb_footer.original_image_size]
+    gbl_image._buf = gbl_image._buf[:gbl_image.avb_footer.original_image_size]
     print(
         'Authenticode digest (without AVB footer):',
         gbl_image.authenticode_digest(),
@@ -263,9 +332,8 @@ def gbl_sign_one(gbl_image, output, avbtool_args):
   gbl_image = PEImage(gbl_bytes)
   gbl_image.erase_existing_win_certificates()
   gbl_image.erase_checksum()
-  avb_footer = gbl_image.get_avb_footer()
-  if avb_footer:
-    gbl_image._buf = gbl_image._buf[:avb_footer.original_image_size]
+  if gbl_image.avb_footer:
+    gbl_image._buf = gbl_image._buf[:gbl_image.avb_footer.original_image_size]
     print('Erased existing AVB footer')
   digest = gbl_image.authenticode_digest()
 
@@ -351,9 +419,8 @@ def gbl_remove(args):
   gbl_image = PEImage(gbl_bytes)
   gbl_image.erase_existing_win_certificates()
   gbl_image.erase_checksum()
-  avb_footer = gbl_image.get_avb_footer()
-  if avb_footer:
-    gbl_image._buf = gbl_image._buf[:avb_footer.original_image_size]
+  if gbl_image.avb_footer:
+    gbl_image._buf = gbl_image._buf[:gbl_image.avb_footer.original_image_size]
     print('Erased existing AVB footer')
   with open(args.output, 'wb') as f:
     f.write(gbl_image._buf)
