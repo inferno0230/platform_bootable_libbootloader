@@ -33,6 +33,7 @@ pub mod gbl_efi_fastboot;
 pub mod gbl_efi_fastboot_usb;
 pub mod gbl_efi_image_loading;
 pub mod gbl_efi_os_configuration;
+pub mod hash2;
 pub mod loaded_image;
 pub mod random_number_generator;
 pub mod riscv;
@@ -40,6 +41,8 @@ pub mod simple_network;
 pub mod simple_text_input;
 pub mod simple_text_output;
 pub mod timestamp;
+
+pub(crate) mod service_binding;
 
 /// ProtocolInfo provides GUID info and the EFI data structure type for a protocol.
 pub trait ProtocolInfo {
