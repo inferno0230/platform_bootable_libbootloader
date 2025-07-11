@@ -16,6 +16,24 @@
       "message": "Could you also check that the footer offset is multiple of 10, in other words validate that it is 1-k page aligned.",
       "revId": "41e5c6810c2c845c0d00b5c00cc006c8d9f1eb03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773ab78c_dc04e604",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-07-11T12:27:33Z",
+      "side": 1,
+      "message": "Typo, not 1-k. Validate 4-k block aligned. The reason being avbtools.py ensures the alignment https://cs.android.com/android/platform/superproject/main/+/main:external/avb/avbtool.py;l\u003d3564?q\u003dAppend_vbmeta_",
+      "parentUuid": "4fce01d6_d280230e",
+      "revId": "41e5c6810c2c845c0d00b5c00cc006c8d9f1eb03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
