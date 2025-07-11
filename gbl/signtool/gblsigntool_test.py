@@ -14,7 +14,7 @@
 # limitations under the License.
 #
 
-
+from contextlib import contextmanager
 from pathlib import Path
 import shutil
 import subprocess
@@ -43,6 +43,10 @@ class GblSigntoolTest(unittest.TestCase):
 
   def testInfo_success(self):
     Gblsigntool('info', TEST_EFI_PATH)
+
+  def testInfo_withTail_success(self):
+    with tmp_appended_tail(TEST_EFI_PATH) as test_efi_with_tail:
+      Gblsigntool('info', test_efi_with_tail)
 
   def testInfo_notPEImage_failure(self):
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -73,6 +77,10 @@ class GblSigntoolTest(unittest.TestCase):
 
   def testVerify_success(self):
     Gblsigntool('verify', TEST_EFI_PATH)
+
+  def testVerify_withTail_success(self):
+    with tmp_appended_tail(TEST_EFI_PATH) as test_efi_with_tail:
+      Gblsigntool('verify', test_efi_with_tail)
 
   def testVerify_pubkeyMismatch_failure(self):
     with self.assertRaises(subprocess.CalledProcessError):
@@ -142,6 +150,22 @@ class GblSigntoolTest(unittest.TestCase):
       shutil.unpack_archive(signed_zip, unpack_signed_dir)
       for signed_efi in unpack_signed_dir.glob('gbl*.efi'):
         Gblsigntool('verify', signed_efi, '--key', TEST_PUBKEY_PATH)
+
+
+@contextmanager
+def tmp_appended_tail(file_path):
+  original_file = Path(file_path)
+  tmp_dir = tempfile.mkdtemp()
+
+  try:
+    new_file = Path(tmp_dir) / original_file.name
+    shutil.copy(original_file, new_file)
+    with open(new_file, 'ab') as f:
+      f.write(b'\x00' * 10 * 1024)
+    yield new_file
+
+  finally:
+    shutil.rmtree(tmp_dir)
 
 
 if __name__ == '__main__':
