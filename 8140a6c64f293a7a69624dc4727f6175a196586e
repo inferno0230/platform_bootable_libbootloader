@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e595a41a_3bd0c921",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-14T18:45:16Z",
+      "side": 1,
+      "message": "This will contain standard boot images such as boot/vendor_boot/vendor_kernel_boot/init_boot/dtb/dtbo/pvmfw. But it will also contain vendor specific partitions involved in libavb verification, which will be obtained from the AVB protocol get_verified_partitions. Once we have these two integrated together, we can document how they interact in [gbl_buffer_usage.md](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/docs/gbl_buffer_usage.md) or here directly.",
+      "parentUuid": "fe9c6563_c4e780f3",
+      "range": {
+        "startLine": 80,
+        "startChar": 35,
+        "endLine": 80,
+        "endChar": 44
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1df0f2bc_5d5367ba",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-14T17:41:52Z",
       "side": 1,
       "message": "`ImageTypeName` is a little confusing; how about `ImageTypeLen`?",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 47
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa19ddc1_41e10ee7",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-14T18:45:16Z",
+      "side": 1,
+      "message": "Oops typo. Thanks.",
+      "parentUuid": "1df0f2bc_5d5367ba",
       "range": {
         "startLine": 81,
         "startChar": 34,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e2d7bc_d41e1bfb",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-14T18:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33abdf5a_f0248319",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 48
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42644e73_98480bf0",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-07-14T17:41:52Z",
       "side": 1,
       "message": "Do we need or expect any guarantees about whether the preloaded data is exactly `OutSize` bytes long? Or do we expect the data to be self describing?\n\nIf the buffer is _not_ preloaded, do we need to require that the buffer be zeroed or otherwise initialized?",
+      "range": {
+        "startLine": 106,
+        "startChar": 17,
+        "endLine": 107,
+        "endChar": 72
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ce9268_cb43abc7",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-14T18:45:16Z",
+      "side": 1,
+      "message": "I think for the preloaded case, it\u0027s reasonable for vendor to set the size equal to the preloaded size. But anyway, it\u0027s still recommended for caller not to assume and to to validate the payload via header etc before use.\n\nI now added a note in the description that backend should guarantee memory is valid for both read and write through out app lifetime and caller is responsible for validating the payload before use.",
+      "parentUuid": "42644e73_98480bf0",
       "range": {
         "startLine": 106,
         "startChar": 17,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1fd972_e675d190",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-14T18:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "791f07a1_825ccde7",
+      "range": {
+        "startLine": 113,
+        "startChar": 33,
+        "endLine": 113,
+        "endChar": 60
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c48c4619_7c02e4d3",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-07-14T17:41:52Z",
       "side": 1,
       "message": "Should also add `INVALID_PARAMETER`.",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ab1d42_9bd86f9b",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-14T18:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c48c4619_7c02e4d3",
       "range": {
         "startLine": 119,
         "startChar": 4,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "680e9263_e13d87e6",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-14T18:45:16Z",
+      "side": 1,
+      "message": "It\u0027s slightly more complicated. Because SyncImageBuffer() is also used to tell the backend we have loaded images to the designated buffer. Thus the call sequence will be like\n```\nSyncImageBuffer();\nGetImageBuffer();\n\n// Then do the work;\n\nSyncImageBuffer();\n```\nThus both relative orders are expected. Thinking more, I think it\u0027s probably better to make this a requirement to GetImageBuffer(). I added this note in the description of GetImageBuffer() that backend has to guarantee preloaded data is up-to-date when this API is called (i.e. it can be done lazily during function call). Also rephrase the doc of SyncImageBuffer() to emphasize that this is mainly for the caller to let backend have a chance to process the buffer. It may be used to notify new image loading or manually kick start the preload update asynchronously for optimization.\n\nBut I\u0027ll keep the generation ID idea in mind. If we starting having need to track different version of preloaded data. Then this will be useful.",
+      "parentUuid": "90dd7a36_c5cc2ff6",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 0
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8959d6ff_ffed3089",
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b4ebc3_c08e6e80",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-14T18:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8959d6ff_ffed3089",
+      "range": {
+        "startLine": 232,
+        "startChar": 37,
+        "endLine": 232,
+        "endChar": 45
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c435c94_55f4e0de",
@@ -198,6 +390,30 @@
       "writtenOn": "2025-07-14T17:41:52Z",
       "side": 1,
       "message": "Should also add `INVALID_PARAMETER`; `NOT_FOUND` does not seem like an unrecoverable error in this contex.t",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 25
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ea33e9_26009b88",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-14T18:45:16Z",
+      "side": 1,
+      "message": "Done. Clarified for NOT_FOUND that this is when platform has no reserved memory or suggested allocation size for the type.",
+      "parentUuid": "3c435c94_55f4e0de",
       "range": {
         "startLine": 251,
         "startChar": 0,
