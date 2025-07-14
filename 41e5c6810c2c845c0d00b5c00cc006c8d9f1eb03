@@ -52,6 +52,24 @@
       "parentUuid": "773ab78c_dc04e604",
       "revId": "41e5c6810c2c845c0d00b5c00cc006c8d9f1eb03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec572dbf_9c73ddad",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-14T17:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "890231fb_9f2c412b",
+      "revId": "41e5c6810c2c845c0d00b5c00cc006c8d9f1eb03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

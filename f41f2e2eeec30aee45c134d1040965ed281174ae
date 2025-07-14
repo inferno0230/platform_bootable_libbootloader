@@ -34,6 +34,24 @@
       "parentUuid": "5bae332c_be9c4b4b",
       "revId": "f41f2e2eeec30aee45c134d1040965ed281174ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b3dcc8_9e57e604",
+        "filename": "gbl/signtool/testdata/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-14T17:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edb47fb5_25cfbefd",
+      "revId": "f41f2e2eeec30aee45c134d1040965ed281174ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "367ca36a_ec1b3854",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-14T17:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "882fd2ad_907023bd",
+      "range": {
+        "startLine": 67,
+        "startChar": 19,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0bafd05_b4b4d913",
@@ -95,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d2f1ff_37d711ed",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-14T17:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0bafd05_b4b4d913",
+      "range": {
+        "startLine": 68,
+        "startChar": 49,
+        "endLine": 68,
+        "endChar": 50
+      },
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9c61938_b1a28189",
@@ -140,6 +188,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef7abfd_d884845c",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-14T17:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9c61938_b1a28189",
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b920e78_9f1f4b0a",
@@ -153,6 +219,24 @@
       "writtenOn": "2025-07-14T07:29:26Z",
       "side": 1,
       "message": "Docstring first line should be a brief description, and then a blank line, and then optional paragraphs with more details.\n\n```\n\"\"\"\u003cshort description\u003e\n\u003cblank line\u003e\n\u003coption long description\u003e\n\u003cblank line\u003e\n\u003coptional arguments and return value explanation\u003e\n\"\"\"\n```",
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a954171f_0d0a6511",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-14T17:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b920e78_9f1f4b0a",
       "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -174,6 +258,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2792c3b7_b20dc734",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-14T17:13:30Z",
+      "side": 1,
+      "message": "Good note, added this check into `get_avb_footer`",
+      "parentUuid": "9d597ca2_96c9697a",
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18c77d5f_21a30ecc",
@@ -191,6 +293,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f71e35df_914087dd",
+        "filename": "gbl/signtool/gblsigntool_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-14T17:13:30Z",
+      "side": 1,
+      "message": "The idea was to allow passing a raw string, but I\u0027m agree it\u0027s redundant in our case.",
+      "parentUuid": "18c77d5f_21a30ecc",
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5803317c_6497ce09",
@@ -204,6 +324,30 @@
       "writtenOn": "2025-07-14T07:29:26Z",
       "side": 1,
       "message": "this can also be wrapped in context manager:\n\n```\n  with tempfile.TemporaryDirectory() as temp_dir:\n    new_file \u003d Path(temp_dir) / original_file.name\n    shutil.copy(original_file, new_file)\n    with open(new_file, \u0027ab\u0027) as f:\n      f.write(b\u0027\\x00\u0027 * 10 * 1024)\n    yield new_file\n```",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 26
+      },
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba6c347_d9984511",
+        "filename": "gbl/signtool/gblsigntool_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-14T17:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5803317c_6497ce09",
       "range": {
         "startLine": 158,
         "startChar": 2,
