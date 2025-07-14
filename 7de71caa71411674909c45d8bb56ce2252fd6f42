@@ -1,0 +1,217 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "882fd2ad_907023bd",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-07-14T07:29:26Z",
+      "side": 1,
+      "message": "rename to `buf`, `bytes` or `byte_slice`, as `slice` is name of a builtin function.",
+      "range": {
+        "startLine": 67,
+        "startChar": 19,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0bafd05_b4b4d913",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-07-14T07:29:26Z",
+      "side": 1,
+      "message": "add period",
+      "range": {
+        "startLine": 68,
+        "startChar": 49,
+        "endLine": 68,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0302b68f_a2c84b8a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/signtool/gblsigntool.py",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  \"\"\"Extract AVB footer from the end of the slice.\"\"\"\n"
+            },
+            {
+              "path": "gbl/signtool/gblsigntool.py",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "    \"\"\"Yields (start, end) for each section.\"\"\"\n"
+            },
+            {
+              "path": "gbl/signtool/gblsigntool.py",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "    \"\"\"Returns the end offset of a PE file.\n"
+            },
+            {
+              "path": "gbl/signtool/gblsigntool.py",
+              "range": {
+                "startLine": 272,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "    \"\"\"Attempts to locate an AVB footer at the end of the buffer or within\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c61938_b1a28189",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-07-14T07:29:26Z",
+      "side": 1,
+      "message": "remove extra \\n. docstring should start right after the `\"\"\"`",
+      "fixSuggestions": [
+        {
+          "fixId": "35b620a5_d1009f5e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/signtool/gblsigntool.py",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "    \"\"\"Returns the end offset of a PE file.\n"
+            },
+            {
+              "path": "gbl/signtool/gblsigntool.py",
+              "range": {
+                "startLine": 272,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "    \"\"\"Attempts to locate an AVB footer at the end of the buffer or within\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b920e78_9f1f4b0a",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-07-14T07:29:26Z",
+      "side": 1,
+      "message": "Docstring first line should be a brief description, and then a blank line, and then optional paragraphs with more details.\n\n```\n\"\"\"\u003cshort description\u003e\n\u003cblank line\u003e\n\u003coption long description\u003e\n\u003cblank line\u003e\n\u003coptional arguments and return value explanation\u003e\n\"\"\"\n```",
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d597ca2_96c9697a",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-07-14T07:29:26Z",
+      "side": 1,
+      "message": "you can also check that `footer.vbmeta_offset` points to a buffer that parses into a `AvbVBMetaHeader`. checking both block_size-alignment and `AvbVBMetaHeader` should catch most of the false-positives, I hope.\n\nhttps://cs.android.com/android/kernel/superproject/+/common-android-mainline:external/avb/avbtool.py;l\u003d2042",
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c77d5f_21a30ecc",
+        "filename": "gbl/signtool/gblsigntool_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-07-14T07:29:26Z",
+      "side": 1,
+      "message": "why? file_path is already a Path object, and both `original_file` and `file_path` are never modified, so why would we need to clone it?",
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5803317c_6497ce09",
+        "filename": "gbl/signtool/gblsigntool_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-07-14T07:29:26Z",
+      "side": 1,
+      "message": "this can also be wrapped in context manager:\n\n```\n  with tempfile.TemporaryDirectory() as temp_dir:\n    new_file \u003d Path(temp_dir) / original_file.name\n    shutil.copy(original_file, new_file)\n    with open(new_file, \u0027ab\u0027) as f:\n      f.write(b\u0027\\x00\u0027 * 10 * 1024)\n    yield new_file\n```",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 26
+      },
+      "revId": "7de71caa71411674909c45d8bb56ce2252fd6f42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
