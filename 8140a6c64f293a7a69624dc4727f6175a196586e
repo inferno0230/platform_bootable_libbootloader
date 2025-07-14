@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9c6563_c4e780f3",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-14T17:41:52Z",
+      "side": 1,
+      "message": "Is there a list of the current valid ImageType strings we expect to use? Or is it vendor specific?",
+      "range": {
+        "startLine": 80,
+        "startChar": 35,
+        "endLine": 80,
+        "endChar": 44
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df0f2bc_5d5367ba",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-14T17:41:52Z",
+      "side": 1,
+      "message": "`ImageTypeName` is a little confusing; how about `ImageTypeLen`?",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 47
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33abdf5a_f0248319",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-14T17:41:52Z",
+      "side": 1,
+      "message": "It\u0027s pretty clear from context, but it might be good to specify \u0027in bytes\u0027 as opposed to \u0027in pages\u0027.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 48
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42644e73_98480bf0",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-14T17:41:52Z",
+      "side": 1,
+      "message": "Do we need or expect any guarantees about whether the preloaded data is exactly `OutSize` bytes long? Or do we expect the data to be self describing?\n\nIf the buffer is _not_ preloaded, do we need to require that the buffer be zeroed or otherwise initialized?",
+      "range": {
+        "startLine": 106,
+        "startChar": 17,
+        "endLine": 107,
+        "endChar": 72
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791f07a1_825ccde7",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-14T17:41:52Z",
+      "side": 1,
+      "message": "Nit: share it with the bootloader",
+      "range": {
+        "startLine": 113,
+        "startChar": 33,
+        "endLine": 113,
+        "endChar": 60
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48c4619_7c02e4d3",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-14T17:41:52Z",
+      "side": 1,
+      "message": "Should also add `INVALID_PARAMETER`.",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90dd7a36_c5cc2ff6",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-14T17:41:52Z",
+      "side": 1,
+      "message": "To clarify, the expected order of operations is \n```\nSyncImageBuffer()?;\n\nGetImageBuffer(...)?;\n```\ncorrect?\n\nI\u0027m concerned that if we don\u0027t have a value coming from `SyncImageBuffer` that\u0027s required by `GetImageBuffer` then it could be possible to call them in the wrong order. What do you think about returning an opaque generation ID from SyncImageBuffer that is a required parameter for GetImageBuffer and is invalidated by subsequent calls to SyncImageBuffer? It doesn\u0027t stop us from using memories returned by previous calls to GetImageBuffer, but it helps the order of operations a little.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 0
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8959d6ff_ffed3089",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-14T17:41:52Z",
+      "side": 1,
+      "message": "Nit: typically",
+      "range": {
+        "startLine": 232,
+        "startChar": 37,
+        "endLine": 232,
+        "endChar": 45
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c435c94_55f4e0de",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-14T17:41:52Z",
+      "side": 1,
+      "message": "Should also add `INVALID_PARAMETER`; `NOT_FOUND` does not seem like an unrecoverable error in this contex.t",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 25
+      },
+      "revId": "8140a6c64f293a7a69624dc4727f6175a196586e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
