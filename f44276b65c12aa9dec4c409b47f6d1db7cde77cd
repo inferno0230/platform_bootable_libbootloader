@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b6f2cd2_b978e7ff",
+        "filename": "gbl/setup.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-07-14T06:40:28Z",
+      "side": 1,
+      "message": "I\u0027d prefer we stick to 80, which is the style guide recommendation. I also find 80 more comfortable when I\u0027m working from laptop.",
+      "range": {
+        "startLine": 3,
+        "startChar": 18,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "f44276b65c12aa9dec4c409b47f6d1db7cde77cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
