@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a3018ad_7920bb53",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-15T21:21:35Z",
+      "side": 1,
+      "message": "Partitions (both preloaded and not) alignment is important for GBL. For example, dtb/dtbo partitions (which can carry FIT structure as well) must be 8 bytes aligned to ensure all the underlying DTs are also 8 bytes aligned within the loaded buffer, so we don\u0027t need to do a relocation on GBL side.\n\nI think it should be safe to require 4kb alignment for partitions buffer to cover our needs. Could we mention this in the description or may be pass it as an argument to allow changing this value in a future without bumping the revision?",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "691769bf_56bfd952",
         "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
         "patchSetId": 6
