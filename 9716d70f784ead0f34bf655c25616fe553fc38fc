@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bac7dc7_8cb26d00",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-15T23:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d9aea0c_c4cd258f",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "168fb6f6_95326fb4",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-15T20:01:19Z",
       "side": 1,
       "message": "nit: `ImageName` or just `Name` to follow the argument name from corresponding header (applicable to the len arg as well)?",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "411fec5c_dee02873",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-15T23:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "168fb6f6_95326fb4",
       "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d81d67f_b7c5ab3a",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-15T23:24:50Z",
+      "side": 1,
+      "message": "Good points. I added note in the description to call out that images may have specific alignment requirement in order to be parsed and mention the case of DTB/DTBO. For vendor specific images, this is ultimately for them to decide. Thus I also call out that the firmware is responsible for providing correctly aligned buffers that matches the requirement of the partition image.\n\nI\u0027ll later update gbl_buffer_usage.md to mention how the GBL app uses the protocol and what it expect from these buffers for standard images.",
+      "parentUuid": "7a3018ad_7920bb53",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "691769bf_56bfd952",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-07-15T20:01:19Z",
       "side": 1,
       "message": "According to corresponding header definition, it\u0027s not suppose to be a pointer.",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1d6549_29ff469c",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-15T23:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "691769bf_56bfd952",
       "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -103,6 +175,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d43a78_335e84c7",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-15T23:24:50Z",
+      "side": 1,
+      "message": "Done. Added to each buffer type.",
+      "parentUuid": "6e2a1abb_93de8680",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bfebfa9_6f9b2e30",
@@ -116,6 +206,24 @@
       "writtenOn": "2025-07-15T20:01:19Z",
       "side": 1,
       "message": "Let\u0027s use `0x00000001` as been discussed today, to be able to bump it before we have an official release.",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc60faf_7f04d924",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-15T23:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bfebfa9_6f9b2e30",
       "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -137,6 +245,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e0d3f1_ba295a62",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-15T23:24:50Z",
+      "side": 1,
+      "message": "Done. Changed to PVMFW_DATA.",
+      "parentUuid": "bd900d0f_d5fb1d4b",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2645ee2_f83882ec",
@@ -150,6 +276,24 @@
       "writtenOn": "2025-07-15T20:01:19Z",
       "side": 1,
       "message": "nit: Do we have cases other than image buffers being preloaded/not preloaded partitions? My main concern that `image_buffer` may be a too generic name which is hard to understand. Maybe something like `get_partition_buffer` to be more specific?",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3b4e34_c862cb8c",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-15T23:24:50Z",
+      "side": 1,
+      "message": "Done. I was worried about using partition because this is slotless partition name. But just noticed that avb also uses the same term. Then it makes sense to change to `partition` to match avb.",
+      "parentUuid": "c2645ee2_f83882ec",
       "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -188,6 +332,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b88986_da7a4cd0",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-15T23:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e94c87_ee4b7b57",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "441e563d_75b86367",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-15T23:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b5f3cb4_1c9ad086",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb6d986f_a429b725",
@@ -201,6 +381,24 @@
       "writtenOn": "2025-07-15T20:01:19Z",
       "side": 1,
       "message": "The same as (`data`, `len` ordering) as mentioned above.",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4336d888_1cb660f2",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-15T23:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb6d986f_a429b725",
       "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
