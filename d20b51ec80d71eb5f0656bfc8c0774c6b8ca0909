@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025c9bb5_3fad1f08",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-15T23:27:24Z",
+      "side": 1,
+      "message": "If the safety requirement is on the implementor, I think the practice is that the trait itself should be marked as `unsafe`, and this requirement should be moved to trait doc.\n\nBut I think in this case, it\u0027s probably clearer to just inline the parsing so that safety document is right along side `unsafe {}` which makes justification more explicit and clearer. i.e.\n\n```\n\n// Our own output type.\nenum HashOutput {\n    Sha1(..),\n    Sha224(..),\n    ...\n}\n\nreturn match algorithm_guid {\n    // SAFETY:\n    // * By UEFI spec, EFI_HASH_ALGORITHM_SHA1_GUID maps to EFI_HASH2_OUTPUT.Sha1Hash in the return. \n    EFI_HASH_ALGORITHM_SHA1_GUID \u003d\u003e HashOutput::Sha1(unsafe {output.Sha1Hash}),\n    // SAFETY\n    // * By UEFI spec, EFI_HASH_ALGORITHM_SHA224_GUID maps to EFI_HASH2_OUTPUT.Sha224Hash in the return.\n    EFI_HASH_ALGORITHM_SHA224_GUID  \u003d\u003e HashOutput::Sha1(unsafe {output.Sha224Hash}),\n    ...\n}\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e60bad8c_b016b1bc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "///\n/// # Safety\n///\n/// * It is the implementor\u0027s responsibility to guarantee that `Self::Output`\n///   is the correct output type for the hash algorthm.\npub unsafe trait HashAlgorithm {\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "        unsafe impl HashAlgorithm for $algo_name {\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "    pub(crate) fn hash\u003cH: unsafe_trait::UnsafeTrait + HashAlgorithm\u003e(\n        \u0026self,\n        message: \u0026[u8],\n    ) -\u003e Result\u003cEfiHash2Output\u003e {\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "    pub(crate) fn hash_init\u003cH: unsafe_trait::UnsafeTrait + HashAlgorithm\u003e(\u0026self) -\u003e Result\u003c()\u003e {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d20b51ec80d71eb5f0656bfc8c0774c6b8ca0909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
