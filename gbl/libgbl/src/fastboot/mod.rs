@@ -749,7 +749,11 @@ where
         let slot = get_boot_slot(self.gbl_ops)?;
         let mut boot_part = [0u8; 16];
         let boot_part = snprintf!(boot_part, "boot_{}", slot.suffix.as_char());
-        let mut ramboot_ops = RambootOps { ops: self.gbl_ops, ram_partitions: &[(boot_part, img)] };
+        let mut ramboot_ops = RambootOps {
+            ops: self.gbl_ops,
+            ram_partitions: &[(boot_part, img)],
+            override_rollback_index: &[][..],
+        };
         let boot_buffer = self.boot_buffer.as_borrowed();
         let (ramdisk, fdt, kernel, _) =
             android_load_verify_fixup(&mut ramboot_ops, slot, false, boot_buffer)?;
@@ -782,6 +786,7 @@ where
                 ("zircon_r", zbi),
                 ("vbmeta_r", vbmeta),
             ],
+            override_rollback_index: &[][..],
         };
         let LoadedVerifiedZircon { zbi_items, kernel, slot } =
             zircon_load_verify_abr_with_buffer(&mut ramboot_ops, load_buffer)?;

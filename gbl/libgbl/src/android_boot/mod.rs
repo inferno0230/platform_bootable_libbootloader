@@ -26,7 +26,8 @@ use crate::{
     gbl_avb::{ArrayMaxParts, ArrayMaxRequestedParts},
     gbl_println,
     misc::{read_bootloader_message_to, write_bootloader_message},
-    ops::{OneShotBootMode, PartitionBuffer},
+    ops::{OneShotBootMode, PartitionBuffer, RambootOps},
+    partition::RawName,
     slots::Slot,
     GblOps, Result,
 };
@@ -150,7 +151,22 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
         }
     }
 
-    let (verify_data, status, unlocked) = avb_verify_slot(ops, slot, &mut partitions_to_verify)?;
+    let mut res = avb_verify_slot(ops, slot, &mut partitions_to_verify);
+    // If no valid vbmeta and unlocked, use a built-in vbmeta that disables verification.
+    if res.is_err() && ops.avb_read_device_status().map(|s| s.is_unlocked)? {
+        gbl_println!(ops, "Device is unlocked. Tries loading all partitions unverified.");
+        let vb_part = RawName::new_formatted(format_args!("vbmeta_{}", slot.suffix.as_char()))?;
+        let vb = include_bytes!("../../testdata/android/vbmeta_disabled.img");
+        let mut ramboot_ops = RambootOps {
+            ops,
+            ram_partitions: &[(vb_part.to_str(), vb)],
+            // `vbmeta_disabled.img` has a rollback index of 0 at location 0.
+            override_rollback_index: &[(0, 0)][..],
+        };
+        drop(res); // Needs to drop explicitly so that `partitions_to_verify` can be used.
+        res = avb_verify_slot(&mut ramboot_ops, slot, &mut partitions_to_verify);
+    }
+    let (verify_data, status, unlocked) = res?;
     let images = android_load_verified(ops, slot, unlocked, &verify_data)?;
 
     let pvmfw = match images.pvmfw.is_empty() {
@@ -806,6 +822,10 @@ pub(crate) mod tests {
             self
         }
 
+        pub(crate) fn non_avb_bootconfig(&self) -> String {
+            format!("androidboot.verifiedbootstate={}\n{}", self.color, self.extra)
+        }
+
         pub(crate) fn build_string(self) -> String {
             let device_state = match self.unlocked {
                 true => "unlocked",
@@ -828,15 +848,13 @@ androidboot.vbmeta.size={}
 androidboot.vbmeta.digest={}
 androidboot.veritymode=enforcing
 androidboot.veritymode.managed=yes
-{}androidboot.verifiedbootstate={}
-{}",
+{}{}",
                 self.public_key_digest,
                 device_state,
                 self.vbmeta_size,
                 self.digest,
                 boot_digests.as_str(),
-                self.color,
-                self.extra
+                self.non_avb_bootconfig(),
             )
         }
 
@@ -877,14 +895,7 @@ androidboot.veritymode.managed=yes
         vendor_config: &str,
         fixup_config: &str,
     ) -> Vec<u8> {
-        let vbmeta_file = Path::new(vbmeta_file);
-        let vbmeta_digest = vbmeta_file.with_extension("digest.txt");
-        let vbmeta_digest = vbmeta_digest.to_str().unwrap();
         let mut builder = AvbResultBootconfigBuilder::new()
-            .vbmeta_size(read_test_data(vbmeta_file.to_str().unwrap()).len())
-            .digest(read_test_data_as_str(vbmeta_digest))
-            .public_key_digest(TEST_PUBLIC_KEY_DIGEST)
-            .unlocked(unlocked)
             .color(color)
             .extra("androidboot.force_normal_boot=1\n")
             .extra(format!("androidboot.slot_suffix=_{slot}\n"))
@@ -892,6 +903,19 @@ androidboot.veritymode.managed=yes
             .extra(format!("androidboot.gbl.build_number={BUILD_NUMBER}\n"))
             .extra(vendor_config)
             .extra(fixup_config);
+
+        if vbmeta_file == "" {
+            return make_bootconfig(builder.non_avb_bootconfig());
+        }
+
+        let vbmeta_file = Path::new(vbmeta_file);
+        let vbmeta_digest = vbmeta_file.with_extension("digest.txt");
+        let vbmeta_digest = vbmeta_digest.to_str().unwrap();
+        builder = builder
+            .vbmeta_size(read_test_data(vbmeta_file.to_str().unwrap()).len())
+            .digest(read_test_data_as_str(vbmeta_digest))
+            .public_key_digest(TEST_PUBLIC_KEY_DIGEST)
+            .unlocked(unlocked);
         for (part, _) in partitions {
             let slotless = part.strip_suffix(&format!("_{slot}")).unwrap_or(part).to_string();
             let digest = vbmeta_file.with_extension(format!("{slotless}.digest.txt"));
@@ -1082,10 +1106,11 @@ androidboot.veritymode.managed=yes
         expected_fdt_property: &[(&str, &CStr, Option<&[u8]>)],
         bootconfig_supported: bool,
     ) {
-        let mut partitions = partitions.to_vec();
-        partitions.push((format!("vbmeta_{slot_name}"), vbmeta.into()));
-        partitions.push((format!("fw_{slot_name}"), format!("fw_{slot_name}.img")));
-        let test_common = |unlock, color, rollback_idx| {
+        let test_common = |unlock, color, rollback_idx, vbmeta: &str| {
+            let mut partitions = partitions.to_vec();
+            partitions.push((format!("vbmeta_{slot_name}"), vbmeta.into()));
+            partitions.push((format!("fw_{slot_name}"), format!("fw_{slot_name}.img")));
+
             let expected_bootconfig = make_expected_bootconfig(
                 &partitions,
                 vbmeta,
@@ -1114,16 +1139,22 @@ androidboot.veritymode.managed=yes
                 expected_fdt_property,
             );
         };
+
+        // All the following variants should succeed for the same setup.
+
         // AVB verification passes in locked mode.
         println!("\n---sub test: AVB passes, locked mode---\n");
-        test_common(false, BootStateColor::Green, 0);
+        test_common(false, BootStateColor::Green, 0, vbmeta);
         // AVB verification passes in unlocked mode.
         println!("\n---sub test: AVB passes, unlocked mode---\n");
-        test_common(true, BootStateColor::Orange, 0);
+        test_common(true, BootStateColor::Orange, 0, vbmeta);
         println!("\n---sub test: AVB failed, unlocked mode---\n");
         // Causes rollback protection failure. Tests that in unlocked mode, images will be loaded
         // as usual.
-        test_common(true, BootStateColor::Orange, 3);
+        test_common(true, BootStateColor::Orange, 3, vbmeta);
+        // Test the case of no valid vbmeta when unlocked
+        println!("\n---sub test: No-AVB, unlocked mode---\n");
+        test_common(true, BootStateColor::Orange, 0, "");
     }
 
     const EXPECTED_V2_CMDLINE: &str = "existing_arg_1=existing_val_1 existing_arg_2=existing_val_2 cmd_key_1=cmd_val_1,cmd_key_2=cmd_val_2";

@@ -588,6 +588,7 @@ macro_rules! gbl_println {
 pub(crate) struct RambootOps<'a, T> {
     pub(crate) ops: &'a mut T,
     pub(crate) ram_partitions: &'a [(&'a str, &'a [u8])],
+    pub(crate) override_rollback_index: &'a [(usize, u64)],
 }
 
 impl<'a, T> RambootOps<'a, T> {
@@ -665,8 +666,11 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         self.ops.avb_read_device_status()
     }
 
-    fn avb_read_rollback_index(&mut self, _rollback_index_location: usize) -> AvbIoResult<u64> {
-        self.ops.avb_read_rollback_index(_rollback_index_location)
+    fn avb_read_rollback_index(&mut self, idx: usize) -> AvbIoResult<u64> {
+        match self.override_rollback_index.iter().find(|(v, _)| *v == idx) {
+            Some((_, v)) => Ok(*v),
+            _ => self.ops.avb_read_rollback_index(idx),
+        }
     }
 
     fn avb_write_rollback_index(&mut self, _: usize, _: u64) -> AvbIoResult<()> {

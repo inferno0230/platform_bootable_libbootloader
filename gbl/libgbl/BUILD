@@ -46,6 +46,7 @@ rust_library(
         "@gbl//toolchain:prod": [":libgbl_prod_files"],
     }),
     aliases = {"@itertools_noalloc": "itertools_noalloc"},
+    compile_data = ["@gbl//libgbl/testdata"],
     edition = "2021",
     proc_macro_deps = ["@gbl//libprofile:libprofile_macros"],
     rustc_flags = ANDROID_RUST_LINTS,
