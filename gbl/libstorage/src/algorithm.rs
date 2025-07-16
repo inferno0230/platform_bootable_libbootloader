@@ -14,8 +14,8 @@
 
 use crate::{check_range, is_aligned, is_buffer_aligned, BlockInfo, BlockIo, CheckedGet};
 use bytes::buf::UninitSlice;
-use core::cmp::min;
-use liberror::Result;
+use core::cmp::{max, min};
+use liberror::{Error, Result};
 use libutils::aligned_subslice;
 use safemath::SafeNum;
 
@@ -138,7 +138,7 @@ fn split_scratch<'a>(
 }
 
 /// Read with no alignment requirement.
-pub async fn read_async<'a>(
+pub(crate) async fn read_async<'a>(
     io: &mut impl BlockIo,
     offset: u64,
     out: impl Into<&'a mut UninitSlice>,
@@ -297,7 +297,7 @@ async fn write_aligned_buffer(
 /// Writes bytes to the block device.
 /// It does internal optimization that temporarily modifies `data` layout to minimize number of
 /// calls to `io.read_blocks()`/`io.write_blocks()` (down to O(1)).
-pub async fn write_async(
+pub(crate) async fn write_async(
     io: &mut impl BlockIo,
     offset: u64,
     data: &mut [u8],
@@ -340,4 +340,61 @@ pub async fn write_async(
         block_alignment_scratch,
     )
     .await
+}
+
+/// Helper function for performing IO specific erase of arbitrary offset/size.
+pub(crate) async fn erase_async(
+    io: &mut impl BlockIo,
+    offset: u64,
+    size: u64,
+    data_scratch: &mut [u8],
+    alignment_scratch: &mut [u8],
+) -> Result<()> {
+    let blk_sz_u64 = io.info().block_size;
+    let blk_sz = usize::try_from(blk_sz_u64)?;
+    if data_scratch.len() < blk_sz {
+        return Err(Error::BufferTooSmall(Some(blk_sz)));
+    }
+
+    let off = SafeNum::from(offset);
+    let end = off + size;
+
+    // Erases center aligned part.
+    let right = end.round_down(blk_sz).try_into()?;
+    let left = off.round_up(blk_sz).try_into()?;
+    if left < right {
+        io.erase_blocks(left / blk_sz_u64, (right - left) / blk_sz_u64).await?;
+    }
+
+    let (_, block_scratch) = split_scratch(io.info(), alignment_scratch)?;
+
+    // read-modify-write leading partial block
+    if left > offset {
+        let blk_start = off.round_down(blk_sz).try_into()?;
+        let cpy_sz = (off - blk_start).try_into()?;
+        // Reads current data.
+        read_aligned_all(io, blk_start, &mut block_scratch[..blk_sz]).await?;
+        data_scratch[..blk_sz].clone_from_slice(&block_scratch[..blk_sz]);
+        // Erases data.
+        io.erase_blocks(blk_start / blk_sz_u64, 1).await?;
+        // Read back the block, which is now in the erased state.
+        read_aligned_all(io, blk_start, &mut block_scratch[..blk_sz]).await?;
+        // Writes back the part of data that should not be erased.
+        block_scratch[..cpy_sz].clone_from_slice(&data_scratch[..cpy_sz]);
+        write_aligned_all(io, blk_start, &mut block_scratch[..blk_sz]).await?;
+    }
+
+    // read-modify-write trailing partial block.
+    if u64::try_from(end)? > max(left, right) {
+        let cpy_off = usize::try_from(u64::try_from(end)? - right)?;
+        let cpy_sz = blk_sz - cpy_off;
+        read_aligned_all(io, right, &mut block_scratch[..blk_sz]).await?;
+        data_scratch[..blk_sz].clone_from_slice(&block_scratch[..blk_sz]);
+        io.erase_blocks(right / blk_sz_u64, 1).await?;
+        read_aligned_all(io, right, &mut block_scratch[..blk_sz]).await?;
+        block_scratch[cpy_off..][..cpy_sz].clone_from_slice(&data_scratch[cpy_off..][..cpy_sz]);
+        write_aligned_all(io, right, &mut block_scratch[..blk_sz]).await?;
+    }
+
+    Ok(())
 }
