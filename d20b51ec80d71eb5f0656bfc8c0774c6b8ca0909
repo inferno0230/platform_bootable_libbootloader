@@ -80,6 +80,30 @@
       ],
       "revId": "d20b51ec80d71eb5f0656bfc8c0774c6b8ca0909",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2f9443_50a90070",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-16T16:56:02Z",
+      "side": 1,
+      "message": "You\u0027re right, this should definitely be an unsafe trait.\n\nThe reason I wanted to make the hash output an associated type of the trait (and the accessor part of the trait) is so that we can make the output of `hash` and `Hasher::finalize` a concrete, non-union non-enum type. It changes the flow control at the call site.\n\nIf we make a HashOutput enum, we need to have two pieces of flow control, one to select the right algorithm at the call and another to decompose the enum. If the output is a non-enum, the second flow control goes away.\n\nI\u0027ll try a few different changes and see how the result feels.",
+      "parentUuid": "025c9bb5_3fad1f08",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 79
+      },
+      "revId": "d20b51ec80d71eb5f0656bfc8c0774c6b8ca0909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
