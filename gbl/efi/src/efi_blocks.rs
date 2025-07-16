@@ -48,6 +48,8 @@ impl<'a> EfiBlockDeviceIo<'a> {
         let media = self.media();
         BlockInfo {
             block_size: media.block_size as u64,
+            // TODO(b/418942620): To implement using EFI_ERASE_BLOCK_PROTOCOL.
+            erase_blocks: 1,
             num_blocks: (media.last_block + 1) as u64,
             alignment: max(1, media.io_align as u64),
         }
@@ -81,6 +83,11 @@ unsafe impl BlockIo for EfiBlockDeviceIo<'_> {
             _ => self.block_io.write_blocks(blk_offset, data),
         }
         .or(Err(Error::BlockIoError))
+    }
+
+    async fn erase_blocks(&mut self, _: u64, _: u64) -> Result<(), Error> {
+        // TODO(b/418942620): To implement using EFI_ERASE_BLOCK_PROTOCOL.
+        Err(Error::Unsupported)
     }
 
     fn read_blocks_sync<'a>(
