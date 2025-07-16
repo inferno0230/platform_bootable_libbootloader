@@ -16,6 +16,24 @@
       "message": "Would it be better to use the EraseBlockProtocol and make that required instead?\n\nhttps://uefi.org/specs/UEFI/2.11/13_Protocols_Media_Access.html#erase-block-protocol",
       "revId": "43cccee515e48f4c333939bd45e8449286d49c9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1d11b5_aa34d245",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-16T23:32:32Z",
+      "side": 1,
+      "message": "I\u0027m concerned that this is eliding write block vs erase block size and alignment differences for flash and could have performance and device lifetime consequences.",
+      "parentUuid": "58904b6f_9e5c2648",
+      "revId": "43cccee515e48f4c333939bd45e8449286d49c9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
