@@ -19,12 +19,13 @@
 //!       crash the bootloader, but all output from the profiling machinery
 //!       will only indicate errors.
 
-use crate::protocol::timestamp::TimestampProtocol;
+use crate::protocol::{timestamp::TimestampProtocol, ProtocolInfo};
 use crate::{efi_println, EfiEntry, Protocol};
 use core::time::Duration;
 use efi_types::EfiTimestampProperties;
 use liberror::{Error, Result};
 use libprofile::{ProfileBackend, ProfileTimer, Reporter};
+use libutils::base_type_name;
 
 /// EFI backed profiling timer
 pub enum EfiProfileTimer<'a> {
@@ -48,7 +49,13 @@ impl<'a> EfiProfileTimer<'a> {
             .system_table()
             .boot_services()
             .find_first_and_open::<TimestampProtocol>()
-            .inspect_err(|_| efi_println!(entry, "EFI_TIMESTAMP_PROTOCOL not supported"))
+            .inspect_err(|_| {
+                efi_println!(
+                    entry,
+                    "Optional protocol not found: {}",
+                    base_type_name::<<TimestampProtocol as ProtocolInfo>::InterfaceType>()
+                )
+            })
         else {
             return Self::Unsupported;
         };
@@ -235,7 +242,7 @@ mod test {
 
             efi_call_traces().with(|trace| {
                 let out_str = trace.borrow().console_out_trace.as_single_string();
-                assert!(out_str.starts_with("EFI_TIMESTAMP_PROTOCOL not supported"));
+                assert!(out_str.starts_with("Optional protocol not found: EfiTimestampProtocol"));
             });
         });
     }
@@ -273,7 +280,7 @@ mod test {
 
             efi_call_traces().with(|trace| {
                 let out_str = trace.borrow().console_out_trace.as_single_string();
-                assert!(out_str.starts_with("Error getting timestamp properties: "));
+                assert!(out_str.find("Error getting timestamp properties: ").is_some());
             });
         });
     }
