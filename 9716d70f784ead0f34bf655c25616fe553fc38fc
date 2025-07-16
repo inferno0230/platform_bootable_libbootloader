@@ -318,6 +318,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3cbd134_58e9f033",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-16T17:29:14Z",
+      "side": 1,
+      "message": "\u003e FIY: I\u0027m having a discussion with Lief right now and considering renaming it into something like base_name to make clear it\u0027s not supposed to be slotted.\n\nThanks for the heads up. Once the avb is updated we can update this one as well. \n\n\u003e This is interesting one. While the slotless name works well with designated buffers, it\u0027s not clear how this is suppose to be used with preloaded partitions because FW will not know which slot data to provide. It could be even more confusing, once the slot is changed after the failed attempts or OTA.\n\nThis is part of the reason sync_partition_buffer() is introduced, which notifies the firmware to sync preloaded partition if device state has changed. The slot information is managed by the Firmware since they control AB slot protocol. Thus this is probably fine. But good points that flashing is more difficult to be detected by firmware. I now added a boolean varaible to indicate whether syncing preload should be performed(which should be only when fastboot is triggered). The GBL\u0027s usage of this will be\n\n```\nsync_partition_buffer(\u003cfastboot_triggered\u003e);\nget_partition_buffer();\n// load-verify-fixup\nsync_partition_buffer(false);\n```\nI now mentioned slot as an example, and that firmware should either update the preloaded data or invalidate and return not found, or set is_preloaded to false to instruct bootloader to load by itself. \n\nI also thought of ignoring preloaded buffers entirely if fastboot is triggered. But worried that firmware may not leave enough memory for heap allocation since it knows it has reserved preloaded buffers. Thus The above handling seems more proper.",
+      "parentUuid": "7ebf2d2e_62834198",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2e94c87_ee4b7b57",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
         "patchSetId": 6

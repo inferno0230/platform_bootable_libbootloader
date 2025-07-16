@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "009a66c0_e2183eaf",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-16T17:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a69a9b9_8baf0ca5",
+      "revId": "3f89848eb4f0566111e4088fe986bac3d708fb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9bb5f78_993914de",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-16T13:42:41Z",
       "side": 1,
       "message": "Could we also get rid of `out` prefix across the documentation? Here it\u0027s even less useful since already have `OUT` macro.",
+      "revId": "3f89848eb4f0566111e4088fe986bac3d708fb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c44bcd_7edae1c7",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-16T17:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9bb5f78_993914de",
       "revId": "3f89848eb4f0566111e4088fe986bac3d708fb67",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -82,6 +118,60 @@
       "writtenOn": "2025-07-16T13:42:41Z",
       "side": 1,
       "message": "Could we use `char8_t` which is guarantied to be unsigned to follow the UEFI/EDK2 behaviour as [mentioned](https://github.com/tianocore/edk2/pull/11145#discussion_r2123290592) by Lief in GH pr.",
+      "revId": "3f89848eb4f0566111e4088fe986bac3d708fb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d18796_3861b6be",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-16T17:29:14Z",
+      "side": 1,
+      "message": "Done. Thank for the context. Yes this is intended to be compatible with read_partitions_to_verify. Changed to char8_t and explicitly mentioned UTF8 encoded.",
+      "parentUuid": "473e9c83_9c4d8c16",
+      "revId": "3f89848eb4f0566111e4088fe986bac3d708fb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "904dddf9_318f199f",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-16T17:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f7e961f_10036026",
+      "revId": "3f89848eb4f0566111e4088fe986bac3d708fb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e786c12_d841371e",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-16T17:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a47f0af0_b60282a0",
       "revId": "3f89848eb4f0566111e4088fe986bac3d708fb67",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
