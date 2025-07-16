@@ -21,6 +21,9 @@ use gbl_async::yield_now;
 use liberror::Error;
 use safemath::SafeNum;
 
+/// The byte value filled to `RamBlockIo` storage when `erase_blocks()` is called.
+pub const ERASE_FILL_VALUE: u8 = 0x55;
+
 /// `RamBlockIo` implements [BlockIo] backed by user provided buffer.
 pub struct RamBlockIo<T> {
     /// The storage block size in bytes.
@@ -96,5 +99,12 @@ unsafe impl<T: DerefMut<Target = [u8]>> BlockIo for RamBlockIo<T> {
     async fn write_blocks(&mut self, blk_offset: u64, data: &mut [u8]) -> Result<(), Error> {
         let offset = self.checks(blk_offset, &mut *data).await?;
         Ok(self.storage[offset..][..data.len()].copy_from_slice(data))
+    }
+
+    async fn erase_blocks(&mut self, blk_offset: u64, num_blks: u64) -> Result<(), Error> {
+        yield_now().await;
+        let off = (SafeNum::from(blk_offset) * self.block_size).try_into().unwrap();
+        let sz = (SafeNum::from(num_blks) * self.block_size).try_into().unwrap();
+        Ok(self.storage[off..][..sz].fill(0x55))
     }
 }

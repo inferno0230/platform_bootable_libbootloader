@@ -83,6 +83,10 @@ unsafe impl BlockIo for EfiBlockDeviceIo<'_> {
         .or(Err(Error::BlockIoError))
     }
 
+    async fn erase_blocks(&mut self, _: u64, _: u64) -> Result<(), Error> {
+        Err(Error::Unsupported)
+    }
+
     fn read_blocks_sync<'a>(
         &mut self,
         blk_offset: u64,
