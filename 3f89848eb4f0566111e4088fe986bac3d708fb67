@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a69a9b9_8baf0ca5",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-16T13:42:41Z",
+      "side": 1,
+      "message": "Let\u0027s also rename the types? Like `GBL_EFI_GET_IMAGE_BUFFER` -\u003e `GBL_EFI_GET_PARTITION_BUFFER`, `GBL_EFI_SYNC_IMAGE_BUFFER` -\u003e `GBL_EFI_SYNC_PARTITION_BUFFER` here and in prototypes below.",
+      "revId": "3f89848eb4f0566111e4088fe986bac3d708fb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9bb5f78_993914de",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-16T13:42:41Z",
+      "side": 1,
+      "message": "Could we also get rid of `out` prefix across the documentation? Here it\u0027s even less useful since already have `OUT` macro.",
+      "revId": "3f89848eb4f0566111e4088fe986bac3d708fb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7e961f_10036026",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-16T13:42:41Z",
+      "side": 1,
+      "message": "nit: Should we also reorder `name` and `name_len` to follow the `len/data` pattern?",
+      "revId": "3f89848eb4f0566111e4088fe986bac3d708fb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473e9c83_9c4d8c16",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-16T13:42:41Z",
+      "side": 1,
+      "message": "From `libavb` perspective all partition names are UTF-8 encoded. From UEFI perspective UTF-8 is commonly represented as `UCS-2` (as we currently do in `ImageLoadingProtocol`), so `char16_t` is the ideal way to do so (`char8_t` treated as ISO-Latin-1 character by default as mentioned in the [spec](https://uefi.org/specs/UEFI/2.11/02_Overview.html#common-uefi-data-types)).\n\nWe had a related [discussion](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3643383/comment/db5c47e7_79161c92/) with David and Dov and decided not to use `UCS-2` for that to avoid the conversion since we know for sure the format `libavb` expects. I double checked with Lief and he [confirmed](https://github.com/tianocore/edk2/pull/11145#discussion_r2123348703) it\u0027s allowed if we specifically mention which encoding is suppose to be used.\n\nCould we use `char16_t` or explicitly mention in the docs and comment here that it\u0027s UTF8? From my perspective the second option is preffered to be compatible with `libavb` and AVB protocol.",
+      "revId": "3f89848eb4f0566111e4088fe986bac3d708fb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a47f0af0_b60282a0",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-16T13:42:41Z",
+      "side": 1,
+      "message": "Could we use `char8_t` which is guarantied to be unsigned to follow the UEFI/EDK2 behaviour as [mentioned](https://github.com/tianocore/edk2/pull/11145#discussion_r2123290592) by Lief in GH pr.",
+      "revId": "3f89848eb4f0566111e4088fe986bac3d708fb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
