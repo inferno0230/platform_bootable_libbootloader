@@ -128,6 +128,30 @@
       },
       "revId": "d20b51ec80d71eb5f0656bfc8c0774c6b8ca0909",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b0184b_89b3865d",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-17T21:15:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e09ae0ca_fecfb24a",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 79
+      },
+      "revId": "d20b51ec80d71eb5f0656bfc8c0774c6b8ca0909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

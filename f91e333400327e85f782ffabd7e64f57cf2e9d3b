@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72553d85_e5c99e0d",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-17T21:15:30Z",
+      "side": 1,
+      "message": "Actually, reading more, this doesn\u0027t need to be unsafe. Because the only method is a provided method and it is doing the safe thing if caller satisfy safety requirement. I think we can remove it. But if there are some other unsafe aspects of it that I miss, then this impl block needs to have a safety justification comment just as other unsafe block.",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "76d6af5f_23b02dca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "pub trait HashAlgorithm {\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "        impl HashAlgorithm for $algo_name {\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "            fn digest(output: EfiHash2Output) -\u003e Self::Output {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f91e333400327e85f782ffabd7e64f57cf2e9d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a473ec_597750ea",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-17T21:15:30Z",
+      "side": 1,
+      "message": "Let\u0027s rename this to `HashAlgorithm::Output`",
+      "range": {
+        "startLine": 63,
+        "startChar": 53,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b4ffcadd_fa389bef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "            /// * Caller is required to verify that `HashAlgorithm`\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f91e333400327e85f782ffabd7e64f57cf2e9d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1195549_21e7caa0",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-17T21:15:30Z",
+      "side": 1,
+      "message": "Optional: Do we expect other callers of these wrappers APIs? I\u0027m thinking if they are expected to be internally managed and all usage should only go through `struct Hasher/fn hash`. We can consider inlining these `efi_call!` into those public API directly to prevent other code from trying to use them which can be risky and error-prone. One other benefit is that safety doc probably will be more explicit since we have less indirections.",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "918b5c22_4619d05d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "impl\u003c\u0027a\u003e Protocol\u003c\u0027a, Hash2Protocol\u003e {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f91e333400327e85f782ffabd7e64f57cf2e9d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
