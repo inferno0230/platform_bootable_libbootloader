@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f787d78_d91ef91e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-17T17:48:26Z",
+      "side": 1,
+      "message": "Looks good, just a few quick comments.",
+      "revId": "4fbb7d3b03e16362a363745aea1827e4663b763b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06dd284c_c2dc06ab",
+        "filename": "gbl/libstorage/src/algorithm.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-17T17:48:26Z",
+      "side": 1,
+      "message": "Isn\u0027t `erased_start` the same as `off`?",
+      "range": {
+        "startLine": 375,
+        "startChar": 8,
+        "endLine": 375,
+        "endChar": 59
+      },
+      "revId": "4fbb7d3b03e16362a363745aea1827e4663b763b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b55c621_0c3854a5",
+        "filename": "gbl/libstorage/src/algorithm.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-17T17:48:26Z",
+      "side": 1,
+      "message": "Can you add a comment indicating that the second read is because it\u0027s not guaranteed that \u0027erase\u0027 is the same as \u0027zero\u0027? It\u0027s clear why the tests do this, but it\u0027s a little unexpected here.",
+      "range": {
+        "startLine": 376,
+        "startChar": 2,
+        "endLine": 378,
+        "endChar": 84
+      },
+      "revId": "4fbb7d3b03e16362a363745aea1827e4663b763b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f20ed4e_5975cdc1",
+        "filename": "gbl/libstorage/src/algorithm.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-17T17:48:26Z",
+      "side": 1,
+      "message": "Isn\u0027t `read_start` the same as `end`?",
+      "range": {
+        "startLine": 384,
+        "startChar": 9,
+        "endLine": 384,
+        "endChar": 58
+      },
+      "revId": "4fbb7d3b03e16362a363745aea1827e4663b763b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c66c503_c7773e40",
+        "filename": "gbl/libstorage/src/algorithm.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-17T17:48:26Z",
+      "side": 1,
+      "message": "Same as above: comment about why the second read is necessary.",
+      "range": {
+        "startLine": 387,
+        "startChar": 3,
+        "endLine": 389,
+        "endChar": 1
+      },
+      "revId": "4fbb7d3b03e16362a363745aea1827e4663b763b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
