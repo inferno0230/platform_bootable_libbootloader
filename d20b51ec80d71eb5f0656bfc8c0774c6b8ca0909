@@ -104,6 +104,30 @@
       },
       "revId": "d20b51ec80d71eb5f0656bfc8c0774c6b8ca0909",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09ae0ca_fecfb24a",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-17T18:50:34Z",
+      "side": 1,
+      "message": "Some experimentation has led to the following (highly subjective) conclusion:\n* For the hash implementation, it is easier to demonstrate correctness and safety with inline parsing.\n* From a hash2 caller perspective, it is more convenient to have a concrete output type tied to a particular algorithm.\n\nI\u0027m leaning towards making the interface better for the caller for two reasons.\n1. The protocol and the associated algorithms are fixed. Safety and correctness _should_ only have to be reasoned about once.\n2. Simplified caller control flow in the caller makes a potential AVB rewrite easier.",
+      "parentUuid": "bb2f9443_50a90070",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 79
+      },
+      "revId": "d20b51ec80d71eb5f0656bfc8c0774c6b8ca0909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
