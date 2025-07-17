@@ -34,6 +34,24 @@
       "parentUuid": "58904b6f_9e5c2648",
       "revId": "43cccee515e48f4c333939bd45e8449286d49c9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246bdf60_27708b35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-17T01:57:38Z",
+      "side": 1,
+      "message": "Yes this is to prepare for hooking up EraseBlockProtocol. I clarified  the intent with TODO.\n\nGood point. I didn\u0027t notice erase block size can be different. I now added erase_blocks field in BlockInfo and uses that for calculating erase range.",
+      "parentUuid": "7b1d11b5_aa34d245",
+      "revId": "43cccee515e48f4c333939bd45e8449286d49c9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
