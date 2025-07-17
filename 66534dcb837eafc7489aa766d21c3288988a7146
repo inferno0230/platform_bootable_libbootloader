@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f49fee_2556bf7c",
+        "filename": "gbl/libstorage/src/algorithm.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-17T21:39:45Z",
+      "side": 1,
+      "message": "Nit: let\u0027s lift `end_u64` and reuse it.\n\n```\nlet end \u003d u64::try_from(end)?;\nif end \u003e max(left, right) {\n    let data_off \u003d usize::try_from(end - right)?;\n    ...\n}\n```",
+      "range": {
+        "startLine": 382,
+        "startChar": 3,
+        "endLine": 384,
+        "endChar": 69
+      },
+      "revId": "66534dcb837eafc7489aa766d21c3288988a7146",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
