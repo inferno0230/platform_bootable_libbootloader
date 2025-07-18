@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "218874a9_9fb7ddb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1102554
+      },
+      "writtenOn": "2025-07-18T20:49:17Z",
+      "side": 1,
+      "message": "unsafe review: this looks in line with everything else we do with `efi_call!` in here. +mmaurer in case I missed something",
+      "revId": "09d7acfa530c51b3aeb8ee99b00e05da373cec07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3a1bb5_4d1def59",
+        "filename": "gbl/libefi/src/protocol/erase_block.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1102554
+      },
+      "writtenOn": "2025-07-18T20:49:17Z",
+      "side": 1,
+      "message": "nit: You don\u0027t need the trailing comma as it is optional in the macro rules",
+      "range": {
+        "startLine": 65,
+        "startChar": 94,
+        "endLine": 65,
+        "endChar": 95
+      },
+      "revId": "09d7acfa530c51b3aeb8ee99b00e05da373cec07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
