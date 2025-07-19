@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ecbe64a_20629635",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-19T01:14:33Z",
+      "side": 1,
+      "message": "The tricky part is that we can\u0027t really prove this from this scope alone. The caller of this macro can pass any combination of $field_name and $algo_name. Even though this is internal only, future file maintainer may misuse this macro and think they are safe. I really hope rust have the concept of `unsafe macro`. But if we really want this, I think at least we should push this as a safety requirement to the macro, then have explicit justification at each macro call site why it satisfies each safety requirement of `pub unsafe trait HashAlgorithm`",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c28fa33_5a020903",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "        /// * This macro is only called with a valid combination of `$field_name`,\n        ///   `$algo_name` and `$digest_type`.\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "            /// * This function is only called with a valid combination of `$field_name`,\n            ///   `$algo_name` and `$digest_type`.\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 223,
+                "startChar": 0,
+                "endLine": 223,
+                "endChar": 0
+              },
+              "replacement": "        // * `H` is a valid `HashAlgorithm` implementation.\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/hash2.rs",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 253,
+                "endChar": 0
+              },
+              "replacement": "        // * `H` is a valid `HashAlgorithm` implementation.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

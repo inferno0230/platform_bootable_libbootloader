@@ -86,6 +86,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c20129_68437e3c",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-19T01:14:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dd90b9cc_d8cb9450",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 50
+      },
+      "revId": "f91e333400327e85f782ffabd7e64f57cf2e9d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6a473ec_597750ea",
@@ -230,6 +254,30 @@
       "side": 1,
       "message": "Results of inlining the `efi_call!` invocations have been mixed. It\u0027s still useful to have the `Protocol\u003cHash2Protocol\u003e` wrapper to manage the handle and the protocol and the service binding protocol. Inlinging the call and managing the child protocol more directly has less code but I\u0027m not convinced is simpler or easier to reason about.\n\nInstead I moved `hash` and `Hasher` into `protocol/hash2.rs` and then reexported the public API in the `libefi::hash2` module. This lets us have tighter visibility restrictions on the protocol and its methods while preserving modularity, the external API, and existing abstractions.",
       "parentUuid": "61eaffab_be0459a1",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 34
+      },
+      "revId": "f91e333400327e85f782ffabd7e64f57cf2e9d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f61dcd7_55479dfa",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-19T01:14:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "788b1b39_f302f6c4",
       "range": {
         "startLine": 126,
         "startChar": 0,
