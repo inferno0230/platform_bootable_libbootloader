@@ -64,6 +64,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd90b9cc_d8cb9450",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-19T00:29:18Z",
+      "side": 1,
+      "message": "I\u0027d argue it\u0027s still an unsafe trait because the implementation needs to tie together the union field with the hash algorithm. I\u0027ve sealed the trait in the most recent patch, so it shouldn\u0027t matter too much either way, but I\u0027ll remove the unsafe if you\u0027re not convinced.",
+      "parentUuid": "72553d85_e5c99e0d",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 50
+      },
+      "revId": "f91e333400327e85f782ffabd7e64f57cf2e9d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6a473ec_597750ea",
         "filename": "gbl/libefi/src/protocol/hash2.rs",
         "patchSetId": 4
@@ -182,6 +206,30 @@
       "side": 1,
       "message": "The intention is that there the only code that touches Protocol\u003cHash2Protocol\u003e directly is `fn hash/struct Hasher`.\n\nI\u0027ll try that and see how it moves the complexity around. The special way the protocol is created and closed means there\u0027s less benefit from using the existing `Protocol` code.",
       "parentUuid": "f1195549_21e7caa0",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 34
+      },
+      "revId": "f91e333400327e85f782ffabd7e64f57cf2e9d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788b1b39_f302f6c4",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-19T00:29:18Z",
+      "side": 1,
+      "message": "Results of inlining the `efi_call!` invocations have been mixed. It\u0027s still useful to have the `Protocol\u003cHash2Protocol\u003e` wrapper to manage the handle and the protocol and the service binding protocol. Inlinging the call and managing the child protocol more directly has less code but I\u0027m not convinced is simpler or easier to reason about.\n\nInstead I moved `hash` and `Hasher` into `protocol/hash2.rs` and then reexported the public API in the `libefi::hash2` module. This lets us have tighter visibility restrictions on the protocol and its methods while preserving modularity, the external API, and existing abstractions.",
+      "parentUuid": "61eaffab_be0459a1",
       "range": {
         "startLine": 126,
         "startChar": 0,
