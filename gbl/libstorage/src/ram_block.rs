@@ -33,7 +33,7 @@ pub struct RamBlockIo<T> {
     pub num_writes: usize,
     /// The number of successful read calls.
     pub num_reads: usize,
-    /// Injected error to be returned by the next read/write IO.
+    /// Injected error to be returned by the next read/write/erase IO.
     pub error: Option<Error>,
 }
 
@@ -101,6 +101,7 @@ unsafe impl<T: DerefMut<Target = [u8]>> BlockIo for RamBlockIo<T> {
 
     async fn erase_blocks(&mut self, blk_offset: u64, num_blks: u64) -> Result<(), Error> {
         yield_now().await;
+        self.error.take().map(|e| Err(e)).unwrap_or(Ok(()))?;
         let blk_sz = self.info().erase_block_size().unwrap();
         let off = (SafeNum::from(blk_offset) * blk_sz).try_into().unwrap();
         let sz = (SafeNum::from(num_blks) * blk_sz).try_into().unwrap();
