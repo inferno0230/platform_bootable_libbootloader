@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b37c2a_1b0149a2",
+        "filename": "gbl/libefi/src/protocol/service_binding.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T22:23:10Z",
+      "side": 1,
+      "message": "I think another key point here for memory safety is that the handle cannot have any protocols still available on it, since calling those protocols would then likely trigger use-after-free",
+      "fixSuggestions": [
+        {
+          "fixId": "81f21ff9_e94ecfd0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/service_binding.rs",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "    /// * It is the caller\u0027s responsibility to verify that the handle does not\n    ///   have any protocols still open on it, since calling those protocols would\n    ///   then likely trigger use-after-free.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "de536f45d9dc70a38d731356bd74975a6fe94720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
