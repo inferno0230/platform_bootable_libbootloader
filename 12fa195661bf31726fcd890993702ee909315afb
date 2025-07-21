@@ -155,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efb59775_e8a0e162",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-21T21:28:16Z",
+      "side": 1,
+      "message": "This is related to the namespacing in the top level file. These modules need to be exported to the top level module, but I want to restrict them so that only certain module members are visible in as small an area as possible.",
+      "parentUuid": "726e930c_1834a115",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66c4ebb9_e5462479",
         "filename": "gbl/libefi/src/protocol/hash2.rs",
         "patchSetId": 5
