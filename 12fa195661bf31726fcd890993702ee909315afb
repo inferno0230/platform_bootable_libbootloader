@@ -178,6 +178,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd3f112_4700dd38",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-21T21:55:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f031f05b_97583578",
+      "range": {
+        "startLine": 1067,
+        "startChar": 0,
+        "endLine": 1068,
+        "endChar": 88
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "726e930c_1834a115",
@@ -469,6 +493,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88022b40_c191d6aa",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-21T21:55:34Z",
+      "side": 1,
+      "message": "\u003e if we initialize the union with one of the shorter types then the remainder is basically an uninitialized MaybeUninit\n\nExactly. This is why interacting with Rust union fields is unsafe even for types that are valid for arbitrary bit patterns.",
+      "parentUuid": "bef01e0b_c73f3099",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23854be8_abb40949",
@@ -577,6 +625,30 @@
       "side": 1,
       "message": "@zyecheng@google.com WDYT? Closing a handle can invalidate memory if any protocols are still open on that handle right?\n\nIf so I think it\u0027s fine to just make this `unsafe` for now and file a follow-up bug for `close_protocol` rather than trying to do that change here.",
       "parentUuid": "0787c010_9bc61715",
+      "range": {
+        "startLine": 59,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e7aba6_589daead",
+        "filename": "gbl/libefi/src/protocol/service_binding.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-21T21:55:34Z",
+      "side": 1,
+      "message": "Tracking `close_protocol` with b/433326144, marking this chain as resolved.",
+      "parentUuid": "5feb4196_960666c3",
       "range": {
         "startLine": 59,
         "startChar": 18,
