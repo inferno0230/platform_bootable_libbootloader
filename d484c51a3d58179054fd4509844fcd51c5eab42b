@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "953bd5df_83fd1389",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-21T21:53:44Z",
+      "side": 1,
+      "message": "Done. Thanks for the explanation. Changed all to buffers.",
+      "parentUuid": "993305bc_9803c544",
+      "range": {
+        "startLine": 59,
+        "startChar": 50,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd0968af_cae16e60",
@@ -95,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bdcc18f_ebd63aef",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-21T21:53:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd0968af_cae16e60",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a48c7290_49cd1845",
@@ -108,6 +156,30 @@
       "writtenOn": "2025-07-21T17:46:59Z",
       "side": 1,
       "message": "I would make this a u32 flags instead of a bool. We may never use it, but it\u0027s not too much more complicated and will be super nice to have if we ever do need it.",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 10
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54f06e9_149d8376",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-21T21:53:44Z",
+      "side": 1,
+      "message": "Done. Added `GblEfiPartitionBufferFlag`",
+      "parentUuid": "a48c7290_49cd1845",
       "range": {
         "startLine": 84,
         "startChar": 6,
@@ -143,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54fca887_7b3e2f4d",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-21T21:53:44Z",
+      "side": 1,
+      "message": "This is slotless partition name and intended to match the output of `GBL_EFI_AVB_PROTOCOL.read_partitions_to_verify`",
+      "parentUuid": "1bdfb5b0_39483d37",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 57
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f0eda4a_828ec0d0",
         "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
         "patchSetId": 10
@@ -154,6 +250,30 @@
       "writtenOn": "2025-07-21T17:46:59Z",
       "side": 1,
       "message": "Can this be null-terminated instead? For data coming into GBL I don\u0027t mind unterminated strings since Rust forces us to be explicit when converting, but when providing strings to UEFI firmware unterminated strings are too easy to misuse via strcpy/strlen/etc",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 17
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c18181_4c2206c3",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-21T21:53:44Z",
+      "side": 1,
+      "message": "Done. Changed to required null-termination",
+      "parentUuid": "4f0eda4a_828ec0d0",
       "range": {
         "startLine": 98,
         "startChar": 0,
@@ -177,6 +297,30 @@
       "writtenOn": "2025-07-21T17:46:59Z",
       "side": 1,
       "message": "We should mention that this is optional, and GBL will just use UEFI allocation if not provided.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 15
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79399c2a_be1e0871",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-21T21:53:44Z",
+      "side": 1,
+      "message": "Done. Mentioned if no memory is provided, it\u0027s upto the caller for find needed memory.",
+      "parentUuid": "006e41a6_088e3eba",
       "range": {
         "startLine": 109,
         "startChar": 0,
@@ -212,6 +356,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c8c3391_a95387c1",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-21T21:53:44Z",
+      "side": 1,
+      "message": "\u003e IIUC the only real use case for preloading from disk is for boot speed optimization, which is largely irrelevant when the boot flow goes through a fastboot flash.\n\nYes. But I think firmware still need to know if this has happened. Because it may not have enough heap memory when it reserved the preloaded memory, in which case it needs to know whether it should deallocate them and return EFI_NOT_FOUND so that bootloader can do the avb allocate, or resize existing buffers and turn them into designated load memory if it still wants the images to load to address it knows. The flag is an explicit signal to the firmware for these situations.\n\n\u003e PRELOADED_FROM_DISK: optimization only, on fastboot flash GBL will automatically update this buffer in-place (potentially rebooting if there isn\u0027t enough space so the firmware can re-allocate a better buffer?)\n\nI worry that this can cause `fastboot continue` to fail randomly, trigger a reboot and lose all temporarily staged data, which can be a source of flakiness and difficult to debug in infra. Having this flag as an explicit signal for the firmware to update/resize/invalidate preloaded buffers is probably safer for these situations.\n\n\u003e PRELOADED_FROM_RAM: e.g. netboot - writes to disk don\u0027t matter, leave this buffer untouched during fastboot flash\n\nI think this can still be achieved. If firmware just want to mask and override disk images no matter what. They can disregard the `SyncPreloaded` argument and continue to return the same buffer with PRELOADED bit set.\n\nI now simplified the doc and only empahsized what firmware should do when SyncPreloaded\u003dtrue, which is either 1. reload partition if supported, or 2. invalidating by turning into designated buffer or return EFI_NOT_FOUND. This should be enough for the firmware without android boot flow detail.",
+      "parentUuid": "f718c688_8610ade3",
+      "range": {
+        "startLine": 168,
+        "startChar": 73,
+        "endLine": 176,
+        "endChar": 79
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75f49779_f3ffb86a",
         "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
         "patchSetId": 10
@@ -223,6 +391,30 @@
       "writtenOn": "2025-07-21T17:46:59Z",
       "side": 1,
       "message": "same re: `void**`",
+      "range": {
+        "startLine": 206,
+        "startChar": 6,
+        "endLine": 206,
+        "endChar": 39
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37000063_995c81f7",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-21T21:53:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75f49779_f3ffb86a",
       "range": {
         "startLine": 206,
         "startChar": 6,
@@ -256,6 +448,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34e5fc0_698c9904",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-21T21:53:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d578c6d1_f9f2b05f",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 6
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "255e3b87_ee211c8c",
@@ -279,6 +495,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21829433_4b6bc460",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-21T21:53:44Z",
+      "side": 1,
+      "message": "Done. Mentioned if no memory is provided, it\u0027s up to the caller to find memory.",
+      "parentUuid": "255e3b87_ee211c8c",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 15
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16cf1a36_0397bd8e",
@@ -292,6 +532,30 @@
       "writtenOn": "2025-07-21T17:46:59Z",
       "side": 1,
       "message": "Can GBL just not call `GetBootBuffer()` until the buffer is actually needed? e.g. we don\u0027t call `GetBootBuffer(FASTBOOT_DOWNLOAD)` until we actually enter fastboot, then we don\u0027t need this functionality since the implementation can just dynamically allocate themselves if they care\n\nBut this isn\u0027t too complex, so if you think it\u0027s more convenient for the firmware if we provide this capability that\u0027s fine too",
+      "range": {
+        "startLine": 236,
+        "startChar": 33,
+        "endLine": 238,
+        "endChar": 38
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71cfad92_16c9b89e",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-21T21:53:44Z",
+      "side": 1,
+      "message": "One benefit is that caller can deallocate the buffer when done to save more resource for later boot process. I now mentioned this in the doc.",
+      "parentUuid": "16cf1a36_0397bd8e",
       "range": {
         "startLine": 236,
         "startChar": 33,
