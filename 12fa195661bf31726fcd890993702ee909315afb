@@ -3,6 +3,109 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a37b890_fa1ad042",
+        "filename": "gbl/libefi/src/hash2.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:03:56Z",
+      "side": 1,
+      "message": "Do we still need this file?",
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f97a52c6_7a46a744",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:03:56Z",
+      "side": 1,
+      "message": "Could we use `OpenProtocol()` instead? The UEFI docs say this is deprecated (https://uefi.org/specs/UEFI/2.10/07_Services_Boot_Services.html#efi-boot-services-handleprotocol)\n\n\u003e The HandleProtocol() function is still available for use by old EFI applications and drivers. However, all new applications and drivers should use EFI_BOOT_SERVICES.OpenProtocol() in place of HandleProtocol().",
+      "range": {
+        "startLine": 600,
+        "startChar": 11,
+        "endLine": 600,
+        "endChar": 26
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8b2f68_be6cdf06",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:03:56Z",
+      "side": 1,
+      "message": "I kind of like the `protocol` namespace, what\u0027s the advantage of aliasing to remove it here?\n\nIf we do decide to do this, it should probably be applied to all `protocol` names, e.g. something like this? Since it\u0027s weird if users would have to sometimes drill into the protocol namespace and sometimes not.\n\n```\npub use crate::protocol::*;\n```",
+      "range": {
+        "startLine": 1067,
+        "startChar": 0,
+        "endLine": 1068,
+        "endChar": 88
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726e930c_1834a115",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:03:56Z",
+      "side": 1,
+      "message": "Maybe related to the comment about namespacing in the top-level file - it\u0027s a bit odd that this is so different from the others. If we\u0027re going to change how these are exposed maybe we just do them all in a separate CL?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c4ebb9_e5462479",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:03:56Z",
+      "side": 1,
+      "message": "optional: I\u0027ve recently added some utilities in `libefi_types` to define protocols in such a way that they also support Rust firmware implementations: https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libefi_types/src/protocol/.\n\nIf possible, it might be helpful to move this there and adjust it slightly to follow the Client/Provider structure, to encourage and support Rust implementations. But I can also port it over later if it seems like we\u0027re missing some functionality that this protocol requires (e.g. maybe service binding protocols need a bit more work)",
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ecbe64a_20629635",
         "filename": "gbl/libefi/src/protocol/hash2.rs",
         "patchSetId": 5
@@ -91,6 +194,76 @@
         "startChar": 13,
         "endLine": 72,
         "endChar": 47
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f29d73_a34f8d9d",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:03:56Z",
+      "side": 1,
+      "message": "Hmm yeah writing it out seems like the best approach.\n\nAlternatively, I\u0027m not sure any of this is \"unsafe\" in the typical Rust sense of the word. https://doc.rust-lang.org/reference/items/unions.html#reading-and-writing-union-fields indicates that there\u0027s no concept of \"active field\" in Rust, you just need to ensure that the bit pattern is valid for whichever variant you\u0027re reading. In our case, it\u0027s all just arbitrary u8 data so all variants are always valid to read.\n\nYou might get garbage that doesn\u0027t make sense if you don\u0027t pair the correct algorithm and result type, but you won\u0027t get undefined behavior. So it might be OK to forgo unsafe here and use the macro?",
+      "parentUuid": "2d5ff8d9_13110745",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23854be8_abb40949",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:03:56Z",
+      "side": 1,
+      "message": "nit: even for non-public types/functions, I think it\u0027s better to use `///` style documentation - IIRC some code editors will find these and present them to the programmer which can be useful (comments inside functions can still be `//` though)",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e935b9_d09c99e1",
+        "filename": "gbl/libefi/src/protocol/service_binding.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:03:56Z",
+      "side": 1,
+      "message": "Does this need to be unsafe? I think if someone passed the wrong `handle` they could end up destroying the wrong instance and invalidating memory that\u0027s still being used.",
+      "range": {
+        "startLine": 59,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 31
       },
       "revId": "12fa195661bf31726fcd890993702ee909315afb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
