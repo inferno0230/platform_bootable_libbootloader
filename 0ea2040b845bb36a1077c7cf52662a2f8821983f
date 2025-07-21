@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f00c144_6172d876",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-21T22:06:12Z",
+      "side": 1,
+      "message": "We can use and_then to delay inspect_err to final:\n\n```\nlet handle \u003d self\n  .locate_handle_buffer_by_protocol::\u003cT\u003e()\n  .and_then(|v| v.handles().first().cloned().ok_or(Error::NotFound)).inspect_err(...)?;\n```",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dfec53b3_59da3e3c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 428,
+                "startChar": 0,
+                "endLine": 429,
+                "endChar": 0
+              },
+              "replacement": "        let handle \u003d self\n"
+            },
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 430,
+                "startChar": 0,
+                "endLine": 430,
+                "endChar": 0
+              },
+              "replacement": "            .and_then(|v| v.handles().first().cloned().ok_or(Error::NotFound))\n"
+            },
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 445,
+                "startChar": 0,
+                "endLine": 463,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 594,
+                "startChar": 0,
+                "endLine": 595,
+                "endChar": 0
+              },
+              "replacement": "    fn close_event(\u0026self, event: EfiEvent) -\u003e Result\u003c()\u003e {\n"
+            },
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 596,
+                "startChar": 0,
+                "endLine": 597,
+                "endChar": 0
+              },
+              "replacement": "        unsafe { efi_call!(self.boot_services.close_event, event) }\n"
+            },
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 820,
+                "startChar": 0,
+                "endLine": 821,
+                "endChar": 0
+              },
+              "replacement": "            efi_entry.system_table().boot_services().close_event(self.efi_event).unwrap();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
