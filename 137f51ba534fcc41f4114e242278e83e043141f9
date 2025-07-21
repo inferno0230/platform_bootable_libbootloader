@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659ba534_50a1fbb9",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-21T12:57:55Z",
+      "side": 1,
+      "message": "Even if the `pvmfw` partition is present, it doesn’t necessarily mean we should load PVMFW and instruct userspace to handle it.\n\nI think relying on the `pvmfw` image length is fine, but could we load the `pvmfw` partition [here](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/load.rs;l\u003d349) only if `ops.avf_is_supported()` returns `true`?\n\nThis will also help if we need to support runtime AVF disable (e.g., via fastboot).",
+      "revId": "137f51ba534fcc41f4114e242278e83e043141f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
