@@ -52,6 +52,24 @@
       "parentUuid": "20b37c2a_1b0149a2",
       "revId": "de536f45d9dc70a38d731356bd74975a6fe94720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b140710_f6402bee",
+        "filename": "gbl/libefi/src/protocol/service_binding.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T22:30:14Z",
+      "side": 1,
+      "message": "No sorry I think `destroy_child` is sufficient (though I\u0027m not as familiar with service binding APIs, but if we don\u0027t `open_protocol()` I don\u0027t think we should `close_protocol()`)\n\nWhat I meant to indicate is that our Rust code can\u0027t have any open references to our `Protocol` object which is based off this handle. In this code I believe that is satisfied because `ProtocolBinder` owns the only open protocol as `child_protocol`, so when it drops and `destroy_child` gets called we know that nobody else could still have a reference to the protocol.",
+      "parentUuid": "079e056f_8b03f25d",
+      "revId": "de536f45d9dc70a38d731356bd74975a6fe94720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
