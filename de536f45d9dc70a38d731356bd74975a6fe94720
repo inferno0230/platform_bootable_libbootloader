@@ -70,6 +70,24 @@
       "parentUuid": "079e056f_8b03f25d",
       "revId": "de536f45d9dc70a38d731356bd74975a6fe94720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb7a5ad_62fd6bb8",
+        "filename": "gbl/libefi/src/protocol/service_binding.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-21T23:08:44Z",
+      "side": 1,
+      "message": "Okay, gotcha. Added additional comment text in the safety message.",
+      "parentUuid": "2b140710_f6402bee",
+      "revId": "de536f45d9dc70a38d731356bd74975a6fe94720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
