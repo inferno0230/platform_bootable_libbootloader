@@ -107,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4922ac_a6fb0df3",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-21T21:58:32Z",
+      "side": 1,
+      "message": "To be clear, it\u0027s just as possible that the Hash2 docs are out of date, and that `OpenProtocol` is both acceptable and preferred with opening a protocol on a child handle.",
+      "parentUuid": "397fcbeb_9f052f91",
+      "range": {
+        "startLine": 600,
+        "startChar": 11,
+        "endLine": 600,
+        "endChar": 26
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e8b2f68_be6cdf06",
