@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a222df_d873054d",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-21T15:04:36Z",
+      "side": 1,
+      "message": "Somehow we managed to merge with such safety comments before, but safety team would allow doing it now. Could you please add a full safety comment here? Something like we have inside `delete_node` here.",
+      "revId": "f36a5d14c7b56c002e1be77e235bf3776e1dc6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae42f0af_9912245a",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-21T15:04:36Z",
+      "side": 1,
+      "message": "We can reuse the `Fdt::new(T)` constructor here. Something like this:\n\n```\nOk(Fdt::new(init)?)\n```\n\nInstead of:\n\n```\nfdt_check_buffer(init.as_ref())?;\nOk(Fdt(init))\n```",
+      "revId": "f36a5d14c7b56c002e1be77e235bf3776e1dc6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3f2dfa_da6e61a2",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-21T15:04:36Z",
+      "side": 1,
+      "message": "nit: rename into `test_ensure_node` to make it clear which particular method we try to exercise here?",
+      "revId": "f36a5d14c7b56c002e1be77e235bf3776e1dc6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6feee016_aceee2af",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-21T15:04:36Z",
+      "side": 1,
+      "message": "It would be useful to also verify we can actually modify created empty dt to ensure it uses the whole available buffer. What do you think about something like this?\n\n```\nlet mut dt \u003d Fdt::new_empty(dt_buf.0).unwrap();\ndt.find_node(\"/\").unwrap();\ndt.ensure_node(\"/a\").unwrap();\ndt.find_node(\"/a\").unwrap();\ndt.find_node(\"/b\").unwrap_err();\n```",
+      "revId": "f36a5d14c7b56c002e1be77e235bf3776e1dc6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
