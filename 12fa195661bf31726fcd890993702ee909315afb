@@ -681,6 +681,30 @@
       },
       "revId": "12fa195661bf31726fcd890993702ee909315afb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d105008d_75454163",
+        "filename": "gbl/libefi/src/protocol/service_binding.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-21T22:28:58Z",
+      "side": 1,
+      "message": "I remember that closing a protocol invalidate all other open protocol copies on the same handle. I found out about this because other copies fail when calling the interfaces. Thus it is possible for UEFI firmware to check device handle status and safely exit if it is in a closed state. But it\u0027s worthwhile to to check if this is universally the case.",
+      "parentUuid": "d1e7aba6_589daead",
+      "range": {
+        "startLine": 59,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
