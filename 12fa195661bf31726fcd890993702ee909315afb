@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "397fcbeb_9f052f91",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:33:51Z",
+      "side": 1,
+      "message": "Ah ok yeah if that\u0027s what the docs say then that\u0027s what we should use, thanks.",
+      "parentUuid": "2fa795f3_3841f90a",
+      "range": {
+        "startLine": 600,
+        "startChar": 11,
+        "endLine": 600,
+        "endChar": 26
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e8b2f68_be6cdf06",
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "This was part of some back and forth that Yecheng and I did on Friday. The goal is to restrict the protocol as tightly as possible and only allow the `hash` and `Hasher` APIs as a public interface, both within the crate and externally.\n\nMy stance on the matter is that subelements of the `protocol::` namespace map to the protocol definition as closely as possible with allowances made for returning values, accepting slices instead of pointer/length pairs, and so forth. This is a judgement call, and we haven\u0027t discussed that as a team, but it\u0027s a moderately strong norm that we\u0027ve established.\nThis interface for hash2 is restricted for safety and ergonomics and is wrapped by `hash` and `Hasher`. I argue that these interfaces are different enough from the protocol that they don\u0027t belong in the `protocol` namespace and instead should belong in `crate::hash2`. The catch is that it isn\u0027t possible to restrict visibility laterally across the module hierarchy, only directly up or down.",
       "parentUuid": "1e8b2f68_be6cdf06",
+      "range": {
+        "startLine": 1067,
+        "startChar": 0,
+        "endLine": 1068,
+        "endChar": 88
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f031f05b_97583578",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:33:51Z",
+      "side": 1,
+      "message": "Ah ok that makes sense thanks, maybe just add a bit more into the comment here for context, e.g. something like this?\n\n```\n/// These helper types have to live with the protocol implementation but are\n/// higher-level wrappers that don\u0027t directly correspond to the protocol API\n/// so we expose them separately here.\n```",
+      "parentUuid": "fed70db6_c7714500",
       "range": {
         "startLine": 1067,
         "startChar": 0,
@@ -177,6 +225,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e125e3f8_3a7ac102",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:33:51Z",
+      "side": 1,
+      "message": "Answered elsewhere",
+      "parentUuid": "726e930c_1834a115",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66c4ebb9_e5462479",
@@ -208,6 +280,24 @@
       "side": 1,
       "message": "I was going to ask you about `Client` once you came back; I skimmed the CL when you initially posted it for review, but I don\u0027t think I understand all the changes that need to be made to port a protocol wrapper. If it\u0027s okay with you I\u0027d like to port to `Client` in a followup to minimize confusion.",
       "parentUuid": "66c4ebb9_e5462479",
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41310995_a040ce09",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:33:51Z",
+      "side": 1,
+      "message": "Yeah that makes sense, let\u0027s go ahead and do that thanks",
+      "parentUuid": "8f88dddf_474c40b2",
       "revId": "12fa195661bf31726fcd890993702ee909315afb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -357,6 +447,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bef01e0b_c73f3099",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:33:51Z",
+      "side": 1,
+      "message": "Oh hmm gotcha, so if we initialize the union with one of the shorter types then the remainder is basically an uninitialized `MaybeUninit`? That makes sense thanks, I think you\u0027re right then `unsafe` is the way to go.",
+      "parentUuid": "a81ea080_c68e3463",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23854be8_abb40949",
         "filename": "gbl/libefi/src/protocol/hash2.rs",
         "patchSetId": 5
@@ -439,6 +553,30 @@
       "side": 1,
       "message": "That\u0027s a good question. If it should be `unsafe`, then `close_protocol` should also be unsafe for the same reason.",
       "parentUuid": "92e935b9_d09c99e1",
+      "range": {
+        "startLine": 59,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5feb4196_960666c3",
+        "filename": "gbl/libefi/src/protocol/service_binding.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T21:33:51Z",
+      "side": 1,
+      "message": "@zyecheng@google.com WDYT? Closing a handle can invalidate memory if any protocols are still open on that handle right?\n\nIf so I think it\u0027s fine to just make this `unsafe` for now and file a follow-up bug for `close_protocol` rather than trying to do that change here.",
+      "parentUuid": "0787c010_9bc61715",
       "range": {
         "startLine": 59,
         "startChar": 18,
