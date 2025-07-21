@@ -34,6 +34,24 @@
       ],
       "revId": "de536f45d9dc70a38d731356bd74975a6fe94720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079e056f_8b03f25d",
+        "filename": "gbl/libefi/src/protocol/service_binding.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-21T22:26:42Z",
+      "side": 1,
+      "message": "Wait, does that mean that the binder needs to call `close_protocol` first before calling `destroy_child`? If so, then that\u0027s a pretty serious bug in this patch.",
+      "parentUuid": "20b37c2a_1b0149a2",
+      "revId": "de536f45d9dc70a38d731356bd74975a6fe94720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
