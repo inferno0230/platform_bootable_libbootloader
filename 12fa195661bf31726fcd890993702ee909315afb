@@ -70,6 +70,30 @@
       ],
       "revId": "12fa195661bf31726fcd890993702ee909315afb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d5ff8d9_13110745",
+        "filename": "gbl/libefi/src/protocol/hash2.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-21T17:02:46Z",
+      "side": 1,
+      "message": "The annoying but easy solution is to remove the macro and write out every implementation explicitly. There are only six hash algorithms supported, and only three that we use for AVB, so it\u0027s doable.",
+      "parentUuid": "1ecbe64a_20629635",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "revId": "12fa195661bf31726fcd890993702ee909315afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
