@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ce8ae2_bdbca62d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T23:33:17Z",
+      "side": 1,
+      "message": "This is pretty cool, thanks!",
+      "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8802c74f_866bad0b",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T23:33:17Z",
+      "side": 1,
+      "message": "optional: could this live at the bottom next to the `test` module?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f00c144_6172d876",
@@ -88,6 +128,52 @@
           ]
         }
       ],
+      "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd92c19_eeca1e0f",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T23:33:17Z",
+      "side": 1,
+      "message": "optional: rather than a macro, would it work to do something like:\n\n```\nimpl\u003cconst R: Requirement\u003e ProtocolInfo for TestProtocol\u003cR\u003e {\n  ...\n  \n  const REQUIREMENT: Requirement \u003d R;\n}\n\nfn test() {\n  let mut test \u003d TestProtocol\u003cRequirement::Mandatory\u003e;\n  ...\n}\n```",
+      "range": {
+        "startLine": 1980,
+        "startChar": 12,
+        "endLine": 1980,
+        "endChar": 46
+      },
+      "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f95464a_9d7eaa38",
+        "filename": "gbl/libefi/src/protocol/block_io2.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-21T23:33:17Z",
+      "side": 1,
+      "message": "One downside of making this a property of the Protocol itself is that it creates a bit of dependency on the call sites. For instance, making BlockIo2Protocol optional and BlockIoProtocol required here is an artifact of how we structure the `EfiBlockDeviceIo` type in the `efi` build target.\n\nArguably, this library and that target are pretty tightly tied anyway and we don\u0027t really expect anyone else to use `libefi` so if this is far easier than a caller-specified `REQUIREMENT` then it\u0027s probably fine. But if there is a reasonable way to pull it out to the call site instead I think that\u0027s a bit more correct and flexible - maybe as a template or parameter to `open_protocol()`?",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 59
+      },
       "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
