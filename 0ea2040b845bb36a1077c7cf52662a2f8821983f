@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcec7585_971b0d2e",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-22T18:07:57Z",
+      "side": 1,
+      "message": "Sure. I was on the fence as to whether it was more helpful right next to the non-test import or the test module, so thanks for having a firm opinion 😊",
+      "parentUuid": "8802c74f_866bad0b",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f00c144_6172d876",
         "filename": "gbl/libefi/src/lib.rs",
         "patchSetId": 1
@@ -132,6 +156,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5733f50f_361d9073",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-22T18:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f00c144_6172d876",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 15
+      },
+      "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bd92c19_eeca1e0f",
@@ -157,6 +205,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82af32dc_26723f03",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-22T18:07:57Z",
+      "side": 1,
+      "message": "I tried that initially, but it turns out that non-integer, non-bool const generics are an unstable feature.",
+      "parentUuid": "8bd92c19_eeca1e0f",
+      "range": {
+        "startLine": 1980,
+        "startChar": 12,
+        "endLine": 1980,
+        "endChar": 46
+      },
+      "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f95464a_9d7eaa38",
         "filename": "gbl/libefi/src/protocol/block_io2.rs",
         "patchSetId": 1
@@ -168,6 +240,30 @@
       "writtenOn": "2025-07-21T23:33:17Z",
       "side": 1,
       "message": "One downside of making this a property of the Protocol itself is that it creates a bit of dependency on the call sites. For instance, making BlockIo2Protocol optional and BlockIoProtocol required here is an artifact of how we structure the `EfiBlockDeviceIo` type in the `efi` build target.\n\nArguably, this library and that target are pretty tightly tied anyway and we don\u0027t really expect anyone else to use `libefi` so if this is far easier than a caller-specified `REQUIREMENT` then it\u0027s probably fine. But if there is a reasonable way to pull it out to the call site instead I think that\u0027s a bit more correct and flexible - maybe as a template or parameter to `open_protocol()`?",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 59
+      },
+      "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41057e1e_e8fd50bd",
+        "filename": "gbl/libefi/src/protocol/block_io2.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-22T18:07:57Z",
+      "side": 1,
+      "message": "Anything too clever is running into limitations in const generics. Enums are apparently not valid for const generic types (yet?), and default values for generics are only permitted for struct, enum, type, or trait definitions.\n\nI would argue that one of the firm requirements is the ability to define a default. \n\nMy initial thought was that this was a simple and straightforward enough feature to not warrant a design doc, but if we want to move the optional/required tracking to the call site and track in the docs what methods we use per protocol, I can put together something short so we don\u0027t do design-in-gerrit.",
+      "parentUuid": "5f95464a_9d7eaa38",
       "range": {
         "startLine": 42,
         "startChar": 4,
