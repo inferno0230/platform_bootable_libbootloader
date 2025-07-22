@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4074b2c_5d26494c",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-22T02:04:58Z",
+      "side": 1,
+      "message": "After the deallocate fix, I can hit the kernel, but PVMFW RM registration doesn\u0027t work for memory allocated using `allocate_pages`, so we have to keep aosp/3703164 for now.\n\nWill check it closer tomorrow. Seems like we have to migrate to image loading protocol successor to avoid that.",
+      "parentUuid": "9bcc73fb_0737ed68",
+      "revId": "a3f4b3db05682a1aa9f0751b69ac4e89b5dc37a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45da91a3_2df10031",
