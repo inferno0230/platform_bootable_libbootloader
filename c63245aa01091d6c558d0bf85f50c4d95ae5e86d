@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "528a17d6_93c9702a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-22T01:19:34Z",
+      "side": 1,
+      "message": "FYI: the presubmit failure is caused by CF-side issue (more [context](https://b.corp.google.com/issues/433082679)). Feel free to bypass.\n\nSorry for the inconvenience.",
+      "revId": "c63245aa01091d6c558d0bf85f50c4d95ae5e86d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
