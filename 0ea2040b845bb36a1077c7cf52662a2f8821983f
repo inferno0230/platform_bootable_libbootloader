@@ -251,6 +251,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c74c777_89466616",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-22T20:40:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "82af32dc_26723f03",
+      "range": {
+        "startLine": 1980,
+        "startChar": 12,
+        "endLine": 1980,
+        "endChar": 46
+      },
+      "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f95464a_9d7eaa38",
@@ -288,6 +312,30 @@
       "side": 1,
       "message": "Anything too clever is running into limitations in const generics. Enums are apparently not valid for const generic types (yet?), and default values for generics are only permitted for struct, enum, type, or trait definitions.\n\nI would argue that one of the firm requirements is the ability to define a default. \n\nMy initial thought was that this was a simple and straightforward enough feature to not warrant a design doc, but if we want to move the optional/required tracking to the call site and track in the docs what methods we use per protocol, I can put together something short so we don\u0027t do design-in-gerrit.",
       "parentUuid": "5f95464a_9d7eaa38",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 59
+      },
+      "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ddf199_240986d2",
+        "filename": "gbl/libefi/src/protocol/block_io2.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-22T20:40:58Z",
+      "side": 1,
+      "message": "Makes sense, IMO a reason to start a design doc would be if we thought it would be worthwhile to combine this with the documentation sync, e.g. each protocol (or potentially even each API) gets marked optional/required at the call site and that\u0027s what our documentation checking script uses to make sure the docs are in sync with the code. That seems like a sizable enough effort to warrant a doc.\n\nHowever, that might not be the right way to go, if we can continue to just make `grep` do the trick this might be overkill. And for just the project of logging when we can\u0027t find protocols we expect, if it\u0027s a pain to move the requirement state to the call site I think this is fine as-is and probably not worth a more involved design doc. WDYT?",
+      "parentUuid": "41057e1e_e8fd50bd",
       "range": {
         "startLine": 42,
         "startChar": 4,
