@@ -41,6 +41,8 @@ typedef struct GblEfiFastbootPolicy {
   // Indicates whether device allows booting from image loaded directly from
   // RAM.
   bool can_ram_boot;
+  // Reserved for future use.
+  uint8_t reserved[5];
 } GblEfiFastbootPolicy;
 
 // Callback function pointer passed to GblEfiFastbootProtocol.get_var_all.
@@ -101,7 +103,7 @@ typedef struct GblEfiFastbootProtocol {
   EfiStatus (*set_lock)(struct GblEfiFastbootProtocol* this, bool critical,
                         bool lock);
   EfiStatus (*get_lock)(struct GblEfiFastbootProtocol* this, bool critical,
-                        bool *out_lock);
+                        bool* out_lock);
 
   // Local session methods
   EfiStatus (*start_local_session)(struct GblEfiFastbootProtocol* this,

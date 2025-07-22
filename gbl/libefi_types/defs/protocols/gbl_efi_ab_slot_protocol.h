@@ -57,7 +57,7 @@ typedef struct {
   uint32_t suffix;
   // Any value other than those explicitly enumerated in EFI_UNBOOTABLE_REASON
   // will be interpreted as UNKNOWN_REASON.
-  uint32_t unbootable_reason;
+  uint8_t unbootable_reason;
   uint8_t priority;
   uint8_t tries;
   // Value of 1 if slot has successfully booted.
