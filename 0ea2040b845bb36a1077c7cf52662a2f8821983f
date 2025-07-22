@@ -344,6 +344,30 @@
       },
       "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053203a5_329ad83e",
+        "filename": "gbl/libefi/src/protocol/block_io2.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-22T20:52:17Z",
+      "side": 1,
+      "message": "I\u0027ll put together a quick doc to explore what moving the requirement annotation and changing the doc test would look like. My gut feeling is that such changes would be an ergonomics loss within GBL without improving the documentation or accountability for vendors, but we can discuss that further when I\u0027ve sketched out some alternatives.",
+      "parentUuid": "d6ddf199_240986d2",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 59
+      },
+      "revId": "0ea2040b845bb36a1077c7cf52662a2f8821983f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
