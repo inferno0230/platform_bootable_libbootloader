@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bcc73fb_0737ed68",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-22T01:39:33Z",
+      "side": 1,
+      "message": "Thank you for taking a quick look. When I try to use it with `canoe`, device is crashed on the very early stage of GBL, so I even cannot see any GBL logs:\n\n```\n[18885]Installing GBL protocols\n[18885]EFI_DT_FIXUP_PROTOCOL installed successfully.\n[18885]GBL OS Configuration Protocol installed successfully.\n[18886]GBL AVB Protocol installed successfully.\n[18886]GBL AVF Protocol installed successfully.\n... device crash\n[RM]Error: platform/qcom/src/mpd/sanitiser.c 224: 1\n[RM]Error: src/utils/address_range_allocator.c 240: 11\n[RM]HLOS is RAS handler\n```",
+      "revId": "a3f4b3db05682a1aa9f0751b69ac4e89b5dc37a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
