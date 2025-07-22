@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a877afa7_e77b89e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-22T17:50:06Z",
+      "side": 1,
+      "message": "I think this will be a lot more flexible, thanks! +1 for now just to give Dmitrii another chance to look it over as well",
+      "revId": "4405541641e821b25682578b7cfe41a83dff377d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e928da7d_0831dec4",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-22T17:50:06Z",
+      "side": 1,
+      "message": "Thanks for clarifying here, I think it might also be helpful to explicitly state a little more about the use case of this API since it\u0027s not immediately obvious when/why GBL would call this function.\n\nIs it correct that there are two distinct use cases?\n\n1. Pre-verification, if fastboot updates any disk contents, we call with `SyncPreloaded` set to give firmware a chance to update preloaded contents\n2. Post-verification \u0026 image loading, we call with `SyncPreloaded` clear to give firmware a chance to view the verified data",
+      "range": {
+        "startLine": 168,
+        "startChar": 46,
+        "endLine": 171,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "519e1834_c37e5c1f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "Caller can also call this API with `SyncPreloaded` set to true. This is\ntypically used when the caller detects that the underlying device has changed\nand the preloaded partition data may be stale. In this case, the caller\nrequests the firmware to re-sync preloaded partition data. Firmware should\neither re-load the partitions if supported or invalidate existing ones by\nclearing the `PRELOADED` bit or returning EFI_NOT_FOUND for future calls of\n`GetPartitionBuffer()`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4405541641e821b25682578b7cfe41a83dff377d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

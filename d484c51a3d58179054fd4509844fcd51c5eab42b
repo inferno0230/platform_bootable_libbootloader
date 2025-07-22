@@ -239,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a23b4eaf_4872bda2",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-22T17:50:06Z",
+      "side": 1,
+      "message": "Ack that makes sense, consistency between the two is good. Should we document that connection so the reader knows what names to expect here, or do you think we should keep this more general in case we ever for some reason need to request partition images that aren\u0027t associated with avb?",
+      "parentUuid": "54fca887_7b3e2f4d",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 57
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f0eda4a_828ec0d0",
         "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
         "patchSetId": 10
@@ -368,6 +392,30 @@
       "side": 1,
       "message": "\u003e IIUC the only real use case for preloading from disk is for boot speed optimization, which is largely irrelevant when the boot flow goes through a fastboot flash.\n\nYes. But I think firmware still need to know if this has happened. Because it may not have enough heap memory when it reserved the preloaded memory, in which case it needs to know whether it should deallocate them and return EFI_NOT_FOUND so that bootloader can do the avb allocate, or resize existing buffers and turn them into designated load memory if it still wants the images to load to address it knows. The flag is an explicit signal to the firmware for these situations.\n\n\u003e PRELOADED_FROM_DISK: optimization only, on fastboot flash GBL will automatically update this buffer in-place (potentially rebooting if there isn\u0027t enough space so the firmware can re-allocate a better buffer?)\n\nI worry that this can cause `fastboot continue` to fail randomly, trigger a reboot and lose all temporarily staged data, which can be a source of flakiness and difficult to debug in infra. Having this flag as an explicit signal for the firmware to update/resize/invalidate preloaded buffers is probably safer for these situations.\n\n\u003e PRELOADED_FROM_RAM: e.g. netboot - writes to disk don\u0027t matter, leave this buffer untouched during fastboot flash\n\nI think this can still be achieved. If firmware just want to mask and override disk images no matter what. They can disregard the `SyncPreloaded` argument and continue to return the same buffer with PRELOADED bit set.\n\nI now simplified the doc and only empahsized what firmware should do when SyncPreloaded\u003dtrue, which is either 1. reload partition if supported, or 2. invalidating by turning into designated buffer or return EFI_NOT_FOUND. This should be enough for the firmware without android boot flow detail.",
       "parentUuid": "f718c688_8610ade3",
+      "range": {
+        "startLine": 168,
+        "startChar": 73,
+        "endLine": 176,
+        "endChar": 79
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ea8c2f_dac63dc6",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-22T17:50:06Z",
+      "side": 1,
+      "message": "Ack that seems a bit cleaner thanks",
+      "parentUuid": "9c8c3391_a95387c1",
       "range": {
         "startLine": 168,
         "startChar": 73,
@@ -556,6 +604,30 @@
       "side": 1,
       "message": "One benefit is that caller can deallocate the buffer when done to save more resource for later boot process. I now mentioned this in the doc.",
       "parentUuid": "16cf1a36_0397bd8e",
+      "range": {
+        "startLine": 236,
+        "startChar": 33,
+        "endLine": 238,
+        "endChar": 38
+      },
+      "revId": "d484c51a3d58179054fd4509844fcd51c5eab42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc6d9c3_c5d126f0",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-22T17:50:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "71cfad92_16c9b89e",
       "range": {
         "startLine": 236,
         "startChar": 33,
