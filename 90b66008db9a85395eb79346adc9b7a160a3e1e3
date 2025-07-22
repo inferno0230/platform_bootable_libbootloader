@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a22057_a99a725c",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-22T00:41:22Z",
+      "side": 1,
+      "message": "I\u0027m going to take a detailed look what is exactly going wrong tomorrow.",
+      "revId": "90b66008db9a85395eb79346adc9b7a160a3e1e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
