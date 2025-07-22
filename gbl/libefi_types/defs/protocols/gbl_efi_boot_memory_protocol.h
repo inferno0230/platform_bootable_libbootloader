@@ -46,6 +46,8 @@ typedef enum GBL_EFI_PARTITION_BUFFER_FLAG {
 } GblEfiPartitionBufferFlag;
 
 typedef struct GblEfiBootMemoryProtocol {
+  // Revision of the protocol supported.
+  // Currently must contain 0x00020000
   uint64_t revision;
   EfiStatus (*get_partition_buffer)(struct GblEfiBootMemoryProtocol* self,
                                     /* in */ const char8_t* base_name,
