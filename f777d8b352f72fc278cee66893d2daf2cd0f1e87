@@ -39,6 +39,30 @@
       },
       "revId": "f777d8b352f72fc278cee66893d2daf2cd0f1e87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "224d6dec_d7cc06ba",
+        "filename": "gbl/libstorage/src/ram_block.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-22T17:00:52Z",
+      "side": 1,
+      "message": "Done. Moved to a common helper `check_custom_error`",
+      "parentUuid": "41a342c0_8ec96d90",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 61
+      },
+      "revId": "f777d8b352f72fc278cee66893d2daf2cd0f1e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
