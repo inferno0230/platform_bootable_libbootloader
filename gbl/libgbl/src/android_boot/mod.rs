@@ -91,7 +91,7 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
         }
     }
 
-    let (verify_data, color, unlocked) = avb_verify_slot(ops, slot, &partitions)?;
+    let (verify_data, color, unlocked) = avb_verify_slot(ops, slot, &mut partitions)?;
     let images = android_load_verified(ops, slot, unlocked, &verify_data, &mut load)?;
 
     // Fixes up bootconfig.
