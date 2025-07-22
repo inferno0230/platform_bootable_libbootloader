@@ -93,8 +93,8 @@ fn zircon_verify_kernel_internal<'a, 'b, 'c, B: SplitByteSliceMut + PartialEq>(
     // Verifies the kernel.
     let part = zircon_part_name(slot);
     let slotless_part = zircon_part_name(None);
-    let preloaded = [(slotless_part, &kernel[..])];
-    let mut avb_ops = GblAvbOps::new(gbl_ops, slot, &preloaded[..], true);
+    let mut preloaded = [(slotless_part, (&kernel[..]).into())];
+    let mut avb_ops = GblAvbOps::new(gbl_ops, slot, &mut preloaded[..], true);
 
     // Determines verify flags and error mode.
     let unlocked = avb_ops.read_is_device_unlocked()?;
