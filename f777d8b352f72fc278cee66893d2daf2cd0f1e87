@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ed07da_ef2de447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-22T16:44:13Z",
+      "side": 1,
+      "message": "LGTM, one judgement call change.",
+      "revId": "f777d8b352f72fc278cee66893d2daf2cd0f1e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a342c0_8ec96d90",
+        "filename": "gbl/libstorage/src/ram_block.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-22T16:44:13Z",
+      "side": 1,
+      "message": "Judgement call: This took me a few minutes to figure out. I am the first to use monads/functional style instead of procedural, but in this case it makes the flow a little confusing.\n\nWhat do you think about\n```\nif let Some(e) \u003d self.error.take() {\n    return Err(e);\n}\n```",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 61
+      },
+      "revId": "f777d8b352f72fc278cee66893d2daf2cd0f1e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
