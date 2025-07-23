@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b943b4_799fedb6",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-23T21:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48cfadf9_29c78723",
+      "revId": "54385b3bc957f9b3c092e638ed6bd47e6611e7ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "648ab135_d9e2846a",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-23T19:35:04Z",
       "side": 1,
       "message": "I\u0027m sorry, missed this originally. Could you add that the buffer size is also must be 4k aligned for PVMF_DATA?",
+      "revId": "54385b3bc957f9b3c092e638ed6bd47e6611e7ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e2a7c0_60687d45",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-23T21:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "648ab135_d9e2846a",
       "revId": "54385b3bc957f9b3c092e638ed6bd47e6611e7ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a265c5e_98da3e88",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-23T21:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62c6f831_51236b87",
+      "revId": "54385b3bc957f9b3c092e638ed6bd47e6611e7ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3617269e_8a87b133",
@@ -69,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4bd556_f33a6a10",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-23T21:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3617269e_8a87b133",
+      "revId": "54385b3bc957f9b3c092e638ed6bd47e6611e7ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b998f8f8_7f5ed10f",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-07-23T19:35:04Z",
       "side": 1,
       "message": "The same thing. According to the doc it should be double pointer here?",
+      "revId": "54385b3bc957f9b3c092e638ed6bd47e6611e7ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f67a0b_54062315",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-23T21:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b998f8f8_7f5ed10f",
       "revId": "54385b3bc957f9b3c092e638ed6bd47e6611e7ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

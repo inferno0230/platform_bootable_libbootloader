@@ -57,6 +57,30 @@
       ],
       "revId": "4405541641e821b25682578b7cfe41a83dff377d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7a580a_fee0646e",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-23T21:10:05Z",
+      "side": 1,
+      "message": "Done. Yes. An example is now added for this API below",
+      "parentUuid": "e928da7d_0831dec4",
+      "range": {
+        "startLine": 168,
+        "startChar": 46,
+        "endLine": 171,
+        "endChar": 22
+      },
+      "revId": "4405541641e821b25682578b7cfe41a83dff377d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

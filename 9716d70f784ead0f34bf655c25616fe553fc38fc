@@ -352,6 +352,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b92ca4_18804b69",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-23T21:10:05Z",
+      "side": 1,
+      "message": "An example is now added for SyncPartitionBuffer() that illustrate how these two APIs can be used together",
+      "parentUuid": "f3cbd134_58e9f033",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2e94c87_ee4b7b57",
