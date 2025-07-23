@@ -22,6 +22,30 @@
       },
       "revId": "017a6eac265ce4726beddbabb6cf1bc4c59b01ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec2f88c_484217a0",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-23T18:18:26Z",
+      "side": 1,
+      "message": "The error code section of the HandleProtocol documentation doesn\u0027t indicate that there\u0027s an error for \"this protocol isn\u0027t available,\" just that a given protocol isn\u0027t supported on this handle. The check for `interface.is_null()` is more about guaranteeing the requirements for the safety check below; if the interface is null, the efi_call above should have errored out. I\u0027ll update the comment above the check to indicate that it\u0027s just for extra safety.\n\nhttps://uefi.org/specs/UEFI/2.11/07_Services_Boot_Services.html#efi-boot-services-handleprotocol",
+      "parentUuid": "0dc1aba6_1a8a0664",
+      "range": {
+        "startLine": 647,
+        "startChar": 12,
+        "endLine": 647,
+        "endChar": 35
+      },
+      "revId": "017a6eac265ce4726beddbabb6cf1bc4c59b01ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
