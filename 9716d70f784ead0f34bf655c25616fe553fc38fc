@@ -334,6 +334,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06676c2d_370a4b24",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-23T19:35:04Z",
+      "side": 1,
+      "message": "\u003e The slot information is managed by the Firmware since they control AB slot protocol.\n\nMy only concern is I have some plans to implement BCB based slot logic within the GBL to make ABSlot protocol optional, in this case FW will may not have information about the expected slot to preload.\n\nI do not expect it to be done any soon, so I think we can update this protocol once it\u0027s done.\n\nOverall, thanks for explanation. After checking this and going through the documentation once again, I see the idea. Thank you!",
+      "parentUuid": "f3cbd134_58e9f033",
+      "revId": "9716d70f784ead0f34bf655c25616fe553fc38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2e94c87_ee4b7b57",

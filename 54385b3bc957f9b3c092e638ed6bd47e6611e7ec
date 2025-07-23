@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48cfadf9_29c78723",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-23T19:35:04Z",
+      "side": 1,
+      "message": "Could you please note that the exact alignment requirement are mentioned below?",
+      "revId": "54385b3bc957f9b3c092e638ed6bd47e6611e7ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648ab135_d9e2846a",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-23T19:35:04Z",
+      "side": 1,
+      "message": "I\u0027m sorry, missed this originally. Could you add that the buffer size is also must be 4k aligned for PVMF_DATA?",
+      "revId": "54385b3bc957f9b3c092e638ed6bd47e6611e7ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c6f831_51236b87",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-23T19:35:04Z",
+      "side": 1,
+      "message": "Use double pointer as been discussed with David and stated in the doc?",
+      "revId": "54385b3bc957f9b3c092e638ed6bd47e6611e7ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3617269e_8a87b133",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-23T19:35:04Z",
+      "side": 1,
+      "message": "nit: missing `/* in */` comment here",
+      "revId": "54385b3bc957f9b3c092e638ed6bd47e6611e7ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b998f8f8_7f5ed10f",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_memory_protocol.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-23T19:35:04Z",
+      "side": 1,
+      "message": "The same thing. According to the doc it should be double pointer here?",
+      "revId": "54385b3bc957f9b3c092e638ed6bd47e6611e7ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
