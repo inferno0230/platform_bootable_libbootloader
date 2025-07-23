@@ -1,0 +1,383 @@
+// Copyright 2024, The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+//! Rust wrapper for `EFI_IMAGE_LOADING_PROTOCOL`.
+
+use crate::efi_call;
+use crate::protocol::{Protocol, ProtocolInfo};
+use alloc::{vec, vec::Vec};
+use arrayvec::ArrayString;
+use core::{
+    mem::take,
+    ops::{Deref, DerefMut},
+    ptr::null_mut,
+    slice::from_raw_parts_mut,
+};
+use efi_types::{
+    EfiGuid, GblEfiBootBufferType, GblEfiBootMemoryProtocol,
+    GBL_EFI_BOOT_BUFFER_TYPE_FASTBOOT_DOWNLOAD, GBL_EFI_BOOT_BUFFER_TYPE_FDT,
+    GBL_EFI_BOOT_BUFFER_TYPE_GENERAL_LOAD, GBL_EFI_BOOT_BUFFER_TYPE_KERNEL,
+    GBL_EFI_BOOT_BUFFER_TYPE_PVMFW_DATA, GBL_EFI_BOOT_BUFFER_TYPE_RAMDISK,
+    GBL_EFI_PARTITION_BUFFER_FLAG_PRELOADED, PARTITION_NAME_LEN_U16,
+};
+use liberror::{Error, Result};
+use spin::{Mutex, MutexGuard};
+
+/// Represents a borrowed or heap allocated buffer managed by `BufferPool`.
+#[derive(Debug)]
+enum Buffer<'a> {
+    /// (partition/boot buffer, is_preloaded_partititon)
+    Borrowed(&'a mut [u8], bool),
+    /// Heap allcoated buffer. (buffer, alignment offset, size)
+    Allocated(Vec<u8>, usize, usize),
+}
+
+impl Default for Buffer<'_> {
+    fn default() -> Self {
+        Self::Borrowed(&mut [], false)
+    }
+}
+
+/// Buffer type returned by BufferPool.get().
+pub struct BufferGuard<'a, 'b>(MutexGuard<'a, Buffer<'b>>);
+
+impl Deref for BufferGuard<'_, '_> {
+    type Target = [u8];
+
+    fn deref(&self) -> &Self::Target {
+        match self.0.deref() {
+            Buffer::Borrowed(buf, _) => &buf[..],
+            Buffer::Allocated(buf, off, sz) => &buf[*off..][..*sz],
+        }
+    }
+}
+
+impl DerefMut for BufferGuard<'_, '_> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        match self.0.deref_mut() {
+            Buffer::Borrowed(buf, _) => &mut buf[..],
+            Buffer::Allocated(buf, off, sz) => &mut buf[*off..][..*sz],
+        }
+    }
+}
+
+impl BufferGuard<'_, '_> {
+    /// Checks if a buffer contains preloaded data.
+    pub fn is_preloaded(&self) -> bool {
+        matches!(self.0.deref(), Buffer::Borrowed(_, true))
+    }
+}
+
+/// A simple buffer pool that supports interiror muatbility.
+struct BufferPool<'a, const N: usize> {
+    // Stores the names associated with the buffers.
+    // It needs to be independently accessible from buffers to support querying when the buffer
+    // may be locked.
+    names: Mutex<[Option<ArrayString<{ (PARTITION_NAME_LEN_U16 * 2) as usize }>>; N]>,
+    // Stores the buffer. Each buffer needs to be independently accessible as caller may acquire
+    // multiples of them.
+    buffers: [Mutex<Buffer<'a>>; N],
+}
+
+impl<'a, const N: usize> BufferPool<'a, N> {
+    /// Creates a new instance
+    const fn new() -> Self {
+        Self {
+            names: Mutex::new([const { None }; N]),
+            buffers: [const { Mutex::new(Buffer::Borrowed(&mut [], false)) }; N],
+        }
+    }
+
+    /// Finds buffer associated with the given `name`, or creates a new entry if not found when
+    /// `add` is true.
+    fn get(&self, name: &str, add: bool) -> Result<BufferGuard<'_, 'a>> {
+        let name = ArrayString::from(name).map_err(|_| Error::InvalidInput)?;
+        let mut names = self.names.try_lock().ok_or(Error::NotReady)?;
+        match names.iter().position(|v| v.as_ref() == Some(&name)) {
+            Some(idx) => Ok(BufferGuard(self.buffers[idx].try_lock().ok_or(Error::NotReady)?)),
+            None if add => {
+                let idx = names.iter().position(|v| v.is_none()).ok_or(Error::OutOfResources)?;
+                names[idx] = Some(name);
+                Ok(BufferGuard(self.buffers[idx].try_lock().unwrap())) // Should not be in use.
+            }
+            _ => Err(Error::NotFound),
+        }
+    }
+
+    /// Finds and removes an existing buffer from the pool and returns it.
+    fn clear(&self, name: &str) -> Result<Buffer<'_>> {
+        let name = ArrayString::from(name).map_err(|_| Error::InvalidInput)?;
+        let mut names = self.names.try_lock().ok_or(Error::NotReady)?;
+        let idx = names.iter().position(|v| v.as_ref() == Some(&name)).ok_or(Error::NotFound)?;
+        let res = take(self.buffers[idx].try_lock().ok_or(Error::NotReady)?.deref_mut());
+        names[idx] = None;
+        Ok(res)
+    }
+
+    /// Clears all registered buffers.
+    fn clear_all(&self) -> Result<()> {
+        let mut names = self.names.try_lock().ok_or(Error::NotReady)?;
+        for i in 0..N {
+            take(self.buffers[i].try_lock().ok_or(Error::NotReady)?.deref_mut());
+            names[i] = None;
+        }
+        Ok(())
+    }
+}
+
+/// GBL_BOOT_MEMORY_PROTOCOL
+pub struct GblBootMemoryProtocol;
+
+impl ProtocolInfo for GblBootMemoryProtocol {
+    type InterfaceType = GblEfiBootMemoryProtocol;
+
+    const GUID: EfiGuid =
+        EfiGuid::new(0x309f2874, 0xad59, 0x4fd2, [0xaf, 0x5e, 0xce, 0x0f, 0x4a, 0xb4, 0x01, 0xa6]);
+}
+
+/// Helper for getting 'GblBootMemoryProtocol'.
+#[cfg(not(test))]
+fn get_protocol() -> Result<Protocol<'static, GblBootMemoryProtocol>> {
+    let (Some(entry), _) = crate::allocation::internal_efi_entry_and_rt() else {
+        return Err(Error::InvalidState);
+    };
+    entry.system_table().boot_services().find_first_and_open::<GblBootMemoryProtocol>()
+}
+
+/// Placeholder for test build.
+#[cfg(test)]
+pub fn get_protocol() -> Result<Protocol<'static, GblBootMemoryProtocol>> {
+    unreachable!()
+}
+
+/// Buffer type returned by `gbl_get_reserved_mem()`
+pub type GblVendorReservedMemory = BufferGuard<'static, 'static>;
+
+/// Specifies operation for `partition_buffer_op`
+enum PartitionBuffer<'a> {
+    /// Query partition buffer.
+    Get(&'a str),
+    /// Sync partition buffer. The parameter specifies whether to re-sync preloaded partition.
+    Sync(bool),
+}
+
+/// Internal helper for getting/syncing partition buffers.
+fn partition_buffer_op(op: PartitionBuffer<'_>) -> Result<Option<GblVendorReservedMemory>> {
+    // 64 is randomly chosen. Changed if a tigher bound is found.
+    static PARTITION_BUFFER_POOL: BufferPool<'static, 64> = BufferPool::new();
+    let protocol = get_protocol()?;
+    match op {
+        PartitionBuffer::Get(part) => {
+            // Checks if the memory is already registered in the pool.
+            match PARTITION_BUFFER_POOL.get(part, false) {
+                Err(Error::NotFound) => {}
+                v => return Ok(Some(v?)),
+            };
+
+            let (mut addr, mut sz, mut flags) = (null_mut(), 0, Default::default());
+            let mut part_cstr = ArrayString::<{ (PARTITION_NAME_LEN_U16 * 2 + 1) as usize }>::new();
+            part_cstr.try_push_str(part).map_err(|_| Error::InvalidInput)?;
+            part_cstr.try_push('\0').map_err(|_| Error::InvalidInput)?;
+            // SAFETY:
+            // * `protocol.interface()?` guarantees protocol.interface is non-null and points to a
+            //   valid object established by `Protocol::new()`.
+            // * `addr`, `size` and `flags` point to valid data and are output parameters. They
+            //   outlive the call and will not be retained.
+            unsafe {
+                efi_call!(
+                    protocol.interface()?.get_partition_buffer,
+                    protocol.interface,
+                    part_cstr.as_ptr() as _,
+                    &mut sz,
+                    &mut addr,
+                    &mut flags,
+                )?;
+            }
+
+            let mut add = PARTITION_BUFFER_POOL.get(part, true)?;
+            let preloaded = (flags & GBL_EFI_PARTITION_BUFFER_FLAG_PRELOADED) != 0;
+            // SAFETY:
+            // * Protocol spec requires that the returned buffer must remain valid for read/write
+            //   between calls of `sync_partition_buffer()` and be exclusively accessed by GBL.
+            // * `sync_partition_buffer()` is only called in the `PartitionBuffer::Sync(v) =>`
+            //    branch and after dropping all existing buffer references.
+            // * Protocol spec requires that the memory is unique for each `name` id.
+            //   `PARTITION_BUFFER_POOL.get(part, true)?;` checks that we have not acquired the same
+            //   buffer before.
+            *add.0 = Buffer::Borrowed(unsafe { from_raw_parts_mut(addr as _, sz) }, preloaded);
+            Ok(Some(add))
+        }
+        PartitionBuffer::Sync(v) => {
+            // Drops all existing buffer references.
+            PARTITION_BUFFER_POOL.clear_all()?;
+            // SAFETY:
+            // * `protocol.interface()?` guarantees protocol.interface is non-null and points to a
+            //   valid object established by `Protocol::new()`.
+            // * All existing references in PARTITION_BUFFER_POOL are dropped by
+            //   `PARTITION_BUFFER_POOL.clear_all()?;` above.
+            unsafe {
+                efi_call!(protocol.interface()?.sync_partition_buffer, protocol.interface, v)?
+            };
+            Ok(None)
+        }
+    }
+}
+
+/// Gets GBL partition buffer for the given partition name
+pub fn gbl_get_partition_buffer(part: &str) -> Result<GblVendorReservedMemory> {
+    partition_buffer_op(PartitionBuffer::Get(part)).map(|v| v.unwrap())
+}
+
+/// Syncs GBL partition buffer.
+pub fn gbl_sync_partition_buffer(sync_preloaded: bool) -> Result<()> {
+    partition_buffer_op(PartitionBuffer::Sync(sync_preloaded)).map(|_| ())
+}
+
+/// Helper that returns a unique name and the alignment for a GblEfiBootBufferType.
+fn boot_buf_info(buf_type: GblEfiBootBufferType) -> (&'static str, usize) {
+    match buf_type {
+        GBL_EFI_BOOT_BUFFER_TYPE_GENERAL_LOAD => ("general_load", 1),
+        GBL_EFI_BOOT_BUFFER_TYPE_KERNEL => ("kernel", 2 * 1024 * 1024),
+        GBL_EFI_BOOT_BUFFER_TYPE_RAMDISK => ("ramdisk", 1),
+        GBL_EFI_BOOT_BUFFER_TYPE_FDT => ("fdt", 8),
+        GBL_EFI_BOOT_BUFFER_TYPE_PVMFW_DATA => ("pvmfw", 4096),
+        GBL_EFI_BOOT_BUFFER_TYPE_FASTBOOT_DOWNLOAD => ("fastboot", 1),
+        _ => unreachable!(),
+    }
+}
+
+/// Specifies operation for `boot_buffer_ops`
+enum BootBufferOp {
+    /// (Buffer type, default alloc size)
+    Get(GblEfiBootBufferType, usize),
+    /// Releases the buffer.
+    Clear(GblEfiBootBufferType),
+}
+
+/// Helper function for finding/releasing boot buffers.
+fn boot_buffer_op(op: BootBufferOp) -> Result<Option<GblVendorReservedMemory>> {
+    static BOOT_BUFFER_POOL: BufferPool<'static, 6> = BufferPool::new();
+    let protocol = get_protocol()?;
+    match op {
+        BootBufferOp::Get(buf_type, default_alloc) => {
+            let (name, align) = boot_buf_info(buf_type);
+            // Checks if the memory is already registered in the pool.
+            match BOOT_BUFFER_POOL.get(name, false) {
+                Err(Error::NotFound) => {}
+                v => return Ok(Some(v?)),
+            };
+
+            // Finds an empty slot in the pool.
+            let mut add = BOOT_BUFFER_POOL.get(name, true)?;
+            let (mut addr, mut sz) = (null_mut(), Default::default());
+            // SAFETY:
+            // * `protocol.interface()?` guarantees protocol.interface is non-null and points to a
+            //   valid object established by `Protocol::new()`.
+            // * `addr`, `size` point to valid data and are output parameters. They outlive the
+            //   call and will not be retained.
+            let res = unsafe {
+                efi_call!(
+                    protocol.interface()?.get_boot_buffer,
+                    protocol.interface,
+                    buf_type,
+                    &mut sz,
+                    &mut addr,
+                )
+            };
+            *add.0 = match (res.map(|_| (addr as usize, sz)), default_alloc) {
+                // `addr` == 0 or buffer is not found and caller specifies default allocation size.
+                (Ok((0, sz)), _) | (Err(Error::NotFound), sz) if sz > 0 => {
+                    let buf = vec![0u8; sz + align - 1];
+                    let off = buf.as_ptr().align_offset(align);
+                    Buffer::Allocated(buf, off, sz)
+                }
+                (Ok((addr, sz)), _) => {
+                    // SAFETY:
+                    // * Protocol spec requires that the returned buffer must be valid for
+                    //   read/write, have static lifetime and be exclusively accessed by GBL.
+                    // * Protocol spec requires that the memory is unique for each `buf_type` id.
+                    //   `PARTITION_BUFFER_POOL.get(part, true)?;` checks that we have not acquired
+                    //   the same buffer before.
+                    Buffer::Borrowed(unsafe { from_raw_parts_mut(addr as _, sz) }, false)
+                }
+                (Err(e), _) => return Err(e),
+            };
+            Ok(Some(add))
+        }
+        BootBufferOp::Clear(v) => BOOT_BUFFER_POOL.clear(boot_buf_info(v).0).map(|_| None),
+    }
+}
+
+/// Gets the boot buffer of the given type.
+pub fn gbl_get_boot_buffer(
+    buf_type: GblEfiBootBufferType,
+    default: usize,
+) -> Result<GblVendorReservedMemory> {
+    boot_buffer_op(BootBufferOp::Get(buf_type, default)).map(|v| v.unwrap())
+}
+
+/// Releases the buffer.
+pub fn gbl_clear_boot_buffer(buf_type: GblEfiBootBufferType) -> Result<()> {
+    boot_buffer_op(BootBufferOp::Clear(buf_type)).map(|_| ())
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+
+    #[test]
+    fn test_get() {
+        let mut buf = (0..16).collect::<Vec<_>>();
+        let pool = BufferPool::<2>::new();
+
+        // Add allocated buffer.
+        assert!(matches!(pool.get("alloc", false), Err(Error::NotFound)));
+        *pool.get("alloc", true).unwrap().0 = Buffer::Allocated(vec![0u8; 16], 0, 16);
+        assert_eq!(&mut pool.get("alloc", false).unwrap()[..], [0; 16]);
+
+        // Add borrowed buffer
+        assert!(matches!(pool.get("borrow", false), Err(Error::NotFound)));
+        *pool.get("borrow", true).unwrap().0 = Buffer::Borrowed(&mut buf[..], false);
+        assert_eq!(&mut pool.get("borrow", false).unwrap()[..], (0..16).collect::<Vec<_>>());
+        pool.get("borrow", true).unwrap().fill(1);
+
+        drop(pool);
+        assert_eq!(buf, [1; 16]);
+    }
+
+    #[test]
+    fn test_clear() {
+        let pool = BufferPool::<2>::new();
+        *pool.get("alloc", true).unwrap().0 = Buffer::Allocated(vec![0u8; 16], 0, 16);
+        assert_eq!(&mut pool.get("alloc", false).unwrap()[..], [0; 16]);
+        pool.clear("alloc").unwrap();
+        assert!(matches!(pool.get("alloc", false), Err(Error::NotFound)));
+    }
+
+    #[test]
+    fn test_get_busy() {
+        let pool = BufferPool::<2>::new();
+        let _a = pool.get("buf", true).unwrap();
+        assert!(matches!(pool.get("buf", false), Err(Error::NotReady)));
+        assert!(matches!(pool.get("buf", true), Err(Error::NotReady)));
+        assert!(matches!(pool.clear("buf"), Err(Error::NotReady)));
+    }
+
+    #[test]
+    fn test_get_out_of_resource() {
+        let pool = BufferPool::<1>::new();
+        pool.get("buf1", true).unwrap();
+        assert!(matches!(pool.get("buf2", true), Err(Error::OutOfResources)));
+    }
+}
