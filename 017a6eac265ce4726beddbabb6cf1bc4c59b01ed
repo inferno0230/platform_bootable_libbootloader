@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc1aba6_1a8a0664",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-23T18:06:26Z",
+      "side": 1,
+      "message": "Should we now add the same logging here as well?",
+      "range": {
+        "startLine": 647,
+        "startChar": 12,
+        "endLine": 647,
+        "endChar": 35
+      },
+      "revId": "017a6eac265ce4726beddbabb6cf1bc4c59b01ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
