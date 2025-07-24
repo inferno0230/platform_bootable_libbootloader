@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbfbeca3_7fc20d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T17:59:59Z",
+      "side": 1,
+      "message": "Some initial thoughts, haven\u0027t read through the full CL yet but wanted to post these for now. Feel free to ignore if you want to wait for the rest.",
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c6fd77_6fac43fb",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T17:59:59Z",
+      "side": 1,
+      "message": "optional nit: I\u0027ve been unofficially slowly modifying this include path to use the full `efi_types::defs` scope for C types, I think it helps provide clarity on which types are raw C types vs which are our Rust wrappers. Eventually I\u0027d like to remove the `pub use defs::*` from efi_types to enforce this.\n\nBut if you want to just do this for simplicity for now it\u0027s fine, I\u0027ll probably do a refactor CL at some point and switch the remaining call sites over at once.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a28a02_f2d2b1e2",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T17:59:59Z",
+      "side": 1,
+      "message": "I would use named fields instead here, since it\u0027s not super obvious at the call site what they would be (and especially in the `Allocated` case it would be way too easy to mix up offset/size)",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08df41d9_39a849d8",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T17:59:59Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec318a7c_1b857b00",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T17:59:59Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 82,
+        "startChar": 39,
+        "endLine": 82,
+        "endChar": 48
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ee287d_313ce563",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T17:59:59Z",
+      "side": 1,
+      "message": "optional: I find it slightly more readable if lifetime names are kept consistent in a module, e.g. here we use `\u0027a` for the borrowed buffer lifetime but in `BufferGuard` that lifetime is `\u0027b` (I think?). WDYT about using `\u0027b` here as well for consistency within this file?",
+      "range": {
+        "startLine": 83,
+        "startChar": 18,
+        "endLine": 83,
+        "endChar": 20
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd71258_36238cc2",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T17:59:59Z",
+      "side": 1,
+      "message": "Why x2 here? Isn\u0027t this in terms of character units i.e. 36 characters, so we can use the same value for `ArrayString` and it will give us up to 36 `char`s?",
+      "range": {
+        "startLine": 87,
+        "startChar": 63,
+        "endLine": 87,
+        "endChar": 66
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45ee8e9f_0300faff",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T17:59:59Z",
+      "side": 1,
+      "message": "Do we need a full Mutex here or could it be something like `RefCell`? I\u0027m always a bit nervous with Mutexes in UEFI since it could easily lead to deadlock if you ever actually try to block on it.\n\nIf we do need a full Mutex e.g. we plan to use this from higher TPL callbacks, WDYT about a small helper class in libefi which wraps `Mutex` but only exposes `try_lock()`? That way it\u0027s impossible to accidentally misuse.",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0767e5bd_380d7a4b",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T17:59:59Z",
+      "side": 1,
+      "message": "This is quite complicated and seems like it could easily lead to deadlock or unavailable resources (e.g. trying to acquire locks in different orders) - is there any way we could just have a single buffer management object that we pass around, or do we really need to be able to share this between a multiple mutable users at the same time?\n\n(I haven\u0027t ready through the full CL yet so sorry if this is obvious later, but wanted to leave the note now)",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 25
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c33457_3b2afeef",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T17:59:59Z",
+      "side": 1,
+      "message": "optional: could this use default instead? Or, if you think it\u0027s useful to spell this out here, do we need to implement default on Buffer at all?",
+      "range": {
+        "startLine": 98,
+        "startChar": 41,
+        "endLine": 98,
+        "endChar": 73
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
