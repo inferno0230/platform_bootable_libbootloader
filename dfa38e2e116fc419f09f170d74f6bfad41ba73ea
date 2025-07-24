@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d3dda4_b4bbfe10",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-24T19:44:46Z",
+      "side": 1,
+      "message": "FYI: @dovs@google.com is currently working on hooking SHA implementations to [HASH2_PROTOCOL](https://uefi.org/specs/UEFI/2.10/37_Secure_Technologies.html#hash2-protocols), so we will probably need to avoid using `boringssl` wrapper here directly and instead rely on other APIs to be introduced in the near future.",
+      "revId": "dfa38e2e116fc419f09f170d74f6bfad41ba73ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
