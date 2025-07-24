@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017dfa5a_abf797db",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T20:30:13Z",
+      "side": 1,
+      "message": "optional: this is I think our 3rd implementation of this kind of thing, not a huge deal but if it\u0027s easy enough it might be worth pulling out to a common place e.g. libutils maybe. If it\u0027s a pain though it\u0027s fine to leave as-is.",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 49
+      },
+      "revId": "9391853287cd5ed6896383ae139987893d932b90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e2ac1c_8e4decb7",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T20:30:13Z",
+      "side": 1,
+      "message": "It looks like this test checks that the DTBs are iterated in the order given by the table, but AFAICT doesn\u0027t check that the DTBOs are actually applied in that order, which is the guarantee we\u0027re trying to make here.\n\nIs there a relatively straightforward way we could provide a test for that functionality?",
+      "range": {
+        "startLine": 205,
+        "startChar": 8,
+        "endLine": 205,
+        "endChar": 41
+      },
+      "revId": "9391853287cd5ed6896383ae139987893d932b90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b8b96e_357af640",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T20:30:13Z",
+      "side": 1,
+      "message": "nit: could this just be `.count()`?",
+      "range": {
+        "startLine": 228,
+        "startChar": 35,
+        "endLine": 228,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e5324fe1_92817bca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libdttable/src/lib.rs",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "        assert_eq!(table.entries().count(), 4, \"Iterator should yield 4 entries\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9391853287cd5ed6896383ae139987893d932b90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
