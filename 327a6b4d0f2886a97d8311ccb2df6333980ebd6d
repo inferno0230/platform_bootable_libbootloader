@@ -16,6 +16,24 @@
       "message": "Swap https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/mod.rs;l\u003d778-779 to fix test",
       "revId": "327a6b4d0f2886a97d8311ccb2df6333980ebd6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ba87f2_a905dc52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-24T13:06:13Z",
+      "side": 1,
+      "message": "Missed that, thanks for the pointer!",
+      "parentUuid": "1b0cb9b3_ab5c3a70",
+      "revId": "327a6b4d0f2886a97d8311ccb2df6333980ebd6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
