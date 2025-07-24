@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b57831_f5b8db67",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "Done. Added the `defs` path.",
+      "parentUuid": "f2c6fd77_6fac43fb",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4a28a02_f2d2b1e2",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-24T17:59:59Z",
       "side": 1,
       "message": "I would use named fields instead here, since it\u0027s not super obvious at the call site what they would be (and especially in the `Allocated` case it would be way too easy to mix up offset/size)",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1f2374_4c6a1d02",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "Done. Changed to named fields",
+      "parentUuid": "e4a28a02_f2d2b1e2",
       "range": {
         "startLine": 40,
         "startChar": 9,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3613eae_8d73732c",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08df41d9_39a849d8",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec318a7c_1b857b00",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb044031_876d2c47",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec318a7c_1b857b00",
+      "range": {
+        "startLine": 82,
+        "startChar": 39,
+        "endLine": 82,
+        "endChar": 48
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72ee287d_313ce563",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-07-24T17:59:59Z",
       "side": 1,
       "message": "optional: I find it slightly more readable if lifetime names are kept consistent in a module, e.g. here we use `\u0027a` for the borrowed buffer lifetime but in `BufferGuard` that lifetime is `\u0027b` (I think?). WDYT about using `\u0027b` here as well for consistency within this file?",
+      "range": {
+        "startLine": 83,
+        "startChar": 18,
+        "endLine": 83,
+        "endChar": 20
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ea8d89_e2ba56a6",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72ee287d_313ce563",
       "range": {
         "startLine": 83,
         "startChar": 18,
@@ -179,6 +299,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27018b72_bdb7e6f1",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "Done. Removed. Yes that\u0027s not needed.",
+      "parentUuid": "efd71258_36238cc2",
+      "range": {
+        "startLine": 87,
+        "startChar": 63,
+        "endLine": 87,
+        "endChar": 66
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7655d5_8f78be55",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "I don\u0027t think we can use these in TPL callbacks because it interact with EFI methods and can panics. We don\u0027t expect any multithread in GBL either. The use of Mutex is mainly to let rust allows us to use global variables. Because we need to ensure that there is only one globally unique borrow of the vendor buffers in the entire program space. Thus eventually, there\u0027ll need to be some record that\u0027s global, which needs a mutex.\n\nI\u0027ve wrapped this into a `NonBlockingMutex` and only exposes the try_lock(), so the operation will never block.",
+      "parentUuid": "45ee8e9f_0300faff",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0767e5bd_380d7a4b",
@@ -192,6 +360,30 @@
       "writtenOn": "2025-07-24T17:59:59Z",
       "side": 1,
       "message": "This is quite complicated and seems like it could easily lead to deadlock or unavailable resources (e.g. trying to acquire locks in different orders) - is there any way we could just have a single buffer management object that we pass around, or do we really need to be able to share this between a multiple mutable users at the same time?\n\n(I haven\u0027t ready through the full CL yet so sorry if this is obvious later, but wanted to leave the note now)",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 25
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f5a582_4020de3d",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "We don\u0027t have multiple mutable users. The use of Mutex is mainly for proving to the compiler that the mutable borrow of the buffers are globally unique and no aliasing is possible. We really shouldn\u0027t see any waiting in our use case. For the caller, these APIs really just behave like `take()` for an `Option` but with automatic return. If a resource is taken, then naturally other caller should run into a NotFound(in our case NotReady) like error and should handle it themselves.\n\nIf we do see this causing issue in the future, one thing we can do is to pre-collect all buffers first so that this can be a single table guarded by one mutex, which might be better. But it may be problematic for buffers such as fastboot which isn\u0027t always needed, but could be doable for partition buffers. But we may want to wait until `read_verify_partition` is integrated to see how vendor specific partitions are handled.",
+      "parentUuid": "0767e5bd_380d7a4b",
       "range": {
         "startLine": 88,
         "startChar": 0,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e48154_357c560e",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "Done. It\u0027s unfortunate that Default::default() is not a const function and can\u0027t be used in const {}",
+      "parentUuid": "97c33457_3b2afeef",
+      "range": {
+        "startLine": 98,
+        "startChar": 41,
+        "endLine": 98,
+        "endChar": 73
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b23f304a_a974e75f",
@@ -238,6 +454,30 @@
       "writtenOn": "2025-07-24T21:40:27Z",
       "side": 1,
       "message": "optional: can we just compare against the `\u0026str` `name` for now, and then only instantiate the `ArrayString` when we need to insert it into the array?",
+      "range": {
+        "startLine": 105,
+        "startChar": 19,
+        "endLine": 105,
+        "endChar": 77
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85108480_8dd2eeae",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b23f304a_a974e75f",
       "range": {
         "startLine": 105,
         "startChar": 19,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c7f6ce_3358ac08",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba607df_0c97d1ad",
+      "range": {
+        "startLine": 120,
+        "startChar": 19,
+        "endLine": 120,
+        "endChar": 42
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf49a0a0_f5b1efd5",
@@ -294,6 +558,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc04fed0_332cc084",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "Done. I think it should be ok. If a buffer can be cleared, it means no code is using it and thus should be fine letting it go out of scope.",
+      "parentUuid": "cf49a0a0_f5b1efd5",
+      "range": {
+        "startLine": 132,
+        "startChar": 50,
+        "endLine": 132,
+        "endChar": 65
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e570af65_fe9860b4",
@@ -307,6 +595,30 @@
       "writtenOn": "2025-07-24T21:40:27Z",
       "side": 1,
       "message": "Can we pass in the `EfiEntry\u0026` at the call sites so we don\u0027t have to use the internal cached one unless absolutely necessary?",
+      "range": {
+        "startLine": 151,
+        "startChar": 3,
+        "endLine": 151,
+        "endChar": 15
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833a255c_ab73cba8",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e570af65_fe9860b4",
       "range": {
         "startLine": 151,
         "startChar": 3,
@@ -342,6 +654,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dadcff2e_89d4781e",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "I purposefully try to avoid exposing any wrapper APIs or the pool object outside of `partition_buffer_op` to prevent other code trying to interact with it. The safety justification is clearer and easier to maintain when these are internally managed down to the smallest scope possible.",
+      "parentUuid": "9384f749_b524f5d8",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 1
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5ba3380_26e2cf02",
         "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
         "patchSetId": 3
@@ -353,6 +689,30 @@
       "writtenOn": "2025-07-24T21:40:27Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 177,
+        "startChar": 43,
+        "endLine": 177,
+        "endChar": 49
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9123ca_7e71b91f",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5ba3380_26e2cf02",
       "range": {
         "startLine": 177,
         "startChar": 43,
@@ -376,6 +736,30 @@
       "writtenOn": "2025-07-24T21:40:27Z",
       "side": 1,
       "message": "same re: x2 necessary?",
+      "range": {
+        "startLine": 189,
+        "startChar": 49,
+        "endLine": 189,
+        "endChar": 75
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e18f50_891d4b43",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-24T23:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "874f5045_8db4fbe6",
       "range": {
         "startLine": 189,
         "startChar": 49,
