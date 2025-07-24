@@ -49,6 +49,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a043908_e623c2b5",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-24T20:56:10Z",
+      "side": 1,
+      "message": "A bit related to the David\u0027s comment below. I assume vendors will always preload the entire partition which will cause `libavb`-side errors for the `locked` flow. I think we need to truncate the buffer accordingly to the provided `sz` to ensure it\u0027s not the case.",
+      "revId": "e9f90f86f0c753dd60ad4616cafc5fdbe29abaf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7c77f1c_825e6eac",
         "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
         "patchSetId": 1
