@@ -223,6 +223,167 @@
       },
       "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23f304a_a974e75f",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T21:40:27Z",
+      "side": 1,
+      "message": "optional: can we just compare against the `\u0026str` `name` for now, and then only instantiate the `ArrayString` when we need to insert it into the array?",
+      "range": {
+        "startLine": 105,
+        "startChar": 19,
+        "endLine": 105,
+        "endChar": 77
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba607df_0c97d1ad",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T21:40:27Z",
+      "side": 1,
+      "message": "Same here, since `ArrayString` can deref to `\u0026str` can we compare against `name` directly without creating a new `ArrayString`?",
+      "range": {
+        "startLine": 120,
+        "startChar": 19,
+        "endLine": 120,
+        "endChar": 42
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf49a0a0_f5b1efd5",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T21:40:27Z",
+      "side": 1,
+      "message": "Do we care that failure to lock here will leave the object in a weird half-cleared state? Maybe we should try to lock all the `self.buffers` first before we clear anything?",
+      "range": {
+        "startLine": 132,
+        "startChar": 50,
+        "endLine": 132,
+        "endChar": 65
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e570af65_fe9860b4",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T21:40:27Z",
+      "side": 1,
+      "message": "Can we pass in the `EfiEntry\u0026` at the call sites so we don\u0027t have to use the internal cached one unless absolutely necessary?",
+      "range": {
+        "startLine": 151,
+        "startChar": 3,
+        "endLine": 151,
+        "endChar": 15
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9384f749_b524f5d8",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T21:40:27Z",
+      "side": 1,
+      "message": "Why are we combining these two operations into a single function instead of mirroring the protocol API more closely?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 1
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ba3380_26e2cf02",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T21:40:27Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 177,
+        "startChar": 43,
+        "endLine": 177,
+        "endChar": 49
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874f5045_8db4fbe6",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-24T21:40:27Z",
+      "side": 1,
+      "message": "same re: x2 necessary?",
+      "range": {
+        "startLine": 189,
+        "startChar": 49,
+        "endLine": 189,
+        "endChar": 75
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
