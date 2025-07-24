@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3c14c4_322b6b04",
+        "filename": "gbl/libboringssl/wrapper/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-24T19:45:34Z",
+      "side": 1,
+      "message": "CC @dovs@google.com, since it potentially could be used for GBL sha implementations with [HASH2_PROTOCOL](https://uefi.org/specs/UEFI/2.10/37_Secure_Technologies.html#hash2-protocols) hook built-in.",
+      "revId": "0cfdc77671f4fb4f4220a63d81b3b36f509166a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
