@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca50893_be11fd65",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-25T18:05:33Z",
+      "side": 1,
+      "message": "Done. Removed. It\u0027s only for internal convenience. Not necessary.",
+      "parentUuid": "bcfac82d_ed8d2b95",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 1
+      },
+      "revId": "e9f90f86f0c753dd60ad4616cafc5fdbe29abaf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d9e6045_d13cabe4",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-22T23:11:33Z",
       "side": 1,
       "message": "Similarly, this also feels a bit risky and surprising since `ToLoad` does have a buffer it could return here, silently returning an empty slice instead seems like it could cause confusion. Do we need this or could callers explicitly match on the `Loaded` case?",
+      "range": {
+        "startLine": 75,
+        "startChar": 12,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "e9f90f86f0c753dd60ad4616cafc5fdbe29abaf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8c2c1e_c1cc1fa1",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-25T18:05:33Z",
+      "side": 1,
+      "message": "Done. Removed. Should be avoidable",
+      "parentUuid": "4d9e6045_d13cabe4",
       "range": {
         "startLine": 75,
         "startChar": 12,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1504bcf9_b3bfc407",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-25T18:05:33Z",
+      "side": 1,
+      "message": "Done. Added `.get(..num_bytes).ok_or(IoError::RangeOutsidePartition)`",
+      "parentUuid": "7a043908_e623c2b5",
+      "revId": "e9f90f86f0c753dd60ad4616cafc5fdbe29abaf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7c77f1c_825e6eac",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-07-22T23:11:33Z",
       "side": 1,
       "message": "This seems like it might cause a mismatch in the `ToLoad` case when the device is unlocked, since libavb will try to load the entire partition but the `ToLoad` buffer might not be the exact same size?\n\nI suppose theoretically devices *should* ensure their load buffers match the partition size since otherwise there\u0027s just wasted space in the partition that isn\u0027t usable, but there may be some cases where we\u0027re re-using some pre-existing GPT and the partitions aren\u0027t sized exactly right.\n\nWould it work to provide the `ToLoad` size here instead, or maybe the minimum of the partition size and `ToLoad` size to ensure it will work either way? Or am I overthinking this and it\u0027s not actually a problem?",
+      "range": {
+        "startLine": 445,
+        "startChar": 11,
+        "endLine": 445,
+        "endChar": 88
+      },
+      "revId": "e9f90f86f0c753dd60ad4616cafc5fdbe29abaf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "932ef7f0_a2cadac6",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-25T18:05:33Z",
+      "side": 1,
+      "message": "Done. It now provides the ToLoad size.",
+      "parentUuid": "a7c77f1c_825e6eac",
       "range": {
         "startLine": 445,
         "startChar": 11,
