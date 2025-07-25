@@ -51,6 +51,24 @@
       ],
       "revId": "6a975b22dfa2c8fcf6a2103e218ccc0c3cf58412",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee68dd36_e579fbc8",
+        "filename": "gbl/libutils/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-25T20:35:54Z",
+      "side": 1,
+      "message": "Thanks, useful one. Also added it for efi mocks.",
+      "parentUuid": "f6ef94e2_c6a78112",
+      "revId": "6a975b22dfa2c8fcf6a2103e218ccc0c3cf58412",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
