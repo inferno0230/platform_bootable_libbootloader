@@ -1019,7 +1019,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v0_dtbo_slot_a() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"dtb_slot", Some(b"a\0")),
-            ("/chosen", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            ("/chosen/first_overlay", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_a_property",
+                Some(b"second_overlay_a_val\0"),
+            ),
         ];
         let parts = &[("dtbo_a", "dtbo_a.img"), ("dtb_a", "dtb_a.img")];
         test_android_load_verify_fixup_v2_or_lower(0, 'a', parts, fdt_prop);
@@ -1036,7 +1041,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v0_dtbo_slot_b() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"dtb_slot", Some(b"b\0")),
-            ("/chosen", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            ("/chosen/first_overlay", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_b_property",
+                Some(b"second_overlay_b_val\0"),
+            ),
         ];
         let parts = &[("dtbo_b", "dtbo_b.img"), ("dtb_b", "dtb_b.img")];
         test_android_load_verify_fixup_v2_or_lower(0, 'b', parts, fdt_prop);
@@ -1054,7 +1064,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v1_dtbo_slot_a() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"dtb_slot", Some(b"a\0")),
-            ("/chosen", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            ("/chosen/first_overlay", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_a_property",
+                Some(b"second_overlay_a_val\0"),
+            ),
         ];
         let parts = &[("dtbo_a", "dtbo_a.img"), ("dtb_a", "dtb_a.img")];
         test_android_load_verify_fixup_v2_or_lower(1, 'a', parts, fdt_prop);
@@ -1071,7 +1086,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v1_dtbo_slot_b() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"dtb_slot", Some(b"b\0")),
-            ("/chosen", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            ("/chosen/first_overlay", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_b_property",
+                Some(b"second_overlay_b_val\0"),
+            ),
         ];
         let parts = &[("dtbo_b", "dtbo_b.img"), ("dtb_b", "dtb_b.img")];
         test_android_load_verify_fixup_v2_or_lower(1, 'b', parts, fdt_prop);
@@ -1088,7 +1108,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v2_dtbo_slot_a() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            ("/chosen/first_overlay", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_a_property",
+                Some(b"second_overlay_a_val\0"),
+            ),
         ];
         let parts = &[("dtbo_a".into(), "dtbo_a.img".into())];
         test_android_load_verify_fixup_v2_or_lower(2, 'a', parts, fdt_prop);
@@ -1104,7 +1129,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v2_dtbo_slot_b() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            ("/chosen/first_overlay", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_b_property",
+                Some(b"second_overlay_b_val\0"),
+            ),
         ];
         let parts = &[("dtbo_b".into(), "dtbo_b.img".into())];
         test_android_load_verify_fixup_v2_or_lower(2, 'b', parts, fdt_prop);
@@ -1178,7 +1208,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v3_v3_no_init_boot_dtbo_slot_a() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            ("/chosen/first_overlay", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_a_property",
+                Some(b"second_overlay_a_val\0"),
+            ),
         ];
         let parts = &[("dtbo_a".into(), "dtbo_a.img".into())];
         test_android_load_verify_fixup_v3_or_v4_no_init_boot(3, 3, 'a', "", parts, fdt_prop);
@@ -1194,7 +1229,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v3_v3_no_init_boot_dtbo_slot_b() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            ("/chosen/first_overlay", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_b_property",
+                Some(b"second_overlay_b_val\0"),
+            ),
         ];
         let parts = &[("dtbo_b".into(), "dtbo_b.img".into())];
         test_android_load_verify_fixup_v3_or_v4_no_init_boot(3, 3, 'b', "", parts, fdt_prop);
@@ -1210,7 +1250,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v4_v3_no_init_boot_dtbo_slot_a() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            ("/chosen/first_overlay", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_a_property",
+                Some(b"second_overlay_a_val\0"),
+            ),
         ];
         let parts = &[("dtbo_a".into(), "dtbo_a.img".into())];
         test_android_load_verify_fixup_v3_or_v4_no_init_boot(4, 3, 'a', "", parts, fdt_prop);
@@ -1226,7 +1271,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v4_v3_no_init_boot_dtbo_slot_b() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            ("/chosen/first_overlay", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_b_property",
+                Some(b"second_overlay_b_val\0"),
+            ),
         ];
         let parts = &[("dtbo_b".into(), "dtbo_b.img".into())];
         test_android_load_verify_fixup_v3_or_v4_no_init_boot(4, 3, 'b', "", parts, fdt_prop);
@@ -1243,7 +1293,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v3_v4_no_init_boot_dtbo_slot_a() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            ("/chosen/first_overlay", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_a_property",
+                Some(b"second_overlay_a_val\0"),
+            ),
         ];
         let parts = &[("dtbo_a".into(), "dtbo_a.img".into())];
         let config = TEST_VENDOR_BOOTCONFIG;
@@ -1261,7 +1316,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v3_v4_no_init_boot_dtbo_slot_b() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            ("/chosen/first_overlay", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_b_property",
+                Some(b"second_overlay_b_val\0"),
+            ),
         ];
         let parts = &[("dtbo_b".into(), "dtbo_b.img".into())];
         let config = TEST_VENDOR_BOOTCONFIG;
@@ -1279,7 +1339,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v4_v4_no_init_boot_dtbo_slot_a() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            ("/chosen/first_overlay", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_a_property",
+                Some(b"second_overlay_a_val\0"),
+            ),
         ];
         let parts = &[("dtbo_a".into(), "dtbo_a.img".into())];
         let config = TEST_VENDOR_BOOTCONFIG;
@@ -1297,7 +1362,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v4_v4_no_init_boot_dtbo_slot_b() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            ("/chosen/first_overlay", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_b_property",
+                Some(b"second_overlay_b_val\0"),
+            ),
         ];
         let parts = &[("dtbo_b".into(), "dtbo_b.img".into())];
         let config = TEST_VENDOR_BOOTCONFIG;
@@ -1377,7 +1447,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v3_v3_init_boot_dtbo_slot_a() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            ("/chosen/first_overlay", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_a_property",
+                Some(b"second_overlay_a_val\0"),
+            ),
         ];
         let parts = &[("dtbo_a".into(), "dtbo_a.img".into())];
         test_android_load_verify_fixup_v3_or_v4_init_boot(3, 3, 'a', "", parts, fdt_prop);
@@ -1393,7 +1468,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v3_v3_init_boot_dtbo_slot_b() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            ("/chosen/first_overlay", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_b_property",
+                Some(b"second_overlay_b_val\0"),
+            ),
         ];
         let parts = &[("dtbo_b".into(), "dtbo_b.img".into())];
         test_android_load_verify_fixup_v3_or_v4_init_boot(3, 3, 'b', "", parts, fdt_prop);
@@ -1409,7 +1489,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v4_v3_init_boot_dtbo_slot_a() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            ("/chosen/first_overlay", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_a_property",
+                Some(b"second_overlay_a_val\0"),
+            ),
         ];
         let parts = &[("dtbo_a".into(), "dtbo_a.img".into())];
         test_android_load_verify_fixup_v3_or_v4_init_boot(4, 3, 'a', "", parts, fdt_prop);
@@ -1425,7 +1510,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v4_v3_init_boot_dtbo_slot_b() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            ("/chosen/first_overlay", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_b_property",
+                Some(b"second_overlay_b_val\0"),
+            ),
         ];
         let parts = &[("dtbo_b".into(), "dtbo_b.img".into())];
         test_android_load_verify_fixup_v3_or_v4_init_boot(4, 3, 'b', "", parts, fdt_prop);
@@ -1442,7 +1532,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v3_v4_init_boot_dtbo_slot_a() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            ("/chosen/first_overlay", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_a_property",
+                Some(b"second_overlay_a_val\0"),
+            ),
         ];
         let parts = &[("dtbo_a".into(), "dtbo_a.img".into())];
         let config = TEST_VENDOR_BOOTCONFIG;
@@ -1460,7 +1555,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v3_v4_init_boot_dtbo_slot_b() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            ("/chosen/first_overlay", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_b_property",
+                Some(b"second_overlay_b_val\0"),
+            ),
         ];
         let parts = &[("dtbo_b".into(), "dtbo_b.img".into())];
         let config = TEST_VENDOR_BOOTCONFIG;
@@ -1478,7 +1578,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v4_v4_init_boot_dtbo_slot_a() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            ("/chosen/first_overlay", c"overlay_a_property", Some(b"overlay_a_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_a_property",
+                Some(b"second_overlay_a_val\0"),
+            ),
         ];
         let parts = &[("dtbo_a".into(), "dtbo_a.img".into())];
         let config = TEST_VENDOR_BOOTCONFIG;
@@ -1496,7 +1601,12 @@ androidboot.veritymode=enforcing
     fn test_android_load_verify_fixup_v4_v4_init_boot_dtbo_slot_b() {
         let fdt_prop: &[(&str, &CStr, Option<&[u8]>)] = &[
             ("/chosen", c"builtin", Some(&[1])),
-            ("/chosen", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            ("/chosen/first_overlay", c"overlay_b_property", Some(b"overlay_b_val\0")),
+            (
+                "/chosen/first_overlay",
+                c"second_overlay_b_property",
+                Some(b"second_overlay_b_val\0"),
+            ),
         ];
         let parts = &[("dtbo_b".into(), "dtbo_b.img".into())];
         let config = TEST_VENDOR_BOOTCONFIG;
