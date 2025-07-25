@@ -349,6 +349,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "285a90bc_3e1122a3",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-25T22:02:38Z",
+      "side": 1,
+      "message": "Ack, in that case I think `RefCell` is a bit more standard, IIUC it should offer the same API surface but:\n\n1. Is likely more efficient since it doesn\u0027t have to worry about atomicity\n2. Makes it clear the data is not intended to be used from multiple threads\n3. Allows multiple const borrows at a time in case that would be useful\n\nOr am I missing something and it doesn\u0027t work? I\u0027m still trying to wrap my head around all the different Cell/Rc/Mutex type classes",
+      "parentUuid": "2e7655d5_8f78be55",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0767e5bd_380d7a4b",
         "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
         "patchSetId": 3
@@ -666,6 +690,30 @@
       "side": 1,
       "message": "I purposefully try to avoid exposing any wrapper APIs or the pool object outside of `partition_buffer_op` to prevent other code trying to interact with it. The safety justification is clearer and easier to maintain when these are internally managed down to the smallest scope possible.",
       "parentUuid": "9384f749_b524f5d8",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 1
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756ee6b0_ef446730",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-25T22:02:38Z",
+      "side": 1,
+      "message": "Ack, even if we keep them internal though I don\u0027t see much common shared code, and no shared `unsafe` code, between these two operations, is it just that trying to share `PARTITION_BUFFER_POOL` is a lot easier if it\u0027s a function-level static rather that module-level?\n\nIf so, maybe add a quick note about this here, since it\u0027s not immediately obvious to a reader.",
+      "parentUuid": "dadcff2e_89d4781e",
       "range": {
         "startLine": 168,
         "startChar": 0,
