@@ -90,6 +90,30 @@
       ],
       "revId": "cc63883f64b4176a6880220d8194cf52820c7398",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49da11a6_1e3c0691",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-25T18:58:13Z",
+      "side": 1,
+      "message": "The new `reserved` field in GblEfiFastbootPolicy is also technically a breaking change since it changes the size of the struct.\n\nMy reason for making `unbootable_reason` a u8 was so that the entire struct is now 8 bytes and can fit in a 64bit register. If it\u0027s preferable to not make a breaking change, it is probably better to not change it at all so that there aren\u0027t subtle endian issues.",
+      "parentUuid": "dda7b774_b95a745b",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "cc63883f64b4176a6880220d8194cf52820c7398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
