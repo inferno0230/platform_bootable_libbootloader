@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b7724e_f849b547",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-25T16:51:23Z",
+      "side": 1,
+      "message": "Thanks for doing this!",
+      "revId": "6a975b22dfa2c8fcf6a2103e218ccc0c3cf58412",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ef94e2_c6a78112",
+        "filename": "gbl/libutils/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-25T16:51:23Z",
+      "side": 1,
+      "message": "optional: can we mark this rule `testonly \u003d True`, just to make sure we don\u0027t accidentally depend on it in a real target?\n\nIf it causes any complications though don\u0027t worry about it, it shouldn\u0027t be harmful to leave it as is.",
+      "fixSuggestions": [
+        {
+          "fixId": "436ceb2d_6a84a869",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libutils/BUILD",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "    testonly \u003d True,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6a975b22dfa2c8fcf6a2103e218ccc0c3cf58412",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
