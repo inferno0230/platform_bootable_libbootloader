@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b403dbe9_213449f3",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-25T21:51:59Z",
+      "side": 1,
+      "message": "\u003e but AFAICT doesn\u0027t check that the DTBOs are actually applied in that order, which is the guarantee we\u0027re trying to make here.\n\nIt\u0027s indirectly getting verified by unittests across `dttable`, `libgbl/device_tree` and EFI GBL ops, but you\u0027re correct that we\u0027re not checking that overlays are actually getting applied this way.\n\nDone so in the CL on top of this one by building multiple overlays (the second one depends on the first one) and selecting all of them.\n\nThank you for the pointer!",
+      "parentUuid": "44e2ac1c_8e4decb7",
+      "range": {
+        "startLine": 205,
+        "startChar": 8,
+        "endLine": 205,
+        "endChar": 41
+      },
+      "revId": "9391853287cd5ed6896383ae139987893d932b90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09b8b96e_357af640",
