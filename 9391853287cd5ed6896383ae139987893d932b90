@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ceed792_124d7e27",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-25T16:36:31Z",
+      "side": 1,
+      "message": "Unified `AlignedBuffer` across the GBL in the parent CL.",
+      "parentUuid": "017dfa5a_abf797db",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 49
+      },
+      "revId": "9391853287cd5ed6896383ae139987893d932b90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44e2ac1c_8e4decb7",
@@ -84,6 +108,30 @@
           ]
         }
       ],
+      "revId": "9391853287cd5ed6896383ae139987893d932b90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7415e82b_e961afb1",
+        "filename": "gbl/libdttable/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-25T16:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b8b96e_357af640",
+      "range": {
+        "startLine": 228,
+        "startChar": 35,
+        "endLine": 228,
+        "endChar": 60
+      },
       "revId": "9391853287cd5ed6896383ae139987893d932b90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
