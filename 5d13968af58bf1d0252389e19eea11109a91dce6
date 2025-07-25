@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2baa8833_24bcccc8",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-25T23:06:15Z",
+      "side": 1,
+      "message": "optional nit: a match statement could be slightly more compact, but it\u0027s personal preference",
+      "range": {
+        "startLine": 224,
+        "startChar": 27,
+        "endLine": 228,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cd01044b_17475061",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "                let mode \u003d match out.len() \u003c\u003d MAX_COMMAND_SIZE {\n                    true \u003d\u003e ReceiveMode::SinglePacket,\n                    false \u003d\u003e ReceiveMode::FixedLength,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f23b16_06da72f8",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-25T23:06:15Z",
+      "side": 1,
+      "message": "As long as we\u0027re here - I think technically a C `bool` doesn\u0027t necessarily have to be 8 bits. These should probably either be the UEFI `BOOLEAN` which is defined as 8 bits (https://uefi.org/specs/UEFI/2.10/02_Overview.html#data-types) or `uint8_t`",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "980f5561_9a85a6db",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-25T23:06:15Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s any need to reserve space at the end of this struct, it\u0027s passed by pointer so we can add stuff to the end later without it breaking ABI",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
