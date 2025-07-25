@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd9af8a_5ff1ebbd",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-25T22:31:45Z",
+      "side": 1,
+      "message": "optional: if we expect that we might have to change the test DTs again in the future, it may be helpful to extract these various properties out to constants so that we don\u0027t have to change so many lines going forward",
+      "revId": "511224d37de74fc5b958abe3da9b90ada2caa068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
