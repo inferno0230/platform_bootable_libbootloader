@@ -114,6 +114,30 @@
       },
       "revId": "cc63883f64b4176a6880220d8194cf52820c7398",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac5411d_8b31a2cc",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-25T19:10:28Z",
+      "side": 1,
+      "message": "Sounds good. I think a few vendors are already looking into this protocol. Let\u0027s bump the dev revision of this protocol and checks it. I don\u0027t think we need to provide backward compatibility at this point. We can consider just mandating a minimum revision, log warning to prevent crash due to incompatible pointers.",
+      "parentUuid": "49da11a6_1e3c0691",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "cc63883f64b4176a6880220d8194cf52820c7398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
