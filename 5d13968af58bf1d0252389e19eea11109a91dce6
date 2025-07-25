@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "927c4bee_d5974f76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-25T23:10:25Z",
+      "side": 1,
+      "message": "Actually, bumping down to +1 for now, let\u0027s see if Ram wants us to hold off on this, it\u0027s been tough on some vendors with breaking changes lately. He might want us to just hold off for now and see if any more pop up so we can submit together.\n\nWe also have go/gbl-backends, I think there\u0027s some contact info there for folks we should cc on any breaking changes",
+      "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2baa8833_24bcccc8",
