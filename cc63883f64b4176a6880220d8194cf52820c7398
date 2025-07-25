@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda7b774_b95a745b",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-25T18:55:13Z",
+      "side": 1,
+      "message": "Is this the only breaking change? Would it be worth to keep the u32 type but add reserved padding to get away this time?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a57ba4da_d5688cd8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  uint32_t unbootable_reason;\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "  uint8_t reserved[3];\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "  uint8_t reserved[3];\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "                                   /* in */ GblEfiUnbootableReason unbootable_reason);\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "                             /* out GblEfiBootMode */ GblEfiBootMode* mode);\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "                             /* in GblEfiBootMode */ GblEfiBootMode mode);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc63883f64b4176a6880220d8194cf52820c7398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
