@@ -16,6 +16,24 @@
       "message": "optional: if we expect that we might have to change the test DTs again in the future, it may be helpful to extract these various properties out to constants so that we don\u0027t have to change so many lines going forward",
       "revId": "511224d37de74fc5b958abe3da9b90ada2caa068",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc22fac1_3dc8d945",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-26T22:06:34Z",
+      "side": 1,
+      "message": "Agree. Moved the expected FDT props into const arrays and re-used across the tests.",
+      "parentUuid": "fcd9af8a_5ff1ebbd",
+      "revId": "511224d37de74fc5b958abe3da9b90ada2caa068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
