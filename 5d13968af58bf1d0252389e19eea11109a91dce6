@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d606b47_10be72d3",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-26T01:13:45Z",
+      "side": 1,
+      "message": "Gave it a try; both options feel a little off.\n\n```\nlet mode \u003d matchout.len() \u003c\u003d MAX_COMMAND_SIZE {\n    true \u003d\u003e ReceiveMode::SinglePacket,\n    false \u003d\u003e ReceiveMode::FixedLength,\n};\n```\nand\n\n```\nlet mode \u003d match out.len() {\n    x if x \u003c\u003d MAX_COMMAND_SIZE \u003d\u003e ReceiveMode::SinglePacket,\n    _ \u003d\u003e ReceiveMode::FixedLength,\n};\n```\n\nKeeping the `if` statement because the semantics feel more clear.",
+      "parentUuid": "2baa8833_24bcccc8",
+      "range": {
+        "startLine": 224,
+        "startChar": 27,
+        "endLine": 228,
+        "endChar": 18
+      },
+      "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7f23b16_06da72f8",
@@ -82,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb3635db_a96034bf",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-26T01:13:45Z",
+      "side": 1,
+      "message": "Going with uint8_t to make it easier on bindgen.",
+      "parentUuid": "b7f23b16_06da72f8",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "980f5561_9a85a6db",
@@ -95,6 +143,30 @@
       "writtenOn": "2025-07-25T23:06:15Z",
       "side": 1,
       "message": "I don\u0027t think there\u0027s any need to reserve space at the end of this struct, it\u0027s passed by pointer so we can add stuff to the end later without it breaking ABI",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53d335b_07a548ea",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-26T01:13:45Z",
+      "side": 1,
+      "message": "It\u0027s passed by pointer, but the protocol backend can see the definition too and embed it in internal structs.",
+      "parentUuid": "980f5561_9a85a6db",
       "range": {
         "startLine": 44,
         "startChar": 0,
