@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e256ba_06e33426",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-28T16:12:43Z",
+      "side": 1,
+      "message": "nit: `uint8_t` here as well",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 6
+      },
+      "revId": "11cde821a3870c5ac758a52027f1cf814c37a0ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -175,6 +175,30 @@
       },
       "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d32a721e_f8118ca6",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-28T16:12:43Z",
+      "side": 1,
+      "message": "Hmm yeah good point, I hadn\u0027t thought about something like that.\n\nIs it accurate to say that any struct which is provided by the caller must either pre-reserve bytes like this and never grow beyond those bytes, or provide some sort of `length`/`version`/etc field? Since otherwise the backend can\u0027t know what fields the caller actually provided?\n\nIf so, we should maybe do another full pass over all our APIs to check for this and figure out a uniform way to handle it? You don\u0027t necessarily have to do it, but if you agree with my assessment do you mind filing a tracking bug?",
+      "parentUuid": "f53d335b_07a548ea",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
