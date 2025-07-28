@@ -223,6 +223,30 @@
       },
       "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c054743_8c37bc7c",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-28T17:22:11Z",
+      "side": 1,
+      "message": "\u003e One general solution would be to assert via documentation that all types defined in the protocol headers are interface only and should not be used directly or embedded in local data structures. That lets us augment data structures in the protocol definition.\n\nIn this case though the backend is expected to fill in the fields, so if we try to extend this by adding a new field that\u0027s immediately a breakage since the backend might uprev their protocol version and start trying to fill in this field that the caller may not actually be providing. I think my original argument (\"we can add stuff to the end later without it breaking ABI\") was very incorrect :/\n\n\u003e I\u0027m sketching out a protocol backwards compatibility doc as a precursor to a backwards compatibility checking tool, and I\u0027ll file a bug for handling unexpected fields in the custom protos\n\nAck that seems like a good idea, thanks!",
+      "parentUuid": "4965b19e_3df501e4",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
