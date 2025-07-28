@@ -34,6 +34,17 @@ impl ProtocolInfo for GblAvfProtocol {
 // Protocol interface wrappers.
 impl Protocol<'_, GblAvfProtocol> {
     /// Wraps `GBL_EFI_AVF_PROTOCOL.read_vendor_dice_handover()`.
+    pub fn avf_is_supported(&self) -> Result<bool> {
+        let mut supported = false;
+        // SAFETY:
+        // * `self.interface()?` guarantees self.interface is non-null and points to a valid object
+        //   established by `Protocol::new()`.
+        // * `supported` is a boolean available for write, used only within the call.
+        unsafe { efi_call!(self.interface()?.avf_is_supported, self.interface, &mut supported)? };
+        Ok(supported)
+    }
+
+    /// Wraps `GBL_EFI_AVF_PROTOCOL.read_vendor_dice_handover()`.
     pub fn read_vendor_dice_handover(&self, handover_buffer: &mut [u8]) -> Result<usize> {
         if handover_buffer.is_empty() {
             return Err(Error::InvalidInput);
