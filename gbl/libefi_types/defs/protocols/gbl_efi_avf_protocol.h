@@ -34,6 +34,9 @@
 typedef struct GblEfiAvfProtocol {
   uint64_t revision;
 
+  EfiStatus (*avf_is_supported)(struct GblEfiAvfProtocol* self,
+                                /* out */ bool* status);
+
   EfiStatus (*read_vendor_dice_handover)(struct GblEfiAvfProtocol* self,
                                          /* in-out */ size_t* handover_size,
                                          /* out */ uint8_t* handover);
