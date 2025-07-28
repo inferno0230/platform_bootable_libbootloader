@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6a75bb_63e1e646",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T21:58:24Z",
+      "side": 1,
+      "message": "Done. good idea",
+      "parentUuid": "9a4dba68_d95587db",
+      "range": {
+        "startLine": 94,
+        "startChar": 36,
+        "endLine": 94,
+        "endChar": 38
+      },
+      "revId": "0ac53dad3b985b68913f83649fa1edd020587641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d098b312_f54dbd81",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-07-28T20:36:23Z",
       "side": 1,
       "message": "What about the `false` case, it looks like we\u0027re just ignoring the buffers if they don\u0027t already have data in them. If we don\u0027t support this yet maybe add a quick TODO here so we don\u0027t forget that we also need to \"preload\" into the designated buffers in this case?",
+      "range": {
+        "startLine": 104,
+        "startChar": 26,
+        "endLine": 104,
+        "endChar": 30
+      },
+      "revId": "0ac53dad3b985b68913f83649fa1edd020587641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3cf417_7e265193",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T21:58:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d098b312_f54dbd81",
       "range": {
         "startLine": 104,
         "startChar": 26,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6be9b7_bdb2bd4d",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T21:58:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acc29dc9_75ad4430",
+      "range": {
+        "startLine": 351,
+        "startChar": 29,
+        "endLine": 351,
+        "endChar": 34
+      },
+      "revId": "0ac53dad3b985b68913f83649fa1edd020587641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b87e5a99_566f7a81",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-07-28T20:36:23Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 1010,
+        "startChar": 19,
+        "endLine": 1010,
+        "endChar": 24
+      },
+      "revId": "0ac53dad3b985b68913f83649fa1edd020587641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "816ba6bf_c0421f19",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T21:58:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b87e5a99_566f7a81",
       "range": {
         "startLine": 1010,
         "startChar": 19,
