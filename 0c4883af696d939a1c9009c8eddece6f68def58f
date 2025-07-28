@@ -371,6 +371,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c827e433_fbf25e15",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T18:03:56Z",
+      "side": 1,
+      "message": "I think the main difference is RefCell is not thread safe. Therefore rust doesn\u0027t allow it to be used for global variables. We need to have a global table to prove borrow is unique. Thus Mutex is used.",
+      "parentUuid": "285a90bc_3e1122a3",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0767e5bd_380d7a4b",
@@ -408,6 +432,30 @@
       "side": 1,
       "message": "We don\u0027t have multiple mutable users. The use of Mutex is mainly for proving to the compiler that the mutable borrow of the buffers are globally unique and no aliasing is possible. We really shouldn\u0027t see any waiting in our use case. For the caller, these APIs really just behave like `take()` for an `Option` but with automatic return. If a resource is taken, then naturally other caller should run into a NotFound(in our case NotReady) like error and should handle it themselves.\n\nIf we do see this causing issue in the future, one thing we can do is to pre-collect all buffers first so that this can be a single table guarded by one mutex, which might be better. But it may be problematic for buffers such as fastboot which isn\u0027t always needed, but could be doable for partition buffers. But we may want to wait until `read_verify_partition` is integrated to see how vendor specific partitions are handled.",
       "parentUuid": "0767e5bd_380d7a4b",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 25
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67cbbd1_10dc4474",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T18:03:56Z",
+      "side": 1,
+      "message": "Done. Mitigated by having a NonBlockingMutex that only exposes non-blocking try_lock() method.",
+      "parentUuid": "75f5a582_4020de3d",
       "range": {
         "startLine": 88,
         "startChar": 0,
@@ -714,6 +762,30 @@
       "side": 1,
       "message": "Ack, even if we keep them internal though I don\u0027t see much common shared code, and no shared `unsafe` code, between these two operations, is it just that trying to share `PARTITION_BUFFER_POOL` is a lot easier if it\u0027s a function-level static rather that module-level?\n\nIf so, maybe add a quick note about this here, since it\u0027s not immediately obvious to a reader.",
       "parentUuid": "dadcff2e_89d4781e",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 1
+      },
+      "revId": "0c4883af696d939a1c9009c8eddece6f68def58f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f02280_be650c65",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T18:03:56Z",
+      "side": 1,
+      "message": "Done. Added comment. Yes The get/clear operations are put together in the same function so that PARTITION_BUFFER_POOL doesn\u0027t need to be at the module-level which can get accidentally accessed by other code. This is for future-proof and being less error-prone",
+      "parentUuid": "756ee6b0_ef446730",
       "range": {
         "startLine": 168,
         "startChar": 0,

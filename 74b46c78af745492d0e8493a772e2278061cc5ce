@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b947026e_522543b5",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T18:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28a989b3_0c18522d",
+      "range": {
+        "startLine": 94,
+        "startChar": 48,
+        "endLine": 94,
+        "endChar": 58
+      },
+      "revId": "74b46c78af745492d0e8493a772e2278061cc5ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "092f21e2_7a550e6c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-25T22:02:38Z",
       "side": 1,
       "message": "Can we use a common value here and in the verification code e.g. https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/vboot.rs;l\u003d37? Loading partitions for libavb is the only use case for these partition buffers right? (It looks like Fuchsia just hardcodes `zircon` as the only partition for now, but eventually it will probably also want to sync with this constant for custom partitions like `factory`)",
+      "range": {
+        "startLine": 196,
+        "startChar": 54,
+        "endLine": 196,
+        "endChar": 56
+      },
+      "revId": "74b46c78af745492d0e8493a772e2278061cc5ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5defb8c3_28c989ac",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T18:03:56Z",
+      "side": 1,
+      "message": "libefi currently can\u0027t use constant int libgbl because that will cause a circular dependencies: libgbl-\u003eliberror-\u003elibefi_types-\u003elibgbl. We\u0027ll either need to move the constant to here or a common place or let the caller determine the pool size. I\u0027ve added a TODO about this.",
+      "parentUuid": "092f21e2_7a550e6c",
       "range": {
         "startLine": 196,
         "startChar": 54,
@@ -98,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98dc1c3_bec5f9fb",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T18:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a683a068_2f6ad46b",
+      "range": {
+        "startLine": 203,
+        "startChar": 37,
+        "endLine": 203,
+        "endChar": 38
+      },
+      "revId": "74b46c78af745492d0e8493a772e2278061cc5ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9a002f2_64b2d290",
@@ -111,6 +183,30 @@
       "writtenOn": "2025-07-25T22:02:38Z",
       "side": 1,
       "message": "optional: even though our protocol requires this be non-null on successful return, I think it might be worth double-checking since that seems like it might be a relatively easy mistake to make (e.g. if the dev thinks they need to provide a size to let us know how much to allocate), and it would be much better to log and/or return an error than continue and cause undefined behavior.",
+      "range": {
+        "startLine": 237,
+        "startChar": 52,
+        "endLine": 237,
+        "endChar": 56
+      },
+      "revId": "74b46c78af745492d0e8493a772e2278061cc5ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43633b36_6c94c68a",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T18:03:56Z",
+      "side": 1,
+      "message": "Done. Added check above",
+      "parentUuid": "e9a002f2_64b2d290",
       "range": {
         "startLine": 237,
         "startChar": 52,
@@ -162,6 +258,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "900f40cc_8e2f534e",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T18:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb9072a9_df2c364e",
+      "range": {
+        "startLine": 275,
+        "startChar": 57,
+        "endLine": 275,
+        "endChar": 61
+      },
+      "revId": "74b46c78af745492d0e8493a772e2278061cc5ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46394e7f_31ed7894",
@@ -175,6 +295,30 @@
       "writtenOn": "2025-07-25T22:02:38Z",
       "side": 1,
       "message": "Is there any way to automatically tie this to the number of variants we define? If not, let\u0027s maybe at least extract this as a const and put it right next to `boot_buf_info()` so if we add another type it\u0027s more obvious that we should update this value as well.",
+      "range": {
+        "startLine": 291,
+        "startChar": 49,
+        "endLine": 291,
+        "endChar": 50
+      },
+      "revId": "74b46c78af745492d0e8493a772e2278061cc5ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89873b47_33efa72e",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T18:03:56Z",
+      "side": 1,
+      "message": "Done. Added constant",
+      "parentUuid": "46394e7f_31ed7894",
       "range": {
         "startLine": 291,
         "startChar": 49,
@@ -208,6 +352,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f6775a_9f02cab0",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T18:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f42b73e0_9408a64e",
+      "range": {
+        "startLine": 299,
+        "startChar": 37,
+        "endLine": 299,
+        "endChar": 38
+      },
+      "revId": "74b46c78af745492d0e8493a772e2278061cc5ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fa25dd1_acd0478e",
@@ -231,6 +399,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5be904b_a2243fe0",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T18:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fa25dd1_acd0478e",
+      "range": {
+        "startLine": 319,
+        "startChar": 46,
+        "endLine": 319,
+        "endChar": 54
+      },
+      "revId": "74b46c78af745492d0e8493a772e2278061cc5ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d5f87b1_65a252cd",
@@ -244,6 +436,30 @@
       "writtenOn": "2025-07-25T22:02:38Z",
       "side": 1,
       "message": "To check my understanding, if the user calls this while still holding onto a boot buffer it will end up putting the boot buffers in a half-erased status and will return `Error::NotReady`, is that correct? If so I think this should be documented since it\u0027s a fairly critical error case, e.g. GBL will sort of have no choice but to error out entirely at this point.",
+      "range": {
+        "startLine": 356,
+        "startChar": 7,
+        "endLine": 356,
+        "endChar": 28
+      },
+      "revId": "74b46c78af745492d0e8493a772e2278061cc5ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3242e1f6_e5c4aa33",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T18:03:56Z",
+      "side": 1,
+      "message": "Done. For boot bufffer, this is mainly for deallocating allocated buffer. If buffer comes from the firmware, it\u0027s a noop. comment is updated",
+      "parentUuid": "8d5f87b1_65a252cd",
       "range": {
         "startLine": 356,
         "startChar": 7,
