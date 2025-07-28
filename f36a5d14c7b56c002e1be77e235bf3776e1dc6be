@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe43d2e_3d013cd9",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-07-28T10:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89a222df_d873054d",
+      "revId": "f36a5d14c7b56c002e1be77e235bf3776e1dc6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae42f0af_9912245a",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-21T15:04:36Z",
       "side": 1,
       "message": "We can reuse the `Fdt::new(T)` constructor here. Something like this:\n\n```\nOk(Fdt::new(init)?)\n```\n\nInstead of:\n\n```\nfdt_check_buffer(init.as_ref())?;\nOk(Fdt(init))\n```",
+      "revId": "f36a5d14c7b56c002e1be77e235bf3776e1dc6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ecec44_7278b6cd",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-07-28T10:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae42f0af_9912245a",
       "revId": "f36a5d14c7b56c002e1be77e235bf3776e1dc6be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8daaab_b6f1cf38",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-07-28T10:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d3f2dfa_da6e61a2",
+      "revId": "f36a5d14c7b56c002e1be77e235bf3776e1dc6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6feee016_aceee2af",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-07-21T15:04:36Z",
       "side": 1,
       "message": "It would be useful to also verify we can actually modify created empty dt to ensure it uses the whole available buffer. What do you think about something like this?\n\n```\nlet mut dt \u003d Fdt::new_empty(dt_buf.0).unwrap();\ndt.find_node(\"/\").unwrap();\ndt.ensure_node(\"/a\").unwrap();\ndt.find_node(\"/a\").unwrap();\ndt.find_node(\"/b\").unwrap_err();\n```",
+      "revId": "f36a5d14c7b56c002e1be77e235bf3776e1dc6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f774cf_74b57b87",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-07-28T10:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6feee016_aceee2af",
       "revId": "f36a5d14c7b56c002e1be77e235bf3776e1dc6be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
