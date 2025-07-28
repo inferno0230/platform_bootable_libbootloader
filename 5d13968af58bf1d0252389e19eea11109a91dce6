@@ -199,6 +199,30 @@
       },
       "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4965b19e_3df501e4",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-28T17:16:04Z",
+      "side": 1,
+      "message": "If the backend is using the headers we define then changing the ABI of a struct would be a backwards incompatible change. That reraises the issue of adding new methods in a backwards compatible manner, though.\n\nI vaguely remember discussing having a length field in various structs during the design of the A/B Slot Protocol. We decided against having structs self describe their length because the additional semantic requirements were restrictive: all additional fields need to be optional with and \u00270\u0027 needs to be a valid default.\n\nThis particular instance seemed like a reasonable place to prereserve some bytes, though. \u0027Policy\u0027 is a catchall that we may want to add things to, and has-capability/doesn\u0027t-have-capability is-enabled/is-disabled is easy to have a zero default.\n\nOne general solution would be to assert via documentation that all types defined in the protocol headers are interface only and should not be used directly or embedded in local data structures. That lets us augment data structures in the protocol definition.\n\nThat seems fragile and easy to break, though. The general solution is probably to either pre-reserve bytes where we think we might need to augment the struct in the future or, if the changes are nontrivial, add new methods to the end of the protocol struct and new types as the parameters.\n\nI\u0027m sketching out a protocol backwards compatibility doc as a precursor to a backwards compatibility checking tool, and I\u0027ll file a bug for handling unexpected fields in the custom protos.",
+      "parentUuid": "d32a721e_f8118ca6",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
