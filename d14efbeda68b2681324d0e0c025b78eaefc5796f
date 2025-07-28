@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e7bda59_76c26318",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1962190
+      },
+      "writtenOn": "2025-07-28T20:55:09Z",
+      "side": 1,
+      "message": "Might need `init.as_mut().as_mut_ptr().cast()` actually, since  `fdt_create_empty_tree` takes `void*`.\n\nThe current `.as_ptr() as *mut _` violates Stacked Borrows though. ([Playground link](https://play.rust-lang.org/?version\u003dstable\u0026mode\u003ddebug\u0026edition\u003d2024\u0026gist\u003df673d993d17a56ed1486f50b14c8ca1f); run with Tools-\u003eMiri)",
+      "parentUuid": "226997a5_9ce4bf0f",
+      "range": {
+        "startLine": 349,
+        "startChar": 29,
+        "endLine": 349,
+        "endChar": 48
+      },
+      "revId": "d14efbeda68b2681324d0e0c025b78eaefc5796f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ea05516_ada24369",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 3
