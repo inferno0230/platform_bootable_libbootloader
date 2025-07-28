@@ -516,7 +516,7 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
     fn avf_is_supported(&mut self) -> Result<bool> {
         match self.efi_entry.system_table().boot_services().find_first_and_open::<GblAvfProtocol>()
         {
-            Ok(_) => Ok(true),
+            Ok(protocol) => protocol.avf_is_supported(),
             // Protocol is optional.
             Err(Error::NotFound) => Ok(false),
             Err(e) => Err(e),
@@ -1214,7 +1214,9 @@ mod test {
     #[test]
     fn ops_avf_is_supported() {
         let mut mock_efi = MockEfi::new();
-        let avf = GblAvfProtocol::default();
+        let mut avf = GblAvfProtocol::default();
+        avf.expect_avf_is_supported().times(1).return_const(Ok(true));
+
         mock_efi
             .boot_services
             .expect_find_first_and_open::<GblAvfProtocol>()
