@@ -39,6 +39,7 @@ backwards-incompatible ways.
 ```c
 typedef struct _GBL_EFI_AVF_PROTOCOL {
   UINT64                                   Revision;
+  GBL_EFI_AVF_IS_SUPPORTED                 AvfIsSupported;
   GBL_EFI_AVF_READ_VENDOR_DICE_HANDOVER    ReadVendorDiceHandover;
   GBL_EFI_AVF_READ_SECRETKEEPER_PUBLIC_KEY ReadSecretKeeperPublicKey;
 } GBL_EFI_AVF_PROTOCOL;
@@ -52,6 +53,11 @@ The revision to which the `GBL_EFI_AVF_PROTOCOL` adheres. All future revisions
 must be backwards compatible. If a future version is not backwards compatible,
 a different GUID must be used.
 
+#### AvfIsSupported
+
+Returns the status of AVF support by the firmware.
+[`AvfIsSupported()`](#gbl_efi_avf_protocolissupported)
+
 #### ReadVendorDiceHandover
 
 Retrieves the vendor DICE handover, covering GBL and earlier boot stages, to be
@@ -63,6 +69,43 @@ wrapped by GBL with pvmfw layer.
 Retrieves the Secret Keeper public key to be used in the VM reference DT built
 by the GBL.
 [`ReadSecretKeeperPublicKey()`](#gbl_efi_avf_protocolreadsecretkeeperpublickey)
+
+## GBL_EFI_AVF_PROTOCOL.AvfIsSupported()
+
+### Summary
+
+Retrieves the status of AVF support.
+
+### Prototype
+
+```c
+typedef EFI_STATUS (EFIAPI *GBL_EFI_AVF_IS_SUPPORTED)(
+  IN GBL_EFI_AVF_PROTOCOL *This,
+  OUT CONST BOOLEAN       *Supported,
+  );
+```
+
+### Parameters
+
+#### This
+
+A pointer to the `GBL_EFI_AVF_PROTOCOL` instance.
+
+#### Supported [out]
+
+Pointer to a pre-allocated buffer to a boolean to store the status into.
+
+### Description
+
+Returns `TRUE` if AVF support is enabled and the bootloader should attempt to
+load pVM firmware partition and prepare its configuration data.
+
+### Status Codes Returned
+
+|                         |                  |
+| ----------------------- | ---------------- |
+| `EFI_SUCCESS`           | AVF support status was successfully written.    |
+
 
 ## GBL_EFI_AVF_PROTOCOL.ReadVendorDiceHandover()
 
