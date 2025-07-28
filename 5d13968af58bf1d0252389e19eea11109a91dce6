@@ -247,6 +247,30 @@
       },
       "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "616e412d_54ea1c47",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-07-28T17:43:31Z",
+      "side": 1,
+      "message": "Tracked by b/434708020",
+      "parentUuid": "6c054743_8c37bc7c",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "5d13968af58bf1d0252389e19eea11109a91dce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
