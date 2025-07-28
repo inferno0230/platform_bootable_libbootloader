@@ -303,6 +303,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecebcce5_c747a8ac",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T19:54:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ba879d6_05d3991e",
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "853c2e0e_e44ec8a3",
@@ -387,6 +405,30 @@
       "side": 1,
       "message": "It is possible to implement a global table in libgbl to cache the return buffers so that get_buffer() is only effectively called once and data is maintained. In the current state, I find it easier to do this in backend because the usage context is clearer. For example, for unittest where everything is local, the backend is as simple as a local `HashMap\u003c\u0026str, RefCell\u003cVec\u003cu8\u003e\u003e` on stack so no global varaible needed, which makes test easier. In EFI, we are allowed to use heap/mutex to help implement global table, which would otherwise mandate these dependencies in libgbl. But if in the future we need to implement similar backend logic many times then we can consider adding generic support in libgbl",
       "parentUuid": "9a38468d_0609b494",
+      "range": {
+        "startLine": 343,
+        "startChar": 8,
+        "endLine": 344,
+        "endChar": 45
+      },
+      "revId": "0927bf817bf7f390f324e36d272e82be9fce0886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd042c05_c3d1315e",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-28T19:54:32Z",
+      "side": 1,
+      "message": "Done. With sync_partition_buffer(), backend needs to track usage of buffers by the caller and support repeated calls.",
+      "parentUuid": "02458d8c_804e0fc2",
       "range": {
         "startLine": 343,
         "startChar": 8,
