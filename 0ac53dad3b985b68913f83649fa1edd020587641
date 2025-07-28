@@ -16,6 +16,115 @@
       "message": "CL has been updated according to the latest design decision.",
       "revId": "0ac53dad3b985b68913f83649fa1edd020587641",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a14747_94a16ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-28T20:36:23Z",
+      "side": 1,
+      "message": "Thanks for all your work on this! Seems much more powerful and usable now.",
+      "revId": "0ac53dad3b985b68913f83649fa1edd020587641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4dba68_d95587db",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-28T20:36:23Z",
+      "side": 1,
+      "message": "optional: could we push the non-preloaded partitions here, so that we don\u0027t have to do a nested loop below? Something like:\n\n```\nfor part in STANDARD_PARTITIONS {\n  match get_partition_buffer {\n    Ok \u003d\u003e preloaded.push(...),\n    NotFound \u003d\u003e partitions.try_push(...)?,\n    Err(e) \u003d\u003e ...\n  }\n}\n\nfor preload in preloaded.iter() {\n  partitions.try_push_preloaded(...)?\n}\n```\n\nIf that doesn\u0027t work or you think it\u0027s not as readable, the way you have it is OK as well. The array is small enough that O(N^2) nesting probably doesn\u0027t actually make any noticeable speed impact.",
+      "range": {
+        "startLine": 94,
+        "startChar": 36,
+        "endLine": 94,
+        "endChar": 38
+      },
+      "revId": "0ac53dad3b985b68913f83649fa1edd020587641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d098b312_f54dbd81",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-28T20:36:23Z",
+      "side": 1,
+      "message": "What about the `false` case, it looks like we\u0027re just ignoring the buffers if they don\u0027t already have data in them. If we don\u0027t support this yet maybe add a quick TODO here so we don\u0027t forget that we also need to \"preload\" into the designated buffers in this case?",
+      "range": {
+        "startLine": 104,
+        "startChar": 26,
+        "endLine": 104,
+        "endChar": 30
+      },
+      "revId": "0ac53dad3b985b68913f83649fa1edd020587641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc29dc9_75ad4430",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-28T20:36:23Z",
+      "side": 1,
+      "message": "optional: it\u0027s sometimes a little tricky to remember what this parameter does at the usage site, WDYT about a 2-variant enum here instead to provide a bit more self-documentation?",
+      "range": {
+        "startLine": 351,
+        "startChar": 29,
+        "endLine": 351,
+        "endChar": 34
+      },
+      "revId": "0ac53dad3b985b68913f83649fa1edd020587641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87e5a99_566f7a81",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-28T20:36:23Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 1010,
+        "startChar": 19,
+        "endLine": 1010,
+        "endChar": 24
+      },
+      "revId": "0ac53dad3b985b68913f83649fa1edd020587641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
