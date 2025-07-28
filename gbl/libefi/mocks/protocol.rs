@@ -419,6 +419,9 @@ pub mod gbl_efi_avf {
     mock! {
         /// Mock [efi::AvfProtocol].
         pub GblAvfProtocol {
+            /// Wraps `GBL_EFI_AVF_PROTOCOL.avf_is_supported()`.
+            pub fn avf_is_supported(&self) -> Result<bool>;
+
             /// Wraps `GBL_EFI_AVF_PROTOCOL.read_vendor_dice_handover()`.
             pub fn read_vendor_dice_handover(&self, handover_buffer: &mut [u8]) -> Result<usize>;
 
