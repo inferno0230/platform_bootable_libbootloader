@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d8477f4_6c82874d",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-29T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "351dc4ed_86e66df3",
+      "range": {
+        "startLine": 1715,
+        "startChar": 8,
+        "endLine": 1715,
+        "endChar": 64
+      },
+      "revId": "1e25692ace643bc1a2716c6035bfe768b9c46cdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80507162_76ad4eb4",
@@ -110,6 +134,54 @@
         "startChar": 31,
         "endLine": 338,
         "endChar": 49
+      },
+      "revId": "1e25692ace643bc1a2716c6035bfe768b9c46cdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c321ad_1339cc52",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-29T21:28:42Z",
+      "side": 1,
+      "message": "Yes that\u0027s correct. Without transfering the ownership to local var `buf`, compiler will complain:\n```\nerror[E0506]: cannot assign to `*res` because it is borrowed\n```",
+      "parentUuid": "f6f1070f_b792021a",
+      "range": {
+        "startLine": 338,
+        "startChar": 31,
+        "endLine": 338,
+        "endChar": 49
+      },
+      "revId": "1e25692ace643bc1a2716c6035bfe768b9c46cdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a41485d_3e37b5cc",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-29T21:28:42Z",
+      "side": 1,
+      "message": "I\u0027m worried that if I take first and then there is error and early return, the buffer is lost forever. Thus I only borrow from v when reading, and only take from it when everything is successful and it guarantees to assign back to res..",
+      "parentUuid": "80507162_76ad4eb4",
+      "range": {
+        "startLine": 338,
+        "startChar": 16,
+        "endLine": 338,
+        "endChar": 63
       },
       "revId": "1e25692ace643bc1a2716c6035bfe768b9c46cdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
