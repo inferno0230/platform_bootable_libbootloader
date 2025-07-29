@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbd7864e_7780479b",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-29T19:24:49Z",
+      "side": 1,
+      "message": "\u003e But GBL doesn\u0027t actually try to open this protocol until it needs it which would be after any fastboot session has finished correct?\n\nYes, you\u0027re correct.\n\n\u003e Apologies if we\u0027ve discussed this before, but what\u0027s the advantage of this API vs just using the existence or absence of this protocol as the check for support as we\u0027re doing now?\n\nYes we had a related discussion before and agreed to rely on protocol existence but in that time we didn\u0027t know that we may need to disable it at run-time (e.g using fastboot oem command).\n\n\u003e Would it be possible to just have the firmware uninstall the AVF protocol in this case to more naturally indicate that it\u0027s no longer available?\n\nI missed this possibility — good call. I checked EDK2, and the vast majority of `UninstallProtocolInterface` calls come from the corresponding binding protocols, so it doesn’t seem very common for one protocol implementation (fastboot in our case) to uninstall another one (AVF). Do you know of any such cases?\n\n---\n\nI also like your idea of using a `GBL_EFI_AVF_GET_CONFIGURATION` call as a scalable and explicit way to support various configurations in the future without breaking changes, though I can’t think of any additional flags we’d need at the moment. @jakobvukalovic@google.com any usecases it can be useful you can think of?\n\nNote: Let me know if Lief’s feedback on `UninstallProtocolInterface` would be\nuseful here — I can check with him.",
+      "parentUuid": "b82ec333_b1c29a04",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "023aaacf_de2817f9",
         "filename": "gbl/docs/gbl_efi_avf_protocol.md",
         "patchSetId": 3
