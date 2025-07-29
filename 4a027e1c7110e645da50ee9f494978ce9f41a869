@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d50b36_0b33fa16",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-29T20:23:35Z",
+      "side": 1,
+      "message": "Following the approach we [agreed](https://github.com/tianocore/edk2/pull/11145#discussion_r2121044985) with Lief.",
+      "revId": "4a027e1c7110e645da50ee9f494978ce9f41a869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
