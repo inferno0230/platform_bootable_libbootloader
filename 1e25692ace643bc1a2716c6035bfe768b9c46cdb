@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc15fb6_77386381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-29T17:35:45Z",
+      "side": 1,
+      "message": "The CL is now updated to integrate designated buffer support into andrdoi_load_verify_fixup",
+      "revId": "1e25692ace643bc1a2716c6035bfe768b9c46cdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
