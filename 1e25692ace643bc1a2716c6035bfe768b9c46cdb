@@ -16,6 +16,103 @@
       "message": "The CL is now updated to integrate designated buffer support into andrdoi_load_verify_fixup",
       "revId": "1e25692ace643bc1a2716c6035bfe768b9c46cdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351dc4ed_86e66df3",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T19:31:06Z",
+      "side": 1,
+      "message": "Can we also test that we\u0027re using the exact memory addresses, since that\u0027s also important here? `slice::as_ptr_range()` can be useful here, since you can save the pointer range and compare it later without having to hold onto the actual slice.",
+      "range": {
+        "startLine": 1715,
+        "startChar": 8,
+        "endLine": 1715,
+        "endChar": 64
+      },
+      "revId": "1e25692ace643bc1a2716c6035bfe768b9c46cdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80507162_76ad4eb4",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T19:31:06Z",
+      "side": 1,
+      "message": "optional: would it work to create `buf` first so we don\u0027t need a temporary `out` variable?",
+      "range": {
+        "startLine": 338,
+        "startChar": 16,
+        "endLine": 338,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1bd6ad1_dff0780c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/gbl_avb/ops.rs",
+              "range": {
+                "startLine": 335,
+                "startChar": 0,
+                "endLine": 336,
+                "endChar": 0
+              },
+              "replacement": "                let buf \u003d \u0026mut core::mem::take(v)[..num_bytes];\n"
+            },
+            {
+              "path": "gbl/libgbl/src/gbl_avb/ops.rs",
+              "range": {
+                "startLine": 337,
+                "startChar": 0,
+                "endLine": 339,
+                "endChar": 0
+              },
+              "replacement": "                self.gbl_ops.read_from_partition_sync(part_str, 0, buf).map_err(map_read_err)?;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1e25692ace643bc1a2716c6035bfe768b9c46cdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f1070f_b792021a",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T19:31:06Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused by this part - what does it mean to `core::mem::take()` on a `\u0026mut [u8]`, is it basically just removing ownership of the slice into our local variable and putting a placeholder empty slice in there instead?",
+      "range": {
+        "startLine": 338,
+        "startChar": 31,
+        "endLine": 338,
+        "endChar": 49
+      },
+      "revId": "1e25692ace643bc1a2716c6035bfe768b9c46cdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
