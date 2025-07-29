@@ -3,6 +3,116 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b82ec333_b1c29a04",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T17:30:23Z",
+      "side": 1,
+      "message": "Apologies if we\u0027ve discussed this before, but what\u0027s the advantage of this API vs just using the existence or absence of this protocol as the check for support as we\u0027re doing now? It\u0027s much more idiomatic in UEFI to just not provide a protocol at all.\n\nEdit: I see in a later comment that the idea is to allow runtime disabling of AVF based on e.g. fastboot commands. But GBL doesn\u0027t actually try to open this protocol until it needs it which would be after any fastboot session has finished correct? Would it be possible to just have the firmware uninstall the AVF protocol in this case to more naturally indicate that it\u0027s no longer available?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023aaacf_de2817f9",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T17:30:23Z",
+      "side": 1,
+      "message": "optional: WDYT about making this something like a u32 \"flags\" value instead, so we can pass more AVF configuration data if necessary later? e.g. something like:\n\n```\nenum AVF_CONFIGURATION_FLAG {\n  // AVF has been disabled for this boot.\n  AVF_CONFIGURATION_FLAG_DISABLED \u003d (1 \u003c\u003c 0);\n};\n\ntypedef EFI_STATUS (EFIAPI *GBL_EFI_AVF_GET_CONFIGURATION)(\n  IN GBL_EFI_AVF_PROTOCOL *This,\n  OUT UINT32              *Flags,\n);\n```\n\nThis also creates a bit more justification for adding a separate function here vs using the presence or absence of the protocol itself as a signal.",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdde60a9_fe589381",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T17:30:23Z",
+      "side": 1,
+      "message": "I don\u0027t think we want `CONST` here, it seems to imply that the implementation can\u0027t actually write to this value?",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 11
+      },
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d99e35_4e3d0d7c",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T17:30:23Z",
+      "side": 1,
+      "message": "nit: this is a bit misleading, \"pre-allocated buffer\" implies an array of values. For just a single value it\u0027s clearer just to say \"Pointer to a boolean\"",
+      "range": {
+        "startLine": 96,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0a343916_5f3d0878",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_avf_protocol.md",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "Pointer to a boolean to store the status into.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fbf2090_264bfb28",
         "filename": "gbl/docs/gbl_efi_avf_protocol.md",
         "patchSetId": 3
