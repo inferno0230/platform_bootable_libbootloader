@@ -72,10 +72,10 @@ typedef struct {
 } GblEfiAvbVerificationResult;
 
 typedef struct {
-  // On input - `name` buffer size
-  // On output - actual `name` length
-  size_t name_len;
-  char8_t* name;
+  // On input - `base_name` buffer size
+  // On output - actual `base_name` length
+  size_t base_name_len;
+  char8_t* base_name;
 } GblEfiAvbPartition;
 
 typedef struct GblEfiAvbProtocol {
