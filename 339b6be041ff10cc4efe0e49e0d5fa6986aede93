@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3d5865_50557c8f",
+        "filename": "gbl/libgbl/src/constants.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-29T06:38:11Z",
+      "side": 1,
+      "message": "Done. Removed. The Image type will be used for boot buffer.",
+      "parentUuid": "50765f95_b2263437",
+      "revId": "339b6be041ff10cc4efe0e49e0d5fa6986aede93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "025437e3_451dec3f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-28T22:13:21Z",
       "side": 1,
       "message": "Is my understanding correct that all image types here are base partition names? Could we rename into `PartitionBuffer` in this case?",
+      "revId": "339b6be041ff10cc4efe0e49e0d5fa6986aede93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ae0248_7aa33867",
+        "filename": "gbl/libgbl/src/constants.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-29T06:38:11Z",
+      "side": 1,
+      "message": "Done. Yes this is to represent a type of boot partition. I\u0027ve renamed it to Partition.",
+      "parentUuid": "025437e3_451dec3f",
       "revId": "339b6be041ff10cc4efe0e49e0d5fa6986aede93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
