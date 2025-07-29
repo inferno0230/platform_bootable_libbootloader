@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b74ded3_0832e019",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-07-29T12:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e7bda59_76c26318",
+      "range": {
+        "startLine": 349,
+        "startChar": 29,
+        "endLine": 349,
+        "endChar": 48
+      },
+      "revId": "d14efbeda68b2681324d0e0c025b78eaefc5796f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ea05516_ada24369",
@@ -79,6 +103,30 @@
       "writtenOn": "2025-07-28T20:47:02Z",
       "side": 1,
       "message": "I think it\u0027s better to save `init.as_mut()` in a local and get the `len` through that, so it\u0027s clearer that this ptr and len are coming from the same slice:\n\n```\nlet buf \u003d init.as_mut();\nmap_result(unsafe {\n    fdt_create_empty_tree(\n        buf.as_mut_ptr(),\n        buf.len().try_into().or(Err(Error::Other(None)))?,\n    )\n})?;\n```\n\nAs it is, a caller could techinically create a malicious type like this that would break your unsafe code:\n\n```\nstruct EvilBuf\u003cT\u003e(T);\n\nimpl\u003cT: AsRef\u003c[u8]\u003e\u003e AsRef\u003c[u8]\u003e for EvilBuf\u003cT\u003e {\n  fn as_ref(\u0026self) -\u003e \u0026[u8] {\n    self.0.as_ref()\n  }\n}\nimpl\u003cT: AsMut\u003c[u8]\u003e\u003e AsMut\u003c[u8]\u003e for EvilBuf\u003cT\u003e {\n  fn as_mut(\u0026self) -\u003e \u0026mut [u8] {\n    let inner \u003d self.0.as_mut();\n    inner[inner.len() / 2..]\n  }\n}\n```",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 351,
+        "endChar": 0
+      },
+      "revId": "d14efbeda68b2681324d0e0c025b78eaefc5796f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4113586_f00ad09c",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-07-29T12:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ea05516_ada24369",
       "range": {
         "startLine": 349,
         "startChar": 0,
