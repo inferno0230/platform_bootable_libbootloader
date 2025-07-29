@@ -50,6 +50,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f8b6914_0a2da49c",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T20:24:15Z",
+      "side": 1,
+      "message": "\u003e it doesn’t seem very common for one protocol implementation (fastboot in our case) to uninstall another one (AVF)\n\nThe fastboot backend will need to call into the AVF backend somehow, I was imagining it would likely be some `avf_disable()` function call, so from fastboot\u0027s perspective it might be kind of a black box whether AVF then uninstalls itself, just sets a flag, etc.\n\nChecking with Lief might be valuable, thanks for offering! The `UninstallProtocolInterface()` [docs](https://uefi.org/specs/UEFI/2.10/07_Services_Boot_Services.html#efi-boot-services-uninstallprotocolinterface) talk about how to safely unload drivers, but it\u0027s not as clear how an application would handle runtime unloading - it looks like maybe attempting to uninstall the protocol would just return `EFI_ACCESS_DENIED` if GBL happens to already have a handle open?\n\nI think uninstalling the protocol might be the most \"correct\" way to do it - similar to how protocols might come and go when hot-plugging hardware or something like that - but maybe also the most complicated. If Lief recommends against it, or if we just think it would make it harder to uninstall, I think the flag-based query function is also a fine approach. The bool-only query function would be my last choice, it just feels a bit un-idiomatic for UEFI.",
+      "parentUuid": "cbd7864e_7780479b",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca348cd_fa1ff004",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T20:24:15Z",
+      "side": 1,
+      "message": "If we do keep this API, it might be valuable to mention call ordering, e.g. that this function be called before loading AVF, but once the other AVF functions have been called any subsequent changes to this return value will not be recognized.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "023aaacf_de2817f9",
         "filename": "gbl/docs/gbl_efi_avf_protocol.md",
         "patchSetId": 3
@@ -182,6 +229,29 @@
       "writtenOn": "2025-07-29T16:13:05Z",
       "side": 1,
       "message": "Let\u0027s use `read_avf_is_enabled`, following the `read_` prefix convention used in this and other GBL protocols. The name `is_enabled` is more precise, as it covers the case where AVF is supported but has been explicitly disabled via a fastboot OEM command, as discussed offline.",
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b809e73b_d75f8476",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avf_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T20:24:15Z",
+      "side": 1,
+      "message": "nit: C `bool` is technically not required to be 8 bits, you can use UEFI `BOOLEAN` if it\u0027s available here or more commonly `uint8_t`.",
+      "range": {
+        "startLine": 38,
+        "startChar": 42,
+        "endLine": 38,
+        "endChar": 46
+      },
       "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
