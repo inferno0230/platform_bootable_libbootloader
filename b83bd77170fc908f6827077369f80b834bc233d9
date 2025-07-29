@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbf2090_264bfb28",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-29T16:13:05Z",
+      "side": 1,
+      "message": "Could you please also mention that in case of any non-success return AVF is treated as disabled?",
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b95790_0a029b7d",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avf_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-29T16:13:05Z",
+      "side": 1,
+      "message": "Let\u0027s use `read_avf_is_enabled`, following the `read_` prefix convention used in this and other GBL protocols. The name `is_enabled` is more precise, as it covers the case where AVF is supported but has been explicitly disabled via a fastboot OEM command, as discussed offline.",
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
