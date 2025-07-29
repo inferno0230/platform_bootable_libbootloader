@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70303f93_63474c0b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-29T16:26:34Z",
+      "side": 1,
+      "message": "As discussed offline, the `sun` `vendor_boot` bootconfig already includes the\n`androidboot.hypervisor.protected_vm.supported` property. Re-adding it here\nwould cause the entire bootconfig to be treated as invalid.\n\nTo avoid this, let\u0027s check whether each of these properties are already presented\nin the provided bootconfig before adding them. This case is not intended to be\nsupported long-term, so we should also print warnings in such case.",
+      "revId": "2f850370e8de9e533b8933a198fbb3f7905b84bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ede122_595a57df",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-29T16:26:34Z",
+      "side": 1,
+      "message": "Please move it above `fixup_bootconfig`, so we share the final bootconfig during fixup call as required by os config protocol.",
+      "revId": "2f850370e8de9e533b8933a198fbb3f7905b84bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
