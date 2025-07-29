@@ -3,6 +3,69 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "410632f9_fd32354c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T21:39:54Z",
+      "side": 1,
+      "message": "Thanks for the cleanup!",
+      "revId": "4a027e1c7110e645da50ee9f494978ce9f41a869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd022fcd_026db325",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T21:39:54Z",
+      "side": 1,
+      "message": "nit: should this have one more zero so the first 8 digits are major and the last 8 are minor?",
+      "range": {
+        "startLine": 40,
+        "startChar": 29,
+        "endLine": 40,
+        "endChar": 39
+      },
+      "revId": "4a027e1c7110e645da50ee9f494978ce9f41a869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a0d69f2_5f23db3a",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T21:39:54Z",
+      "side": 1,
+      "message": "nit: I think for these one-sentence high-level descriptions we should avoid specific parameter names, since they don\u0027t mean anything at this point in the documentation (and are likely to get out-of-sync if we ever change them). A more general sentence would work better e.g. \"Returns the requested rollback index.\"",
+      "range": {
+        "startLine": 91,
+        "startChar": 63,
+        "endLine": 91,
+        "endChar": 79
+      },
+      "revId": "4a027e1c7110e645da50ee9f494978ce9f41a869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a3d50b36_0b33fa16",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 1
@@ -14,6 +77,93 @@
       "writtenOn": "2025-07-29T20:23:35Z",
       "side": 1,
       "message": "Following the approach we [agreed](https://github.com/tianocore/edk2/pull/11145#discussion_r2121044985) with Lief.",
+      "revId": "4a027e1c7110e645da50ee9f494978ce9f41a869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92630835_b1048912",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T21:39:54Z",
+      "side": 1,
+      "message": "A small example might be helpful e.g. (boot_a -\u003e boot) just to clarify what we mean by \"slotless\"",
+      "range": {
+        "startLine": 200,
+        "startChar": 32,
+        "endLine": 200,
+        "endChar": 55
+      },
+      "revId": "4a027e1c7110e645da50ee9f494978ce9f41a869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd12f83_cd2a42d8",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T21:39:54Z",
+      "side": 1,
+      "message": "nit: I would maybe say \"is not required\", \"must not\" seems odd since it shouldn\u0027t hurt anything if they do happen to provide it (e.g. it may be easier for them to just `strcpy()` but this makes it sound like that will break something on our side if they do)",
+      "range": {
+        "startLine": 206,
+        "startChar": 58,
+        "endLine": 206,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4d4363d0_c289a962",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 206,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "copy the UTF-8 slotless partition name. A null terminator is not required.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4a027e1c7110e645da50ee9f494978ce9f41a869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed089e5_4f72d6bd",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T21:39:54Z",
+      "side": 1,
+      "message": "optional: same re: an example might be helpful here as well",
+      "range": {
+        "startLine": 93,
+        "startChar": 54,
+        "endLine": 93,
+        "endChar": 77
+      },
       "revId": "4a027e1c7110e645da50ee9f494978ce9f41a869",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
