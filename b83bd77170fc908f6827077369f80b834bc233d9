@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9db0633_b0f98bf9",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-29T16:30:06Z",
+      "side": 1,
+      "message": "Could you also mention which bootconfig properties will be added when `TRUE` is returned?",
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60b95790_0a029b7d",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avf_protocol.h",
         "patchSetId": 3
