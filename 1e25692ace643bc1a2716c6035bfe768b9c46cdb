@@ -185,6 +185,54 @@
       },
       "revId": "1e25692ace643bc1a2716c6035bfe768b9c46cdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dea097e_4d8e3fa3",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T21:32:23Z",
+      "side": 1,
+      "message": "Ack thanks",
+      "parentUuid": "a9c321ad_1339cc52",
+      "range": {
+        "startLine": 338,
+        "startChar": 31,
+        "endLine": 338,
+        "endChar": 49
+      },
+      "revId": "1e25692ace643bc1a2716c6035bfe768b9c46cdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6db63e8_deda5060",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-29T21:32:23Z",
+      "side": 1,
+      "message": "Ack that makes sense thanks. It may be worth adding a quick comment to this effect, if someone comes by later and refactors this code at all they may miss this subtlety.",
+      "parentUuid": "8a41485d_3e37b5cc",
+      "range": {
+        "startLine": 338,
+        "startChar": 16,
+        "endLine": 338,
+        "endChar": 63
+      },
+      "revId": "1e25692ace643bc1a2716c6035bfe768b9c46cdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
