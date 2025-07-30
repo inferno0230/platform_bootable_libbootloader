@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38b7d746_1c9f3921",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T01:18:10Z",
+      "side": 1,
+      "message": "Good note. I went through EDK2 and can see different approaches used for revisions, but for UEFI protocols the approach you mentioned is applied. So updated current protocol revision to `0x00000001` and mentioned `0x00010000` as a first stable one.",
+      "parentUuid": "cd022fcd_026db325",
+      "range": {
+        "startLine": 40,
+        "startChar": 29,
+        "endLine": 40,
+        "endChar": 39
+      },
+      "revId": "4a027e1c7110e645da50ee9f494978ce9f41a869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a0d69f2_5f23db3a",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-29T21:39:54Z",
       "side": 1,
       "message": "nit: I think for these one-sentence high-level descriptions we should avoid specific parameter names, since they don\u0027t mean anything at this point in the documentation (and are likely to get out-of-sync if we ever change them). A more general sentence would work better e.g. \"Returns the requested rollback index.\"",
+      "range": {
+        "startLine": 91,
+        "startChar": 63,
+        "endLine": 91,
+        "endChar": 79
+      },
+      "revId": "4a027e1c7110e645da50ee9f494978ce9f41a869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852b6139_5b747028",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T01:18:10Z",
+      "side": 1,
+      "message": "Updated to avoid explicitly referencing parameter names.",
+      "parentUuid": "9a0d69f2_5f23db3a",
       "range": {
         "startLine": 91,
         "startChar": 63,
@@ -94,6 +142,30 @@
       "writtenOn": "2025-07-29T21:39:54Z",
       "side": 1,
       "message": "A small example might be helpful e.g. (boot_a -\u003e boot) just to clarify what we mean by \"slotless\"",
+      "range": {
+        "startLine": 200,
+        "startChar": 32,
+        "endLine": 200,
+        "endChar": 55
+      },
+      "revId": "4a027e1c7110e645da50ee9f494978ce9f41a869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e254107_474792e6",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T01:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92630835_b1048912",
       "range": {
         "startLine": 200,
         "startChar": 32,
@@ -145,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "691ba9e6_e2731488",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T01:18:10Z",
+      "side": 1,
+      "message": "Good call. We can easily handle null terminator on GBL side, so not having it shouldn\u0027t be required.",
+      "parentUuid": "ebd12f83_cd2a42d8",
+      "range": {
+        "startLine": 206,
+        "startChar": 58,
+        "endLine": 206,
+        "endChar": 78
+      },
+      "revId": "4a027e1c7110e645da50ee9f494978ce9f41a869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ed089e5_4f72d6bd",
@@ -158,6 +254,30 @@
       "writtenOn": "2025-07-29T21:39:54Z",
       "side": 1,
       "message": "optional: same re: an example might be helpful here as well",
+      "range": {
+        "startLine": 93,
+        "startChar": 54,
+        "endLine": 93,
+        "endChar": 77
+      },
+      "revId": "4a027e1c7110e645da50ee9f494978ce9f41a869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06343bc5_59f2265f",
+        "filename": "gbl/docs/gbl_efi_boot_memory_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T01:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ed089e5_4f72d6bd",
       "range": {
         "startLine": 93,
         "startChar": 54,
