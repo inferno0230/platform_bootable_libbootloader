@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ea3842_6c7b4f9d",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T14:20:24Z",
+      "side": 1,
+      "message": "Could you also add a link to AVF microdroid vendor modules docs as an additional context?\n\nFor example, https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:packages/modules/Virtualization/docs/microdroid_vendor_modules.md",
+      "revId": "836e54929d8a05c9138634273fb3c70ef52ff015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec8865d_283504df",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T14:20:24Z",
+      "side": 1,
+      "message": "Outdated comment?",
+      "revId": "836e54929d8a05c9138634273fb3c70ef52ff015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc0fcae8_49eacf55",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T14:20:24Z",
+      "side": 1,
+      "message": "Could you introduce unittests for this logic? As we discussed offline it may be hard to provide `SlotVerifyData` with test data, so couple of options for you to consider:\n\n1. Using `mockall` crate already available and [used](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libefi/mocks/) by GBL for UEFI types mocks. It could be helpful for other parts of GBL to reuse in the future.\n\n2. If p.1 doesn\u0027t work (`mockall` has some limitations), you can isolate `SlotVerifyData` agnostic logic and cover it with unittests instead.",
+      "revId": "836e54929d8a05c9138634273fb3c70ef52ff015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb25ee0_ae3b165e",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T14:20:24Z",
+      "side": 1,
+      "message": "Let\u0027s also return remains part of the buffer here, so we can easily grab it to use for DICE handover?",
+      "revId": "836e54929d8a05c9138634273fb3c70ef52ff015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ae037b_22341721",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T14:20:24Z",
+      "side": 1,
+      "message": "Let\u0027s ensure the provided output_buffer is already 8 bytes aligned on the caller side, so we don\u0027t need to do it here?",
+      "revId": "836e54929d8a05c9138634273fb3c70ef52ff015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8038fd19_0f5758f8",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T14:20:24Z",
+      "side": 1,
+      "message": "This logic looks a bit hard to follow and wouldn\u0027t work well if we ensure 8 bytes alignment. Do you think something like this can be used here?\n\n```\nlet (remains, avf_buffer) \u003d match enable_avf {\n  true \u003d\u003e {\n    let aligned_offset \u003d aligned_tail_offset(images.unused, PAGE_SIZE, 8)?;\n    let (remains, avb_buffer) \u003d split(images.unused, aligned_offset)?;\n    (remains, Some(avb_buffer)\n  },\n  false \u003d\u003e (images.unused, None),\n};\n```\n\nThen we can use availability of `avf_buffer` as an indication that AVF configuration is supposed to be loaded?",
+      "revId": "836e54929d8a05c9138634273fb3c70ef52ff015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65a69d1_3ec24eb9",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T14:20:24Z",
+      "side": 1,
+      "message": "We should be able to do just `images.unused` instead of `\u0026mut *images.unused` here?",
+      "revId": "836e54929d8a05c9138634273fb3c70ef52ff015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd242ad_416e0a18",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T14:20:24Z",
+      "side": 1,
+      "message": "Could we ensure the proper (8 bytes) aligned is used for `avf_idx`? You should be able to reuse [`aligned_tail_offset`](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/load.rs;l\u003d570) from `load.rs` for that.",
+      "revId": "836e54929d8a05c9138634273fb3c70ef52ff015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
