@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85166f9_cbba722f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-30T19:45:52Z",
+      "side": 1,
+      "message": "I\u0027m planning some breaking changes to avb protocol in the near future (next week), so let\u0027s merge them together.",
+      "revId": "a99add1ab1e95888fa08205c96717df2ccc94f0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
