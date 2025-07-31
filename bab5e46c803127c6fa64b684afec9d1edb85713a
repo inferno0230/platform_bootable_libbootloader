@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8125179e_d33aaa34",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-31T18:06:11Z",
+      "side": 1,
+      "message": "Fuchsia [calls from_utf8](https://cs.opensource.google/fuchsia/fuchsia/+/main:src/sys/component_manager/lib/builtins/src/arguments.rs;l\u003d113) on the entire bootarg buffer, which disregards null-terminator and picks up everything after it. This causes bootarg parse failure. Added this in a comment.",
+      "parentUuid": "759e0ace_6122397a",
+      "range": {
+        "startLine": 353,
+        "startChar": 12,
+        "endLine": 353,
+        "endChar": 27
+      },
+      "revId": "bab5e46c803127c6fa64b684afec9d1edb85713a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72186663_b89bf3cb",
@@ -60,6 +84,30 @@
       "writtenOn": "2025-07-31T17:20:45Z",
       "side": 1,
       "message": "Could this go in the calling function so we get it for Fuchsia as well?",
+      "range": {
+        "startLine": 643,
+        "startChar": 8,
+        "endLine": 643,
+        "endChar": 50
+      },
+      "revId": "bab5e46c803127c6fa64b684afec9d1edb85713a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c0be6a6_42b5c40f",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-31T18:06:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72186663_b89bf3cb",
       "range": {
         "startLine": 643,
         "startChar": 8,
