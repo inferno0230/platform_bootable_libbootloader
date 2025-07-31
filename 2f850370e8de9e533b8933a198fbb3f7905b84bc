@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8de15b_cc14e092",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-07-31T14:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70303f93_63474c0b",
+      "revId": "2f850370e8de9e533b8933a198fbb3f7905b84bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42ede122_595a57df",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-29T16:26:34Z",
       "side": 1,
       "message": "Please move it above `fixup_bootconfig`, so we share the final bootconfig during fixup call as required by os config protocol.",
+      "revId": "2f850370e8de9e533b8933a198fbb3f7905b84bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d57faf43_2deb0f63",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-07-31T14:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42ede122_595a57df",
       "revId": "2f850370e8de9e533b8933a198fbb3f7905b84bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
