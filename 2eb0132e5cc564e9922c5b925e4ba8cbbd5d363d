@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5cdaad_c77a432b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-31T15:48:01Z",
+      "side": 1,
+      "message": "Could you also add the vendor bug, to make it more visible:\n\n```\nBug: 391191885\n```",
+      "revId": "2eb0132e5cc564e9922c5b925e4ba8cbbd5d363d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f77ca8e_1bfe2c2e",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-31T15:48:01Z",
+      "side": 1,
+      "message": "nit: It could be useful to make it a bit more clear that we detected such unexpected properties in the platform bootconfig. May be something like this?\n\n```\nWARNING: Unexpected property `{prop}` is detected in the platform bootconfig, this will not be supported by GBL in the future versions and cause GBL boot failure.\n```\n\nIf this message is too long to be within the line length limit, here is an [example](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/load.rs;l\u003d296-297) how this could be handled.",
+      "revId": "2eb0132e5cc564e9922c5b925e4ba8cbbd5d363d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd82ae7_a71c0037",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-31T15:48:01Z",
+      "side": 1,
+      "message": "Checking `images.pvmfw.is_empty()` should be enough here to cover both, since we already know for sure we\u0027re not loading `pvmfw` in case AVF isn\u0027t supported, so can avoid the redundant protocol lookup.",
+      "revId": "2eb0132e5cc564e9922c5b925e4ba8cbbd5d363d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
