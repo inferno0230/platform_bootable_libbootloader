@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42cb36d2_1e146369",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-31T17:20:45Z",
+      "side": 1,
+      "message": "FYI apparently we\u0027re going to need to do FDT fixup first then bootconfig, because some boards need to know the final FDT in order to set the correct bootconfig params.\n\nIIUC, this also means that GBL will need to do another final tweak to the DT post-bootconfig to update the ramdisk length appropriately.\n\nI don\u0027t think it necessarily makes sense to do this now, this CL is already a bit complicated so keeping the existing order is probably correct and we can modify it in a follow-up CL, just wanted to mention it. cc @dimorinny@google.com",
+      "range": {
+        "startLine": 275,
+        "startChar": 29,
+        "endLine": 275,
+        "endChar": 45
+      },
+      "revId": "bab5e46c803127c6fa64b684afec9d1edb85713a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "759e0ace_6122397a",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-31T17:20:45Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this?",
+      "range": {
+        "startLine": 353,
+        "startChar": 12,
+        "endLine": 353,
+        "endChar": 27
+      },
+      "revId": "bab5e46c803127c6fa64b684afec9d1edb85713a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72186663_b89bf3cb",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-07-31T17:20:45Z",
+      "side": 1,
+      "message": "Could this go in the calling function so we get it for Fuchsia as well?",
+      "range": {
+        "startLine": 643,
+        "startChar": 8,
+        "endLine": 643,
+        "endChar": 50
+      },
+      "revId": "bab5e46c803127c6fa64b684afec9d1edb85713a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
