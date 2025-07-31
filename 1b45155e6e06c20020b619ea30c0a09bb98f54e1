@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b8061be_5c2a347b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-31T21:40:56Z",
+      "side": 1,
+      "message": "Thanks for testing!",
+      "parentUuid": "ca84e206_b1921b85",
+      "revId": "1b45155e6e06c20020b619ea30c0a09bb98f54e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1f57e3c_fe7d74bc",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0bf568d1_461c9850",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-31T21:40:56Z",
+      "side": 1,
+      "message": "Yes we still need some scratch buffer for handling dtb sources. It currently uses unused ramdisk buffer mainly because of following through the monolithic case. For the designated case, I think it can be from any of the unused space from GeneralLoad/Kernel/Ramdisk/FDT as long as we document it and that extra space is expected. I was planning to settle the decision when updating gbl_buffer_usage.md after integration. But we can start gathering options now.\n\n\u003e Another related question: is our long-term plan to require vendors to either provide all designated buffers or a single monolithic one — with no hybrid option?\n\nI\u0027m actually thinking fastboot/pvmfw should always be specified separately. Specifically:\n\n1. If vendor provide all of kernel/ramdisk/fdt, then use the designated load flow. (Vendor can still provide a `general_load` type buffer and we may use it as scratch buffer for DTB or cmdline/bootconfig passed from fastboot oem etc).\n2. If vendor doesn\u0027t provide all of kernel/ramdisk/fdt, use the `general_load` type buffer and the monolithic load flow \n3. Fastboot/PVMFW_DATA need to always be specified separately (by buffer or allocation size) if platforms support fastboot/pvm.\n\nI guess one missing scenario is when vendor provides a monolithic buffer and expect us to carve out any part of it for pvmfw. But in that case, I guess it should be feasible for vendor to just split the monolithic buffer and always provide a separate buffer. Does it make sense?",
+      "parentUuid": "c1f57e3c_fe7d74bc",
+      "revId": "1b45155e6e06c20020b619ea30c0a09bb98f54e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ab03854_9d69dc81",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 5
@@ -48,6 +84,24 @@
       "writtenOn": "2025-07-31T20:56:00Z",
       "side": 1,
       "message": "Is it relatively easy to make this logic similar to bootconfig test fixup where we have a default fixup value in case `test_custom_fdt_fixup` isn\u0027t explicitly provided, but use the same `TEST_CUSTOM_FDT_FIXUP_PROP` property?",
+      "revId": "1b45155e6e06c20020b619ea30c0a09bb98f54e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99abec1_0a5d2ac3",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-07-31T21:40:56Z",
+      "side": 1,
+      "message": "Done. The two are now unified.",
+      "parentUuid": "3ab03854_9d69dc81",
       "revId": "1b45155e6e06c20020b619ea30c0a09bb98f54e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
