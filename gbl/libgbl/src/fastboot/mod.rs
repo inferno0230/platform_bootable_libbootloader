@@ -638,6 +638,9 @@ where
         let slot_suffix = get_boot_slot(self.gbl_ops, false)?;
         let mut boot_part = [0u8; 16];
         let boot_part = snprintf!(boot_part, "boot_{slot_suffix}");
+        // Re-sync preloaded partitions. Device state or disk content might have changed due to
+        // flashing etc.
+        self.gbl_ops.sync_partition_buffer(true)?;
         // We still need to specify slot because other components such as vendor_boot, dtb, dtbo and
         // vbmeta still come from the disk.
         let slot_idx = (u64::from(slot_suffix) - u64::from('a')).try_into().unwrap();
@@ -3227,14 +3230,14 @@ pub(crate) mod test {
         let buffers = HashMap::<Partition, RefCell<Vec<u8>>>::from_iter(
             preloaded.iter().map(|(p, f)| (*p, read_test_data(f).into())),
         );
-        let get_partition_buf_handler = |n| {
+        let get_partition_buffer_handler = |n| {
             Ok(PartitionBuffer::Preloaded(into_refmut_bytes(
                 buffers.get(&n).ok_or(Error::NotFound)?.borrow_mut(),
             )))
         };
 
         let mut gbl_ops = default_test_gbl_ops(&storage);
-        gbl_ops.get_partition_buf_handler = Some(&get_partition_buf_handler);
+        gbl_ops.get_partition_buffer_handler = Some(&get_partition_buffer_handler);
         gbl_ops.current_slot = Some(Ok(slot('a')));
         let buffers = vec![vec![0u8; KiB!(128)]; 2];
         let listener: SharedTestListener = Default::default();
