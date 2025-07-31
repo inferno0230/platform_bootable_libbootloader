@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca84e206_b1921b85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-31T20:56:00Z",
+      "side": 1,
+      "message": "Confirmed it works with `sun` which is not providing any buffers.",
+      "revId": "1b45155e6e06c20020b619ea30c0a09bb98f54e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f57e3c_fe7d74bc",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-31T20:56:00Z",
+      "side": 1,
+      "message": "A bit unrelated to this CL, but as far as I can see, even if the firmware provides designated buffers for the kernel, ramdisk, and FDT, we still rely on `images.unused`, which points to the free space at the end of the `ramdisk` buffer. This space may not be sufficient for temporarily relocating DTs from the dttable to ensure alignment during selection.\n\nI do plan to extend the dttable structure to guarantee alignment within the partition itself, but we’ll still need to keep this logic around for vendors who haven’t yet migrated.\n\n---\n\nAnother related question: is our long-term plan to require vendors to either provide all designated buffers or a single monolithic one — with no hybrid option? I’m thinking of scenarios where they want to provide a separate buffer for PVMFW_DATA (to ensure hypervisor correctness), but don’t care about the others. Or cases where only `kernel`, `ramdisk`, and `fdt` buffers are provided — in which case we still need memory somewhere for PVMFW data initialization.\n\nFYI: @jakobvukalovic@google.com",
+      "revId": "1b45155e6e06c20020b619ea30c0a09bb98f54e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab03854_9d69dc81",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-07-31T20:56:00Z",
+      "side": 1,
+      "message": "Is it relatively easy to make this logic similar to bootconfig test fixup where we have a default fixup value in case `test_custom_fdt_fixup` isn\u0027t explicitly provided, but use the same `TEST_CUSTOM_FDT_FIXUP_PROP` property?",
+      "revId": "1b45155e6e06c20020b619ea30c0a09bb98f54e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
