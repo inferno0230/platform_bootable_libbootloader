@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a1ea59_2ba6771d",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-01T16:52:26Z",
+      "side": 1,
+      "message": "We should probably also document GBL\u0027s usage of this function. Unlike `ReadRollbackIndex` which is part of the standard AVB flow, `WriteRollbackIndex` is never actually called in libavb itself, it\u0027s up to the device (or GBL in this case) to decide when to call it.\n\nIn general I think the right policy is to write rollbacks only after successful verification, and only on a known-good slot.\n\nThough looking at the code, I don\u0027t actually see where we call this in the Android boot flow - maybe we haven\u0027t added this yet?",
+      "revId": "4e5757736823e1ac318a2c586f42029965cebbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
