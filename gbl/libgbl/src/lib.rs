@@ -142,6 +142,8 @@ where
 mod tests {
     extern crate avb_sysdeps;
     extern crate avb_test;
+    extern crate avb_test_wrapper;
+    extern crate boringssl_bindgen;
     extern crate boringssl_sysdeps;
     extern crate libc_deps_posix;
 

@@ -23,12 +23,23 @@ exports_files(glob(["**/*"]))
 
 rust_library(
     name = "sysdeps",
-    srcs = glob(["**/*.rs"]),
+    srcs = glob(["src/sysdeps/**/*.rs"]),
     crate_name = "avb_sysdeps",
     edition = "2021",
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
         "@avb//:avb_bindgen",
         "@gbl//libc",
+    ],
+)
+
+rust_library(
+    name = "avb_test_wrapper",
+    srcs = glob(["test/**/*.rs"]),
+    edition = "2021",
+    rustc_flags = ANDROID_RUST_LINTS,
+    deps = [
+        "@avb//:avb_bindgen",
+        "@boringssl//:boringssl_bindgen",
     ],
 )

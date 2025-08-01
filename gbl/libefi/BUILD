@@ -26,7 +26,10 @@ rust_library(
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
         "@arrayvec",
+        "@avb//:avb_bindgen",
+        "@boringssl//:boringssl_bindgen",
         "@bytes",
+        "@cfg_if",
         "@gbl//libasync",
         "@gbl//libefi_types",
         "@gbl//liberror",
@@ -47,7 +50,10 @@ rust_test(
     proc_macro_deps = ["@gbl//libprofile:libprofile_macros"],
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
+        "@avb//:avb_bindgen",
+        "@boringssl//:boringssl_bindgen",
         "@gbl//libavb:sysdeps",
+        "@gbl//libboringssl:sysdeps",
         "@zbi",
     ],
 )

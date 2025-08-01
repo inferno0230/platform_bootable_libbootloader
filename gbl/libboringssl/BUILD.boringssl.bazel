@@ -20,7 +20,10 @@ load(
     "crypto_sources",
 )
 load("@gbl//toolchain:gbl_toolchain.bzl", "link_static_cc_library")
+load("@gbl_llvm_prebuilts//:info.bzl", "LLVM_PREBUILTS_C_INCLUDE")
 load("@rules_cc//cc:defs.bzl", "cc_library")
+load("@rules_rust//rust:defs.bzl", "rust_library")
+load("@rules_rust_bindgen//:defs.bzl", "rust_bindgen")
 
 package(
     default_visibility = ["//visibility:public"],
@@ -118,4 +121,40 @@ cc_library(
 link_static_cc_library(
     name = "libcrypto_c_baremetal_static",
     cc_library = ":libcrypto_c_baremetal",
+)
+
+rust_bindgen(
+    name = "boringssl_c_bindgen",
+    bindgen_flags = [
+        "--default-enum-style=rust",
+        "--with-derive-default",
+        "--allowlist-type=SHA(256|512)_CTX",
+        "--allowlist-function=SHA(256|512)(_(Init|Update|Final))?",
+        "--with-derive-custom=sha(256|512)_state_st=FromBytes,IntoBytes,Immutable,KnownLayout",
+        "--use-core",
+        "--raw-line=#![no_std]",
+        "--raw-line=#[allow(unused_imports)]",
+        "--raw-line=use zerocopy::{Immutable, IntoBytes, FromBytes, KnownLayout};",
+        # "--raw-line=extern crate boringssl_bindgen;",
+        "--ctypes-prefix=core::ffi",
+    ],
+    cc_lib = ":libcrypto_c_baremetal",
+    clang_flags = [
+        "-I{}".format(LLVM_PREBUILTS_C_INCLUDE),
+        "-nostdinc",
+    ],
+    header = "include/openssl/sha.h",
+)
+
+rust_library(
+    name = "boringssl_bindgen",
+    srcs = [":boringssl_c_bindgen"],
+    rustc_flags = [
+        "--allow=non_snake_case",
+        "--allow=non_camel_case_types",
+    ],
+    deps = [
+        ":libcrypto_c_baremetal_static",
+        "@zerocopy",
+    ],
 )
