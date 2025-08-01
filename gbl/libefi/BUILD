@@ -26,7 +26,10 @@ rust_library(
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
         "@arrayvec",
+        "@avb//:avb_bindgen",
+        "@boringssl//:boringssl_bindgen",
         "@bytes",
+        "@cfg_if",
         "@gbl//libasync",
         "@gbl//libefi_types",
         "@gbl//liberror",
@@ -41,13 +44,55 @@ rust_library(
     ],
 )
 
+cc_library(
+    name = "efi_sha_header",
+    hdrs = [
+        "src/efi_sha_c.h",
+    ],
+    defines = [
+        "AVB_COMPILATION",
+    ],
+    includes = [
+        "src/",
+    ],
+    deps = [
+        "@avb//:headers",
+    ],
+)
+
+cc_test(
+    name = "efi_avb_test",
+    srcs = ["src/efi_avb_test.cpp"],
+    defines = [
+        "AVB_COMPILATION",
+    ],
+    target_compatible_with = [
+        "@platforms//os:linux",
+    ],
+    deps = [
+        ":efi_sha_header",
+        "@avb//:avb_crypto_ops_sha_impl",
+        "@avb//:headers",
+        "@avb//:libavb_c",
+        "@boringssl//:libcrypto_c_baremetal",
+        "@gbl//libavb:sysdeps",
+        "@gbl//libboringssl:sysdeps",
+        "@gbl//libefi_types:efi_c_headers",
+        "@googletest//:gtest_main",
+    ],
+)
+
 rust_test(
     name = "libefi_test",
     crate = ":libefi",
     proc_macro_deps = ["@gbl//libprofile:libprofile_macros"],
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
+        "@avb//:avb_bindgen",
+        "@avb//:libavb_c_sha_staticlib",
+        "@boringssl//:boringssl_bindgen",
         "@gbl//libavb:sysdeps",
+        "@gbl//libboringssl:sysdeps",
         "@zbi",
     ],
 )
