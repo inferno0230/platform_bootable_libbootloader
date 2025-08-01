@@ -89,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2157a681_50bcc557",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-01T16:56:51Z",
+      "side": 1,
+      "message": "Thanks for the input. We\u0027ll continue these discussion further in a dedicated thread.",
+      "parentUuid": "7a4e0f25_a6716635",
+      "revId": "1b45155e6e06c20020b619ea30c0a09bb98f54e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ab03854_9d69dc81",
