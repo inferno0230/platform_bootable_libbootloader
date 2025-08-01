@@ -107,6 +107,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d1778a_68de225a",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-01T18:08:19Z",
+      "side": 1,
+      "message": "Putting down a few thoughts here to prevent myself from forgetting.\n\n\u003e  because relocation may take hundreds of MBs for all provided DTs\n\nI didn\u0027t know it could be that big! What is the vendor\u0027s current approach for handling these multi 100MB+ dt payload in their bootloader?\n\n\u003e Actually, since DT relocation is temporary requirement, I think we can just use UEFI allocation directly here and print warnings once dttable alignment support is done.\n\nThat\u0027s good to know. In that case, if needed we can always provide a `general_load` for the designated case using a different default allocation size.\n\n\u003e but I cannot see what is fundamental difference between for example ramdisk and pvmfw from OS loading perspective.\n\nMy impression is that for memories hosting security critical component such as hypervisor, vendor typically configures its memory range statically so as to configure protection by MMU/TEE in early boot stage. But I haven\u0027t studied a lot of examples yet. Q* ABL seems to reserves a `PvmFwLoadAddr`. Do we know how other vendor provide pvmfw_data buffer possibly in a different way?\n\n\u003e Ideally we should specify all the buffers (including fdt/kernel/ramdisk) separately, and handle each of them avoiding dedicated Designated/Monolithic flows. \n\nBecause I see Q* ABL statically reserves a `KernelLoadAddr` where it actually loads all of kernel/ramdisk/fdt in it (name is confusing). I\u0027m assuming that there are vendors that use this configuration and may prefer to keep it.\n\n\u003e I can easily imagine the case where vendors care about Kernel/PVMFW_DATA locations (e.g running inside VM), but want us to use general_load for the rest.\n\nI\u0027m still hesitating to support full mix-and-match for any subset combination of boot buffers unless absolutely needed by a vendor. Because that introduces lot of variants and complexity for our side. The current reasoning is that if vendor care enough to go specify any of designated kernel/ramdisk/fdt, it probably is feasible for them to specify the rest. The two-variant scheme monolithic/designated seems to be the most balanced point where it\u0027s not making either vendor or GBL side particularly more difficult.\n\n\n\u003e According to what I see take_os_load_buffer doesn\u0027t request a general_load buffer in case designated flow.\n\nYes that\u0027s an envision. It hasn\u0027t been done yet. If there is no issue, I\u0027ll make changes to swtich to `general_load` as scratch buffer for relocation and other stuff.",
+      "parentUuid": "2157a681_50bcc557",
+      "revId": "1b45155e6e06c20020b619ea30c0a09bb98f54e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ab03854_9d69dc81",
