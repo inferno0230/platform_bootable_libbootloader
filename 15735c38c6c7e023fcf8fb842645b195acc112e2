@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a67cb90_b8b4f1b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-03T01:07:38Z",
+      "side": 1,
+      "message": "Experimented with it locally a bit. Seems like clang starts defining builtin `__UINT64_C` after r563880 which conflicts with gcc sysroot we use for libboot/bootparams.\n\n```\ndimorinny@dimorinny:~/android/gbl/prebuilts/clang/host/linux-x86/clang-r563880/bin$ ./clang -dM -E - \u003c /dev/null | grep __UINT64_C\n#define __UINT64_C(c) c##UL\n#define __UINT64_C_SUFFIX__ UL\n```\n\nvs\n\n```\ndimorinny@dimorinny:~/android/gbl/prebuilts/clang/host/linux-x86/clang-r547379/bin$ ./clang -dM -E - \u003c /dev/null | grep __UINT64_C\n#define __UINT64_C_SUFFIX__ UL\n```\n\nThe same thing happens with `__INT64_C`.\n\nAfter working this around by:\n\n```\ncc_library(\n    name \u003d \"relocation\",\n    srcs \u003d [\"relocation.cpp\"],\n    hdrs \u003d [\"public/elf/relocation.h\"],\n    copts \u003d select({\n        \"@gbl//toolchain:gbl_rust_elf_riscv64\": [\"-Wno-macro-redefined\"],\n        # For the `elf_static_relocation_checker` host tool, enable\n        # print and panics as exit().\n        \"//conditions:default\": [\"-DHOST_TOOLING\", \"-Wno-macro-redefined\"],\n    }),\n    includes \u003d [\"public\"],\n    deps \u003d [\"@elfutils//:elf_type_header\"],\n)\n```\n\nAnother issue I hit is:\n\n```\nERROR: /usr/local/google/home/dimorinny/android/gbl/out/bazel/output_user_root/2c7767c69df4d9a042a320697743756e/external/boringssl/BUILD:71:11: Compiling crypto/thread_none.cc failed: (Exit 1): clang++ failed: error executing CppCompile command (from target @@boringssl//:libcrypto_c_baremetal) /usr/local/google/home/dimorinny/android/gbl/prebuilts/clang/host/linux-x86/clang-r563880/bin/clang++ \u0027--target\u003driscv64-unknown-linux\u0027 -nostdinc -no-canonical-prefixes -Werror -Wall ... (remaining 63 arguments skipped)\n\nUse --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging\nIn file included from external/boringssl/crypto/thread_none.cc:15:\nIn file included from external/boringssl/crypto/internal.h:18:\nIn file included from external/boringssl/include/openssl/crypto.h:18:\nIn file included from external/boringssl/include/openssl/base.h:419:\nIn file included from /usr/local/google/home/dimorinny/android/gbl/prebuilts/clang/host/linux-x86/clang-r563880/include/c++/v1/memory:985:\nIn file included from /usr/local/google/home/dimorinny/android/gbl/prebuilts/clang/host/linux-x86/clang-r563880/include/c++/v1/atomic:597:\nIn file included from /usr/local/google/home/dimorinny/android/gbl/prebuilts/clang/host/linux-x86/clang-r563880/include/c++/v1/__atomic/atomic_flag.h:19:\nIn file included from /usr/local/google/home/dimorinny/android/gbl/prebuilts/clang/host/linux-x86/clang-r563880/include/c++/v1/__thread/support.h:112:\n/usr/local/google/home/dimorinny/android/gbl/prebuilts/clang/host/linux-x86/clang-r563880/include/c++/v1/__thread/support/pthread.h:18:10: error: \u0027pthread.h\u0027 file not found with \u003cangled\u003e include; use \"quotes\" instead\n   18 | #include \u003cpthread.h\u003e\n      |          ^\n/usr/local/google/home/dimorinny/android/gbl/prebuilts/clang/host/linux-x86/clang-r563880/include/c++/v1/__thread/support/pthread.h:19:10: fatal error: \u0027sched.h\u0027 file not found\n   19 | #include \u003csched.h\u003e\n      |          ^~~~~~~~~\n```",
+      "revId": "15735c38c6c7e023fcf8fb842645b195acc112e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
