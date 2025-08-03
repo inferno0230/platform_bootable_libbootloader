@@ -16,6 +16,24 @@
       "message": "We should probably also document GBL\u0027s usage of this function. Unlike `ReadRollbackIndex` which is part of the standard AVB flow, `WriteRollbackIndex` is never actually called in libavb itself, it\u0027s up to the device (or GBL in this case) to decide when to call it.\n\nIn general I think the right policy is to write rollbacks only after successful verification, and only on a known-good slot.\n\nThough looking at the code, I don\u0027t actually see where we call this in the Android boot flow - maybe we haven\u0027t added this yet?",
       "revId": "4e5757736823e1ac318a2c586f42029965cebbb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e16fd64_e373b2aa",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-03T01:27:26Z",
+      "side": 1,
+      "message": "\u003e We should probably also document GBL\u0027s usage of this function. Unlike ReadRollbackIndex which is part of the standard AVB flow, WriteRollbackIndex is never actually called in libavb itself, it\u0027s up to the device (or GBL in this case) to decide when to call it.\n\nYes, you\u0027re right, but since this is already covered in the linked `update_ri`, I don\u0027t think it\u0027s necessary to mention it explicitly in the documentation. From the GBL user\u0027s perspective, it\u0027s not particularly important whether this method is called by `libavb` or by GBL itself—`libavb` is more of an implementation detail. That\u0027s why I decided to leave it out.\n\n\u003e In general I think the right policy is to write rollbacks only after successful verification, and only on a known-good slot.\n\nThis is described in the linked `update_ri`, but I agree it worth mentioning it here as well. Done so.\n\n\u003e Though looking at the code, I don\u0027t actually see where we call this in the Android boot flow - maybe we haven\u0027t added this yet?\n\nI\u0027m planning to do so in GBL once I\u0027m done with the protocol documentation and signatures refactoring along with dm-verity handling. Thanks for the note.",
+      "parentUuid": "e7a1ea59_2ba6771d",
+      "revId": "4e5757736823e1ac318a2c586f42029965cebbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
