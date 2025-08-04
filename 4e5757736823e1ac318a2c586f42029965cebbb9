@@ -34,6 +34,24 @@
       "parentUuid": "e7a1ea59_2ba6771d",
       "revId": "4e5757736823e1ac318a2c586f42029965cebbb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0469f5_e8a8a493",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-04T15:06:51Z",
+      "side": 1,
+      "message": "Ack thanks I had forgotten to follow those links. There\u0027s a small bit of ambiguity in the docs e.g. whether we use the \"update to current successful index\" or \"update to lowest successful index\" approach, which affects boot speed and whether devices will be able to \"fall back\" to a previous slot after a successful OTA to a new slot.\n\nBut you may be right that firmware doesn\u0027t necessarily need to know this and it could be more of a GBL internal implementation detail, so this is probably good, thanks!",
+      "parentUuid": "4e16fd64_e373b2aa",
+      "revId": "4e5757736823e1ac318a2c586f42029965cebbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
