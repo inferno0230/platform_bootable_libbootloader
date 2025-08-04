@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use super::{cstr_bytes_to_str, LoadBuffer};
+use super::{cstr_bytes_to_str, BootBuffer};
 use crate::{
     android_boot::avf::DEFAULT_PVMFW_PART_NAME_CSTR,
     constants::{KERNEL_ALIGNMENT, PAGE_SIZE},
@@ -25,7 +25,6 @@ use arrayvec::ArrayString;
 use avb::SlotVerifyData;
 use bootimg::{defs::*, BootImage, VendorImageHeader};
 use core::{
-    array,
     ffi::CStr,
     fmt::Write,
     ops::{Deref, Range},
@@ -224,15 +223,11 @@ pub struct LoadedImages<'a> {
     /// DTB from partition.
     pub dtb_part: &'a [u8],
     /// Kernel image.
-    pub kernel: &'a [u8],
+    pub kernel: Range<*const u8>,
     /// Ramdisk image.
-    pub ramdisk: &'a [u8],
+    pub ramdisk: Range<*const u8>,
     /// pVM firmware image.
     pub pvmfw: &'a [u8],
-    /// Designated FDT fix up buffer,
-    pub fdt_fixup: &'a mut [u8],
-    /// Unused portion immediately following ramdisk.
-    pub unused: &'a mut [u8],
 }
 
 impl LoadedImages<'_> {
@@ -265,11 +260,9 @@ impl<'a> Default for LoadedImages<'a> {
             vendor_bootconfig: &[][..],
             dtb: &[][..],
             dtb_part: &[][..],
-            kernel: &[][..],
-            ramdisk: &[][..],
+            kernel: core::ptr::null()..core::ptr::null(),
+            ramdisk: core::ptr::null()..core::ptr::null(),
             pvmfw: &[][..],
-            fdt_fixup: &mut [][..],
-            unused: &mut [][..],
         }
     }
 }
@@ -340,7 +333,7 @@ pub(crate) fn android_load_verified<'a, 'b, 'c>(
     slot: u8,
     unlocked: bool,
     verify_data: &'c SlotVerifyData,
-    load: &'c mut LoadBuffer<'_>,
+    load: &mut BootBuffer<'_>,
 ) -> Result<LoadedImages<'c>, Error> {
     let mut images = LoadedImages::default();
     images.dtb_part = get_verified_partition(ops, c"dtb", slot, unlocked, true, verify_data)?;
@@ -362,6 +355,30 @@ pub(crate) fn android_load_verified<'a, 'b, 'c>(
     Ok(images)
 }
 
+/// Helper for loading/decompressing kernel image and preparing ramdisk load buffer.
+fn load_kernel_and_prepare_ramdisk_buffer<'a, 'b, 'c>(
+    ops: &mut impl GblOps<'a, 'b>,
+    kernel: &[u8],
+    load: &'c mut BootBuffer<'_>,
+    images: &mut LoadedImages<'_>,
+) -> Result<&'c mut [u8], Error> {
+    let general_remains = match load.kernel.as_mut() {
+        Some(v) => {
+            // Designated kernel buffer
+            images.kernel = decompress_kernel(ops, kernel, v).map(|sz| v[..sz].as_ptr_range())?;
+            &mut load.general[..]
+        }
+        None => {
+            // Allocate from general load buffer.
+            let (rem, kernel, sz) = relocate_kernel(ops, kernel, load.general)?;
+            images.kernel = kernel[..sz].as_ptr_range();
+            rem
+        }
+    };
+    // Use designated ramdisk buffer if provided, otherwise unused space from `load.general`.
+    Ok(load.ramdisk.as_mut().map_or(general_remains, |v| &mut v[..]))
+}
+
 /// Loads android boot images of version 0, 1 and 2 from avb verified partitions.
 ///
 /// # Args
@@ -379,7 +396,7 @@ pub(crate) fn android_load_verified<'a, 'b, 'c>(
 fn load_v2_or_lower_verified<'a, 'b, 'c>(
     ops: &mut impl GblOps<'a, 'b>,
     boot: &'c [u8],
-    load: &'c mut LoadBuffer<'_>,
+    load: &mut BootBuffer<'_>,
     images: &mut LoadedImages<'c>,
 ) -> Result<(), Error> {
     // For monolithic buffer, loads from `verify_data` into the following layout:
@@ -396,25 +413,11 @@ fn load_v2_or_lower_verified<'a, 'b, 'c>(
     let info = BootImageV2Info::new(boot).unwrap();
     images.boot_cmdline = info.cmdline;
     images.dtb = get_range(boot, &info.dtb_range)?;
-    let (kernel, ramdisk, fdt) = match load {
-        LoadBuffer::Monolithic(v) => (&mut [][..], &mut v[..], &mut [][..]),
-        LoadBuffer::Designated { kernel, ramdisk, fdt } => {
-            (&mut kernel[..], &mut ramdisk[..], &mut fdt[..])
-        }
-    };
-    let (ramdisk, remains) = split(ramdisk, info.ramdisk_range.len())?;
+    let kernel = get_range(boot, &info.kernel_range)?;
+    let ramdisk = load_kernel_and_prepare_ramdisk_buffer(ops, kernel, load, images)?;
+    let (ramdisk, _) = split(ramdisk, info.ramdisk_range.len())?;
     ramdisk.clone_from_slice(get_range(boot, &info.ramdisk_range)?);
-    images.ramdisk = ramdisk;
-    let (remains, kernel, kernel_sz) = match kernel.is_empty() {
-        true => relocate_kernel(ops, get_range(boot, &info.kernel_range)?, remains)?,
-        _ => {
-            let kernel_sz = decompress_kernel(ops, get_range(boot, &info.kernel_range)?, kernel)?;
-            (remains, kernel, kernel_sz)
-        }
-    };
-    images.kernel = &kernel[..kernel_sz];
-    images.unused = remains;
-    images.fdt_fixup = fdt;
+    images.ramdisk = ramdisk.as_ptr_range();
     Ok(())
 }
 
@@ -466,7 +469,7 @@ fn load_v3_and_v4_verified<'a, 'b, 'c>(
     slot: u8,
     unlocked: bool,
     verify_data: &'c SlotVerifyData,
-    load: &'c mut LoadBuffer<'_>,
+    load: &mut BootBuffer<'_>,
     images: &mut LoadedImages<'c>,
 ) -> Result<(), Error> {
     // For monolithic buffer, loads from `verify_data` into the following layout:
@@ -494,16 +497,11 @@ fn load_v3_and_v4_verified<'a, 'b, 'c>(
     images.dtb = get_range(vendor_boot, &vendor_boot_info.dtb_range)?;
     images.vendor_bootconfig = get_range(vendor_boot, &vendor_boot_info.bootconfig_range)?;
 
-    let (kernel, ramdisk, fdt) = match load {
-        LoadBuffer::Monolithic(v) => (&mut [][..], &mut v[..], &mut [][..]),
-        LoadBuffer::Designated { kernel, ramdisk, fdt } => {
-            (&mut kernel[..], &mut ramdisk[..], &mut fdt[..])
-        }
-    };
+    let kernel = get_range(boot, &boot_info.kernel_range)?;
+    let ramdisk_load = load_kernel_and_prepare_ramdisk_buffer(ops, kernel, load, images)?;
 
-    let load = &mut ramdisk[..];
-    let remains = &mut load[..];
-    let (vendor_ramdisk_buf, remains) = remains.split_at_mut(vendor_boot_info.ramdisk_range.len());
+    let (vendor_ramdisk_buf, remains) =
+        ramdisk_load.split_at_mut(vendor_boot_info.ramdisk_range.len());
     vendor_ramdisk_buf.clone_from_slice(get_range(vendor_boot, &vendor_boot_info.ramdisk_range)?);
 
     // Finds and loads vendor_kernel_boot partition if provided.
@@ -536,22 +534,7 @@ fn load_v3_and_v4_verified<'a, 'b, 'c>(
 
     let ramdisk_len =
         vendor_ramdisk_buf.len() + generic_ramdisk_buf.len() + vendor_kernel_boot_buf.len();
-    let (ramdisk, remains) = load.split_at_mut(ramdisk_len);
-    images.ramdisk = ramdisk;
-
-    // Loads kernel
-    let (remains, kernel, kernel_sz) = match kernel.is_empty() {
-        true => relocate_kernel(ops, get_range(boot, &boot_info.kernel_range)?, remains)?,
-        _ => {
-            let kernel_sz =
-                decompress_kernel(ops, get_range(boot, &boot_info.kernel_range)?, kernel)?;
-            (remains, kernel, kernel_sz)
-        }
-    };
-    images.kernel = &kernel[..kernel_sz];
-    images.unused = remains;
-    images.fdt_fixup = fdt;
-
+    images.ramdisk = ramdisk_load[..ramdisk_len].as_ptr_range();
     Ok(())
 }
 
@@ -573,21 +556,6 @@ fn aligned_tail_offset(buffer: &[u8], size: usize, align: usize) -> Result<usize
     let off = SafeNum::from(buffer.len()) - size;
     let rem = buffer[off.try_into()?..].as_ptr() as usize % align;
     Ok(usize::try_from(off - rem)?)
-}
-
-/// Splits a buffer into multiple chunks of the given sizes.
-///
-/// Returns an array of slices corresponding to the given sizes and the remaining slice.
-pub(super) fn split_chunks<'a, const N: usize>(
-    buf: &'a mut [u8],
-    sizes: &[usize; N],
-) -> ([&'a mut [u8]; N], &'a mut [u8]) {
-    let mut chunks: [_; N] = array::from_fn(|_| &mut [][..]);
-    let mut remains = buf;
-    for (i, ele) in sizes.iter().enumerate() {
-        (chunks[i], remains) = remains.split_at_mut(*ele);
-    }
-    (chunks, remains)
 }
 
 /// A helper function for relocating and decompressing kernel to a different buffer.
