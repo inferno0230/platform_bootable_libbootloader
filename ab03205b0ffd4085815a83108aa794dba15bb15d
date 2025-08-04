@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3356bf3d_b2654ff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-04T21:45:22Z",
+      "side": 1,
+      "message": "Looks good thank you!",
+      "revId": "ab03205b0ffd4085815a83108aa794dba15bb15d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82750a8b_e1dd7ed2",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-04T21:45:22Z",
+      "side": 1,
+      "message": "nit: I would maybe just use the term \"name\" rather than \"key\" here, in the context of verification \"key\" might be confusing since it most often refers to a signing key.",
+      "range": {
+        "startLine": 459,
+        "startChar": 73,
+        "endLine": 459,
+        "endChar": 76
+      },
+      "revId": "ab03205b0ffd4085815a83108aa794dba15bb15d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb45802_4b5537e7",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-04T21:45:22Z",
+      "side": 1,
+      "message": "The libavb ops docs indicate that libavb may use a null buffer to query the value size, but I can\u0027t find anywhere in the code that it actually does this. Do you think we should add support here as well just in case libavb does start using this feature in the future?\n\nI think we could probably also handle this inside GBL, e.g. if libavb calls this with a null buffer then we just artificially create a 1-length buffer and use that instead, if you think that would be simpler for the firmware.",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 487,
+        "endChar": 6
+      },
+      "revId": "ab03205b0ffd4085815a83108aa794dba15bb15d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19afe445_6fc458f1",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-04T21:45:22Z",
+      "side": 1,
+      "message": "Should we document expected return values as well? libavb does seem to handle different return codes specifically ([example](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_slot_verify.c;l\u003d182;drc\u003d19a909c677aabbd4efe154af7b7907900bd24035)) in order to provide more accurate logs and/or return values, so it seems valuable to try to propagate these codes correctly from the backend.",
+      "revId": "ab03205b0ffd4085815a83108aa794dba15bb15d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
