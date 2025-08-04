@@ -568,15 +568,17 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         &self,
         part: Partition,
     ) -> Result<PartitionBuffer<impl DerefMut<Target = [u8]> + 'b>> {
-        Ok(match gbl_get_partition_buffer(self.efi_entry, part.name())? {
-            v if v.is_preloaded() => PartitionBuffer::Preloaded(v),
-            v => PartitionBuffer::Designated(v),
-        })
+        match gbl_get_partition_buffer(self.efi_entry, part.name()) {
+            Ok(v) if v.is_preloaded() => Ok(PartitionBuffer::Preloaded(v)),
+            Ok(v) => Ok(PartitionBuffer::Designated(v)),
+            Err(Error::Unsupported) => Err(Error::NotFound),
+            Err(e) => Err(e),
+        }
     }
 
     fn sync_partition_buffer(&mut self, sync_preloaded: bool) -> Result<()> {
         match gbl_sync_partition_buffer(self.efi_entry, sync_preloaded) {
-            Err(Error::NotFound) => Ok(()),
+            Err(Error::NotFound | Error::Unsupported) => Ok(()),
             v => v,
         }
     }

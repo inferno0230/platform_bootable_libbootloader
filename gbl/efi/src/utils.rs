@@ -259,7 +259,7 @@ fn get_boot_buffer_check_legacy(
     default: usize,
 ) -> Result<Option<VendorReservedMemory>> {
     // Check if platform is using legacy GblEfiImageLoading protocol.
-    let res = match get_platform_buffer_info(&entry, legacy_type, 0) {
+    let res = match get_platform_buffer_info(&entry, legacy_type, default) {
         BufferInfo::Static(v) => Some(v),
         BufferInfo::Alloc(sz) if sz != 0 => {
             let alloc = vec![0u8; sz];
@@ -276,7 +276,7 @@ fn get_boot_buffer_check_legacy(
             Some(VendorReservedMemory::Legacy(v))
         }
         _ => match gbl_get_boot_buffer(entry, buffer_type, default) {
-            Err(Error::NotFound) => None,
+            Err(Error::NotFound | Error::Unsupported) => None,
             v => Some(VendorReservedMemory::Buffer(v?)),
         },
     })
@@ -292,11 +292,19 @@ pub(crate) struct GblEfiBootBuffer {
     pvmfw_data: Option<VendorReservedMemory>,
 }
 
+const KERNEL_BASE: usize = 0x8000_0000;
+const KERNEL_SIZE: usize = 0x07C8_0000;
+
+#[allow(dead_code)]
+const fn kernel_buffer() -> &'static mut [u8] {
+    unsafe { core::slice::from_raw_parts_mut(KERNEL_BASE as *mut u8, KERNEL_SIZE) }
+}
+
 impl GblEfiBootBuffer {
     pub(crate) fn to_boot_buffer(&mut self) -> BootBuffer<'_> {
         BootBuffer {
             general: self.general.get(),
-            kernel: self.kernel.as_mut().map(|v| v as _),
+            kernel: self.kernel.as_mut().map(|v| v as _).or(Some(kernel_buffer())),
             ramdisk: self.ramdisk.as_mut().map(|v| v as _),
             fdt: self.fdt.as_mut().map(|v| v as _),
             pvmfw_data: self.pvmfw_data.as_mut().map(|v| v.get()),
@@ -312,7 +320,7 @@ pub(crate) fn get_boot_buffer(entry: &EfiEntry, default: usize) -> Result<GblEfi
         GBL_EFI_BOOT_BUFFER_TYPE_FDT,
     ]
     .map(|v| match gbl_get_boot_buffer(entry, v, 0) {
-        Err(Error::NotFound) => Ok(None),
+        Err(Error::NotFound | Error::Unsupported) => Ok(None),
         v => v.map(|v| Some(v)),
     });
 

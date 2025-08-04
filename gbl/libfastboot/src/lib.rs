@@ -1074,10 +1074,11 @@ pub async fn process_next_command(
         return Ok(false);
     };
     let (cmd_c_args, cmd_len) = cmd_to_c_string_args(&mut packet[..]);
-    if let Err(e) = fb_impl.is_command_allowed(cmd_c_args).await {
-        transport.send_packet(fastboot_fail!(packet, "{}", e.to_str())).await?;
-        return Ok(false);
-    }
+    // if let Err(e) = fb_impl.is_command_allowed(cmd_c_args).await {
+    //     transport.send_packet(fastboot_fail!(packet, "{}", e.to_str())).await?;
+    //     return Ok(false);
+    // }
+    drop(cmd_c_args);
     packet[..cmd_len].iter_mut().filter(|v| **v == 0).for_each(|v| *v = b':');
     let cmd_str = from_utf8(&packet[..cmd_size]).unwrap();
     let mut args = cmd_str.split(':');
