@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cd8d372_c1f4831d",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-05T13:00:53Z",
+      "side": 1,
+      "message": "Leif [confirmed](https://github.com/tianocore/edk2/pull/11145#discussion_r2254167250) `UninstallProtocolInterface()` is more idiomatic and should be used in our case. Thanks @dpursell@google.com for the input.\n\n@jakobvukalovic@google.com could you please update the CL by getting rid of introduced method and mention this behaviour in the doc? Sorry for misleading you originally.",
+      "parentUuid": "0a7ae85b_ab367767",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eca348cd_fa1ff004",
         "filename": "gbl/docs/gbl_efi_avf_protocol.md",
         "patchSetId": 3
