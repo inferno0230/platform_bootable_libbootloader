@@ -25,7 +25,9 @@ use core::{
     str::from_utf8,
 };
 use efi_types::{
-    EfiFastbootMessageType, EfiGuid, EfiStatus, GblEfiFastbootPolicy, GblEfiFastbootProtocol,
+    EfiFastbootMessageType, EfiGuid, EfiStatus, GblEfiFastbootEraseAction, GblEfiFastbootPolicy,
+    GblEfiFastbootProtocol, GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION,
+    GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP,
 };
 use liberror::{result_to_efi_status, Error, Result};
 
@@ -309,13 +311,27 @@ impl Protocol<'_, GblFastbootProtocol> {
         unsafe { efi_call!(self.interface()?.close_local_session, self.interface, ctx.0) }
     }
 
-    /// Wrapper of `GBL_EFI_FASTBOOT_PROTOCOL.wipe_user_data()`
-    pub fn wipe_user_data(&self) -> Result<()> {
+    /// Wrapper of `GBL_EFI_FASTBOOT_PROTOCOL.vendor_erase()`
+    ///
+    /// Returns Ok(true) is normal erase should be performed.
+    /// Returns Ok(false) if nothing needs to be done.
+    pub fn vendor_erase(&self, part_name: &str) -> Result<bool> {
+        let mut out_action: GblEfiFastbootEraseAction =
+            GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION;
         // SAFETY:
         // `self.interface()?` guarantees self.interface is non-null and points to a valid object
         // established by `Protocol::new()`.
-        // `self.interface` is an input parameter and will not be retained. It outlives the call.
-        unsafe { efi_call!(self.interface()?.wipe_user_data, self.interface) }
+        // No parameters are retained, all parameters outlive the call, and no pointers are Null.
+        unsafe {
+            efi_call!(
+                self.interface()?.vendor_erase,
+                self.interface,
+                part_name.as_ptr(),
+                part_name.len(),
+                &mut out_action
+            )?
+        };
+        Ok(out_action == GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP)
     }
 
     /// Wrapper of `GBL_EFI_FASTBOOT_PROTOCOL.should_stop_in_fastboot()`

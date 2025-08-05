@@ -1052,6 +1052,11 @@ pub async fn process_next_command(
         transport.send_packet(fastboot_fail!(packet, "Invalid Command")).await?;
         return Ok(false);
     };
+    extern "Rust" {
+        pub fn gbl_print(d: &dyn core::fmt::Display);
+    }
+    unsafe { gbl_print(&cmd_str) };
+    unsafe { gbl_print(&"\r\n") };
     let mut args = cmd_str.split(':');
     let Some(cmd) = args.next() else {
         return transport.send_packet(fastboot_fail!(packet, "No command")).await.map(|_| false);
