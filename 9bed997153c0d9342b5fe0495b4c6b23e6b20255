@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d5e0b2_3eea4947",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-05T22:14:34Z",
+      "side": 1,
+      "message": "optional: it\u0027s not clear here why we would have these as pointer ranges while everything else can be a slice - maybe add a quick comment here why these need to be different?",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "9bed997153c0d9342b5fe0495b4c6b23e6b20255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc94440_f7c1f0bb",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-05T22:14:34Z",
+      "side": 1,
+      "message": "nit: can we name this something that matches the type better e.g. `boot_buffers` or just `buffers`? \"load\" is confusing here because it makes a reader think it\u0027s a `LoadedImages` type. (same through the rest of the file)",
+      "range": {
+        "startLine": 362,
+        "startChar": 4,
+        "endLine": 362,
+        "endChar": 8
+      },
+      "revId": "9bed997153c0d9342b5fe0495b4c6b23e6b20255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916cf379_9e94071e",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-05T22:14:34Z",
+      "side": 1,
+      "message": "optional nit: this naming makes it sound like we don\u0027t decompress in this case which is somewhat confusing, renaming to `relocate_and_decompress_kernel` might help, or potentially just split out the decompression so it\u0027s two calls to `decompress_kernel()` and `relocate_kernel()`.",
+      "range": {
+        "startLine": 367,
+        "startChar": 13,
+        "endLine": 367,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b8789132_84986c17",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/load.rs",
+              "range": {
+                "startLine": 367,
+                "startChar": 0,
+                "endLine": 368,
+                "endChar": 0
+              },
+              "replacement": "        _ \u003d\u003e relocate_and_decompress_kernel(ops, kernel, load.general)?,\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/load.rs",
+              "range": {
+                "startLine": 559,
+                "startChar": 0,
+                "endLine": 560,
+                "endChar": 0
+              },
+              "replacement": "fn relocate_and_decompress_kernel\u003c\u0027a, \u0027b, \u0027c\u003e(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9bed997153c0d9342b5fe0495b4c6b23e6b20255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec7d33a_e2a52ad4",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-05T22:14:34Z",
+      "side": 1,
+      "message": "In general I\u0027m finding this logic very difficult to review, I\u0027ve been staring at it for almost an hour and not making much headway.\n\nI\u0027m not exactly sure why but it\u0027s some combination of many similar-sounding variables and classes, and too much detailed bookkeeping mixed in with the higher-level logic. (Or maybe I\u0027m just tired lol)\n\nDo you think there\u0027s a reasonable way to extract some of the bookkeeping out to a helper object to try to modularize it a bit more? e.g. I\u0027m thinking a struct that internally deals with the general vs specific buffers but then just exposes them as functions:\n\n```\nimpl BootBuffers {\n  // Returns the kernel buffer - internally this could be a\n  // specific kernel buffer, or it could be a slice of the\n  // larger load buffer, but the caller doesn\u0027t have to care.\n  fn kernel_mut(\u0026mut self) -\u003e \u0026mut [u8];\n  \n  // No-op for a specific kernel buffer, for a shared load\n  // buffer shifts other images away from the kernel to\n  // maximize the amount of free space it has.\n  fn kernel_expand(\u0026mut self);\n  \n  // ... similar APIs for other image types, or it could use enums\n  // rather than specific functions for each type ...\n}\n```\n\nIt doesn\u0027t necessarily have to look like this, but IMO there\u0027s just too many places where we have to inject logic that does two very different things depending on the buffers, and if there were some way to abstract that out so that buffer management isn\u0027t interspersed with load logic it would really help readability.",
+      "revId": "9bed997153c0d9342b5fe0495b4c6b23e6b20255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d0d483_812bd492",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-05T22:14:34Z",
+      "side": 1,
+      "message": "I am really struggling to understand what\u0027s going on here as well, this feels like far too much complex logic for a test.\n\nIt\u0027s generally not worth it to exhaustively test an entire possible set of inputs, I would recommend instead just picking and choosing a few specific cases and testing them individually. If tests aren\u0027t quickly readable, it becomes difficult to be certain it\u0027s actually testing what you think it is, and test failures also are much harder to diagnose.",
+      "range": {
+        "startLine": 1081,
+        "startChar": 4,
+        "endLine": 1081,
+        "endChar": 83
+      },
+      "revId": "9bed997153c0d9342b5fe0495b4c6b23e6b20255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
