@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c4daf96_d74608b5",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-05T14:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82750a8b_e1dd7ed2",
+      "range": {
+        "startLine": 459,
+        "startChar": 73,
+        "endLine": 459,
+        "endChar": 76
+      },
+      "revId": "ab03205b0ffd4085815a83108aa794dba15bb15d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcb45802_4b5537e7",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4b6be3f_050e7af0",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-05T14:59:33Z",
+      "side": 1,
+      "message": "It sounds like a valid operation for `libavb` to execute, so I would prefer to explicitly support it by using `Option` for buffer.\n\nThis change would affect AVB rust API, so will need to be careful there. Added TODO to the GBL code. Will do so once done with more important stuff. Thank you!",
+      "parentUuid": "bcb45802_4b5537e7",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 487,
+        "endChar": 6
+      },
+      "revId": "ab03205b0ffd4085815a83108aa794dba15bb15d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19afe445_6fc458f1",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 2
@@ -77,6 +125,24 @@
       "writtenOn": "2025-08-04T21:45:22Z",
       "side": 1,
       "message": "Should we document expected return values as well? libavb does seem to handle different return codes specifically ([example](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_slot_verify.c;l\u003d182;drc\u003d19a909c677aabbd4efe154af7b7907900bd24035)) in order to provide more accurate logs and/or return values, so it seems valuable to try to propagate these codes correctly from the backend.",
+      "revId": "ab03205b0ffd4085815a83108aa794dba15bb15d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d169e7_0c5921bf",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-05T14:59:33Z",
+      "side": 1,
+      "message": "Sure, added `Status Codes Returned` for both `ReadPersistentValue` and `WritePersistentValue` methods with such details.",
+      "parentUuid": "19afe445_6fc458f1",
       "revId": "ab03205b0ffd4085815a83108aa794dba15bb15d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
