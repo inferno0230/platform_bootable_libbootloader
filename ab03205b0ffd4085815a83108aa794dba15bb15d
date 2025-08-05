@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0edf63_afa51308",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-05T15:15:08Z",
+      "side": 1,
+      "message": "Ack sg, yeah it looks like in the libavb Rust bindings I used an empty slice here to indicate query rather than `Option`, which in retrospect is maybe not as idiomatic, but we can probably convert to `Option` within GBL to indicate this case if that seems cleaner.",
+      "parentUuid": "c4b6be3f_050e7af0",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 487,
+        "endChar": 6
+      },
+      "revId": "ab03205b0ffd4085815a83108aa794dba15bb15d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19afe445_6fc458f1",
