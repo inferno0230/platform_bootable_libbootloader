@@ -76,6 +76,13 @@ typedef enum GBL_EFI_FASTBOOT_PARTITION_PERMISSION_FLAGS {
   GBL_EFI_FASTBOOT_PARTITION_ERASE = 0x1 << 2,
 } GblEfiFastbootPartitionPermissionFlags;
 
+typedef enum GBL_EFI_FASTBOOT_ERASE_ACTION {
+  // Treats the partition as a physical on disk partition and erases it.
+  ERASE_AS_PHYSICAL_PARTITION,
+  // Ignores the partition.
+  NOOP,
+} GblEfiFastbootEraseAction;
+
 typedef struct GblEfiFastbootProtocol {
   // Revision of the protocol supported.
   // Currently must contain 0x0000000300000000
@@ -122,7 +129,9 @@ typedef struct GblEfiFastbootProtocol {
                                          const char8_t* part_name,
                                          size_t part_name_len,
                                          uint64_t* permissions);
-  EfiStatus (*wipe_user_data)(struct GblEfiFastbootProtocol* this);
+  EfiStatus (*vendor_erase)(struct GblEfiFastbootProtocol* this,
+                            const char8_t* part_name, size_t part_name_len,
+                            GblEfiFastbootEraseAction* action);
   bool (*should_stop_in_fastboot)(struct GblEfiFastbootProtocol* this);
 } GblEfiFastbootProtocol;
 
