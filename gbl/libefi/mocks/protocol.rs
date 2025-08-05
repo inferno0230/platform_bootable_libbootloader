@@ -364,13 +364,18 @@ pub mod gbl_efi_fastboot {
             unimplemented!()
         }
 
-        /// Protocol<'_, GblFastbootProtocol>:set_lock()`
+        /// Protocol<'_, GblFastbootProtocol>::set_lock()`
         pub fn set_lock(&self, _: bool, _: bool) -> Result<()> {
             unimplemented!()
         }
 
-        /// Protocol<'_, GblFastbootProtocol>:get_lock()`
+        /// Protocol<'_, GblFastbootProtocol>::get_lock()`
         pub fn get_lock(&self, _: bool) -> Result<bool> {
+            unimplemented!()
+        }
+
+        /// Protocol<'_, GblFastbootProtocol>::vendor_erase()`
+        pub fn vendor_erase(&self, _: &str) -> Result<bool> {
             unimplemented!()
         }
     }

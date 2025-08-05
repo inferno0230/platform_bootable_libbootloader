@@ -773,6 +773,19 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         }
     }
 
+    fn fastboot_vendor_erase(&mut self, part: &str) -> Result<bool> {
+        match self
+            .efi_entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<GblFastbootProtocol>()
+        {
+            Ok(v) => v.vendor_erase(part),
+            Err(Error::NotFound) => Ok(true),
+            Err(e) => Err(e),
+        }
+    }
+
     fn get_current_slot(&mut self) -> Result<Slot> {
         self.open_slot_protocol()?.get_current_slot()?.try_into()
     }

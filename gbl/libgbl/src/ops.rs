@@ -503,6 +503,12 @@ pub trait GblOps<'a, 'd> {
     /// * On success, returns the size of the actual read data and size of remaining data.
     fn fastboot_get_staged(&mut self, _out: &mut [u8]) -> Result<(usize, usize), Error>;
 
+    /// Performs vendor specific erase for the given partition `part`.
+    ///
+    /// Returns Ok(true) if normal erase should be performed by the caller.
+    /// Returns Ok(false) if nothing needs to be done for this partition.
+    fn fastboot_vendor_erase(&mut self, _part: &str) -> Result<bool, Error>;
+
     /// Returns a [SlotsMetadata] for the platform.
     fn slots_metadata(&mut self) -> Result<SlotsMetadata, Error>;
 
@@ -938,6 +944,11 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         unreachable!();
     }
 
+    fn fastboot_vendor_erase(&mut self, _part: &str) -> Result<bool, Error> {
+        // Ramboot should not need this.
+        unreachable!();
+    }
+
     fn get_profiling_backend(&self) -> impl ProfileBackend {
         self.ops.get_profiling_backend()
     }
@@ -1139,6 +1150,9 @@ pub(crate) mod test {
 
         /// Custom bootconfig fixup value set by unittest.
         pub test_custom_bootconfig_fixup: Option<String>,
+
+        /// Handler for `Self::vendor_erase`
+        pub vendor_erase_handler: Option<&'a mut dyn FnMut(&str) -> Result<bool, Error>>,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -1546,6 +1560,10 @@ pub(crate) mod test {
 
         fn fastboot_get_lock(&mut self, _: LockType) -> Result<LockState, Error> {
             unimplemented!()
+        }
+
+        fn fastboot_vendor_erase(&mut self, part: &str) -> Result<bool, Error> {
+            self.vendor_erase_handler.as_mut().map(|v| v(part)).unwrap_or(Ok(true))
         }
 
         fn slots_metadata(&mut self) -> Result<SlotsMetadata, Error> {

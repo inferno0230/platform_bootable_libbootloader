@@ -767,6 +767,12 @@ where
             };
         }
 
+        // If we are erasing full partition, checks vendor specific erase logic first.
+        if part.find('/').is_none() && !self.gbl_ops.fastboot_vendor_erase(part)? {
+            responder.send_info("Erase handled by platform. Skips.").await?;
+            return Ok(());
+        }
+
         let (_, part_io) = self.parse_and_get_partition_io(part).await?;
         self.get_download_buffer().await;
         let mut task = Task::new(TaskWorkload::Erase(part_io, self.take_download().unwrap().0));
@@ -3604,6 +3610,50 @@ pub(crate) mod test {
                 (LockType::Critical, LockState::Locked),
                 (LockType::Critical, LockState::Unlocked),
             ]
+        )
+    }
+
+    #[test]
+    fn test_vendor_erase() {
+        let storage = FakeGblOpsStorage::default();
+        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut vendor_erase_handler = |part: &str| {
+            // Skips erasing if partition is "boot_a".
+            Ok(part != "boot_a")
+        };
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        gbl_ops.vendor_erase_handler = Some(&mut vendor_erase_handler);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+        // Succeeds due to `vendor_erase_handler` instructing it to skip, even if there is no such
+        // partition.
+        listener.add_usb_input(b"erase:boot_a");
+        // Fails as usual.
+        listener.add_usb_input(b"erase:boot_b");
+        // Fails. vendor_erase only called when erasing full partition with no block/subrange
+        // selection
+        listener.add_usb_input(b"erase:boot_a/0");
+        listener.add_usb_input(b"continue");
+        block_on(run_gbl_fastboot_stack::<3>(
+            &mut gbl_ops,
+            buffers,
+            Some(&mut TestLocalSession::default()),
+            Some(usb),
+            Some(tcp),
+            &mut [],
+        ));
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"INFOErase handled by platform. Skips.",
+                b"OKAY",
+                b"FAILNotFound",
+                b"FAILInvalid block ID",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
         )
     }
 }

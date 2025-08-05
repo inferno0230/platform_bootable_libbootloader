@@ -445,6 +445,10 @@ mod test {
             unimplemented!()
         }
 
+        fn fastboot_vendor_erase(&mut self, _part: &str) -> Result<bool> {
+            unimplemented!()
+        }
+
         fn fastboot_set_lock(&mut self, _: LockType, _: LockState) -> Result<()> {
             unreachable!();
         }
