@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3c24645_a07753ae",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-06T21:13:00Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the pattern I\u0027m trying to establish. Let\u0027s call this field `Reserved1` and the array at the end `Reserved2`.",
+      "parentUuid": "d9540556_aa2ec3c0",
+      "range": {
+        "startLine": 631,
+        "startChar": 17,
+        "endLine": 631,
+        "endChar": 23
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f245795_db5fd45e",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 2
@@ -42,6 +66,29 @@
         "startChar": 0,
         "endLine": 662,
         "endChar": 62
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2390e5fe_870eb257",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-06T21:13:00Z",
+      "side": 1,
+      "message": "Is this base64 encoded, or more like \"598ACDF\"?",
+      "range": {
+        "startLine": 666,
+        "startChar": 10,
+        "endLine": 667,
+        "endChar": 13
       },
       "revId": "44189b3aea0c054125a94f094190e648042c08d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
