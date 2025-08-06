@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bb3b1eb_f8007f84",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-06T21:07:33Z",
+      "side": 1,
+      "message": "Nit: double space between `disk` and `and`.",
+      "range": {
+        "startLine": 752,
+        "startChar": 53,
+        "endLine": 752,
+        "endChar": 63
+      },
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfb5c75b_fd3bcf5d",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 3
@@ -60,6 +83,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d158bb99_529fbda8",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-06T21:07:33Z",
+      "side": 1,
+      "message": "Would DeviceError be sufficient for that?",
+      "parentUuid": "cfb5c75b_fd3bcf5d",
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3ba19fa_c44b5ea7",
         "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
         "patchSetId": 3
@@ -71,6 +112,24 @@
       "writtenOn": "2025-08-06T20:28:37Z",
       "side": 1,
       "message": "Shouldn\u0027t it be `out_action \u003d\u003d GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION`?",
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8a1b69_a21dfd8a",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-06T21:07:33Z",
+      "side": 1,
+      "message": "Yes. An enum return instead of a bool for the protocol wrapper may be helpful, something like\n```\nenum EraseActionRequired {\n\tAlreadyErased,\n\tPhysicalErase,\n}\n```\nusing better names.",
+      "parentUuid": "b3ba19fa_c44b5ea7",
       "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -182,6 +241,30 @@
       "side": 1,
       "message": "+1\n\nAlso, `Skips` could be misleading here, as it might suggest to the user that the erase operation was not performed, which may be not correct if FW side did something.",
       "parentUuid": "2f6c4dc7_6f081997",
+      "range": {
+        "startLine": 772,
+        "startChar": 33,
+        "endLine": 772,
+        "endChar": 66
+      },
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4392325f_711420be",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-06T21:07:33Z",
+      "side": 1,
+      "message": "Regardless of whether the message is sent as an INFO or logged to console, the phrasing is a little awkward. Try \"Skipping\" instead of \"Skips\".",
+      "parentUuid": "f19f93fe_fd47c849",
       "range": {
         "startLine": 772,
         "startChar": 33,
