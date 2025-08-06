@@ -627,15 +627,23 @@ proceed.
 ```c
 typedef struct {
   // GBL_EFI_AVB_BOOT_STATE_COLOR
-  UINT32       Color;
-  CONST CHAR8  *Digest;
-
-  CONST CHAR8  *BootVersion;
-  CONST CHAR8  *BootSecurityPatch;
-  CONST CHAR8  *SystemVersion;
-  CONST CHAR8  *SystemSecurityPatch;
-  CONST CHAR8  *VendorVersion;
-  CONST CHAR8  *VendorSecurityPatch;
+  UINT32         Color;
+  UINT32         Unused;
+  UINTN          DigestLen;
+  CONST CHAR8    *Digest;
+  UINTN          BootVersionLen;
+  CONST CHAR8    *BootVersion;
+  UINTN          BootSecurityPatchLen;
+  CONST CHAR8    *BootSecurityPatch;
+  UINTN          SystemVersionLen;
+  CONST CHAR8    *SystemVersion;
+  UINTN          SystemSecurityPatchLen;
+  CONST CHAR8    *SystemSecurityPatch;
+  UINTN          VendorVersionLen;
+  CONST CHAR8    *VendorVersion;
+  UINTN          VendorSecurityPatchLen;
+  CONST CHAR8    *VendorSecurityPatch;
+  UINT64         Reserved[16];
 } GBL_EFI_AVB_VERIFICATION_RESULT;
 ```
 
@@ -644,12 +652,26 @@ typedef struct {
 The verification result `GBL_EFI_AVB_BOOT_STATE_COLOR`. See corresponding
 section from above for more details.
 
+##### Unused
+
+Reserved to ensure 8-byte alignment for the pointers and potential future use
+cases.
+
+##### DigestLen
+
+Length of the `Digest` content, excluding the null terminator.
+
 ##### Digest
 
-Points to UTF-8 string with the result digest calculated by the `libavb`.
+Points to null-terminated UTF-8 HEX string with the result digest calculated by
+the `libavb`.
 
 TODO(b/337846185): Add Digest len (along with other breaking changes) to make it
 easier for vendors to diff between 64 and 32 bytes digest types.
+
+##### BootVersionLen
+
+Length of the `BootVersion` content, excluding the null terminator.
 
 ##### BootVersion
 
@@ -658,12 +680,20 @@ property value extracted from `boot` footer or `vbmeta` header. May be NULL in
 case such property isn't presented or failed verification (so `RED` state
 color).
 
+##### BootSecurityPatchLen
+
+Length of the `BootSecurityPatch` content, excluding the null terminator.
+
 ##### BootSecurityPatch
 
 Points to null-terminated UTF-8 string with
 `com.android.build.boot.security_patch` property value extracted from `boot`
 footer or `vbmeta` header. May be NULL in case such property isn't presented or
 failed verification (so `RED` state color).
+
+##### SystemVersionLen
+
+Length of the `SystemVersion` content, excluding the null terminator.
 
 ##### SystemVersion
 
@@ -672,12 +702,20 @@ Points to null-terminated UTF-8 string with
 `vbmeta_system` or `vbmeta` headers. May be NULL in case such property isn't
 presented or failed verification (so `RED` state color).
 
+##### SystemSecurityPatchLen
+
+Length of the `SystemSecurityPatch` content, excluding the null terminator.
+
 ##### SystemSecurityPatch
 
 Points to null-terminated UTF-8 string with
 `com.android.build.system.security_patch` property value extracted from
 `vbmeta_system` or `vbmeta` headers. May be NULL in case such property isn't
 presented or failed verification (so `RED` state color).
+
+##### VendorVersionLen
+
+Length of the `VendorVersion` content, excluding the null terminator.
 
 ##### VendorVersion
 
@@ -686,12 +724,20 @@ Points to null-terminated UTF-8 string with
 `vbmeta_vendor` or `vbmeta` headers. May be NULL in case such property isn't
 presented or failed verification (so `RED` state color).
 
+##### VendorSecurityPatchLen
+
+Length of the `VendorSecurityPatch` content, excluding the null terminator.
+
 ##### VendorSecurityPatch
 
 Points to null-terminated UTF-8 string with
 `com.android.build.vendor.security_patch` property value extracted from
 `vbmeta_vendor` or `vbmeta` headers. May be NULL in case such property isn't
 presented or failed verification (so `RED` state color).
+
+##### Reserved
+
+Reserved for potential future use cases.
 
 ### Parameters
 
