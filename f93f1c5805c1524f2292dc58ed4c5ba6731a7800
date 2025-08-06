@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d728b81e_a96d744f",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T18:44:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c60b1fb_8accfbb2",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 33
+      },
+      "revId": "f93f1c5805c1524f2292dc58ed4c5ba6731a7800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f734c447_37af9c3e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-06T16:34:47Z",
       "side": 1,
       "message": "optional nit: I would maybe name this `append_to_ramdisk()`, the way it is now makes it sound like the ramdisk is going after the kernel which doesn\u0027t match the memory layout in the comment above.\n\nOr optionally if you switch so that the target buffer comes first e.g. `kernel_load()` and `ramdisk_append()` that might also make it clearer that these are really separate memory regions.\n\nUp to you thought it\u0027s also fine to leave as-is if you think it works better.",
+      "range": {
+        "startLine": 389,
+        "startChar": 11,
+        "endLine": 389,
+        "endChar": 25
+      },
+      "revId": "f93f1c5805c1524f2292dc58ed4c5ba6731a7800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d126aa_e744dd55",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T18:44:59Z",
+      "side": 1,
+      "message": "Done. Renamed to kernel_load, ramdisk_append",
+      "parentUuid": "f734c447_37af9c3e",
       "range": {
         "startLine": 389,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "542125b4_aaebc17b",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T18:44:59Z",
+      "side": 1,
+      "message": "Done. keeping a empty range is a little more convenient for me because I don\u0027t need to do many checks of None and fallsback to an empty value.",
+      "parentUuid": "0bec8779_2da89a98",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 556,
+        "endChar": 33
+      },
+      "revId": "f93f1c5805c1524f2292dc58ed4c5ba6731a7800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d415bf40_14f2116c",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-08-06T16:34:47Z",
       "side": 1,
       "message": "nit: do we need these lifetimes here?",
+      "range": {
+        "startLine": 560,
+        "startChar": 21,
+        "endLine": 560,
+        "endChar": 29
+      },
+      "revId": "f93f1c5805c1524f2292dc58ed4c5ba6731a7800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6d6047_b166b60f",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T18:44:59Z",
+      "side": 1,
+      "message": "Done. Removed.",
+      "parentUuid": "d415bf40_14f2116c",
       "range": {
         "startLine": 560,
         "startChar": 21,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b0a015_00a75407",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T18:44:59Z",
+      "side": 1,
+      "message": "The main complication is that we can\u0027t fixup FDT/bootconfig without first letting backend inspect the partition buffer (i.e. factory). However we currently don\u0027t allow any access/change to verified partition buffers until we\u0027re done with building the ramdisk/devicetree/base fdt. In particular sync_partition_buffer() currently forces caller to invalidate all previously obtained buffers to enforce this. Thus we need to be done with partition image first before fixup.\n\nIt might be possible to add read-only mode option for sync_partition_buffer() and require backend to only inspect but not modify buffers. so that we can fixup first before loading kernel. I\u0027ve added a note for this.",
+      "parentUuid": "29a8d936_b5d33d44",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 58
+      },
+      "revId": "f93f1c5805c1524f2292dc58ed4c5ba6731a7800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e09262d_3e1e24a0",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-08-06T16:34:47Z",
       "side": 1,
       "message": "Similar to above, would it be possible/feasible to re-order the buffer to [FDT, ramdisk, bootconfig, kernel] and then load the items left-to-right so that we avoid having to move big chunks like this? (Not for this CL, but if you think it\u0027s possible maybe we can file a tracking bug)",
+      "range": {
+        "startLine": 615,
+        "startChar": 16,
+        "endLine": 615,
+        "endChar": 96
+      },
+      "revId": "f93f1c5805c1524f2292dc58ed4c5ba6731a7800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e792d34_d25df161",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T18:44:59Z",
+      "side": 1,
+      "message": "FDT/bootconfig has another complication that for android 11 and lower, bootconfig needs to be added to FDT bootargs. However, bootconfig cannot be fixed up without first fixing up FDT as vendor required. Thus neither of their final size can be known independently. There\u0027ll need to be a back and forth relocation.",
+      "parentUuid": "6e09262d_3e1e24a0",
       "range": {
         "startLine": 615,
         "startChar": 16,
@@ -200,6 +344,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "480ee17d_4b217b5d",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T18:44:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e147b37_0cb55233",
+      "range": {
+        "startLine": 620,
+        "startChar": 41,
+        "endLine": 620,
+        "endChar": 67
+      },
+      "revId": "f93f1c5805c1524f2292dc58ed4c5ba6731a7800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d036cf5_ff3d3ee1",
@@ -223,6 +391,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee199f0f_a0b90b0b",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T18:44:59Z",
+      "side": 1,
+      "message": "Because I still need to separately udpate FDT after initial construction for updating  ramdisk address and appending bootconfig as bootarg so I keep the two oeprations separate.",
+      "parentUuid": "0d036cf5_ff3d3ee1",
+      "range": {
+        "startLine": 654,
+        "startChar": 0,
+        "endLine": 655,
+        "endChar": 84
+      },
+      "revId": "f93f1c5805c1524f2292dc58ed4c5ba6731a7800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83efa234_1c23e5d5",
@@ -236,6 +428,30 @@
       "writtenOn": "2025-08-06T16:34:47Z",
       "side": 1,
       "message": "optional: you could use a bitmask to consolidate this a little bit without hurting readability too much:\n\n```\nfor flags in ..\u003d0x07 {\n  let kernel_designated \u003d flags \u0026 0x01 !\u003d 0;\n  let ramdisk_designated \u003d flags \u0026 0x02 !\u003d 0;\n  let fdt_designated \u003d flags \u0026 0x04 !\u003d 0;\n  \n  ...\n}\n```\n\nFor 3 bools I think either way is fine, if we add any more I think the bitflags is cleaner",
+      "range": {
+        "startLine": 984,
+        "startChar": 0,
+        "endLine": 991,
+        "endChar": 31
+      },
+      "revId": "f93f1c5805c1524f2292dc58ed4c5ba6731a7800",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d96e3e1_8bca841d",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T18:44:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83efa234_1c23e5d5",
       "range": {
         "startLine": 984,
         "startChar": 0,
