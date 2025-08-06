@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f318f8e6_0e128b5f",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T08:50:05Z",
+      "side": 1,
+      "message": "Done. No longer needed.",
+      "parentUuid": "90d5e0b2_3eea4947",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "9bed997153c0d9342b5fe0495b4c6b23e6b20255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dc94440_f7c1f0bb",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-05T22:14:34Z",
       "side": 1,
       "message": "nit: can we name this something that matches the type better e.g. `boot_buffers` or just `buffers`? \"load\" is confusing here because it makes a reader think it\u0027s a `LoadedImages` type. (same through the rest of the file)",
+      "range": {
+        "startLine": 362,
+        "startChar": 4,
+        "endLine": 362,
+        "endChar": 8
+      },
+      "revId": "9bed997153c0d9342b5fe0495b4c6b23e6b20255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5abd46c9_016c9b86",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T08:50:05Z",
+      "side": 1,
+      "message": "Done. Changed to boot_buffer.",
+      "parentUuid": "1dc94440_f7c1f0bb",
       "range": {
         "startLine": 362,
         "startChar": 4,
@@ -98,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06278f71_8e02539c",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T08:50:05Z",
+      "side": 1,
+      "message": "Done. Obsolete.",
+      "parentUuid": "916cf379_9e94071e",
+      "range": {
+        "startLine": 367,
+        "startChar": 13,
+        "endLine": 367,
+        "endChar": 28
+      },
+      "revId": "9bed997153c0d9342b5fe0495b4c6b23e6b20255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cec7d33a_e2a52ad4",
@@ -115,6 +187,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac383ea_4b57eb7e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T08:50:05Z",
+      "side": 1,
+      "message": "Done. Added BootBufferLoader helper structure to handle buffer selection/partition.",
+      "parentUuid": "cec7d33a_e2a52ad4",
+      "revId": "9bed997153c0d9342b5fe0495b4c6b23e6b20255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2d0d483_812bd492",
@@ -128,6 +218,30 @@
       "writtenOn": "2025-08-05T22:14:34Z",
       "side": 1,
       "message": "I am really struggling to understand what\u0027s going on here as well, this feels like far too much complex logic for a test.\n\nIt\u0027s generally not worth it to exhaustively test an entire possible set of inputs, I would recommend instead just picking and choosing a few specific cases and testing them individually. If tests aren\u0027t quickly readable, it becomes difficult to be certain it\u0027s actually testing what you think it is, and test failures also are much harder to diagnose.",
+      "range": {
+        "startLine": 1081,
+        "startChar": 4,
+        "endLine": 1081,
+        "endChar": 83
+      },
+      "revId": "9bed997153c0d9342b5fe0495b4c6b23e6b20255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d79074_4cb729d8",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T08:50:05Z",
+      "side": 1,
+      "message": "The absence/presence of each kernel/ramdisk/fdt designated buffers cause the arithmetic and partitioning of general buffer to be very different. I think all of them are important to tests. I\u0027ve switched to hand code the list of possible combinations, which should be more straightforward.",
+      "parentUuid": "d2d0d483_812bd492",
       "range": {
         "startLine": 1081,
         "startChar": 4,
