@@ -84,6 +84,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34ad8cab_5f198566",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-06T20:59:30Z",
+      "side": 1,
+      "message": "This is something I recently learned was possible that sometimes makes `Fn` parameters cleaner. It\u0027s a judgement call on your part whether the result is better, but what do you think about using the method not wrapped in a lambda?\n\nE.g.\n```\nboot_version_len: boot_os_version.map_or(0, slice::len),\nboot_version: boot_os_version.map_or(null(), slice::as_ptr),\n...\n```",
+      "range": {
+        "startLine": 461,
+        "startChar": 20,
+        "endLine": 474,
+        "endChar": 96
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "664d5474_de184177",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 2
