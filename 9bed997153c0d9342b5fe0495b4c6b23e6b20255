@@ -205,6 +205,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b826f122_630f645e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T16:34:47Z",
+      "side": 1,
+      "message": "Ah that is incredible, really makes a difference reading through the code. Thank you!",
+      "parentUuid": "3ac383ea_4b57eb7e",
+      "revId": "9bed997153c0d9342b5fe0495b4c6b23e6b20255",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2d0d483_812bd492",
