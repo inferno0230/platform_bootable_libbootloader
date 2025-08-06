@@ -39,6 +39,30 @@
       },
       "revId": "844191f64e15e0a0d2fbb50bc8c1dda01489db5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b12d4eb_fdcebd03",
+        "filename": "gbl/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T20:49:29Z",
+      "side": 1,
+      "message": "Exactly, when you start the `gemini` tool it automatically looks for `GEMINI.md` in the working dir and uses it basically as a prompt seed to help guide the AI which help improve performance and accuracy.",
+      "parentUuid": "0cef1904_d98a9f81",
+      "range": {
+        "startLine": 79,
+        "startChar": 59,
+        "endLine": 81,
+        "endChar": 0
+      },
+      "revId": "844191f64e15e0a0d2fbb50bc8c1dda01489db5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
