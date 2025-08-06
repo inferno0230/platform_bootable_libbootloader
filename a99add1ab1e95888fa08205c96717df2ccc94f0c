@@ -34,6 +34,24 @@
       "parentUuid": "b85166f9_cbba722f",
       "revId": "a99add1ab1e95888fa08205c96717df2ccc94f0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7f431c_3d47a1f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-06T21:41:34Z",
+      "side": 1,
+      "message": "@dimorinny@google.com all the additional changes I wanted to add are in.",
+      "parentUuid": "b9e27677_80997282",
+      "revId": "a99add1ab1e95888fa08205c96717df2ccc94f0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
