@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f245795_db5fd45e",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T20:53:36Z",
+      "side": 1,
+      "message": "Apologies if we already discussed this, but why are we including the length if it\u0027s already guaranteed to be nul-terminated? It makes the struct quite a bit more complex for seemingly not much benefit.\n\nI guess I see some benefit for the digest since callers can immediately see whether the digest length is what they expect if we think that\u0027s something they want, but is it useful for the other fields as well?",
+      "range": {
+        "startLine": 660,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 62
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22d79f61_2ccc531b",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 2
@@ -14,6 +37,70 @@
       "writtenOn": "2025-08-06T19:58:05Z",
       "side": 1,
       "message": "@dpursell@google.com\n\nNull termination here and for other properties is a bit tricky. GBL [gets](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/gbl_avb/ops.rs;l\u003d154) non-null-terminated buffers, but we know for sure that they are followed by a null terminator inside the [vbmeta](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:external/avb/rust/src/descriptor/property.rs;l\u003d64-65) region we\u0027re pointing to.\n\nThis feels a bit fragile and implicit, and possibly violates Rust\u0027s safety assumptions. The possible solutions I see:\n\n1. Always return null-terminated data from [`get_property_value`](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:external/avb/rust/src/verify.rs;l\u003d115-126).\n2. Update the `get_property_value` comments to explicitly mention that the result buffer is guaranteed to be followed by a null terminator.\n\nI\u0027m leaning toward the first approach to ensures Rust safety and allow GBL to explicitly verify null termination. The only concern is that other `libavb-rust` users (`Virtualization`, at least) are already relying on this data being non-null-terminated, but it seems easily fixable.\n\nWhat’s your opinion?",
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbabd332_e4fe1f61",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T20:53:36Z",
+      "side": 1,
+      "message": "Hmm yeah that\u0027s a bit annoying. Part of the problem with guaranteeing nul termination is that property values aren\u0027t necessarily UTF-8, it\u0027s perfectly fine to provide arbitrary binary blobs as property values. So automatically sticking an additional `0x00` byte on the end of this data would be super confusing for use cases that aren\u0027t string data.\n\nWDYT about adding a CStr variant, e.g. for property descriptor APIs we would expose both a `get() -\u003e \u0026[u8]` which returns the raw bytes, and a `get_as_cstr() -\u003e \u003c\u0026CStr\u003e` which returns a CStr including the final nul terminator? The only tricky thing is if someone uses the cstr variant it will stop at the *first* nul byte i.e. is not guaranteed to be the full value. I guess we could just do `get_with_terminator() -\u003e \u0026[u8]` instead which always works and then it\u0027s up the caller to convert it to their desired type.\n\nTL;DR, I think we should provide both because always providing the terminator makes the API worse for non-string data.",
+      "parentUuid": "22d79f61_2ccc531b",
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664d5474_de184177",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T20:53:36Z",
+      "side": 1,
+      "message": "optional: could we get bindgen to generate a real Rust enum for these values instead so that we can get compile-time enforcement that we\u0027re handling all the cases? I think maybe the `--rustified-enum\u003d\u003ctypename\u003e` commandline flag might do the trick?",
+      "range": {
+        "startLine": 798,
+        "startChar": 8,
+        "endLine": 798,
+        "endChar": 74
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04cab40_06438e89",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T20:53:36Z",
+      "side": 1,
+      "message": "nit: usually with AVB the default error type is `Io`. `NotImplemented` is specific to the Rust bindings and can have some slightly different behaviors in certain cases e.g. might end up being a [no-op](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/rust/src/ops.rs;l\u003d81;drc\u003d26eaa0afb46fd0ff56287a8e568fea36ec673f53) rather than actually erroring out, which I don\u0027t think we would want here.",
+      "range": {
+        "startLine": 831,
+        "startChar": 25,
+        "endLine": 831,
+        "endChar": 39
+      },
       "revId": "44189b3aea0c054125a94f094190e648042c08d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
