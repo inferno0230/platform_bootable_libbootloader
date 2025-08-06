@@ -22,8 +22,9 @@ from typing import Tuple, Optional
 _BAZEL_REL_PATH = "prebuilts/kernel-build-tools/bazel/linux-x86_64/bazel"
 
 
-def _partition(lst: list[str], index: Optional[int]) \
-        -> Tuple[list[str], Optional[str], list[str]]:
+def _partition(
+    lst: list[str], index: Optional[int]
+) -> Tuple[list[str], Optional[str], list[str]]:
     """Returns the triple split by index.
 
     That is, return a tuple:
@@ -33,7 +34,7 @@ def _partition(lst: list[str], index: Optional[int]) \
     """
     if index is None:
         return lst[:], None, []
-    return lst[:index], lst[index], lst[index + 1:]
+    return lst[:index], lst[index], lst[index + 1 :]
 
 
 class BazelWrapper(object):
@@ -61,8 +62,9 @@ class BazelWrapper(object):
                 command_idx = idx
                 break
 
-        self.startup_options, self.command, remaining_args = _partition(bazel_args,
-                                                                        command_idx)
+        self.startup_options, self.command, remaining_args = _partition(
+            bazel_args, command_idx
+        )
 
         # Split command_args into `command_args -- target_patterns`
         dash_dash_idx = None
@@ -73,8 +75,9 @@ class BazelWrapper(object):
             # are not provided to the Bazel executable target.
             pass
 
-        self.command_args, self.dash_dash, self.target_patterns = _partition(remaining_args,
-                                                                             dash_dash_idx)
+        self.command_args, self.dash_dash, self.target_patterns = _partition(
+            remaining_args, dash_dash_idx
+        )
 
         self._parse_startup_options()
         self._parse_command_args()
@@ -82,8 +85,7 @@ class BazelWrapper(object):
 
     def add_startup_option_to_parser(self, parser):
         parser.add_argument(
-            "-h", "--help", action="store_true",
-            help="show this help message and exit"
+            "-h", "--help", action="store_true", help="show this help message and exit"
         )
 
     def _parse_startup_options(self):
@@ -98,17 +100,15 @@ class BazelWrapper(object):
         parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
         self.add_startup_option_to_parser(parser)
 
-        self.known_startup_options, self.user_startup_options = \
-            parser.parse_known_args(self.startup_options)
+        self.known_startup_options, self.user_startup_options = parser.parse_known_args(
+            self.startup_options
+        )
 
         self.absolute_out_dir = self.workspace_dir / "out"
-        self.absolute_user_root = \
-            self.absolute_out_dir / "bazel/output_user_root"
+        self.absolute_user_root = self.absolute_out_dir / "bazel/output_user_root"
 
         if self.known_startup_options.help:
-            self.transformed_startup_options = [
-                "--help"
-            ]
+            self.transformed_startup_options = ["--help"]
 
         if not self.known_startup_options.help:
             javatmp = self.absolute_out_dir / "bazel/javatmp"
@@ -132,18 +132,17 @@ class BazelWrapper(object):
 
         # TODO: Delete these args once build bots no longer specify them
         parser.add_argument(
-            "--make_jobs", metavar="JOBS", type=int, default=None,
-            help="unused")
+            "--make_jobs", metavar="JOBS", type=int, default=None, help="unused"
+        )
         parser.add_argument(
-            "--make_keep_going", action="store_true", default=False,
-            help="unused")
+            "--make_keep_going", action="store_true", default=False, help="unused"
+        )
         parser.add_argument(
-            "--repo_manifest", metavar="<repo_root>:<manifest.xml>",
-            help="unused")
+            "--repo_manifest", metavar="<repo_root>:<manifest.xml>", help="unused"
+        )
 
         # Skip startup options (before command) and target_patterns (after --)
-        _, self.transformed_command_args = parser.parse_known_args(
-            self.command_args)
+        _, self.transformed_command_args = parser.parse_known_args(self.command_args)
 
     def _add_extra_startup_options(self):
         """Adds extra startup options after command args are parsed."""
@@ -152,7 +151,8 @@ class BazelWrapper(object):
 
         if not self.known_startup_options.help:
             self.transformed_startup_options.append(
-                f"--output_user_root={self.absolute_user_root}")
+                f"--output_user_root={self.absolute_user_root}"
+            )
 
     def _build_final_args(self) -> list[str]:
         """Builds the final arguments for the subprocess."""
@@ -192,10 +192,8 @@ class BazelWrapper(object):
 
 def _bazel_wrapper_main():
     # <workspace_dir>/bootable/libbootloader/gbl/bazel.py
-    workspace_dir = (
-        pathlib.Path(__file__).resolve().parent.parent.parent.parent)
-    return BazelWrapper(workspace_dir=workspace_dir,
-                        bazel_args=sys.argv[1:]).run()
+    workspace_dir = pathlib.Path(__file__).resolve().parent.parent.parent.parent
+    return BazelWrapper(workspace_dir=workspace_dir, bazel_args=sys.argv[1:]).run()
 
 
 if __name__ == "__main__":

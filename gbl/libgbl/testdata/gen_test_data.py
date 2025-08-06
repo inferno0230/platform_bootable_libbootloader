@@ -169,7 +169,10 @@ def gen_android_test_dtb():
     out_dir = ANDROID_OUT
     # Generates base test device tree.
     gen_dtb(out_dir / "device_tree.dts", out_dir / "device_tree.dtb")
-    gen_dtb(out_dir / "device_tree_vendor_kernel.dts", out_dir / "device_tree_vendor_kernel.dtb")
+    gen_dtb(
+        out_dir / "device_tree_vendor_kernel.dts",
+        out_dir / "device_tree_vendor_kernel.dtb",
+    )
     # Generates dtb to be used inside boot/vendor_boot
     subprocess.run(
         [
