@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b9e3ce0_2ccb7303",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T21:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c222fae8_59ab4d75",
+      "range": {
+        "startLine": 737,
+        "startChar": 15,
+        "endLine": 737,
+        "endChar": 23
+      },
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bb3b1eb_f8007f84",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-06T21:07:33Z",
       "side": 1,
       "message": "Nit: double space between `disk` and `and`.",
+      "range": {
+        "startLine": 752,
+        "startChar": 53,
+        "endLine": 752,
+        "endChar": 63
+      },
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c69154_d141ada9",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T21:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bb3b1eb_f8007f84",
       "range": {
         "startLine": 752,
         "startChar": 53,
@@ -99,6 +147,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c51b7a5_731b0ed2",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T21:56:13Z",
+      "side": 1,
+      "message": "Done. Good idea. Added EFI_DEVICE_ERROR",
+      "parentUuid": "d158bb99_529fbda8",
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3ba19fa_c44b5ea7",
@@ -130,6 +196,24 @@
       "side": 1,
       "message": "Yes. An enum return instead of a bool for the protocol wrapper may be helpful, something like\n```\nenum EraseActionRequired {\n\tAlreadyErased,\n\tPhysicalErase,\n}\n```\nusing better names.",
       "parentUuid": "b3ba19fa_c44b5ea7",
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca119a1_ca9e95f6",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T21:56:13Z",
+      "side": 1,
+      "message": "Done. Thanks. Added `FastbootEraseAction` in ligbl",
+      "parentUuid": "ac8a1b69_a21dfd8a",
       "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -204,6 +288,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "244976b6_8fd74b12",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T21:56:13Z",
+      "side": 1,
+      "message": "Done. Clarified in the doc that this simply forward the partition argument from `fastboot erase \u003cpartition\u003e` as it is.",
+      "parentUuid": "f19f266b_9fc31e98",
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f6c4dc7_6f081997",
@@ -265,6 +367,30 @@
       "side": 1,
       "message": "Regardless of whether the message is sent as an INFO or logged to console, the phrasing is a little awkward. Try \"Skipping\" instead of \"Skips\".",
       "parentUuid": "f19f93fe_fd47c849",
+      "range": {
+        "startLine": 772,
+        "startChar": 33,
+        "endLine": 772,
+        "endChar": 66
+      },
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df87d00a_23ea7e99",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-06T21:56:13Z",
+      "side": 1,
+      "message": "Done. Makes sense. Removed.",
+      "parentUuid": "4392325f_711420be",
       "range": {
         "startLine": 772,
         "startChar": 33,
