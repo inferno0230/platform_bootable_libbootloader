@@ -112,10 +112,10 @@ impl Protocol<'_, GblAvbProtocol> {
             efi_call!(
                 self.interface()?.validate_vbmeta_public_key,
                 self.interface,
-                public_key.as_ptr() as *const _,
                 public_key.len(),
-                public_key_metadata.map_or(null(), |m| m.as_ptr() as *const _),
+                public_key.as_ptr() as *const _,
                 public_key_metadata.map_or(0, |m| m.len()),
+                public_key_metadata.map_or(null(), |m| m.as_ptr() as *const _),
                 &mut validation_status,
             )?
         }
@@ -188,17 +188,17 @@ impl Protocol<'_, GblAvbProtocol> {
         // * `self.interface()?` guarantees `self.interface` is non-null and points to a valid
         //   object established by `Protocol::new()`.
         // * `name` is a valid pointer to a null-terminated string used only within the call.
+        // * `value_buffer_size` holds a mutable reference to `usize`, used only within the call.
         // * `value_ptr` is either a valid pointer to a writable buffer or a null pointer, used only
         //   within the call
-        // * `value_buffer_size` holds a mutable reference to `usize`, used only within the call.
         unsafe {
             efi_call!(
                 @bufsize value_buffer_size,
                 self.interface()?.read_persistent_value,
                 self.interface,
                 name.as_ptr() as _,
-                value_ptr,
                 &mut value_buffer_size,
+                value_ptr,
             )?
         }
 
@@ -223,8 +223,8 @@ impl Protocol<'_, GblAvbProtocol> {
                 self.interface()?.write_persistent_value,
                 self.interface,
                 name.as_ptr() as _,
-                value_ptr,
                 value_len,
+                value_ptr,
             )?
         }
 
@@ -460,10 +460,10 @@ mod test {
         // C callback implementation that returns an error
         unsafe extern "efiapi" fn c_return_error(
             _: *mut GblEfiAvbProtocol,
-            public_key_ptr: *const u8,
             public_key_len: usize,
-            _metadata_ptr: *const u8,
+            public_key_ptr: *const u8,
             _metadata_len: usize,
+            _metadata_ptr: *const u8,
             validation_status_ptr: *mut GblEfiAvbKeyValidationStatus,
         ) -> EfiStatus {
             // SAFETY:
@@ -500,10 +500,10 @@ mod test {
         // C callback implementation that returns an error
         unsafe extern "efiapi" fn c_return_error(
             _: *mut GblEfiAvbProtocol,
-            _public_key_ptr: *const u8,
             _public_key_len: usize,
-            _metadata_ptr: *const u8,
+            _public_key_ptr: *const u8,
             _metadata_len: usize,
+            _metadata_ptr: *const u8,
             _validation_status_ptr: *mut GblEfiAvbKeyValidationStatus,
         ) -> EfiStatus {
             EFI_STATUS_INVALID_PARAMETER
@@ -750,15 +750,15 @@ mod test {
         ///
         /// # Safety:
         /// * Caller must guaranteed that `name` points to a valid null-terminated string.
-        /// * Caller must guaranteed that `value` points to non-null `value_size` sized bytes
-        ///   buffer.
         /// * Caller must guaranteed that `value_size` points to a valid usize available to write
         ///   value buffer.
+        /// * Caller must guaranteed that `value` points to non-null `value_size` sized bytes
+        ///   buffer.
         unsafe extern "efiapi" fn c_read_persistent_value_success(
             _: *mut GblEfiAvbProtocol,
             name: *const u8,
-            value: *mut u8,
             value_size: *mut usize,
+            value: *mut u8,
         ) -> EfiStatus {
             assert_eq!(
                 // SAFETY:
@@ -809,8 +809,8 @@ mod test {
         unsafe extern "efiapi" fn c_read_persistent_value_buffer_too_small(
             _: *mut GblEfiAvbProtocol,
             _: *const u8,
-            _: *mut u8,
             value_size: *mut usize,
+            _: *mut u8,
         ) -> EfiStatus {
             // SAFETY:
             // * `value_size` is a valid non-null pointer to `usize` value.
@@ -847,8 +847,8 @@ mod test {
         unsafe extern "efiapi" fn c_write_persistent_value_success(
             _: *mut GblEfiAvbProtocol,
             name: *const u8,
-            value: *const u8,
             value_size: usize,
+            value: *const u8,
         ) -> EfiStatus {
             assert_eq!(
                 // SAFETY:
@@ -890,8 +890,8 @@ mod test {
         unsafe extern "efiapi" fn c_write_persistent_value_delete(
             _: *mut GblEfiAvbProtocol,
             name: *const u8,
-            value: *const u8,
             value_size: usize,
+            value: *const u8,
         ) -> EfiStatus {
             assert_eq!(
                 // SAFETY:
@@ -927,8 +927,8 @@ mod test {
         unsafe extern "efiapi" fn c_write_persistent_value_error(
             _: *mut GblEfiAvbProtocol,
             name: *const u8,
-            _: *const u8,
             _: usize,
+            _: *const u8,
         ) -> EfiStatus {
             assert_eq!(
                 // SAFETY:
