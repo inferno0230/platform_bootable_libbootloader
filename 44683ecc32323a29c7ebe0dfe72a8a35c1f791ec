@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccd8b39_fd9b954e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T20:10:10Z",
+      "side": 1,
+      "message": "LGTM, but let\u0027s wait to submit along with breaking changes from @dovs@google.com and @dimorinny@google.com so we can do them all at once.",
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c222fae8_59ab4d75",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T20:10:10Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 737,
+        "startChar": 15,
+        "endLine": 737,
+        "endChar": 23
+      },
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb5c75b_fd3bcf5d",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T20:10:10Z",
+      "side": 1,
+      "message": "Should we allow some error code for when there was some device-specific action that needed to be taken but it failed? It doesn\u0027t really have to be a specific return code, we could just say \"Other\" or something like that.",
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6c4dc7_6f081997",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T20:10:10Z",
+      "side": 1,
+      "message": "optional: IMO this is more of a console log than a fastboot INFO message, I think it might be confusing for a user to see this and they really won\u0027t care what the device is actually doing",
+      "range": {
+        "startLine": 772,
+        "startChar": 33,
+        "endLine": 772,
+        "endChar": 66
+      },
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
