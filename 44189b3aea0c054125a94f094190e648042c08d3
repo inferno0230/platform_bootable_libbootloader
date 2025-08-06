@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9540556_aa2ec3c0",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T20:59:06Z",
+      "side": 1,
+      "message": "nit: I\u0027m not sure if this is finalized yet, but the recommendation in go/gbl-protocol-backcompat by @dovs@google.com is to always use `Reserved` or `ReservedN` for these unused fields - maybe `Reserved0` here?",
+      "range": {
+        "startLine": 631,
+        "startChar": 17,
+        "endLine": 631,
+        "endChar": 23
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f245795_db5fd45e",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 2
