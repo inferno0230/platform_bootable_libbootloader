@@ -111,6 +111,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45c0affb_3402b29f",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T20:35:03Z",
+      "side": 1,
+      "message": "My 2c: I think it\u0027s better to be consistent within a given protocol, so we should keep this ordering for now and then switch this whole file over at once. Similar to how styleguides always recommend to be consistent with surrounding code even if it violates overall guidelines.",
+      "parentUuid": "a8eff164_776f692d",
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f6c4dc7_6f081997",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 3
