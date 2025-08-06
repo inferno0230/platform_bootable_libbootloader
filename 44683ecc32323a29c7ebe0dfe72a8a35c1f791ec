@@ -127,6 +127,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f3a9ad_e4068a76",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-06T20:39:09Z",
+      "side": 1,
+      "message": "Makes sense, thanks for clarification.",
+      "parentUuid": "45c0affb_3402b29f",
+      "revId": "44683ecc32323a29c7ebe0dfe72a8a35c1f791ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f6c4dc7_6f081997",
