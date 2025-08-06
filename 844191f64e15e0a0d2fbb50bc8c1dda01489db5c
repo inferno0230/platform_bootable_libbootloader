@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1810657f_a767db95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T19:55:25Z",
+      "side": 1,
+      "message": "Seems to work decently well for a first pass, I asked Gemini to summarize GBL and then list the UEFI protocols it uses and it gave me a pretty reasonable response to both.",
+      "revId": "844191f64e15e0a0d2fbb50bc8c1dda01489db5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
