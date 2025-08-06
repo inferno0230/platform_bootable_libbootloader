@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad59b696_25f9d643",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-06T21:55:41Z",
+      "side": 1,
+      "message": "Nit: doesn\u0027t",
+      "range": {
+        "startLine": 747,
+        "startChar": 59,
+        "endLine": 747,
+        "endChar": 64
+      },
+      "revId": "681b0af4956249a8f64900c65d509a4cf755a3f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
