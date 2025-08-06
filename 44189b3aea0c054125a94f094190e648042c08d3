@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d79f61_2ccc531b",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-06T19:58:05Z",
+      "side": 1,
+      "message": "@dpursell@google.com\n\nNull termination here and for other properties is a bit tricky. GBL [gets](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/gbl_avb/ops.rs;l\u003d154) non-null-terminated buffers, but we know for sure that they are followed by a null terminator inside the [vbmeta](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:external/avb/rust/src/descriptor/property.rs;l\u003d64-65) region we\u0027re pointing to.\n\nThis feels a bit fragile and implicit, and possibly violates Rust\u0027s safety assumptions. The possible solutions I see:\n\n1. Always return null-terminated data from [`get_property_value`](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:external/avb/rust/src/verify.rs;l\u003d115-126).\n2. Update the `get_property_value` comments to explicitly mention that the result buffer is guaranteed to be followed by a null terminator.\n\nI\u0027m leaning toward the first approach to ensures Rust safety and allow GBL to explicitly verify null termination. The only concern is that other `libavb-rust` users (`Virtualization`, at least) are already relying on this data being non-null-terminated, but it seems easily fixable.\n\nWhat’s your opinion?",
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
