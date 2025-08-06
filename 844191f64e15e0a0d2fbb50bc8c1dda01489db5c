@@ -87,6 +87,30 @@
       },
       "revId": "844191f64e15e0a0d2fbb50bc8c1dda01489db5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f91b2d8_d2409b51",
+        "filename": "gbl/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-06T20:52:15Z",
+      "side": 1,
+      "message": "Clarified this text as well to indicate I\u0027m talking about the URL for installation instructions, not the GEMINI.md readme. Thanks!",
+      "parentUuid": "bf653104_144919e7",
+      "range": {
+        "startLine": 79,
+        "startChar": 59,
+        "endLine": 81,
+        "endChar": 0
+      },
+      "revId": "844191f64e15e0a0d2fbb50bc8c1dda01489db5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
