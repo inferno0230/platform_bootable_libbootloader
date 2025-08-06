@@ -16,6 +16,29 @@
       "message": "Seems to work decently well for a first pass, I asked Gemini to summarize GBL and then list the UEFI protocols it uses and it gave me a pretty reasonable response to both.",
       "revId": "844191f64e15e0a0d2fbb50bc8c1dda01489db5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cef1904_d98a9f81",
+        "filename": "gbl/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-06T20:47:50Z",
+      "side": 1,
+      "message": "Is the text in `GEMINI.md` considered the installation instructions for the cli, or is that something else?\nI\u0027m guessing that `GEMINI.md` is not (primarily) intended to be read by humans and is instead an elaborate prompt.",
+      "range": {
+        "startLine": 79,
+        "startChar": 59,
+        "endLine": 81,
+        "endChar": 0
+      },
+      "revId": "844191f64e15e0a0d2fbb50bc8c1dda01489db5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
