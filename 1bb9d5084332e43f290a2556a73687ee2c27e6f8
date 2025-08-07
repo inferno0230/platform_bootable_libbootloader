@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc1a2667_f83278bc",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-07T16:04:57Z",
+      "side": 1,
+      "message": "@rammuthiah@google.com. We\u0027ll be providing the current download data when checking fastboot command permission with backend. I think this might be able to solve the vendor\u0027s request for verifying images before flash.",
+      "range": {
+        "startLine": 714,
+        "startChar": 0,
+        "endLine": 716,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0396eca2_1fcc6a06",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_protocol.md",
+              "range": {
+                "startLine": 716,
+                "startChar": 0,
+                "endLine": 717,
+                "endChar": 0
+              },
+              "replacement": "such as `fastboot flash`. For example, this can be used to verify the image\nbefore flashing.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bb9d5084332e43f290a2556a73687ee2c27e6f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
