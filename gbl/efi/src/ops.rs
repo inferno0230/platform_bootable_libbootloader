@@ -79,28 +79,6 @@ use zerocopy::IntoBytes;
 // name length in GBL ops.
 const_assert_eq!(PARTITION_NAME_LEN_U16 as usize, IMAGE_NAME_MAX_LEN);
 
-fn to_avb_validation_status_or_panic(status: GblEfiAvbKeyValidationStatus) -> KeyValidationStatus {
-    match status {
-        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_VALID => KeyValidationStatus::Valid,
-        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_VALID_CUSTOM_KEY => {
-            KeyValidationStatus::ValidCustomKey
-        }
-        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_INVALID => KeyValidationStatus::Invalid,
-        _ => panic!("Unrecognized avb key validation status: {}", status),
-    }
-}
-
-fn avb_color_to_efi_color(color: BootStateColor) -> u32 {
-    // bindgen may make enum i32 or u32. because we only care about bits, cast to u32 is ok.
-    (match color {
-        BootStateColor::Green => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_GREEN,
-        BootStateColor::Yellow => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_YELLOW,
-        BootStateColor::Orange => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_ORANGE,
-        BootStateColor::RedEio => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_RED_EIO,
-        BootStateColor::Red => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_RED,
-    }) as _
-}
-
 fn dt_component_to_efi_dt(component: &DeviceTreeComponent) -> GblEfiVerifiedDeviceTree {
     let metadata = component.metadata.unwrap_or_default();
 
@@ -130,28 +108,6 @@ fn dt_component_to_efi_dt(component: &DeviceTreeComponent) -> GblEfiVerifiedDevi
         },
         device_tree: component.dt.as_ptr() as _,
         selected: component.selected,
-    }
-}
-
-fn efi_error_to_avb_error(error: Error) -> AvbIoError {
-    match error {
-        // EFI_STATUS_OUT_OF_RESOURCES
-        Error::OutOfResources => AvbIoError::Oom,
-        // EFI_STATUS_DEVICE_ERROR
-        Error::DeviceError => AvbIoError::Io,
-        // EFI_STATUS_NOT_FOUND
-        Error::NotFound => AvbIoError::NoSuchValue,
-        // EFI_STATUS_END_OF_FILE
-        Error::EndOfFile => AvbIoError::RangeOutsidePartition,
-        // EFI_STATUS_INVALID_PARAMETER
-        Error::InvalidInput => AvbIoError::InvalidValueSize,
-        // EFI_STATUS_BUFFER_TOO_SMALL
-        Error::BufferTooSmall(required) => {
-            AvbIoError::InsufficientSpace(required.unwrap_or_default())
-        }
-        // EFI_STATUS_UNSUPPORTED
-        Error::Unsupported => AvbIoError::NotImplemented,
-        _ => AvbIoError::NotImplemented,
     }
 }
 
@@ -501,6 +457,7 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
             Ok(protocol) => protocol
                 .handle_verification_result(&GblEfiAvbVerificationResult {
                     color: avb_color_to_efi_color(color),
+                    reserved1: Default::default(),
                     digest: digest.map_or(null(), |p| p.as_ptr() as _),
                     boot_version: boot_os_version.map_or(null(), |p| p.as_ptr()),
                     boot_security_patch: boot_security_patch.map_or(null(), |p| p.as_ptr()),
@@ -508,6 +465,7 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
                     system_security_patch: system_security_patch.map_or(null(), |p| p.as_ptr()),
                     vendor_version: vendor_os_version.map_or(null(), |p| p.as_ptr()),
                     vendor_security_patch: vendor_security_patch.map_or(null(), |p| p.as_ptr()),
+                    reserved2: Default::default(),
                 })
                 .map_err(efi_error_to_avb_error),
             _ => Ok(()),
@@ -826,6 +784,50 @@ fn gbl_to_efi_boot_mode(mode: RebootMode) -> GblEfiBootMode {
         RebootMode::Recovery => efi_types::GBL_EFI_BOOT_MODE_RECOVERY,
         RebootMode::FastbootD => efi_types::GBL_EFI_BOOT_MODE_FASTBOOTD,
         RebootMode::Bootloader => efi_types::GBL_EFI_BOOT_MODE_BOOTLOADER,
+    }
+}
+
+fn to_avb_validation_status_or_panic(status: GblEfiAvbKeyValidationStatus) -> KeyValidationStatus {
+    match status {
+        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_VALID => KeyValidationStatus::Valid,
+        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_VALID_CUSTOM_KEY => {
+            KeyValidationStatus::ValidCustomKey
+        }
+        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_INVALID => KeyValidationStatus::Invalid,
+        _ => panic!("Unrecognized avb key validation status: {}", status),
+    }
+}
+
+fn avb_color_to_efi_color(color: BootStateColor) -> u32 {
+    // bindgen may make enum i32 or u32. because we only care about bits, cast to u32 is ok.
+    (match color {
+        BootStateColor::Green => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_GREEN,
+        BootStateColor::Yellow => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_YELLOW,
+        BootStateColor::Orange => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_ORANGE,
+        BootStateColor::RedEio => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_RED_EIO,
+        BootStateColor::Red => efi_types::GBL_EFI_AVB_BOOT_STATE_COLOR_RED,
+    }) as _
+}
+
+fn efi_error_to_avb_error(error: Error) -> AvbIoError {
+    match error {
+        // EFI_STATUS_OUT_OF_RESOURCES
+        Error::OutOfResources => AvbIoError::Oom,
+        // EFI_STATUS_DEVICE_ERROR
+        Error::DeviceError => AvbIoError::Io,
+        // EFI_STATUS_NOT_FOUND
+        Error::NotFound => AvbIoError::NoSuchValue,
+        // EFI_STATUS_END_OF_FILE
+        Error::EndOfFile => AvbIoError::RangeOutsidePartition,
+        // EFI_STATUS_INVALID_PARAMETER
+        Error::InvalidInput => AvbIoError::InvalidValueSize,
+        // EFI_STATUS_BUFFER_TOO_SMALL
+        Error::BufferTooSmall(required) => {
+            AvbIoError::InsufficientSpace(required.unwrap_or_default())
+        }
+        // EFI_STATUS_UNSUPPORTED
+        Error::Unsupported => AvbIoError::NotImplemented,
+        _ => AvbIoError::Io,
     }
 }
 
