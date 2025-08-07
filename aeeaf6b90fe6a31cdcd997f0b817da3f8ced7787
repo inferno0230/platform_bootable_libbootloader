@@ -3,6 +3,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d072c38_3ad2bec3",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-07T20:53:45Z",
+      "side": 1,
+      "message": "Let\u0027s keep it as `0x00000001` for this CL, I\u0027m going to bump it to `0x00000002` once I merge couple of braking changes. The same for other protocols. I guess we don\u0027t need to bump all of them?",
+      "fixSuggestions": [
+        {
+          "fixId": "85c9f7cc_f9dc3502",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "#define GBL_EFI_AVB_PROTOCOL_REVISION 0x00000001\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aeeaf6b90fe6a31cdcd997f0b817da3f8ced7787",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e1cb745_0375b895",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
         "patchSetId": 1
