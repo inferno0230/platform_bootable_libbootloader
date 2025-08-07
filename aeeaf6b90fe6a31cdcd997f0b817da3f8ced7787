@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1cb745_0375b895",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-07T20:51:31Z",
+      "side": 1,
+      "message": "Do we need a 32 bytes of zero prefix to be mentioned here? It\u0027s always going to be 0 since only latest 32 bits are getting used. Could we just drop them here as it done for [BlockIo](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/Protocol/BlockIo.h#L202-L204)?\n\nAlso `0x00030000` means 3.0 since the first 2 bytes are major, so I guess it should be `0x00000003`?",
+      "revId": "aeeaf6b90fe6a31cdcd997f0b817da3f8ced7787",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

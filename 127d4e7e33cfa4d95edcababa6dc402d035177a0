@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6b293c_d8ed79b0",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-07T20:51:31Z",
+      "side": 0,
+      "message": "This note is useful before we do the first official release (switch to `0x00010000`). Could you keep it here and add it for other protocols?",
+      "revId": "127d4e7e33cfa4d95edcababa6dc402d035177a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
