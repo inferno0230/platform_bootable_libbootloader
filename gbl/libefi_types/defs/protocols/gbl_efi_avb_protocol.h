@@ -31,7 +31,7 @@
 
 #include "types.h"
 
-const uint64_t GBL_EFI_AVB_PROTOCOL_REVISION = 0x00000001;
+const uint64_t GBL_EFI_AVB_PROTOCOL_REVISION = 0x00000003;
 
 // Os boot state color.
 //
@@ -82,7 +82,7 @@ typedef struct {
 
 typedef struct GblEfiAvbProtocol {
   // Revision of the protocol supported.
-  // Currently must contain 0x00000002000000000
+  // Currently must contain 0x00000003
   uint64_t revision;
 
   EfiStatus (*read_partitions_to_verify)(

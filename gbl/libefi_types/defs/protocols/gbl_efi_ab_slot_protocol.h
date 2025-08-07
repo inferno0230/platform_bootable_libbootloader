@@ -75,7 +75,7 @@ typedef struct {
 
 typedef struct GblEfiABSlotProtocol {
   // Revision of the protocol supported.
-  // Currently must contain 0x000003000000
+  // Currently must contain 0x00000003
   uint64_t revision;
   // Slot metadata query methods
   EfiStatus (*load_boot_data)(struct GblEfiABSlotProtocol* self,

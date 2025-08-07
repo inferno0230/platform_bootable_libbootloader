@@ -192,6 +192,16 @@ However, without these protocols GBL will be missing key features such as
 USB fastboot and verified boot, so production targets and more full-featured dev
 boards will need to implement them.
 
+Note: All GBL custom protocols have, as their first field, a 64 bit revision field.
+The semantics of the field are explained by the following macros:
+```c
+#define GBL_PROTOCOL_MAJOR_REV(x) (((x) & 0xFFFF0000) >> 16)
+#define GBL_PROTOCOL_MINOR_REV(x) ((x) & 0xFFFF)
+```
+
+The minor revision is the 2 least significant bytes, and the major revision is the
+second 2 least significant bytes.
+
 ### GblFastbootProtocol
 
 * [`GBL_EFI_FASTBOOT_PROTOCOL`](./gbl_efi_fastboot_protocol.md)

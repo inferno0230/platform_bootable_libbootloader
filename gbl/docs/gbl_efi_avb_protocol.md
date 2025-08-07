@@ -64,6 +64,8 @@ typedef struct _GBL_EFI_AVB_PROTOCOL {
 The revision to which the `GBL_EFI_AVB_PROTOCOL` adheres. All future revisions
 must be backwards compatible. If a future version is not backwards compatible,
 a different GUID must be used.
+The least significant 2 bytes denote the minor version,
+and the next least significant 2 bytes denote the major version.
 
 #### ReadPartitionsToVerify
 

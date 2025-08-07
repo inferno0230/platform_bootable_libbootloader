@@ -78,7 +78,7 @@ typedef enum GBL_EFI_FASTBOOT_PARTITION_PERMISSION_FLAGS {
 
 typedef struct GblEfiFastbootProtocol {
   // Revision of the protocol supported.
-  // Currently must contain 0x0000000300000000
+  // Currently must contain 0x00000003
   uint64_t revision;
   // Null-terminated UTF-8 encoded string
   char8_t serial_number[GBL_EFI_FASTBOOT_SERIAL_NUMBER_MAX_LEN_UTF8];

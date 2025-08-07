@@ -30,7 +30,7 @@
 
 #include "types.h"
 
-const uint64_t GBL_EFI_IMAGE_LOADING_PROTOCOL_REVISION = 0x00010000;
+const uint64_t GBL_EFI_IMAGE_LOADING_PROTOCOL_REVISION = 0x00000001;
 
 #define PARTITION_NAME_LEN_U16 36
 
@@ -62,7 +62,7 @@ typedef struct GblEfiImageBuffer {
 
 typedef struct GblEfiImageLoadingProtocol {
   // Revision of the protocol supported.
-  // Currently must contain 0x0000000300000000
+  // Currently must contain 0x00000003
   uint64_t revision;
   EfiStatus (*get_buffer)(struct GblEfiImageLoadingProtocol* self,
                           const GblEfiImageInfo* ImageInfo,

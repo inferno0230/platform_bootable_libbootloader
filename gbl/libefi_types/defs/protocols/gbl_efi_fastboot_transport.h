@@ -38,7 +38,7 @@ typedef enum GBL_EFI_FASTBOOT_RX_MODE {
 
 typedef struct GblEfiFastbootTransportProtocol {
   // Revision of the protocol supported.
-  // Currently must contain 0x0000000300000000
+  // Currently must contain 0x00000003
   uint64_t revision;
   const char* description;
   EfiStatus (*start)(struct GblEfiFastbootTransportProtocol* self);

@@ -32,8 +32,11 @@ implementation such as USB/TCP or other custom channels.
 ### Revision Number
 
 ```c
-#define GBL_EFI_FASTBOOT_TRANSPORT_PROTOCOL_REVISION 0x00000000
+#define GBL_EFI_FASTBOOT_TRANSPORT_PROTOCOL_REVISION 0x00000003
 ```
+
+Note: Revisions below 0x00010000 indicate that the protocol is not yet stable,
+and backward compatibility is not guaranteed.
 
 ### Protocol Interface Structure
 
@@ -56,6 +59,8 @@ typedef struct _GBL_EFI_FASTBOOT_TRANSPORT_PROTOCOL {
 The revision to which the GBL_EFI_FASTBOOT_TRANSPORT_PROTOCOL adheres. All future
 revisions must be backwards compatible. If a future version is not backwards
 compatible, a different GUID must be used.
+The least significant 2 bytes denote the minor version,
+and the next least significant 2 bytes denote the major version.
 
 #### **Description**
 A static null-terminated ASCII string that describes the transport.
