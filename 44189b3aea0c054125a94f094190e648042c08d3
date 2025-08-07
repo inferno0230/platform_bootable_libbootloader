@@ -266,6 +266,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce97503_3321d02b",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-07T20:57:28Z",
+      "side": 1,
+      "message": "My mistake, it seems like it\u0027s difficult/impossible to reference the slice primitive by the \u0027slice\u0027 name. The above trick definitely works with Option, Result, and similar.\n\nThe pattern that would be for required for slices looks like\n```\n    let x \u003d Some([0u8; 10].as_slice());\n    println!(\"If x, x.len() \u003d {}\", x.map(\u0026\u003c[u8]\u003e::len).unwrap_or(0));\n```\nwhich is definitely not an improvement.",
+      "parentUuid": "5dfac8e6_2337497e",
+      "range": {
+        "startLine": 461,
+        "startChar": 20,
+        "endLine": 474,
+        "endChar": 96
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "664d5474_de184177",
