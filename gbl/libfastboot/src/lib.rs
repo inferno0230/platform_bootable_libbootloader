@@ -460,6 +460,17 @@ pub trait FastbootImplementation {
         lock_state: LockState,
     ) -> CommandResult<()>;
 
+    /// Checks whether a command is allowed.
+    async fn is_command_allowed(&mut self, cmd: &str) -> CommandResult<bool>;
+
+    /// Provided method. Calls `Self::is_command_allowed`. Returns error is command is not allowed.
+    async fn check_command_allowed(&mut self, cmd: &str) -> CommandResult<()> {
+        match self.is_command_allowed(cmd).await {
+            Ok(false) => Err("Command rejected by platform".into()),
+            v => v.map(|_| ()),
+        }
+    }
+
     // TODO(b/322540167): Add methods for other commands.
 }
 
@@ -1052,6 +1063,10 @@ pub async fn process_next_command(
         transport.send_packet(fastboot_fail!(packet, "Invalid Command")).await?;
         return Ok(false);
     };
+    if let Err(e) = fb_impl.check_command_allowed(cmd_str).await {
+        transport.send_packet(fastboot_fail!(packet, "{}", e.to_str())).await?;
+        return Ok(false);
+    }
     let mut args = cmd_str.split(':');
     let Some(cmd) = args.next() else {
         return transport.send_packet(fastboot_fail!(packet, "No command")).await.map(|_| false);
@@ -1173,6 +1188,8 @@ mod test {
         active_slot: Option<String>,
         boot_result: Option<CommandResult<()>>,
         last_set_lock_call: Option<(LockType, LockState)>,
+        last_is_command_allowed_call: String,
+        is_command_allowed: Option<bool>,
     }
 
     impl FastbootImplementation for FastbootTest {
@@ -1295,6 +1312,11 @@ mod test {
         ) -> CommandResult<()> {
             self.last_set_lock_call = Some((lock_type, lock_state));
             Ok(())
+        }
+
+        async fn is_command_allowed(&mut self, cmd: &str) -> CommandResult<bool> {
+            self.last_is_command_allowed_call = cmd.into();
+            Ok(self.is_command_allowed.unwrap_or(true))
         }
     }
 
@@ -2015,5 +2037,19 @@ mod test {
             fastboot_impl.last_set_lock_call,
             Some((LockType::Critical, LockState::Unlocked))
         );
+    }
+
+    #[test]
+    fn test_is_command_allowed() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        fastboot_impl.is_command_allowed = Some(false);
+        let mut transport = TestTransport::new();
+        transport.add_input(b"getvar all");
+        block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
+        assert_eq!(
+            transport.out_queue,
+            VecDeque::<Vec<u8>>::from([b"FAILCommand rejected by platform".into()])
+        );
+        assert_eq!(&fastboot_impl.last_is_command_allowed_call, "getvar all");
     }
 }
