@@ -43,7 +43,7 @@ preserved across warm reboots, but may not survive a cold reboot of the device.
 ### Protocol Revision
 
 ```c
-#define GBL_EFI_AB_SLOT_PROTOCOL_REVISION 0x0000000300000000
+#define GBL_EFI_AB_SLOT_PROTOCOL_REVISION 0x0000000000030000
 ```
 
 ### Protocol Interface Structure
@@ -72,6 +72,8 @@ typedef struct GBL_EFI_AB_SLOT_PROTOCOL {
 The revision to which the `GBL_EFI_AB_SLOT_PROTOCOL` adheres.
 All future version must be backwards compatible.
 If a future version is not backwards compatible, a different GUID must be used.
+The least significant 2 bytes denote the minor version,
+and the next least significant 2 bytes denote the major version.
 
 **LoadBootData**
 
