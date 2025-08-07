@@ -516,6 +516,15 @@ pub trait GblOps<'a, 'd> {
     /// On success returns Ok(action), where `action` represents the action the caller should take
     fn fastboot_vendor_erase(&mut self, _part: &str) -> Result<FastbootEraseAction, Error>;
 
+    /// Checks if the given fastboot command is allowed.
+    ///
+    /// Returns Ok(true) is allowed, Ok(false) if disallowed.
+    fn fastboot_is_command_allowed(
+        &mut self,
+        cmd: &str,
+        download: &mut [u8],
+    ) -> Result<bool, Error>;
+
     /// Returns a [SlotsMetadata] for the platform.
     fn slots_metadata(&mut self) -> Result<SlotsMetadata, Error>;
 
@@ -956,6 +965,11 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         unreachable!();
     }
 
+    fn fastboot_is_command_allowed(&mut self, _: &str, _: &mut [u8]) -> Result<bool, Error> {
+        // Ramboot should not need this.
+        unreachable!();
+    }
+
     fn get_profiling_backend(&self) -> impl ProfileBackend {
         self.ops.get_profiling_backend()
     }
@@ -1164,6 +1178,10 @@ pub(crate) mod test {
         /// Handler for `Self::vendor_erase`
         pub vendor_erase_handler:
             Option<&'a mut dyn FnMut(&str) -> Result<FastbootEraseAction, Error>>,
+
+        /// Handler for `Self::fastboot_is_command_allowed`.
+        pub fastboot_is_command_allowed_handler:
+            Option<&'a mut dyn FnMut(&str, &mut [u8]) -> Result<bool, Error>>,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -1582,6 +1600,17 @@ pub(crate) mod test {
                 .as_mut()
                 .map(|v| v(part))
                 .unwrap_or(Ok(FastbootEraseAction::EraseAsPhysicalPartition))
+        }
+
+        fn fastboot_is_command_allowed(
+            &mut self,
+            cmd: &str,
+            download: &mut [u8],
+        ) -> Result<bool, Error> {
+            self.fastboot_is_command_allowed_handler
+                .as_mut()
+                .map(|v| v(cmd, download))
+                .unwrap_or(Ok(true))
         }
 
         fn slots_metadata(&mut self) -> Result<SlotsMetadata, Error> {
