@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9f50ccf_47c3d31b",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-07T23:55:56Z",
+      "side": 1,
+      "message": "Thanks of taking care of pvmfw!\n\nCould we keep this call inside `mod.rs` (rather than moving it to `load.rs`), and instead only move the kernel (pvmfw) extraction logic from `pvmfw_place_in_memory` to here to expose it as a partition slice within `LoadedImages`?\n\nThe main reason is that, in addition to the actual pvmfw payload, we also need to append a configuration that will be provided later via the AVF protocol. Since that happens later in the flow, we can\u0027t yet determine how much space will be needed — so it\u0027s too early to finalize the layout here in case of `general_load` flow (so no designated buffer is provided).",
+      "revId": "7a9abe533d62d028c0723fc73debb470b6407b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3c2a45f_5e82505c",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 4
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "I\u0027ll let @dimorinny@google.com decide. IIRC there was an issue that the board doesn\u0027t like the memory we allocate for it.",
       "parentUuid": "a3c2a45f_5e82505c",
+      "range": {
+        "startLine": 242,
+        "startChar": 7,
+        "endLine": 242,
+        "endChar": 17
+      },
+      "revId": "7a9abe533d62d028c0723fc73debb470b6407b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f7c0eb_e8975b40",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-07T23:55:56Z",
+      "side": 1,
+      "message": "The problem turned to be related to bootconfig duplications (not allocation) and already got fixed by this [CL](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3610460), so we can remove this check. Confirmed `sun` is booted with this CL after I removed it.",
+      "parentUuid": "b04c321c_83ea2db1",
       "range": {
         "startLine": 242,
         "startChar": 7,
