@@ -16,6 +16,24 @@
       "message": "This note is useful before we do the first official release (switch to `0x00010000`). Could you keep it here and add it for other protocols?",
       "revId": "127d4e7e33cfa4d95edcababa6dc402d035177a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d925ecb_3e2eb726",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-07T21:57:22Z",
+      "side": 0,
+      "message": "If we are asserting that 0x00010000 is the first official release, then the version to set in this CL is 0x00001000 or 0x00003000. We haven\u0027t been consistent about using the minor version and having a major version of 0.",
+      "parentUuid": "dd6b293c_d8ed79b0",
+      "revId": "127d4e7e33cfa4d95edcababa6dc402d035177a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
