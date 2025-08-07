@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "600e6b8f_38650bdf",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-07T20:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3c24645_a07753ae",
+      "range": {
+        "startLine": 631,
+        "startChar": 17,
+        "endLine": 631,
+        "endChar": 23
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f245795_db5fd45e",
@@ -73,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85434c99_e779ca9f",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-07T20:41:36Z",
+      "side": 1,
+      "message": "I do remember that we had a discussion with you and Dov and decided that relying on null terminator may be to fragile. But in this case since it\u0027s `IN` params and guaranteed to be null-terminated ASCII, we can avoid that. Removed len arguments, updated CL description.\n\n\u003e I guess I see some benefit for the digest since callers can immediately see whether the digest length is what they expect if we think that\u0027s something they want\n\nActually since it\u0027s ensured to be null terminated ASCII as well, we can be consistent here and not provide len as well. FW side can always call into `AsciiStrLen` to check the actual len.",
+      "parentUuid": "0f245795_db5fd45e",
+      "range": {
+        "startLine": 660,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 62
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2390e5fe_870eb257",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 2
@@ -84,6 +132,30 @@
       "writtenOn": "2025-08-06T21:13:00Z",
       "side": 1,
       "message": "Is this base64 encoded, or more like \"598ACDF\"?",
+      "range": {
+        "startLine": 666,
+        "startChar": 10,
+        "endLine": 667,
+        "endChar": 13
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2fa53f_e8cd2ae0",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-07T20:41:36Z",
+      "side": 1,
+      "message": "It\u0027s SHA256/SHA512 hex string (so something like base16 I assume). For example: `c0fee3da4c4aa26d4aabc07f47d0eea271e83e9fb4a1d4ca6c305a7e976ad5de`",
+      "parentUuid": "2390e5fe_870eb257",
       "range": {
         "startLine": 666,
         "startChar": 10,
@@ -129,6 +201,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ec09e6_edbfc8e7",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-07T20:41:36Z",
+      "side": 1,
+      "message": "Yeah, I see the point and agree with that. Added TODO to the GBL code, will do so once get to `libavb` rust bindings, thank you for the useful input!",
+      "parentUuid": "fbabd332_e4fe1f61",
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34ad8cab_5f198566",
@@ -142,6 +232,30 @@
       "writtenOn": "2025-08-06T20:59:30Z",
       "side": 1,
       "message": "This is something I recently learned was possible that sometimes makes `Fn` parameters cleaner. It\u0027s a judgement call on your part whether the result is better, but what do you think about using the method not wrapped in a lambda?\n\nE.g.\n```\nboot_version_len: boot_os_version.map_or(0, slice::len),\nboot_version: boot_os_version.map_or(null(), slice::as_ptr),\n...\n```",
+      "range": {
+        "startLine": 461,
+        "startChar": 20,
+        "endLine": 474,
+        "endChar": 96
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dfac8e6_2337497e",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-07T20:41:36Z",
+      "side": 1,
+      "message": "Thank you for the proposal, I checked it out, but cannot see any `core::slice::len` / `core::slice::as_ptr` available to use here:\n\n```\nerror[E0425]: cannot find value `len` in module `core::slice`\n   --\u003e external/gbl/efi/src/ops.rs:463:78\n    |\n463 |                     boot_version_len: boot_os_version.map_or(0, core::slice::len),\n    |                                                                              ^^^ not found in `core::slice`\n```\n\n```\nerror[E0425]: cannot find value `as_ptr` in module `core::slice`\n   --\u003e external/gbl/efi/src/ops.rs:464:79\n    |\n464 |                     boot_version: boot_os_version.map_or(null(), core::slice::as_ptr),\n    |                                                                               ^^^^^^ not found in `core::slice`\n```\n\nI found a way doing something similar:\n\n```\nboot_version: boot_os_version.map_or(null(), \u003c[u8]\u003e::as_ptr),\nboot_security_patch_len: boot_security_patch.map_or(0, \u003c[u8]\u003e::len),\n```\n\nBut I don\u0027t think it\u0027s much easier to read and may be not customizable enough. For example I\u0027m planning to convert the arguments into CStr in the future, so we\u0027ll need a type cast here, so lambda seems like a good compromise here.\n\nAm I missing something?",
+      "parentUuid": "34ad8cab_5f198566",
       "range": {
         "startLine": 461,
         "startChar": 20,
@@ -177,6 +291,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9882a88e_eb26d399",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-07T20:41:36Z",
+      "side": 1,
+      "message": "Yeah, I confirmed we can technically do that, but it brings a bit of inconvenience since we still have to pass the u32 out pointer through the protocol call, so then still need to manually convert it to the enum type back and then again to `libgbl` level enum, so I think it\u0027s easier to keep it as-is.",
+      "parentUuid": "664d5474_de184177",
+      "range": {
+        "startLine": 798,
+        "startChar": 8,
+        "endLine": 798,
+        "endChar": 74
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d04cab40_06438e89",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 2
@@ -188,6 +326,30 @@
       "writtenOn": "2025-08-06T20:53:36Z",
       "side": 1,
       "message": "nit: usually with AVB the default error type is `Io`. `NotImplemented` is specific to the Rust bindings and can have some slightly different behaviors in certain cases e.g. might end up being a [no-op](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/rust/src/ops.rs;l\u003d81;drc\u003d26eaa0afb46fd0ff56287a8e568fea36ec673f53) rather than actually erroring out, which I don\u0027t think we would want here.",
+      "range": {
+        "startLine": 831,
+        "startChar": 25,
+        "endLine": 831,
+        "endChar": 39
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53dec685_600fce75",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-07T20:41:36Z",
+      "side": 1,
+      "message": "Good note, also mentioned this behaviour in the doc.",
+      "parentUuid": "d04cab40_06438e89",
       "range": {
         "startLine": 831,
         "startChar": 25,
