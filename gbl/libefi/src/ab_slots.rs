@@ -449,6 +449,10 @@ mod test {
             unimplemented!()
         }
 
+        fn fastboot_is_command_allowed(&mut self, _: &str, _: &mut [u8]) -> Result<bool> {
+            unimplemented!()
+        }
+
         fn fastboot_set_lock(&mut self, _: LockType, _: LockState) -> Result<()> {
             unreachable!();
         }
