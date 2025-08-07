@@ -34,6 +34,24 @@
       "parentUuid": "dd6b293c_d8ed79b0",
       "revId": "127d4e7e33cfa4d95edcababa6dc402d035177a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58078bd4_a6f85fdc",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-07T21:59:36Z",
+      "side": 0,
+      "message": "Side note: I really wish C let us delimit integer literals. All those zeroes are annoying to eyeball parse.",
+      "parentUuid": "7d925ecb_3e2eb726",
+      "revId": "127d4e7e33cfa4d95edcababa6dc402d035177a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
