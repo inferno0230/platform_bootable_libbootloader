@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c2a45f_5e82505c",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-07T11:14:17Z",
+      "side": 1,
+      "message": "Can this be re-enabled (ie removed)?",
+      "range": {
+        "startLine": 242,
+        "startChar": 7,
+        "endLine": 242,
+        "endChar": 17
+      },
+      "revId": "7a9abe533d62d028c0723fc73debb470b6407b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcaf4538_4db923ab",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-07T11:14:17Z",
+      "side": 1,
+      "message": "How is this initialized (since `ops.get_image_buffer()` is not longer called to get the FW-provided pvmfw region)?",
+      "range": {
+        "startLine": 497,
+        "startChar": 8,
+        "endLine": 497,
+        "endChar": 18
+      },
+      "revId": "7a9abe533d62d028c0723fc73debb470b6407b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
