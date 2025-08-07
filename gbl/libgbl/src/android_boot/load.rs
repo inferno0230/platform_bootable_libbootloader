@@ -14,8 +14,8 @@
 
 use super::{cstr_bytes_to_str, BootBuffer};
 use crate::{
-    android_boot::avf::DEFAULT_PVMFW_PART_NAME_CSTR,
-    constants::{FDT_ALIGNMENT, KERNEL_ALIGNMENT, PAGE_SIZE},
+    android_boot::{avf::DEFAULT_PVMFW_PART_NAME_CSTR, pvmfw_place_in_memory},
+    constants::{FDT_ALIGNMENT, KERNEL_ALIGNMENT, PAGE_SIZE, PVMFW_DATA_ALIGNMENT},
     decompress::decompress_kernel,
     gbl_println,
     ops::GblOps,
@@ -28,10 +28,11 @@ use core::{
     cmp::max,
     ffi::CStr,
     fmt::Write,
+    mem::take,
     ops::{Deref, Range},
 };
 use liberror::Error;
-use libutils::aligned_subslice;
+use libutils::{aligned_offset, aligned_subslice};
 use safemath::SafeNum;
 use zerocopy::{IntoBytes, Ref};
 
@@ -224,8 +225,6 @@ pub struct LoadedImages<'a> {
     pub dtb: &'a [u8],
     /// DTB from partition.
     pub dtb_part: &'a [u8],
-    /// pVM firmware image.
-    pub pvmfw: &'a [u8],
 }
 
 impl LoadedImages<'_> {
@@ -258,7 +257,6 @@ impl<'a> Default for LoadedImages<'a> {
             vendor_bootconfig: &[][..],
             dtb: &[][..],
             dtb_part: &[][..],
-            pvmfw: &[][..],
         }
     }
 }
@@ -335,8 +333,8 @@ pub(super) fn android_load_verified<'a, 'b, 'c>(
     images.dtb_part = get_verified_partition(ops, c"dtb", slot, unlocked, true, verify_data)?;
     images.dtbo = get_verified_partition(ops, c"dtbo", slot, unlocked, true, verify_data)?;
     if ops.avf_is_supported()? {
-        let pvmfw = DEFAULT_PVMFW_PART_NAME_CSTR;
-        images.pvmfw = get_verified_partition(ops, pvmfw, slot, unlocked, true, verify_data)?;
+        let name = DEFAULT_PVMFW_PART_NAME_CSTR;
+        loader.pvmfw_load(get_verified_partition(ops, name, slot, unlocked, true, verify_data)?)?;
     }
     let boot = get_verified_partition(ops, c"boot", slot, unlocked, false, verify_data)?;
     images.boot_hdr = boot;
@@ -521,6 +519,8 @@ pub fn get_kernel(boot: &[u8]) -> Result<&[u8], Error> {
 #[derive(Default)]
 pub(super) struct BootBufferLoader<'a> {
     bufs: BootBuffer<'a>,
+    // Stores the loaded pvmfw image by `Self::pvmfw_load`.
+    pub(super) pvmfw_loaded: Option<&'a mut [u8]>,
 
     pub(super) ramdisk_sz: usize,
     pub(super) bootconfig_sz: usize,
@@ -534,6 +534,28 @@ pub(super) struct BootBufferLoader<'a> {
 impl<'a> BootBufferLoader<'a> {
     pub(super) fn new(bufs: BootBuffer<'a>) -> Self {
         Self { bufs, ..Default::default() }
+    }
+
+    /// Loads pvmfw image.
+    pub(super) fn pvmfw_load(&mut self, img: &[u8]) -> Result<(), Error> {
+        assert!(self.pvmfw_loaded.is_none()); // Should only load once.
+        self.pvmfw_loaded = Some(match self.bufs.pvmfw_data.as_mut() {
+            Some(v) => pvmfw_place_in_memory(img, v, [&[]; 4]).map(|sz| &mut take(v)[..sz])?,
+            _ => {
+                // Split out buffer from general load for loading pvmfw.
+                // Buffer must not be used yet.
+                assert_eq!(self.general_ramdisk, 0..0);
+                assert_eq!(self.bootconfig_sz, 0);
+                assert_eq!(self.general_fdt, 0..0);
+                assert_eq!(self.general_kernel, 0..0);
+                let off = aligned_offset(&self.bufs.general[..], PVMFW_DATA_ALIGNMENT)?;
+                let sz = pvmfw_place_in_memory(img, &mut self.bufs.general[off..], [&[]; 4])?;
+                let (pvmfw, general) = take(&mut self.bufs.general)[off..].split_at_mut(sz);
+                self.bufs.general = general;
+                pvmfw
+            }
+        });
+        Ok(())
     }
 
     /// Decompresses and loads kernel into the kernel buffer.
@@ -690,6 +712,7 @@ impl<'a> BootBufferLoader<'a> {
             kernel: self.bufs.kernel.as_mut().map(|v| v as _),
             ramdisk: self.bufs.ramdisk.as_mut().map(|v| v as _),
             fdt: self.bufs.fdt.as_mut().map(|v| v as _),
+            pvmfw_data: self.bufs.pvmfw_data.as_mut().map(|v| v as _),
         };
         BootBufferLoader {
             bufs,
@@ -699,6 +722,7 @@ impl<'a> BootBufferLoader<'a> {
             general_ramdisk: self.general_ramdisk.clone(),
             general_fdt: self.general_fdt.clone(),
             general_kernel: self.general_kernel.clone(),
+            pvmfw_loaded: self.pvmfw_loaded.as_mut().map(|v| v as _),
         }
         .into_splits()
     }
