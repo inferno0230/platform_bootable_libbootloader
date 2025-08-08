@@ -57,6 +57,30 @@
       ],
       "revId": "72502b1e049abbb9d9028a109f9ac3599e0f6a3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30bcdd4d_8674bf7d",
+        "filename": "gbl/libefi_types/defs/gbl_protocol_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-08T20:42:10Z",
+      "side": 1,
+      "message": "Oh gosh, doh! Good catch.",
+      "parentUuid": "8ff45e29_b231314d",
+      "range": {
+        "startLine": 25,
+        "startChar": 30,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "72502b1e049abbb9d9028a109f9ac3599e0f6a3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
