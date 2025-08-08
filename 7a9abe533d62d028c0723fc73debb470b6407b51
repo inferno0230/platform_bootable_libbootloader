@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f24c2a4_4048d6df",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-08T02:39:44Z",
+      "side": 1,
+      "message": "I see. Thanks for the context. Does the avf configuration require kernel/ramdisk/fdt to be built first? Because it\u0027ll be much easier if we can take care of pvmfw first and the rest later. For example, would the following load order work? If so I can move kernel_load()/ramdisk_append() out to mod.rs altogether\n\n1. construct LoadedImages first\n2. load pvmfw + avf configuration\n3. load kernel\n4. load ramdisk,\n5. fixup fdt/bootcofnig",
+      "parentUuid": "e9f50ccf_47c3d31b",
+      "revId": "7a9abe533d62d028c0723fc73debb470b6407b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3c2a45f_5e82505c",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 4
