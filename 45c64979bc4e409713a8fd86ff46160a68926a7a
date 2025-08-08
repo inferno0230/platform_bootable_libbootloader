@@ -34,6 +34,24 @@
       "parentUuid": "ef1c5288_8a786bf7",
       "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f987c1_4c984455",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-08T17:00:00Z",
+      "side": 1,
+      "message": "An interesting thing is that with such API which can override anything, most of the other APIs in this protocol can be removed and merged.",
+      "parentUuid": "60a1e3dc_6f285bdc",
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
