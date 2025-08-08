@@ -16,6 +16,24 @@
       "message": "@dpursell@google.com\n\nThis is another interesting point. If we use simple enum element names here, vendors pulling the header into their firmware may face name conflicts—e.g., `VALID` is likely already used in the global scope. That\u0027s why I previously added manual prefixes on the EDK2 side. I think we should apply this approach consistently across all enums in our protocols to make integration easier for vendors.\n\nThe only drawback of this approach is that `bindgen` may generate overly verbose constants like `GBL_EFI_AVB_KEY_VALIDATION_STATUS_GBL_EFI_AVB_KEY_VALID_CUSTOM_KEY`. However, we should be able to work around this using the `--no-prepend-enum-name` option in `bindgen` or some alternative approach in the future.",
       "revId": "8ff00818974f6628c9bce034bd3cedc1f43ea293",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "109be3df_fce48a8c",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T19:56:20Z",
+      "side": 1,
+      "message": "Ack thanks for thinking of this, definitely agree that we want to include the `GBL_EFI_*` prefix on all exported C names including enum variants to avoid conflicts like this.",
+      "parentUuid": "57458402_71cee89a",
+      "revId": "8ff00818974f6628c9bce034bd3cedc1f43ea293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

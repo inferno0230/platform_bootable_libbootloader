@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9306e676_5b058c0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T19:56:20Z",
+      "side": 1,
+      "message": "LGTM, but up to you if you want to submit now or wait until we discuss more re: arbitrary vbmeta properties.",
+      "revId": "a9bf8c9a9471622addeabacda7d1f9f3f7fe3001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

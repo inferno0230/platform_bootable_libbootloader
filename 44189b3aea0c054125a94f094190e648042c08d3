@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "983cc46c_4852c803",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T19:56:20Z",
+      "side": 1,
+      "message": "Perfect SGTM thanks!",
+      "parentUuid": "85434c99_e779ca9f",
+      "range": {
+        "startLine": 660,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 62
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2390e5fe_870eb257",
@@ -327,6 +351,30 @@
       "side": 1,
       "message": "Yeah, I confirmed we can technically do that, but it brings a bit of inconvenience since we still have to pass the u32 out pointer through the protocol call, so then still need to manually convert it to the enum type back and then again to `libgbl` level enum, so I think it\u0027s easier to keep it as-is.",
       "parentUuid": "664d5474_de184177",
+      "range": {
+        "startLine": 798,
+        "startChar": 8,
+        "endLine": 798,
+        "endChar": 74
+      },
+      "revId": "44189b3aea0c054125a94f094190e648042c08d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c652cff_91e3ce1a",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T19:56:20Z",
+      "side": 1,
+      "message": "Ack thanks for looking into it.",
+      "parentUuid": "9882a88e_eb26d399",
       "range": {
         "startLine": 798,
         "startChar": 8,
