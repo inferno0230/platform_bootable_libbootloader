@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd0b6f03_eeea96ae",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T23:49:54Z",
+      "side": 1,
+      "message": "I guess thinking about it more that\u0027s really just splitting at the first `:` and providing the two parts. So maybe it\u0027s not worth it, I just hate the idea of requiring all boards to implement their own fastboot parsing since it can be a bit touchy.\n\nIf you think it would hurt more than help we can just provide the full command and see how it goes. We could always add a new version of the API later if we think it would be useful",
+      "parentUuid": "8b6fe189_1489d8d9",
+      "range": {
+        "startLine": 684,
+        "startChar": 4,
+        "endLine": 684,
+        "endChar": 41
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91dc4352_305ad54b",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 4
