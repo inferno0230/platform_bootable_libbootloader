@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c01d879_6bd7e3c9",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T23:44:02Z",
+      "side": 1,
+      "message": "Ah I see, so there are still in-use but we\u0027re not naming them here because we don\u0027t want future users?\n\nWasn\u0027t the point of keeping these just to maintain ABI compatibility though? If we\u0027re moving them now anyway what\u0027s the advantage of leaving them in the definition?",
+      "parentUuid": "6412f5a7_75cb1b47",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 60
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11cf9ca9_25d6f9b3",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 4
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "It might not be too serious. Because GBL has constrol over what strings are passed to this API. If it is really an issue, we\u0027ll truncate \"flash:boot_a/0\" to just \"flash:boot_a\" and pass that to the backend instead for permission check.\n\nIn addition, I think we need to document this either way. Because GBL also allow writing raw block i.e. fastboot flash /0. Thus if vendor wants to guard against it they have to be aware of the extended scheme.",
       "parentUuid": "11cf9ca9_25d6f9b3",
+      "range": {
+        "startLine": 684,
+        "startChar": 4,
+        "endLine": 684,
+        "endChar": 41
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6fe189_1489d8d9",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T23:44:02Z",
+      "side": 1,
+      "message": "\u003e Thus if vendor wants to guard against it they have to be aware of the extended scheme.\n\nThat\u0027s true, but they could get most of the functionality at least without knowing about it. And in the general case GBL will keep adding more commands and I\u0027d really like existing devices to get them \"for free\" if possible without having to update their allowlists.\n\nBut I guess from a security perspective, the right thing to do on production devices is deny-by-default and only allow commands that the device knows about and can approve. So I think you\u0027re right that we probably shouldn\u0027t worry about compatibility with new commands too much.\n\nI do think we should avoid forcing them to do all the internal parsing though if possible - do you think it would be useful if we at least tokenize the command with how GBL will interpret it? I\u0027m worried otherwise that mismatched behavior will lead to devices thinking they\u0027re allowing a particular command but GBL interprets it differently than they expected and we do something else. It could be something general like we inject termination after each token and then provide each element:\n\n```\nGBL_EFI_FASTBOOT_IS_COMMAND_ALLOWED(\n  size_t num_tokens,\n  const char* tokens,\n  ... other params ...\n);\n```\n\nthat way at least for something like `getvar:partition-size:foo` the backend always sees it how GBL does as (`getvar`, `partition-size:foo`) rather than e.g. a mis-parsing like (`getvar:parition-size`, `foo`)",
+      "parentUuid": "af2cc503_a3d2ba36",
       "range": {
         "startLine": 684,
         "startChar": 4,
