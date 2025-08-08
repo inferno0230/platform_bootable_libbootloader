@@ -88,6 +88,24 @@
       "parentUuid": "32a9d1a0_48b1cbfc",
       "revId": "127d4e7e33cfa4d95edcababa6dc402d035177a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a55548_5239a2e7",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-08T00:24:58Z",
+      "side": 0,
+      "message": "Yes, my bad. Gah, I am not thinking clearly today.",
+      "parentUuid": "5061ae48_f4c4dc3e",
+      "revId": "127d4e7e33cfa4d95edcababa6dc402d035177a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
