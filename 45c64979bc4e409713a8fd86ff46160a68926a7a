@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6412f5a7_75cb1b47",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-08T23:16:21Z",
+      "side": 1,
+      "message": "I\u0027m not thinking about backward compatibility for this change. We\u0027ve discussed merging the local session into an abstract GblEfiFastbootTransport. I\u0027m putting these at the end this time so that when we remove this in future patch it doesn\u0027t need to be another breaking change.",
+      "parentUuid": "470abffd_86d5e504",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 60
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11cf9ca9_25d6f9b3",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-08T22:22:50Z",
       "side": 1,
       "message": "The thing that I\u0027m a little nervous about here is that now if a vendor wants to implement this, they need a full fastboot commandline parser, and it needs to agree with GBL\u0027s fastboot command parsing or else we\u0027ll get surprising behavior.\n\nFor one example, a reasonable thing for a backend to do might be to allowlist which partitions are writable - most every device will want this. So maybe they do something like:\n\n```\nFLASHABLE_PARTITIONS \u003d [\n  \"boot_a\",\n  \"boot_b\",\n  \"vendor_boot_a\",\n  ...\n]\n\nif command[0] \u003d\u003d \"flash\" \u0026\u0026 command[1] not in FLASHABLE_PARTITIONS:\n  return False // not allowed\n```\n\nWithout realizing it, now they\u0027ve broken GBL\u0027s extended `\u003cname\u003e/\u003cdevice\u003e/\u003coffset\u003e/\u003clength\u003e` partition logic since it will never match their partition name. And while we can document this kind of thing, we may want to add more of this special fastboot command logic later on and older devices won\u0027t be able to benefit from it because they\u0027ll disallow it as an unknown command.\n\nI\u0027m not sure if there\u0027s a better way to do it, do you think it\u0027s at all feasible to try to categorize the commands to make it a little more coarse-grained? e.g.\n\n```\nenum FastbootCommand {\n  FLASH,  // data is partition name only - no offset etc.\n  ERASE,  // data is partition name only\n  READ,   // data is partition name only\n  OEM,  // data is oem command\n  GETVAR,  // data is variable name\n  BOOT,  // data is null\n  ...etc...\n}\n\nGBL_EFI_FASTBOOT_IS_COMMAND_ALLOWED(\n  FastbootCommand command,\n  const char* command_data,\n  ...\n)\n```",
+      "range": {
+        "startLine": 684,
+        "startChar": 4,
+        "endLine": 684,
+        "endChar": 41
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2cc503_a3d2ba36",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-08T23:16:21Z",
+      "side": 1,
+      "message": "It might not be too serious. Because GBL has constrol over what strings are passed to this API. If it is really an issue, we\u0027ll truncate \"flash:boot_a/0\" to just \"flash:boot_a\" and pass that to the backend instead for permission check.\n\nIn addition, I think we need to document this either way. Because GBL also allow writing raw block i.e. fastboot flash /0. Thus if vendor wants to guard against it they have to be aware of the extended scheme.",
+      "parentUuid": "11cf9ca9_25d6f9b3",
       "range": {
         "startLine": 684,
         "startChar": 4,
@@ -177,6 +225,24 @@
       "side": 1,
       "message": "That\u0027s an interesting idea, I like the flexibility, but I have the same hesitation as mentioned in the other comment about this essentially forcing each backend to implement fastboot command parsing if they want to do any customization at all. The nice thing about breaking the commands into this more explicit API surface is that we do the command parsing for them.",
       "parentUuid": "d3f987c1_4c984455",
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5b026d_4a29f000",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-08T23:16:21Z",
+      "side": 1,
+      "message": "Makes sense. All commands other than oem commands are android standard, I now remember we took the separate method approach to make sure the behavior is restricted to the standard. Let\u0027s wait on this until there is a strong need.",
+      "parentUuid": "378b91df_fe7c0ac6",
       "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
