@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0739b1e6_260c162a",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-08T12:44:05Z",
+      "side": 1,
+      "message": "\u003e Does the AVF configuration require kernel/ramdisk/fdt to be built first?\n\nAccording to my understanding, it\u0027s not a requirement. The only thing needed is to update the host DT with AVF-related data (see @jakobvukalovic@google.com\u0027s WIP [CL](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3674715/8/gbl/libgbl/src/android_boot/avf.rs)), but this can be done after we finalize PVMFW+configuration loading. Specifically for AVF, the ordering could be like this:\n\n1. Extract the PVMFW kernel from the partition (should be done in `load.rs`).\n2. Request data from the protocol (e.g., secret keeper public key, vendor DICE handover) and build the PVMFW+configuration inside the designated buffer or `general_load`. This only depends on the PVMFW kernel and AVB results. After this, we don’t need to extend this buffer anymore, so we can safely use the rest of `general_load` for DT, etc.\n3. Build the host DT.\n4. Update the host DT with the secret keeper public key and PVMFW area descriptor.\n5. Update the bootconfig with AVF-related properties.\n6. Do the fixups.\n\n@jakobvukalovic@google.com – am I missing something?\n\n\u003e For example, would the following load order work? If so I can move `kernel_load()`/`ramdisk_append()` out to `mod.rs` altogether.\n\nYes, I think that should work. Ideally, `load.rs` should only build `LoadedImages` with partition slices, so we can operate on them (probably, including kernel decompression as well) later to build the final artifacts within `general_load` or designated buffers.",
+      "parentUuid": "9f24c2a4_4048d6df",
+      "revId": "7a9abe533d62d028c0723fc73debb470b6407b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3c2a45f_5e82505c",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 4
