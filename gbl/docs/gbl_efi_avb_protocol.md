@@ -277,27 +277,27 @@ EFI_STATUS
 //
 // https://source.android.com/docs/security/features/verifiedboot/boot-flow#locked-devices-with-custom-root-of-trust
 typedef enum {
-  VALID,
-  VALID_CUSTOM_KEY,
-  INVALID,
+  GBL_EFI_AVB_KEY_INVALID,
+  GBL_EFI_AVB_KEY_VALID_CUSTOM_KEY,
+  GBL_EFI_AVB_KEY_VALID,
 } GBL_EFI_AVB_KEY_VALIDATION_STATUS;
 ```
 
-##### VALID
-
-The public key is valid and trusted, so the device can continue the boot process
-for both locked and unlocked states.
-
-##### VALID_CUSTOM_KEY
-
-The public key is valid but not fully trusted. GBL continues booting a locked
-device with a `YELLOW` state and an unlocked device with an `ORANGE` state.
-
-##### INVALID
+##### GBL_EFI_AVB_KEY_INVALID
 
 The public key is not valid. The device cannot continue the boot process for
 locked devices; GBL reports a `RED` status and resets. Unlocked devices can
 still boot with an `ORANGE` state.
+
+##### GBL_EFI_AVB_KEY_VALID_CUSTOM_KEY
+
+The public key is valid but not fully trusted. GBL continues booting a locked
+device with a `YELLOW` state and an unlocked device with an `ORANGE` state.
+
+##### GBL_EFI_AVB_KEY_VALID
+
+The public key is valid and trusted, so the device can continue the boot process
+for both locked and unlocked states.
 
 ### Parameters
 
@@ -628,74 +628,78 @@ EFI_STATUS
 
 ### Related Definitions
 
-#### GBL_EFI_AVB_BOOT_STATE_COLOR
+#### GBL_EFI_AVB_BOOT_COLOR
 
 ```c
 typedef enum {
-  GBL_EFI_AVB_BOOT_STATE_GREEN,
-  GBL_EFI_AVB_BOOT_STATE_YELLOW,
-  GBL_EFI_AVB_BOOT_STATE_ORANGE,
-  GBL_EFI_AVB_BOOT_STATE_RED_EIO,
-  GBL_EFI_AVB_BOOT_STATE_RED,
-} GBL_EFI_AVB_BOOT_STATE_COLOR;
+  GBL_EFI_AVB_COLOR_RED,
+  GBL_EFI_AVB_COLOR_RED_EIO,
+  GBL_EFI_AVB_COLOR_ORANGE,
+  GBL_EFI_AVB_COLOR_YELLOW,
+  GBL_EFI_AVB_COLOR_GREEN,
+} GBL_EFI_AVB_BOOT_COLOR;
 ```
 
-##### STATE_GREEN
+##### GBL_EFI_AVB_COLOR_RED
 
-Device is locked and verification passed. Boot can proceed.
+Verification failed (including fatal errors on an unlocked device). Boot cannot
+proceed.
 
-##### STATE_YELLOW
-
-Device is locked and verification passed using a user-provided custom key. A
-corresponding notification must be shown to obtain user confirmation before
-proceeding with the boot.
-
-##### STATE_ORANGE
-
-Used regardless of the verification result to indicate that the device is
-unlocked. A corresponding notification must be shown to obtain user confirmation
-before proceeding with the boot. HLOS functionality may be limited.
-
-##### STATE_RED_EIO
+##### GBL_EFI_AVB_COLOR_RED_EIO
 
 A dm-verity [error][dmv_error] has been detected. A corresponding notification
 must be shown to obtain user confirmation before proceeding with the boot in
 degraded mode, allowing the device to receive a future update that resolves the
 issue.
 
-##### STATE_RED
+##### GBL_EFI_AVB_COLOR_ORANGE
 
-Verification failed (including fatal errors on an unlocked device). Boot cannot
-proceed.
+Used regardless of the verification result to indicate that the device is
+unlocked. A corresponding notification must be shown to obtain user confirmation
+before proceeding with the boot. HLOS functionality may be limited.
+
+##### GBL_EFI_AVB_COLOR_YELLOW
+
+Device is locked and verification passed using a user-provided custom key. A
+corresponding notification must be shown to obtain user confirmation before
+proceeding with the boot.
+
+##### GBL_EFI_AVB_COLOR_GREEN
+
+Device is locked and verification passed. Boot can proceed
 
 #### GBL_EFI_AVB_VERIFICATION_RESULT
 
 ```c
 typedef struct {
-  // GBL_EFI_AVB_BOOT_STATE_COLOR
+  // GBL_EFI_AVB_BOOT_COLOR
   UINT32       Color;
+  UINT32       Reserved1;
   CONST CHAR8  *Digest;
-
   CONST CHAR8  *BootVersion;
   CONST CHAR8  *BootSecurityPatch;
   CONST CHAR8  *SystemVersion;
   CONST CHAR8  *SystemSecurityPatch;
   CONST CHAR8  *VendorVersion;
   CONST CHAR8  *VendorSecurityPatch;
+  UINT32       Reserved2[12];
 } GBL_EFI_AVB_VERIFICATION_RESULT;
 ```
 
 ##### Color
 
-The verification result `GBL_EFI_AVB_BOOT_STATE_COLOR`. See corresponding
-section from above for more details.
+The verification result `GBL_EFI_AVB_BOOT_COLOR`. See corresponding section from
+above for more details.
+
+##### Reserved1
+
+Reserved to ensure 8-byte alignment for the pointers and potential future use
+cases.
 
 ##### Digest
 
-Points to UTF-8 string with the result digest calculated by the `libavb`.
-
-TODO(b/337846185): Add Digest len (along with other breaking changes) to make it
-easier for vendors to diff between 64 and 32 bytes digest types.
+Points to null-terminated UTF-8 hex string with the result digest calculated by
+the `libavb`.
 
 ##### BootVersion
 
@@ -738,6 +742,10 @@ Points to null-terminated UTF-8 string with
 `com.android.build.vendor.security_patch` property value extracted from
 `vbmeta_vendor` or `vbmeta` headers. May be NULL in case such property isn't
 presented or failed verification (so `RED` state color).
+
+##### Reserved2
+
+Reserved for potential future use cases.
 
 ### Parameters
 
@@ -787,6 +795,7 @@ following UEFI error codes are used to communicate results back to the library:
 | `EFI_STATUS_INVALID_PARAMETER` | Named persistent value size is not supported or does not match the expected size `libavb::AvbIOResult::AVB_IO_RESULT_ERROR_INVALID_VALUE_SIZE`          |
 | `EFI_STATUS_BUFFER_TOO_SMALL`  | Buffer is too small for the requested operation `libavb::AvbIOResult::AVB_IO_RESULT_ERROR_INSUFFICIENT_SPACE`                                           |
 | `EFI_STATUS_UNSUPPORTED`       | Operation isn't implemented / supported                                                                                                                 |
+| Others                         | Treated as `libavb::AvbIOResult::AVB_IO_RESULT_ERROR_IO`                                                                                                |
 
 [readpartitionstoverify]: #gbl_efi_image_loading_protocolreadpartitionstoverify
 [protocolwriterollbackindex]: #gbl_efi_avb_protocolwriterollbackindex
