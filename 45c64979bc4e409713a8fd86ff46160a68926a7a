@@ -3,6 +3,115 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "470abffd_86d5e504",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T22:22:50Z",
+      "side": 1,
+      "message": "I don\u0027t think reserving elements at the end of a protocol struct is necessary because it can always be evolved in a backwards-compatible way by adding new items to the end and updating the `Revision` field\n\nIn general (Dov correct me if I\u0027m wrong) I\u0027m thinking of it like this:\n\n* protocol outputs (i.e. structs provided by the protocol implementation) need to be *backwards-compatible* - adding new items to the end is fine\n* protocol inputs (i.e. structs passed into the protocol implementation) need to be both *forwards- and backwards-compatible* - adding new items to the end is a breaking change since now an updated protocol backend may expect data to exist that the client is not providing (unless there\u0027s some other version/length data providing forwards-compatibility guarantees)",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 60
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11cf9ca9_25d6f9b3",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T22:22:50Z",
+      "side": 1,
+      "message": "The thing that I\u0027m a little nervous about here is that now if a vendor wants to implement this, they need a full fastboot commandline parser, and it needs to agree with GBL\u0027s fastboot command parsing or else we\u0027ll get surprising behavior.\n\nFor one example, a reasonable thing for a backend to do might be to allowlist which partitions are writable - most every device will want this. So maybe they do something like:\n\n```\nFLASHABLE_PARTITIONS \u003d [\n  \"boot_a\",\n  \"boot_b\",\n  \"vendor_boot_a\",\n  ...\n]\n\nif command[0] \u003d\u003d \"flash\" \u0026\u0026 command[1] not in FLASHABLE_PARTITIONS:\n  return False // not allowed\n```\n\nWithout realizing it, now they\u0027ve broken GBL\u0027s extended `\u003cname\u003e/\u003cdevice\u003e/\u003coffset\u003e/\u003clength\u003e` partition logic since it will never match their partition name. And while we can document this kind of thing, we may want to add more of this special fastboot command logic later on and older devices won\u0027t be able to benefit from it because they\u0027ll disallow it as an unknown command.\n\nI\u0027m not sure if there\u0027s a better way to do it, do you think it\u0027s at all feasible to try to categorize the commands to make it a little more coarse-grained? e.g.\n\n```\nenum FastbootCommand {\n  FLASH,  // data is partition name only - no offset etc.\n  ERASE,  // data is partition name only\n  READ,   // data is partition name only\n  OEM,  // data is oem command\n  GETVAR,  // data is variable name\n  BOOT,  // data is null\n  ...etc...\n}\n\nGBL_EFI_FASTBOOT_IS_COMMAND_ALLOWED(\n  FastbootCommand command,\n  const char* command_data,\n  ...\n)\n```",
+      "range": {
+        "startLine": 684,
+        "startChar": 4,
+        "endLine": 684,
+        "endChar": 41
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91dc4352_305ad54b",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T22:22:50Z",
+      "side": 1,
+      "message": "Can we terminate this string, or is it technically difficult and that\u0027s why we\u0027re making it optional? In general I would prefer to terminate all strings passed from GBL into the firmware backend, since non-terminated strings is a very common source of buffer overflow bugs.",
+      "range": {
+        "startLine": 700,
+        "startChar": 48,
+        "endLine": 701,
+        "endChar": 16
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff5c72a4_d2106315",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T22:22:50Z",
+      "side": 1,
+      "message": "Devices may want to send a message back over fastboot as INFO/FAIL indicating why the command is disallowed, e.g. \"Device must be unlocked to use this command\" or something like that. Can we support that somehow?",
+      "range": {
+        "startLine": 720,
+        "startChar": 48,
+        "endLine": 720,
+        "endChar": 70
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd57d49_0d9e92fd",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T22:22:50Z",
+      "side": 1,
+      "message": "We should mention what happens if error is returned - I assume we fail-closed i.e. treat that case as not allowed?",
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef1c5288_8a786bf7",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
         "patchSetId": 4
@@ -50,6 +159,24 @@
       "side": 1,
       "message": "An interesting thing is that with such API which can override anything, most of the other APIs in this protocol can be removed and merged.",
       "parentUuid": "60a1e3dc_6f285bdc",
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378b91df_fe7c0ac6",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T22:22:50Z",
+      "side": 1,
+      "message": "That\u0027s an interesting idea, I like the flexibility, but I have the same hesitation as mentioned in the other comment about this essentially forcing each backend to implement fastboot command parsing if they want to do any customization at all. The nice thing about breaking the commands into this more explicit API surface is that we do the command parsing for them.",
+      "parentUuid": "d3f987c1_4c984455",
       "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
