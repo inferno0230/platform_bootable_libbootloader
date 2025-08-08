@@ -16,6 +16,24 @@
       "message": "Do you think it would be useful to explicitly allow vendors to override the command behaviour with their custom implementation if they want? I can easily imagine they will use this method to do so.\n\nIf we do so, it could be useful to rename it into something a bit more generic like `get_command_policy` with enum returned value.",
       "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a1e3dc_6f285bdc",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-08T16:51:42Z",
+      "side": 1,
+      "message": "We can do that. But in that case, we\u0027ll do so by extending the RunOemFunction API and let it accept arbitrary command and returned an action i.e. HandledByFirmware|HandleByCaller|NOOP\n\n@rammuthiah@google.com, @dpursell@google.com should we allow this flexibility for firmware?",
+      "parentUuid": "ef1c5288_8a786bf7",
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
