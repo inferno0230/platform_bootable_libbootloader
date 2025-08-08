@@ -3,6 +3,105 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b639ef3b_dd8698f8",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T16:45:47Z",
+      "side": 1,
+      "message": "It may be worth explicitly calling out that the upper 32 bits are reserved for future use since it can be confusing why we have 64 here but only define 32 below",
+      "range": {
+        "startLine": 195,
+        "startChar": 61,
+        "endLine": 195,
+        "endChar": 83
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "230b8cad_8d65d6ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/efi_protocols.md",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": "The upper 32 bits are reserved for future use, and the lower 32 bits are the\nactual revision. The semantics of the field are explained by the following macros:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02cdc94cd0c0d8a8dffca5f1d56906a2fbdfa78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be6dab3_5f017382",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T16:45:47Z",
+      "side": 1,
+      "message": "optional: do you think it would be helpful to define the opposite macro as well and define version numbers using it rather than a raw value?\n\nThe main advantage I\u0027m thinking is to avoid having to count zeros, and potentially assigning the wrong version number if we use the wrong number of zeros. But a raw value is a lot more portable so whichever you think is better is fine with me.",
+      "fixSuggestions": [
+        {
+          "fixId": "76582777_4ef7a704",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/efi_protocols.md",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "#define GBL_PROTOCOL_REV(major, minor) (((major) \u003c\u003c 16) | (minor))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02cdc94cd0c0d8a8dffca5f1d56906a2fbdfa78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378587df_403097eb",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T16:45:47Z",
+      "side": 1,
+      "message": "nit: what\u0027s the advantage of calling this out in each struct? Seems like the constant above serves the purpose of declaring the current protocol revision, but listing it twice risks getting out of sync and causing confusion.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "02cdc94cd0c0d8a8dffca5f1d56906a2fbdfa78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5377a32a_96d65e05",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 2
@@ -14,6 +113,24 @@
       "writtenOn": "2025-08-08T01:13:46Z",
       "side": 1,
       "message": "nit: since it\u0027s already mentioned in the `efi_protocols.md` and it\u0027s widely used approach across UEFI, I don\u0027t think we need to repeat it in each of the documents.",
+      "revId": "02cdc94cd0c0d8a8dffca5f1d56906a2fbdfa78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97757996_a3d97ab0",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T16:45:47Z",
+      "side": 1,
+      "message": "+1, we could optionally say something like \"refer to efi_protocols.md for version information\", but repeating this info everywhere seems unnecessary (and annoying if we ever want to update it)",
+      "parentUuid": "5377a32a_96d65e05",
       "revId": "02cdc94cd0c0d8a8dffca5f1d56906a2fbdfa78f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
