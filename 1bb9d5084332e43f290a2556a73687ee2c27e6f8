@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66988e90_b575b0f5",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-08T17:41:59Z",
+      "side": 1,
+      "message": "Nit: consistent capitalization. This should be `NULL` or the previous one should be `Null`.",
+      "range": {
+        "startLine": 705,
+        "startChar": 50,
+        "endLine": 705,
+        "endChar": 54
+      },
+      "revId": "1bb9d5084332e43f290a2556a73687ee2c27e6f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc1a2667_f83278bc",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 3
