@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f808eb0f_99c22992",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-08T17:19:36Z",
+      "side": 1,
+      "message": "Done. Thanks for the explanation.\n\nI\u0027ve now move `kernel_load()`/`ramdisk_load()` into `android_load_verfiy_fixup` and after `pvmfw_load()` . android_load_verified() now only constructs `LoadedImages`. I kept pvmfw_load simply for maintaining a similar code organization for different load steps. I added a todo note in pvmfw_load mentioning that AVF config needs to be handled. \n\nI haven\u0027t touched the kernel extraction/decompression part but we can do it in a separate CL.",
+      "parentUuid": "0739b1e6_260c162a",
+      "revId": "7a9abe533d62d028c0723fc73debb470b6407b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3c2a45f_5e82505c",
@@ -115,6 +133,30 @@
       "side": 1,
       "message": "The problem turned to be related to bootconfig duplications (not allocation) and already got fixed by this [CL](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3610460), so we can remove this check. Confirmed `sun` is booted with this CL after I removed it.",
       "parentUuid": "b04c321c_83ea2db1",
+      "range": {
+        "startLine": 242,
+        "startChar": 7,
+        "endLine": 242,
+        "endChar": 17
+      },
+      "revId": "7a9abe533d62d028c0723fc73debb470b6407b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2290b680_dc5e3266",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-08T17:19:36Z",
+      "side": 1,
+      "message": "Done. Enabled",
+      "parentUuid": "e1f7c0eb_e8975b40",
       "range": {
         "startLine": 242,
         "startChar": 7,
