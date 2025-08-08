@@ -16,6 +16,47 @@
       "message": "LGTM, thanks for standardizing feels a lot more consistent now!",
       "revId": "72502b1e049abbb9d9028a109f9ac3599e0f6a3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff45e29_b231314d",
+        "filename": "gbl/libefi_types/defs/gbl_protocol_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-08T19:33:22Z",
+      "side": 1,
+      "message": "I guess this should be `|`, otherwise it\u0027s always 0",
+      "range": {
+        "startLine": 25,
+        "startChar": 30,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "69f8bb8b_7d07dcb8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/gbl_protocol_utils.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "  ((((major) \u0026 0xFFFF) \u003c\u003c 16) | ((minor) \u0026 0xFFFF))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "72502b1e049abbb9d9028a109f9ac3599e0f6a3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
