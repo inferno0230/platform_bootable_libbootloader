@@ -16,6 +16,24 @@
       "message": "@dpursell@google.com\n\nFollowed the approach you proposed in other CLs to simplify protocol a bit. Updating only the header for now as an early proposal to collect your feedback.\n\nTODO: do the rest once agreed",
       "revId": "ef5702ddee82af353d629cde12f896882a9ea158",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5854a39_db89e7b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-08T20:56:54Z",
+      "side": 1,
+      "message": "I like this idea and think the API is much nicer, my only hesitation is whether it might be costly to determine any of this information?\n\ne.g. if we might need to check multiple times whether the device is unlocked, would this incur an unnecessary cost of forcing the device to also check the dm-verity error state multiple times?\n\nIf we\u0027re sure that all these status flags will be relatively cheap to check I think this is a good change though.",
+      "parentUuid": "f4d9da7e_3d894f70",
+      "revId": "ef5702ddee82af353d629cde12f896882a9ea158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
