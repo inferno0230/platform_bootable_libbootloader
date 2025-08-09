@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08386683_a130fa5d",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-09T06:21:10Z",
+      "side": 1,
+      "message": "There are still call sites that access the fields. If we remove these fields now without removing those call sites, once vendor synced, the code will be accessing memory outside of protocol structure which can be any value and not necessarily NULL pointer. This will sneak through the NULL pointer check and GBL will think they are valid address and try to run from it, which can cause undefined behavior.",
+      "parentUuid": "8c01d879_6bd7e3c9",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 60
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11cf9ca9_25d6f9b3",
@@ -167,6 +191,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "339d6180_c9e1e229",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-09T06:21:10Z",
+      "side": 1,
+      "message": "Done. Tokenized, similar as GetVar().",
+      "parentUuid": "bd0b6f03_eeea96ae",
+      "range": {
+        "startLine": 684,
+        "startChar": 4,
+        "endLine": 684,
+        "endChar": 41
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91dc4352_305ad54b",
@@ -180,6 +228,30 @@
       "writtenOn": "2025-08-08T22:22:50Z",
       "side": 1,
       "message": "Can we terminate this string, or is it technically difficult and that\u0027s why we\u0027re making it optional? In general I would prefer to terminate all strings passed from GBL into the firmware backend, since non-terminated strings is a very common source of buffer overflow bugs.",
+      "range": {
+        "startLine": 700,
+        "startChar": 48,
+        "endLine": 701,
+        "endChar": 16
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66cff800_63d8b4a7",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-09T06:21:10Z",
+      "side": 1,
+      "message": "Done. Obsolete",
+      "parentUuid": "91dc4352_305ad54b",
       "range": {
         "startLine": 700,
         "startChar": 48,
@@ -213,6 +285,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf35f056_d2042b32",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-09T06:21:10Z",
+      "side": 1,
+      "message": "Done. Added output msg buffer for result message. Unless vendor strongly request arbitrary INFO messages.",
+      "parentUuid": "ff5c72a4_d2106315",
+      "range": {
+        "startLine": 720,
+        "startChar": 48,
+        "endLine": 720,
+        "endChar": 70
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efd57d49_0d9e92fd",
@@ -226,6 +322,24 @@
       "writtenOn": "2025-08-08T22:22:50Z",
       "side": 1,
       "message": "We should mention what happens if error is returned - I assume we fail-closed i.e. treat that case as not allowed?",
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1599de2f_b7fdbded",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-09T06:21:10Z",
+      "side": 1,
+      "message": "Done. Clarified it\u0027s up to the caller. Protocol shouldn\u0027t care. GBL\u0027s way of handling will be documented in gbl_fastboot.md separately.",
+      "parentUuid": "efd57d49_0d9e92fd",
       "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
