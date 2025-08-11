@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78474098_c783376d",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-11T13:57:03Z",
+      "side": 1,
+      "message": "No problem, I have updated the documentation for the protocol.",
+      "parentUuid": "9cd8d372_c1f4831d",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eca348cd_fa1ff004",
@@ -133,6 +157,30 @@
       "writtenOn": "2025-07-29T20:24:15Z",
       "side": 1,
       "message": "If we do keep this API, it might be valuable to mention call ordering, e.g. that this function be called before loading AVF, but once the other AVF functions have been called any subsequent changes to this return value will not be recognized.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e5f7c70_ff43ec1e",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-11T13:57:03Z",
+      "side": 1,
+      "message": "As agreed, getting rid of this method and updating docs instead.",
+      "parentUuid": "eca348cd_fa1ff004",
       "range": {
         "startLine": 75,
         "startChar": 0,
@@ -189,6 +237,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c43f704_fd1413c4",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-11T13:57:03Z",
+      "side": 1,
+      "message": "As agreed, getting rid of this method and updating docs instead.",
+      "parentUuid": "023aaacf_de2817f9",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8847d4a6_3ef94941",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-11T13:57:03Z",
+      "side": 1,
+      "message": "As agreed, getting rid of this method and updating docs instead.",
+      "parentUuid": "cdde60a9_fe589381",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 11
+      },
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21d99e35_4e3d0d7c",
@@ -230,6 +326,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6563f4db_18327e63",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-11T13:57:03Z",
+      "side": 1,
+      "message": "As agreed, getting rid of this method and updating docs instead.",
+      "parentUuid": "21d99e35_4e3d0d7c",
+      "range": {
+        "startLine": 96,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 46
+      },
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fbf2090_264bfb28",
@@ -264,6 +384,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1fb6ba_d2f0543f",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-11T13:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9db0633_b0f98bf9",
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2e90c6_43b3ee29",
+        "filename": "gbl/docs/gbl_efi_avf_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-11T13:57:03Z",
+      "side": 1,
+      "message": "As agreed, getting rid of this method and updating docs instead.",
+      "parentUuid": "9fbf2090_264bfb28",
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b95790_0a029b7d",
@@ -281,6 +437,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4cc769f_2174291f",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avf_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-11T13:57:03Z",
+      "side": 1,
+      "message": "As agreed, getting rid of this method and updating docs instead.",
+      "parentUuid": "60b95790_0a029b7d",
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b809e73b_d75f8476",
@@ -294,6 +468,30 @@
       "writtenOn": "2025-07-29T20:24:15Z",
       "side": 1,
       "message": "nit: C `bool` is technically not required to be 8 bits, you can use UEFI `BOOLEAN` if it\u0027s available here or more commonly `uint8_t`.",
+      "range": {
+        "startLine": 38,
+        "startChar": 42,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "b83bd77170fc908f6827077369f80b834bc233d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b798fa_9d24b359",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avf_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-11T13:57:03Z",
+      "side": 1,
+      "message": "As agreed, getting rid of this method and updating docs instead.",
+      "parentUuid": "b809e73b_d75f8476",
       "range": {
         "startLine": 38,
         "startChar": 42,
