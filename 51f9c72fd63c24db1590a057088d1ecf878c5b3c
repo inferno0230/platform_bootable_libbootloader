@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3300a2c_eda03fb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-11T17:17:35Z",
+      "side": 1,
+      "message": "Could please add `Bug: 429308260` here to ensure the partners requested this are aware of the change?",
+      "revId": "51f9c72fd63c24db1590a057088d1ecf878c5b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d05add54_bdceddc5",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-11T17:17:35Z",
+      "side": 1,
+      "message": "remove reserved since not presented in the header anymore?",
+      "revId": "51f9c72fd63c24db1590a057088d1ecf878c5b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60b3c189_0269b038",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 7
