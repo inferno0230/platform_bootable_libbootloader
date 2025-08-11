@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3483227a_fba3379b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-11T17:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3300a2c_eda03fb3",
+      "revId": "51f9c72fd63c24db1590a057088d1ecf878c5b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d05add54_bdceddc5",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-11T17:17:35Z",
       "side": 1,
       "message": "remove reserved since not presented in the header anymore?",
+      "revId": "51f9c72fd63c24db1590a057088d1ecf878c5b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93705236_4a1feeb0",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-11T17:34:26Z",
+      "side": 1,
+      "message": "Done. These fields currently maps to start/update/close_local_sessions. Once we migrate it off to a separate GblEfiFastbootTransport. We can remove them.",
+      "parentUuid": "d05add54_bdceddc5",
       "revId": "51f9c72fd63c24db1590a057088d1ecf878c5b3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -76,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c687184b_8800606b",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-11T17:34:26Z",
+      "side": 1,
+      "message": "Done. Yes this is intended in case there is a need to fixup.",
+      "parentUuid": "60b3c189_0269b038",
+      "range": {
+        "startLine": 799,
+        "startChar": 19,
+        "endLine": 799,
+        "endChar": 22
+      },
+      "revId": "51f9c72fd63c24db1590a057088d1ecf878c5b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a18f6741_6f3f341f",
@@ -99,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2ea791_aa9c1da5",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-11T17:34:26Z",
+      "side": 1,
+      "message": "Done. Added a note to visit later.",
+      "parentUuid": "a18f6741_6f3f341f",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 73
+      },
+      "revId": "51f9c72fd63c24db1590a057088d1ecf878c5b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "852ac164_74ae6dab",
@@ -112,6 +196,30 @@
       "writtenOn": "2025-08-11T17:10:13Z",
       "side": 1,
       "message": "optional: would it be helpful to default to some generic error message so the backend doesn\u0027t have to provide a custom one if they don\u0027t want?",
+      "range": {
+        "startLine": 951,
+        "startChar": 36,
+        "endLine": 951,
+        "endChar": 38
+      },
+      "revId": "51f9c72fd63c24db1590a057088d1ecf878c5b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba64779_8ead08d9",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-11T17:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "852ac164_74ae6dab",
       "range": {
         "startLine": 951,
         "startChar": 36,
