@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024d42df_deb11739",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-11T12:45:46Z",
+      "side": 1,
+      "message": "Just to clarify my understanding — from a code structure perspective, I see two options for handling AVF:\n\n1. During the `load` stage, we only provide a PVMFW kernel range. Then, during `fixup`, we can copy it and request the configuration entries into either the designated buffer or the general load buffer.\n\n2. Request the configuration here, so during the `load` stage itself. This mixes loading and fixup logic.\n\nThe reason I’m asking is that we’re removing `[\u0026[]; 4]`, so the configuration will be provided by FW directly into the final buffer to avoid extra allocation/copy. Following this TODO, we would need to do that here (likely in the successor to `pvmfw_place_in_memory`).\n\nBoth options work for me — I just want to confirm how calling into the AVF protocol from within this method aligns with your intended architecture.\n\nCC: @jakobvukalovic@google.com",
+      "revId": "67967f8ef216491f9a47964c8ab938c2b2e5fb00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
