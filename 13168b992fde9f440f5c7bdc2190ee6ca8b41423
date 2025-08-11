@@ -16,6 +16,24 @@
       "message": "It\u0027s overlapping with my other comments within this CL.\n\nI think after some refactorings around `pvmfw_build_reference_dt` it\u0027s should be possible to build reference DT right inside the PVMFW buffer provided by FW without extra space taken by `pvmfw_image_buf` for that. Could you please do so?\n\nThe reason I\u0027m asking is we heard from some vendors, they have very limited amount of memory available, so if they provided a dedicated buffer for PVMFW_DATA we should avoid using any other extra space as much as we could.",
       "revId": "13168b992fde9f440f5c7bdc2190ee6ca8b41423",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729b32b5_c0b29861",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-11T12:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "469e150a_8fabff82",
+      "revId": "13168b992fde9f440f5c7bdc2190ee6ca8b41423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
