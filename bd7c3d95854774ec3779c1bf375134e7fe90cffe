@@ -16,6 +16,24 @@
       "message": "Unsafe Rust Review: There is no safety comment here.",
       "revId": "bd7c3d95854774ec3779c1bf375134e7fe90cffe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa535a1d_dffe6e53",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-11T12:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a951c773_b46c4cfd",
+      "revId": "bd7c3d95854774ec3779c1bf375134e7fe90cffe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
