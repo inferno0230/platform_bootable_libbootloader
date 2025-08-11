@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a951c773_b46c4cfd",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2025-08-11T12:24:05Z",
+      "side": 1,
+      "message": "Unsafe Rust Review: There is no safety comment here.",
+      "revId": "bd7c3d95854774ec3779c1bf375134e7fe90cffe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
