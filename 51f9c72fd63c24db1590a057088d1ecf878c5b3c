@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b3c189_0269b038",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-11T17:10:13Z",
+      "side": 1,
+      "message": "Can the download buffer be const? Or do we think the backend might actually want to modify it here for some reason?",
+      "range": {
+        "startLine": 799,
+        "startChar": 19,
+        "endLine": 799,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "928040a4_a2e137d7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/ops.rs",
+              "range": {
+                "startLine": 799,
+                "startChar": 0,
+                "endLine": 800,
+                "endChar": 0
+              },
+              "replacement": "        download: \u0026[u8],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "51f9c72fd63c24db1590a057088d1ecf878c5b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18f6741_6f3f341f",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-11T17:10:13Z",
+      "side": 1,
+      "message": "optional: pushing args one by one into an `ArrayVec` might make this logic a little more readable and could potentially avoid needing the iterator to support `Clone`.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 73
+      },
+      "revId": "51f9c72fd63c24db1590a057088d1ecf878c5b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "852ac164_74ae6dab",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-11T17:10:13Z",
+      "side": 1,
+      "message": "optional: would it be helpful to default to some generic error message so the backend doesn\u0027t have to provide a custom one if they don\u0027t want?",
+      "range": {
+        "startLine": 951,
+        "startChar": 36,
+        "endLine": 951,
+        "endChar": 38
+      },
+      "revId": "51f9c72fd63c24db1590a057088d1ecf878c5b3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

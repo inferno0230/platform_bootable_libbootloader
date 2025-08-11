@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e99a282_1f78df25",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-11T17:10:13Z",
+      "side": 1,
+      "message": "Ack thanks, yeah I guess I was envisioning that we would just delete the call sites in GBL as well. But if we aren\u0027t ready for that yet then moving the NULLs to the end of the struct seems fine for now.",
+      "parentUuid": "08386683_a130fa5d",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 60
+      },
+      "revId": "45c64979bc4e409713a8fd86ff46160a68926a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11cf9ca9_25d6f9b3",
