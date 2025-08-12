@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bef896d_0bc454e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2025-08-12T18:53:45Z",
+      "side": 1,
+      "message": "unsafe+1",
+      "revId": "9d5a20fe7f458c52aff5d9621a7248780a3ad2ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395a86f8_01ea98f6",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2025-08-12T18:53:45Z",
+      "side": 1,
+      "message": "```suggestion\n                // * `v.interface()` guarantees protocol.interface is non-null and points\n```",
+      "range": {
+        "startLine": 332,
+        "startChar": 22,
+        "endLine": 332,
+        "endChar": 30
+      },
+      "revId": "9d5a20fe7f458c52aff5d9621a7248780a3ad2ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
