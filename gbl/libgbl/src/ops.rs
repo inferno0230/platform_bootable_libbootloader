@@ -412,6 +412,13 @@ pub trait GblOps<'a, 'd> {
         components: &mut device_tree::DeviceTreeComponentsRegistry,
     ) -> Result<(), Error>;
 
+    /// Selects FIT configuration from FIT FDT.
+    ///
+    /// Refer to the behavior specified for the corresponding UEFI
+    /// interface:
+    /// https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/docs/gbl_os_configuration_protocol. md
+    fn select_fit_config<'c>(&mut self, fit: &'c [u8], metadata: &[u8]) -> Result<usize, Error>;
+
     /// Provide writtable buffer of the device tree built by GBL.
     ///
     /// Modified device tree will be verified and used to boot a device. Refer to the behavior
@@ -771,6 +778,10 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         components_registry: &mut device_tree::DeviceTreeComponentsRegistry,
     ) -> Result<(), Error> {
         self.ops.select_device_trees(components_registry)
+    }
+
+    fn select_fit_config<'c>(&mut self, fit: &'c [u8], metadata: &[u8]) -> Result<usize, Error> {
+        self.ops.select_fit_config(fit, metadata)
     }
 
     async fn read_from_partition<'b>(

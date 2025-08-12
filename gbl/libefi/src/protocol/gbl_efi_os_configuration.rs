@@ -79,6 +79,30 @@ impl Protocol<'_, GblOsConfigurationProtocol> {
 
         Ok(())
     }
+
+    /// Wraps `GBL_EFI_OS_CONFIGURATION_PROTOCOL.select_fit_config()`.
+    pub fn select_fit_config(&self, fit: &[u8], metadata: &[u8]) -> Result<usize> {
+        let mut selected_config = 0;
+        // SAFETY:
+        // * `self.interface()?` guarantees self.interface is non-null and points to a valid object
+        //   established by `Protocol::new()`.
+        // * `components` is non-null buffer available for write, used only within the call.
+        // * `components_len` is non-null usize buffer, used only within the call.
+        unsafe {
+            efi_call!(
+                @bufsize selected_config,
+                self.interface()?.select_fit_config,
+                self.interface,
+                fit.len(),
+                fit.as_ptr(),
+                metadata.len(),
+                metadata.as_ptr(),
+                &mut selected_config
+            )?;
+        }
+
+        Ok(selected_config)
+    }
 }
 
 #[cfg(test)]

@@ -686,6 +686,25 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         }
     }
 
+    fn select_fit_config<'c>(&mut self, fit: &'c [u8], metadata: &[u8]) -> Result<usize> {
+        match self
+            .efi_entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<GblOsConfigurationProtocol>()
+        {
+            Ok(protocol) => match protocol.select_fit_config(fit, metadata) {
+                Ok(selected_config) => Ok(selected_config),
+                //Err(Error::NotImplemented) => Ok(None),
+                Err(e) => Err(e),
+            },
+
+            // Protocol is optional.
+            //Err(Error::NotFound) => Ok(None),
+            Err(e) => Err(e),
+        }
+    }
+
     fn fastboot_variable<'arg>(
         &mut self,
         name: &CStr,
