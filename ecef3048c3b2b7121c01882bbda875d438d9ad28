@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42338ae_cc97b644",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-12T21:55:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7283295c_b3efc6a6",
+      "range": {
+        "startLine": 583,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 9
+      },
+      "revId": "ecef3048c3b2b7121c01882bbda875d438d9ad28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "138029ac_63c54d42",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-12T21:39:07Z",
       "side": 1,
       "message": "Is this TODO resolved now?",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 98
+      },
+      "revId": "ecef3048c3b2b7121c01882bbda875d438d9ad28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2dbcec_d619e4b5",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-12T21:55:00Z",
+      "side": 1,
+      "message": "Done. No we need to migrate off GblEfiImageLoading and make this `GblVendorReservedMemory`",
+      "parentUuid": "138029ac_63c54d42",
       "range": {
         "startLine": 291,
         "startChar": 0,
