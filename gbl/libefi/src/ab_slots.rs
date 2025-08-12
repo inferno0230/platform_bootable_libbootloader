@@ -417,6 +417,14 @@ mod test {
             unimplemented!();
         }
 
+        fn select_fit_configuration(
+            &mut self,
+            _fit: &[u8],
+            _metadata: &[u8],
+        ) -> Result<Option<usize>> {
+            unimplemented!();
+        }
+
         fn fastboot_variable<'arg>(
             &mut self,
             _: &CStr,
