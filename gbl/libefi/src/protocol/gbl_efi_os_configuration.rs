@@ -19,6 +19,7 @@ use crate::{
     protocol::{Protocol, ProtocolInfo, Requirement},
     versioned_protocol,
 };
+use core::ptr::null;
 use efi_types::{
     EfiGuid, GblEfiOsConfigurationProtocol, GblEfiVerifiedDeviceTree,
     GBL_EFI_OS_CONFIGURATION_PROTOCOL_REVISION,
@@ -85,6 +86,35 @@ impl Protocol<'_, GblOsConfigurationProtocol> {
 
         Ok(())
     }
+
+    /// Wraps `GBL_EFI_OS_CONFIGURATION_PROTOCOL.select_fit_configuration()`.
+    pub fn select_fit_configuration(&self, fit: &[u8], metadata: &[u8]) -> Result<usize> {
+        if fit.is_empty() {
+            return Err(Error::InvalidInput);
+        }
+
+        let mut selected_configuration = 0;
+        // SAFETY:
+        // * `self.interface_ptr()` points to a valid object established by `Protocol::new()`.
+        // * `fit` is a non-null buffer.
+        // * `metadata` can be a null buffer, used only within the call.
+        // * `selected_configuration` is non-null usize buffer available for write, used only
+        //   within the call.
+
+        unsafe {
+            efi_call!(
+                self.interface().select_fit_configuration,
+                self.interface_ptr(),
+                fit.len(),
+                fit.as_ptr(),
+                metadata.len(),
+                if metadata.is_empty() { null() } else { metadata.as_ptr() },
+                &mut selected_configuration
+            )?;
+        }
+
+        Ok(selected_configuration)
+    }
 }
 
 #[cfg(test)]
@@ -94,6 +124,7 @@ mod test {
     use crate::test::run_test_with_mock_protocol;
     use efi_types::{
         EfiStatus, EFI_STATUS_BUFFER_TOO_SMALL, EFI_STATUS_INVALID_PARAMETER, EFI_STATUS_SUCCESS,
+        EFI_STATUS_UNSUPPORTED,
     };
     use std::slice;
 
@@ -269,6 +300,79 @@ mod test {
 
             assert!(os_config_protocol.select_device_trees(device_trees).is_ok());
             assert!(device_trees[0].selected);
+        });
+    }
+
+    #[test]
+    fn select_fit_configuration_selected() {
+        const FIT_BUFFER: &[u8] = &[0x00, 0x01, 0x02, 0x03];
+        const EXPECTED_SELECTED_CONFIGURATION_OFFSET: usize = 0x20;
+
+        // C callback implementation to select fixed configuration.
+        unsafe extern "efiapi" fn c_select_fixed_configuration(
+            _: *mut GblEfiOsConfigurationProtocol,
+            fit_size: usize,
+            fit: *const u8,
+            _: usize,
+            _: *const u8,
+            selected_configuration_offset: *mut usize,
+        ) -> EfiStatus {
+            assert_eq!(fit_size, FIT_BUFFER.len());
+
+            // SAFETY: `fit` points to a valid buffer of `fit_size` length.
+            let received_fit = unsafe { std::slice::from_raw_parts(fit, fit_size) };
+            assert_eq!(received_fit, FIT_BUFFER);
+
+            // SAFETY:
+            // * `selected_configuration_offset` is a valid pointer to writtable usize buffer.
+            unsafe {
+                *selected_configuration_offset = EXPECTED_SELECTED_CONFIGURATION_OFFSET;
+            }
+
+            EFI_STATUS_SUCCESS
+        }
+
+        let c_interface = GblEfiOsConfigurationProtocol {
+            select_fit_configuration: Some(c_select_fixed_configuration),
+            ..Default::default()
+        };
+
+        run_test_with_mock_protocol(c_interface, |os_config_protocol| {
+            const METADATA: &[u8] = &[];
+
+            let selected_configuration =
+                os_config_protocol.select_fit_configuration(FIT_BUFFER, METADATA).unwrap();
+            assert_eq!(selected_configuration, EXPECTED_SELECTED_CONFIGURATION_OFFSET);
+        });
+    }
+
+    #[test]
+    fn select_fit_configuration_unsupported() {
+        const FIT_BUFFER: &[u8] = &[0x00, 0x01, 0x02, 0x03];
+
+        // C callback implementation to return an error.
+        unsafe extern "efiapi" fn c_select_fit_unsupported(
+            _: *mut GblEfiOsConfigurationProtocol,
+            _: usize,
+            _: *const u8,
+            _: usize,
+            _: *const u8,
+            _: *mut usize,
+        ) -> EfiStatus {
+            EFI_STATUS_UNSUPPORTED
+        }
+
+        let c_interface = GblEfiOsConfigurationProtocol {
+            select_fit_configuration: Some(c_select_fit_unsupported),
+            ..Default::default()
+        };
+
+        run_test_with_mock_protocol(c_interface, |os_config_protocol| {
+            const METADATA: &[u8] = &[];
+
+            let selected_configuration =
+                os_config_protocol.select_fit_configuration(FIT_BUFFER, METADATA);
+            assert_eq!(selected_configuration, Err(Error::Unsupported));
         });
     }
 }
