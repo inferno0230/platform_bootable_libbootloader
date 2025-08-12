@@ -39,6 +39,30 @@
       },
       "revId": "9d5a20fe7f458c52aff5d9621a7248780a3ad2ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f909c4_cbc3cb4b",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_memory.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-12T19:12:28Z",
+      "side": 1,
+      "message": "Done. Thanks.",
+      "parentUuid": "395a86f8_01ea98f6",
+      "range": {
+        "startLine": 332,
+        "startChar": 22,
+        "endLine": 332,
+        "endChar": 30
+      },
+      "revId": "9d5a20fe7f458c52aff5d9621a7248780a3ad2ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
