@@ -27,6 +27,8 @@ use crate::{
     ops::{PartitionBuffer, RebootMode},
     GblOps, Result,
 };
+
+use arrayvec::ArrayVec;
 use bootparams::{
     bootconfig::{extract_bootconfig, BootConfigBuilder},
     commandline::CommandlineBuilder,
@@ -35,7 +37,7 @@ use bootparams::{
 use core::{array::from_fn, ffi::CStr, fmt::Write, ops::Range};
 use dttable::DtTableImage;
 use fastboot::local_session::LocalSession;
-use fdt::{Fdt, FdtHeader};
+use fdt::{Fdt, FdtHeader, FDT_HEADER_SIZE};
 use gbl_async::block_on;
 use libbuild_number::BUILD_NUMBER;
 use liberror::Error;
@@ -72,6 +74,88 @@ const STANDARD_PARTITIONS: &[Partition] = &[
     Partition::Dtbo,
     Partition::Pvmfw,
 ];
+
+fn get_fdt_offset<'b, 'c>(ops: &mut impl GblOps<'b, 'c>, fdt: &[u8]) -> Result<ArrayVec<u32, 10>> {
+    let fit_header = FdtHeader::from_bytes_ref(fdt)?;
+    let (fit_buffer, fdt_remains) = fdt.split_at(fit_header.totalsize());
+
+    /* TBD: Handle the case where metadata is not found in FIT */
+    let metadata_header = FdtHeader::from_bytes_ref(fdt_remains)?;
+    let (metadata_buffer, _fdt_remains) = fdt_remains.split_at(metadata_header.totalsize());
+
+    /* TBD: Add error handling */
+    let selected_config = ops.select_fit_config(fit_buffer, metadata_buffer).unwrap();
+
+    let fit_fdt = Fdt::new(fit_buffer).unwrap();
+    let fdts = fit_fdt.get_property_by_offset(selected_config as i32, c"fdt").unwrap();
+    let segments: ArrayVec<&[u8], 10> = fdts.split(|&byte| byte == b'\0').collect();
+
+    let image_path: &CStr = c"/images/";
+    let mut selected_fdt: ArrayVec<u32, 10> = Default::default();
+    for segment in segments {
+        if !segment.is_empty() {
+            let mut seg_slice = segment.to_vec();
+            seg_slice.push(0);
+            match CStr::from_bytes_with_nul(&seg_slice) {
+                Ok(cstr) => {
+                    let data_off = fit_fdt
+                        .get_property(
+                            core::str::from_utf8(
+                                [image_path.to_bytes(), cstr.to_bytes()].concat().as_slice(),
+                            )
+                            .unwrap(),
+                            c"data-offset",
+                        )
+                        .unwrap();
+
+                    let fdt_offset = u32::from_be_bytes(
+                        data_off.try_into().map_err(|_| Error::Other(Some("not a u32 value")))?,
+                    );
+
+                    selected_fdt.push(fdt_offset);
+                }
+                Err(e) => {
+                    gbl_println!(ops, "Error: {:?}", e);
+                }
+            }
+        }
+    }
+
+    Ok(selected_fdt)
+}
+
+fn get_fdt<'a>(
+    fit: &'a [u8],
+    remains: &'a mut [u8],
+    fdt_off: u32,
+) -> Result<(&'a [u8], &'a mut [u8])> {
+    let aligned_buffer = aligned_subslice(remains, FDT_ALIGNMENT)?;
+    let header_slice = aligned_buffer
+        .get_mut(..FDT_HEADER_SIZE)
+        .ok_or(Error::BufferTooSmall(Some(FDT_HEADER_SIZE)))?;
+
+    header_slice.copy_from_slice(
+        &fit.get((fdt_off as usize)..(fdt_off as usize + FDT_HEADER_SIZE))
+            .ok_or(Error::BufferTooSmall(Some(FDT_HEADER_SIZE)))?,
+    );
+
+    let fdt_size = match FdtHeader::from_bytes_ref(&header_slice) {
+        Ok(header) => Ok(header.totalsize()),
+        Err(e) => Err(e),
+    }
+    .unwrap();
+
+    let (aligned_buffer, aligned_buffer_remains) = aligned_buffer
+        .split_at_mut_checked(fdt_size)
+        .ok_or(Error::Other(Some("Provided buffer is too small")))?;
+
+    aligned_buffer.copy_from_slice(
+        &fit.get((fdt_off as usize)..(fdt_off as usize + fdt_size))
+            .ok_or(Error::BufferTooSmall(Some(fdt_size)))?,
+    );
+
+    Ok((aligned_buffer, aligned_buffer_remains))
+}
 
 /// Loads Android images from the given slot on disk and fixes up bootconfig, commandline, and FDT.
 ///
@@ -153,71 +237,170 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
 
     // Fixes up FDT.
 
+    #[derive(Debug, PartialEq)]
+    enum FitStatus {
+        PresentDtbo,
+        PresentDtb,
+        NotPresent,
+    }
+
+    let mut fit_present: FitStatus = FitStatus::NotPresent;
+
     let mut components = DeviceTreeComponentsRegistry::new();
     let (_, remains) = split(images.unused, bootconfig_sz)?;
+    let mut overlays_res: ArrayVec<&[u8], 10> = ArrayVec::new();
+
     // TODO(b/353272981): Remove get_custom_device_tree
     let (remains, base, overlays) = match ops.get_custom_device_tree() {
         Some(v) => (remains, v, &[][..]),
         _ => {
-            let mut remains = match images.dtbo.len() > 0 {
+            let mut remains = remains;
+            let base: &[u8];
+
+            if images.dtbo.len() > 0 {
                 // TODO(b/384964561, b/374336105): Investigate if we can avoid additional copy.
-                true => {
-                    gbl_println!(ops, "Handling overlays from dtbo");
-                    components.append_from_dttable(
+                match DtTableImage::from_bytes(images.dtbo) {
+                    Ok(_table) => {
+                        fit_present = FitStatus::NotPresent;
+                    }
+                    _ => {
+                        fit_present = FitStatus::PresentDtbo;
+                    }
+                }
+            };
+
+            if images.dtb_part.len() > 0 {
+                match DtTableImage::from_bytes(images.dtb_part) {
+                    Ok(_dttable) => {
+                        gbl_println!(ops, "Dttable found in DTB");
+                    }
+                    _ => {
+                        if fit_present == FitStatus::PresentDtbo {
+                            return Err(Error::Other(Some("Multiple FIT images found!")).into());
+                        } else {
+                            fit_present = FitStatus::PresentDtb;
+                        }
+                    }
+                }
+            }
+
+            if fit_present == FitStatus::PresentDtbo {
+                gbl_println!(ops, "Found FIT in DTBO");
+
+                let fdt = images.dtbo;
+                let fit_header = FdtHeader::from_bytes_ref(fdt)?;
+
+                let selected_fdt = get_fdt_offset(ops, fdt).unwrap();
+
+                let base_off = selected_fdt[0] + fit_header.totalsize() as u32;
+                (base, remains) = get_fdt(fdt, remains, base_off).unwrap();
+
+                /* Only for debugging */
+                let base_fdt = Fdt::new(base).unwrap();
+                let comp = CStr::from_bytes_with_nul(base_fdt.get_property("/", c"model").unwrap())
+                    .unwrap()
+                    .to_str()
+                    .unwrap();
+
+                gbl_println!(ops, "base FDT: {:?}", comp);
+
+                for fdt_off in &selected_fdt[1..] {
+                    let fdt_act_off = fdt_off + fit_header.totalsize() as u32;
+                    let overlay_fdt: &[u8];
+                    (overlay_fdt, remains) = get_fdt(fdt, remains, fdt_act_off).unwrap();
+                    overlays_res.push(overlay_fdt);
+
+                    /* Only for debugging */
+                    let ov_fdt = Fdt::new(overlay_fdt).unwrap();
+                    let comp =
+                        CStr::from_bytes_with_nul(ov_fdt.get_property("/", c"model").unwrap())
+                            .unwrap()
+                            .to_str()
+                            .unwrap();
+
+                    gbl_println!(ops, "overlay FDT: {:?}", comp);
+                }
+
+                (remains, base, &overlays_res[..])
+            } else if fit_present == FitStatus::PresentDtb {
+                gbl_println!(ops, "Found FIT in DTB");
+
+                let fdt = images.dtb_part;
+                let fit_header = FdtHeader::from_bytes_ref(fdt)?;
+
+                let selected_fdt = get_fdt_offset(ops, fdt).unwrap();
+
+                let base_off = selected_fdt[0] + fit_header.totalsize() as u32;
+                (base, remains) = get_fdt(fdt, remains, base_off).unwrap();
+
+                for fdt_off in &selected_fdt[1..] {
+                    let fdt_act_off = fdt_off + fit_header.totalsize() as u32;
+                    let overlay_fdt: &[u8];
+                    (overlay_fdt, remains) = get_fdt(fdt, remains, fdt_act_off).unwrap();
+                    overlays_res.push(overlay_fdt);
+                }
+
+                (remains, base, &overlays_res[..])
+            } else {
+                gbl_println!(ops, "No FIT found in DTB/DTBO ptn");
+
+                if images.dtbo.len() > 0 {
+                    gbl_println!(ops, "Handling device trees from dtbo");
+                    remains = components.append_from_dttable(
                         DeviceTreeComponentSource::Dtbo,
                         DeviceTreeComponentType::Overlay,
                         &DtTableImage::from_bytes(images.dtbo)?,
                         remains,
-                    )?
+                    )?;
                 }
-                _ => remains,
-            };
-            if images.dtb.len() > 0 {
-                gbl_println!(ops, "Handling device tree from boot/vendor_boot");
-                remains = if FdtHeader::from_bytes_ref(images.dtb).is_ok() {
-                    gbl_println!(ops, "Device tree found in boot/vendor_boot");
-                    components.append(
-                        ops,
-                        DeviceTreeComponentSource::Boot,
+
+                if images.dtb_part.len() > 0 {
+                    gbl_println!(ops, "Handling device trees from dtb");
+                    let dttable = DtTableImage::from_bytes(images.dtb_part)?;
+                    remains = components.append_from_dttable(
+                        DeviceTreeComponentSource::Dtb,
                         DeviceTreeComponentType::DeviceTree,
-                        images.dtb,
+                        &dttable,
                         remains,
-                    )?
-                } else if let Ok(table) = DtTableImage::from_bytes(images.dtb) {
-                    gbl_println!(
-                        ops,
-                        "Dttable with {} entries found in boot/vendor_boot",
-                        table.entries_count()
-                    );
-                    components.append_from_dttable(
-                        DeviceTreeComponentSource::Boot,
-                        DeviceTreeComponentType::DeviceTree,
-                        &table,
-                        remains,
-                    )?
-                } else {
-                    return Err(Error::Other(Some(
-                        "Invalid or unrecognized device tree format in boot/vendor_boot",
-                    ))
-                    .into());
+                    )?;
                 }
-            }
 
-            if images.dtb_part.len() > 0 {
-                gbl_println!(ops, "Handling device trees from dtb");
-                let dttable = DtTableImage::from_bytes(images.dtb_part)?;
-                remains = components.append_from_dttable(
-                    DeviceTreeComponentSource::Dtb,
-                    DeviceTreeComponentType::DeviceTree,
-                    &dttable,
-                    remains,
-                )?;
-            }
+                if images.dtb.len() > 0 {
+                    gbl_println!(ops, "Handling device tree from boot/vendor_boot");
+                    remains = if FdtHeader::from_bytes_ref(images.dtb).is_ok() {
+                        gbl_println!(ops, "Device tree found in boot/vendor_boot");
+                        components.append(
+                            ops,
+                            DeviceTreeComponentSource::Boot,
+                            DeviceTreeComponentType::DeviceTree,
+                            images.dtb,
+                            remains,
+                        )?
+                    } else if let Ok(table) = DtTableImage::from_bytes(images.dtb) {
+                        gbl_println!(
+                            ops,
+                            "Dttable with {} entries found in boot/vendor_boot",
+                            table.entries_count()
+                        );
+                        components.append_from_dttable(
+                            DeviceTreeComponentSource::Boot,
+                            DeviceTreeComponentType::DeviceTree,
+                            &table,
+                            remains,
+                        )?
+                    } else {
+                        return Err(Error::Other(Some(
+                            "Invalid or unrecognized device tree format in boot/vendor_boot",
+                        ))
+                        .into());
+                    }
+                }
 
-            gbl_println!(ops, "Selecting device tree components");
-            ops.select_device_trees(&mut components)?;
-            let (base, overlays) = components.selected()?;
-            (remains, base, overlays)
+                gbl_println!(ops, "Selecting device tree components");
+                ops.select_device_trees(&mut components)?;
+                let (base, overlays) = components.selected()?;
+                (remains, base, overlays)
+            }
         }
     };
     let fdt_load = match images.fdt_fixup.is_empty() {
@@ -233,6 +416,7 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     // life time equal to the scope it lives in. This is unnecessarily strict and prevents us from
     // accessing `load` buffer.
     drop(components);
+    drop(overlays_res);
 
     // Updates the FDT commandline.
     // Reserves 1024 bytes for separators and fixup

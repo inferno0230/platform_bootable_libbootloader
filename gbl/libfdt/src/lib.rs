@@ -300,7 +300,7 @@ impl<'a, T: AsRef<[u8]> + 'a> Fdt<T> {
     }
 
     /// Find the offset of a node by a given node path.
-    fn find_node(&self, path: &str) -> Result<c_int> {
+    pub fn find_node(&self, path: &str) -> Result<c_int> {
         let mut curr: c_int = 0;
         for name in path.split('/') {
             if name.len() == 0 {
@@ -309,6 +309,31 @@ impl<'a, T: AsRef<[u8]> + 'a> Fdt<T> {
             curr = fdt_subnode_offset(self.0.as_ref(), curr, name)?;
         }
         Ok(curr)
+    }
+
+    /// Get a property from an existing node.
+    pub fn get_property_by_offset(&self, node: i32, name: &CStr) -> Result<&'a [u8]> {
+        let mut len: c_int = 0;
+        // SAFETY: API from libfdt_c.
+        let ptr = unsafe {
+            fdt_get_property(
+                self.0.as_ref().as_ptr() as *const _,
+                node,
+                name.to_bytes_with_nul().as_ptr() as *const _,
+                &mut len as *mut _,
+            )
+        };
+        // SAFETY: Buffer returned by API from libfdt_c.
+        match unsafe { ptr.as_ref() } {
+            // SAFETY: Buffer returned by API from libfdt_c.
+            Some(v) => Ok(unsafe {
+                from_raw_parts(
+                    v.data.as_ptr() as *const u8,
+                    u32::from_be(v.len).try_into().or(Err(Error::Other(None)))?,
+                )
+            }),
+            _ => Err(map_result(len).unwrap_err()),
+        }
     }
 }
 
