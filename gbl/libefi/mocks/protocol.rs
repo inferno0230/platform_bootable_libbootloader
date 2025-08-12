@@ -437,12 +437,27 @@ pub mod gbl_efi_boot_memory {
     /// Mock GblVendorReservedMemory
     pub type GblVendorReservedMemory = &'static mut [u8];
 
+    /// Gets GBL partition buffer for the given partition name
+    pub fn gbl_get_partition_buffer(_: &EfiEntry, _: &str) -> Result<GblVendorReservedMemory> {
+        unimplemented!()
+    }
+
+    /// Syncs GBL partition buffer.
+    pub fn gbl_sync_partition_buffer(_: &EfiEntry, _: bool) -> Result<()> {
+        unimplemented!()
+    }
+
     /// Gets the boot buffer of the given type.
     pub fn gbl_get_boot_buffer(
         _: &EfiEntry,
         _: GblEfiBootBufferType,
         _: usize,
     ) -> Result<GblVendorReservedMemory> {
+        unimplemented!();
+    }
+
+    /// Mock `gbl_clear_boot_buffer`.
+    pub fn gbl_clear_boot_buffer(_: &EfiEntry, _: GblEfiBootBufferType) -> Result<()> {
         unimplemented!();
     }
 }
