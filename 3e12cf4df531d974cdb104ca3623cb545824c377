@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31d1572_215d44af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-13T21:20:55Z",
+      "side": 1,
+      "message": "Thanks for taking a look at this!",
+      "revId": "3e12cf4df531d974cdb104ca3623cb545824c377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2db151_7db841c0",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-13T21:20:55Z",
+      "side": 1,
+      "message": "This will include an additional trailing 0x00 byte at the end of the ZBI. It probably will never matter, but looking at the `extend_unaligned()` docs if this property happens to fit *exactly* in the ZBI buffer normally, this extra byte will cause a failure.\n\nIt\u0027s a little messier but would something like `prop.value_with_nul.split_last().unwrap().1` work?",
+      "range": {
+        "startLine": 156,
+        "startChar": 49,
+        "endLine": 156,
+        "endChar": 58
+      },
+      "revId": "3e12cf4df531d974cdb104ca3623cb545824c377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
