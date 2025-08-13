@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a893f21c_533e8aa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-13T16:35:16Z",
+      "side": 1,
+      "message": "This is super helpful, thank you!",
+      "revId": "fc94e129cfc65a0eb7497c9b4faad4010c57e868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fedc321_74a58c6c",
+        "filename": "gbl/docs/gbl_buffer_usage.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-13T16:35:16Z",
+      "side": 1,
+      "message": "optional: since these sections are all just more or less duplicate information, I would suggest combining them into a single section with a small bullet list or table to identify the particular buffers",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 74
+      },
+      "revId": "fc94e129cfc65a0eb7497c9b4faad4010c57e868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85f3ac4_23a0128a",
+        "filename": "gbl/docs/gbl_buffer_usage.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-13T16:35:16Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fd2734f1_55238a88",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_buffer_usage.md",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "partition name. For example, before reading `\"boot_a/b\"` partition, GBL calls\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fc94e129cfc65a0eb7497c9b4faad4010c57e868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
