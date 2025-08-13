@@ -104,6 +104,30 @@
       ],
       "revId": "fc94e129cfc65a0eb7497c9b4faad4010c57e868",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3527672_88750b8c",
+        "filename": "gbl/docs/gbl_buffer_usage.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-13T18:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b85f3ac4_23a0128a",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 9
+      },
+      "revId": "fc94e129cfc65a0eb7497c9b4faad4010c57e868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
