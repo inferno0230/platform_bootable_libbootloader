@@ -34,6 +34,24 @@
       "parentUuid": "f4d9da7e_3d894f70",
       "revId": "ef5702ddee82af353d629cde12f896882a9ea158",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c705589c_802a850a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-13T15:15:53Z",
+      "side": 1,
+      "message": "\u003e e.g. if we might need to check multiple times whether the device is unlocked, would this incur an unnecessary cost of forcing the device to also check the dm-verity error state multiple times?\n\nI don\u0027t expect this to be an issue. The `locked` flag is already requested multiple times, and in my experience it usually a static thing on FW side. The dm-verity error is typically detected via boot mode, so representing it multiple times should be fine as well.\n\nIt\u0027s hard to believe each of these to be changed in the mid of AVB, so if we ever encounter issues with that, we can cache the value in `GblAvbOps` or request it once before `GblAvbOps` is created. Let me know if you\u0027d prefer I implement that now.\n\nThank you!",
+      "parentUuid": "e5854a39_db89e7b1",
+      "revId": "ef5702ddee82af353d629cde12f896882a9ea158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
