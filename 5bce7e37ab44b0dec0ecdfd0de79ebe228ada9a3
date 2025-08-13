@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea3a0273_abbbed67",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-13T17:33:35Z",
+      "side": 1,
+      "message": "optional: it might be worth explicitly specifying that all undefined bits must be zero? But that\u0027s also almost certainly what devs would expect anyway so if you think it\u0027s obvious we can leave it out.",
+      "revId": "5bce7e37ab44b0dec0ecdfd0de79ebe228ada9a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07a5934_c016497d",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-13T17:33:35Z",
+      "side": 1,
+      "message": "optional: might be worth linking https://android.googlesource.com/platform/external/avb/+/refs/heads/main/README.md#locked-and-unlocked-mode for more info",
+      "range": {
+        "startLine": 261,
+        "startChar": 4,
+        "endLine": 261,
+        "endChar": 31
+      },
+      "revId": "5bce7e37ab44b0dec0ecdfd0de79ebe228ada9a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
