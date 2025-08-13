@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe020a5_18517474",
+        "filename": "gbl/docs/gbl_buffer_usage.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-13T18:02:02Z",
+      "side": 1,
+      "message": "I haven\u0027t been able to find a good way to do this. Mainly because there is still a notable difference between the nature of general_load/fastboot versus other image load buffers and I struggle to find the right wording. I\u0027ll leave it as it is. But anyone who has a better idea is welcome to improve this.",
+      "parentUuid": "6fedc321_74a58c6c",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 74
+      },
+      "revId": "fc94e129cfc65a0eb7497c9b4faad4010c57e868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b85f3ac4_23a0128a",
