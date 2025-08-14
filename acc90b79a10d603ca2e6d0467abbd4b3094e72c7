@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9f8645_c901178f",
+        "filename": "gbl/libefi/src/avb_wrapper.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-14T17:53:14Z",
+      "side": 1,
+      "message": "Since these are not much different from writing C code, have you tried what the other way around looks like? Specifically, keep `avb_sha256_init` in C code and expose `Hasher` only API from rust. i.e.:\n\nIn rust code\n```\nextern \"C\" fn efi_sha256_init() -\u003e *mut Hasher\u003c\u0027static, Sha256\u003e {\n    Hasher::\u003cSha256\u003e::new(e).map(Box::new).ok().unwrap_or(0 as _)\n}\nunsafe extern \"C\" fn efi_sha256_udpate(_: *mut Hasher\u003c\u0027static, Sha256\u003e, ...) {...}\nunsafe extern \"C\" fn efi_sha256_final(_: *mut Hasher\u003c\u0027static, Sha256\u003e, ...) {...}\n```\n\nIn C code\n```\nstruct ImplContext {\n    SHA256_CTX borignssl;\n    void* efi_hasher;\n};\n\nvoid avb_sha256_init(AvbSHA256Ctx* ctx) {\n  struct ImplContext *context \u003d \u0026ctx-\u003eimpl;\n  context-\u003eefi_hahser \u003d efi_sha256_init();\n  if (!context-\u003eefi_hahser) {\n    SHA256_Init(\u0026context-\u003eborignssl);\n  }\n}\n\nvoid avb_sha512_update(AvbSHA512Ctx* ctx, const uint8_t* data, size_t len) {\n  struct ImplContext *context \u003d \u0026ctx-\u003eimpl;\n  context-\u003eefi_hahser ? efi_sha256_udpate(context-\u003eefi_hahser, ...) : SHA512_Update(\u0026context-\u003eborignssl, ...);\n}\n\nvoid avb_sha512_final(AvbSHA512Ctx* ctx, const uint8_t* data, size_t len) {\n  struct ImplContext *context \u003d \u0026ctx-\u003eimpl;\n  context-\u003eefi_hahser ? efi_sha256_final(context-\u003eefi_hahser, ...) : SHA512_Final(\u0026context-\u003eborignssl, ...);\n}\n```\n\nThis is so that rust can deal with a smaller scope and we don\u0027t have to expose boringssl bindgen type to rust.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 66
+      },
+      "revId": "acc90b79a10d603ca2e6d0467abbd4b3094e72c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
