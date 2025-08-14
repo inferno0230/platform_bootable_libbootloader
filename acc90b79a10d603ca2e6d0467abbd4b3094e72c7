@@ -22,6 +22,30 @@
       },
       "revId": "acc90b79a10d603ca2e6d0467abbd4b3094e72c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6189cb28_ee82f0ff",
+        "filename": "gbl/libefi/src/avb_wrapper.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-14T21:47:38Z",
+      "side": 1,
+      "message": "I had not considered that. It does save an additional FFI boundary in addition to removing the boringssl bindgen, and it may solve the linking issue and let the avb_sha* functions move back to libavb.\n\nI\u0027ll try it and see if it solves the other problems.",
+      "parentUuid": "9e9f8645_c901178f",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 66
+      },
+      "revId": "acc90b79a10d603ca2e6d0467abbd4b3094e72c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
