@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c96c0f_d8b5bd2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-14T03:15:59Z",
+      "side": 1,
+      "message": "Note: this is still a work in progress. In particular, I want to deduplicate both the test and implementation for sha256 and sha512 in avb_wrapper.rs, but I thought it would be worthwhile for people to take a quick preliminary pass for feedback before I spent a lot of time cleaning up.\n\nIn particular, the following are controversial decisions:\n* The avb_sha functions live in the libefi crate. This is the only way I could figure out to make the linking work for unit tests.\n* The hasher object is put in a Box. This is a workaround for messy parsing with FromBytes and IntoBytes.\n* The union approach for managing the two different paths dynamically in the same state object.\n* The exposure of the global EfiEntry in order to create the Hasher object. Can\u0027t add a parameter or plumb it through libavb easily, so a cheat access to the global is necessary.\n\nI am not happy about any of the above decisions, but they are the only things I could figure out to make all the parts work. I tried multiple alternatives for each before falling back on a gross solution that happens to work.",
+      "revId": "96f7f11a77addaf8fe575302941c990d0b3cd71c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
