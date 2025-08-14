@@ -16,6 +16,24 @@
       "message": "Does a disassembler show the desired consistency after making the toolchain changes?",
       "revId": "1b419fe6e79d7f9a21784fcf1f96637ec62b8cdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a52f27_0a9f59b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-14T16:21:48Z",
+      "side": 1,
+      "message": "Change is verified with `llvm-objdump -x -D`. No more instances of `stp\\tx30, x29` or `str\\tx30,` at function entrance.",
+      "parentUuid": "f0ee6772_11e1cdcc",
+      "revId": "1b419fe6e79d7f9a21784fcf1f96637ec62b8cdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
