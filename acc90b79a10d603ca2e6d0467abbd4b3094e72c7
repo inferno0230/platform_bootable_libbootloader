@@ -46,6 +46,30 @@
       },
       "revId": "acc90b79a10d603ca2e6d0467abbd4b3094e72c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9bf2eb3_1a320970",
+        "filename": "gbl/libefi/src/avb_wrapper.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-15T18:39:47Z",
+      "side": 1,
+      "message": "Initial experiment is positive. Total code size is down in addition removing the boringssl bindgen dependency in non-test code. I\u0027m going to clean up the new change, try a little deduplication, and post that as ready for review.",
+      "parentUuid": "6189cb28_ee82f0ff",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 66
+      },
+      "revId": "acc90b79a10d603ca2e6d0467abbd4b3094e72c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
