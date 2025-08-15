@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd43a60_aab23ca2",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-08-15T17:08:41Z",
+      "side": 1,
+      "message": "The comment doesn\u0027t really explain why this is safe.\n\nWhat are the safety requirements here, and how are they met?\n\nLooking at the API, for example, I wonder what happens if someone passes some really large value as `node`. Can that cause `fdt_get_property` to read memory outside the device tree?\n\nI don\u0027t know the ins and outs of the API we\u0027re calling here, but one possibility for what this might look like is:\n\n1. Mark this function as `unsafe`.\n\n2. Add a `# Safety` section to the function\u0027s documentation that describes how to use it safely. This could include something like ```\"`node` must be a valid index into the device tree\"```. Similarly, if there is any possibility that the device tree referenced by `self.0` becomes invalidated, the comment should also mention that the tree must be valid at the time of the call.\n\n3. Then the `SAFETY:` comment here can be updated to \"Valid device tree and valid node index are ensured by the caller.\"\n\nOr, if `fdt_get_property` does all the validation itself, then the `SAFETY:` comment should mention that. In that case, we don\u0027t have to delegate that responsibility to the caller.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16520fd6_afd4921a",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-08-15T17:08:41Z",
+      "side": 1,
+      "message": "If the type you have matches the type `fdt_get_property` expects, you should be able to write just `self.0.as_ref()`, and Rust will automatically convert it to a `*const` of the same type. This is both less code and safer, because it doesn\u0027t let you pass an incompatible type.\n\nIf the types are different, you will need to cast the pointer, but in that case you should also explain why that is safe.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd09b8d0_72cead80",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-08-15T17:08:41Z",
+      "side": 1,
+      "message": "Similar here: `\u0026mut len` should be enough, and safer.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1d4743_5739ee26",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-08-15T17:08:41Z",
+      "side": 1,
+      "message": "One of the [requirements](https://doc.rust-lang.org/std/ptr/index.html#pointer-to-reference-conversion) for pointer-to-reference conversion is that no concurrent modification must occur. Is that guaranteed here? If so, please add that to the `SAFETY:` comment.\n\nAlso, I would rewrite that comment to something of the form\n\n```\n// SAFETY: On error, `fdt_get_property` returns NULL and sets `len` to an error\n// value. On success, it returns a pointer to a `const struct fdt_property`\n// containing a byte array pointed to by `v.data`, with its length in `v.len`.\n// The length is in big-endian byte order, so we convert it before using it.\n```",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
