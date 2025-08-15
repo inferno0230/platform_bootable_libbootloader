@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d0e67d_dcce228b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-15T16:08:41Z",
+      "side": 1,
+      "message": "TODO: Merge along with future breaking changes.",
+      "revId": "eb83ab087f59f6dbde4755f9e36bd1421c9b76ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
