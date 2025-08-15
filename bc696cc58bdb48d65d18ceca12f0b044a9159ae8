@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da6d320b_e24ea6fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3003654
+      },
+      "writtenOn": "2025-08-15T10:05:21Z",
+      "side": 1,
+      "message": "Thanks for fixing this. I also met the same issue. And the previous commit I made accidentally changed the launch_qemu_gdb.sh. You fix that too.",
+      "revId": "bc696cc58bdb48d65d18ceca12f0b044a9159ae8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
