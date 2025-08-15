@@ -156,6 +156,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c30d946c_81b34c5d",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-15T18:57:39Z",
+      "side": 1,
+      "message": "Do we actually care what the vbmeta partition is named? libavb is pretty flexible with things like avb footers, chained partitions, etc, so I can imagine a case where a board might want to do something custom here (or potentially something might change in the Android build system in the future, and it would be easy to get out of sync with this code).\n\nIt would also make this code slightly cleaner if we could just look through all vbmeta partitions.",
+      "range": {
+        "startLine": 256,
+        "startChar": 15,
+        "endLine": 256,
+        "endChar": 68
+      },
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0119dbdb_b50d431f",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 11
