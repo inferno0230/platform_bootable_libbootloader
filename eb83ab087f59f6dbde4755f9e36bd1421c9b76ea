@@ -16,6 +16,24 @@
       "message": "TODO: Merge along with future breaking changes.",
       "revId": "eb83ab087f59f6dbde4755f9e36bd1421c9b76ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "186cd71d_57b7d918",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-18T22:33:44Z",
+      "side": 1,
+      "message": "The remaining protocol changes have been uploaded to the current stack.",
+      "parentUuid": "13d0e67d_dcce228b",
+      "revId": "eb83ab087f59f6dbde4755f9e36bd1421c9b76ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

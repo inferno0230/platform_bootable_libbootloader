@@ -52,6 +52,24 @@
       "parentUuid": "e5854a39_db89e7b1",
       "revId": "ef5702ddee82af353d629cde12f896882a9ea158",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da51e328_884b0be7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-18T22:33:44Z",
+      "side": 1,
+      "message": "@dpursell@google.com, kindly following up on this thread",
+      "parentUuid": "c705589c_802a850a",
+      "revId": "ef5702ddee82af353d629cde12f896882a9ea158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
