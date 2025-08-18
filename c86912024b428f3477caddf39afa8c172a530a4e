@@ -16,6 +16,249 @@
       "message": "Integrated Yecheng\u0027s suggestion. This solved a number of problems, and the CL is now ready for review.",
       "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf712126_0b85866f",
+        "filename": "gbl/libavb/avb_crypto.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-18T17:09:15Z",
+      "side": 1,
+      "message": "Since this is our efi-specific implementation of libavb dependencies, could it live in `libefi` or the `efi` application instead of `libavb`?\n\nOr, alternatively, if it has to live here we should name it more specifically e.g. `avb_crypto_efi_backend.c` or something like that.",
+      "range": {
+        "startLine": 21,
+        "startChar": 14,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a67b24af_ce37902e",
+        "filename": "gbl/libavb/avb_crypto.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-18T17:09:15Z",
+      "side": 1,
+      "message": "I would suggest moving these into a header, even though our particular backend is Rust so won\u0027t include the header directly it helps make it clearer to a reader that these APIs are external. And the documentation that you currently have on the Rust implementation should probably be move to the function declaration in the header instead - in particular because there are safety preconditions on these functions in Rust that here the C caller has no idea about.\n\nI think this helps clarify the code structure, that this library is defining a set of APIs that the user must implement themselves.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 74
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23541b90_e0480394",
+        "filename": "gbl/libavb/avb_crypto_for_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-18T17:09:15Z",
+      "side": 1,
+      "message": "Why do we need a separate test implementation? It would be ideal if we could use our real code and actually link in a test implementation of the EFI backend.\n\nIf that\u0027s not feasible, would it be possible to use the existing libavb boringssl backend (https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/boringssl) instead of rewriting our own?",
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98215f7_e38f0c48",
+        "filename": "gbl/libavb/avb_crypto_ops_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-18T17:09:15Z",
+      "side": 1,
+      "message": "optional: it might be slightly more readable to embed an anonymous union here directly rather than declare another type. All the different AvbSha* types are starting to mush together in my brain :)",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "372fe9af_a994d697",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libavb/avb_crypto_ops_impl.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libavb/avb_crypto_ops_impl.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  union {\n    SHA256_CTX ssl_ctx;\n    void* efi_hasher;\n  } state;\n"
+            },
+            {
+              "path": "gbl/libavb/avb_crypto_ops_impl.h",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libavb/avb_crypto_ops_impl.h",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  union {\n    SHA512_CTX ssl_ctx;\n    void* efi_hasher;\n  } state;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3507b1f9_e62333d9",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-18T17:09:15Z",
+      "side": 1,
+      "message": "Can we undo all these changes now that we\u0027re only calling boringssl from C? (Same for the libavb BUILD file changes)",
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61469a97_fe0ed47f",
+        "filename": "gbl/libefi/src/efi_hash_c.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-18T17:09:15Z",
+      "side": 1,
+      "message": "super nit: style guides generally recommend declarative phrasing for function comments i.e. \"allocates\" rather than \"allocate\". For example from http://go/style-ext#Function_Comments:\n\n\u003e Function comments should be written with an implied subject of This function and should start with the verb phrase; for example, \"Opens the file\", rather than \"Open the file\"\n\n(But I admit that I don\u0027t know *why* they recommend this way, since it seems fairly universal that developers tend towards the style you have here instead :/)",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baca184f_d2d0cf57",
+        "filename": "gbl/libefi/src/efi_hash_c.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-18T17:09:15Z",
+      "side": 1,
+      "message": "Could we have some sort of `Option\u003cHasher\u003e` global that we initialize here rather than allocating? `Cell` might be relatively simple and useful here, since I think we could just move the object in and out of the global safely without having to worry about concurrent access.",
+      "range": {
+        "startLine": 35,
+        "startChar": 46,
+        "endLine": 35,
+        "endChar": 57
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d93b0c7_9b7ba6b3",
+        "filename": "gbl/libefi/src/efi_hash_c.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-18T17:09:15Z",
+      "side": 1,
+      "message": "We probably want to assert on this case - if we somehow get into a state where the caller thinks we\u0027re hashing but it\u0027s silently a no-op, that could be a significant security hole since we might end up approving an image that wasn\u0027t actually signed properly.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e92349c_30986906",
+        "filename": "gbl/libefi/src/efi_hash_c.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-18T17:09:15Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 51,
+        "startChar": 61,
+        "endLine": 51,
+        "endChar": 65
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
