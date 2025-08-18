@@ -34,7 +34,7 @@ devices.
 ### Revision Number
 
 ```c
-#define GBL_EFI_AB_SLOT_PROTOCOL_REVISION GBL_PROTOCOL_REVISION(0, 1)
+#define GBL_EFI_AB_SLOT_PROTOCOL_REVISION GBL_PROTOCOL_REVISION(0, 2)
 ```
 
 See [GBL Custom Protocol Revisions](efi_protocols.md#gbl-custom-protocol-revisions) for details about protocol revisions.
@@ -689,17 +689,42 @@ Size of the provided property `Value` buffer, excluding a null terminator.
 Points to a buffer containing the property value of `ValueSize` bytes.
 Guaranteed to be followed by a null terminator.
 
+#### GBL_EFI_AVB_LOADED_PARTITION
+
+```c
+typedef struct {
+  CONST CHAR8 *BaseName;
+  UINTN       DataSize;
+  CONST UINT8 *Data;
+} GBL_EFI_AVB_LOADED_PARTITION;
+```
+
+##### BaseName
+
+A pointer to a null-terminated UTF-8 slotless partition name (e.g `boot` for
+`boot_a`).
+
+##### DataSize
+
+Size of the loaded partition `Data` buffer.
+
+##### Data
+
+Points to a buffer containing the loaded parititon data of `DataSize` bytes.
+
 #### GBL_EFI_AVB_VERIFICATION_RESULT
 
 ```c
 typedef struct {
   // GBL_EFI_AVB_BOOT_COLOR
-  UINT32                     Color;
-  UINT32                     Reserved1;
-  CONST CHAR8                *Digest;
-  UINTN                      NumProperties;
-  CONST GBL_EFI_AVB_PROPERTY *Properties;
-  UINT32                     Reserved2[8];
+  UINT32                             Color;
+  UINT32                             Reserved1;
+  CONST CHAR8                        *Digest;
+  UINTN                              NumLoadedPartitions;
+  CONST GBL_EFI_AVB_LOADED_PARTITION *LoadedPartitions;
+  UINTN                              NumProperties;
+  CONST GBL_EFI_AVB_PROPERTY         *Properties;
+  UINT32                             Reserved2[8];
 } GBL_EFI_AVB_VERIFICATION_RESULT;
 ```
 
@@ -717,6 +742,19 @@ cases.
 
 Points to null-terminated UTF-8 hex string with the result digest calculated by
 the `libavb`.
+
+##### NumLoadedPartitions
+
+The number of loaded partitions referenced by the `Properties` array. May be `0`
+if no extra partitions were requested or if verification fails (so `RED` state
+color).
+
+##### LoadedPartitions
+
+Pointer to an array of `NumLoadedPartitions` `GBL_EFI_AVB_LOADED_PARTITION`
+items containing the loaded data for extra partitions that were requested by
+[`ReadPartitionsToVerify()`][readpartitionstoverify]. May be `NULL` if no extra
+partitions are requested or if verification fails (so `RED` state color).
 
 ##### NumProperties
 
@@ -757,8 +795,9 @@ used for:
 3. Displaying the appropriate UI and obtaining user confirmation for states
    that may affect the device's security guarantees.
 
-Note: The data pointed to by `Result` is only valid during this call and becomes
-unavailable afterward.
+Note: The data pointed to by `Result` (including the loaded partitions and
+properties buffers) is valid only for the duration of this call and becomes
+invalid afterward.
 
 ### Status Codes Returned
 
