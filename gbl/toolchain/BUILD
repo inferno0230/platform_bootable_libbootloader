@@ -675,6 +675,9 @@ rust_toolchain(
     extra_rustc_flags = [
         "-Z",
         "branch-protection=bti,pac-ret,leaf",
+        "-C",
+        "link-args=/debug:dwarf",
+        "-g",
     ] + rustc_common_flags + rustc_opt_flags,
     global_allocator_library = None,
     rust_doc = "@rust_prebuilts//:bin/rustdoc",
