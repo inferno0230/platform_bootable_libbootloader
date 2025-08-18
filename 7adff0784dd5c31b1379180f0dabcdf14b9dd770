@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8202a634_6ad03596",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-18T23:26:43Z",
+      "side": 1,
+      "message": "Now that the protocol revision pattern is in all the custom protocols, this should be incremented to (0, 2)",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "7adff0784dd5c31b1379180f0dabcdf14b9dd770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
