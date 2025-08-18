@@ -16,6 +16,24 @@
       "message": "Breaking change, so merge it along with other breaking changes.\n\nFYI: @dovs@google.com",
       "revId": "a2e91874685602ae09a5604df84beca80d4ffe95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155d324d_8d58b890",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-18T22:33:04Z",
+      "side": 1,
+      "message": "The remaining protocol changes have been uploaded to the current stack.",
+      "parentUuid": "0c919835_ffbd03ab",
+      "revId": "a2e91874685602ae09a5604df84beca80d4ffe95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
