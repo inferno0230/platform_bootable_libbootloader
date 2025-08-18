@@ -67,6 +67,13 @@ rust_bindgen(
 #![allow(non_snake_case)]
 #![allow(missing_docs)]
 
+/// # Safety
+///
+/// Since GBL runs in a single-threaded UEFI environment, `GblEfiAvbProperty` is guaranteed
+/// not to be sent to other threads. This implementation ensures that we can safely use
+/// static mutable memory behind a `Mutex` to avoid large stack allocations.
+unsafe impl Send for GblEfiAvbProperty {}
+
 use zerocopy::{Immutable, IntoBytes, FromBytes, KnownLayout};""",
     ],
     cc_lib = ":efi_c_headers",
