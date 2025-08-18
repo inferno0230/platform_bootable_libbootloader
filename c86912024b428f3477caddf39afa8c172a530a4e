@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf28ea67_7ca104b4",
+        "filename": "gbl/libavb/avb_crypto.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-18T20:06:44Z",
+      "side": 1,
+      "message": "I\u0027ll try moving it around and see how different options feel.",
+      "parentUuid": "cf712126_0b85866f",
+      "range": {
+        "startLine": 21,
+        "startChar": 14,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a67b24af_ce37902e",
         "filename": "gbl/libavb/avb_crypto.c",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-18T17:09:15Z",
       "side": 1,
       "message": "I would suggest moving these into a header, even though our particular backend is Rust so won\u0027t include the header directly it helps make it clearer to a reader that these APIs are external. And the documentation that you currently have on the Rust implementation should probably be move to the function declaration in the header instead - in particular because there are safety preconditions on these functions in Rust that here the C caller has no idea about.\n\nI think this helps clarify the code structure, that this library is defining a set of APIs that the user must implement themselves.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 74
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "101484a6_026d2d1b",
+        "filename": "gbl/libavb/avb_crypto.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-18T20:06:44Z",
+      "side": 1,
+      "message": "The factoring has been a big pain in this change. We\u0027re providing backend implementations, but not as a direct dependency, but they\u0027re also necessary for linking, but introducing the dependency into certain unit tests adds a dependency we\u0027re trying to avoid.\n\nI\u0027ll move the definitions to a header and document the linkage and definition justification more extensively.",
+      "parentUuid": "a67b24af_ce37902e",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b35491e_42ef1775",
+        "filename": "gbl/libavb/avb_crypto.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-18T20:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7327eab_84e9b789",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23541b90_e0480394",
@@ -100,6 +172,24 @@
       "writtenOn": "2025-08-18T17:09:15Z",
       "side": 1,
       "message": "Why do we need a separate test implementation? It would be ideal if we could use our real code and actually link in a test implementation of the EFI backend.\n\nIf that\u0027s not feasible, would it be possible to use the existing libavb boringssl backend (https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/boringssl) instead of rewriting our own?",
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce665ef7_26cd49f1",
+        "filename": "gbl/libavb/avb_crypto_for_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-18T20:06:44Z",
+      "side": 1,
+      "message": "The reason for the separate test implementation is to avoid making `libefi` a dependency for the gbl unit tests. That\u0027s desirable on its own merits, but it also prevents a problem where `#[cfg(test)]` is only true for the crate under test and not for any of its dependencies. The non-test libefi tries to look for the \u0027real\u0027 global allocator, which isn\u0027t configured.",
+      "parentUuid": "23541b90_e0480394",
       "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -175,6 +265,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ad1e30_70b12d02",
+        "filename": "gbl/libavb/avb_crypto_ops_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-18T20:06:44Z",
+      "side": 1,
+      "message": "The AVB SHA CTX naming madlibs definitely gets old. Thanks for reminding me about anonymous struct/union types.",
+      "parentUuid": "c98215f7_e38f0c48",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3507b1f9_e62333d9",
@@ -194,6 +308,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9b01233_f0c94957",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-18T20:06:44Z",
+      "side": 1,
+      "message": "Yecheng pointed out that we can write unit tests in C++, which means the boringssl bindgen isn\u0027t necessary anymore.Some of the libavb build file changes are still necessary in order to provide our own definition for the impl context in the generated header. I was also running into problems compiling avb bindgen, which in this iteration is still necessary for the unit tests. But if the unit tests are moved to C++, then the avb bindgen changes can be mostly reverted.",
+      "parentUuid": "3507b1f9_e62333d9",
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61469a97_fe0ed47f",
         "filename": "gbl/libefi/src/efi_hash_c.rs",
         "patchSetId": 5
@@ -205,6 +337,30 @@
       "writtenOn": "2025-08-18T17:09:15Z",
       "side": 1,
       "message": "super nit: style guides generally recommend declarative phrasing for function comments i.e. \"allocates\" rather than \"allocate\". For example from http://go/style-ext#Function_Comments:\n\n\u003e Function comments should be written with an implied subject of This function and should start with the verb phrase; for example, \"Opens the file\", rather than \"Open the file\"\n\n(But I admit that I don\u0027t know *why* they recommend this way, since it seems fairly universal that developers tend towards the style you have here instead :/)",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af9030e_5f059778",
+        "filename": "gbl/libefi/src/efi_hash_c.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-18T20:06:44Z",
+      "side": 1,
+      "message": "I had completely forgotten about the indicative mood function comments, my bad.",
+      "parentUuid": "61469a97_fe0ed47f",
       "range": {
         "startLine": 28,
         "startChar": 4,
@@ -240,6 +396,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf53e2c0_e6547d6f",
+        "filename": "gbl/libefi/src/efi_hash_c.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-18T20:06:44Z",
+      "side": 1,
+      "message": "There are a few alternatives to allocating the hasher that I considered. They all have drawbacks, but the allocation had (IMO) the fewest, most reasonable set.\n\n1. Embedded hasher in the impl context.\n   Serializing and deserializing the hasher within the context is tricky. There isn\u0027t a good way to do a cbindgen the rust struct definition, so it needs to be stored as a byte array. Zerocopy\u0027s TryFromBytes and IntoBytes are not symmetric, and `update` and `final` would need to reverify on every call.\n2. Global hasher that gets initialized by the `init` call, impl ctx stores a reference to the context.\n   This makes avb hashing non-reentrant; it\u0027s not possible to have two incremental hashes going concurrently. This choice also sacrifices lexical safety, since we now need to manually track where calls to the avb hash functions are being called.\n3. Dynamically allocate the hasher and pass the pointer.\n   It\u0027s yet another allocation, which we are trying to avoid, but it bypasses the issues with the other two.\n   \nIf you think allocation should absolutely be avoided for anything except buffers, I can try another attempt at option 1.",
+      "parentUuid": "baca184f_d2d0cf57",
+      "range": {
+        "startLine": 35,
+        "startChar": 46,
+        "endLine": 35,
+        "endChar": 57
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d93b0c7_9b7ba6b3",
         "filename": "gbl/libefi/src/efi_hash_c.rs",
         "patchSetId": 5
@@ -251,6 +431,30 @@
       "writtenOn": "2025-08-18T17:09:15Z",
       "side": 1,
       "message": "We probably want to assert on this case - if we somehow get into a state where the caller thinks we\u0027re hashing but it\u0027s silently a no-op, that could be a significant security hole since we might end up approving an image that wasn\u0027t actually signed properly.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f0bf65_16027ccd",
+        "filename": "gbl/libefi/src/efi_hash_c.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-18T20:06:44Z",
+      "side": 1,
+      "message": "I\u0027ll add an explicit in update and final.",
+      "parentUuid": "8d93b0c7_9b7ba6b3",
       "range": {
         "startLine": 49,
         "startChar": 4,
@@ -274,6 +478,30 @@
       "writtenOn": "2025-08-18T17:09:15Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 51,
+        "startChar": 61,
+        "endLine": 51,
+        "endChar": 65
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe9d3fe_5ae640a6",
+        "filename": "gbl/libefi/src/efi_hash_c.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-18T20:06:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8e92349c_30986906",
       "range": {
         "startLine": 51,
         "startChar": 61,
@@ -331,6 +559,30 @@
           ]
         }
       ],
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3eabc2_42a031ea",
+        "filename": "gbl/libefi/src/efi_hash_c.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-18T20:06:44Z",
+      "side": 1,
+      "message": "Removing the boringssl bindgen is worthwhile, so I\u0027ll try this.",
+      "parentUuid": "eea2f52a_20e83359",
+      "range": {
+        "startLine": 162,
+        "startChar": 7,
+        "endLine": 162,
+        "endChar": 21
+      },
       "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
