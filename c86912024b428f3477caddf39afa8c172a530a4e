@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7327eab_84e9b789",
+        "filename": "gbl/libavb/avb_crypto.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-18T17:48:20Z",
+      "side": 1,
+      "message": "We can consider calling `avb_abort` in other cases.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23541b90_e0480394",
         "filename": "gbl/libavb/avb_crypto_for_test.c",
         "patchSetId": 5
@@ -257,6 +280,57 @@
         "endLine": 51,
         "endChar": 65
       },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea2f52a_20e83359",
+        "filename": "gbl/libefi/src/efi_hash_c.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-18T17:48:20Z",
+      "side": 1,
+      "message": "We do have support for C++ unittest with googletest ([example](https://cs.android.com/android/platform/superproject/main/+/main:bootable/libbootloader/gbl/libc/src/format_test.cpp)). If we want to get ride of boringssl bindgen entirely, we can move the ssl code path test to C++ test (with locally mocked efi_sha*()).",
+      "range": {
+        "startLine": 162,
+        "startChar": 7,
+        "endLine": 162,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "074bdae5_08d029bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/efi_hash_c.rs",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "    fn test_sha256_ssl() {\n"
+            },
+            {
+              "path": "gbl/libefi/src/efi_hash_c.rs",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": "    fn test_sha512_ssl() {\n"
+            }
+          ]
+        }
+      ],
       "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
