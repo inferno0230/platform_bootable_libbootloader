@@ -70,6 +70,24 @@
       "parentUuid": "c705589c_802a850a",
       "revId": "ef5702ddee82af353d629cde12f896882a9ea158",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cbd3613_9e238045",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-18T22:45:17Z",
+      "side": 1,
+      "message": "Oh sorry yeah I think let\u0027s just leave it as-is for now, the vendor backend can cache these values themselves if it\u0027s really a problem",
+      "parentUuid": "da51e328_884b0be7",
+      "revId": "ef5702ddee82af353d629cde12f896882a9ea158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
