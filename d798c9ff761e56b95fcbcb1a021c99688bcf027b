@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65ae8c2e_0fb3ef18",
+        "filename": "gbl/libefi_types/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-18T22:42:22Z",
+      "side": 1,
+      "message": "@dpursell@google.com Generating unsafe code via `bindgen` can be controversial, but since we know it\u0027s safe in the UEFI context, I found this to be the easiest option.\n\nAn alternative would be to introduce a wrapper type in EFI `GblOps` that provides an empty `Send` closer to the usage site.",
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
