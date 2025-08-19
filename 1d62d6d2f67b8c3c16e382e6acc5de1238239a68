@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb693e7_f6abd375",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6da957a_b3e11790",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d322ae0_b5b61158",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-15T14:26:41Z",
       "side": 1,
       "message": "Let\u0027s move pvmfw kernel extraction to the `load.rs` before we call into this, so the loading part is separate. It will make testing a bit easier for this module as well.",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7958afe7_c95253c7",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d322ae0_b5b61158",
       "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1659bf1a_98028b10",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f42443_9fa4c848",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fa5f59f_d119abc8",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-08-15T14:26:41Z",
       "side": 1,
       "message": "optional:\n\nIt feels a bit unfortunate that `pvmfw` configuration structure internals are currently splitted, so we have to ensure header prefix and proper entries paddings across the code inside raw buffer.\n\nI can think of solution that we could put into separate file which will help us to isolate this and test it separately, so logic/tests inside this file will be more focused on AVF logic.\n\nI haven\u0027t gave it a try but here is the pseudocode to demonstrate the idea:\n\n```\nstruct PvmfwConfiguration\u003c\u0027a\u003e {\n    buffer: \u0026\u0027a mut [u8],\n    header: \u0026\u0027a mut PvmfwConfigurationHeader,\n    current_entry_idx: usize,\n    current_entry_offset: usize,\n}\n\nimpl \u003c\u0027a\u003e PvmfwConfiguration {\n    // Init configuration header with zeros, updates `current_entry_offset`\n    fn new(buffer: \u0026\u0027a mut [u8], entries_count: usize) -\u003e Result\u003cSelf\u003e;\n\n    // Updates `current_entry_idx`, fail too many entries.\n    fn append_empty_entry(\u0026mut self) -\u003e Result\u003c()\u003e;\n\n    // Incapsulates padding logic by providing already padded buffer to the\n    // caller. Also updates the corresponding entry with returned size.\n    fn append_entry_with(\u0026mut self, reader: F) -\u003e Result\u003c()\u003e\n    where\n        F: FnOnce(\u0026mut[u8]) -\u003e Result\u003cusize\u003e;\n\n    // The final configuration size. After that we can drop this instance and\n    // cut configuration buffer.\n    fn totalsize(\u0026self) -\u003e usize;\n}\n```\n\nOnce we have this we can using it like this:\n\n```\nfn build_configuration(ops, config_out: \u0026mut [u8]) -\u003e Result\u003c(\u0026[u8], \u0026mut [u8)\u003e {\n    let configuration \u003d PvmfwConfiguration::new(config_out)?;\n    configuration.append_empty_entry();\n    configuration.append_empty_entry();\n    configuration.append_empty_entry();\n    configuration.append_with(|b| pvmfw_build_reference_dt(ops, b));\n    let configuration_size \u003d configuration.totalsize();\n    drop(configuration);\n    split(config_out, configuration_size)\n}\n```\n\nWe use similar approach for building bootargs [here](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libbootparams/src/commandline.rs;l\u003d79).\n\nWhat do you think? Since it\u0027s a big change I do not suggest doing it now, but adding TODO with the link to this thread could be useful, once we re-iterate.",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e31cd16e_8ec10664",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Agreed, I have added a TODO for this.",
+      "parentUuid": "3fa5f59f_d119abc8",
       "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c26063_ae8c5b9b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f41cdd2_7b6de0d0",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63e9259e_20be09ab",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-08-15T14:26:41Z",
       "side": 1,
       "message": "We can utilize `zip` to make it a bit more ideomatic:\n\n```\nfor (entry, \u0026(entry_len, padded_len)) in entries.iter_mut().zip(entry_sizes) {\n    if entry_len \u003e padded_len || padded_len % PvmfwConfEntry::ALIGNMENT !\u003d 0 {\n        return Err(Error::BadBufferSize.into());\n    }\n    entry.offset \u003d total_size.try_into().map_err(Error::ArithmeticOverflow)?;\n    entry.size \u003d entry_len.try_into()?;\n    total_size +\u003d padded_len;\n}\n```",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbbe79d_d03835d9",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63e9259e_20be09ab",
       "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -120,6 +228,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec1d2ac_2684ecba",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f3e86e0_e36bcf93",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ae8ad7b_8dc7f06e",
@@ -137,6 +263,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36880662_84c43487",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ae8ad7b_8dc7f06e",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "018b6674_6d8385de",
@@ -150,6 +294,24 @@
       "writtenOn": "2025-08-15T14:26:41Z",
       "side": 1,
       "message": "Could be replaced with something like that to be shorter a rust ideomatic:\n\n```\nself.vbmeta_data().iter().find_map(|data| {\n    match data.partition_name().to_str().unwrap_or_default() {\n        \"vbmeta\" | \"vbmeta_vendor\" \u003d\u003e data.get_property_value(HASHTREE_DIGEST_PROPNAME),\n        _ \u003d\u003e None,\n    }\n})\n```",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5030da64_56f6c1a2",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "018b6674_6d8385de",
       "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -177,6 +339,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf91970_a8c0014a",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Agreed, we can remove this check.",
+      "parentUuid": "c30d946c_81b34c5d",
+      "range": {
+        "startLine": 256,
+        "startChar": 15,
+        "endLine": 256,
+        "endChar": 68
+      },
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0119dbdb_b50d431f",
@@ -190,6 +376,24 @@
       "writtenOn": "2025-08-15T14:26:41Z",
       "side": 1,
       "message": "Change `\u0026mut *output_buffer` to `\u0026mut output_buffer[..]` to avoid using `*`,  \nsince working with pointers in Rust may suggest to the reader that something  \nunsafe is happening. This way, it\u0027s clear that we’re simply working with a  \nsafe mutable slice.",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71508be_fdfcfff2",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0119dbdb_b50d431f",
       "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -211,6 +415,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1da814_8efed099",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "488ae354_a93a742e",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb0eebff_3de9d6db",
@@ -224,6 +446,24 @@
       "writtenOn": "2025-08-15T14:26:41Z",
       "side": 1,
       "message": "optional: We should be able to avoid this stack allocation by allocating this data right inside DT using:\n\n```\nlet sk_buf \u003d fdt.set_property_placeholder(avf_node_path, SK_PUB_KEY_PROP, SECRETKEEPER_KEY_BUFFER_SIZE)?;\nlet sk \u003d ops.avf_read_secretkeeper_public_key(\u0026mut sk_buf)?;\n...\n```\n\nBut the only open question how we cut the property size after and what is `libfdt` performance for that. Let\u0027s add TODO to consider this option in a future at least.",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55fa0e1a_e176db66",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Added a TODO. It\u0027s also bit awkward because `set_property_placeholder` would create a property and allocate space for it in the DT, and `read_secretkeeper_public_key` could still return `None` -  meaning we then have to delete the property.",
+      "parentUuid": "bb0eebff_3de9d6db",
       "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -247,6 +487,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0a3de17_83b3cd8f",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "It is required if device assignment is supported, but device assignment support is not a must.",
+      "parentUuid": "83ac1240_e247d6aa",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef464bc8_96e1e367",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 11
@@ -258,6 +516,24 @@
       "writtenOn": "2025-08-15T14:26:41Z",
       "side": 1,
       "message": "Why do we need it here?",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627b11e8_3c482018",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Removed, not required.",
+      "parentUuid": "ef464bc8_96e1e367",
       "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -279,6 +555,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e61182_8cb4afe9",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dc925c8_7d42f79d",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "821da7ed_32786c62",
@@ -292,6 +586,24 @@
       "writtenOn": "2025-08-15T14:26:41Z",
       "side": 1,
       "message": "nit: we\u0027re not initing AVF here, so let\u0027s change the comment",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7b7b33_a0523549",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-19T15:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "821da7ed_32786c62",
       "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
