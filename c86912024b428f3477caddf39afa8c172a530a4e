@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d3dac9_58219461",
+        "filename": "gbl/libavb/avb_crypto.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-19T22:43:14Z",
+      "side": 1,
+      "message": "Moved the definitions into a `libefi` header.",
+      "parentUuid": "bf28ea67_7ca104b4",
+      "range": {
+        "startLine": 21,
+        "startChar": 14,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a67b24af_ce37902e",
@@ -344,6 +368,24 @@
       "side": 1,
       "message": "Yecheng pointed out that we can write unit tests in C++, which means the boringssl bindgen isn\u0027t necessary anymore.Some of the libavb build file changes are still necessary in order to provide our own definition for the impl context in the generated header. I was also running into problems compiling avb bindgen, which in this iteration is still necessary for the unit tests. But if the unit tests are moved to C++, then the avb bindgen changes can be mostly reverted.",
       "parentUuid": "3507b1f9_e62333d9",
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0b55ce_940abffd",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-19T22:43:14Z",
+      "side": 1,
+      "message": "Removed in latest patch.",
+      "parentUuid": "d9b01233_f0c94957",
       "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -649,6 +691,30 @@
       "side": 1,
       "message": "Removing the boringssl bindgen is worthwhile, so I\u0027ll try this.",
       "parentUuid": "eea2f52a_20e83359",
+      "range": {
+        "startLine": 162,
+        "startChar": 7,
+        "endLine": 162,
+        "endChar": 21
+      },
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd777a2_5f73f850",
+        "filename": "gbl/libefi/src/efi_hash_c.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-19T22:43:14Z",
+      "side": 1,
+      "message": "Removed the boringssl bindgen.",
+      "parentUuid": "af3eabc2_42a031ea",
       "range": {
         "startLine": 162,
         "startChar": 7,
