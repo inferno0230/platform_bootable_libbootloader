@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8075995c_8b5293eb",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-19T15:39:37Z",
+      "side": 1,
+      "message": "LoadedPartitions?",
+      "range": {
+        "startLine": 751,
+        "startChar": 51,
+        "endLine": 751,
+        "endChar": 61
+      },
+      "revId": "f93d1910755bea84bcf29d8602bd01d725f8d5d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
