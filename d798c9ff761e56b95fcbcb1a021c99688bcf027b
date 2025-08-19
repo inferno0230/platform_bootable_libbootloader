@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56a8faa0_2beec4af",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-19T17:29:02Z",
+      "side": 1,
+      "message": "Let use `vbmeta` and `vbmeta_a` as this example to make it more clear that this will be the partition the vbmeta blob was loaded from.",
+      "range": {
+        "startLine": 676,
+        "startChar": 66,
+        "endLine": 677,
+        "endChar": 8
+      },
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5bc6b52_d584939f",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-19T17:29:02Z",
+      "side": 1,
+      "message": "Let\u0027s do `try_lock().unwrap()` here. Even though we\u0027re only calling this here so it should never fail to lock, I prefer to avoid blocking mutexes in GBL altogether, since we don\u0027t have any sort of context-switching support so if for some reason we are trying to grab a mutex twice it would deadlock.\n\nEdit: actually, that might cause problems in unittests which potentially could run in parallel and actually do want to block - not sure the right solution here, I guess an unconditional `lock()` is OK but maybe let\u0027s comment that this could deadlock if it\u0027s every called above the TPL_APPLICATION level.",
+      "range": {
+        "startLine": 464,
+        "startChar": 68,
+        "endLine": 464,
+        "endChar": 72
+      },
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65ae8c2e_0fb3ef18",
         "filename": "gbl/libefi_types/BUILD",
         "patchSetId": 2
@@ -14,6 +60,70 @@
       "writtenOn": "2025-08-18T22:42:22Z",
       "side": 1,
       "message": "@dpursell@google.com Generating unsafe code via `bindgen` can be controversial, but since we know it\u0027s safe in the UEFI context, I found this to be the easiest option.\n\nAn alternative would be to introduce a wrapper type in EFI `GblOps` that provides an empty `Send` closer to the usage site.",
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3903ee51_7bc0db76",
+        "filename": "gbl/libefi_types/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-19T17:29:02Z",
+      "side": 1,
+      "message": "Hmm yeah that\u0027s tricky, and I\u0027m not actually sure this justification is correct. EFI events have the ability to trigger callback code at a higher TPL than the application, and even though we don\u0027t currently do that with `GblEfiAvbProperty` objects, unless we have some way to prohibit it at the compiler-level I don\u0027t think this is actually safe. Additionally, in unittests the tests may be running concurrently in different threads so this isn\u0027t true in that case.\n\nLet\u0027s try a wrapper type closer to the usage site as you say - I think with an explicit type we can hopefully restrict usage properly to guarantee that it is actually safe, e.g. since we\u0027re holding the original references that could be used as evidence that nobody else has mutable access to the objects.",
+      "parentUuid": "65ae8c2e_0fb3ef18",
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d175f4_2f30ed25",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-19T17:29:02Z",
+      "side": 1,
+      "message": "Do we need this intermediate `AvbProperty` type? It\u0027s a little confusing to have 3 different representations of a property descriptor, if we could eliminate this one and maybe just pass `(partition, descriptor)` directly that might help?",
+      "range": {
+        "startLine": 134,
+        "startChar": 61,
+        "endLine": 134,
+        "endChar": 72
+      },
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aa36aa2_afa5bb06",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-19T17:29:02Z",
+      "side": 1,
+      "message": "Related to above: alternatively, if it\u0027s easier to have a wrapper type here, could it just wrap the property descriptor directly? Unwrapping key/value here is confusing for me, partially because we\u0027re now renaming `value_with_nul` into `value` which seems misleading.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 57
+      },
       "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
