@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b49dca8_c5c9ee7d",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T22:47:58Z",
+      "side": 1,
+      "message": "Uncomment once `Option` is returned.",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "343f8ea1_b25b5b47",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T22:47:58Z",
+      "side": 1,
+      "message": "Uncomment once `Option` is returned.",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26000364_694fb1ac",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T22:47:58Z",
+      "side": 1,
+      "message": "nit: Could you please provide a simple unittest to verify the same `selected_config` is actually getting returned. See this file below for examples.",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a7b3d5_0ea4db72",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T22:47:58Z",
+      "side": 1,
+      "message": "Please update safety comment for this method.",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a947f471_3470a796",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T22:47:58Z",
+      "side": 1,
+      "message": "Once you rebased this change to the tip of GBL, this is need to be changed into:\n\n```\nself.interface().select_fit_config,\nself.interface_ptr(),\n```\n\nAnd safety comment for this argument updated to something like this:\n\n```\n// * `self.interface_ptr()` points to a valid object established by `Protocol::new()`.\n```",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199583ec_20aa9377",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T22:47:58Z",
+      "side": 1,
+      "message": "nit: comment offset",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d99c6a7_ecfcb785",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T22:47:58Z",
+      "side": 1,
+      "message": "As mentioned in the parent CL, could we move this part of the change there to ensure that the protocol-related change can be landed sooner?",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7dd25f_6aefd2d1",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T22:47:58Z",
+      "side": 1,
+      "message": "Broken link in the end",
+      "fixSuggestions": [
+        {
+          "fixId": "a1f409d9_4b57919c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/ops.rs",
+              "range": {
+                "startLine": 419,
+                "startChar": 0,
+                "endLine": 420,
+                "endChar": 0
+              },
+              "replacement": "    /// https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/docs/gbl_os_configuration_protocol.md\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c430ad8_c1ce7be9",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T22:47:58Z",
+      "side": 1,
+      "message": "Could you return `Result\u003cOption\u003cusize\u003e, Error\u003e` to indicate by `None` that OsConfigurationProtocol is not present or `EFI_STATUS_UNSUPPORTED` is returned by the protocol, so we can switch to the traditional selection/[autoselection](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/device_tree.rs;l\u003d261) as mentioned in the protocol doc.",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392eadef_311ea6d4",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T22:47:58Z",
+      "side": 1,
+      "message": "Redundant `\u003c\u0027c\u003e` lifetime here, can simply pass `fit: \u0026[u8]` here.",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0f7373c_b8be4e3e",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T22:47:58Z",
+      "side": 1,
+      "message": "We also have couple of more unittests-related `GblOps` implementations that are failing ATM due to lack of `select_fit_config` noop implementations. You can catch such cases by running unittests locally by: `./tools/bazel test @gbl//tests`.\n\nOnce you rebase this change on top of GBL and fix merge conflicts this will be catched by GBL presubmit.",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
