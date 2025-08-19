@@ -331,6 +331,23 @@
       },
       "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ab50f5_7dd3387a",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:52:41Z",
+      "side": 1,
+      "message": "Could you mention that GBL will use a traditional device tree selection in this case and ignore the FIT image entirely.",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
