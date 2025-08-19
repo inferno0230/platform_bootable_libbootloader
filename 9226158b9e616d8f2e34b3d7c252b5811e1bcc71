@@ -1,0 +1,336 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4b99a3_0c075276",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "Thank you a lot for stepping up and contributing into GBL!",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce72873_ce2df066",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "Let\u0027s move `gbl_efi_os_configuration_protocol.h` changes from the next CL into this one? I see the value on merging this CL first to ensure we have protocol-surfaced changes available to the other users as soon as possible.\n\nThank you!",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a1524e6_65527f22",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "The wording here makes me think that OS config doesn\u0027t support loading FDT via non-FIT approach, which is not correct since we still continue to support a traditional loading.\n\nAlso, I cannot see any problems with implementing ramdisks/kernel/etc selection using the current revision of the protocol, so it\u0027s more limited by the current state of GBL implementation rather then protocol limitation.\n\nCould you please rephrase?",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 8,
+        "endChar": 46
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "219140df_46a1f772",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "Could you please specifically mention that even DTB(O)s from `boot`/`vendor_boot` will be also ignored in this case.\n\nMay be something like:\n\n```\nthe DTB(O)s from all other partitions (including `boot`/`vendor_boot`) will not be considered\n```",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 72
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43e797f_ee611f1b",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "nit: Could you use markdown link to https://fitspec.osfw.foundation/#select-a-configuration-to-boot here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1bf6863_269967d1",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "Could we use `must be` here and mention that otherwise it will be ignored by GBL?",
+      "range": {
+        "startLine": 28,
+        "startChar": 50,
+        "endLine": 28,
+        "endChar": 59
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b333083_607d4a8e",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "Could you please also mention that GBL isn\u0027t require any specific format to make it clear that it can be vendor-specific?",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c266ec42_8035cb17",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "Could you please mention that all non-`fdt` properties are ignored by GBL ATM?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 56
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "188e9512_d70d1aed",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "nit: add an empty line after this header",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320ff828_6e6ce8a1",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "nit: remove redundant line",
+      "fixSuggestions": [
+        {
+          "fixId": "db6eba69_809a4fda",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_fit.md",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86c5db34_0b0072e9",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "nit: Could we use `SelectFitConfiguration` name instead of `SelectFitConfig` to be inlined with the FIT and protocol naming.\n\nFor `FixupBootConfig` this is acceptable since `bootconfig` is a commonly used term, but this is not the case for FIT.",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12448dde_b3b4cae7",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "Let\u0027s put it above `FixupZbi` to ensure once we actually append `FixupZbi` to the header, documentation is up-to-date.",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ddcd4d0_e40d8625",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "Could we rename it into `SelectedConfigurationOffset` to make it clear offset is supposed to be returned (not a pointer within `Fit` buffer)?",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe74478d_22ecd26c",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "This statement sounds like oriented towards GBL itself rather then protocol users. Could we say something like this here?\n\n```\nSize of the `Metadata` payload.\nThe size is guaranteed to be `0` if `Metadata` is NULL.\n```",
+      "range": {
+        "startLine": 346,
+        "startChar": 9,
+        "endLine": 346,
+        "endChar": 25
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a978fd79_99e5cec2",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "I think it is useful to expand it a bit to make it clear how GBL is extracting `Metadata`, so vendors know how to provide it by only looking into the protocol doc.\n\nMaybe something like this (my english isn\u0027t ideal, so feel free to adjust):\n\n```\nPointer to the first FIT image payload with the type set to \"metadata\".  \nGBL requires the metadata payload to be referenced by the first sub-node\ninside the `/images` FIT node. If no such metadata node is found, this \nparameter will have a `NULL` value.\n```",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "326530d1_3eec1c66",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T21:47:08Z",
+      "side": 1,
+      "message": "This is technically not an `Offset` but a pointer to offset. Could we put it as:\n\n```\nPointer to a value to be set by the firmware with the offset of the\nselected configuration node within the `Fit` buffer.\n```\n\nTo make the expected behaviour clearer?",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 6
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
