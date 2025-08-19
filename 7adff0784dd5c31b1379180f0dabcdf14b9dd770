@@ -22,6 +22,30 @@
       },
       "revId": "7adff0784dd5c31b1379180f0dabcdf14b9dd770",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7dd04c_36e31488",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T14:43:23Z",
+      "side": 1,
+      "message": "Updated in the top patch of the stack. Thanks!",
+      "parentUuid": "8202a634_6ad03596",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "7adff0784dd5c31b1379180f0dabcdf14b9dd770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
