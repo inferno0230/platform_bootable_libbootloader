@@ -16,6 +16,24 @@
       "message": "Please do not write new bindings, and instead use the existing ones at https://cs.android.com/android/kernel/superproject/+/common-android-mainline:external/boringssl/src/rust/bssl-crypto/src/digest.rs;l\u003d137",
       "revId": "d37b1d9cb60ba763d99bdcb5481e3113803c3f1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01268caa_ea8de2bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-08-19T15:49:08Z",
+      "side": 1,
+      "message": "Ping - consider using the existing bindings instead of writing new ones.",
+      "parentUuid": "c8b711d6_66f2f280",
+      "revId": "d37b1d9cb60ba763d99bdcb5481e3113803c3f1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
