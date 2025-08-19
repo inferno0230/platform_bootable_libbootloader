@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71812627_ce80f092",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T19:31:10Z",
+      "side": 1,
+      "message": "I\u0027m sorry, missed this during the first pass.\n\nIt\u0027s a bit unfortunate we have to create `PvmfwConfHeader` on stack and then copy into buffer. We can actually utilize `zerocopy` to do so in place. Played with it a bit and something like this should work well?\n\n```\ntype EntryBufsSizes \u003d [(usize, usize); NUM_PVMFW_CONFIG_ENTRIES];\n\nimpl PvmfwConfHeader {\n    const MAGIC: u32 \u003d u32::from_ne_bytes(*b\"pvmf\");\n    const DEFAULT_FLAGS: u32 \u003d 0; // Flags field is currently unused and must be zero\n    const ALIGNMENT: usize \u003d KiB!(4);\n    const PADDED_SIZE: usize \u003d align_up_const(size_of::\u003cSelf\u003e(), PvmfwConfEntry::ALIGNMENT);\n\n    const fn encode_pvmfw_config_version(major: u16, minor: u16) -\u003e u32 {\n        ((major as u32) \u003c\u003c 16) | (minor as u32)\n    }\n\n    /// TODO\n    fn init_padded_prefix_mut\u003c\u0027a\u003e(buffer: \u0026\u0027a mut [u8]) -\u003e Result\u003c(\u0026\u0027a mut Self, \u0026\u0027a mut [u8])\u003e {\n        if buffer.as_ptr().align_offset(PvmfwConfHeader::ALIGNMENT.into()) !\u003d 0 {\n            return Err(Error::InvalidAlignment.into());\n        }\n\n        let (header_buf, remains) \u003d split(buffer, Self::PADDED_SIZE)?;\n        header_buf.fill(0u8);\n\n        let (header, _) \u003d\n            Ref::\u003c_, Self\u003e::from_prefix(header_buf).map_err(|_| Error::BadBufferSize)?;\n        let header_mut \u003d Ref::into_mut(header);\n\n        header_mut.magic \u003d Self::MAGIC;\n        header_mut.version \u003d Self::encode_pvmfw_config_version(1, 2);\n        header_mut.flags \u003d Self::DEFAULT_FLAGS;\n        header_mut.total_size \u003d Self::PADDED_SIZE.try_into()?;\n\n        Ok((header_mut, remains))\n    }\n\n    /// TODO\n    fn update_entries(\u0026mut self, entry_sizes: EntryBufsSizes) -\u003e Result\u003c()\u003e {\n        let mut total_size \u003d SafeNum::from(Self::PADDED_SIZE);\n        for (entry, (entry_len, padded_len)) in self.entries.iter_mut().zip(entry_sizes) {\n            if entry_len \u003e padded_len || padded_len % PvmfwConfEntry::ALIGNMENT !\u003d 0 {\n                return Err(Error::BadBufferSize.into());\n            }\n            entry.offset \u003d total_size.try_into().map_err(Error::ArithmeticOverflow)?;\n            entry.size \u003d entry_len.try_into()?;\n            total_size +\u003d padded_len;\n        }\n        self.total_size \u003d total_size.try_into().map_err(Error::ArithmeticOverflow)?;\n\n        Ok(())\n    }\n}\n\n/// Write the pvmfw configuration to the output buffer. Creates the configuration header and appends\n/// the configuration entries.\nfn write_pvmfw_config\u003c\u0027a, \u0027b\u003e(\n    ops: \u0026mut impl GblOps\u003c\u0027a, \u0027b\u003e,\n    config_out: \u0026mut [u8],\n    verify_data: \u0026impl AVFVerificationData,\n) -\u003e Result\u003cusize\u003e {\n    let (header, entries) \u003d PvmfwConfHeader::init_padded_prefix_mut(config_out)?;\n\n    // Write pvmfw config entries\n    let (ref_dt_len, ref_dt_padded_len, _) \u003d pvmfw_build_reference_dt(ops, entries, verify_data)?;\n    // Empty entries except reference dt\n    header.update_entries([(0, 0), (0, 0), (0, 0), (ref_dt_len, ref_dt_padded_len)])?;\n\n    Ok(header.total_size.try_into()?)\n}\n```\n\nWhat do you think?",
+      "revId": "f51735f718e76b32ee0ac64c3ac784fec1160307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2724e7_1f4aabca",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T19:31:10Z",
+      "side": 1,
+      "message": "nit: let\u0027s split this check into two separate assertions for better readability",
+      "revId": "f51735f718e76b32ee0ac64c3ac784fec1160307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02454191_5d416dfa",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T19:31:10Z",
+      "side": 1,
+      "message": "nit: use `assert_eq!` here?",
+      "revId": "f51735f718e76b32ee0ac64c3ac784fec1160307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

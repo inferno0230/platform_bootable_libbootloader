@@ -505,6 +505,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c085406_f99d20e1",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-19T19:31:10Z",
+      "side": 1,
+      "message": "Ack, thanks. Could you please put a quick comment here and on top of `secretkeeper_public_key` with a bit of details why we expect them to be optional?",
+      "parentUuid": "c0a3de17_83b3cd8f",
+      "revId": "1d62d6d2f67b8c3c16e382e6acc5de1238239a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef464bc8_96e1e367",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 11
