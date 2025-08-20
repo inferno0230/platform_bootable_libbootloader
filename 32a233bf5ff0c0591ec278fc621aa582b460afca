@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a4898d4_d7175954",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2025-08-20T22:53:29Z",
+      "side": 1,
+      "message": "\u003e and in fact I think it is shared since the caller only passes an iterator view over the properties, not the properties themselves\n\n+1 - AvbProperty is a struct containing a handful of refs, and this code boils down to copying those into a different form so it can pass them to `handle_verification_result`. they could be arbitrarily shared, we just have to be careful not to modify them :) \n\nit\u0027s admittedly a bit odd to me that `Send` is so loaded here. if this pattern is common, it may be worth considering creating a `SingleSharedInstance\u003cT, N\u003e` type that\u0027s meant to be used as a `static` and acts like `ArrayVec\u003cT, N\u003e`, but doesn\u0027t require `Send` (\u0026 is careful to ensure that `Send` truly isn\u0027t needed).\n\nthat said, this is reasonably constrained \u0026 seems like a one-off, so clarifying the comment also sgtm. unsafe+1 once that\u0027s done",
+      "parentUuid": "c9b703a7_0090f461",
+      "range": {
+        "startLine": 462,
+        "startChar": 53,
+        "endLine": 462,
+        "endChar": 96
+      },
+      "revId": "32a233bf5ff0c0591ec278fc621aa582b460afca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49ae3e52_92d6ce64",
         "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
         "patchSetId": 4
