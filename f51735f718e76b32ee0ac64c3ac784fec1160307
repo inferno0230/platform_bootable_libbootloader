@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49204e30_70bc6a72",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-20T16:36:34Z",
+      "side": 1,
+      "message": "Agreed, I have updated this to create the header directly in the provided buffer.",
+      "parentUuid": "71812627_ce80f092",
+      "revId": "f51735f718e76b32ee0ac64c3ac784fec1160307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f2724e7_1f4aabca",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed9490d_a2ae3453",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-20T16:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f2724e7_1f4aabca",
+      "revId": "f51735f718e76b32ee0ac64c3ac784fec1160307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02454191_5d416dfa",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-08-19T19:31:10Z",
       "side": 1,
       "message": "nit: use `assert_eq!` here?",
+      "revId": "f51735f718e76b32ee0ac64c3ac784fec1160307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9264ec34_9d006c1c",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-20T16:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02454191_5d416dfa",
       "revId": "f51735f718e76b32ee0ac64c3ac784fec1160307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
