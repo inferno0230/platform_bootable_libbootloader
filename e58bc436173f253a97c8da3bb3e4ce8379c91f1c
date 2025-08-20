@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a63ac8_d2c0f697",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-20T19:13:52Z",
+      "side": 1,
+      "message": "nit: I would omit this prefix to save a little space in the response buffer, just in case the partition name and values are large we want to allow as much room as possible",
+      "range": {
+        "startLine": 710,
+        "startChar": 31,
+        "endLine": 710,
+        "endChar": 38
+      },
+      "revId": "e58bc436173f253a97c8da3bb3e4ce8379c91f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
