@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d6f339_10a703bb",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-20T16:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a8faa0_2beec4af",
+      "range": {
+        "startLine": 676,
+        "startChar": 66,
+        "endLine": 677,
+        "endChar": 8
+      },
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5bc6b52_d584939f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-19T17:29:02Z",
       "side": 1,
       "message": "Let\u0027s do `try_lock().unwrap()` here. Even though we\u0027re only calling this here so it should never fail to lock, I prefer to avoid blocking mutexes in GBL altogether, since we don\u0027t have any sort of context-switching support so if for some reason we are trying to grab a mutex twice it would deadlock.\n\nEdit: actually, that might cause problems in unittests which potentially could run in parallel and actually do want to block - not sure the right solution here, I guess an unconditional `lock()` is OK but maybe let\u0027s comment that this could deadlock if it\u0027s every called above the TPL_APPLICATION level.",
+      "range": {
+        "startLine": 464,
+        "startChar": 68,
+        "endLine": 464,
+        "endChar": 72
+      },
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91071721_30f15088",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-20T16:45:58Z",
+      "side": 1,
+      "message": "\u003e Let\u0027s do try_lock().unwrap() here. Even though we\u0027re only calling this here so it should never fail to lock, I prefer to avoid blocking mutexes in GBL altogether, since we don\u0027t have any sort of context-switching support so if for some reason we are trying to grab a mutex twice it would deadlock.\n\nUnderstood, done so.\n\n\u003e Edit: actually, that might cause problems in unittests which potentially could run in parallel and actually do want to block - not sure the right solution here, I guess an unconditional lock() is OK but maybe let\u0027s comment that this could deadlock if it\u0027s every called above the TPL_APPLICATION level.\n\nYou\u0027re correct. I\u0027ve implemented a stress tests for this method and was able to catch the problem with non-blocking lock.\n\nI think the best approach we can have here is to support both using something like this (also uploaded):\n\n```\n#[cfg(not(test))]\nlet mut avb_properties_efi \u003d AVB_PROPERTIES_STORAGE.try_lock().unwrap();\n#[cfg(test)]\nlet mut avb_properties_efi \u003d AVB_PROPERTIES_STORAGE.lock();\n```\n\nWhat do you think?",
+      "parentUuid": "d5bc6b52_d584939f",
       "range": {
         "startLine": 464,
         "startChar": 68,
@@ -84,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5aabe18_259301cc",
+        "filename": "gbl/libefi_types/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-20T16:45:58Z",
+      "side": 1,
+      "message": "Agreed, thank you for sharing this!\n\n\u003e Let\u0027s try a wrapper type closer to the usage site as you say - I think with an explicit type we can hopefully restrict usage properly to guarantee that it is actually safe, e.g. since we\u0027re holding the original references that could be used as evidence that nobody else has mutable access to the objects.\n\nMoved it right inside `avb_handle_verification_result` and provided more concrete safety comment, mentioning the data is always created from scratch and never preserved inside UEFI call, so it should be safe to send. Please take a look.",
+      "parentUuid": "3903ee51_7bc0db76",
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98d175f4_2f30ed25",
         "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
         "patchSetId": 2
@@ -95,6 +161,30 @@
       "writtenOn": "2025-08-19T17:29:02Z",
       "side": 1,
       "message": "Do we need this intermediate `AvbProperty` type? It\u0027s a little confusing to have 3 different representations of a property descriptor, if we could eliminate this one and maybe just pass `(partition, descriptor)` directly that might help?",
+      "range": {
+        "startLine": 134,
+        "startChar": 61,
+        "endLine": 134,
+        "endChar": 72
+      },
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e0e1074_e53c8966",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-20T16:45:58Z",
+      "side": 1,
+      "message": "I started with the proposed approach but later decided to introduce a dedicated type to avoid having the `GblOps` API surface directly depend on an external library (`libavb` Rust bindings in this case). I can imagine a scenario where someone implements a non-UEFI `GblOps` outside the GBL repo, and exposing the `libavb::Descriptor` at the API level would force them to depend on the entire library, which feels unnecessarily heavy.\n\nThat said, since we currently don\u0027t have concrete plans for such cases, I agree this might be a bit premature. Let me know if you still prefer passing `(partition, descriptor)` directly given this context.",
+      "parentUuid": "98d175f4_2f30ed25",
       "range": {
         "startLine": 134,
         "startChar": 61,
