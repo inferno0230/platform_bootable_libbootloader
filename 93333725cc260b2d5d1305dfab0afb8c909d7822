@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84014b3_2094b968",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-20T22:01:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1088895_65bce921",
+      "revId": "93333725cc260b2d5d1305dfab0afb8c909d7822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f3aeecd_72beb2d1",
@@ -98,6 +116,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d96442_31c2546b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-20T22:01:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f3aeecd_72beb2d1",
+      "revId": "93333725cc260b2d5d1305dfab0afb8c909d7822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2cc694c_ab1f6882",
@@ -129,6 +165,24 @@
           ]
         }
       ],
+      "revId": "93333725cc260b2d5d1305dfab0afb8c909d7822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe20a5e_d92178a5",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-08-20T22:01:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2cc694c_ab1f6882",
       "revId": "93333725cc260b2d5d1305dfab0afb8c909d7822",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
