@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca85f78c_0fb19087",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-20T19:05:47Z",
+      "side": 1,
+      "message": "Yeah I think that\u0027s fine thanks, I suspect at some point we\u0027ll want to extract this kind of thing as a more general helper type (I think we might already have some other code that should probably be doing this as well) but it\u0027s ok to just have it here for now.",
+      "parentUuid": "91071721_30f15088",
+      "range": {
+        "startLine": 464,
+        "startChar": 68,
+        "endLine": 464,
+        "endChar": 72
+      },
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65ae8c2e_0fb3ef18",
@@ -148,6 +172,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca5d0894_b5450539",
+        "filename": "gbl/libefi_types/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-20T19:05:47Z",
+      "side": 1,
+      "message": "LGTM thanks",
+      "parentUuid": "e5aabe18_259301cc",
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98d175f4_2f30ed25",
@@ -195,6 +237,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9feb5292_6e7e8c79",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-20T19:05:47Z",
+      "side": 1,
+      "message": "Ah I see, yeah that seems reasonable thanks.",
+      "parentUuid": "4e0e1074_e53c8966",
+      "range": {
+        "startLine": 134,
+        "startChar": 61,
+        "endLine": 134,
+        "endChar": 72
+      },
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4aa36aa2_afa5bb06",
@@ -208,6 +274,30 @@
       "writtenOn": "2025-08-19T17:29:02Z",
       "side": 1,
       "message": "Related to above: alternatively, if it\u0027s easier to have a wrapper type here, could it just wrap the property descriptor directly? Unwrapping key/value here is confusing for me, partially because we\u0027re now renaming `value_with_nul` into `value` which seems misleading.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 57
+      },
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5fa6cd_612d9383",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-20T19:05:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4aa36aa2_afa5bb06",
       "range": {
         "startLine": 136,
         "startChar": 0,

@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b703a7_0090f461",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-20T19:05:47Z",
+      "side": 1,
+      "message": "It\u0027s not completely clear from the given information why the pointed data is unshared (and in fact I think it is shared since the caller only passes an iterator view over the properties, not the properties themselves). Maybe also add a quick sentence that this function only holds a const borrow of the pointed-to data, so the compiler guarantees the data will remain unchanged.",
+      "range": {
+        "startLine": 462,
+        "startChar": 53,
+        "endLine": 462,
+        "endChar": 96
+      },
+      "revId": "32a233bf5ff0c0591ec278fc621aa582b460afca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ae3e52_92d6ce64",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-20T19:05:47Z",
+      "side": 1,
+      "message": "Let\u0027s keep the `value_with_nul` naming here, I think it will be clearer since it could otherwise be unexpected that the property in the vbmeta blob doesn\u0027t match this `value`",
+      "range": {
+        "startLine": 137,
+        "startChar": 24,
+        "endLine": 137,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "edb39473_03b08d60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/gbl_avb/ops.rs",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "                        value_with_nul: descriptor.value_with_nul,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32a233bf5ff0c0591ec278fc621aa582b460afca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
