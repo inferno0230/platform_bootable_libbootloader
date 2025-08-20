@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3cc058e_3d06d8cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-20T18:41:30Z",
+      "side": 1,
+      "message": "Looks good to me, thank you. Giving +1 to allow @dpursell@google.com to have a quick look before we merged.",
+      "revId": "93333725cc260b2d5d1305dfab0afb8c909d7822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1088895_65bce921",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-20T18:41:30Z",
+      "side": 1,
+      "message": "nit: Usually constructors are put as a first function within the implementation. Could we move it above along with `encode_pvmfw_config_version` to follow this pattern?",
+      "revId": "93333725cc260b2d5d1305dfab0afb8c909d7822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3aeecd_72beb2d1",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-20T18:41:30Z",
+      "side": 1,
+      "message": "nit: Use `PvmfwConfEntry::ALIGNMENT` here instead of hardcode?",
+      "fixSuggestions": [
+        {
+          "fixId": "3fbddb84_fcca50eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 533,
+                "startChar": 0,
+                "endLine": 534,
+                "endChar": 0
+              },
+              "replacement": "        assert!(ref_dt_padded_size % PvmfwConfEntry::ALIGNMENT \u003d\u003d 0);\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 549,
+                "startChar": 0,
+                "endLine": 550,
+                "endChar": 0
+              },
+              "replacement": "        assert!(ref_dt_padded_size % PvmfwConfEntry::ALIGNMENT \u003d\u003d 0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "93333725cc260b2d5d1305dfab0afb8c909d7822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2cc694c_ab1f6882",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-20T18:41:30Z",
+      "side": 1,
+      "message": "nit: `PvmfwConfEntry::ALIGNMENT` here as well.",
+      "fixSuggestions": [
+        {
+          "fixId": "905aa27a_20ece1c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 549,
+                "startChar": 0,
+                "endLine": 550,
+                "endChar": 0
+              },
+              "replacement": "        assert!(ref_dt_padded_size % PvmfwConfEntry::ALIGNMENT \u003d\u003d 0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "93333725cc260b2d5d1305dfab0afb8c909d7822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
