@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0932c39f_4856e566",
+        "filename": "gbl/libefi/src/efi_avb_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-20T19:46:47Z",
+      "side": 1,
+      "message": "It took me a few minutes to figure out what was happening here, I think a quick comment explaining that a `null` EFI hasher will cause the implementation to use boringssl would be helpful.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "564d96086b5064cc05e729769e28f16a3c05e12f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d5764c_8400241b",
+        "filename": "gbl/libefi/src/efi_avb_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-20T19:46:47Z",
+      "side": 1,
+      "message": "Similarly here, it would be helpful to have a comment that this triggers the EFI hasher but we\u0027ve implemented it to only track calls and not use this pointer so it can be any non-null value.",
+      "range": {
+        "startLine": 92,
+        "startChar": 55,
+        "endLine": 92,
+        "endChar": 65
+      },
+      "revId": "564d96086b5064cc05e729769e28f16a3c05e12f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "977fa452_f21a9368",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-20T19:46:47Z",
+      "side": 1,
+      "message": "Even test-only code should generally have unsafe documentation, currently it looks like a test could trigger UB here from safe code by writing an invalid value to this pointer (though I could definitely be missing something).\n\nIf so, a solution could be something like marking this whole function `unsafe` and requiring that callers 1) only assign valid pointers and 2) manually ensure the backing EfiEntry stays valid and unmodified as long as it\u0027s registered in `GLOBAL_EFI_ENTRY`",
+      "range": {
+        "startLine": 74,
+        "startChar": 53,
+        "endLine": 74,
+        "endChar": 59
+      },
+      "revId": "564d96086b5064cc05e729769e28f16a3c05e12f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
