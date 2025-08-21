@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4572cd5_eb9cb037",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-21T00:43:58Z",
+      "side": 1,
+      "message": "Thanks @gbiv@google.com\n\n\u003e it\u0027s admittedly a bit odd to me that Send is so loaded here. if this pattern is common, it may be worth considering creating a SingleSharedInstance\u003cT, N\u003e type that\u0027s meant to be used as a static and acts like ArrayVec\u003cT, N\u003e, but doesn\u0027t require Send (\u0026 is careful to ensure that Send truly isn\u0027t needed).\n\nCould you please help me understand it by expanding the proposal with some pseudocode. I\u0027m going to use the same approach for couple of more cases, so it should be very useful if we can avoid documenting every such `Send` situation.\n\n\u003e and acts like ArrayVec\u003cT, N\u003e, but doesn\u0027t require Send\n\nParticularly I cannot understand how we can statically allocate `ArrayVec\u003cT, N\u003e` wrapper without it being hidden by `Mutex` which requires `Send` to be explicitly specified if we have raw pointers inside the `T`.",
+      "parentUuid": "74172f4c_899c7414",
+      "range": {
+        "startLine": 462,
+        "startChar": 53,
+        "endLine": 462,
+        "endChar": 96
+      },
+      "revId": "32a233bf5ff0c0591ec278fc621aa582b460afca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49ae3e52_92d6ce64",
         "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
         "patchSetId": 4
