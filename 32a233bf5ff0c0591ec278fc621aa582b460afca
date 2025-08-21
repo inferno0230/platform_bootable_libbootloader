@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72113612_eba416ef",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-21T17:01:38Z",
+      "side": 1,
+      "message": "\u003e Yeah the updated comment looks great to me, thank you!\n\nI will submit it for now so we can get back to the vendors with the protocol-level changes. I’ll also follow up with George since I’m very curious about his idea for a generalized approach.\n\n\u003e I can\u0027t quite envision how this will work with mutable output data, but we can address that in the future CL.\n\nYeah, I will give it another thought and try to came up with something reasonable in the future CLs, thank you for the help.",
+      "parentUuid": "a63d6404_34622522",
+      "range": {
+        "startLine": 462,
+        "startChar": 53,
+        "endLine": 462,
+        "endChar": 96
+      },
+      "revId": "32a233bf5ff0c0591ec278fc621aa582b460afca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49ae3e52_92d6ce64",
