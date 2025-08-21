@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6283b3_7f4a5114",
+        "filename": "gbl/libefi/src/efi_avb_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-21T15:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0932c39f_4856e566",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "564d96086b5064cc05e729769e28f16a3c05e12f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95d5764c_8400241b",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a1057d_b643ddd4",
+        "filename": "gbl/libefi/src/efi_avb_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-21T15:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95d5764c_8400241b",
+      "range": {
+        "startLine": 92,
+        "startChar": 55,
+        "endLine": 92,
+        "endChar": 65
+      },
+      "revId": "564d96086b5064cc05e729769e28f16a3c05e12f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "977fa452_f21a9368",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-08-20T19:46:47Z",
       "side": 1,
       "message": "Even test-only code should generally have unsafe documentation, currently it looks like a test could trigger UB here from safe code by writing an invalid value to this pointer (though I could definitely be missing something).\n\nIf so, a solution could be something like marking this whole function `unsafe` and requiring that callers 1) only assign valid pointers and 2) manually ensure the backing EfiEntry stays valid and unmodified as long as it\u0027s registered in `GLOBAL_EFI_ENTRY`",
+      "range": {
+        "startLine": 74,
+        "startChar": 53,
+        "endLine": 74,
+        "endChar": 59
+      },
+      "revId": "564d96086b5064cc05e729769e28f16a3c05e12f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e751eb_2f76f9f7",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-21T15:47:02Z",
+      "side": 1,
+      "message": "My bad, this one just slipped past me. I\u0027ve tried to be consistent about adding safety comments, but this one is a small expression in a bunch of other new code.\nI think you\u0027re correct about the safety of the function. I may have made the GLOBAL_EFI_ENTRY store a pointer instead of a reference to solve lifetime issues? Not sure, but I\u0027ll try making a reference to prevent making the function unsafe.",
+      "parentUuid": "977fa452_f21a9368",
       "range": {
         "startLine": 74,
         "startChar": 53,
