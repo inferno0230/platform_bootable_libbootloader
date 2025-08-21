@@ -63,7 +63,7 @@ impl Protocol<'_, EraseBlockProtocol> {
         //   Future getting dropped before it can execute to completion.
         unsafe {
             efi_call!(
-                self.interface().erase,
+                self.interface().erase_blocks,
                 self.interface_ptr(),
                 media_id,
                 lba,
