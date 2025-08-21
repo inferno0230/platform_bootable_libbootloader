@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ff331a_615f6764",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-21T00:33:34Z",
+      "side": 1,
+      "message": "\u003e I suspect at some point we\u0027ll want to extract this kind of thing as a more general helper type (I think we might already have some other code that should probably be doing this as well) but it\u0027s ok to just have it here for now.\n\nI tried to move `NonBlockingMutex` from BootMemoryProtocol into `libutils` and handle it there:\n\n```\n/// A wrapper of Mutex that only expose the non-blocking try_lock method.\npub struct NonBlockingMutex\u003cT\u003e(Mutex\u003cT\u003e);\n\nimpl\u003cT\u003e NonBlockingMutex\u003cT\u003e {\n    /// Create new NonBlockingMutex instance.\n    pub const fn new(data: T) -\u003e Self {\n        return NonBlockingMutex(Mutex::new(data));\n    }\n\n    /// Non-blocking in production, blocking in tests\n    pub fn try_lock(\u0026self) -\u003e Result\u003cMutexGuard\u003c\u0027_, T\u003e\u003e {\n        #[cfg(test)]\n        {\n            // In tests: block until the lock is acquired\n            Ok(self.0.lock())\n        }\n\n        #[cfg(not(test))]\n        {\n            // In production: non-blocking\n            self.0.try_lock().ok_or(Error::NotReady)\n        }\n    }\n}\n```\n\nBut as I noticed `#[cfg(test)]` doesn\u0027t really work cross libraries, so have to find another approach. Please let me know if you have any ideas. I will be happy to implement since I\u0027m planning to use static data under `Mutex` for couple more avb and osconfiguration cases in the near future.\n\nThank you!",
+      "parentUuid": "ca85f78c_0fb19087",
+      "range": {
+        "startLine": 464,
+        "startChar": 68,
+        "endLine": 464,
+        "endChar": 72
+      },
+      "revId": "d798c9ff761e56b95fcbcb1a021c99688bcf027b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65ae8c2e_0fb3ef18",

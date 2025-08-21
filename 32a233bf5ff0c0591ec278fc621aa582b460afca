@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74172f4c_899c7414",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-21T00:33:34Z",
+      "side": 1,
+      "message": "\u003e It\u0027s not completely clear from the given information why the pointed data is unshared (and in fact I think it is shared since the caller only passes an iterator view over the properties, not the properties themselves).\n\nI\u0027m sorry, I assume my explanation wasn\u0027t clear. The main point here is the fact we clear and re-initialize the entire array before use for every locking session, which guaranteed the actual content in only accessed by the current thread because it will be re-initialized once lock happens again.\n\nDoes it make sense? Updated the safety comment, hopefully it\u0027s clear now.\n\nI want to use this as a main safety argument for consistency, because I\u0027m planning to use the same approach for `read_partitions_to_verify` which allows data modification and I cannot see problems with that.\n\n\u003e Maybe also add a quick sentence that this function only holds a const borrow of the pointed-to data, so the compiler guarantees the data will remain unchanged.\n\nBriefly mentioned this, but I cannot see any problems for mut pointers as well as I mentioned above.",
+      "parentUuid": "c9b703a7_0090f461",
+      "range": {
+        "startLine": 462,
+        "startChar": 53,
+        "endLine": 462,
+        "endChar": 96
+      },
+      "revId": "32a233bf5ff0c0591ec278fc621aa582b460afca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49ae3e52_92d6ce64",
         "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
         "patchSetId": 4
@@ -85,6 +109,30 @@
           ]
         }
       ],
+      "revId": "32a233bf5ff0c0591ec278fc621aa582b460afca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5868e1_b93b3908",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-21T00:33:34Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "49ae3e52_92d6ce64",
+      "range": {
+        "startLine": 137,
+        "startChar": 24,
+        "endLine": 137,
+        "endChar": 29
+      },
       "revId": "32a233bf5ff0c0591ec278fc621aa582b460afca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
