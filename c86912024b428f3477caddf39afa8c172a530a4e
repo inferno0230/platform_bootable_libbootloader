@@ -242,6 +242,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0d71be_5a70adb4",
+        "filename": "gbl/libavb/avb_crypto_for_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-21T15:52:59Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "ce665ef7_26cd49f1",
+      "revId": "c86912024b428f3477caddf39afa8c172a530a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c98215f7_e38f0c48",
