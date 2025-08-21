@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4648f33_dfd9cdb0",
+        "filename": "gbl/libefi/src/protocol/erase_block.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-21T16:25:33Z",
+      "side": 1,
+      "message": "nit: erase_blocks",
+      "range": {
+        "startLine": 44,
+        "startChar": 45,
+        "endLine": 44,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f01d913f_0cdce270",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/erase_block.rs",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "    /// Wrapper of `EFI_ERASE_BLOCK_PROTOCOL.erase_blocks`\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f9b6c75ce4a977bc15a534d3735d089bfeb3e40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
