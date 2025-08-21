@@ -67,18 +67,7 @@ This logging requires all three of:
 
 ### LoadedImageProtocol
 
-* [`EFI_LOADED_IMAGE_PROTOCOL`](https://uefi.org/specs/UEFI/2.10/09_Protocols_EFI_Loaded_Image.html#efi-loaded-image-protocol)
-* optional: enables logging the image path on GBL start
-
-Used for logging the GBL image path to the console on load. This can be useful
-as a "Hello world" proof-of-concept that GBL is running and can interact with
-the UEFI protocols.
-
-This logging requires all three of:
-
-* Device Path Protocol
-* Device Path to Text Protocol
-* Loaded Image Protocol
+Deprecated.
 
 ### Hash2Protocol
 
