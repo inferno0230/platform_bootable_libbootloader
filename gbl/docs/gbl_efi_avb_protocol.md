@@ -45,9 +45,8 @@ See [GBL Custom Protocol Revisions](efi_protocols.md#gbl-custom-protocol-revisio
 typedef struct _GBL_EFI_AVB_PROTOCOL {
   UINT64 Revision;
   GBL_EFI_AVB_READ_PARTITIONS_TO_VERIFY ReadPartitionsToVerify;
-  GBL_EFI_AVB_READ_IS_DM_VERITY_ERROR ReadIsDmVerityError;
+  GBL_EFI_AVB_READ_DEVICE_STATUS ReadDeviceStatus;
   GBL_EFI_AVB_VALIDATE_VBMETA_PUBLIC_KEY ValidateVbmetaPublicKey;
-  GBL_EFI_AVB_READ_IS_DEVICE_UNLOCKED ReadIsDeviceUnlocked;
   GBL_EFI_AVB_READ_ROLLBACK_INDEX ReadRollbackIndex;
   GBL_EFI_AVB_WRITE_ROLLBACK_INDEX WriteRollbackIndex;
   GBL_EFI_AVB_READ_PERSISTENT_VALUE ReadPersistentValue;
@@ -75,11 +74,6 @@ set loaded and verified by GBL.
 Retrieves the current device status, including its lock state and dm-verity
 error indication.
 [`ReadDeviceStatus()`](#gbl_efi_avb_protocolreaddevicestatus).
-
-#### ReadIsDmVerityError
-
-Retrieves whether the device is rebooted due to dm-verity error.
-[`ReadIsDmVerityError()`](#gbl_efi_avb_protocolreadisdmverityerror).
 
 #### ValidateVbmetaPublicKey
 
