@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a63d6404_34622522",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-21T15:46:02Z",
+      "side": 1,
+      "message": "\u003e Does it make sense? Updated the safety comment, hopefully it\u0027s clear now.\n\nYeah the updated comment looks great to me, thank you!\n\n\u003e I want to use this as a main safety argument for consistency, because I\u0027m planning to use the same approach for read_partitions_to_verify which allows data modification and I cannot see problems with that.\n\nI can\u0027t quite envision how this will work with mutable output data, but we can address that in the future CL. Basically as long as these pointers obey Rust aliasing laws it\u0027s OK, e.g. const pointers mean the data can be shared but must be immutable, and mut pointers mean you must have exclusive access to the data.",
+      "parentUuid": "e4572cd5_eb9cb037",
+      "range": {
+        "startLine": 462,
+        "startChar": 53,
+        "endLine": 462,
+        "endChar": 96
+      },
+      "revId": "32a233bf5ff0c0591ec278fc621aa582b460afca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49ae3e52_92d6ce64",
         "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
         "patchSetId": 4
