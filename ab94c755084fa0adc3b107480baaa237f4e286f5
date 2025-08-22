@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9383575d_e14e77dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-22T16:36:26Z",
+      "side": 1,
+      "message": "Thanks for fixing the bug.",
+      "revId": "ab94c755084fa0adc3b107480baaa237f4e286f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adabd399_69821f6d",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-22T16:36:26Z",
+      "side": 1,
+      "message": "You can swap these two lines so that `self.info()` is called before self is borrowed due accessing `self.erase`. Then you can avoid the change on `fn info(\u0026mut self)`. But we don\u0027t have a case yet where info() need to modify Self so either is fine.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4c290b9_f0fdaf47",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/efi_blocks.rs",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/efi/src/efi_blocks.rs",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "        let protocol \u003d self.erase.as_ref().ok_or(Error::Unsupported)?;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ab94c755084fa0adc3b107480baaa237f4e286f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
