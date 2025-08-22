@@ -40,6 +40,30 @@
       ],
       "revId": "8f9b6c75ce4a977bc15a534d3735d089bfeb3e40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7dcbbb_c4a7e822",
+        "filename": "gbl/libefi/src/protocol/erase_block.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-08-22T03:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4648f33_dfd9cdb0",
+      "range": {
+        "startLine": 44,
+        "startChar": 45,
+        "endLine": 44,
+        "endChar": 50
+      },
+      "revId": "8f9b6c75ce4a977bc15a534d3735d089bfeb3e40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
