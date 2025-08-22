@@ -67,6 +67,30 @@
       ],
       "revId": "ab94c755084fa0adc3b107480baaa237f4e286f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61cd67ec_75525daa",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-08-22T16:54:53Z",
+      "side": 1,
+      "message": "Yeah I think info() shouldn\u0027t need a mutable self receiver anyway, so fixed it along the way.",
+      "parentUuid": "adabd399_69821f6d",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "ab94c755084fa0adc3b107480baaa237f4e286f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
