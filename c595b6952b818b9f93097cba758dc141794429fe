@@ -1,0 +1,111 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5cc09b4_2c845635",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-25T17:42:35Z",
+      "side": 1,
+      "message": "nit: typo (and below)",
+      "range": {
+        "startLine": 266,
+        "startChar": 25,
+        "endLine": 266,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "08b1398d_58052164",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 267,
+                "endChar": 0
+              },
+              "replacement": "   `GBL_EFI_AVB_HASHTREE_ENFORCED_EIO` hash tree mode, requiring user\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 656,
+                "startChar": 0,
+                "endLine": 657,
+                "endChar": 0
+              },
+              "replacement": "  GBL_EFI_AVB_HASHTREE_ENFORCED_EIO,\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 665,
+                "startChar": 0,
+                "endLine": 666,
+                "endChar": 0
+              },
+              "replacement": "##### GBL_EFI_AVB_HASHTREE_ENFORCED_EIO\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c595b6952b818b9f93097cba758dc141794429fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad51453_1e42c5d5",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-25T17:42:35Z",
+      "side": 1,
+      "message": "Should this be the hash tree mode now?",
+      "range": {
+        "startLine": 738,
+        "startChar": 37,
+        "endLine": 738,
+        "endChar": 46
+      },
+      "revId": "c595b6952b818b9f93097cba758dc141794429fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af98c4e8_6d4bbba7",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-25T17:42:35Z",
+      "side": 1,
+      "message": "Same re: hash tree mode?",
+      "range": {
+        "startLine": 753,
+        "startChar": 0,
+        "endLine": 753,
+        "endChar": 15
+      },
+      "revId": "c595b6952b818b9f93097cba758dc141794429fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

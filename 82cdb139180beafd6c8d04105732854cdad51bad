@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157b8242_f38fabba",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-25T17:42:35Z",
+      "side": 1,
+      "message": "I think the color is a bit confusing now and likely to lead to incorrect implementations.\n\nIn particular, IIUC with this patch if we\u0027re in verity EIO mode, this color will either be ORANGE or GREEN depending on unlock state, but the backend is still expected to put up the verity RED UX and require user approval, correct? That seems misleading and easy to forget.\n\nWDYT about either of these options instead?\n\n1. Make this bitflags instead, so that the OS color is the bottom 3 bits, but then the dm-verity color can be a separate bit that can combine with any other color\n\n2. Make the color UX into a separate callback\n\n#2 is a little more involved, but may be useful to provide additional data e.g. https://source.android.com/docs/security/features/verifiedboot/boot-flow indicates that the public key should be printed on the ORANGE and YELLOW UX screens as well. So if we add a protocol method like this, it would allow for us to call it multiple times as-needed to put up combinations of UX, as well as provide additional info:\n   \n```\n// May be called more than once\n// color \u003d UX color to show (RED/RED_EIO/ORANGE/YELLOW)\n// id \u003d nul-terminated ID string to display, or NULL if this UX doesn\u0027t use an ID\nEFI_STATUS PresentVerifiedBootUx(COLOR color, const char* id);\n```",
+      "range": {
+        "startLine": 627,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 24
+      },
+      "revId": "82cdb139180beafd6c8d04105732854cdad51bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361824d6_4c8a6278",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-25T17:42:35Z",
+      "side": 1,
+      "message": "Do we want backends to be able to choose different error modes here, or are we going to make RESTART_AND_EIO mandatory?",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 74
+      },
+      "revId": "82cdb139180beafd6c8d04105732854cdad51bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
