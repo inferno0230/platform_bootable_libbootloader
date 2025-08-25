@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "823f1933_c61fdb39",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-25T23:33:02Z",
+      "side": 1,
+      "message": "\u003e Even though both boot color and EIO status are mentioned in this doc, and EIO also uses a red warning to request user confirmation, these entities have unrelated semantics\n\nYeah, I agree they should be separate concepts, but since the documentation conflates them into a single boot flow and uses the same terminology my concern is just that vendors won\u0027t understand this and if they see GREEN they will assume it means \"no warning UX\", which is the most logical reading if you\u0027re just looking at those docs. I want devices that use GBL to not *have* to understand the details and complexities of libavb.\n\nBut I agree that technically the way you have it here is correct, so I\u0027m fine with keeping as you have it here as long as we can be very clear here in the documentation that they are separate concepts and that the backend must check both verity and avb state and provide appropriate UX for both.",
+      "parentUuid": "b86acbc1_15844fdf",
+      "range": {
+        "startLine": 627,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 24
+      },
+      "revId": "82cdb139180beafd6c8d04105732854cdad51bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "361824d6_4c8a6278",
         "filename": "gbl/libgbl/src/android_boot/vboot.rs",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Yes, it\u0027s [recommended](https://android.googlesource.com/platform/external/avb/+/android16-release/README.md#which-mode-should-i-use-for-my-device) for Android devices by libavb, so in sake of standardisation I would stick with this option unless we get a reasonable request to change it.",
       "parentUuid": "361824d6_4c8a6278",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 74
+      },
+      "revId": "82cdb139180beafd6c8d04105732854cdad51bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07f3bf1_8cbf1372",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-08-25T23:33:02Z",
+      "side": 1,
+      "message": "Ack sgtm thanks",
+      "parentUuid": "a894890e_385ee6aa",
       "range": {
         "startLine": 140,
         "startChar": 8,
