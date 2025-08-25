@@ -33,6 +33,24 @@
       "message": "Could you help me understand what this revision number means? We had a related [discussion](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3712526/comment/cd022fcd_026db325/) with David, and it seems UEFI uses a slightly different format for revisions: only the last 32 bits are used, with 16 bits each for major and minor versions — for example, in [Block IO](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/Protocol/BlockIo.h#L202-L204).\n\nI’ve already followed this format for [AVB](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/docs/gbl_efi_avb_protocol.md;l\u003d34-41). Could we align on this approach across GBL? If so, I believe the revision should be `0x00000003` here to represent version `0.3`.",
       "revId": "fbeb2ea1070f0cdeaadd7bfac57b022aea47b567",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8177eed_40d19e59",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-25T17:25:35Z",
+      "side": 1,
+      "message": "Resolved using more ergonomic macros to define revision constants.",
+      "parentUuid": "50fffe64_1e29ae19",
+      "revId": "fbeb2ea1070f0cdeaadd7bfac57b022aea47b567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
