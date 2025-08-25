@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b86acbc1_15844fdf",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-25T22:45:23Z",
+      "side": 1,
+      "message": "Even though both boot color and EIO status are mentioned in this [doc](https://source.android.com/docs/security/features/verifiedboot/boot-flow#dm-verity-corruption), and EIO also uses a red warning to request user confirmation, these entities have unrelated semantics. For example:\n\n1. From the `libavb` perspective, `EIO` is a separate concept. It is never meant to be passed as a boot state color using `androidboot.verifiedbootstate\u003d\u003ccolor\u003e`. Instead, `androidboot.veritymode\u003deio` is used.\n\n2. `EIO` can occur during `GREEN`, `ORANGE`, or `YELLOW`. Therefore, introducing `RED_EIO` as a separate color option would not be comprehensive enough to represent the current state and could lead to confusion.\n\nAlso, based on the two FW-side implementations I’ve checked, these two concepts are never mixed (`RED_EIO` is not presented). For example, the hash tree mode is never used to initialize the secure world.\n\n\n---\n\n\u003e 1. Make this bitflags instead, so that the OS color is the bottom 3 bits, but then the dm-verity color can be a separate bit that can combine with any other color\n\nHashtree mode (enforced, enforced_eio, disabled) does not share semantics with boot colors (green, yellow, orange, red). Therefore, I don’t see much value in combining them into a single bitmask instead of using separate enum values. The only potential benefit would be saving memory, but having two enums seems reasonable in this case?\n\n\u003e Make the color UX into a separate callback\n\nThis is an interesting idea. However, as mentioned above, mixing boot colors and EIO is not comprehensive enough, so we would need to consider one of the following approaches:\n\n1. Introduce a dedicated UI-related enum type to represent the AVB dialog type:  \n   `AVB_DIALOG_TYPE { WARN_ORANGE, WARN_YELLOW, ERROR_RED, ERROR_EIO }`  \n   so the interface would be `PresentVerifiedBootUx(AVB_DIALOG_TYPE type, \u003cpayload\u003e)`.\n\n2. Define two separate methods: `EFI_STATUS PresentBootColorUx(COLOR color, \u003cpayload\u003e);`, `EFI_STATUS PresentEIOUx(\u003cpayload\u003e);` (pseudocode)\n\nIf we decide to unify them, I would prefer the first option. However, if the goal is to keep the protocol minimalistic, I think it is still semantically valid to let the firmware handle the UX (for both EIO and boot colors) within `handle_verification_result`, as long as we explicitly document this behavior (I can update the docs accordingly). Additionally, handling both cases together may actually provide more flexibility, since the UX might benefit from accessing properties or custom partition data to present additional UI elements.\n\n\u003e indicates that the public key should be printed on the ORANGE and YELLOW UX screens as well\n\nAccording to what I see, one of the vendors, device-specific ID format (custom protocol is used to obtain fingerprint), but I agree that it should be useful to expose public key from during `handle_verification_result` for both UI/non-UI type of handling. Can do so as a next change.\n\nPlease let me know your thoughts given this context. Thank you!",
+      "parentUuid": "157b8242_f38fabba",
+      "range": {
+        "startLine": 627,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 24
+      },
+      "revId": "82cdb139180beafd6c8d04105732854cdad51bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "361824d6_4c8a6278",
         "filename": "gbl/libgbl/src/android_boot/vboot.rs",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-25T17:42:35Z",
       "side": 1,
       "message": "Do we want backends to be able to choose different error modes here, or are we going to make RESTART_AND_EIO mandatory?",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 74
+      },
+      "revId": "82cdb139180beafd6c8d04105732854cdad51bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a894890e_385ee6aa",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-25T22:45:23Z",
+      "side": 1,
+      "message": "Yes, it\u0027s [recommended](https://android.googlesource.com/platform/external/avb/+/android16-release/README.md#which-mode-should-i-use-for-my-device) for Android devices by libavb, so in sake of standardisation I would stick with this option unless we get a reasonable request to change it.",
+      "parentUuid": "361824d6_4c8a6278",
       "range": {
         "startLine": 140,
         "startChar": 8,
