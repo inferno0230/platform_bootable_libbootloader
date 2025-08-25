@@ -15,18 +15,17 @@
 //! Gbl AVB state (version, color, etc).
 
 use core::fmt::{Display, Formatter};
+use liberror::Result;
 
 /// https://source.android.com/docs/security/features/verifiedboot/boot-flow#communicating-verified-boot-state-to-users
 #[derive(Copy, Clone, Debug, PartialEq)]
 pub enum BootStateColor {
-    /// Success .
+    /// Success.
     Green,
     /// Success but custom key is used.
     Yellow,
     /// Device is unlocked.
     Orange,
-    /// Dm-verity is corrupted.
-    RedEio,
     /// No valid OS found.
     Red,
 }
@@ -38,9 +37,40 @@ impl Display for BootStateColor {
             BootStateColor::Green => "green",
             BootStateColor::Yellow => "yellow",
             BootStateColor::Orange => "orange",
-            BootStateColor::RedEio => "red_eio",
             BootStateColor::Red => "red",
         })
+    }
+}
+
+/// The verity mode value from AVB command line indicating "enforced".
+const AVB_VERITY_MODE_ENFORCED: &str = "enforcing";
+/// The verity mode value from AVB command line indicating "eio".
+const AVB_VERITY_MODE_EIO: &str = "eio";
+/// The verity mode value from AVB command line indicating "disabled".
+const AVB_VERITY_MODE_DISABLED: &str = "disabled";
+
+/// https://android.googlesource.com/platform/external/avb/+/android16-release/README.md#handling-dm_verity-errors
+/// https://source.android.com/docs/security/features/verifiedboot/boot-flow#dm-verity-corruption
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum HashTreeMode {
+    /// Dm-verity is disabled.
+    Enforced,
+    /// Corruption is detected.
+    EnforcedEio,
+    /// Dm-verity is disabled via vbmeta header.
+    Disabled,
+}
+
+impl TryFrom<&str> for HashTreeMode {
+    type Error = liberror::Error;
+
+    fn try_from(value: &str) -> Result<Self> {
+        match value {
+            AVB_VERITY_MODE_ENFORCED => Ok(Self::Enforced),
+            AVB_VERITY_MODE_EIO => Ok(Self::EnforcedEio),
+            AVB_VERITY_MODE_DISABLED => Ok(Self::Disabled),
+            _ => Err(Self::Error::InvalidInput),
+        }
     }
 }
 

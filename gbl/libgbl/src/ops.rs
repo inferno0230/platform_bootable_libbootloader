@@ -18,7 +18,7 @@ use crate::{
     constants::ImageType,
     error::Result as GblResult,
     fuchsia_boot::GblAbrOps,
-    gbl_avb::state::{BootStateColor, KeyValidationStatus},
+    gbl_avb::state::{BootStateColor, HashTreeMode, KeyValidationStatus},
     gbl_println,
     partition::{
         check_part_unique, read_unique_partition, read_unique_partition_sync,
@@ -347,6 +347,7 @@ pub trait GblOps<'a, 'd> {
     fn avb_handle_verification_result<'b>(
         &mut self,
         color: BootStateColor,
+        hash_tree_mode: HashTreeMode,
         digest: Option<&CStr>,
         properties: Option<impl Iterator<Item = AvbProperty<'b>>>,
     ) -> AvbIoResult<()>;
@@ -857,10 +858,11 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
     fn avb_handle_verification_result<'b>(
         &mut self,
         color: BootStateColor,
+        hash_tree_mode: HashTreeMode,
         digest: Option<&CStr>,
         properties: Option<impl Iterator<Item = AvbProperty<'b>>>,
     ) -> AvbIoResult<()> {
-        self.ops.avb_handle_verification_result(color, digest, properties)
+        self.ops.avb_handle_verification_result(color, hash_tree_mode, digest, properties)
     }
 
     fn avb_validate_vbmeta_public_key(
@@ -1121,6 +1123,7 @@ pub(crate) mod test {
         pub avb_handle_verification_result: Option<
             &'a mut dyn FnMut(
                 BootStateColor,
+                HashTreeMode,
                 Option<&CStr>,
                 Option<Vec<AvbProperty<'_>>>,
             ) -> AvbIoResult<()>,
@@ -1412,11 +1415,12 @@ pub(crate) mod test {
         fn avb_handle_verification_result<'b>(
             &mut self,
             color: BootStateColor,
+            hash_tree_mode: HashTreeMode,
             digest: Option<&CStr>,
             properties: Option<impl Iterator<Item = AvbProperty<'b>>>,
         ) -> AvbIoResult<()> {
             match self.avb_handle_verification_result.as_mut() {
-                Some(f) => (*f)(color, digest, properties.map(|p| p.collect())),
+                Some(f) => (*f)(color, hash_tree_mode, digest, properties.map(|p| p.collect())),
                 _ => Ok(()),
             }
         }

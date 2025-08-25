@@ -63,7 +63,7 @@ use libgbl::{
         DeviceTreeComponent, DeviceTreeComponentSource, DeviceTreeComponentType,
         DeviceTreeComponentsRegistry, MAXIMUM_DEVICE_TREE_COMPONENTS,
     },
-    gbl_avb::state::{BootStateColor, KeyValidationStatus},
+    gbl_avb::state::{BootStateColor, HashTreeMode, KeyValidationStatus},
     gbl_println,
     ops::{
         AvbDeviceStatus, AvbIoError, AvbIoResult, AvbProperty, CertPermanentAttributes, FailSender,
@@ -445,6 +445,7 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
     fn avb_handle_verification_result<'c>(
         &mut self,
         color: BootStateColor,
+        hash_tree_mode: HashTreeMode,
         digest: Option<&CStr>,
         properties: Option<impl Iterator<Item = AvbProperty<'c>>>,
     ) -> AvbIoResult<()> {
@@ -498,7 +499,7 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
                 protocol
                     .handle_verification_result(&GblEfiAvbVerificationResult {
                         color: avb_color_to_efi_color(color),
-                        reserved1: Default::default(),
+                        hash_tree_mode: avb_gbl_hash_tree_mode_to_efi(hash_tree_mode),
                         digest: digest.map_or(null(), |p| p.as_ptr() as _),
                         // TODO(b/337846185): Provide loaded partitions to the FW.
                         num_loaded_partitions: 0,
@@ -912,8 +913,22 @@ fn avb_color_to_efi_color(color: BootStateColor) -> u32 {
         BootStateColor::Green => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_GREEN,
         BootStateColor::Yellow => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_YELLOW,
         BootStateColor::Orange => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_ORANGE,
-        BootStateColor::RedEio => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_RED_EIO,
         BootStateColor::Red => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_RED,
+    }) as _
+}
+
+fn avb_gbl_hash_tree_mode_to_efi(mode: HashTreeMode) -> u32 {
+    // bindgen may make enum i32 or u32. because we only care about bits, cast to u32 is ok.
+    (match mode {
+        HashTreeMode::Enforced => {
+            efi_types::GBL_EFI_AVB_HASHTREE_MODE_GBL_EFI_AVB_HASHTREE_ENFORCED
+        }
+        HashTreeMode::EnforcedEio => {
+            efi_types::GBL_EFI_AVB_HASHTREE_MODE_GBL_EFI_AVB_HASHTREE_ENFORCED_EIO
+        }
+        HashTreeMode::Disabled => {
+            efi_types::GBL_EFI_AVB_HASHTREE_MODE_GBL_EFI_AVB_HASHTREE_DISABLED
+        }
     }) as _
 }
 

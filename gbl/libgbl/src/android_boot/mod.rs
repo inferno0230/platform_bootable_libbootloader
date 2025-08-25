@@ -618,7 +618,7 @@ pub(crate) mod tests {
     use crate::{
         constants::{KERNEL_ALIGNMENT, PVMFW_DATA_ALIGNMENT},
         fastboot::test::{make_expected_usb_out, SharedTestListener, TestLocalSession},
-        gbl_avb::state::{BootStateColor, KeyValidationStatus},
+        gbl_avb::state::{BootStateColor, HashTreeMode, KeyValidationStatus},
         ops::{
             test::{into_refmut_bytes, slot, FakeGblOps, FakeGblOpsStorage},
             AvbProperty, PartitionBuffer,
@@ -789,8 +789,8 @@ androidboot.vbmeta.device_state={}
 androidboot.vbmeta.hash_alg=sha512
 androidboot.vbmeta.size={}
 androidboot.vbmeta.digest={}
-androidboot.vbmeta.invalidate_on_error=yes
 androidboot.veritymode=enforcing
+androidboot.veritymode.managed=yes
 {}androidboot.verifiedbootstate={}
 {}",
                 self.public_key_digest,
@@ -910,10 +910,11 @@ androidboot.veritymode=enforcing
         ops.avb_device_status.is_unlocked = unlock;
         ops.avb_ops.rollbacks = HashMap::from([(TEST_ROLLBACK_INDEX_LOCATION, Ok(rollback_idx))]);
         let mut out_color = None;
-        let mut handler = |color, _: Option<&CStr>, _: Option<Vec<AvbProperty<'_>>>| {
-            out_color = Some(color);
-            Ok(())
-        };
+        let mut handler =
+            |color, _: HashTreeMode, _: Option<&CStr>, _: Option<Vec<AvbProperty<'_>>>| {
+                out_color = Some(color);
+                Ok(())
+            };
         ops.avb_handle_verification_result = Some(&mut handler);
         ops.avb_key_validation_status = Some(Ok(KeyValidationStatus::Valid));
 
@@ -1630,10 +1631,11 @@ androidboot.veritymode=enforcing
         ops.avb_device_status.is_unlocked = unlocked;
         ops.avb_ops.rollbacks = HashMap::from([(TEST_ROLLBACK_INDEX_LOCATION, Ok(0))]);
         let mut out_color = None;
-        let mut handler = |color, _: Option<&CStr>, _: Option<Vec<AvbProperty<'_>>>| {
-            out_color = Some(color);
-            Ok(())
-        };
+        let mut handler =
+            |color, _: HashTreeMode, _: Option<&CStr>, _: Option<Vec<AvbProperty<'_>>>| {
+                out_color = Some(color);
+                Ok(())
+            };
         ops.avb_handle_verification_result = Some(&mut handler);
         ops.avb_key_validation_status = Some(Ok(KeyValidationStatus::Valid));
         let mut load = AlignedBuffer::new(64 * 1024 * 1024, KERNEL_ALIGNMENT);

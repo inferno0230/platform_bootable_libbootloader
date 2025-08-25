@@ -159,6 +159,7 @@ mod test {
     };
     use gbl_storage::{BlockIo, BlockIoNull, Disk, Gpt};
     use libgbl::constants::ImageType;
+    use libgbl::gbl_avb::state::HashTreeMode;
     use libgbl::{
         device_tree::DeviceTreeComponentsRegistry,
         gbl_avb::state::{BootStateColor, KeyValidationStatus},
@@ -348,6 +349,7 @@ mod test {
         fn avb_handle_verification_result<'b>(
             &mut self,
             _color: BootStateColor,
+            _hash_tree_mode: HashTreeMode,
             _digest: Option<&CStr>,
             _properties: Option<impl Iterator<Item = AvbProperty<'b>>>,
         ) -> AvbIoResult<()> {
