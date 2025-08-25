@@ -33,7 +33,7 @@
 #include "types.h"
 
 static const uint64_t GBL_EFI_AVB_PROTOCOL_REVISION =
-    GBL_PROTOCOL_REVISION(0, 2);
+    GBL_PROTOCOL_REVISION(0, 3);
 
 typedef enum GBL_EFI_AVB_DEVICE_STATUS {
   // Indecates device is unlocked.
@@ -47,11 +47,19 @@ typedef enum GBL_EFI_AVB_DEVICE_STATUS {
 // https://source.android.com/docs/security/features/verifiedboot/boot-flow#communicating-verified-boot-state-to-users
 typedef enum GBL_EFI_AVB_BOOT_COLOR {
   GBL_EFI_AVB_COLOR_RED,
-  GBL_EFI_AVB_COLOR_RED_EIO,
   GBL_EFI_AVB_COLOR_ORANGE,
   GBL_EFI_AVB_COLOR_YELLOW,
   GBL_EFI_AVB_COLOR_GREEN,
 } GblEfiAvbBootColor;
+
+// Hashtree mode.
+//
+// https://android.googlesource.com/platform/external/avb/+/android16-release/README.md#handling-dm_verity-errors
+typedef enum GBL_EFI_AVB_HASHTREE_MODE {
+  GBL_EFI_AVB_HASHTREE_ENFORCED,
+  GBL_EFI_AVB_HASHTREE_EFRORCED_EIO,
+  GBL_EFI_AVB_HASHTREE_DISABLED,
+} GblEfiAvbHashtreeMode;
 
 // Vbmeta key validation status.
 //
@@ -89,8 +97,8 @@ typedef struct {
 typedef struct {
   // GblEfiAvbBootColor
   uint32_t color;
-  // To ensure 8 bytes pointers alignment.
-  uint32_t reserved1;
+  // GblEfiAvbHashtreeMode
+  uint32_t hash_tree_mode;
   // Pointer to nul-terminated ASCII hex digest calculated by libavb. May be
   // null in case of verification failed (RED boot state color).
   const char8_t* digest;

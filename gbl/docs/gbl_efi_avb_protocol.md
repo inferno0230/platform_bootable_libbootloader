@@ -73,7 +73,7 @@ set loaded and verified by GBL.
 
 Retrieves the current device status, including its lock state and dm-verity
 error indication.
-[`ReadDeviceStatus()`](#gbl_efi_avb_protocolreaddevicestatus).
+[`ReadDeviceStatus()`][readdevicestatus].
 
 #### ValidateVbmetaPublicKey
 
@@ -263,8 +263,8 @@ status, covering:
    a dm-verity hashtree corruption [error][dmv_error]. In this case, GBL passes
    `AVB_SLOT_VERIFY_FLAGS_RESTART_CAUSED_BY_HASHTREE_CORRUPTION` to `libavb`.
    Unless the library detects new OS images, this results in a
-   `RED_EIO` (dm-verity error) boot state, requiring user confirmation before
-   proceeding in degraded mode.
+   `GBL_EFI_AVB_HASHTREE_EFRORCED_EIO` hash tree mode, requiring user
+   confirmation before proceeding in degraded mode.
 
 GBL may call this method multiple times within a single boot session. If the
 method returns an error, GBL rejects to boot.
@@ -621,7 +621,6 @@ EFI_STATUS
 ```c
 typedef enum {
   GBL_EFI_AVB_COLOR_RED,
-  GBL_EFI_AVB_COLOR_RED_EIO,
   GBL_EFI_AVB_COLOR_ORANGE,
   GBL_EFI_AVB_COLOR_YELLOW,
   GBL_EFI_AVB_COLOR_GREEN,
@@ -632,13 +631,6 @@ typedef enum {
 
 Verification failed (including fatal errors on an unlocked device). Boot cannot
 proceed.
-
-##### GBL_EFI_AVB_COLOR_RED_EIO
-
-A dm-verity [error][dmv_error] has been detected. A corresponding notification
-must be shown to obtain user confirmation before proceeding with the boot in
-degraded mode, allowing the device to receive a future update that resolves the
-issue.
 
 ##### GBL_EFI_AVB_COLOR_ORANGE
 
@@ -655,6 +647,35 @@ proceeding with the boot.
 ##### GBL_EFI_AVB_COLOR_GREEN
 
 Device is locked and verification passed. Boot can proceed
+
+#### GBL_EFI_AVB_HASHTREE_MODE
+
+```c
+typedef enum GBL_EFI_AVB_HASHTREE_MODE {
+  GBL_EFI_AVB_HASHTREE_ENFORCED,
+  GBL_EFI_AVB_HASHTREE_EFRORCED_EIO,
+  GBL_EFI_AVB_HASHTREE_DISABLED,
+} GBL_EFI_AVB_HASHTREE_MODE;
+```
+
+##### GBL_EFI_AVB_HASHTREE_ENFORCED
+
+Hash tree verification is enforced (default flow).
+
+##### GBL_EFI_AVB_HASHTREE_EFRORCED_EIO
+
+The device has rebooted due to [dm-verity][dmv_error] hash tree corruption
+(detected via [`ReadDeviceStatus`][readdevicestatus]), or this error occurred on
+a previous boot and a system update has not been applied since. A corresponding
+notification must be shown to obtain user confirmation before proceeding with
+the boot in degraded mode, allowing the device to receive a future update that
+resolves the issue.
+
+##### GBL_EFI_AVB_HASHTREE_DISABLED
+
+Hash tree verification is disabled by the top-level vbmeta structure. This
+requires a change to the vbmeta header, so it can typically only be used on an
+unlocked device.
 
 #### GBL_EFI_AVB_PROPERTY
 
@@ -823,6 +844,7 @@ following UEFI error codes are used to communicate results back to the library:
 | Others                         | Treated as `libavb::AvbIOResult::AVB_IO_RESULT_ERROR_IO`                                                                                                 |
 
 [readpartitionstoverify]: #gbl_efi_avb_protocolreadpartitionstoverify
+[readdevicestatus]: #gbl_efi_avb_protocolreaddevicestatus
 [handleverificationresult]: #gbl_efi_avb_protocolhandleverificationresult
 [protocolwriterollbackindex]: #gbl_efi_avb_protocolwriterollbackindex
 [avb]: https://source.android.com/docs/security/features/verifiedboot/avb
