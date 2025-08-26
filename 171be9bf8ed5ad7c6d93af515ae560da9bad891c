@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e19a711_ae47e21b",
+        "filename": "gbl/libefi/src/protocol/device_path.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-26T20:50:33Z",
+      "side": 1,
+      "message": "Let\u0027s make this a reference directly.\n```\nstruct EfiDevicePathNodeIter\u003c\u0027a\u003e(Option\u003c\u0026\u0027a EfiDevicePathProtocol\u003e);\n```\n\nThen make the constructor unsafe `unsafe pub fn new` and require either NULL or a valid pointer.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1ee1d150_f47d06a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "struct EfiDevicePathNodeIter\u003c\u0027a\u003e(Option\u003c\u0026\u0027a EfiDevicePathProtocol\u003e);\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "    /// # Safety\n    /// The provided pointer must be a valid, aligned pointer to an `EfiDevicePathProtocol`\n    /// or null. The memory pointed to must outlive the returned iterator.\n    unsafe fn new(p: *const EfiDevicePathProtocol) -\u003e Self {\n        EfiDevicePathNodeIter(p.as_ref())\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "        let header \u003d self.0?;\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "        let current_ptr \u003d header as *const EfiDevicePathProtocol;\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "        let aux \u003d unsafe { core::slice::from_raw_parts(current_ptr as *const u8, length) };\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "        // SAFETY: `current_ptr` is byte-aligned. Shifting by `length`-bytes points to the next\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "        let next_ptr \u003d unsafe { current_ptr.byte_add(length) };\n        // SAFETY: The original pointer passed to `EfiDevicePathNodeIter::new` was valid,\n        // and the device path structure guarantees that subsequent nodes are also valid\n        // within the bounds of the allocated buffer.\n        self.0 \u003d unsafe { next_ptr.as_ref() };\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "        // SAFETY: `self.interface_ptr()` is a valid pointer to an `EfiDevicePathProtocol`.\n        let iter \u003d unsafe { EfiDevicePathNodeIter::new(self.interface_ptr()) };\n        for (header, aux) in iter {\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 286,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "            // SAFETY: protocol.interface_ptr() is a valid pointer.\n            let mut it \u003d unsafe { EfiDevicePathNodeIter::new(protocol.interface_ptr()) };\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "171be9bf8ed5ad7c6d93af515ae560da9bad891c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "608b9312_7e4a925d",
+        "filename": "gbl/libefi/src/protocol/device_path.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-26T20:50:33Z",
+      "side": 1,
+      "message": "We don\u0027t really have premises that can guarantee these in this scope. i.e. caller can pass invalid pointer to new() and this will fail. Let\u0027s make the constructor unsafe and mandates that the pointer is either NULL or points to valid DevicePath. Then `next()` doesn\u0027t need to worry about proving this.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c8e8cf2_a743fd9a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "    /// Creates a new `EfiDevicePathNodeIter`.\n    ///\n    /// # Safety\n    /// `p` must be a valid pointer to an `EfiDevicePathProtocol` or a NULL pointer.\n    unsafe fn new(p: *const EfiDevicePathProtocol) -\u003e Self {\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "        // SAFETY: The constructor guarantees `self.0` is either NULL or points to a valid\n        // `EfiDevicePathProtocol`. `as_ref()` handles the NULL case.\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "        // SAFETY: `self.0` points to a valid device path node, and `length` is derived from\n        // the header, representing the size of the node. The buffer is established by UEFI\n        // firmware.\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "        // SAFETY: `self.interface_ptr()` is guaranteed to be a valid pointer to an\n        // `EfiDevicePathProtocol` by the `Protocol::new` constructor.\n        let iter \u003d unsafe { EfiDevicePathNodeIter::new(self.interface_ptr()) };\n        for (header, aux) in iter {\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/device_path.rs",
+              "range": {
+                "startLine": 286,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "            // SAFETY: `protocol.interface_ptr()` is a valid pointer.\n            let mut it \u003d unsafe { EfiDevicePathNodeIter::new(protocol.interface_ptr()) };\n"
+            }
+          ]
+        }
+      ],
+      "revId": "171be9bf8ed5ad7c6d93af515ae560da9bad891c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
