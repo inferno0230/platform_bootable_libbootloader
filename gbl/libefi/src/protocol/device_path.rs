@@ -15,10 +15,15 @@
 //! Rust wrapper for `EFI_DEVICE_PATH_PROTOCOL`.
 
 use crate::protocol::{Protocol, ProtocolInfo, Requirement};
-use crate::EfiEntry;
+use crate::{efi_println, EfiEntry};
+use core::ffi::CStr;
 use core::fmt::Display;
+use core::marker::PhantomData;
+use core::mem::size_of;
 use efi_types::{EfiDevicePathProtocol, EfiDevicePathToTextProtocol, EfiGuid};
 use liberror::{Error, Result};
+use zerocopy::byteorder::little_endian;
+use zerocopy::FromBytes;
 
 /// `EFI_DEVICE_PATH_PROTOCOL`
 pub struct DevicePathProtocol;
@@ -30,6 +35,80 @@ impl ProtocolInfo for DevicePathProtocol {
         EfiGuid::new(0x09576e91, 0x6d3f, 0x11d2, [0x8e, 0x39, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b]);
 
     const REQUIREMENT: Requirement = Requirement::Optional;
+}
+
+const GBL_VENDOR_MEDIA_DEVICE_PATH_GUID: EfiGuid =
+    EfiGuid::new(0xa09773e3, 0xf027, 0x4f33, [0xad, 0xb3, 0xbd, 0x8d, 0xcf, 0x4b, 0x38, 0x54]);
+
+const DEVICE_PATH_TYPE_MEDIA_DEVICE_PATH: u8 = 0x04;
+
+const MEDIA_DEVICE_PATH_SUB_TYPE_VENDOR: u8 = 0x03;
+
+const DEVICE_PATH_TYPE_END_OF_HARDWARE_DEVICE_PATH: u8 = 0x7F;
+
+const END_OF_HARDWARE_DEVICE_PATH_SUB_TYPE_END_ENTIRE_DEVICE_PATH: u8 = 0xFF;
+
+/// Iterates a series of `EfiDevicePathProtocol`
+struct EfiDevicePathNodeIter<'a>(
+    *const EfiDevicePathProtocol,
+    PhantomData<&'a EfiDevicePathProtocol>,
+);
+
+impl<'a> EfiDevicePathNodeIter<'a> {
+    fn new(p: *const EfiDevicePathProtocol) -> Self {
+        EfiDevicePathNodeIter(p, PhantomData)
+    }
+}
+
+impl<'a> Iterator for EfiDevicePathNodeIter<'a> {
+    type Item = (&'a EfiDevicePathProtocol, &'a [u8]);
+
+    fn next(&mut self) -> Option<Self::Item> {
+        // SAFETY:
+        // `self.0` points to a valid object established by `Protocol::new()`.
+        // `self.0` is an input parameter and will not be retained.
+        let header = unsafe { self.0.as_ref()? };
+        if header.type_ == DEVICE_PATH_TYPE_END_OF_HARDWARE_DEVICE_PATH
+            && header.sub_type == END_OF_HARDWARE_DEVICE_PATH_SUB_TYPE_END_ENTIRE_DEVICE_PATH
+        {
+            return None;
+        }
+        let length = little_endian::U16::from_bytes(header.length).get() as usize;
+        // SAFETY: Buffer was established by UEFI firmware.
+        let aux = unsafe { core::slice::from_raw_parts(self.0 as *const u8, length) };
+        let aux = aux.get(size_of::<EfiDevicePathProtocol>()..)?;
+        // SAFETY: `self.0` is byte-aligned. Shifting by `length`-bytes points to the next
+        // `EfiDevicePathProtocol` entry.
+        self.0 = unsafe { self.0.byte_add(length) };
+        Some((header, aux))
+    }
+}
+
+impl<'a> Protocol<'a, DevicePathProtocol> {
+    /// Get the GBL vendor-defined media device path
+    pub fn gbl_vendor_media_device_path(&self) -> Result<&'a CStr> {
+        for (header, aux) in EfiDevicePathNodeIter::new(self.interface_ptr()) {
+            if header.type_ == DEVICE_PATH_TYPE_MEDIA_DEVICE_PATH
+                && header.sub_type == MEDIA_DEVICE_PATH_SUB_TYPE_VENDOR
+            {
+                // Mustn't use ref_from_prefix() because aux could be unaligned.
+                match EfiGuid::read_from_prefix(aux) {
+                    Err(e) => {
+                        efi_println!(
+                            self.efi_entry(),
+                            "Failed to parse vendor-defined media device path GUID: {e:?}"
+                        );
+                        return Err(Error::Unsupported);
+                    }
+                    Ok((GBL_VENDOR_MEDIA_DEVICE_PATH_GUID, data)) => {
+                        return Ok(core::ffi::CStr::from_bytes_until_nul(data)?)
+                    }
+                    Ok(_) => {}
+                };
+            }
+        }
+        Err(Error::Unsupported)
+    }
 }
 
 /// `EFI_DEVICE_PATH_TO_TEXT_PROTOCOL`
@@ -125,6 +204,7 @@ mod test {
     use super::*;
     use crate::test::*;
     use core::ptr::null_mut;
+    use zerocopy::IntoBytes;
 
     #[test]
     fn test_device_path_text_drop() {
@@ -154,6 +234,143 @@ mod test {
             efi_call_traces().with(|traces| {
                 assert_eq!(traces.borrow_mut().free_pool_trace.inputs.len(), 0);
             });
+        })
+    }
+
+    #[test]
+    fn test_device_path_node_iter() {
+        run_test(|image_handle, systab_ptr| {
+            let efi_entry = EfiEntry { image_handle, systab_ptr };
+            let dp1 = EfiDevicePathProtocol {
+                type_: 0x00,
+                sub_type: 0x00,
+                length: little_endian::U16::new(4).to_bytes(),
+            };
+            let dp2_data = [1, 2];
+            let dp2 = EfiDevicePathProtocol {
+                type_: 0x01,
+                sub_type: 0x01,
+                length: little_endian::U16::new(4 + dp2_data.len() as u16).to_bytes(),
+            };
+            let dp3_data = c"foo".to_bytes_with_nul();
+            let dp3 = EfiDevicePathProtocol {
+                type_: 0x04,
+                sub_type: 0x03,
+                length: little_endian::U16::new(
+                    (size_of::<EfiDevicePathProtocol>() + size_of::<EfiGuid>() + dp3_data.len())
+                        as u16,
+                )
+                .to_bytes(),
+            };
+            let dp_end = EfiDevicePathProtocol {
+                type_: 0x7F,
+                sub_type: 0xFF,
+                length: little_endian::U16::new(4).to_bytes(),
+            };
+
+            let mut buf = [
+                dp1.as_bytes(),
+                dp2.as_bytes(),
+                &dp2_data,
+                dp3.as_bytes(),
+                GBL_VENDOR_MEDIA_DEVICE_PATH_GUID.as_bytes(),
+                &dp3_data,
+                dp_end.as_bytes(),
+            ]
+            .concat();
+            let protocol = unsafe {
+                let efi_protocol = buf.as_mut_ptr() as *mut EfiDevicePathProtocol;
+                generate_protocol::<DevicePathProtocol>(&efi_entry, efi_protocol.as_mut().unwrap())
+            };
+
+            let mut it = EfiDevicePathNodeIter::new(protocol.interface_ptr());
+            assert_eq!(it.next(), Some((&dp1, [].as_ref())));
+            assert_eq!(it.next(), Some((&dp2, [1, 2].as_ref())));
+            assert_eq!(
+                it.next(),
+                Some((
+                    &dp3,
+                    [GBL_VENDOR_MEDIA_DEVICE_PATH_GUID.as_bytes(), &dp3_data].concat().as_ref()
+                ))
+            );
+            assert_eq!(it.next(), None);
+        })
+    }
+
+    #[test]
+    fn test_gbl_vendor_media_device_path() {
+        run_test(|image_handle, systab_ptr| {
+            let efi_entry = EfiEntry { image_handle, systab_ptr };
+            let dp1 = EfiDevicePathProtocol {
+                type_: 0x00,
+                sub_type: 0x00,
+                length: little_endian::U16::new(4).to_bytes(),
+            };
+            let dp2_data = [1, 2];
+            let dp2 = EfiDevicePathProtocol {
+                type_: 0x01,
+                sub_type: 0x01,
+                length: little_endian::U16::new(4 + dp2_data.len() as u16).to_bytes(),
+            };
+            let dp3_data = c"foo".to_bytes_with_nul();
+            let dp3 = EfiDevicePathProtocol {
+                type_: 0x04,
+                sub_type: 0x03,
+                length: little_endian::U16::new(
+                    (size_of::<EfiDevicePathProtocol>() + size_of::<EfiGuid>() + dp3_data.len())
+                        as u16,
+                )
+                .to_bytes(),
+            };
+            let dp_end = EfiDevicePathProtocol {
+                type_: 0x7F,
+                sub_type: 0xFF,
+                length: little_endian::U16::new(4).to_bytes(),
+            };
+
+            let mut buf = [
+                dp1.as_bytes(),
+                dp2.as_bytes(),
+                &dp2_data,
+                dp3.as_bytes(),
+                GBL_VENDOR_MEDIA_DEVICE_PATH_GUID.as_bytes(),
+                &dp3_data,
+                dp_end.as_bytes(),
+            ]
+            .concat();
+            let protocol = unsafe {
+                let efi_protocol = buf.as_mut_ptr() as *mut EfiDevicePathProtocol;
+                generate_protocol::<DevicePathProtocol>(&efi_entry, efi_protocol.as_mut().unwrap())
+            };
+
+            assert_eq!(size_of::<EfiDevicePathProtocol>(), 4);
+            assert_eq!(size_of::<EfiGuid>(), 16);
+            assert_eq!(protocol.gbl_vendor_media_device_path(), Ok(c"foo"));
+        })
+    }
+
+    #[test]
+    fn test_gbl_vendor_media_device_path_unsupported() {
+        run_test(|image_handle, systab_ptr| {
+            let efi_entry = EfiEntry { image_handle, systab_ptr };
+            let dp1 = EfiDevicePathProtocol {
+                type_: 0x00,
+                sub_type: 0x00,
+                length: little_endian::U16::new(4).to_bytes(),
+            };
+            let dp_end = EfiDevicePathProtocol {
+                type_: 0x7F,
+                sub_type: 0xFF,
+                length: little_endian::U16::new(4).to_bytes(),
+            };
+
+            let mut buf = [dp1.as_bytes(), dp_end.as_bytes()].concat();
+            let protocol = unsafe {
+                let efi_protocol = buf.as_mut_ptr() as *mut EfiDevicePathProtocol;
+                generate_protocol::<DevicePathProtocol>(&efi_entry, efi_protocol.as_mut().unwrap())
+            };
+
+            assert_eq!(protocol.gbl_vendor_media_device_path(), Err(Error::Unsupported));
         })
     }
 }
