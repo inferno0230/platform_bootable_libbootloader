@@ -34,6 +34,24 @@
       "parentUuid": "793b8727_218c2f8d",
       "revId": "047c394d901ea4102424d1a516e2f327005b0948",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e99035a_bf260f00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-27T21:41:37Z",
+      "side": 1,
+      "message": "\u003e Do you propose using the avb_sha_* C code from here?\n\nYes, that was what I was thinking. The Rust-\u003eC-\u003eRust FFI is a little silly, but if it gives us increased flexibility and reduced scope it\u0027s probably a reasonable tradeoff.\n\n\u003e That said, it feels a bit awkward to rely on AVB-specific AvbSHA256Ctx in AVB-unrelated cases.\n\nIt is a little awkward, I agree. One solution would be what you suggest: scoop out the logic and definitions from the avb wrapper code into a `libhash` C library that depends on `libefi`, then make the avb wrapper code call into `libhash`. It\u0027s more indirection, but the amount of code should be similar. Your call if you think that\u0027s preferable.",
+      "parentUuid": "0e04a6c1_81e4b791",
+      "revId": "047c394d901ea4102424d1a516e2f327005b0948",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
