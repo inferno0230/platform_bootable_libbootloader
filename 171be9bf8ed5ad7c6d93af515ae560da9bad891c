@@ -134,6 +134,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97e5674e_a9b0b158",
+        "filename": "gbl/libefi/src/protocol/device_path.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-08-27T09:44:33Z",
+      "side": 1,
+      "message": "I\u0027ve made the constructor `unsafe` and updated the SAFETY description.\n\nI\u0027ve kept the embedded member as pointer because I think this would be simpler as we need to do pointer arithmetic. As explained in the other thread, embedding a reference here would mean we need to convert it to pointer and back to reference multiple times.",
+      "parentUuid": "7e19a711_ae47e21b",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "171be9bf8ed5ad7c6d93af515ae560da9bad891c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "608b9312_7e4a925d",
         "filename": "gbl/libefi/src/protocol/device_path.rs",
         "patchSetId": 1
