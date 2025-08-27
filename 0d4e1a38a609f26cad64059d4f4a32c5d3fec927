@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d766f7fe_0227ca0b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-27T20:58:46Z",
+      "side": 1,
+      "message": "As been discussed with Pierre pKVM module could be provided in the `vendor_boot` ramdisk and should be covered by code hash as well. Could we also include `vbmeta_vendor` here?\n\n---\n\nActually, it\u0027s a bit unfortunate that we\u0027re trying to predict the vbmeta structure hierarchy here by explicitly covering `vbmeta_system`, `vbmeta_vendor`, etc. A more generic approach would be to iterate over vbmeta image hash descriptors to identify the vbmetas that cover the `pvmfw` / `boot` / `vendor_boot` partitions and extract their public keys for authority hash.\n\nBut since it\u0027s widely used way and we will probably have to do the same thing to get `system.os_version` and `system.security_patch` AVB properties for `component_version`, I\u0027m ok with that. But it could be useful to add TODO to re-iterate with more generic approach here.\n\n@dpursell@google.com FYI",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a9d5f27_2b91f3f6",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 16
@@ -48,6 +65,40 @@
       "writtenOn": "2025-08-27T15:17:56Z",
       "side": 1,
       "message": "According to the both firmwares I have access to the dice modes are defined using the following rules:\n\n```\nrecovery -\u003e kDiceModeMaintenance\nunlocked -\u003e kDiceModeDebug\nelse -\u003e kDiceModeNormal\n```\n\nShouldn\u0027t we follow the same?",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02144896_52926d5e",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-27T20:58:46Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we follow Android Profile for Dice, so use `DiceAndroidConfigValues` here and `DiceAndroidFormatConfigDescriptor` below?",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59d0642_b6a6fd66",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-27T20:58:46Z",
+      "side": 1,
+      "message": "Android profile for dice [requires](https://pigweed.googlesource.com/open-dice/+/refs/heads/main/docs/android.md#versions) `security_version` for Android 16. I think we\u0027re also missing `component_version` here. My assumption we need to use [`os_version`](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:tools/mkbootimg/include/bootimg/bootimg.h;l\u003d99-103) boot header field or avb properties (`com.android.build.boot.system.os_version`, `com.android.build.boot.system.security_patch`)?\n\nI don\u0027t think it\u0027s blocking the PVMF loading PoC, so can add a TODO here.",
       "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
