@@ -22,6 +22,30 @@
       },
       "revId": "11f6db8a19fcdb16ab052f81a301d595e2299858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51cdc5ae_7dda6e06",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-08-27T17:52:35Z",
+      "side": 1,
+      "message": "Do you mean to create both Raw and Gpt disk instances for the same block device? I think it should work as they all borrow from the same protocol handle, but I haven\u0027t tested the new_raw path yet, so this change is only laying some ground work and improve logging. The new variable is pure informational.\n\nI print a device name no matter Gpt or raw device just to keep the format simple, as I think there isn\u0027t real harm to report a named Gpt device, even though it\u0027s not very useful beyond debugging purposes.",
+      "parentUuid": "a02ac6bc_e60f77a7",
+      "range": {
+        "startLine": 157,
+        "startChar": 12,
+        "endLine": 157,
+        "endChar": 55
+      },
+      "revId": "11f6db8a19fcdb16ab052f81a301d595e2299858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
