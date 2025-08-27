@@ -46,6 +46,30 @@
       },
       "revId": "11f6db8a19fcdb16ab052f81a301d595e2299858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e76250_7d7aabec",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-27T18:08:41Z",
+      "side": 1,
+      "message": "Sorry for the confusion. I was thinking about only making the following change:\n\n```\nlet disk \u003d match device_name {\n  Some(v) \u003d\u003e GblDisk::new_raw(..),\n  _ \u003d\u003e GblDisk::new_gpt(..),\n};\n```\n\nSo it\u0027s either a GPT type disk or a raw partition disk. For fastboot they are all treated as partitions. Here\u0027s one example [test](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/fastboot/mod.rs;l\u003d1397-1402) that exercise mixed device types\n\nYeah there is a downside we won\u0027t give disk created by `new_gpt()` a name alias as you may have wanted. But in the future we could do something like using the MEDIA signature type string as an informational name for both.",
+      "parentUuid": "51cdc5ae_7dda6e06",
+      "range": {
+        "startLine": 157,
+        "startChar": 12,
+        "endLine": 157,
+        "endChar": 55
+      },
+      "revId": "11f6db8a19fcdb16ab052f81a301d595e2299858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
