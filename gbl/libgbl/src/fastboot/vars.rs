@@ -163,12 +163,14 @@ where
     const TOTAL_BLOCKS: &'static str = "total-blocks";
     const BLOCK_SIZE: &'static str = "block-size";
     const BLOCK_DEVICE_STATUS: &'static str = "status";
+    const BLOCK_DEVICE_NAME: &'static str = "name";
 
     /// Block device related information.
     ///
     /// `fastboot getvar block-device:<id>:total-blocks`
     /// `fastboot getvar block-device:<id>:block-size`
     /// `fastboot getvar block-device:<id>:status`
+    /// `fastboot getvar block-device:<id>:name`
     fn get_var_block_device<'s, 't>(
         &mut self,
         mut args: impl Iterator<Item = &'t str> + Clone,
@@ -185,6 +187,7 @@ where
             Self::BLOCK_DEVICE_STATUS => {
                 snprintf!(out, "{}", blk.status().to_str())
             }
+            Self::BLOCK_DEVICE_NAME => snprintf!(out, "{}", blk.device_name()),
             _ => return Err("Invalid type".into()),
         })
     }
@@ -218,6 +221,13 @@ where
                     Self::BLOCK_DEVICE,
                     [id, Self::BLOCK_DEVICE_STATUS],
                     snprintf!(val, "{}", blk.status().to_str()),
+                )
+                .await?;
+            responder
+                .send_var_info(
+                    Self::BLOCK_DEVICE,
+                    [id, Self::BLOCK_DEVICE_NAME],
+                    snprintf!(val, "{}", blk.device_name()),
                 )
                 .await?;
         }

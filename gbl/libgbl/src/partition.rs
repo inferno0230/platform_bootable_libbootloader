@@ -92,7 +92,7 @@ impl Partition {
 /// Represents the partition table for a block device. It can either be a GPT partition table or a
 /// single whole device raw partition.
 enum PartitionTable<G> {
-    Raw(RawName, u64),
+    Raw(u64),
     Gpt(G),
 }
 
@@ -126,6 +126,8 @@ pub struct GblDisk<D, G> {
     disk: RefCell<D>,
     partitions: RefCell<PartitionTable<G>>,
     info_cache: BlockInfo,
+    /// The logical device name.
+    device_name: RawName,
 }
 
 impl<B, S, T> GblDisk<Disk<B, S>, Gpt<T>>
@@ -147,21 +149,26 @@ where
         let disk = Disk::transpose_ref_mut(self.get_disk()?).into_sync();
         let mut parts = self.partitions.try_borrow_mut().map_err(|_| Error::NotReady)?;
         Ok(match parts.deref_mut() {
-            PartitionTable::Raw(v, _) => GblDisk::new_raw(disk, v.to_cstr()).unwrap(),
+            PartitionTable::Raw(_) => GblDisk::new_raw(disk, self.device_name.to_cstr()).unwrap(),
             PartitionTable::Gpt(_) => {
                 let gpt = RefMut::map(parts, |v| match v {
                     PartitionTable::Gpt(v) => v,
                     _ => unreachable!(),
                 });
-                GblDisk::new_gpt(disk, Gpt::transpose_ref_mut(gpt))
+                GblDisk::new_gpt(disk, Gpt::transpose_ref_mut(gpt), self.device_name.to_cstr())
             }
         })
     }
 
     /// Creates a new instance as a GPT device.
-    pub fn new_gpt(mut disk: Disk<B, S>, gpt: Gpt<T>) -> Self {
+    pub fn new_gpt(mut disk: Disk<B, S>, gpt: Gpt<T>, name: &CStr) -> Self {
         let info_cache = disk.io().info();
-        Self { disk: disk.into(), info_cache, partitions: PartitionTable::Gpt(gpt).into() }
+        Self {
+            disk: disk.into(),
+            info_cache,
+            partitions: PartitionTable::Gpt(gpt).into(),
+            device_name: RawName::new(name).unwrap(),
+        }
     }
 
     /// Creates a new instance as a raw storage partition.
@@ -170,13 +177,19 @@ where
         Ok(Self {
             disk: disk.into(),
             info_cache,
-            partitions: PartitionTable::Raw(RawName::new(name)?, info_cache.total_size()?).into(),
+            partitions: PartitionTable::Raw(info_cache.total_size()?).into(),
+            device_name: RawName::new(name)?,
         })
     }
 
     /// Gets the cached `BlockInfo`.
     pub fn block_info(&self) -> BlockInfo {
         self.info_cache
+    }
+
+    /// Gets the vendor-defined logical block device name.
+    pub fn device_name(&self) -> &str {
+        self.device_name.to_str()
     }
 
     /// Gets the block status.
@@ -216,8 +229,8 @@ where
 
         match self.partitions.try_borrow_mut().map_err(|_| Error::NotReady)?.deref() {
             PartitionTable::Gpt(gpt) => Ok(Partition::Gpt(gpt.find_partition(part)?)),
-            PartitionTable::Raw(name, size) if name.to_str() == part => {
-                Ok(Partition::Raw(*name, *size))
+            PartitionTable::Raw(size) if self.device_name.to_str() == part => {
+                Ok(Partition::Raw(self.device_name, *size))
             }
             _ => Err(Error::NotFound),
         }
@@ -226,7 +239,7 @@ where
     /// Get total number of partitions.
     pub fn num_partitions(&self) -> Result<usize, Error> {
         match self.partitions.try_borrow_mut().map_err(|_| Error::NotReady)?.deref() {
-            PartitionTable::Raw(_, _) => Ok(1),
+            PartitionTable::Raw(_) => Ok(1),
             PartitionTable::Gpt(gpt) => gpt.num_partitions(),
         }
     }
@@ -234,7 +247,7 @@ where
     /// Gets a partition by index.
     pub fn get_partition_by_idx(&self, idx: usize) -> Result<Partition, Error> {
         match self.partitions.try_borrow_mut().map_err(|_| Error::NotReady)?.deref() {
-            PartitionTable::Raw(name, v) if idx == 0 => Ok(Partition::Raw(*name, *v)),
+            PartitionTable::Raw(v) if idx == 0 => Ok(Partition::Raw(self.device_name, *v)),
             PartitionTable::Gpt(gpt) => Ok(Partition::Gpt(gpt.get_partition(idx)?)),
             _ => Err(Error::InvalidInput),
         }
@@ -250,7 +263,7 @@ where
     /// * Returns `Err` in other cases.
     pub async fn sync_gpt(&self) -> Result<Option<GptSyncResult>, Error> {
         match self.partitions.try_borrow_mut().map_err(|_| Error::NotReady)?.deref_mut() {
-            PartitionTable::Raw(_, _) => Ok(None),
+            PartitionTable::Raw(_) => Ok(None),
             PartitionTable::Gpt(ref mut gpt) => {
                 let mut blk = self.disk.try_borrow_mut().map_err(|_| Error::NotReady)?;
                 Ok(Some(blk.sync_gpt(gpt).await?))
@@ -273,7 +286,7 @@ where
     /// * Return `Ok(())` new GPT is valid and device is updated and synced successfully.
     pub async fn update_gpt(&self, mbr_primary: &mut [u8], resize: bool) -> Result<(), Error> {
         match self.partitions.try_borrow_mut().map_err(|_| Error::NotReady)?.deref_mut() {
-            PartitionTable::Raw(_, _) => Err(Error::Unsupported),
+            PartitionTable::Raw(_) => Err(Error::Unsupported),
             PartitionTable::Gpt(ref mut gpt) => {
                 let mut blk = self.disk.try_borrow_mut().map_err(|_| Error::NotReady)?;
                 blk.update_gpt(mbr_primary, resize, gpt).await
@@ -289,7 +302,7 @@ where
     /// * Return `Err(Error::Unsupported)` if partition type is not GPT.
     pub async fn erase_gpt(&self) -> Result<(), Error> {
         match self.partitions.try_borrow_mut().map_err(|_| Error::NotReady)?.deref_mut() {
-            PartitionTable::Raw(_, _) => Err(Error::Unsupported),
+            PartitionTable::Raw(_) => Err(Error::Unsupported),
             PartitionTable::Gpt(ref mut gpt) => {
                 let mut disk = self.disk.try_borrow_mut().map_err(|_| Error::NotReady)?;
                 disk.erase_gpt(gpt).await
@@ -303,7 +316,7 @@ where
     ) -> Result<GptBuilder<RefMut<'_, Disk<B, S>>, RefMut<'_, Gpt<T>>>, Error> {
         let mut parts = self.partitions.try_borrow_mut().map_err(|_| Error::NotReady)?;
         match parts.deref_mut() {
-            PartitionTable::Raw(_, _) => Err(Error::Unsupported),
+            PartitionTable::Raw(_) => Err(Error::Unsupported),
             PartitionTable::Gpt(_) => {
                 let gpt = RefMut::map(parts, |v| match v {
                     PartitionTable::Gpt(v) => v,

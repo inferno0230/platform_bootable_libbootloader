@@ -1042,6 +1042,7 @@ pub(crate) mod test {
             self.0.push(TestGblDisk::new_gpt(
                 Disk::new_ram_alloc(512, 512, data.as_ref().to_vec()).unwrap(),
                 new_gpt_max(),
+                c"<unknown>",
             ));
             let _ = block_on(self.0.last().unwrap().sync_gpt());
         }
