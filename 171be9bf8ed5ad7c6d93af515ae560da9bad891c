@@ -211,6 +211,30 @@
       ],
       "revId": "171be9bf8ed5ad7c6d93af515ae560da9bad891c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663da4f8_9d56c379",
+        "filename": "gbl/libefi/src/protocol/device_path.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-08-27T05:16:38Z",
+      "side": 1,
+      "message": "\u003e We don\u0027t really have premises that can guarantee these in this scope. i.e. caller can pass invalid pointer to new() and this will fail.\n\nIt only fails if the caller deliberately calls this with a bad pointer. If the pointer is one returned from the UEFI firmware, then its guaranteed to always point to a valid instance.\n\nUEFI spec:\n\n\u003e A Device Path is a series of generic Device Path nodes. The first Device Path node starts at byte offset zero of the Device Path. The next Device Path node starts at the end of the previous Device Path node. Therefore all nodes are byte-packed data structures that may appear on any byte boundary.\n\n\u003e Let\u0027s make the constructor unsafe and mandates that the pointer is either NULL or points to valid DevicePath. Then next() doesn\u0027t need to worry about proving this.\n\nIMO Even if I pass in a reference here, I would still eventually cast it to pointer to calculate the advancement for `next`, thus would require the same SAFETY comment.",
+      "parentUuid": "608b9312_7e4a925d",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 67
+      },
+      "revId": "171be9bf8ed5ad7c6d93af515ae560da9bad891c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
