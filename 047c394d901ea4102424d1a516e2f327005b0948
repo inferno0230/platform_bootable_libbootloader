@@ -16,6 +16,24 @@
       "message": "Don\u0027t need to do this anymore after landing https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3720037\n\nUse avb_sha_256 and avb_sha_512 instead.",
       "revId": "047c394d901ea4102424d1a516e2f327005b0948",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e04a6c1_81e4b791",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-27T21:25:05Z",
+      "side": 1,
+      "message": "Hey @dovs@google.com, thanks for doing so!\n\nI\u0027m trying to wrap my head around how to reuse your work here. Do you propose using the `avb_sha_*` C code from [here](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3720037/11/gbl/libavb/avb_sha.c)? If so, we\u0027d need to generate Rust bindings for it. Is that the idea?\n\nThat said, it feels a bit awkward to rely on AVB-specific `AvbSHA256Ctx` in AVB-unrelated cases. One option could be to introduce a `libhash` library containing code similar to [`avb_sha.c`](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3720037/11/gbl/libavb/avb_sha.c), but stripped of AVB-specific details. Then `avb_sha.c` could reuse it, and we could also generate Rust bindings to make it available for GBL Rust code.\n\nWhat do you think?",
+      "parentUuid": "793b8727_218c2f8d",
+      "revId": "047c394d901ea4102424d1a516e2f327005b0948",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
