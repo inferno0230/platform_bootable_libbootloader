@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9d5f27_2b91f3f6",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-27T15:17:56Z",
+      "side": 1,
+      "message": "Are there any strong blockers of ag/34552218 at this moment? We should be able to merge it and reuse here so we don\u0027t need to introduce `parse_vbmeta_header`.",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4984d0b0_8755e837",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-27T15:17:56Z",
+      "side": 1,
+      "message": "`avb_read_is_device_unlocked` has been merged with dm verity state in aosp/3723137, so this method doesn\u0027t exist anymore. Could you please rebase this CL into ToT and pass `unlocked` flag to `pvmfw_load` from [here](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/mod.rs;l\u003d120)?",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "672c989a_c75a91ff",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-27T15:17:56Z",
+      "side": 1,
+      "message": "According to the both firmwares I have access to the dice modes are defined using the following rules:\n\n```\nrecovery -\u003e kDiceModeMaintenance\nunlocked -\u003e kDiceModeDebug\nelse -\u003e kDiceModeNormal\n```\n\nShouldn\u0027t we follow the same?",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
