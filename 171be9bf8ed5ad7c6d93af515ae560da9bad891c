@@ -156,6 +156,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b52232a_1045a1f9",
+        "filename": "gbl/libefi/src/protocol/device_path.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-27T16:34:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "97e5674e_a9b0b158",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "171be9bf8ed5ad7c6d93af515ae560da9bad891c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "608b9312_7e4a925d",
@@ -251,6 +275,30 @@
       "side": 1,
       "message": "\u003e We don\u0027t really have premises that can guarantee these in this scope. i.e. caller can pass invalid pointer to new() and this will fail.\n\nIt only fails if the caller deliberately calls this with a bad pointer. If the pointer is one returned from the UEFI firmware, then its guaranteed to always point to a valid instance.\n\nUEFI spec:\n\n\u003e A Device Path is a series of generic Device Path nodes. The first Device Path node starts at byte offset zero of the Device Path. The next Device Path node starts at the end of the previous Device Path node. Therefore all nodes are byte-packed data structures that may appear on any byte boundary.\n\n\u003e Let\u0027s make the constructor unsafe and mandates that the pointer is either NULL or points to valid DevicePath. Then next() doesn\u0027t need to worry about proving this.\n\nIMO Even if I pass in a reference here, I would still eventually cast it to pointer to calculate the advancement for `next`, thus would require the same SAFETY comment.",
       "parentUuid": "608b9312_7e4a925d",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 67
+      },
+      "revId": "171be9bf8ed5ad7c6d93af515ae560da9bad891c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db127218_75ea21ba",
+        "filename": "gbl/libefi/src/protocol/device_path.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-27T16:34:46Z",
+      "side": 1,
+      "message": "Acknowledged.\n\n\u003e It only fails if the caller deliberately calls this with a bad pointer.\n\nYes the purpose is so that caller are aware and required to use an unsafe block to explicitly prove at the callsite how the input is obtained from UEFI (enforced by `undocumented_unsafe_blocks`).",
+      "parentUuid": "663da4f8_9d56c379",
       "range": {
         "startLine": 67,
         "startChar": 8,
