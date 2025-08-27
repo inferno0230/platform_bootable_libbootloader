@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02ac6bc_e60f77a7",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-27T17:33:07Z",
+      "side": 1,
+      "message": "Can we use `GblDisk::new_raw()` here? This is the originally intended API for this use case and it already has the following support:\n\n1. Already picked up by `fastboot flash/fetch/getvar:partition-size/type:\u003craw_name\u003e` and `getvar all`\n2. `sync_gpt()` is always noop to avoid unnecessary disk access.\n3. `fastboot flash gpt/\u003cblk id\u003e` on this device will error out to prevent misuse.\n\nIf there is not a hard requirement for named GPT block device then I think we can use `new_raw()` here for now.",
+      "range": {
+        "startLine": 157,
+        "startChar": 12,
+        "endLine": 157,
+        "endChar": 55
+      },
+      "revId": "11f6db8a19fcdb16ab052f81a301d595e2299858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
