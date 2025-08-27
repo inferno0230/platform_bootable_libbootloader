@@ -94,6 +94,30 @@
       },
       "revId": "11f6db8a19fcdb16ab052f81a301d595e2299858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c3240e_4cb8a5a4",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-27T21:57:17Z",
+      "side": 1,
+      "message": "\u003e 1. This doesn\u0027t fit the current workflow. The device i\u0027m bringing up right now has all block device named. The name indicates the purpose of the hardware partition, and does not indicate if the partition is Gpt or not.\n\nHow do vendors use the names of GPT block devices(bootdevice etc) in fastboot? Just to understand if this is necessary for GBL other than information purpose.\n\n\u003e 2. In order for the UEFI firmware to report names for raw partitions only, the firmware would had to search the partition for gpt table. This makes device enumeration more expensive as now both firmware and gbl tries to read the Gpt table, which means duplicated work\n\nI\u0027m not sure why vendor needs to scan gpt. I think whether a disk is for raw/gpt partition is already configured by vendor. Take the `bootdevice/preloader_a/preloader_b` you mentioned as example (I assume each of them is a separate EFI_BLOCK_IO(2)_PROTOCOl). The intended usage is to install gbl vendor defined path only for the the `preloader_a/b` device and leave `bootdevice` alone. GBL then uses `new_raw()` for `preloader_a/b` and `new_gpt()` for `bootdevice` base on path existence. This should already be sufficient to achieve `fastboot flash preloader_a/b` and also avoiding unnecessary disk access caused by sync/flash of gpt on them.\n\nBut I\u0027m not oppose to extending the scheme to also allow assigning the gpt disk `bootdevice` an alias. And perhaps even support `fastboot flash bootdevice` as an alias of `fastboot flash /0` etc. But I do want to differentiate between raw/gpt device to prevent syncing/writing gpt unnecessarily which may even cause unintended consequence. One possible solution is to prepend a fixed size integer flag to the name string for this information.",
+      "parentUuid": "2208c962_96eb23e4",
+      "range": {
+        "startLine": 157,
+        "startChar": 12,
+        "endLine": 157,
+        "endChar": 55
+      },
+      "revId": "11f6db8a19fcdb16ab052f81a301d595e2299858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
