@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793b8727_218c2f8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-08-27T21:08:39Z",
+      "side": 1,
+      "message": "Don\u0027t need to do this anymore after landing https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3720037\n\nUse avb_sha_256 and avb_sha_512 instead.",
+      "revId": "047c394d901ea4102424d1a516e2f327005b0948",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
