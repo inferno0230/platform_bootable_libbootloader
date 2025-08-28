@@ -52,6 +52,24 @@
       "parentUuid": "0e04a6c1_81e4b791",
       "revId": "047c394d901ea4102424d1a516e2f327005b0948",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e2fe89_f91f98fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-28T00:24:58Z",
+      "side": 1,
+      "message": "Thanks Dov. Having `libhash` would be also useful for `opendice` hashing integration, but require more work now. Leave to @jakobvukalovic@google.com to decide.",
+      "parentUuid": "4e99035a_bf260f00",
+      "revId": "047c394d901ea4102424d1a516e2f327005b0948",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
