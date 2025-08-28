@@ -166,6 +166,30 @@
       },
       "revId": "11f6db8a19fcdb16ab052f81a301d595e2299858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f54f8b_57485abd",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-08-28T05:14:03Z",
+      "side": 1,
+      "message": "\u003e That would mean the vendor would need to hardcode special partition names in their firmware. Different hardware platforms could have special partitions named differently, so this could be more complex to maintain and cause fragmentation on the firmware side.\n\nOh I see. I had considered everything below GBL to be the vendor specific world. But sounds like you are looking for a middle layer implementation that is standardized enough to live in LK upstream etc? Then yeah in that case, I think it make sense to allow name alias for both types for consistency and better information. We can consider extending the GBL vendor path with a flag to store part type. I guess ultimately it\u0027s still up to the vendor to decide which device is for which type. But for devices such as EMMC, we probably can have a standard enough reference configuration such as \"emmc-boot0\"(raw), \"emmc-boot1\"(raw), \"emmc-user\"(gpt). Firmware can fork and override if they really want. It can be further investigated later.",
+      "parentUuid": "f64eaf69_54c5a1d3",
+      "range": {
+        "startLine": 157,
+        "startChar": 12,
+        "endLine": 157,
+        "endChar": 55
+      },
+      "revId": "11f6db8a19fcdb16ab052f81a301d595e2299858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
