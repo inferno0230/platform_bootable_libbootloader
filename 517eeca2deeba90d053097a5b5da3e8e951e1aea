@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38a6fd2_93bcb415",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-08-28T04:44:33Z",
+      "side": 1,
+      "message": "Instead of calling `unwrap()`, should we instead skip the failing device and continue initializing the other devices? @zyecheng@google.com",
+      "revId": "517eeca2deeba90d053097a5b5da3e8e951e1aea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
