@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "466ed36c_00593015",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-28T19:56:06Z",
+      "side": 1,
+      "message": "As noted by David and discussed with Pierre, there may be other reasons not to parse this at the Rust level and instead rely on the C `avb_vbmeta_image_verify`. If so, we should definitely handle it in the `libavb` Rust bindings.\n\n---\n\nThanks @ptosi@google.com for pointing out:\n\n\u003e If a code authorization mechanism is disabled or not supported, [the Authority Data] should be 64 zero bytes.\n\nfrom the [Open Profile for DICE](https://pigweed.googlesource.com/open-dice/+/HEAD/docs/specification.md#input-values).\n\nIn this context, it seems reasonable to take `vbmeta` header verification into account and use `avb_vbmeta_image_verify`.\n\nWhat I\u0027m particularly interested in is the following from the same spec:\n\n\u003e The authority input value is designed to be stable, it is very unlikely to change during a device lifecycle\n\nGiven this, I\u0027m wondering how existing PVMs would be affected from a developer-user perspective if we zeroize the authority data after they, for example, run `adb disable-verity`, which makes the `vbmeta` header invalid.",
+      "parentUuid": "9a9d5f27_2b91f3f6",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4984d0b0_8755e837",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 16
@@ -99,6 +117,24 @@
       "writtenOn": "2025-08-27T20:58:46Z",
       "side": 1,
       "message": "Android profile for dice [requires](https://pigweed.googlesource.com/open-dice/+/refs/heads/main/docs/android.md#versions) `security_version` for Android 16. I think we\u0027re also missing `component_version` here. My assumption we need to use [`os_version`](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:tools/mkbootimg/include/bootimg/bootimg.h;l\u003d99-103) boot header field or avb properties (`com.android.build.boot.system.os_version`, `com.android.build.boot.system.security_patch`)?\n\nI don\u0027t think it\u0027s blocking the PVMF loading PoC, so can add a TODO here.",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b13af9b1_ceb50773",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-28T19:56:06Z",
+      "side": 1,
+      "message": "UDP: We should avoid encouraging the use of [`os_version`](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:tools/mkbootimg/include/bootimg/bootimg.h;l\u003d99-103), as it has been [deprecated](https://source.android.com/docs/core/architecture/bootloader/boot-image-header) since Android 13. Avb properties is the way.",
+      "parentUuid": "b59d0642_b6a6fd66",
       "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
