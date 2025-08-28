@@ -118,6 +118,30 @@
       },
       "revId": "11f6db8a19fcdb16ab052f81a301d595e2299858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2a4200_31f350e9",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-08-28T03:27:30Z",
+      "side": 1,
+      "message": "\u003e How do vendors use the names of GPT block devices(bootdevice etc) in fastboot? Just to understand if this is necessary for GBL other than information purpose.\n\nFor GBL I think it\u0027s just informational. From the firmware perspective, there is just a list of initialized block devices that\u0027s available to access. The firmware does not differentiate between GPT or RAW devices. Take LK for example, the device name also serves as the primary key to find a device handle from the list of initialized devices, so all devices have a unique name.\n\n\u003e Take the bootdevice/preloader_a/preloader_b you mentioned as example (I assume each of them is a separate EFI_BLOCK_IO(2)_PROTOCOl).\n\nyes\n\n\u003e The intended usage is to install gbl vendor defined path only for the the preloader_a/b device and leave bootdevice alone. \n\nThat would mean the vendor would need to hardcode special partition names in their firmware. Different hardware platforms could have special partitions named differently, so this could be more complex to maintain and cause fragmentation on the firmware side.\n\nI was thinking instead of the firmware hardcoding which devices are GPT, the firmware should just check the existence of GPT at runtime, or just let GBL call sync_gpt() on all devices to decide if a device is GPT or RAW?\n\nbut yeah I kinda get your point now as there is a flaw in my reasoning. If a device intended to be GPT had a corrupted GPT table or was recently wiped, then GBL would have misconfigured it to be a RAW device as `sync_gpt()` would fail on the device.",
+      "parentUuid": "69c3240e_4cb8a5a4",
+      "range": {
+        "startLine": 157,
+        "startChar": 12,
+        "endLine": 157,
+        "endChar": 55
+      },
+      "revId": "11f6db8a19fcdb16ab052f81a301d595e2299858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
