@@ -19,8 +19,8 @@ use crate::protocol::{Protocol, ProtocolInfo};
 use core::ffi::CStr;
 use core::ptr::null;
 use efi_types::{
-    EfiGuid, GblEfiAvbKeyValidationStatus, GblEfiAvbPartition, GblEfiAvbProtocol,
-    GblEfiAvbVerificationResult,
+    EfiGuid, GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus, GblEfiAvbPartition,
+    GblEfiAvbProtocol, GblEfiAvbVerificationResult,
 };
 use liberror::Result;
 
@@ -74,8 +74,8 @@ impl Protocol<'_, GblAvbProtocol> {
     }
 
     /// Wraps `GBL_EFI_AVB_PROTOCOL.read_device_status()`.
-    pub fn read_device_status(&self) -> Result<u64> {
-        let mut flags: u64 = 0;
+    pub fn read_device_status(&self) -> Result<GblEfiAvbDeviceStatus> {
+        let mut flags = GblEfiAvbDeviceStatus(0);
 
         // SAFETY:
         // * `self.interface_ptr()` points to a valid object established by `Protocol::new()`
@@ -92,8 +92,7 @@ impl Protocol<'_, GblAvbProtocol> {
         public_key: &[u8],
         public_key_metadata: Option<&[u8]>,
     ) -> Result<GblEfiAvbKeyValidationStatus> {
-        let mut validation_status =
-            efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_GBL_EFI_AVB_KEY_INVALID as _;
+        let mut validation_status = efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_INVALID;
 
         // SAFETY:
         // * `self.interface_ptr()` points to a valid object established by `Protocol::new()`

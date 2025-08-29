@@ -18,7 +18,8 @@ extern crate libgbl as gbl;
 use crate::protocol::{gbl_efi_ab_slot as ab_slot, Protocol};
 use core::convert::TryInto;
 use efi_types::{
-    GBL_EFI_BOOT_MODE_BOOTLOADER as MODE_BOOTLOADER, GBL_EFI_BOOT_MODE_RECOVERY as MODE_RECOVERY,
+    GblEfiUnbootableReason, GBL_EFI_BOOT_MODE_BOOTLOADER as MODE_BOOTLOADER,
+    GBL_EFI_BOOT_MODE_RECOVERY as MODE_RECOVERY,
 };
 use gbl::slots::{
     BootTarget, BootToken, Manager, OneShot, RecoveryTarget, Slot, SlotIterator, Suffix, Tries,
@@ -101,7 +102,7 @@ impl Manager for ABManager<'_> {
             // This 'or' is technically unreachable because the protocol
             // can't give us an index larger than a u8.
             .or(Err(Error::Other(None)))?;
-        self.protocol.set_slot_unbootable(idx, u8::from(reason).into())
+        self.protocol.set_slot_unbootable(idx, GblEfiUnbootableReason(u8::from(reason)))
     }
 
     fn get_max_retries(&self) -> Result<Tries> {

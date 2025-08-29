@@ -32,31 +32,51 @@
 #include "gbl_protocol_utils.h"
 #include "types.h"
 
-typedef enum GBL_EFI_DEVICE_TREE_TYPE {
+enum GBL_EFI_DEVICE_TREE_TYPE
+#ifdef __cplusplus
+    : uint32_t
+#endif
+{
   // HLOS device tree.
-  DEVICE_TREE,
+  GBL_EFI_DEVICE_TREE_TYPE_DEVICE_TREE,
   // HLOS device tree overlay.
-  OVERLAY,
+  GBL_EFI_DEVICE_TREE_TYPE_OVERLAY,
   // pVM device assignment overlay.
-  PVM_DA_OVERLAY,
-} GblEfiDeviceTreeType;
+  GBL_EFI_DEVICE_TREE_TYPE_PVM_DA_OVERLAY,
+};
+typedef
+#ifdef __cplusplus
+    GBL_EFI_DEVICE_TREE_TYPE
+#else
+    uint32_t
+#endif
+        GblEfiDeviceTreeType;
 
-typedef enum GBL_EFI_DEVICE_TREE_SOURCE {
+enum GBL_EFI_DEVICE_TREE_SOURCE
+#ifdef __cplusplus
+    : uint32_t
+#endif
+{
   // Device tree loaded from boot partition.
-  BOOT,
+  GBL_EFI_DEVICE_TREE_SOURCE_BOOT,
   // Device tree loaded from vendor_boot partition.
-  VENDOR_BOOT,
+  GBL_EFI_DEVICE_TREE_SOURCE_VENDOR_BOOT,
   // Device tree loaded from dtbo partition.
-  DTBO,
+  GBL_EFI_DEVICE_TREE_SOURCE_DTBO,
   // Device tree loaded from dtb partition.
-  DTB,
-} GblEfiDeviceTreeSource;
+  GBL_EFI_DEVICE_TREE_SOURCE_DTB,
+};
+typedef
+#ifdef __cplusplus
+    GBL_EFI_DEVICE_TREE_SOURCE
+#else
+    uint32_t
+#endif
+        GblEfiDeviceTreeSource;
 
 typedef struct {
-  // GblDeviceTreeSource
-  uint32_t source;
-  // GblDeviceTreeType
-  uint32_t type;
+  GblEfiDeviceTreeSource source;
+  GblEfiDeviceTreeType type;
   // Values are zeroed and must not be used in case of BOOT / VENDOR_BOOT source
   uint32_t id;
   uint32_t rev;

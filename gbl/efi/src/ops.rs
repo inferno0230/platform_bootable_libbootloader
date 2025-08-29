@@ -45,11 +45,11 @@ use efi::{
     EfiEntry,
 };
 use efi_types::{
-    EfiInputKey, GblEfiAvbKeyValidationStatus, GblEfiAvbProperty, GblEfiAvbVerificationResult,
-    GblEfiBootMode, GblEfiDeviceTreeMetadata, GblEfiImageInfo, GblEfiVerifiedDeviceTree,
-    EFI_FASTBOOT_MESSAGE_TYPE_FAIL, EFI_FASTBOOT_MESSAGE_TYPE_INFO, EFI_FASTBOOT_MESSAGE_TYPE_OKAY,
-    GBL_EFI_AVB_DEVICE_STATUS_GBL_EFI_AVB_STATUS_DM_VERITY_FAILED as GBL_EFI_AVB_STATUS_DM_VERITY_FAILED,
-    GBL_EFI_AVB_DEVICE_STATUS_GBL_EFI_AVB_STATUS_UNLOCKED as GBL_EFI_AVB_STATUS_UNLOCKED,
+    EfiInputKey, GblEfiAvbBootColor, GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus,
+    GblEfiAvbProperty, GblEfiAvbVerificationResult, GblEfiBootMode, GblEfiDeviceTreeMetadata,
+    GblEfiImageInfo, GblEfiVerifiedDeviceTree, EFI_FASTBOOT_MESSAGE_TYPE_FAIL,
+    EFI_FASTBOOT_MESSAGE_TYPE_INFO, EFI_FASTBOOT_MESSAGE_TYPE_OKAY,
+    GBL_EFI_AVB_STATUS_DM_VERITY_FAILED, GBL_EFI_AVB_STATUS_UNLOCKED,
     GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION, GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP,
     PARTITION_NAME_LEN_U16,
 };
@@ -884,37 +884,32 @@ fn gbl_to_efi_avb_property(property: AvbProperty) -> GblEfiAvbProperty {
 }
 
 /// Converts [GblEfiAvbDeviceStatus] bitmask to [AvbDeviceStatus]
-fn efi_to_gbl_avb_device_status(mask: u64) -> AvbDeviceStatus {
+fn efi_to_gbl_avb_device_status(mask: GblEfiAvbDeviceStatus) -> AvbDeviceStatus {
     AvbDeviceStatus {
-        is_unlocked: (mask & GBL_EFI_AVB_STATUS_UNLOCKED as u64) != 0,
-        is_dm_verity_error: (mask & GBL_EFI_AVB_STATUS_DM_VERITY_FAILED as u64) != 0,
+        is_unlocked: (mask & GBL_EFI_AVB_STATUS_UNLOCKED).0 != 0,
+        is_dm_verity_error: (mask & GBL_EFI_AVB_STATUS_DM_VERITY_FAILED).0 != 0,
     }
 }
 
 fn to_avb_validation_status_or_panic(status: GblEfiAvbKeyValidationStatus) -> KeyValidationStatus {
     match status {
-        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_GBL_EFI_AVB_KEY_VALID => {
-            KeyValidationStatus::Valid
-        }
-        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_GBL_EFI_AVB_KEY_VALID_CUSTOM_KEY => {
+        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_VALID => KeyValidationStatus::Valid,
+        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_VALID_CUSTOM_KEY => {
             KeyValidationStatus::ValidCustomKey
         }
-        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_GBL_EFI_AVB_KEY_INVALID => {
-            KeyValidationStatus::Invalid
-        }
-        _ => panic!("Unrecognized avb key validation status: {}", status),
+        efi_types::GBL_EFI_AVB_KEY_VALIDATION_STATUS_INVALID => KeyValidationStatus::Invalid,
+        _ => panic!("Unrecognized avb key validation status: {:?}", status),
     }
 }
 
-fn avb_color_to_efi_color(color: BootStateColor) -> u32 {
-    // bindgen may make enum i32 or u32. because we only care about bits, cast to u32 is ok.
-    (match color {
-        BootStateColor::Green => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_GREEN,
-        BootStateColor::Yellow => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_YELLOW,
-        BootStateColor::Orange => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_ORANGE,
-        BootStateColor::RedEio => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_RED_EIO,
-        BootStateColor::Red => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_RED,
-    }) as _
+fn avb_color_to_efi_color(color: BootStateColor) -> GblEfiAvbBootColor {
+    match color {
+        BootStateColor::Green => efi_types::GBL_EFI_AVB_BOOT_COLOR_GREEN,
+        BootStateColor::Yellow => efi_types::GBL_EFI_AVB_BOOT_COLOR_YELLOW,
+        BootStateColor::Orange => efi_types::GBL_EFI_AVB_BOOT_COLOR_ORANGE,
+        BootStateColor::RedEio => efi_types::GBL_EFI_AVB_BOOT_COLOR_RED_EIO,
+        BootStateColor::Red => efi_types::GBL_EFI_AVB_BOOT_COLOR_RED,
+    }
 }
 
 fn efi_error_to_avb_error(error: Error) -> AvbIoError {
