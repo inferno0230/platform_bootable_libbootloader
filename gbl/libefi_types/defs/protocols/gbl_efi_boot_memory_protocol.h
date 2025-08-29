@@ -34,18 +34,40 @@
 static const uint64_t GBL_EFI_BOOT_MEMORY_PROTOCOL_REVISION =
     GBL_PROTOCOL_REVISION(0, 1);
 
-typedef enum GBL_EFI_BOOT_BUFFER_TYPE {
-  GENERAL_LOAD,
-  KERNEL,
-  RAMDISK,
-  FDT,
-  PVMFW_DATA,
-  FASTBOOT_DOWNLOAD,
-} GblEfiBootBufferType;
+enum GBL_EFI_BOOT_BUFFER_TYPE
+#ifdef __cplusplus
+    : uint32_t
+#endif
+{
+  GBL_EFI_BOOT_BUFFER_TYPE_GENERAL_LOAD,
+  GBL_EFI_BOOT_BUFFER_TYPE_KERNEL,
+  GBL_EFI_BOOT_BUFFER_TYPE_RAMDISK,
+  GBL_EFI_BOOT_BUFFER_TYPE_FDT,
+  GBL_EFI_BOOT_BUFFER_TYPE_PVMFW_DATA,
+  GBL_EFI_BOOT_BUFFER_TYPE_FASTBOOT_DOWNLOAD,
+};
+typedef
+#ifdef __cplusplus
+    GBL_EFI_BOOT_BUFFER_TYPE
+#else
+    uint32_t
+#endif
+        GblEfiBootBufferType;
 
-typedef enum GBL_EFI_PARTITION_BUFFER_FLAG {
-  PRELOADED = 1 << 0,
-} GblEfiPartitionBufferFlag;
+enum GBL_EFI_PARTITION_BUFFER_FLAG
+#ifdef __cplusplus
+    : uint32_t
+#endif
+{
+  GBL_EFI_PARTITION_BUFFER_FLAG_PRELOADED = 1 << 0,
+};
+typedef
+#ifdef __cplusplus
+    GBL_EFI_PARTITION_BUFFER_FLAG
+#else
+    uint32_t
+#endif
+        GblEfiPartitionBufferFlag;
 
 typedef struct GblEfiBootMemoryProtocol {
   uint64_t revision;

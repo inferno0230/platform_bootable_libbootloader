@@ -32,10 +32,21 @@
 #include "gbl_protocol_utils.h"
 #include "types.h"
 
-typedef enum GBL_EFI_FASTBOOT_RX_MODE {
-  SINGLE_PACKET = 0,
-  FIXED_LENGTH,
-} GblEfiFastbootRxMode;
+enum GBL_EFI_FASTBOOT_RX_MODE
+#ifdef __cplusplus
+    : uint32_t
+#endif
+{
+  GBL_EFI_FASTBOOT_RX_MODE_SINGLE_PACKET = 0,
+  GBL_EFI_FASTBOOT_RX_MODE_FIXED_LENGTH,
+};
+typedef
+#ifdef __cplusplus
+    GBL_EFI_FASTBOOT_RX_MODE
+#else
+    uint32_t
+#endif
+        GblEfiFastbootRxMode;
 
 static const uint64_t GBL_EFI_FASTBOOT_TRANSPORT_PROTOCOL_REVISION =
     GBL_PROTOCOL_REVISION(0, 1);
