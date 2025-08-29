@@ -24,4 +24,13 @@
 #define GBL_PROTOCOL_REVISION(major, minor) \
   ((((major) & 0xFFFF) << 16) | ((minor) & 0xFFFF))
 
+#if defined(__cplusplus) && !defined(GBL_EFI_DISABLE_CPP_ENUMS)
+#define EFI_ENUM(capname, camelname, width, ...) \
+  typedef enum capname : width { __VA_ARGS__ } camelname
+#else
+#define EFI_ENUM(capname, camelname, width, ...) \
+  enum capname { __VA_ARGS__ };                  \
+  typedef width camelname
+#endif
+
 #endif  // __GBL_PROTOCOL_UTILS_H__
