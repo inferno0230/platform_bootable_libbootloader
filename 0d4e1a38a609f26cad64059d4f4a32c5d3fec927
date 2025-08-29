@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8bda854_eae3082f",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-08-29T14:20:18Z",
+      "side": 1,
+      "message": "Related thread: http://ag/34552218/comment/75002cbd_b57d2aac/",
+      "parentUuid": "466ed36c_00593015",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4984d0b0_8755e837",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 16
