@@ -1,0 +1,111 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75697a33_5e0503a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-08-31T23:56:46Z",
+      "side": 1,
+      "message": "Love all the simplifications and converts we have now.",
+      "revId": "9e98403d1178bf70a5f43c8fe15d2245979b2d83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6711f3eb_691f75b1",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-08-31T23:56:46Z",
+      "side": 1,
+      "message": "This alignment looks strange. Is it what our formatter produces with all the typedefs? (Other definitions have similar alignment.)",
+      "fixSuggestions": [
+        {
+          "fixId": "946fe559_40e7e909",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "    GblEfiSlotMergeStatus;\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "    GblEfiUnbootableReason;\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "    GblEfiBootMode;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9e98403d1178bf70a5f43c8fe15d2245979b2d83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93bae6cd_52de1151",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_image_loading_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-08-31T23:56:46Z",
+      "side": 1,
+      "message": "I vaguely remember that `uint16_t` was chosen since it is not exactly UTF16. But for our use case UCS-2 overlaps with UTF16. So I don\u0027t really mind.",
+      "fixSuggestions": [
+        {
+          "fixId": "e8f52f01_10db085c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_image_loading_protocol.h",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "  // uint16_t is used for ImageType. Although not exactly UTF-16, for this use\n  // case, UCS-2 overlaps with UTF-16, which is acceptable.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9e98403d1178bf70a5f43c8fe15d2245979b2d83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
