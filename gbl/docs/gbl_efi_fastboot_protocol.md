@@ -385,9 +385,9 @@ using `Sender` to prevent host from hanging waiting for reply.
 
 ```c
 typedef enum EFI_FASTBOOT_MESSAGE_TYPE {
-  OKAY,
-  FAIL,
-  INFO,
+  EFI_FASTBOOT_MESSAGE_TYPE_OKAY,
+  EFI_FASTBOOT_MESSAGE_TYPE_FAIL,
+  EFI_FASTBOOT_MESSAGE_TYPE_INFO,
 } EFI_FASTBOOT_MESSAGE_TYPE;
 
 typedef
@@ -642,11 +642,11 @@ anything, `Action` should be set to `NOOP`.
 ### Related Definitions
 
 ```c
-typedef enum  {
+typedef enum GBL_EFI_FASTBOOT_ERASE_ACTION {
   // Treats the partition as a physical partition on disk and erases it.
-  ERASE_AS_PHYSICAL_PARTITION,
+  GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION,
   // Ignores the partition.
-  NOOP,
+  GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP,
 } GBL_EFI_FASTBOOT_ERASE_ACTION;
 ```
 
