@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9915b683_1e34f480",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2025-09-01T22:52:51Z",
+      "side": 1,
+      "message": "I\u0027d recommend checking with the Pixel implementation as well, does it just use the top level vbmeta public key for the authority (or, rather, a combination of all the public keys that a bootloader will accept for the top level vbmeta partition)?",
+      "parentUuid": "d766f7fe_0227ca0b",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a9d5f27_2b91f3f6",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 16
@@ -207,6 +225,24 @@
       "side": 1,
       "message": "UDP: We should avoid encouraging the use of [`os_version`](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:tools/mkbootimg/include/bootimg/bootimg.h;l\u003d99-103), as it has been [deprecated](https://source.android.com/docs/core/architecture/bootloader/boot-image-header) since Android 13. Avb properties is the way.",
       "parentUuid": "b59d0642_b6a6fd66",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c77d7d3_b2688d31",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2025-09-01T22:52:51Z",
+      "side": 1,
+      "message": "The rollback index is more appropriate for the security version",
+      "parentUuid": "b13af9b1_ceb50773",
       "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
