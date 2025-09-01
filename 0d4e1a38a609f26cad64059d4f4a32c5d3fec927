@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aca1d560_44fd5d4e",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2025-09-01T13:35:08Z",
+      "side": 1,
+      "message": "Changing the authority input will change the VM\u0027s CDIs and, consequently, prevent them from accessing any data they had previously stored. AVF doesn\u0027t attempt to give guarantees on an unlocked device, the thing that AVF want to ensure is stable CDIs whenever the device is locked and functioning as intended.",
+      "parentUuid": "27876eea_112d754e",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4984d0b0_8755e837",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 16
