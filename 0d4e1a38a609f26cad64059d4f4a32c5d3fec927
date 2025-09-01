@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27876eea_112d754e",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-09-01T11:29:49Z",
+      "side": 1,
+      "message": "\u003e What I\u0027m particularly interested in is the following from the same spec\n\u003e\n\u003e\u003e The authority input value is designed to be stable, it is very unlikely to change during a device lifecycle\n\nMy interpretation of this statement is that the typical \"device lifecycle\" does NOT cover extreme device states such as \"verified boot disable AND images modified\", as this only happens for development devices (AFAIU), which aren\u0027t really the target of DICE; @ascull@google.com, please correct me if I\u0027m wrong.",
+      "parentUuid": "f8bda854_eae3082f",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4984d0b0_8755e837",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 16
@@ -101,6 +119,24 @@
       "writtenOn": "2025-08-27T15:17:56Z",
       "side": 1,
       "message": "According to the both firmwares I have access to the dice modes are defined using the following rules:\n\n```\nrecovery -\u003e kDiceModeMaintenance\nunlocked -\u003e kDiceModeDebug\nelse -\u003e kDiceModeNormal\n```\n\nShouldn\u0027t we follow the same?",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e30727e_03de2016",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-09-01T11:29:49Z",
+      "side": 1,
+      "message": "@dimorinny@google.com [said](https://android-review.googlesource.com/c/platform/bootable/libbootloader/+/3674717/comment/9a9d5f27_2b91f3f6/):\n\u003e for example, run `adb disable-verity`, which makes the vbmeta header invalid\n\nI\u0027m wondering if the DICE mode should be set in a more fine-grained way than this e.g.\n\n- Normal (`1`) for \"green\" or \"yellow\" boots (distinguished through the auth input)\n- Debug (`2`) for \"orange\" boots where GBL is unlocked and images are still properly signed (so the auth input is valid), possibly with another key than the OEM\u0027s (e.g. GSI) i.e. `AVB_VBMETA_VERIFY_RESULT_SIGNATURE_MISMATCH`\n- None (`0`) for \"orange\" boots where GBL is unlocked and no verification at all was possible e.g. `AVB_VBMETA_VERIFY_RESULT_HASH_MISMATCH`\n- No DICE chain for \"red\" boots, of course\n\nThis is just a quick brain-dump so I\u0027m probably overlooking some obvious issues or some cases might be missing (e.g. not sure where `AVB_VBMETA_VERIFY_RESULT_OK_NOT_SIGNED` falls) but GBL would provide more (and more accurate) information through the DICE chain this way, IMO. WDYT?",
+      "parentUuid": "672c989a_c75a91ff",
       "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
