@@ -44,9 +44,9 @@ typedef void (*GetVarAllCallback)(void* context, const char* const* args,
                                   size_t num_args, const char* val);
 
 typedef enum EFI_FASTBOOT_MESSAGE_TYPE {
-  OKAY,
-  FAIL,
-  INFO,
+  EFI_FASTBOOT_MESSAGE_TYPE_OKAY,
+  EFI_FASTBOOT_MESSAGE_TYPE_FAIL,
+  EFI_FASTBOOT_MESSAGE_TYPE_INFO,
 } EfiFastbootMessageType;
 
 typedef EfiStatus (*FastbootMessageSender)(void* context,
@@ -58,9 +58,9 @@ static const uint64_t GBL_EFI_FASTBOOT_PROTOCOL_REVISION =
 
 typedef enum GBL_EFI_FASTBOOT_ERASE_ACTION {
   // Treats the partition as a physical on disk partition and erases it.
-  ERASE_AS_PHYSICAL_PARTITION,
+  GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION,
   // Ignores the partition.
-  NOOP,
+  GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP,
 } GblEfiFastbootEraseAction;
 
 typedef struct GblEfiFastbootProtocol {

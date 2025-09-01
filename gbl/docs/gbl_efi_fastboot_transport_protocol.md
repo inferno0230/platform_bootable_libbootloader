@@ -228,8 +228,8 @@ the USB request size should be no more than the remaining data size.
 
 ```c
 enum GBL_EFI_FASTBOOT_RX_MODE {
-  SINGLE_PACKET,
-  FIXED_LENGTH,
+  GBL_EFI_FASTBOOT_RX_MODE_SINGLE_PACKET,
+  GBL_EFI_FASTBOOT_RX_MODE_FIXED_LENGTH,
 }
 ```
 

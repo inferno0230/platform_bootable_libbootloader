@@ -26,7 +26,7 @@ use core::{
 };
 use efi_types::{
     EfiFastbootMessageType, EfiGuid, EfiStatus, GblEfiFastbootEraseAction, GblEfiFastbootProtocol,
-    GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION,
+    GBL_EFI_FASTBOOT_ERASE_ACTION_GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION as GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION,
 };
 use liberror::{result_to_efi_status, Error, Result};
 
