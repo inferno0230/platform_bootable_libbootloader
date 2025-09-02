@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c9ea4b_b7e26fc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-02T21:31:06Z",
+      "side": 1,
+      "message": "New files changed. Review vote is reset.",
+      "revId": "5f5704962fa310f3d4bc7a5c30e578b63fbaa65d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
