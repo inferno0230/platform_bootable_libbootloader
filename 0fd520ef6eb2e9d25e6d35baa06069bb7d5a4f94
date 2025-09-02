@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f39b4a2_3a95c6b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4311693
+      },
+      "writtenOn": "2025-09-02T18:15:19Z",
+      "side": 1,
+      "message": "Ihsan",
+      "revId": "0fd520ef6eb2e9d25e6d35baa06069bb7d5a4f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
