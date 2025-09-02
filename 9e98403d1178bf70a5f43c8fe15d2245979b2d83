@@ -75,6 +75,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b25000d_080d1a7b",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_ab_slot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T16:57:06Z",
+      "side": 1,
+      "message": "Yup, this is what clang-format decided to do. It\u0027s not pretty, but it\u0027s consistent.",
+      "parentUuid": "6711f3eb_691f75b1",
+      "revId": "9e98403d1178bf70a5f43c8fe15d2245979b2d83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93bae6cd_52de1151",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_image_loading_protocol.h",
         "patchSetId": 1
@@ -104,6 +122,24 @@
           ]
         }
       ],
+      "revId": "9e98403d1178bf70a5f43c8fe15d2245979b2d83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebad458a_f82b98a5",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_image_loading_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T16:57:06Z",
+      "side": 1,
+      "message": "I was getting weird compiler errors when passing \u0027-x c++\u0027 to clang args. These went away when I removed `typedef uint16_t char16_t` from types.h and changed all the type alias locations. No idea what was going on.",
+      "parentUuid": "93bae6cd_52de1151",
       "revId": "9e98403d1178bf70a5f43c8fe15d2245979b2d83",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
