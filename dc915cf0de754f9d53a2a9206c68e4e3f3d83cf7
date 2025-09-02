@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8f15ac_4d099ec8",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T23:01:38Z",
+      "side": 1,
+      "message": "Do you think we should have a protocol or something to ask the firmware if they want us to auto-restore the GPT if it\u0027s corrupted? I have to think that 99% of the cases they\u0027ll want to do this and it\u0027s just a rare few devices that don\u0027t follow the GPT standards that won\u0027t want it, though if they want to do a user confirmation it would probably need to be something like this so we don\u0027t ask until we know it\u0027s broken:\n\n```\nlet result \u003d blk.sync_gpt(gpt, false);\nif !result.is_ok() \u0026\u0026 ops.should_repair_gpt() {\n  result \u003d blk.sync_gpt(gpt, true);\n}\n```\n\nWe don\u0027t need to do it now, but if you think it would be useful maybe just file a quick bug and link a TODO here",
+      "range": {
+        "startLine": 256,
+        "startChar": 16,
+        "endLine": 256,
+        "endChar": 45
+      },
+      "revId": "dc915cf0de754f9d53a2a9206c68e4e3f3d83cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
