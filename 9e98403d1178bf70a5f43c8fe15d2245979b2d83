@@ -91,6 +91,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff81609_39c30fc7",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-02T17:05:25Z",
+      "side": 1,
+      "message": "I gave it a try and it compiles with `EDK2`, but it doesn’t seem very commonly used, mostly appearing in 3rd-party code according to the EDK2 search [results](https://github.com/search?q\u003drepo%3Atianocore%2Fedk2+%23ifdef+__cplusplus\u0026type\u003dcode\u0026p\u003d1). So it’s possible this might mean some extra work for upstreaming. Still, I think having better types is worth it.",
+      "revId": "9e98403d1178bf70a5f43c8fe15d2245979b2d83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93bae6cd_52de1151",
