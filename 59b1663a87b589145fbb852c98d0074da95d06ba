@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93441d0b_010dd963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-02T16:28:20Z",
+      "side": 1,
+      "message": "It looks like https://r.android.com/3752147 does the same clean up as part of it? Maybe we wan wait  for it?",
+      "revId": "59b1663a87b589145fbb852c98d0074da95d06ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
