@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9016b44_c60f7028",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-02T14:32:03Z",
+      "side": 1,
+      "message": "\u003e I\u0027d recommend checking with the Pixel implementation as well, does it just use the top level vbmeta public key for the authority (or, rather, a combination of all the public keys that a bootloader will accept for the top level vbmeta partition)?\n\nI checked 2 vendors FW:\n\n1. The first one is accumulating top level `vbmeta` and `vbmeta_system` to cover chained partitions case. Authority data is provided for orange boot mode even if `vbmeta` verification failed. The dummy BCC is only provided if `pvmfw` verification failed.\n\n2. The second one uses device-shipped public key (or custom key) for `green`/`yellow` boot status instead of extracting those from vbmeta structures. So authority data is always zeroed for `orange` even if verification passed.\n\nGBL doesn\u0027t request the public key and instead provide the one from `vbmeta` to FW for verification, so second approach isn\u0027t feasible for us, so I guess combining `vbmeta`, `vbmeta_system`, `vbmeta_vendor` should be a good start for us. What do you think?",
+      "parentUuid": "9915b683_1e34f480",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a9d5f27_2b91f3f6",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 16
@@ -121,6 +139,24 @@
       "side": 1,
       "message": "Changing the authority input will change the VM\u0027s CDIs and, consequently, prevent them from accessing any data they had previously stored. AVF doesn\u0027t attempt to give guarantees on an unlocked device, the thing that AVF want to ensure is stable CDIs whenever the device is locked and functioning as intended.",
       "parentUuid": "27876eea_112d754e",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db7302a_2e8f148f",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-02T14:32:03Z",
+      "side": 1,
+      "message": "Thanks Pierre, Andrew\n\n\u003e Changing the authority input will change the VM\u0027s CDIs and, consequently, prevent them from accessing any data they had previously stored\n\nSo, PVMs basically cannot be reused and must be re-created once the authority hash changes? If that’s the case, I think we should always keep the authority hash empty for unlocked (`orange`) devices, which would guarantee it remains stable throughout the entire unlocked device lifecycle. So we care about authority hash only for locked (`green`, `yellow` flows). What do you think?",
+      "parentUuid": "aca1d560_44fd5d4e",
       "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
