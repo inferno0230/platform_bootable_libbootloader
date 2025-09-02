@@ -1570,6 +1570,13 @@ pub(crate) mod test {
                 &[&CString::new(Self::GBL_TEST_VAR_UNSPLIT).unwrap()],
                 &CString::new(Self::GBL_TEST_VAR_UNSPLIT_VAL).unwrap(),
             );
+
+            for v in crate::fastboot::vars::GETVAR_ALL_FILTER {
+                cb(&[&CString::new(*v).unwrap()], c"dont-care");
+            }
+            // Concatenated reserved variables should also be filtered.
+            cb(&[c"block-device:1"], c"dont-care");
+
             Ok(())
         }
 
