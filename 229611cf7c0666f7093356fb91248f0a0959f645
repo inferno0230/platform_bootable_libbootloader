@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6558e8_9f4afcdf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-02T20:05:36Z",
+      "side": 1,
+      "message": "TODO: merge along with providing public key extracted from `vbmeta` to group braking changes.",
+      "revId": "229611cf7c0666f7093356fb91248f0a0959f645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

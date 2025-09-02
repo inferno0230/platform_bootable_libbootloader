@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c939f2e6_1966e89f",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-02T20:05:36Z",
+      "side": 1,
+      "message": "\u003e my concern is just that vendors won\u0027t understand this and if they see GREEN they will assume it means \"no warning UX\", which is the most logical reading if you\u0027re just looking at those docs. I want devices that use GBL to not have to understand the details and complexities of libavb.\n\nAfter giving it some more thought, I agree this is a better option from the perspective of protocol consumers. I’ve updated the CL so it now provides `color_flags`, with `RED_EIO` set independently from the other colors.  \n\nThe only drawback is that the structure technically allows multiple colors to be set at the same time. However, since this is controlled by GBL and I’ve explicitly documented the expected behavior, I don’t think this poses a real issue.  \n\nIf we ever need to expose `hash_tree_mode`, using `ENFORCED`/`DISABLED` would make more sense. Using EIO for this purpose was a bit of a stretch as well.",
+      "parentUuid": "823f1933_c61fdb39",
+      "range": {
+        "startLine": 627,
+        "startChar": 2,
+        "endLine": 627,
+        "endChar": 24
+      },
+      "revId": "82cdb139180beafd6c8d04105732854cdad51bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "361824d6_4c8a6278",
         "filename": "gbl/libgbl/src/android_boot/vboot.rs",
         "patchSetId": 2

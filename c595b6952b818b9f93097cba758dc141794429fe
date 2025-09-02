@@ -62,6 +62,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b9b2d1d_d36e1e4f",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-02T20:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5cc09b4_2c845635",
+      "range": {
+        "startLine": 266,
+        "startChar": 25,
+        "endLine": 266,
+        "endChar": 33
+      },
+      "revId": "c595b6952b818b9f93097cba758dc141794429fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ad51453_1e42c5d5",
@@ -85,6 +109,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "944271f2_96e2844b",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-02T20:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad51453_1e42c5d5",
+      "range": {
+        "startLine": 738,
+        "startChar": 37,
+        "endLine": 738,
+        "endChar": 46
+      },
+      "revId": "c595b6952b818b9f93097cba758dc141794429fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af98c4e8_6d4bbba7",
@@ -98,6 +146,30 @@
       "writtenOn": "2025-08-25T17:42:35Z",
       "side": 1,
       "message": "Same re: hash tree mode?",
+      "range": {
+        "startLine": 753,
+        "startChar": 0,
+        "endLine": 753,
+        "endChar": 15
+      },
+      "revId": "c595b6952b818b9f93097cba758dc141794429fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5ea2d3_00e38718",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-02T20:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af98c4e8_6d4bbba7",
       "range": {
         "startLine": 753,
         "startChar": 0,
