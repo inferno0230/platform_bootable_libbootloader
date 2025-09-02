@@ -510,7 +510,7 @@ mod test {
         ) -> EfiStatus {
             // SAFETY:
             // * `result` is non-null.
-            assert_eq!(unsafe { (*result).color }, COLOR);
+            assert_eq!(unsafe { (*result).color_flags }, COLOR.0);
             EFI_STATUS_SUCCESS
         }
 
@@ -521,7 +521,7 @@ mod test {
 
         run_test_with_mock_protocol(c_interface, |avb_protocol| {
             let verification_result =
-                GblEfiAvbVerificationResult { color: COLOR, ..Default::default() };
+                GblEfiAvbVerificationResult { color_flags: COLOR.0, ..Default::default() };
 
             assert!(avb_protocol.handle_verification_result(&verification_result).is_ok());
         });
