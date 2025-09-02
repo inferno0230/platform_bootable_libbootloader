@@ -54,6 +54,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "661b525f_ee1c30a3",
+        "filename": "gbl/libefi_types/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T20:12:27Z",
+      "side": 1,
+      "message": "Bazel doesn\u0027t seem to like it; it somehow considers each string to be a full argument and not a concatenable part of the full commandline.",
+      "parentUuid": "f05f086e_6ad7b3f2",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3da7fbee_859d20d9",
         "filename": "gbl/libefi_types/defs/boot_service.h",
         "patchSetId": 2
@@ -65,6 +89,24 @@
       "writtenOn": "2025-09-02T19:26:16Z",
       "side": 1,
       "message": "All the preprocessor stuff is complicated enough that I think it\u0027s worth hiding behind macros, the current implementation is quite difficult to read and it would be really easy to miss a typo somewhere.\n\nIf we could make it a single macro that might be best, but I suspect we\u0027ll probably have to split into ENUM_START() and ENUM_END() so it looks something like:\n\n```\nEFI_ENUM_START(EfiLocateHandleSearchType, uint32_t)\n  EFI_LOCATE_HANDLE_SEARCH_TYPE_ALL_HANDLES \u003d 0;\n  EFI_LOCATE_HANDLE_SEARCH_TYPE_BY_REGITER_NOTIFY,\n  EFI_LOCATE_HANDLE_SEARCH_TYPE_BY_PROTOCOL,\nEFI_ENUM_END(EfiLocateHandleSearchType, uint32_t)\n```\n\nDoes bindgen support this?",
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ce85ea_270f0f60",
+        "filename": "gbl/libefi_types/defs/boot_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T20:12:27Z",
+      "side": 1,
+      "message": "Wait a minute, I\u0027ll go check.",
+      "parentUuid": "3da7fbee_859d20d9",
       "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -182,6 +224,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bfcf8e7b_bdad31f0",
+        "filename": "gbl/libefi_types/defs/boot_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T20:12:27Z",
+      "side": 1,
+      "message": "As part of your above comment about moving the complexity into a macro, an explicit disable can be added if the vendor is running into problems. I\u0027d lean towards not adding checks for versioning because that\u0027s a slippery slope into a very ugly place.\n\nThis doesn\u0027t seem likely to be a real problem, though, because all the important compilers have supported strongly typed enums for a very long time: https://en.cppreference.com/w/cpp/compiler_support/11.html",
+      "parentUuid": "955e716a_c93575a7",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eaab8c55_03fa64f3",
         "filename": "gbl/libefi_types/defs/boot_service.h",
         "patchSetId": 2
@@ -217,6 +283,30 @@
           ]
         }
       ],
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544ef8e1_1ebc091d",
+        "filename": "gbl/libefi_types/defs/boot_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T20:12:27Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "eaab8c55_03fa64f3",
+      "range": {
+        "startLine": 30,
+        "startChar": 35,
+        "endLine": 30,
+        "endChar": 42
+      },
       "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -258,6 +348,30 @@
           ]
         }
       ],
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dadeb479_eac27180",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T20:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f50f6019_c8018a33",
+      "range": {
+        "startLine": 40,
+        "startChar": 40,
+        "endLine": 40,
+        "endChar": 44
+      },
       "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -305,6 +419,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a279390_f2d073db",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_image_loading_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T20:12:27Z",
+      "side": 1,
+      "message": "I was running into inexplicable compiler errors with the C++ toolchain that would complain about the `typedef uint16_t char16_t`. My best guess is that there was a conflict with a definition provided by stdint or stddef, but removing the typedef and keeping the type didn\u0027t resolve the issue.",
+      "parentUuid": "948fe917_beba6a3c",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5b41066_2ca069f3",
         "filename": "gbl/libefi_types/src/lib.rs",
         "patchSetId": 2
@@ -316,6 +454,30 @@
       "writtenOn": "2025-09-02T19:26:16Z",
       "side": 1,
       "message": "I\u0027m guessing you tried the bindgen `--bitfield-enum` flag and found it unsuitable for our use, could you add a quick comment here explaining why we do it manually instead for future reference?",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 23
+      },
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee45c469_c4fe3cdf",
+        "filename": "gbl/libefi_types/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T20:12:27Z",
+      "side": 1,
+      "message": "The problem with `--bitfield-enum` is that it defines the variants in an `impl` block, which is effectively the same as putting it in a submodule as far as referencing the name is concerned.\n\nE.g., GblEfiPartitionBufferFlags as a bitfield enum turns into\n```\nimpl GBL_EFI_PARTITION_BUFFER_FLAG {\n    pub const GBL_EFI_PARTITION_BUFFER_FLAG_PRELOADED: GBL_EFI_PARTITION_BUFFER_FLAG \u003d\n        GBL_EFI_PARTITION_BUFFER_FLAG(1);\n}\n```\nAdding `--no-prepend-enum-name` prevents the name from being duplicated within the impl or mod, but it\u0027s still duplicated. For newtype module enums we can work around this by just `use`-ing `GBL_EFI_AVB_BOOT_COLOR::*` to avoid the module prefix, but that doesn\u0027t help for bitfields.",
+      "parentUuid": "a5b41066_2ca069f3",
       "range": {
         "startLine": 86,
         "startChar": 13,
