@@ -1,0 +1,329 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05f086e_6ad7b3f2",
+        "filename": "gbl/libefi_types/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T19:26:16Z",
+      "side": 1,
+      "message": "optional: if the CLI supports it, I find it slightly easier to read if we pack the entire argument onto a single line like we\u0027re doing above with `--with-derive-*`. But we\u0027re not super consistent here so if you think this works better it\u0027s fine.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "330cf838_aa1a346f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/BUILD",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "        \"--default-enum-style\u003dnewtype_global\",\n"
+            },
+            {
+              "path": "gbl/libefi_types/BUILD",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "        \"--constified-enum\u003dEFI_TPL\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da7fbee_859d20d9",
+        "filename": "gbl/libefi_types/defs/boot_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T19:26:16Z",
+      "side": 1,
+      "message": "All the preprocessor stuff is complicated enough that I think it\u0027s worth hiding behind macros, the current implementation is quite difficult to read and it would be really easy to miss a typo somewhere.\n\nIf we could make it a single macro that might be best, but I suspect we\u0027ll probably have to split into ENUM_START() and ENUM_END() so it looks something like:\n\n```\nEFI_ENUM_START(EfiLocateHandleSearchType, uint32_t)\n  EFI_LOCATE_HANDLE_SEARCH_TYPE_ALL_HANDLES \u003d 0;\n  EFI_LOCATE_HANDLE_SEARCH_TYPE_BY_REGITER_NOTIFY,\n  EFI_LOCATE_HANDLE_SEARCH_TYPE_BY_PROTOCOL,\nEFI_ENUM_END(EfiLocateHandleSearchType, uint32_t)\n```\n\nDoes bindgen support this?",
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955e716a_c93575a7",
+        "filename": "gbl/libefi_types/defs/boot_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T19:26:16Z",
+      "side": 1,
+      "message": "optional: it looks like typed enums were introduced in C++11, should we check the version as well to fall back for pre-11?\n\nIt doesn\u0027t matter for us, it would only make a difference if a vendor takes these headers and happens to be using a very old C++ toolchain, so maybe it\u0027s not worth worrying about unless we start getting complaints.",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f3614b17_12dad888",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/boot_service.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__cplusplus) \u0026\u0026 (__cplusplus \u003e\u003d 201103L)\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/boot_service.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__cplusplus) \u0026\u0026 (__cplusplus \u003e\u003d 201103L)\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/boot_service.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__cplusplus) \u0026\u0026 (__cplusplus \u003e\u003d 201103L)\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/boot_service.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__cplusplus) \u0026\u0026 (__cplusplus \u003e\u003d 201103L)\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/boot_service.h",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__cplusplus) \u0026\u0026 (__cplusplus \u003e\u003d 201103L)\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/boot_service.h",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__cplusplus) \u0026\u0026 (__cplusplus \u003e\u003d 201103L)\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/boot_service.h",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__cplusplus) \u0026\u0026 (__cplusplus \u003e\u003d 201103L)\n"
+            },
+            {
+              "path": "gbl/libefi_types/defs/boot_service.h",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__cplusplus) \u0026\u0026 (__cplusplus \u003e\u003d 201103L)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaab8c55_03fa64f3",
+        "filename": "gbl/libefi_types/defs/boot_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T19:26:16Z",
+      "side": 1,
+      "message": "nit: might as well fix the typo while we\u0027re here",
+      "range": {
+        "startLine": 30,
+        "startChar": 35,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "013c81da_a8f4f9aa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/boot_service.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  EFI_LOCATE_HANDLE_SEARCH_TYPE_BY_REGISTER_NOTIFY,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50f6019_c8018a33",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T19:26:16Z",
+      "side": 1,
+      "message": "nit: as long as we\u0027re here I think we can remove the few cases of \u003d0, it\u0027s required by the C/C++ standard that the first value is 0 by default.",
+      "range": {
+        "startLine": 40,
+        "startChar": 40,
+        "endLine": 40,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7aff5510_0c53b977",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_transport.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  GBL_EFI_FASTBOOT_RX_MODE_SINGLE_PACKET,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948fe917_beba6a3c",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_image_loading_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T19:26:16Z",
+      "side": 1,
+      "message": "I believe `char16_t` is intentionally chosen when the data is going to be null-terminated UTF-16, even if the underlying type in the compiler ends up being the same it carries useful semantic meaning to label a type as `chart16_t`.\n\nIIRC this is a UEFI standard so we should stick with it (similarly throughout the rest of the CL)",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "53618012_a8832f82",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_image_loading_protocol.h",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "  char16_t ImageType[PARTITION_NAME_LEN_U16];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b41066_2ca069f3",
+        "filename": "gbl/libefi_types/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T19:26:16Z",
+      "side": 1,
+      "message": "I\u0027m guessing you tried the bindgen `--bitfield-enum` flag and found it unsuitable for our use, could you add a quick comment here explaining why we do it manually instead for future reference?",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 23
+      },
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
