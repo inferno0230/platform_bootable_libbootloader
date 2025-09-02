@@ -14,10 +14,11 @@
 
 //! GblOps trait that defines GBL callbacks.
 
+#[cfg(feature = "fuchsia_boot")]
+use crate::fuchsia_boot::GblAbrOps;
 use crate::{
     constants::ImageType,
     error::Result as GblResult,
-    fuchsia_boot::GblAbrOps,
     gbl_avb::state::{BootStateColor, KeyValidationStatus},
     gbl_println,
     partition::{
@@ -26,7 +27,7 @@ use crate::{
     },
 };
 pub use crate::{constants::Partition, image_buffer::ImageBuffer};
-pub use abr::{set_one_shot_bootloader, set_one_shot_recovery, SlotIndex};
+pub use abr::{set_one_shot_bootloader, set_one_shot_recovery, Ops as AbrOps, SlotIndex};
 use bytes::buf::UninitSlice;
 use core::{ffi::CStr, fmt::Write, num::NonZeroUsize, ops::DerefMut, result::Result};
 use gbl_async::block_on;
@@ -140,6 +141,7 @@ pub trait GblOps<'a, 'd> {
     /// On success, returns a closure that performs the reboot.
     fn reboot_recovery(&mut self) -> Result<impl FnOnce() + '_, Error> {
         match self.set_reboot_mode(RebootMode::Recovery) {
+            #[cfg(feature = "fuchsia_boot")]
             Err(Error::Unsupported) if self.expected_os_is_fuchsia()? => {
                 set_one_shot_recovery(&mut GblAbrOps(self), true)?;
             }
@@ -154,6 +156,7 @@ pub trait GblOps<'a, 'd> {
     /// On success, returns a closure that performs the reboot.
     fn reboot_bootloader(&mut self) -> Result<impl FnOnce() + '_, Error> {
         match self.set_reboot_mode(RebootMode::Bootloader) {
+            #[cfg(feature = "fuchsia_boot")]
             Err(Error::Unsupported) if self.expected_os_is_fuchsia()? => {
                 set_one_shot_bootloader(&mut GblAbrOps(self), true)?;
             }
@@ -239,6 +242,7 @@ pub trait GblOps<'a, 'd> {
     fn expected_os(&mut self) -> Result<Option<Os>, Error>;
 
     /// Returns if the expected_os is fuchsia
+    #[cfg(feature = "fuchsia_boot")]
     fn expected_os_is_fuchsia(&mut self) -> Result<bool, Error> {
         // TODO(b/374776896): Implement auto detection.
         Ok(self.expected_os()?.map(|v| v == Os::Fuchsia).unwrap_or(false))
@@ -557,6 +561,7 @@ pub trait GblOps<'a, 'd> {
     fn slot_count(&mut self) -> Result<usize, Error> {
         Ok(match self.slots_metadata() {
             Ok(v) => v.slot_count,
+            #[cfg(feature = "fuchsia_boot")]
             Err(Error::Unsupported) if self.expected_os_is_fuchsia()? => 2,
             Err(Error::Unsupported) => 0,
             Err(e) => return Err(e.into()),
@@ -994,6 +999,7 @@ pub(crate) mod test {
     use crate::device_tree::DeviceTreeComponentType;
     use crate::error::IntegrationError;
     use crate::partition::GblDisk;
+    #[cfg(feature = "fuchsia_boot")]
     use abr::{get_and_clear_one_shot_bootloader, get_boot_slot};
     use avb::{CertOps, Ops};
     use avb_test::TestOps as AvbTestOps;
@@ -1251,6 +1257,7 @@ pub(crate) mod test {
         /// a more convenient API using [Vec].
         ///
         /// Panics if the given partition name doesn't exist.
+        #[cfg(feature = "fuchsia_boot")]
         pub fn copy_partition(&mut self, name: &str) -> Vec<u8> {
             let mut contents =
                 vec![0u8; self.partition_size(name).unwrap().unwrap().try_into().unwrap()];
@@ -1259,6 +1266,7 @@ pub(crate) mod test {
         }
 
         /// Flips a range of bytes on the given partition.
+        #[cfg(feature = "fuchsia_boot")]
         pub fn flip_partition_bytes(&mut self, name: &str, off: u64, sz: usize) {
             let mut contents = vec![0u8; sz];
             self.read_from_partition_sync(name, off, &mut contents[..]).unwrap();
@@ -1670,6 +1678,7 @@ pub(crate) mod test {
     }
 
     #[test]
+    #[cfg(feature = "fuchsia_boot")]
     fn test_fuchsia_reboot_bootloader_abr() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"durable_boot", [0x00u8; 4 * 1024]);
@@ -1682,6 +1691,7 @@ pub(crate) mod test {
     }
 
     #[test]
+    #[cfg(feature = "fuchsia_boot")]
     fn test_fuchsia_reboot_bootloader_via_set_reboot_mode() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"durable_boot", [0x00u8; 4 * 1024]);
@@ -1705,6 +1715,7 @@ pub(crate) mod test {
     }
 
     #[test]
+    #[cfg(feature = "fuchsia_boot")]
     fn test_fuchsia_reboot_recovery_abr() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"durable_boot", [0x00u8; 4 * 1024]);
@@ -1719,6 +1730,7 @@ pub(crate) mod test {
     }
 
     #[test]
+    #[cfg(feature = "fuchsia_boot")]
     fn test_fuchsia_reboot_recovery_via_set_reboot_mode() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"durable_boot", [0x00u8; 4 * 1024]);
