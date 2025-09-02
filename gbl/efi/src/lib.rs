@@ -36,7 +36,7 @@ pub mod utils;
 mod android_boot;
 #[cfg(not(test))]
 mod fastboot;
-#[cfg(not(test))]
+#[cfg(all(not(test), feature = "fuchsia_boot"))]
 mod fuchsia_boot;
 #[cfg(not(test))]
 mod net;
@@ -62,10 +62,11 @@ use {
 #[cfg(not(test))]
 enum TargetOs {
     Android,
+    #[cfg(feature = "fuchsia_boot")]
     Fuchsia,
 }
 
-#[cfg(not(test))]
+#[cfg(all(not(test), feature = "fuchsia_boot"))]
 fn get_target_os(entry: &EfiEntry, disks: &[EfiGblDisk]) -> TargetOs {
     let mut buf = [0u8; 1];
     if entry
@@ -89,6 +90,11 @@ fn get_target_os(entry: &EfiEntry, disks: &[EfiGblDisk]) -> TargetOs {
     }
 }
 
+#[cfg(all(not(test), not(feature = "fuchsia_boot")))]
+fn get_target_os(_entry: &EfiEntry, _disks: &[EfiGblDisk]) -> TargetOs {
+    TargetOs::Android
+}
+
 /// GBL EFI application logic entry point.
 #[cfg(not(test))]
 pub fn app_main(entry: EfiEntry) -> Result<()> {
@@ -101,6 +107,7 @@ pub fn app_main(entry: EfiEntry) -> Result<()> {
 
     let disks = find_block_devices(&entry)?;
     match get_target_os(&entry, &disks) {
+        #[cfg(feature = "fuchsia_boot")]
         TargetOs::Fuchsia => {
             let mut load = utils::get_boot_buffer(&entry, 128 * 1024 * 1024)?;
             let mut ops = Ops::new(&entry, &disks[..], Some(Os::Fuchsia), get_sp());
