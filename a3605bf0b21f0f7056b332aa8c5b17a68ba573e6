@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a62bc43_cf0a7c48",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T20:26:51Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Common Typos: Common typo found: \"varaible\" -- should it be \"variable\"?\nNote: a line containin...\n\nCommon typo found: \"varaible\" -- should it be \"variable\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 760,
+        "startChar": 24,
+        "endLine": 760,
+        "endChar": 32
+      },
+      "revId": "a3605bf0b21f0f7056b332aa8c5b17a68ba573e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539470b5_3adad656",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T20:26:51Z",
+      "side": 1,
+      "message": "optional: WDYT about logging a warning here, so firmware devs get some kind of indication that they can remove their own reporting of these vars?",
+      "revId": "a3605bf0b21f0f7056b332aa8c5b17a68ba573e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
