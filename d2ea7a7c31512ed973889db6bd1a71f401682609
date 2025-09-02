@@ -111,6 +111,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f9bddb_a3127eb9",
+        "filename": "gbl/libefi_types/defs/boot_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T20:51:39Z",
+      "side": 1,
+      "message": "Woo, I figured out a way to do it in a single macro!",
+      "parentUuid": "35ce85ea_270f0f60",
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "955e716a_c93575a7",
