@@ -63,7 +63,7 @@ use libgbl::{
         DeviceTreeComponent, DeviceTreeComponentSource, DeviceTreeComponentType,
         DeviceTreeComponentsRegistry, MAXIMUM_DEVICE_TREE_COMPONENTS,
     },
-    gbl_avb::state::{BootStateColor, KeyValidationStatus},
+    gbl_avb::state::{BootStateColor, KeyValidationStatus, VerificationStatus},
     gbl_println,
     ops::{
         AvbDeviceStatus, AvbIoError, AvbIoResult, AvbProperty, CertPermanentAttributes, FailSender,
@@ -444,7 +444,7 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
 
     fn avb_handle_verification_result<'c>(
         &mut self,
-        color: BootStateColor,
+        status: VerificationStatus,
         digest: Option<&CStr>,
         properties: Option<impl Iterator<Item = AvbProperty<'c>>>,
     ) -> AvbIoResult<()> {
@@ -497,8 +497,7 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
 
                 protocol
                     .handle_verification_result(&GblEfiAvbVerificationResult {
-                        color: avb_color_to_efi_color(color),
-                        reserved1: Default::default(),
+                        color_flags: gbl_verification_status_to_efi_color_flags(status),
                         digest: digest.map_or(null(), |p| p.as_ptr() as _),
                         // TODO(b/337846185): Provide loaded partitions to the FW.
                         num_loaded_partitions: 0,
@@ -508,7 +507,7 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
                             false => avb_properties_efi.0.as_ptr(),
                             true => null(),
                         },
-                        reserved2: Default::default(),
+                        reserved: Default::default(),
                     })
                     .map_err(efi_error_to_avb_error)
             }
@@ -906,15 +905,28 @@ fn to_avb_validation_status_or_panic(status: GblEfiAvbKeyValidationStatus) -> Ke
     }
 }
 
-fn avb_color_to_efi_color(color: BootStateColor) -> u32 {
-    // bindgen may make enum i32 or u32. because we only care about bits, cast to u32 is ok.
-    (match color {
-        BootStateColor::Green => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_GREEN,
-        BootStateColor::Yellow => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_YELLOW,
-        BootStateColor::Orange => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_ORANGE,
-        BootStateColor::RedEio => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_RED_EIO,
-        BootStateColor::Red => efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_RED,
-    }) as _
+fn gbl_verification_status_to_efi_color_flags(status: VerificationStatus) -> u64 {
+    let mut color: u64 = 0;
+
+    match status.color {
+        BootStateColor::Green => {
+            color |= efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_GREEN as u64
+        }
+        BootStateColor::Yellow => {
+            color |= efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_YELLOW as u64
+        }
+        BootStateColor::Orange => {
+            color |= efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_ORANGE as u64
+        }
+        BootStateColor::Red => {
+            color |= efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_RED as u64
+        }
+    }
+    if status.is_eio {
+        color |= efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_RED_EIO as u64;
+    }
+
+    color
 }
 
 fn efi_error_to_avb_error(error: Error) -> AvbIoError {

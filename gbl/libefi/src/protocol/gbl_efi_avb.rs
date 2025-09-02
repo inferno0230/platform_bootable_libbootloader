@@ -504,7 +504,7 @@ mod test {
 
     #[test]
     fn handle_verification_result_data_provided() {
-        const COLOR: u32 = efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_RED;
+        const COLOR = efi_types::GBL_EFI_AVB_BOOT_COLOR_GBL_EFI_AVB_COLOR_RED as u64;
 
         // C callback implementation that returns success.
         unsafe extern "efiapi" fn c_return_success(
@@ -513,7 +513,7 @@ mod test {
         ) -> EfiStatus {
             // SAFETY:
             // * `result` is non-null.
-            assert_eq!(unsafe { (*result).color }, COLOR);
+            assert_eq!(unsafe { (*result).color_flags }, COLOR);
             EFI_STATUS_SUCCESS
         }
 
@@ -524,7 +524,7 @@ mod test {
 
         run_test_with_mock_protocol(c_interface, |avb_protocol| {
             let verification_result =
-                GblEfiAvbVerificationResult { color: COLOR, ..Default::default() };
+                GblEfiAvbVerificationResult { color_flags: COLOR, ..Default::default() };
 
             assert!(avb_protocol.handle_verification_result(&verification_result).is_ok());
         });
