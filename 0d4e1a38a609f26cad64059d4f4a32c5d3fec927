@@ -215,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cf26776_06e610ab",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-02T15:00:42Z",
+      "side": 1,
+      "message": "\u003e None (0) for \"orange\" boots where GBL is unlocked and no verification at all was possible e.g. AVB_VBMETA_VERIFY_RESULT_HASH_MISMATCH\n\nDo you mean `kDiceModeNotInitialized`? In the two FW implementations I’ve looked at, I haven’t seen it being used. `kDiceModeDebug` is always applied for unlocked devices, even in dummy BCC cases, so I assume we should follow the same approach?\n\n\u003e AVB_VBMETA_VERIFY_RESULT_SIGNATURE_MISMATCH, AVB_VBMETA_VERIFY_RESULT_HASH_MISMATCH, AVB_VBMETA_VERIFY_RESULT_OK_NOT_SIGNED\n\nThese `vbmeta` verification errors are mapped to the global verification result `AVB_SLOT_VERIFY_RESULT_ERROR_VERIFICATION`. Since we\u0027re going to re-verify `vbmeta` we can get the details, but we may also need to encounter `AVB_SLOT_VERIFY_RESULT_ERROR_PUBLIC_KEY_REJECTED`, which should be considered as well. But, since we will still provide code data (vbhash), I believe `kDiceModeDebug` is the most appropriate option for the development flow to ensure AVF continues to function. What do you think?",
+      "parentUuid": "8e30727e_03de2016",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02144896_52926d5e",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 16
