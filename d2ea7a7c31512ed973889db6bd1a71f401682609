@@ -282,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "102a8a29_f67a5451",
+        "filename": "gbl/libefi_types/defs/boot_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T21:39:58Z",
+      "side": 1,
+      "message": "Added an opt-out switch.",
+      "parentUuid": "bfcf8e7b_bdad31f0",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaab8c55_03fa64f3",
