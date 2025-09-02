@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f02f7215_673c5780",
+        "filename": "gbl/libefi_types/defs/gbl_protocol_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T21:58:42Z",
+      "side": 1,
+      "message": "This is really clean! I would suggest adding a few lines of documentation here though since it\u0027s not totally obvious just looking at it what this does or why we\u0027re doing it.",
+      "revId": "855a70bb310ff8a6c355af726c8c570859bda3d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f77157d_bf848bf0",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T21:58:42Z",
+      "side": 1,
+      "message": "nit: formatting got a little wonky here, will clang-format allow the comment to go on the next line instead of trailing?",
+      "range": {
+        "startLine": 39,
+        "startChar": 18,
+        "endLine": 39,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c200a7a1_c145691c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "         uint64_t,\n         // Indecates device is unlocked.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "855a70bb310ff8a6c355af726c8c570859bda3d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf32d6f4_506182ec",
+        "filename": "gbl/libefi_types/defs/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T21:58:42Z",
+      "side": 1,
+      "message": "nit: remove trailing empty arg",
+      "range": {
+        "startLine": 117,
+        "startChar": 66,
+        "endLine": 117,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d683becd_ef9e91a0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/types.h",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "         EFI_EVENT_TYPE_SIGNAL_VIRTUAL_ADDRESS_CHANGE \u003d 0x60000202);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "855a70bb310ff8a6c355af726c8c570859bda3d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

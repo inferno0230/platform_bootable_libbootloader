@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f650d10_28abcea6",
+        "filename": "gbl/libefi_types/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T21:58:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "661b525f_ee1c30a3",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3da7fbee_859d20d9",
@@ -143,6 +167,24 @@
       "side": 1,
       "message": "One caveat of the single macro is that the definer still needs to provide both the UPCASE and CamelCase enum name and prefix the upcase name to all the variants. There are probably ways around that in the C macro system, but this is good enough.",
       "parentUuid": "74f9bddb_a3127eb9",
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fa257b_80319d1b",
+        "filename": "gbl/libefi_types/defs/boot_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T21:58:42Z",
+      "side": 1,
+      "message": "Very cool!",
+      "parentUuid": "868c9958_be894065",
       "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -501,6 +543,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58642b41_d71f96c5",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_image_loading_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T21:58:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3a279390_f2d073db",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5b41066_2ca069f3",
@@ -538,6 +604,30 @@
       "side": 1,
       "message": "The problem with `--bitfield-enum` is that it defines the variants in an `impl` block, which is effectively the same as putting it in a submodule as far as referencing the name is concerned.\n\nE.g., GblEfiPartitionBufferFlags as a bitfield enum turns into\n```\nimpl GBL_EFI_PARTITION_BUFFER_FLAG {\n    pub const GBL_EFI_PARTITION_BUFFER_FLAG_PRELOADED: GBL_EFI_PARTITION_BUFFER_FLAG \u003d\n        GBL_EFI_PARTITION_BUFFER_FLAG(1);\n}\n```\nAdding `--no-prepend-enum-name` prevents the name from being duplicated within the impl or mod, but it\u0027s still duplicated. For newtype module enums we can work around this by just `use`-ing `GBL_EFI_AVB_BOOT_COLOR::*` to avoid the module prefix, but that doesn\u0027t help for bitfields.",
       "parentUuid": "a5b41066_2ca069f3",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 23
+      },
+      "revId": "d2ea7a7c31512ed973889db6bd1a71f401682609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1fd55cf_8e70dd1c",
+        "filename": "gbl/libefi_types/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-02T21:58:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ee45c469_c4fe3cdf",
       "range": {
         "startLine": 86,
         "startChar": 13,
