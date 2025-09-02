@@ -15,13 +15,17 @@
 //! This file provides APIs for loading, verifying and booting Fuchsia/Zircon.
 
 use crate::{
-    constants::ImageType, gbl_println, image_buffer::ImageBuffer, GblOps, Result as GblResult,
+    constants::ImageType,
+    gbl_println,
+    image_buffer::ImageBuffer,
+    ops::{find_part_aliases, GblAbrOps},
+    GblOps, Result as GblResult,
 };
 pub use abr::{get_and_clear_one_shot_bootloader, get_boot_slot, Ops as AbrOps, SlotIndex};
 use bytes::buf::UninitSlice;
-use core::{fmt::Write, mem::MaybeUninit, num::NonZeroUsize};
+use core::{mem::MaybeUninit, num::NonZeroUsize};
 use gbl_storage::CheckedGet;
-use liberror::{Error, Result};
+use liberror::Error;
 use safemath::SafeNum;
 use zbi::{ZbiContainer, ZbiFlags, ZbiHeader, ZbiType};
 use zerocopy::IntoBytes;
@@ -31,44 +35,6 @@ use vboot::zircon_verify_kernel;
 
 mod load;
 pub use load::{zircon_load_verify_abr_with_buffer, zircon_main, LoadedVerifiedZircon};
-
-/// Kernel load address alignment. Value taken from
-/// https://fuchsia.googlesource.com/fuchsia/+/4f204d8a0243e84a86af4c527a8edcc1ace1615f/zircon/kernel/target/arm64/boot-shim/BUILD.gn#38
-pub const ZIRCON_KERNEL_ALIGN: usize = 64 * 1024;
-
-const DURABLE_BOOT_PARTITION: &str = "durable_boot";
-const MISC_PARTITION: &str = "misc";
-const ABR_PARTITION_ALIASES: &[&str] = &[DURABLE_BOOT_PARTITION, MISC_PARTITION];
-
-/// Helper function to find partition given a list of possible aliases.
-fn find_part_aliases<'a, 'b, 'c>(
-    ops: &mut (impl GblOps<'a, 'c> + ?Sized),
-    aliases: &'b [&str],
-) -> Result<&'b str> {
-    Ok(*aliases
-        .iter()
-        .find(|v| matches!(ops.partition_size(v), Ok(Some(_))))
-        .ok_or(Error::NotFound)?)
-}
-
-/// `GblAbrOps` wraps an object implementing `GblOps` and implements the `abr::Ops` trait.
-pub(crate) struct GblAbrOps<'a, T: ?Sized>(pub &'a mut T);
-
-impl<'b, 'c, T: GblOps<'b, 'c> + ?Sized> AbrOps for GblAbrOps<'_, T> {
-    fn read_abr_metadata(&mut self, out: &mut [u8]) -> Result<()> {
-        let part = find_part_aliases(self.0, &ABR_PARTITION_ALIASES)?;
-        self.0.read_from_partition_sync(part, 0, out)
-    }
-
-    fn write_abr_metadata(&mut self, data: &mut [u8]) -> Result<()> {
-        let part = find_part_aliases(self.0, &ABR_PARTITION_ALIASES)?;
-        self.0.write_to_partition_sync(part, 0, data)
-    }
-
-    fn console(&mut self) -> Option<&mut dyn Write> {
-        self.0.console_out()
-    }
-}
 
 /// A helper for splitting the trailing unused portion of a ZBI container buffer.
 ///
@@ -405,7 +371,7 @@ pub(crate) mod test {
         // Verifies kernel
         assert_eq!(normalize_zbi(expected_kernel), normalize_zbi(kernel.used_mut()));
         // Kernel is at aligned address
-        assert_eq!(kernel.used_mut().as_ptr() as usize % ZIRCON_KERNEL_ALIGN, 0);
+        assert_eq!(kernel.used_mut().as_ptr() as usize % ZIRCON_KERNEL_ALIGNMENTMENT, 0);
 
         // Verifies that the slot successful flag is passed correctly.
         // Unsuccessful slot, rollback not updated.
@@ -450,7 +416,8 @@ pub(crate) mod test {
             let mut zbi_items_buffer_vec = Vec::new();
             let mut zbi_zircon_buffer_vec = Vec::new();
             for _ in 0..number {
-                zbi_zircon_buffer_vec.push(AlignedBuffer::new_uninit(size, ZIRCON_KERNEL_ALIGN));
+                zbi_zircon_buffer_vec
+                    .push(AlignedBuffer::new_uninit(size, ZIRCON_KERNEL_ALIGNMENT));
                 zbi_items_buffer_vec.push(AlignedBuffer::new_uninit(size, ZBI_ALIGNMENT_USIZE));
             }
 
@@ -608,8 +575,8 @@ pub(crate) mod test {
     ) -> (Vec<u8>, AlignedBuffer, AlignedBuffer, AlignedBuffer) {
         // Read the (possibly modified) ZBI from disk.
         let zbi = ops.copy_partition(part);
-        let sz = ZIRCON_KERNEL_ALIGN + zbi.len() + TEST_KERNEL_RESERVED_MEMORY_SIZE;
-        let load_buffer = AlignedBuffer::new(sz, ZIRCON_KERNEL_ALIGN);
+        let sz = ZIRCON_KERNEL_ALIGNMENT + zbi.len() + TEST_KERNEL_RESERVED_MEMORY_SIZE;
+        let load_buffer = AlignedBuffer::new(sz, ZIRCON_KERNEL_ALIGNMENT);
         let expected_kernel = AlignedBuffer::new_with_data(&zbi, ZBI_ALIGNMENT_USIZE);
         // Adds extra bytes for device ZBI items.
         let mut expected_zbi_items = AlignedBuffer::new(1024, ZBI_ALIGNMENT_USIZE);

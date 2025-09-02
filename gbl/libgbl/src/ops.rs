@@ -17,7 +17,6 @@
 use crate::{
     constants::ImageType,
     error::Result as GblResult,
-    fuchsia_boot::GblAbrOps,
     gbl_avb::state::{BootStateColor, KeyValidationStatus},
     gbl_println,
     partition::{
@@ -26,7 +25,7 @@ use crate::{
     },
 };
 pub use crate::{constants::Partition, image_buffer::ImageBuffer};
-pub use abr::{set_one_shot_bootloader, set_one_shot_recovery, SlotIndex};
+pub use abr::{set_one_shot_bootloader, set_one_shot_recovery, Ops as AbrOps, SlotIndex};
 use bytes::buf::UninitSlice;
 use core::{ffi::CStr, fmt::Write, num::NonZeroUsize, ops::DerefMut, result::Result};
 use gbl_async::block_on;
@@ -45,6 +44,10 @@ pub use zbi::{ZbiContainer, ZBI_ALIGNMENT_USIZE};
 
 use super::device_tree;
 use super::slots;
+
+const DURABLE_BOOT_PARTITION: &str = "durable_boot";
+const MISC_PARTITION: &str = "misc";
+const ABR_PARTITION_ALIASES: &[&str] = &[DURABLE_BOOT_PARTITION, MISC_PARTITION];
 
 /// Target Type of OS to boot.
 #[derive(Copy, Clone, Debug, PartialEq)]
@@ -984,6 +987,36 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
 
     fn get_profiling_backend(&self) -> impl ProfileBackend {
         self.ops.get_profiling_backend()
+    }
+}
+
+/// Helper function to find partition given a list of possible aliases.
+pub fn find_part_aliases<'a, 'b, 'c>(
+    ops: &mut (impl GblOps<'a, 'c> + ?Sized),
+    aliases: &'b [&str],
+) -> liberror::Result<&'b str> {
+    Ok(*aliases
+        .iter()
+        .find(|v| matches!(ops.partition_size(v), Ok(Some(_))))
+        .ok_or(Error::NotFound)?)
+}
+
+/// `GblAbrOps` wraps an object implementing `GblOps` and implements the `abr::Ops` trait.
+pub(crate) struct GblAbrOps<'a, T: ?Sized>(pub &'a mut T);
+
+impl<'b, 'c, T: GblOps<'b, 'c> + ?Sized> AbrOps for GblAbrOps<'_, T> {
+    fn read_abr_metadata(&mut self, out: &mut [u8]) -> liberror::Result<()> {
+        let part = find_part_aliases(self.0, &ABR_PARTITION_ALIASES)?;
+        self.0.read_from_partition_sync(part, 0, out)
+    }
+
+    fn write_abr_metadata(&mut self, data: &mut [u8]) -> liberror::Result<()> {
+        let part = find_part_aliases(self.0, &ABR_PARTITION_ALIASES)?;
+        self.0.write_to_partition_sync(part, 0, data)
+    }
+
+    fn console(&mut self) -> Option<&mut dyn Write> {
+        self.0.console_out()
     }
 }
 

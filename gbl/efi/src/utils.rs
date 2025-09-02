@@ -162,6 +162,7 @@ pub fn wait_key_stroke(
 }
 
 // Converts an EFI memory type to a zbi_mem_range_t type.
+#[cfg(feature = "gbl_dev")]
 pub(crate) fn efi_to_zbi_mem_range_type(efi_mem_type: u32) -> u32 {
     match efi_mem_type as _ {
         efi_types::EFI_MEMORY_TYPE_LOADER_CODE
