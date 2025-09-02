@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "619c9c09_7b4f605c",
+        "filename": "gbl/libefi_types/defs/gbl_protocol_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T22:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f02f7215_673c5780",
+      "revId": "855a70bb310ff8a6c355af726c8c570859bda3d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f77157d_bf848bf0",
@@ -59,6 +77,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69ee10f_e6d33321",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T22:19:29Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "6f77157d_bf848bf0",
+      "range": {
+        "startLine": 39,
+        "startChar": 18,
+        "endLine": 39,
+        "endChar": 52
+      },
+      "revId": "855a70bb310ff8a6c355af726c8c570859bda3d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf32d6f4_506182ec",
@@ -96,6 +138,30 @@
           ]
         }
       ],
+      "revId": "855a70bb310ff8a6c355af726c8c570859bda3d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab8113e_505ab0cd",
+        "filename": "gbl/libefi_types/defs/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T22:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf32d6f4_506182ec",
+      "range": {
+        "startLine": 117,
+        "startChar": 66,
+        "endLine": 117,
+        "endChar": 68
+      },
       "revId": "855a70bb310ff8a6c355af726c8c570859bda3d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
