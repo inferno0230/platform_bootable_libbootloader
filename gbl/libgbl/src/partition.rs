@@ -253,7 +253,8 @@ where
             PartitionTable::Raw(_, _) => Ok(None),
             PartitionTable::Gpt(ref mut gpt) => {
                 let mut blk = self.disk.try_borrow_mut().map_err(|_| Error::NotReady)?;
-                Ok(Some(blk.sync_gpt(gpt).await?))
+                // Don't repair GPT silently.
+                Ok(Some(blk.sync_gpt(gpt, false).await?))
             }
         }
     }
