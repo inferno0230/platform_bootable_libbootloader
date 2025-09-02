@@ -194,6 +194,7 @@ pub const EFI_GLOBAL_VARIABLE_GUID: EfiGuid =
 /// The value of the variable is ignored: if the variable is present,
 /// it indicates that the bootloader should attempt to boot a Fuchsia target.
 /// This may include reinitializing GPT partitions and partition contents.
+#[cfg(feature = "gbl_dev")]
 pub const GBL_EFI_OS_BOOT_TARGET_VARNAME: &str = "gbl_os_boot_fuchsia";
 
 /// Creates an `EfiEntry` and initialize EFI global allocator.
