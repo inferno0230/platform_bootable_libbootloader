@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b23a0b4_ceba8155",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-02T22:36:10Z",
+      "side": 1,
+      "message": "There may be a way to use macros to remove the enum name prefix from the enum variants, which would let us use bitfield and module enums, but all the documentation I can find on defining recursive macros verge into unholy territory. Going to leave as is, because verbose and clunky is better than cursed.",
+      "revId": "4218a33497f53b232a95532601043238b804e876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
