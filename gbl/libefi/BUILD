@@ -109,8 +109,12 @@ rust_test(
         "@avb//:libavb_c_sha_staticlib",
         "@gbl//libavb:sysdeps",
         "@gbl//libboringssl:sysdeps",
-        "@zbi",
-    ],
+    ] + select({
+        "@gbl//toolchain:dev": [
+            "@zbi",
+        ],
+        "@gbl//toolchain:prod": [],
+    }),
 )
 
 rust_library(

@@ -93,6 +93,23 @@ macro_rules! composite_enum {
     };
 }
 
+#[cfg(not(feature = "fuchsia_boot"))]
+composite_enum! {
+    /// Top level error type that integrates errors from various dependency libraries.
+    #[derive(Debug, PartialEq, Eq)]
+    pub enum IntegrationError {
+        /// Failed to get descriptor from AvbMeta
+        AvbDescriptorError(DescriptorError),
+        AvbIoError(IoError),
+        /// Avb slot verification failed.
+        /// SlotVerifyError is used without verify data.
+        AvbSlotVerifyError(SlotVerifyError<'static>),
+        UnificationError(liberror::Error),
+        TryFromIntError(TryFromIntError),
+    }
+}
+
+#[cfg(feature = "fuchsia_boot")]
 composite_enum! {
     /// Top level error type that integrates errors from various dependency libraries.
     #[derive(Debug, PartialEq, Eq)]
