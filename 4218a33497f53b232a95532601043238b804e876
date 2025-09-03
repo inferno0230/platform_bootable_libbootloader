@@ -16,6 +16,29 @@
       "message": "There may be a way to use macros to remove the enum name prefix from the enum variants, which would let us use bitfield and module enums, but all the documentation I can find on defining recursive macros verge into unholy territory. Going to leave as is, because verbose and clunky is better than cursed.",
       "revId": "4218a33497f53b232a95532601043238b804e876",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c9e1d0_98ef5376",
+        "filename": "gbl/libefi_types/defs/gbl_protocol_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2025-09-03T09:54:20Z",
+      "side": 1,
+      "message": "Hi, I have a concern about the license here. I\u0027m going to port this file to u-boot project which mainly uses GPL-v2 license. And as I know the GPL-v2 is not compatible with Apache 2.0, which will block me from copying this file.\n\nIn some other files under this project, it declares the license like below:\n 16  * SPDX-License-Identifier: Apache-2.0 OR BSD-2-Clause-Patent\n 17  *\n 18  * You may choose to use or redistribute this file under\n 19  *  (a) the Apache License, Version 2.0, or\n 20  *  (b) the BSD 2-Clause Patent license.\n 21  *\n 22  * Unless you expressly elect the BSD-2-Clause-Patent terms, the Apache-2.0\n 23  * terms apply by default.\n\n\nCould you help check if you need to make the same license declaration?\n\nThank you!",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "4218a33497f53b232a95532601043238b804e876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
