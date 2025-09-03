@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe50f566_2e923eb0",
+        "filename": "gbl/libefi_types/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-03T21:44:23Z",
+      "side": 1,
+      "message": "Grammar nit: \"are required to be\", or \"must be\".",
+      "range": {
+        "startLine": 126,
+        "startChar": 37,
+        "endLine": 126,
+        "endChar": 46
+      },
+      "revId": "4840e09600a1f13a68670622f194cd0a5d12caf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
