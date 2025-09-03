@@ -16,6 +16,24 @@
       "message": "@dovs@google.com, regarding the recently merged [CL](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3752147):\n\nSince these values are defined as bitmask fields rather than independent options, I don’t think we should use an enum type (`GblEfiAvbBootColor` in this case). Using an enum suggests that `color` must take exactly one of the `GblEfiAvbBootColor` values, which isn’t accurate and could cause confusion or errors when vendors attempt to use switch/case on them.\n\nWhat do you think? If this seems reasonable to you, I can also update the other flag-related enums usages in this and the `BootMemory` protocol signatures.",
       "revId": "2c71352a78bb0cd02b6d8652997c336d30c76b54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9720d27c_1fb92941",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-03T17:19:21Z",
+      "side": 1,
+      "message": "I agree. The other examples of OR-able values that the standard defines all use #define constants, e.g. Memory Attributes. I think it\u0027s reasonable to follow that example.\n\nBindgen tends not include constants provided by `#define` in the generated surface, so you will probably need to make the constants `static const` in the header. It would also be nice to make the constants typesafe. Bindgen has a `--new-type-alias` flag that wraps typedefs.\n\nSo header contents like\n\n```\ntypedef uint64_t GblEfiAvbBootColor;\nstatic const GblEfiAvbBootColor RED \u003d 0x1 \u003c\u003c 0;\n...\n```\nwill turn into a generated surface that looks like\n```\npub struct GblEfiAvbBootColor(pub u64);\npub const RED: GblEfiAvbBootColor \u003d GblEfiAvbBootColor(1);\n...\n```\n\nWe should probably do the explicit type prefix for the constants, too.",
+      "parentUuid": "ba2644ea_a55bb695",
+      "revId": "2c71352a78bb0cd02b6d8652997c336d30c76b54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
