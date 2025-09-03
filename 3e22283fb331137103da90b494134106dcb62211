@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "565de5ba_35d1769a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-03T17:41:46Z",
+      "side": 1,
+      "message": "Thanks for doing this! I had hoped we didn\u0027t have quite so many individual places to conditionally compile, but TBH this is pretty darn slim for enabling/disabling an entirely separate OS boot path :)",
+      "revId": "3e22283fb331137103da90b494134106dcb62211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f96decbb_8f71d61d",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-03T17:41:46Z",
+      "side": 1,
+      "message": "Let\u0027s pop this one off the prod build as well\n\nOptionally, it may make the build files cleaner if we could make most of the Fuchsia boot support a little separate sub-library entirely, it might reduce the number of conditional compilation tags we need in the build files and source. But if that\u0027s a significant refactor then it\u0027s fine to do it piece-by-piece as well.",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "3e22283fb331137103da90b494134106dcb62211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0126589d_7c59c627",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-03T17:41:46Z",
+      "side": 1,
+      "message": "We could probably remove this from the prod build, it might cause confusion",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 49
+      },
+      "revId": "3e22283fb331137103da90b494134106dcb62211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f93efa5_6e1484cd",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-03T17:41:46Z",
+      "side": 1,
+      "message": "Why did we have to move these things out of the fuchsia-specific submodule and conditionally compile them individually here?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 81
+      },
+      "revId": "3e22283fb331137103da90b494134106dcb62211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
