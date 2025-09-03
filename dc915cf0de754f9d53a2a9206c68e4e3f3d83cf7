@@ -22,6 +22,30 @@
       },
       "revId": "dc915cf0de754f9d53a2a9206c68e4e3f3d83cf7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0781d9_8ca4f5a8",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-03T16:42:55Z",
+      "side": 1,
+      "message": "Done. Added TODO. One solution is to extend the GBL vendor path with a flag to store various configs such as these.",
+      "parentUuid": "0a8f15ac_4d099ec8",
+      "range": {
+        "startLine": 256,
+        "startChar": 16,
+        "endLine": 256,
+        "endChar": 45
+      },
+      "revId": "dc915cf0de754f9d53a2a9206c68e4e3f3d83cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
