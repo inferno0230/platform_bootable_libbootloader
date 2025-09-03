@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd2b76a_cb92fa53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-03T13:54:00Z",
+      "side": 1,
+      "message": "@dpursell@google.com\n\nAfter giving it another thought, I think we may actually don\u0027t need to provide the public key here. The main reasons:\n\n1. [major] Boot flow [documentations](https://source.android.com/docs/security/features/verifiedboot/boot-flow) states:\n\n\u003e For the hex-number, use the first 8 digits of the sha256 of the libavb representation of the public key used for verification, for example d14a028c.\n\nThe way I understand it is that FW needs to show public key ID which is already stored on FW side and used for verification instead of the one we extract from `vbmeta`. I also confirmed that by checking 2 FW implementations I have access to.\n\n2. [minor] We already provide public key extracted from `vbmeta` via `validate_vbmeta_public_key`, so if FW really want, they can save it.\n\nSo I\u0027m planning to abandon this CL in case it\u0027s useful in the future unless you have other cases we need to keep it for in mind. Please let me know.",
+      "revId": "31cc4d38509bb1502c265a15220e7f31d7bb152b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
