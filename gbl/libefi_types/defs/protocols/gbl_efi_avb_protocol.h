@@ -33,7 +33,7 @@
 #include "types.h"
 
 static const uint64_t GBL_EFI_AVB_PROTOCOL_REVISION =
-    GBL_PROTOCOL_REVISION(0, 2);
+    GBL_PROTOCOL_REVISION(0, 3);
 
 EFI_ENUM(GBL_EFI_AVB_DEVICE_STATUS, GblEfiAvbDeviceStatus, uint64_t,
          // Indicates device is unlocked.
@@ -89,6 +89,10 @@ typedef struct {
   // Pointer to nul-terminated ASCII hex digest calculated by libavb. May be
   // null in case of verification failed (RED boot state color).
   const char8_t* digest;
+  // TODO(b/337846185): Provide public key used for verification.
+  size_t public_key_size;
+  const uint8_t* public_key;
+  // TODO(b/337846185): Provide loaded requested partitions.
   size_t num_loaded_partitions;
   const GblEfiAvbLoadedPartition* loaded_partitions;
   size_t num_properties;
@@ -120,6 +124,8 @@ typedef struct GblEfiAvbProtocol {
                                    /* in */ size_t index_location,
                                    /* out */ uint64_t* rollback_index);
 
+  // TODO (b/337846185): Call into write_rollback_index after verification is
+  // done.
   EfiStatus (*write_rollback_index)(struct GblEfiAvbProtocol* self,
                                     /* in */ size_t index_location,
                                     /* in */ uint64_t rollback_index);

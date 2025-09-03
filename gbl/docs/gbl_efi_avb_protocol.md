@@ -34,7 +34,7 @@ devices.
 ### Revision Number
 
 ```c
-#define GBL_EFI_AVB_PROTOCOL_REVISION GBL_PROTOCOL_REVISION(0, 2)
+#define GBL_EFI_AVB_PROTOCOL_REVISION GBL_PROTOCOL_REVISION(0, 3)
 ```
 
 See [GBL Custom Protocol Revisions](efi_protocols.md#gbl-custom-protocol-revisions) for details about protocol revisions.
@@ -78,7 +78,7 @@ error indication.
 #### ValidateVbmetaPublicKey
 
 Validates proper public key is used to sign HLOS artifacts.
-[`ValidateVbmetaPublicKey()`](#gbl_efi_avb_protocolvalidatevbmetapublickey).
+[`ValidateVbmetaPublicKey()`][validatevbmetapublickey].
 
 #### ReadRollbackIndex
 
@@ -365,12 +365,15 @@ extracted from the `vbmeta` partition. This typically involves checking the
 provided key against a hardware-trusted root of trust or a pre-provisioned key
 stored in secure firmware.
 
-`ValidateVbmetaPublicKey` must set `ValidationStatus` and return `EFI_SUCCESS`.
-Any return value other than `EFI_SUCCESS` is treated as a fatal verification
-error, resulting in a `RED` state being reported and GBL failing to boot, even
-if the device is unlocked.
+The implementation must set `ValidationStatus` and return `EFI_SUCCESS`. Any
+return value other than `EFI_SUCCESS` is treated as a fatal verification error,
+resulting in a `RED` state being reported and GBL failing to boot, even if the
+device is unlocked.
 
-GBL calls this function once per AVB verification session.
+This method might not be called if `libavb` fails to load or verify the
+top-level `vbmeta`, which is not considered a critical error on an unlocked
+device. Otherwise, GBL guarantees this function is called at most once per AVB
+verification session.
 
 ### Status Codes Returned
 
@@ -417,8 +420,8 @@ provided `IndexLocation`.
 GBL requests rollback indexes to compare against the value provided in the
 vbmeta header. This prevents a locked device from booting if the rollback index
 provided by the partition is smaller than the value previously written using
-[`WriteRollbackIndex`][protocolwriterollbackindex] during the last successful
-boot ensuring [rollback protection][rp] in case of an OTA.
+[`WriteRollbackIndex`][writerollbackindex] during the last successful boot
+ensuring [rollback protection][rp] in case of an OTA.
 
 GBL only requests rollback indexes for `IndexLocation` equals `0` as a global
 HLOS index or locations specified in the corresponding chained partition
@@ -720,6 +723,8 @@ typedef struct {
   // GBL_EFI_AVB_BOOT_COLOR
   UINT64                             ColorFlags;
   CONST CHAR8                        *Digest;
+  UINTN                              PublicKeySize;
+  CONST UINT8                        *PublicKey;
   UINTN                              NumLoadedPartitions;
   CONST GBL_EFI_AVB_LOADED_PARTITION *LoadedPartitions;
   UINTN                              NumProperties;
@@ -750,6 +755,19 @@ See the corresponding section above for more details.
 
 Points to null-terminated UTF-8 hex string with the result digest calculated by
 the `libavb`.
+
+##### PublicKeySize
+
+The size of the provided top-level `PublicKey` used for verification. Guaranteed
+to be `0` in case public key cannot be extracted, so `PublicKey` is `NULL`.  
+
+##### PublicKey
+
+Points to binary blob of `PublicKeySize` bytes with the public key extracted
+from top-level `vbmeta` partition. May be `NULL` in case `vbmeta` content cannot
+be loaded/verified by `libavb`, so no valid public key is provided. Guaranteed
+to be provided in case [`ValidateVbmetaPublicKey()`][validatevbmetapublickey]
+was called and `ColorFlags` doesn't have a `GBL_EFI_AVB_COLOR_RED` flag.
 
 ##### NumLoadedPartitions
 
@@ -837,7 +855,8 @@ following UEFI error codes are used to communicate results back to the library:
 [readpartitionstoverify]: #gbl_efi_avb_protocolreadpartitionstoverify
 [readdevicestatus]: #gbl_efi_avb_protocolreaddevicestatus
 [handleverificationresult]: #gbl_efi_avb_protocolhandleverificationresult
-[protocolwriterollbackindex]: #gbl_efi_avb_protocolwriterollbackindex
+[writerollbackindex]: #gbl_efi_avb_protocolwriterollbackindex
+[validatevbmetapublickey]: #gbl_efi_avb_protocolvalidatevbmetapublickey
 [avb]: https://source.android.com/docs/security/features/verifiedboot/avb
 [unlocked]: https://android.googlesource.com/platform/external/avb/+/refs/heads/main/README.md#locked-and-unlocked-mode
 [dmv_error]: https://android.googlesource.com/platform/external/avb/+/master/README.md#handling-dm_verity-errors

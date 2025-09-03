@@ -498,6 +498,9 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
                     .handle_verification_result(&GblEfiAvbVerificationResult {
                         color_flags: gbl_verification_status_to_efi_color_flags(status),
                         digest: digest.map_or(null(), |p| p.as_ptr() as _),
+                        // TODO(b/337846185): Provide public key used for verification.
+                        public_key_size: 0,
+                        public_key: null(),
                         // TODO(b/337846185): Provide loaded partitions to the FW.
                         num_loaded_partitions: 0,
                         loaded_partitions: null(),
