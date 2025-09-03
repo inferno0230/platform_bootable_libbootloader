@@ -22,6 +22,47 @@
       },
       "revId": "4840e09600a1f13a68670622f194cd0a5d12caf9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eda61b4_c1790b54",
+        "filename": "gbl/libefi_types/defs/boot_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-03T21:50:06Z",
+      "side": 1,
+      "message": "nit: I would just leave these copyright years as-is, IIRC guidelines generally recommend not to update them and just leave the original year of creation. (Unless you have other guidance telling you to update this, in which case ignore me)\n\nNot sure if this is the actual reason, but IMO a year range makes it look like the copyright has \"expired\" or something after the last listed year, and it\u0027s generally not a good indicator of the last modification date either, so better to just leave it untouched.",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e7d9453c_57850d7b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/boot_service.h",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " * Copyright (C) 2023 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4840e09600a1f13a68670622f194cd0a5d12caf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
