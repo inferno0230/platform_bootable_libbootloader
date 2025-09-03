@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2644ea_a55bb695",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-03T12:31:13Z",
+      "side": 1,
+      "message": "@dovs@google.com, regarding the recently merged [CL](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3752147):\n\nSince these values are defined as bitmask fields rather than independent options, I don’t think we should use an enum type (`GblEfiAvbBootColor` in this case). Using an enum suggests that `color` must take exactly one of the `GblEfiAvbBootColor` values, which isn’t accurate and could cause confusion or errors when vendors attempt to use switch/case on them.\n\nWhat do you think? If this seems reasonable to you, I can also update the other flag-related enums usages in this and the `BootMemory` protocol signatures.",
+      "revId": "2c71352a78bb0cd02b6d8652997c336d30c76b54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
