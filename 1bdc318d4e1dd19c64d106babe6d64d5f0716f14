@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc1d9ca_ea2f5e87",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-03T16:27:13Z",
+      "side": 1,
+      "message": "Optional: Can also be merged as `Ok(GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION) | Err(Error::NotFound) \u003d\u003e Ok(FastbootEraseAction::EraseAsPhysicalPartition),`",
+      "range": {
+        "startLine": 797,
+        "startChar": 16,
+        "endLine": 797,
+        "endChar": 89
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "075dd0f0_85940dd8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/ops.rs",
+              "range": {
+                "startLine": 792,
+                "startChar": 0,
+                "endLine": 795,
+                "endChar": 0
+              },
+              "replacement": "                Ok(GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION)\n                | Err(Error::NotFound) \u003d\u003e Ok(FastbootEraseAction::EraseAsPhysicalPartition),\n"
+            },
+            {
+              "path": "gbl/efi/src/ops.rs",
+              "range": {
+                "startLine": 797,
+                "startChar": 0,
+                "endLine": 798,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1bdc318d4e1dd19c64d106babe6d64d5f0716f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
