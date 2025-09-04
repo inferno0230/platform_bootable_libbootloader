@@ -75,7 +75,7 @@ impl Protocol<'_, GblAvbProtocol> {
 
     /// Wraps `GBL_EFI_AVB_PROTOCOL.read_device_status()`.
     pub fn read_device_status(&self) -> Result<GblEfiAvbDeviceStatus> {
-        let mut flags = GblEfiAvbDeviceStatus(0);
+        let mut flags = 0;
 
         // SAFETY:
         // * `self.interface_ptr()` points to a valid object established by `Protocol::new()`
@@ -236,7 +236,7 @@ mod test {
     use crate::{test::run_test_with_mock_protocol, Error};
     use efi_types::defs::{
         EfiStatus, GblEfiAvbBootColor, GblEfiAvbDeviceStatus, EFI_STATUS_BUFFER_TOO_SMALL,
-        EFI_STATUS_INVALID_PARAMETER, EFI_STATUS_SUCCESS, GBL_EFI_AVB_BOOT_COLOR_RED,
+        EFI_STATUS_INVALID_PARAMETER, EFI_STATUS_SUCCESS, GBL_EFI_AVB_COLOR_RED,
     };
     use std::{ptr, slice};
 
@@ -501,7 +501,7 @@ mod test {
 
     #[test]
     fn handle_verification_result_data_provided() {
-        const COLOR: GblEfiAvbBootColor = GBL_EFI_AVB_BOOT_COLOR_RED;
+        const COLOR: GblEfiAvbBootColor = GBL_EFI_AVB_COLOR_RED;
 
         // C callback implementation that returns success.
         unsafe extern "efiapi" fn c_return_success(
@@ -510,7 +510,7 @@ mod test {
         ) -> EfiStatus {
             // SAFETY:
             // * `result` is non-null.
-            assert_eq!(unsafe { (*result).color }, COLOR);
+            assert_eq!(unsafe { (*result).color_flags }, COLOR);
             EFI_STATUS_SUCCESS
         }
 
@@ -521,7 +521,7 @@ mod test {
 
         run_test_with_mock_protocol(c_interface, |avb_protocol| {
             let verification_result =
-                GblEfiAvbVerificationResult { color: COLOR, ..Default::default() };
+                GblEfiAvbVerificationResult { color_flags: COLOR, ..Default::default() };
 
             assert!(avb_protocol.handle_verification_result(&verification_result).is_ok());
         });
