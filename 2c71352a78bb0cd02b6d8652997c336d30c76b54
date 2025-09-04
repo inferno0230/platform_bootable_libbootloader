@@ -52,6 +52,24 @@
       "parentUuid": "9720d27c_1fb92941",
       "revId": "2c71352a78bb0cd02b6d8652997c336d30c76b54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e85c06_a6c07fd2",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-04T18:52:55Z",
+      "side": 1,
+      "message": "That sounds like a bindgen bug; do we know what version the toolchain is using, and how to update it if there is a fix upstream?",
+      "parentUuid": "05ecfc44_62c2fcaf",
+      "revId": "2c71352a78bb0cd02b6d8652997c336d30c76b54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
