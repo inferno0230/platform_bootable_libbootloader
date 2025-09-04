@@ -34,6 +34,24 @@
       "parentUuid": "ba2644ea_a55bb695",
       "revId": "2c71352a78bb0cd02b6d8652997c336d30c76b54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ecfc44_62c2fcaf",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-04T12:12:59Z",
+      "side": 1,
+      "message": "\u003e I agree. The other examples of OR-able values that the standard defines all use #define constants, e.g. Memory Attributes. I think it\u0027s reasonable to follow that example.\n\nYes, according to what I see in UEFI/EDK2, it\u0027s much more common to use `#define` for bitmask flags variants instead of enum, so I think it\u0027s good for us to follow the same approach as well.\n\n\u003e It would also be nice to make the constants typesafe. Bindgen has a --new-type-alias flag that wraps typedefs.\n\nYeah, I\u0027m agree it\u0027s better option rather then simple type alias, but when I tried so, bindgen seems not respecting the proper type, so from:\n\n```\ntypedef uint64_t GblEfiAvbBootColor;\nstatic const GblEfiAvbBootColor RED \u003d 0x1 \u003c\u003c 0;\n```\n\nIt generates:\n\n```\npub struct GblEfiAvbBootColor(pub u64);\npub const RED: GblEfiAvbBootColor \u003d 1;\n```\n\nWhich cannot be compiled. After fighting with this for some time, the only option I can see is to make bindgen to ignore these consts and instead wrap them manually in rust surface, but this involves definition duplication, which introduces support cost.\n\nFor now I ended up with type alias, but let me know if you prefer some other approach. Once we agreed I will also update it for the rest of the bitmask enums.",
+      "parentUuid": "9720d27c_1fb92941",
+      "revId": "2c71352a78bb0cd02b6d8652997c336d30c76b54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
