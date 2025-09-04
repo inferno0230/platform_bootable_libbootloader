@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "877ecfaf_f788dc9b",
+        "filename": "gbl/docs/gbl_ab_boot_flow.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-04T16:13:10Z",
+      "side": 1,
+      "message": "Oops looks like the alt text on these images was wrong, let\u0027s correct it to indicate slotted bootloader here (same below)\n\nIIUC this should also be more easily readable so let\u0027s replace the dashes with a more useful sentence in case someone does need this e.g. something like \"Diagram showing a device that uses A/B slots for both GBL and the OS\" (http://go/tw-a11y-alt-text)",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "622f8b18_f6f661aa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_ab_boot_flow.md",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "![Diagram showing a device that uses A/B slots for both GBL and the OS](./resources/ab-bl-ab-android.png)\n"
+            },
+            {
+              "path": "gbl/docs/gbl_ab_boot_flow.md",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "![Diagram showing the boot flow for a device that uses A/B slots for both GBL and the OS](./resources/ab-bl-ab-android-flow.png)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cafb5686d6ab610d671b252f7405ce7b2e08802f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

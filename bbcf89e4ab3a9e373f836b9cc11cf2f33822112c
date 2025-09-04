@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "004b205a_cf0f3b88",
+        "filename": "gbl/docs/gbl_ab_boot_flow.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-04T16:13:10Z",
+      "side": 0,
+      "message": "We can probably delete these two image files now as well",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 73
+      },
+      "revId": "bbcf89e4ab3a9e373f836b9cc11cf2f33822112c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
