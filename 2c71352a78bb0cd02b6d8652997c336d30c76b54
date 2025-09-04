@@ -88,6 +88,24 @@
       "parentUuid": "70e85c06_a6c07fd2",
       "revId": "2c71352a78bb0cd02b6d8652997c336d30c76b54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1395964_76999ca3",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-04T19:45:13Z",
+      "side": 1,
+      "message": "That sounds reasonable. Merge away!",
+      "parentUuid": "2534378c_f79581d4",
+      "revId": "2c71352a78bb0cd02b6d8652997c336d30c76b54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
