@@ -70,6 +70,24 @@
       "parentUuid": "05ecfc44_62c2fcaf",
       "revId": "2c71352a78bb0cd02b6d8652997c336d30c76b54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2534378c_f79581d4",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-04T19:44:21Z",
+      "side": 1,
+      "message": "Yeah, I got really confused by this.\n\n\u003e do we know what version the toolchain is using\n\nGBL tree has 0.72.0.\n\n\u003e and how to update it if there is a fix upstream\n\n[Upstream](https://docs.rs/bindgen/latest/bindgen/) is 0.72.1, I installed upstream version and try it from command line and was able to reproduce the same behaviour. Created an internal [thread](https://chat.google.com/room/AAAAiZPAfrY/OzhegtDSqzw/OzhegtDSqzw?cls\u003d10) in Android rust chat.\n\nFor now I\u0027m going to add todos and migrate from enum to `typedef` only for AVB to merge the breaking changes ASAP. Do you agree?",
+      "parentUuid": "70e85c06_a6c07fd2",
+      "revId": "2c71352a78bb0cd02b6d8652997c336d30c76b54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
