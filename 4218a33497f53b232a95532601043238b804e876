@@ -63,6 +63,30 @@
       },
       "revId": "4218a33497f53b232a95532601043238b804e876",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea83c5e_9c97f905",
+        "filename": "gbl/libefi_types/defs/gbl_protocol_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2025-09-04T09:28:15Z",
+      "side": 1,
+      "message": "Thank you for the quick fix!",
+      "parentUuid": "cb577e35_d0a0f56b",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "4218a33497f53b232a95532601043238b804e876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
