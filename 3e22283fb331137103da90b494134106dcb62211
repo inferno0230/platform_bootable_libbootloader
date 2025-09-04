@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "114ea342_87945d70",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-04T00:56:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0126589d_7c59c627",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 49
+      },
+      "revId": "3e22283fb331137103da90b494134106dcb62211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f93efa5_6e1484cd",
@@ -77,6 +101,30 @@
       "writtenOn": "2025-09-03T17:41:46Z",
       "side": 1,
       "message": "Why did we have to move these things out of the fuchsia-specific submodule and conditionally compile them individually here?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 81
+      },
+      "revId": "3e22283fb331137103da90b494134106dcb62211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f8159a_80891c44",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-04T00:56:46Z",
+      "side": 1,
+      "message": "Good point. I moved them here since it was used. But then had to compile it out. Returned in back.",
+      "parentUuid": "2f93efa5_6e1484cd",
       "range": {
         "startLine": 47,
         "startChar": 0,
