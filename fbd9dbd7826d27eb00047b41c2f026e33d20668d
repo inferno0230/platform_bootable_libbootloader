@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c03517a_00b273b5",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-05T15:05:49Z",
+      "side": 1,
+      "message": "Would it work to just make the type definitions the macro, and then the rest of this macro could become a normal helper function, to keep macros as small and focused as possible?",
+      "range": {
+        "startLine": 2285,
+        "startChar": 0,
+        "endLine": 2303,
+        "endChar": 17
+      },
+      "revId": "fbd9dbd7826d27eb00047b41c2f026e33d20668d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff463b16_fe923bf2",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-05T15:05:49Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of implementing these custom functions in addition to `From`?",
+      "range": {
+        "startLine": 77,
+        "startChar": 17,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "fbd9dbd7826d27eb00047b41c2f026e33d20668d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f383d254_41dcb309",
         "filename": "gbl/libefi/src/protocol.rs",
         "patchSetId": 3
@@ -54,6 +100,70 @@
                 "endChar": 0
               },
               "replacement": "        Self::from_u32_impl(r)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fbd9dbd7826d27eb00047b41c2f026e33d20668d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c8cee0_546a46fa",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-05T15:05:49Z",
+      "side": 1,
+      "message": "This feels like more of a `Debug` output if we need it, for `Display` I think generally it should be a bit more concise so just `major.minor` here is probably the most appropriate, the idea being that users will typically embed it inside something like `println!(\"Found protocol v {}\", revision)`",
+      "range": {
+        "startLine": 89,
+        "startChar": 19,
+        "endLine": 89,
+        "endChar": 52
+      },
+      "revId": "fbd9dbd7826d27eb00047b41c2f026e33d20668d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c56e3a5_739e7567",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-05T15:05:49Z",
+      "side": 1,
+      "message": "Should this be `else if`? Comparing minor versions is meaningless if the major versions aren\u0027t identical",
+      "range": {
+        "startLine": 339,
+        "startChar": 16,
+        "endLine": 339,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2a7074a9_6537954c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol.rs",
+              "range": {
+                "startLine": 338,
+                "startChar": 0,
+                "endLine": 340,
+                "endChar": 0
+              },
+              "replacement": "                } else if actual.minor \u003c expected.minor {\n"
             }
           ]
         }
