@@ -387,29 +387,13 @@ fn fixup_bootconfig<'a, 'b, 'c>(
 
 /// Gets the target slot to boot.
 ///
-/// * If GBL is slotless (`GblOps::get_current_slot()` returns `Error::Unsupported`), the API
-///   behaves the same as `GblOps::get_next_slot()`.
-/// * If GBL is slotted, the API behaves the same as `GblOps::get_current_slot()` and
-///   `mark_boot_attempt` is ignored.
-/// * Default to A slot if slotting backend is not implemented on the platform.
-pub(crate) fn get_boot_slot<'a, 'b, 'c>(
-    ops: &mut impl GblOps<'a, 'b>,
-    mark_boot_attempt: bool,
-) -> Result<char> {
-    let slot = match ops.get_current_slot() {
-        // Slotless bootloader
-        Err(Error::Unsupported) => {
-            gbl_println!(ops, "GBL is Slotless.");
-            ops.get_next_slot(mark_boot_attempt)
-        }
-        v => v,
-    };
-    match slot {
+/// Defaults to `a` slot if slotting backend is not implemented on the platform.
+pub(crate) fn get_boot_slot<'a, 'b>(ops: &mut impl GblOps<'a, 'b>) -> Result<char> {
+    match ops.get_current_slot() {
         Ok(slot) => Ok(slot.suffix.0),
-        Err(Error::Unsupported) | Err(Error::NotFound) => {
-            // Default to slot A if slotting is not supported.
+        Err(Error::Unsupported | Error::NotFound) => {
             // Slotless partition name is currently not supported. Revisit if this causes problems.
-            gbl_println!(ops, "Slotting is not supported. Choose A slot by default");
+            gbl_println!(ops, "Slotting is not supported. Choose 'a' slot by default");
             Ok('a')
         }
         Err(e) => {
@@ -614,7 +598,7 @@ pub fn android_main<'a, 'b, 'c, G: GblOps<'a, 'b>>(
     }
 
     // Checks whether fastboot has set a different active slot. Reboot if it does.
-    let slot_suffix = get_boot_slot(ops, true)?;
+    let slot_suffix = get_boot_slot(ops)?;
     if result.last_set_active_slot.unwrap_or(slot_suffix) != slot_suffix {
         gbl_println!(ops, "Active slot changed by \"fastboot set_active\". Reset..");
         ops.reboot();
@@ -1990,24 +1974,6 @@ androidboot.veritymode=enforcing
         let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
-        assert_eq!(ops.mark_boot_attempt_called, 0);
-        checks_loaded_v2_slot_a_normal_mode(ramdisk, kernel)
-    }
-
-    #[test]
-    fn test_android_main_slotless_gbl_slot_a() {
-        let mut storage = FakeGblOpsStorage::default();
-        storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
-        storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
-
-        let mut ops = default_test_gbl_ops(&storage);
-        ops.current_slot = Some(Err(Error::Unsupported));
-        ops.next_slot = Some(Ok(slot('a')));
-        let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
-        let load_buffer = (&mut load_buffer[..]).into();
-        let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
-        assert_eq!(ops.mark_boot_attempt_called, 1);
         checks_loaded_v2_slot_a_normal_mode(ramdisk, kernel)
     }
 
@@ -2024,25 +1990,7 @@ androidboot.veritymode=enforcing
         let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
-        assert_eq!(ops.mark_boot_attempt_called, 0);
         checks_loaded_v2_slot_b_normal_mode(ramdisk, kernel)
-    }
-
-    #[test]
-    fn test_android_main_slotless_gbl_slot_b() {
-        let mut storage = FakeGblOpsStorage::default();
-        storage.add_raw_device(c"boot_b", read_test_data("boot_v2_b.img"));
-        storage.add_raw_device(c"vbmeta_b", read_test_data("vbmeta_v2_b.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
-
-        let mut ops = default_test_gbl_ops(&storage);
-        ops.current_slot = Some(Err(Error::Unsupported));
-        ops.next_slot = Some(Ok(slot('b')));
-        let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
-        let load_buffer = (&mut load_buffer[..]).into();
-        let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
-        assert_eq!(ops.mark_boot_attempt_called, 1);
-        checks_loaded_v2_slot_b_normal_mode(ramdisk, kernel);
     }
 
     #[test]
@@ -2054,7 +2002,6 @@ androidboot.veritymode=enforcing
 
         let mut ops = default_test_gbl_ops(&storage);
         ops.current_slot = Some(Err(Error::Unsupported));
-        ops.next_slot = Some(Err(Error::Unsupported));
         let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
