@@ -22,6 +22,30 @@
       },
       "revId": "18ba01cc931462a62e9d30a8f20c54cf6ddd5a5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b2b2be_2d7d6944",
+        "filename": "gbl/docs/gbl_ab_boot_flow.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-05T15:11:39Z",
+      "side": 1,
+      "message": "I\u0027d be fine leaving the Fuchsia section out. Fuchsia is more opinionated about A/B metadata so generally doesn\u0027t need a device-specific protocol, everything just has to adhere to the Fuchsia standard, and if that changes we can add something in later on. Thanks!",
+      "parentUuid": "ce7bbb79_9c6d9d1d",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "18ba01cc931462a62e9d30a8f20c54cf6ddd5a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
