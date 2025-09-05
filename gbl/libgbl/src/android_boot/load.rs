@@ -24,41 +24,51 @@ use crate::{
 use arrayvec::ArrayString;
 use avb::SlotVerifyData;
 use bootimg::{defs::*, BootImage, VendorImageHeader};
-use core::{
-    ffi::CStr,
-    fmt::Write,
-    mem::take,
-    ops::{Deref, Range},
-};
+use core::{ffi::CStr, fmt::Write, mem::take, ops::Range};
 use liberror::Error;
 use libutils::{aligned_offset, aligned_subslice};
 use safemath::SafeNum;
 use zerocopy::{IntoBytes, Ref};
 
 // Represents a slot suffix.
-pub(crate) struct SlotSuffix([u8; 3]);
+#[derive(Clone, Copy)]
+pub(crate) struct SlotSuffix(char);
 
 impl SlotSuffix {
-    // Creates a new instance.
-    pub(crate) fn new(slot: u8) -> Result<Self, Error> {
-        let suffix = u32::from(slot) + u32::from(b'a');
-        match char::from_u32(suffix).map(|v| v.is_ascii_lowercase()) {
-            Some(true) => Ok(Self([b'_', suffix.try_into().unwrap(), 0])),
+    // Creates a new instance from slot index.
+    pub(crate) fn new(slot_idx: u8) -> Result<Self, Error> {
+        let suffix = u32::from(slot_idx) + u32::from(b'a');
+        match char::from_u32(suffix) {
+            Some(slot) => Self::from_char(slot),
             _ => Err(Error::Other(Some("Invalid slot index"))),
         }
     }
 
-    // Casts as CStr.
-    fn as_cstr(&self) -> &CStr {
-        CStr::from_bytes_with_nul(&self.0[..]).unwrap()
+    // Creates a new instance from slot suffix char.
+    pub(crate) fn from_char(slot: char) -> Result<Self, Error> {
+        if slot.is_ascii_lowercase() {
+            Ok(Self(slot))
+        } else {
+            Err(Error::Other(Some("Invalid slot suffix char")))
+        }
+    }
+
+    // Get the slot index number.
+    pub(crate) fn as_index(&self) -> u8 {
+        self.0 as u32 as u8 - b'a'
+    }
+
+    // Get the slot suffix char in lowercase.
+    pub(crate) fn as_char(&self) -> char {
+        self.0
     }
 }
 
-impl Deref for SlotSuffix {
-    type Target = str;
+impl TryFrom<char> for SlotSuffix {
+    type Error = Error;
 
-    fn deref(&self) -> &Self::Target {
-        self.as_cstr().to_str().unwrap()
+    fn try_from(slot: char) -> Result<Self, Self::Error> {
+        Self::from_char(slot)
     }
 }
 
@@ -68,7 +78,7 @@ pub(crate) fn slotted_part(
     slot: u8,
 ) -> Result<ArrayString<RAW_PARTITION_NAME_LEN>, Error> {
     let mut res = ArrayString::new_const();
-    write!(res, "{}{}", part, &SlotSuffix::new(slot)? as &str).unwrap();
+    write!(res, "{}_{}", part, SlotSuffix::new(slot)?.as_char()).unwrap();
     Ok(res)
 }
 
