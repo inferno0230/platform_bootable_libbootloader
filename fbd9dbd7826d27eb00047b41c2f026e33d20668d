@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "023c445b_2fa1a719",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-05T17:45:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5c153bd7_4b8dce5b",
+      "range": {
+        "startLine": 77,
+        "startChar": 17,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "fbd9dbd7826d27eb00047b41c2f026e33d20668d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f383d254_41dcb309",
