@@ -1,0 +1,207 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "110d92f1_d9367141",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-05T15:24:43Z",
+      "side": 1,
+      "message": "nit: could we just name the feature \"fuchsia\"? \"fuchsia_boot\" makes it sound like we\u0027re going to support more fine-grained control of some Fuchsia features and not others, but I imagine it will always just be full Fuchsia support or none.",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb7d314_05309b42",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-05T15:24:43Z",
+      "side": 1,
+      "message": "optional: the `cfg_if` crate may be useful here to avoid having to re-declare this function. Up to you though, the actual code here isn\u0027t bad IMO it\u0027s just the `#[cfg` blocks that are a little tricky to read.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7ad225d3_b61976d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/lib.rs",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "#[cfg(not(test))]\nextern crate cfg_if;\n"
+            },
+            {
+              "path": "gbl/efi/src/lib.rs",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "        cfg_if::cfg_if,\n"
+            },
+            {
+              "path": "gbl/efi/src/lib.rs",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "#[cfg(not(test))]\ncfg_if! {\n    if #[cfg(feature \u003d \"fuchsia_boot\")] {\n        fn get_target_os(entry: \u0026EfiEntry, disks: \u0026[EfiGblDisk]) -\u003e TargetOs {\n            let mut buf \u003d [0u8; 1];\n            if entry\n                .system_table()\n                .runtime_services()\n                .get_variable(\u0026efi::GBL_EFI_VENDOR_GUID, efi::GBL_EFI_OS_BOOT_TARGET_VARNAME, \u0026mut buf)\n                .is_ok()\n            {\n                efi_println!(\n                    entry,\n                    \"`{}` is set. Proceeding as Fuchsia.\",\n                    efi::GBL_EFI_OS_BOOT_TARGET_VARNAME\n                );\n                TargetOs::Fuchsia\n            } else if fuchsia_boot::is_fuchsia_gpt(disks).is_ok() {\n                efi_println!(entry, \"Partition layout looks like Fuchsia. Proceeding as Fuchsia\");\n                TargetOs::Fuchsia\n            } else {\n                efi_println!(entry, \"Proceeding as Android\");\n                TargetOs::Android\n            }\n        }\n"
+            },
+            {
+              "path": "gbl/efi/src/lib.rs",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "        fn get_target_os(_entry: \u0026EfiEntry, _disks: \u0026[EfiGblDisk]) -\u003e TargetOs {\n            TargetOs::Android\n        }\n"
+            },
+            {
+              "path": "gbl/efi/src/lib.rs",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78211b8_4c07587c",
+        "filename": "gbl/libgbl/src/error.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-05T15:24:43Z",
+      "side": 1,
+      "message": "This is a bit odd, why do we need to define separate error types here?",
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483e6bb4_ff3e9d89",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-05T15:24:43Z",
+      "side": 1,
+      "message": "Can we remove this one?",
+      "range": {
+        "startLine": 1250,
+        "startChar": 12,
+        "endLine": 1250,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "898b63bb_9e03675d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/ops.rs",
+              "range": {
+                "startLine": 1250,
+                "startChar": 0,
+                "endLine": 1251,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af340fc2_d327b3e3",
+        "filename": "gbl/tests/BUILD",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-05T15:24:43Z",
+      "side": 1,
+      "message": "It looks like we don\u0027t yet run the \"dev\" variant of this test, let\u0027s create one and add it here since the code is now different enough to be worth testing both.",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ea13dd3_00800845",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/tests/BUILD",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "        \"@gbl//libefi:libefi_test_dev\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
