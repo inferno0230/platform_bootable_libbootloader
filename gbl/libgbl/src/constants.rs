@@ -173,7 +173,7 @@ impl Partition {
     /// Returns the slotted name.
     pub fn slotted(&self, slot: u8) -> Result<PartitionImageName, Error> {
         let mut res = ArrayString::new_const();
-        write!(res, "{}{}", self.name(), &SlotSuffix::new(slot)? as &str).unwrap();
+        write!(res, "{}{}", self.name(), SlotSuffix::new(slot)?).unwrap();
         Ok(res)
     }
 }
