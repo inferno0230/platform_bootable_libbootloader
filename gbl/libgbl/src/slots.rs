@@ -74,6 +74,11 @@ impl Suffix {
     fn rank(&self) -> i64 {
         -i64::from(u32::from(self.0))
     }
+
+    /// Gets the slot index number.
+    pub fn as_index(&self) -> u8 {
+        self.0 as u32 as u8 - b'a'
+    }
 }
 
 impl From<char> for Suffix {
@@ -452,5 +457,17 @@ mod test {
         let squid_buffer: SuffixBytes = squid.into();
         let squid_cstr = CStr::from_bytes_until_nul(&squid_buffer);
         assert!(squid_cstr.is_ok());
+    }
+
+    #[test]
+    fn test_suffix_as_index() {
+        for (slot_idx, slot_char) in ('a'..'z').enumerate() {
+            let suffix = Suffix::from(slot_char);
+            assert_eq!(
+                suffix.as_index() as usize,
+                slot_idx,
+                "(index, suffix) = ({slot_idx}, {slot_char})"
+            );
+        }
     }
 }
