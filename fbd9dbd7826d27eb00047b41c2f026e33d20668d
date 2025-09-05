@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f383d254_41dcb309",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-05T04:38:20Z",
+      "side": 1,
+      "message": "nit: It looks like a place that can potentially avoid the code duplication.\nE.g. `from_u32((r \u0026 0xFFFF) as u32)`\n\nOr get rid of `from_u64()` and do the cast in `From\u003cu64\u003e` implementation.",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f74cff05_598af8ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol.rs",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "    /// Internal helper to generate a revision from a raw u32.\n    const fn from_u32_impl(r: u32) -\u003e Self {\n        Self { major: ((r \u003e\u003e 16) \u0026 0xFFFF) as u16, minor: (r \u0026 0xFFFF) as u16 }\n    }\n\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol.rs",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "        // The revision information is contained within the lower 32 bits.\n        Self::from_u32_impl(r as u32)\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol.rs",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "        Self::from_u32_impl(r)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fbd9dbd7826d27eb00047b41c2f026e33d20668d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
