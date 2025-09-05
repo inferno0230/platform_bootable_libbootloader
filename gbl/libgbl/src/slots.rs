@@ -74,6 +74,11 @@ impl Suffix {
     fn rank(&self) -> i64 {
         -i64::from(u32::from(self.0))
     }
+
+    /// Gets the slot index number.
+    pub fn as_index(&self) -> u8 {
+        self.0 as u32 as u8 - b'a'
+    }
 }
 
 impl From<char> for Suffix {
