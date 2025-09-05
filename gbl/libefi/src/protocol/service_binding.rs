@@ -16,7 +16,7 @@
 
 use crate::{
     efi_call,
-    protocol::{Protocol, ProtocolInfo},
+    protocol::{Protocol, ProtocolInfo, Requirement},
     DeviceHandle, EfiEntry,
 };
 use core::mem::ManuallyDrop;
@@ -38,6 +38,8 @@ impl<SBP: ServiceBindingProtocolInfo> ProtocolInfo for SBP {
     const GUID: EfiGuid = SBP::GUID;
 
     type InterfaceType = EfiServiceBindingProtocol;
+
+    const REQUIREMENT: Requirement = Requirement::Optional;
 }
 
 impl<SBP: ServiceBindingProtocolInfo> Protocol<'_, SBP> {
