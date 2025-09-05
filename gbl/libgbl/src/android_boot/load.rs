@@ -27,8 +27,9 @@ use bootimg::{defs::*, BootImage, VendorImageHeader};
 use core::{
     ffi::CStr,
     fmt::Write,
+    fmt::{Display, Formatter},
     mem::take,
-    ops::{Deref, Range},
+    ops::Range,
 };
 use liberror::Error;
 use libutils::{aligned_offset, aligned_subslice};
@@ -36,6 +37,7 @@ use safemath::SafeNum;
 use zerocopy::{IntoBytes, Ref};
 
 // Represents a slot suffix.
+#[derive(Clone, Copy)]
 pub(crate) struct SlotSuffix([u8; 3]);
 
 impl SlotSuffix {
@@ -48,17 +50,29 @@ impl SlotSuffix {
         }
     }
 
-    // Casts as CStr.
-    fn as_cstr(&self) -> &CStr {
-        CStr::from_bytes_with_nul(&self.0[..]).unwrap()
+    // Get the slot index number.
+    pub(crate) fn as_index(&self) -> u8 {
+        self.0[1] - b'a'
     }
 }
 
-impl Deref for SlotSuffix {
-    type Target = str;
+impl Display for SlotSuffix {
+    fn fmt(&self, f: &mut Formatter) -> core::fmt::Result {
+        write!(f, "{}", str::from_utf8(&self.0[..=1]).unwrap())
+    }
+}
 
-    fn deref(&self) -> &Self::Target {
-        self.as_cstr().to_str().unwrap()
+impl TryFrom<char> for SlotSuffix {
+    type Error = Error;
+
+    fn try_from(slot: char) -> Result<Self, Self::Error> {
+        Self::new((slot as u32 - b'a' as u32).try_into()?)
+    }
+}
+
+impl Into<char> for SlotSuffix {
+    fn into(self) -> char {
+        self.0[1].into()
     }
 }
 
@@ -68,7 +82,7 @@ pub(crate) fn slotted_part(
     slot: u8,
 ) -> Result<ArrayString<RAW_PARTITION_NAME_LEN>, Error> {
     let mut res = ArrayString::new_const();
-    write!(res, "{}{}", part, &SlotSuffix::new(slot)? as &str).unwrap();
+    write!(res, "{}{}", part, SlotSuffix::new(slot)?).unwrap();
     Ok(res)
 }
 
