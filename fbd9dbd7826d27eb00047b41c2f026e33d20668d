@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57a0e1a6_411470ae",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-05T16:57:02Z",
+      "side": 1,
+      "message": "I\u0027ll try that and see how it moves complexity around.",
+      "parentUuid": "0c03517a_00b273b5",
+      "range": {
+        "startLine": 2285,
+        "startChar": 0,
+        "endLine": 2303,
+        "endChar": 17
+      },
+      "revId": "fbd9dbd7826d27eb00047b41c2f026e33d20668d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff463b16_fe923bf2",
         "filename": "gbl/libefi/src/protocol.rs",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-05T15:05:49Z",
       "side": 1,
       "message": "What\u0027s the purpose of implementing these custom functions in addition to `From`?",
+      "range": {
+        "startLine": 77,
+        "startChar": 17,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "fbd9dbd7826d27eb00047b41c2f026e33d20668d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c153bd7_4b8dce5b",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-05T16:57:02Z",
+      "side": 1,
+      "message": "Trait functions cannot be const and so cannot be used to construct associated constants.",
+      "parentUuid": "ff463b16_fe923bf2",
       "range": {
         "startLine": 77,
         "startChar": 17,
@@ -108,6 +156,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "115e28c0_a199d5cd",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-05T16:57:02Z",
+      "side": 1,
+      "message": "You\u0027re right, that simplifies things a little. I think someone has floated the idea of using the most significant bits to store additional information, but until we actually need them we\u0027re just going to discard those bytes anyway.",
+      "parentUuid": "f383d254_41dcb309",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 79
+      },
+      "revId": "fbd9dbd7826d27eb00047b41c2f026e33d20668d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5c8cee0_546a46fa",
@@ -121,6 +193,30 @@
       "writtenOn": "2025-09-05T15:05:49Z",
       "side": 1,
       "message": "This feels like more of a `Debug` output if we need it, for `Display` I think generally it should be a bit more concise so just `major.minor` here is probably the most appropriate, the idea being that users will typically embed it inside something like `println!(\"Found protocol v {}\", revision)`",
+      "range": {
+        "startLine": 89,
+        "startChar": 19,
+        "endLine": 89,
+        "endChar": 52
+      },
+      "revId": "fbd9dbd7826d27eb00047b41c2f026e33d20668d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "000725bd_83a95728",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-05T16:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5c8cee0_546a46fa",
       "range": {
         "startLine": 89,
         "startChar": 19,
@@ -168,6 +264,30 @@
           ]
         }
       ],
+      "revId": "fbd9dbd7826d27eb00047b41c2f026e33d20668d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f62d728d_222a3f37",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-05T16:57:02Z",
+      "side": 1,
+      "message": "That\u0027s a good point, will change.",
+      "parentUuid": "0c56e3a5_739e7567",
+      "range": {
+        "startLine": 339,
+        "startChar": 16,
+        "endLine": 339,
+        "endChar": 18
+      },
       "revId": "fbd9dbd7826d27eb00047b41c2f026e33d20668d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
