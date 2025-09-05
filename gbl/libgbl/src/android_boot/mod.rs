@@ -387,27 +387,11 @@ fn fixup_bootconfig<'a, 'b, 'c>(
 
 /// Gets the target slot to boot.
 ///
-/// * If GBL is slotless (`GblOps::get_current_slot()` returns `Error::Unsupported`), the API
-///   behaves the same as `GblOps::get_next_slot()`.
-/// * If GBL is slotted, the API behaves the same as `GblOps::get_current_slot()` and
-///   `mark_boot_attempt` is ignored.
-/// * Default to A slot if slotting backend is not implemented on the platform.
-pub(crate) fn get_boot_slot<'a, 'b, 'c>(
-    ops: &mut impl GblOps<'a, 'b>,
-    mark_boot_attempt: bool,
-) -> Result<char> {
-    let slot = match ops.get_current_slot() {
-        // Slotless bootloader
-        Err(Error::Unsupported) => {
-            gbl_println!(ops, "GBL is Slotless.");
-            ops.get_next_slot(mark_boot_attempt)
-        }
-        v => v,
-    };
-    match slot {
+/// Default to `a` slot if slotting backend is not implemented on the platform.
+pub(crate) fn get_boot_slot<'a, 'b>(ops: &mut impl GblOps<'a, 'b>) -> Result<char> {
+    match ops.get_current_slot() {
         Ok(slot) => Ok(slot.suffix.0),
-        Err(Error::Unsupported) | Err(Error::NotFound) => {
-            // Default to slot A if slotting is not supported.
+        Err(Error::Unsupported | Error::NotFound) => {
             // Slotless partition name is currently not supported. Revisit if this causes problems.
             gbl_println!(ops, "Slotting is not supported. Choose A slot by default");
             Ok('a')
@@ -614,7 +598,7 @@ pub fn android_main<'a, 'b, 'c, G: GblOps<'a, 'b>>(
     }
 
     // Checks whether fastboot has set a different active slot. Reboot if it does.
-    let slot_suffix = get_boot_slot(ops, true)?;
+    let slot_suffix = get_boot_slot(ops)?;
     if result.last_set_active_slot.unwrap_or(slot_suffix) != slot_suffix {
         gbl_println!(ops, "Active slot changed by \"fastboot set_active\". Reset..");
         ops.reboot();

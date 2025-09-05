@@ -661,7 +661,7 @@ where
 
     /// Helper for "fastboot boot" in Android image.
     async fn boot_android(&mut self, img: &[u8], mut resp: impl InfoSender) -> CommandResult<()> {
-        let slot_suffix = get_boot_slot(self.gbl_ops, false)?;
+        let slot_suffix = get_boot_slot(self.gbl_ops)?;
         let mut boot_part = [0u8; 16];
         let boot_part = snprintf!(boot_part, "boot_{slot_suffix}");
         // We still need to specify slot because other components such as vendor_boot, dtb, dtbo and
