@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e50839_13c38d51",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-08T07:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "110d92f1_d9367141",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcb7d314_05309b42",
@@ -105,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7def66_7ff3553b",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-08T07:20:55Z",
+      "side": 1,
+      "message": "Not sure if it is much better, since I need to use `_entry` and `_disks`, but I\u0027m OK with both versions.",
+      "parentUuid": "fcb7d314_05309b42",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 1
+      },
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78211b8_4c07587c",
@@ -118,6 +166,24 @@
       "writtenOn": "2025-09-05T15:24:43Z",
       "side": 1,
       "message": "This is a bit odd, why do we need to define separate error types here?",
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85402869_4b726aa7",
+        "filename": "gbl/libgbl/src/error.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-08T07:20:55Z",
+      "side": 1,
+      "message": "`cfg` macro doesn\u0027t seem to work nice inside `composite_enum macro`. And I need to remove `ZbiError` from `IntegrationError`.\n\nIt\u0027s a bit tricky to make it work. I\u0027ve spend some time but because of the recursion it gets messy. I\u0027ll spend a bit more time on it and see if I can do it.",
+      "parentUuid": "d78211b8_4c07587c",
       "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -163,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "275939a5_bbbc6680",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-08T07:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "483e6bb4_ff3e9d89",
+      "range": {
+        "startLine": 1250,
+        "startChar": 12,
+        "endLine": 1250,
+        "endChar": 35
+      },
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af340fc2_d327b3e3",
@@ -200,6 +290,30 @@
           ]
         }
       ],
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277738a1_daf6c295",
+        "filename": "gbl/tests/BUILD",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-08T07:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af340fc2_d327b3e3",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 33
+      },
       "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

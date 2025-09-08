@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dadbde01_d986894b",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-08T07:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91f17688_166e92b0",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "3e22283fb331137103da90b494134106dcb62211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0126589d_7c59c627",
