@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ed77a9_706086b7",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-08T16:49:54Z",
+      "side": 1,
+      "message": "optional nit: IIUC `Display` is typically used as more human-readable output e.g. for logging, and the output format generally shouldn\u0027t be load-bearing. In particular here, a reader might have trouble distinguishing at a call site things like:\n* whether the leading underscore is included\n* whether the slot letter is capitalized or underscore\n\nI think here by default a reader might assume that `Display` would provide a capitalized letter without the underscore since that would be most useful for logs, which is the opposite of what we\u0027re providing.\n\nWDYT about a more explicit helper function e.g. something like `lower_with_underscore()`? Or alternatively we could just provide something like `as_lowercase()` which just provides the letter and then require callers to manually prepend the underscore if they want it.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7754d19c_a1550bca",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-08T16:49:54Z",
+      "side": 1,
+      "message": "We can update this now as well since unslotted bootloader is no longer supported.",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 71
+      },
+      "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
