@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16dd3ba5_53b7508d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2025-09-08T01:40:24Z",
+      "side": 1,
+      "message": "I saw this CL was included in another CL: https://android-review.googlesource.com/c/platform/bootable/libbootloader/+/3757337\nSo this CL can be dropped now.",
+      "revId": "b98f6f17e3ad13c041b7d3314671630627a58c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
