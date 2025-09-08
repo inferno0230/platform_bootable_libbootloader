@@ -153,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ae5ed0_1cee48a9",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-08T16:11:36Z",
+      "side": 1,
+      "message": "Hmm yeah you\u0027re right that\u0027s not much better, but maybe a little more readable still. Either way works for me too.",
+      "parentUuid": "8e7def66_7ff3553b",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 1
+      },
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78211b8_4c07587c",
@@ -184,6 +208,24 @@
       "side": 1,
       "message": "`cfg` macro doesn\u0027t seem to work nice inside `composite_enum macro`. And I need to remove `ZbiError` from `IntegrationError`.\n\nIt\u0027s a bit tricky to make it work. I\u0027ve spend some time but because of the recursion it gets messy. I\u0027ll spend a bit more time on it and see if I can do it.",
       "parentUuid": "d78211b8_4c07587c",
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2f01bf_2a1438c1",
+        "filename": "gbl/libgbl/src/error.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-08T16:11:36Z",
+      "side": 1,
+      "message": "Ah right that makes sense. If it\u0027s difficult to support I think it\u0027s OK to leave as-is but maybe add a quick comment here to explain that we need to do this because `composite_enum` doesn\u0027t currently support conditional compilation.",
+      "parentUuid": "85402869_4b726aa7",
       "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
