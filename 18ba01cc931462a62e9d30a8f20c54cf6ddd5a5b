@@ -46,6 +46,30 @@
       },
       "revId": "18ba01cc931462a62e9d30a8f20c54cf6ddd5a5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc76481_6114a88e",
+        "filename": "gbl/docs/gbl_ab_boot_flow.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-08T03:36:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "83b2b2be_2d7d6944",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "18ba01cc931462a62e9d30a8f20c54cf6ddd5a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
