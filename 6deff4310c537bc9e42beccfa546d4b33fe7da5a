@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc43f20a_9dab15d6",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-08T16:50:36Z",
+      "side": 1,
+      "message": "\u003e whether the slot letter is capitalized or underscore\n\nOops typo I meant to say \"whether the slot letter is capitalized or lowercase\"",
+      "parentUuid": "b6ed77a9_706086b7",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7754d19c_a1550bca",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 6
