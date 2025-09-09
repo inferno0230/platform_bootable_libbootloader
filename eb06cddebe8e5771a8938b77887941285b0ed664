@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83050b4c_861713d9",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-09T15:44:13Z",
+      "side": 1,
+      "message": "It\u0027s best to avoid logic in unittests when possible (go/unit-testing-practices#logic), so that tests are \"obviously correct\" to a reader without having to mentally parse loops or conditionals (in this particular code for example, it\u0027s not obvious but we aren\u0027t actually testing \u0027z\u0027 since the end bound is non-inclusive).\n\nIn this case, I think it would be more readable to just choose a few values - \u0027a\u0027 and \u0027b\u0027 are pretty important then we can check \u0027z\u0027 to see if the pattern holds:\n\n```\nassert_eq!(Suffix::from(\u0027a\u0027).as_index() as usize, 0);\nassert_eq!(Suffix::from(\u0027b\u0027).as_index() as usize, 1);\nassert_eq!(Suffix::from(\u0027z\u0027).as_index() as usize, 25);\n```",
+      "range": {
+        "startLine": 464,
+        "startChar": 8,
+        "endLine": 464,
+        "endChar": 61
+      },
+      "revId": "eb06cddebe8e5771a8938b77887941285b0ed664",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
