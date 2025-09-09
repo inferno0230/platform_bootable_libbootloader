@@ -124,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3e9c2a4_09a88837",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-09-09T18:02:33Z",
+      "side": 1,
+      "message": "Ah, if it\u0027s `void*` then we can\u0027t use the automatic reference to pointer conversion. In that case, I would suggest `as *const c_void` so that (a) it\u0027s explicit that this is being cast to a void pointer (so we can\u0027t use the safer code I initially suggested), and (b) it will fail to compile if the type `fdt_get_property` takes ever changes from what we expect it to be.",
+      "parentUuid": "a1fe147c_e81015cd",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd09b8d0_72cead80",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 2
