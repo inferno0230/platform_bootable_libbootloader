@@ -248,6 +248,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cdd2cba_d4d6d81b",
+        "filename": "gbl/libgbl/src/error.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-09T03:53:49Z",
+      "side": 1,
+      "message": "Yecheng confirmed it looks good.",
+      "parentUuid": "94099454_d954927d",
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "483e6bb4_ff3e9d89",
