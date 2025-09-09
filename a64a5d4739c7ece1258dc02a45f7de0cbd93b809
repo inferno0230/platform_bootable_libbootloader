@@ -232,6 +232,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94099454_d954927d",
+        "filename": "gbl/libgbl/src/error.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-09T00:40:24Z",
+      "side": 1,
+      "message": "I think I made it work. Get rid of recursion and pass attributes to variant imlp. Will wait for Yecheng to confirm it still works as intended and will merge.",
+      "parentUuid": "df2f01bf_2a1438c1",
+      "revId": "a64a5d4739c7ece1258dc02a45f7de0cbd93b809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "483e6bb4_ff3e9d89",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 8
