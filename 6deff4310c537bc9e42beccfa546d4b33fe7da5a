@@ -50,6 +50,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4a8a7e5_f0f391b6",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-09T00:25:25Z",
+      "side": 1,
+      "message": "According to the updated doc `Error::Unsupported` isn\u0027t allowed for this method anymore. Should we check `Error::NotFound` only to detect no-protocol case?",
+      "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "090387bf_26f03e35",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 6
