@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2abf395_0b9e8eaf",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-09T09:18:00Z",
+      "side": 1,
+      "message": "I noticed there is a `slots::Suffix` type that fits my usage better, so just use that class instead. I won\u0027t be modifying this `SlotSuffix` type in this change, however I think we can consolidate `slots::Suffix` with `load::SlotSuffix` in a future refactor as they have much in common.",
+      "parentUuid": "c4774ae6_8b43e4c2",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4a8a7e5_f0f391b6",
@@ -107,6 +131,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0643f237_ff9bbe7f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-09T09:18:00Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "5839bf6d_8b233ea6",
+      "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "090387bf_26f03e35",
@@ -126,6 +168,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dc0b403_b4e5ed89",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-09T09:18:00Z",
+      "side": 1,
+      "message": "Do we really want to disallow the fallback arm in the future? I thought our previous conclusion is to keep the \"fallback to \u0027a\u0027\" behavior regardless of AB_SLOT_PROTOCOL is existing or not. This way we always have something to boot into even if AB_SLOT_PROTOCOL is broken or missing?",
+      "parentUuid": "090387bf_26f03e35",
+      "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7754d19c_a1550bca",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 6
@@ -137,6 +197,30 @@
       "writtenOn": "2025-09-08T16:49:54Z",
       "side": 1,
       "message": "We can update this now as well since unslotted bootloader is no longer supported.",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 71
+      },
+      "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab7f93b_619f0419",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-09T09:18:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7754d19c_a1550bca",
       "range": {
         "startLine": 566,
         "startChar": 0,
