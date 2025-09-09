@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4774ae6_8b43e4c2",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-09T04:23:49Z",
+      "side": 1,
+      "message": "how about just remove the Display trait, and just let the user decide how to print. They can call `as_index` and `Into\u003cchar\u003e::into` to device their preferred formatting.",
+      "parentUuid": "cc43f20a_9dab15d6",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4a8a7e5_f0f391b6",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 6
@@ -61,6 +85,24 @@
       "writtenOn": "2025-09-09T00:25:25Z",
       "side": 1,
       "message": "According to the updated doc `Error::Unsupported` isn\u0027t allowed for this method anymore. Should we check `Error::NotFound` only to detect no-protocol case?",
+      "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5839bf6d_8b233ea6",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-09T04:23:49Z",
+      "side": 1,
+      "message": "If AB_SLOT protocol itself is missing, then unsupported would be returned. It\u0027s actually very confusing to me, sometimes we check UNSUPPORTED and sometimes NOT_FOUND for missing protocols / methods... https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d252?ss\u003dandroid%2Fkernel%2Fsuperproject\u0026q\u003dbootable%2Flibbootloader%2Fgbl%2Fefi%2Fsrc%2Fops.rs",
+      "parentUuid": "e4a8a7e5_f0f391b6",
       "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
