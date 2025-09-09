@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e2546db_7a7c98e1",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-09T13:41:05Z",
+      "side": 1,
+      "message": "This function is meant to be internal within this module due to its nature and return type. I cannot see you actually use it outside of this module. Could you keep it as-is and put below other methods?",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f9781b_b16d1ded",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-09T13:41:05Z",
+      "side": 1,
+      "message": "nit: Could you please also cover this logic with the unittests similarly to `get_property` in this file below?",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4733faa_cea93045",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-09T13:41:05Z",
+      "side": 1,
+      "message": "Let\u0027s use `usize` and rename `node` to `node_offset` to make it clear what we\u0027re trying to do from the signature.\n\nMaking `node` `usize` will require us a type cast to be compatible with C `libfdt` but this should be safe to do here.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0cd43a60_aab23ca2",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 2
@@ -14,6 +65,24 @@
       "writtenOn": "2025-08-15T17:08:41Z",
       "side": 1,
       "message": "The comment doesn\u0027t really explain why this is safe.\n\nWhat are the safety requirements here, and how are they met?\n\nLooking at the API, for example, I wonder what happens if someone passes some really large value as `node`. Can that cause `fdt_get_property` to read memory outside the device tree?\n\nI don\u0027t know the ins and outs of the API we\u0027re calling here, but one possibility for what this might look like is:\n\n1. Mark this function as `unsafe`.\n\n2. Add a `# Safety` section to the function\u0027s documentation that describes how to use it safely. This could include something like ```\"`node` must be a valid index into the device tree\"```. Similarly, if there is any possibility that the device tree referenced by `self.0` becomes invalidated, the comment should also mention that the tree must be valid at the time of the call.\n\n3. Then the `SAFETY:` comment here can be updated to \"Valid device tree and valid node index are ensured by the caller.\"\n\nOr, if `fdt_get_property` does all the validation itself, then the `SAFETY:` comment should mention that. In that case, we don\u0027t have to delegate that responsibility to the caller.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a12dd061_c1f682b7",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-09T13:41:05Z",
+      "side": 1,
+      "message": "@quic_nainmeht@quicinc.com. I\u0027m sorry, `libfdt` lib was introduced a while ago and doesn\u0027t have comprehensive safety comments across, but we cannot follow this pattern now. Could you please follows Bob\u0027s comments to ensure correct safety comments are used inside this method?\n\n\u003e I don\u0027t know the ins and outs of the API we\u0027re calling here, but one possibility for what this might look like is:\n\u003e 1. Mark this function as unsafe. ...\n\nWe shouldn\u0027t mark this function as unsafe since `Fdt` instance is already guarantied to point into a valid fdt header and properly sized buffer. See `delete_node` safety [comments](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libfdt/src/lib.rs;l\u003d390-392) for a reference.",
+      "parentUuid": "0cd43a60_aab23ca2",
       "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -37,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1fe147c_e81015cd",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-09T13:41:05Z",
+      "side": 1,
+      "message": "C `libfdt` [operates](https://cs.android.com/android/platform/superproject/main/+/main:external/dtc/libfdt/fdt_ro.c;l\u003d446) on `void*` rather than `uint8_t*` for portability reasons, so we need the cast here.\n\n@inglorion@google.com could you suggest how the safety comment may look in this case? Since `libfdt` treats the data as an opaque blob, the cast is safe, but I’m not sure of the best way to phrase this formally.",
+      "parentUuid": "16520fd6_afd4921a",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd09b8d0_72cead80",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 2
@@ -48,6 +135,24 @@
       "writtenOn": "2025-08-15T17:08:41Z",
       "side": 1,
       "message": "Similar here: `\u0026mut len` should be enough, and safer.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d5d68c_875061fe",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-09T13:41:05Z",
+      "side": 1,
+      "message": "@quic_nainmeht@quicinc.com FYI: confirmed this works well",
+      "parentUuid": "dd09b8d0_72cead80",
       "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
