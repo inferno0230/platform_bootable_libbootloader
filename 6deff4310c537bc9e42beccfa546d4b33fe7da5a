@@ -149,6 +149,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd2b3e8_f81e174c",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-09T10:37:12Z",
+      "side": 1,
+      "message": "Thanks for the pointer. It\u0027s actually a problem that we cannot differentiate protocol NotFound vs Unsupported/NotFound returned by protocol method on the `libgbl` level, but I think we should address this in the separate CL.",
+      "parentUuid": "0643f237_ff9bbe7f",
+      "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "090387bf_26f03e35",
@@ -180,6 +198,24 @@
       "side": 1,
       "message": "Do we really want to disallow the fallback arm in the future? I thought our previous conclusion is to keep the \"fallback to \u0027a\u0027\" behavior regardless of AB_SLOT_PROTOCOL is existing or not. This way we always have something to boot into even if AB_SLOT_PROTOCOL is broken or missing?",
       "parentUuid": "090387bf_26f03e35",
+      "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26617116_09456855",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-09T10:37:12Z",
+      "side": 1,
+      "message": "Since `ABSlotProtocol` is a strict requirement, it shouldn’t be missing in production GBL. Instead of silently falling back to slot `a` — which could be misleading — we should explicitly fail to make the problem clear.\n\n\u003e This way we always have something to boot into even if AB_SLOT_PROTOCOL is broken or missing?\n\nThat sounds more like a development-only scenario. For example, we already allow GBL to boot without `AVBProtocol` present and perform a [fallback](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/gbl_avb/ops.rs;l\u003d157-162), but only for `gbl_dev`.",
+      "parentUuid": "8dc0b403_b4e5ed89",
       "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
