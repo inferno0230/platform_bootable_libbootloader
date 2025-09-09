@@ -15,7 +15,7 @@
 //! Android virtualization framework support for GBL
 
 use crate::{android_boot::load::split, constants::PAGE_SIZE, gbl_println, GblOps, KiB};
-use avb::SlotVerifyData;
+use avb::{SlotVerifyData, VbmetaVerifyError};
 use avb_bindgen::{
     avb_sha512_final, avb_sha512_init, avb_sha512_update, AvbSHA512Ctx, AVB_SHA512_DIGEST_SIZE,
 };
@@ -80,7 +80,7 @@ pub(crate) trait AVFVerificationData {
     fn vbmeta_digest(&self) -> [u8; HASH_SIZE];
 
     /// Returns the hash of the vbmeta public key
-    fn public_key_digest(&self) -> Result<[u8; HASH_SIZE]>;
+    fn public_key_digest(&self) -> core::result::Result<[u8; HASH_SIZE], VbmetaVerifyError>;
 }
 
 impl AVFVerificationData for SlotVerifyData<'_> {
@@ -98,14 +98,14 @@ impl AVFVerificationData for SlotVerifyData<'_> {
         self.calculate_sha512_digest()
     }
 
-    fn public_key_digest(&self) -> Result<[u8; HASH_SIZE]> {
+    fn public_key_digest(&self) -> core::result::Result<[u8; HASH_SIZE], VbmetaVerifyError> {
         // TODO: a more precise approach identifying vbmetas that cover relevant partitions, and
         // extracting their public keys.
         let mut hasher = Sha512::new();
         for data in self.vbmeta_data().into_iter().filter(|d| {
             matches!(d.partition_name().to_str(), Ok("vbmeta" | "vbmeta_system" | "vbmeta_vendor"))
         }) {
-            hasher.update(data.public_key().map_err(|_| Error::Other(Some("public key error")))?);
+            hasher.update(data.verify()?);
         }
         Ok(hasher.finish())
     }
@@ -421,10 +421,20 @@ fn pvmfw_build_dice_handover<'a, 'b, 'c>(
     let mut vendor_handover_buffer = [0u8; VENDOR_HANDOVER_SIZE];
     let vendor_handover = ops.avf_read_vendor_dice_handover(&mut vendor_handover_buffer)?;
 
-    let mode = if unlocked { DiceMode::kDiceModeDebug } else { DiceMode::kDiceModeNormal };
+    let (authority, mode) = match (unlocked, verify_data.public_key_digest()) {
+        (false, Ok(pkey)) => (pkey, DiceMode::kDiceModeNormal),
+        (_, Err(e))
+            if matches!(
+                e,
+                VbmetaVerifyError::InvalidVbmetaHeader | VbmetaVerifyError::UnsupportedVersion
+            ) =>
+        {
+            gbl_println!(ops, "{e}");
+            return Err(Error::Other(Some("vbmeta verify error")));
+        }
+        (_, _) => ([0u8; Sha512::DIGEST_SIZE], DiceMode::kDiceModeDebug),
+    };
     let code = verify_data.vbmeta_digest();
-    let authority =
-        if unlocked { verify_data.public_key_digest()? } else { [0u8; Sha512::DIGEST_SIZE] };
     let hidden = [0u8; HIDDEN_SIZE]; // Leave hidden input empty.
     let rollback_idx = ops
         .avb_read_rollback_index(0)
@@ -480,7 +490,7 @@ pub(crate) mod test {
             sha512(&[1, 2, 3, 4, 5])
         }
 
-        fn public_key_digest(&self) -> Result<[u8; HASH_SIZE]> {
+        fn public_key_digest(&self) -> core::result::Result<[u8; HASH_SIZE], VbmetaVerifyError> {
             Ok(sha512(&[5, 4, 3, 2, 1]))
         }
     }
