@@ -50,6 +50,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "090387bf_26f03e35",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-09T00:18:38Z",
+      "side": 1,
+      "message": "nit: we should eventually allow this fallback only for `#[cfg(feature \u003d \"gbl_dev\")]` but cannot do it now for compatibility. Could we update the log with `this will not be allowed for production GBL in the near future` to make it clear?",
+      "revId": "6deff4310c537bc9e42beccfa546d4b33fe7da5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7754d19c_a1550bca",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 6
