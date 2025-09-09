@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e746a8_77812fd7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ce72873_ce2df066",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a1524e6_65527f22",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-08-19T21:47:08Z",
       "side": 1,
       "message": "The wording here makes me think that OS config doesn\u0027t support loading FDT via non-FIT approach, which is not correct since we still continue to support a traditional loading.\n\nAlso, I cannot see any problems with implementing ramdisks/kernel/etc selection using the current revision of the protocol, so it\u0027s more limited by the current state of GBL implementation rather then protocol limitation.\n\nCould you please rephrase?",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 8,
+        "endChar": 46
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a637ad50_b5b52355",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a1524e6_65527f22",
       "range": {
         "startLine": 7,
         "startChar": 22,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3b005d_46e9abd3",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "219140df_46a1f772",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 72
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d43e797f_ee611f1b",
@@ -94,6 +160,30 @@
       "writtenOn": "2025-08-19T21:47:08Z",
       "side": 1,
       "message": "nit: Could you use markdown link to https://fitspec.osfw.foundation/#select-a-configuration-to-boot here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfd4c99_901317da",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d43e797f_ee611f1b",
       "range": {
         "startLine": 20,
         "startChar": 18,
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27db8399_04e2a3f5",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1bf6863_269967d1",
+      "range": {
+        "startLine": 28,
+        "startChar": 50,
+        "endLine": 28,
+        "endChar": 59
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b333083_607d4a8e",
@@ -140,6 +254,24 @@
       "writtenOn": "2025-08-19T21:47:08Z",
       "side": 1,
       "message": "Could you please also mention that GBL isn\u0027t require any specific format to make it clear that it can be vendor-specific?",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ec24fc_dbf43ce4",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b333083_607d4a8e",
       "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -167,6 +299,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac20445_9a96ce72",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c266ec42_8035cb17",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 56
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "188e9512_d70d1aed",
@@ -180,6 +336,24 @@
       "writtenOn": "2025-08-19T21:47:08Z",
       "side": 1,
       "message": "nit: add an empty line after this header",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03aa9ea6_a289fd47",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "188e9512_d70d1aed",
       "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -219,6 +393,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf0e977_362d0d7e",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "320ff828_6e6ce8a1",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86c5db34_0b0072e9",
@@ -253,6 +445,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce885b2_cdf91a59",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86c5db34_0b0072e9",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f094fc_a7947e03",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12448dde_b3b4cae7",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ddcd4d0_e40d8625",
@@ -266,6 +494,24 @@
       "writtenOn": "2025-08-19T21:47:08Z",
       "side": 1,
       "message": "Could we rename it into `SelectedConfigurationOffset` to make it clear offset is supposed to be returned (not a pointer within `Fit` buffer)?",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e03db87f_3442da02",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ddcd4d0_e40d8625",
       "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -293,6 +539,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc516bf4_0f544b96",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe74478d_22ecd26c",
+      "range": {
+        "startLine": 346,
+        "startChar": 9,
+        "endLine": 346,
+        "endChar": 25
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a978fd79_99e5cec2",
@@ -306,6 +576,24 @@
       "writtenOn": "2025-08-19T21:47:08Z",
       "side": 1,
       "message": "I think it is useful to expand it a bit to make it clear how GBL is extracting `Metadata`, so vendors know how to provide it by only looking into the protocol doc.\n\nMaybe something like this (my english isn\u0027t ideal, so feel free to adjust):\n\n```\nPointer to the first FIT image payload with the type set to \"metadata\".  \nGBL requires the metadata payload to be referenced by the first sub-node\ninside the `/images` FIT node. If no such metadata node is found, this \nparameter will have a `NULL` value.\n```",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f969eeea_f3c6d25a",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a978fd79_99e5cec2",
       "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -333,6 +621,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d7b0c6_f0d2ec8d",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "326530d1_3eec1c66",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 6
+      },
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7ab50f5_7dd3387a",
@@ -346,6 +658,24 @@
       "writtenOn": "2025-08-19T21:52:41Z",
       "side": 1,
       "message": "Could you mention that GBL will use a traditional device tree selection in this case and ignore the FIT image entirely.",
+      "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b00973_bf87dd10",
+        "filename": "gbl/docs/gbl_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-09T12:12:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7ab50f5_7dd3387a",
       "revId": "9226158b9e616d8f2e34b3d7c252b5811e1bcc71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
