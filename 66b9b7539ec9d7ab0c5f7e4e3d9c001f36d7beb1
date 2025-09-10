@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aeb6a9a_dbab4188",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-10T17:51:24Z",
+      "side": 1,
+      "message": "Thank you for adding this! Looks good to me, just a few small nits",
+      "revId": "66b9b7539ec9d7ab0c5f7e4e3d9c001f36d7beb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3628980_9876acdb",
@@ -20,6 +37,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87ae14b9_9c662f49",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-10T17:51:24Z",
+      "side": 1,
+      "message": "nit: it looks like our markdown renderer doesn\u0027t allow a space in-between here (e.g. see https://android.googlesource.com/platform/bootable/libbootloader/+/refs/changes/28/3730528/2/gbl/docs/gbl_fit.md, the link isn\u0027t formatted as we would expect)",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3e0d5209_cfc330d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_fit.md",
+              "range": {
+                "startLine": 6,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 0
+              },
+              "replacement": "[FIT specification][specification] provides a standard format for FIT image.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "66b9b7539ec9d7ab0c5f7e4e3d9c001f36d7beb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1403eb3b_de84ce9c",
         "filename": "gbl/docs/gbl_fit.md",
         "patchSetId": 2
@@ -31,6 +89,47 @@
       "writtenOn": "2025-09-10T10:51:33Z",
       "side": 1,
       "message": "nit: could you please keep the maximum line length at 80 characters here\nand throughout this file?",
+      "revId": "66b9b7539ec9d7ab0c5f7e4e3d9c001f36d7beb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a9e648_853e59a3",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-10T17:51:24Z",
+      "side": 1,
+      "message": "nit: column-align arguments to match the rest of the file",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2bc7688_4c866c66",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "                                        size_t fit_size, const uint8_t* fit,\n                                        size_t metadata_size, const uint8_t* metadata,\n                                        size_t* selected_configuration_offset);\n"
+            }
+          ]
+        }
+      ],
       "revId": "66b9b7539ec9d7ab0c5f7e4e3d9c001f36d7beb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
