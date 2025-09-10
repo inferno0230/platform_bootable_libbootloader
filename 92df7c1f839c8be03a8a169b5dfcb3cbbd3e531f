@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86b4f9f_55d70a6d",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-10T13:18:14Z",
+      "side": 1,
+      "message": "Could you please file a bug for this TODO? Referencing the umbrella PVM\n[bug](https://b/429168146) would work as well.",
+      "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce47d30_1cc4a8e2",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-10T13:18:14Z",
+      "side": 1,
+      "message": "We need safety comments here and below.",
+      "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b60021f5_7c2cf8c4",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-10T13:18:14Z",
+      "side": 1,
+      "message": "Could you please file a bug for this TODO? Referencing the umbrella PVM\n[bug](https://b/429168146) would work as well.",
+      "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b965f6ed_e924d8a5",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-10T13:18:14Z",
+      "side": 1,
+      "message": "nit: we can do it in a bit more rust ideomatic way to avoid mixing the chain and loop here:\n\n```\nlet mut hasher \u003d Sha512::new();\n\nself.vbmeta_data()\n    .iter()\n    .filter(|data| {\n        matches!(\n            data.partition_name().to_str(),\n            Ok(\"vbmeta\" | \"vbmeta_system\" | \"vbmeta_vendor\")\n        )\n    })\n    .try_for_each(|data| {\n        hasher.update(data.get_public_key()?);\n        Ok(())\n    })?;\n\nOk(hasher.finish())\n```",
+      "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3073b4_bd277c60",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-10T13:18:14Z",
+      "side": 1,
+      "message": "We must not fail or block an unlocked (`orange`) boot due to vbmeta verification\nfailure — that\u0027s a valid unlocked-device scenario.\n\nIf we agree with Pierre to keep the authority hash always empty for unlocked\ndevices, the logic could look like this (pseudocode):\n\n```\nlet (authority, mode) \u003d match unlocked {\n    true \u003d\u003e ([0u8; Sha512::DIGEST_SIZE], DiceMode::kDiceModeDebug),\n    // public_key_digest error isn\u0027t expected here since device is locked and verification passed\n    false \u003d\u003e (\n        verify_data.public_key_digest().inspect_err(..).map_err(..)?,\n        DiceMode::kDiceModeNormal,\n    ),\n};\n```\n\nIf we prefer to attempt to provide an unstable authority hash for `orange`\ndevices (falling back to zeros when unavailable), we should use something like this:\n\n```\nlet (authority, mode) \u003d match unlocked {\n    true \u003d\u003e (\n        verify_data.public_key_digest().unwrap_or([0u8; Sha512::DIGEST_SIZE]),\n        DiceMode::kDiceModeDebug,\n    ),\n    // public_key_digest error isn\u0027t expected here since device is locked and verification passed\n    false \u003d\u003e (\n        verify_data.public_key_digest().inspect_err(..).map_err(..)?,\n        DiceMode::kDiceModeNormal,\n    ),\n};\n```\n\n---\n\nIn addition, based on the two firmware implementations I’ve reviewed, recovery\nboots should also be covered with `kDiceModeMaintenance`. You can pass the recovery flag from [here](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/mod.rs;l\u003d83).",
+      "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82572554_83849c7c",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-10T13:18:14Z",
+      "side": 1,
+      "message": "Do we still need this TODO? I guess we should be able to remove it.",
+      "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
