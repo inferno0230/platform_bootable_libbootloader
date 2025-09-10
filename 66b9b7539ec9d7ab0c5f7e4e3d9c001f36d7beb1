@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3628980_9876acdb",
+        "filename": "gbl/docs/gbl_efi_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-10T10:51:33Z",
+      "side": 1,
+      "message": "nit: not consistently followed across the file yet (will be fixed), but please\nkeep the maximum line length at 80 characters for newly added lines.",
+      "revId": "66b9b7539ec9d7ab0c5f7e4e3d9c001f36d7beb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1403eb3b_de84ce9c",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-10T10:51:33Z",
+      "side": 1,
+      "message": "nit: could you please keep the maximum line length at 80 characters here\nand throughout this file?",
+      "revId": "66b9b7539ec9d7ab0c5f7e4e3d9c001f36d7beb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
