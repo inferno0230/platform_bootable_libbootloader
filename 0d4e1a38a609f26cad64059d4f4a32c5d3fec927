@@ -204,6 +204,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8d89b10_3c2dd516",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-09-10T11:12:24Z",
+      "side": 1,
+      "message": "\u003e  I think we should always keep the authority hash empty for unlocked\n\nWhy would VM secret/identity stability across device unlocked \"modes\" be more important than having an accurate DICE chain?\n\nThere might be use-cases where unlocking the device is considered acceptable but reflashing components such as pvmfw or the hypervisor wouldn\u0027t (e.g. b/428976609#comment36). If the auth input is always zeroed when the device is unlocked, a remote entity wouldn\u0027t be able to do any meaningful attestation from the pVM chain, AFAIU, because it can\u0027t identify the signing entity.\n\nCc: @swillden@google.com",
+      "parentUuid": "5db7302a_2e8f148f",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4984d0b0_8755e837",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 16
