@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c94999_6cca8792",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-11T22:29:26Z",
+      "side": 1,
+      "message": "Duplicated configs. Choose one place to put them. `cc_flags_common` affects host toolchain. I don\u0027t think it matters much but either is fine.",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e1e745f5_16fe8d3b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/toolchain/BUILD",
+              "range": {
+                "startLine": 302,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "71df9de964843a76372199185bcac4d4580b2bba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
