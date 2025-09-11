@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d9dbac_f0c8358d",
+        "filename": "gbl/docs/gbl_efi_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-11T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3628980_9876acdb",
+      "revId": "66b9b7539ec9d7ab0c5f7e4e3d9c001f36d7beb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87ae14b9_9c662f49",
@@ -76,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee65950_e6c748f7",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-11T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87ae14b9_9c662f49",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 35
+      },
+      "revId": "66b9b7539ec9d7ab0c5f7e4e3d9c001f36d7beb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1403eb3b_de84ce9c",
@@ -89,6 +131,24 @@
       "writtenOn": "2025-09-10T10:51:33Z",
       "side": 1,
       "message": "nit: could you please keep the maximum line length at 80 characters here\nand throughout this file?",
+      "revId": "66b9b7539ec9d7ab0c5f7e4e3d9c001f36d7beb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c3466e_eb4d8ca0",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-11T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1403eb3b_de84ce9c",
       "revId": "66b9b7539ec9d7ab0c5f7e4e3d9c001f36d7beb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -130,6 +190,30 @@
           ]
         }
       ],
+      "revId": "66b9b7539ec9d7ab0c5f7e4e3d9c001f36d7beb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7958c11f_c989e6eb",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-11T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a9e648_853e59a3",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 72
+      },
       "revId": "66b9b7539ec9d7ab0c5f7e4e3d9c001f36d7beb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
