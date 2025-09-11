@@ -1,6 +1,92 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2638a212_55af4a76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-11T22:58:09Z",
+      "side": 1,
+      "message": "Thanks for the quick turnaround on this! OEMs will be happy to have this :)",
+      "revId": "71df9de964843a76372199185bcac4d4580b2bba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa67fcf_2fd4122d",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-11T22:58:09Z",
+      "side": 1,
+      "message": "optional: it may be helpful to include a comment to explain that this means the stack trace will be valid at least until the GBL entry point, but anything after that depends on the UEFI firmware\u0027s compilation settings (if that\u0027s accurate)",
+      "range": {
+        "startLine": 77,
+        "startChar": 42,
+        "endLine": 78,
+        "endChar": 53
+      },
+      "revId": "71df9de964843a76372199185bcac4d4580b2bba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba92645_ea5c240b",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-11T22:58:09Z",
+      "side": 1,
+      "message": "nit: do we need this `ok()`? I think `map()` should work regardless of whether we have a `Result` or `Option` here.",
+      "range": {
+        "startLine": 1127,
+        "startChar": 90,
+        "endLine": 1127,
+        "endChar": 95
+      },
+      "revId": "71df9de964843a76372199185bcac4d4580b2bba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a958a99_516bbf6d",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_debug.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-11T22:58:09Z",
+      "side": 1,
+      "message": "optional: why inline? Seems like it might be more useful in the stack trace if we get the frames all the way to here.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "71df9de964843a76372199185bcac4d4580b2bba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8c94999_6cca8792",
