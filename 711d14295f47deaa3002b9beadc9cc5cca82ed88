@@ -1,0 +1,195 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e32460_3fc7e086",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-11T21:04:53Z",
+      "side": 1,
+      "message": "nit: typo (and below)",
+      "range": {
+        "startLine": 649,
+        "startChar": 45,
+        "endLine": 649,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "90729a9d_9996a55f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/mod.rs",
+              "range": {
+                "startLine": 649,
+                "startChar": 0,
+                "endLine": 650,
+                "endChar": 0
+              },
+              "replacement": "    /// Rollback index location used in test artifacts.\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/mod.rs",
+              "range": {
+                "startLine": 651,
+                "startChar": 0,
+                "endLine": 652,
+                "endChar": 0
+              },
+              "replacement": "    /// Rollback index value used in test artifacts.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "711d14295f47deaa3002b9beadc9cc5cca82ed88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ea44b0_5bb14bb5",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-11T21:04:53Z",
+      "side": 1,
+      "message": "optional: would it be relatively easy to call this function from the Fuchsia code as well (https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/fuchsia_boot/vboot.rs;l\u003d161)? Just to re-use common logic whenever possible. But if it\u0027s difficult to do, this code is pretty small so it\u0027s not a huge deal.\n\nOne interesting point there is that Fuchsia also handles the libavb_cert rollback versions - it\u0027s the same idea, but versions the signing keys in addition to the images themselves, which allows key rotations for extra security. Since the Android boot flow in GBL doesn\u0027t currently support libavb_cert it\u0027s OK to omit that if you want, but IMO we might as well put it here now to make it simpler to add cert support in the future if we want. (When cert isn\u0027t enabled `key_versions` will all be `None` so it would be a no-op)",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "711d14295f47deaa3002b9beadc9cc5cca82ed88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "560d32b2_88ddd306",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-11T21:04:53Z",
+      "side": 1,
+      "message": "I think we want to take a `GblAvbOps` here, not a `GblOps`. IIUC `GblOps` is the thin wrapper around the specific platform implementations, whereas `GblAvbOps` holds more of the high-level logic - in this case, the logic to continue as a no-op on dev boards if rollbacks aren\u0027t implemented.\n\n(This is admittedly pretty confusing and too easy to get wrong - I wonder if we want to try to somehow improve these APIs in the future to restrict visibility or make it more obvious when to use one vs the other)",
+      "range": {
+        "startLine": 97,
+        "startChar": 19,
+        "endLine": 97,
+        "endChar": 25
+      },
+      "revId": "711d14295f47deaa3002b9beadc9cc5cca82ed88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233254d2_488c14df",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-11T21:04:53Z",
+      "side": 1,
+      "message": "optional: I would find it slightly more readable just to keep `slot` as-is and rename this variable to `slot_index` to make it a bit more clear exactly what data we\u0027re working with, and then we don\u0027t need the `slot_bootability` variable. But up to you, either way is fine.",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "10fd7be5_0dd75a48",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/vboot.rs",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "    let slot_index \u003d SlotIndex::try_from(slot.suffix.0)\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/vboot.rs",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "    let mut avb_ops \u003d GblAvbOps::new(ops, Some(slot_index), preloaded, false);\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/vboot.rs",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "        Some(slot_index.into()),\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/vboot.rs",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 225,
+                "endChar": 0
+              },
+              "replacement": "        \u0026\u0026 slot.bootability \u003d\u003d Bootability::Successful\n"
+            }
+          ]
+        }
+      ],
+      "revId": "711d14295f47deaa3002b9beadc9cc5cca82ed88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880348c0_e808c74d",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-11T21:04:53Z",
+      "side": 1,
+      "message": "Related to `GblAvbOps` vs `GblOps`, would it be relatively straightforward to add a dev-only test here to verify that we can still boot successfully even when the rollback APIs are not implemented?",
+      "range": {
+        "startLine": 255,
+        "startChar": 7,
+        "endLine": 255,
+        "endChar": 27
+      },
+      "revId": "711d14295f47deaa3002b9beadc9cc5cca82ed88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
