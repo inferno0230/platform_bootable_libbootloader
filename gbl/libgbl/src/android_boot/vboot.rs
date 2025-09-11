@@ -20,7 +20,8 @@ use crate::{
         state::{BootStateColor, KeyValidationStatus, VerificationStatus},
     },
     gbl_println,
-    ops::PartitionBuffer,
+    ops::{PartitionBuffer, Slot},
+    slots::Bootability,
     GblOps, Result,
 };
 use abr::SlotIndex;
@@ -90,6 +91,25 @@ pub(crate) fn into_verify_data<'a>(
     }
 }
 
+/// Update rollback indexes following:
+/// https://android.googlesource.com/platform/external/avb/+/android16-release/README.md#updating-stored-rollback-indexes
+fn update_rollback_indexes<'a, 'b>(
+    ops: &mut impl GblOps<'a, 'b>,
+    data: &SlotVerifyData<'_>,
+) -> Result<()> {
+    data.rollback_indexes()
+        .iter()
+        .enumerate()
+        .filter(|(_, &rollback_index)| rollback_index > 0)
+        .try_for_each(|(location, &rollback_index)| {
+            let stored_rollback_index = ops.avb_read_rollback_index(location)?;
+            if rollback_index > stored_rollback_index {
+                ops.avb_write_rollback_index(location, rollback_index)?;
+            }
+            Ok(())
+        })
+}
+
 /// Android verified boot flow.
 ///
 /// All relevant images from disk must be preloaded and provided as `partitions`; in its final
@@ -98,7 +118,7 @@ pub(crate) fn into_verify_data<'a>(
 ///
 /// # Arguments
 /// * `ops`: [GblOps] providing device-specific backend.
-/// * `slot`: The slot index.
+/// * `slot`: Current slot.
 /// * `partitions`: [PartitionsToVerify] providing pre-loaded partitions.
 ///
 /// # Returns
@@ -107,17 +127,13 @@ pub(crate) fn into_verify_data<'a>(
 /// * Returns an error if verification process failed and boot cannot continue.
 pub fn avb_verify_slot<'a, 'b, 'c: 'd, 'd>(
     ops: &mut impl GblOps<'a, 'b>,
-    slot: u8,
+    slot: Slot,
     partitions: &'d mut PartitionsToVerify<'c>,
 ) -> Result<(SlotVerifyData<'d>, VerificationStatus, bool)> {
-    let slot = match slot {
-        0 => SlotIndex::A,
-        1 => SlotIndex::B,
-        _ => {
-            gbl_println!(ops, "AVB: Invalid slot index: {slot}");
-            return Err(Error::InvalidInput.into());
-        }
-    };
+    let slot_bootability = slot.bootability;
+    let slot = SlotIndex::try_from(slot.suffix.0)
+        .inspect_err(|_| gbl_println!(ops, "AVB: Invalid slot: {}", slot.suffix.0))
+        .map_err(|_| Error::InvalidInput)?;
 
     let PartitionsToVerify { partitions, preloaded } = partitions;
 
@@ -204,6 +220,12 @@ pub fn avb_verify_slot<'a, 'b, 'c: 'd, 'd>(
     // Allowes FW to handle verification result.
     avb_ops.handle_verification_result(verify_data, verification_status, digest)?;
 
+    if matches!(color, BootStateColor::Green | BootStateColor::Yellow)
+        && slot_bootability == Bootability::Successful
+    {
+        update_rollback_indexes(avb_ops.gbl_ops, verify_data.unwrap())?;
+    }
+
     match color {
         BootStateColor::Red => Err(verify_result.unwrap_err().without_verify_data().into()),
         _ => {
@@ -216,23 +238,28 @@ pub fn avb_verify_slot<'a, 'b, 'c: 'd, 'd>(
 mod test {
     use super::*;
     use crate::{
-        android_boot::tests::read_test_data,
+        android_boot::tests::{read_test_data, TEST_ROLLBACK_INDEX, TEST_ROLLBACK_INDEX_LOCATION},
         ops::{
-            test::{FakeGblOps, FakeGblOpsStorage},
-            AvbDeviceStatus, AvbProperty,
+            test::{slot, slot_successful, FakeGblOps, FakeGblOpsStorage},
+            AvbDeviceStatus, AvbProperty, Slot,
         },
         IntegrationError::AvbIoError,
     };
     use avb::{IoError, SlotVerifyError};
     use std::{collections::HashMap, ffi::CStr};
 
+    /// FW rollback index before verification.
+    const TEST_ROLLBACK_INDEX_BEFORE_VERIFY: u64 = TEST_ROLLBACK_INDEX - 1;
+
     /// Helper for testing avb_verify_slot
     fn test_avb_verify_slot<'a>(
         partitions: &[(&CStr, &str)],
         partitions_to_verify: &mut PartitionsToVerify<'a>,
         device_status: std::result::Result<AvbDeviceStatus, avb::IoError>,
-        rollback_result: std::result::Result<u64, avb::IoError>,
-        slot: u8,
+        key_validation_status: KeyValidationStatus,
+        fw_rollback_result: std::result::Result<u64, avb::IoError>,
+        slot: Slot,
+        expected_updated_fw_rollback: Option<u64>,
         expected_reported_status: Option<VerificationStatus>,
     ) -> Result<()> {
         let mut storage = FakeGblOpsStorage::default();
@@ -244,15 +271,20 @@ mod test {
             Ok(ref device_status) => ops.avb_device_status = device_status.clone(),
             Err(ref e) => ops.avb_device_status_error = Some(e.clone()),
         };
-        ops.avb_ops.rollbacks = HashMap::from([(1, rollback_result)]);
+        ops.avb_ops.rollbacks = HashMap::from([(TEST_ROLLBACK_INDEX_LOCATION, fw_rollback_result)]);
         let mut out_status = None;
         let mut handler = |status, _: Option<&CStr>, _: Option<Vec<AvbProperty<'_>>>| {
             out_status = Some(status);
             Ok(())
         };
         ops.avb_handle_verification_result = Some(&mut handler);
-        ops.avb_key_validation_status = Some(Ok(KeyValidationStatus::Valid));
+        ops.avb_key_validation_status = Some(Ok(key_validation_status));
         let res = avb_verify_slot(&mut ops, slot, partitions_to_verify);
+        if let Some(expected_updated_fw_rollback) = expected_updated_fw_rollback {
+            let updated_rollback_index =
+                ops.avb_ops.rollbacks.get(&TEST_ROLLBACK_INDEX_LOCATION).unwrap();
+            assert_eq!(updated_rollback_index.as_ref().unwrap(), &expected_updated_fw_rollback);
+        }
         assert_eq!(out_status, expected_reported_status);
         let (_, status, unlocked) = res?;
         assert_eq!(out_status.unwrap(), status);
@@ -278,12 +310,47 @@ mod test {
                 &partitions_data,
                 &mut partitions_to_verify,
                 Ok(AvbDeviceStatus { is_unlocked: false, is_dm_verity_error: false }),
-                // Rollback index result
-                Ok(0),
-                // Slot
-                0,
+                KeyValidationStatus::Valid,
+                // FW rollback index result.
+                Ok(TEST_ROLLBACK_INDEX_BEFORE_VERIFY),
+                // Slot has been already succesfully booted before.
+                slot_successful('a'),
+                // Rollback index is expected to be updated.
+                Some(TEST_ROLLBACK_INDEX),
                 // Expected verification status
                 Some(VerificationStatus { color: BootStateColor::Green, is_eio: false }),
+            ),
+            Ok(()),
+        );
+    }
+
+    #[test]
+    fn test_avb_verify_slot_success_custom_key() {
+        let mut partitions_to_verify = PartitionsToVerify::default();
+        partitions_to_verify.try_push(c"boot").unwrap();
+        partitions_to_verify.try_push(c"init_boot").unwrap();
+        partitions_to_verify.try_push(c"vendor_boot").unwrap();
+        let partitions_data = [
+            (c"boot_a", "boot_no_ramdisk_v4_a.img"),
+            (c"init_boot_a", "init_boot_a.img"),
+            (c"vendor_boot_a", "vendor_boot_v4_a.img"),
+            (c"vbmeta_a", "vbmeta_v4_v4_init_boot_a.img"),
+        ];
+
+        assert_eq!(
+            test_avb_verify_slot(
+                &partitions_data,
+                &mut partitions_to_verify,
+                Ok(AvbDeviceStatus { is_unlocked: false, is_dm_verity_error: false }),
+                KeyValidationStatus::ValidCustomKey,
+                // FW rollback index result.
+                Ok(TEST_ROLLBACK_INDEX_BEFORE_VERIFY),
+                // Slot has been already succesfully booted before.
+                slot_successful('a'),
+                // Rollback index is expected to be updated.
+                Some(TEST_ROLLBACK_INDEX),
+                // Expected verification status
+                Some(VerificationStatus { color: BootStateColor::Yellow, is_eio: false }),
             ),
             Ok(()),
         );
@@ -313,10 +380,12 @@ mod test {
                 &partitions_data,
                 &mut partitions_to_verify,
                 Ok(AvbDeviceStatus { is_unlocked: false, is_dm_verity_error: false }),
-                // Rollback index result
-                Ok(0),
-                // Slot
-                0,
+                KeyValidationStatus::Valid,
+                // FW rollback index result.
+                Ok(TEST_ROLLBACK_INDEX_BEFORE_VERIFY),
+                slot('a'),
+                // First boot for slot. Index hasn't been updated.
+                Some(TEST_ROLLBACK_INDEX_BEFORE_VERIFY),
                 // Expected verification status
                 Some(VerificationStatus { color: BootStateColor::Green, is_eio: false }),
             ),
@@ -341,10 +410,12 @@ mod test {
                 &partitions_data,
                 &mut partitions_to_verify,
                 Ok(AvbDeviceStatus { is_unlocked: true, is_dm_verity_error: false }),
-                // Rollback index result
-                Ok(0),
-                // Slot
-                0,
+                KeyValidationStatus::Valid,
+                // FW rollback index result.
+                Ok(TEST_ROLLBACK_INDEX_BEFORE_VERIFY),
+                slot_successful('a'),
+                // Device is unlocked. Index hasn't been updated.
+                Some(TEST_ROLLBACK_INDEX_BEFORE_VERIFY),
                 // Expected verification status
                 Some(VerificationStatus { color: BootStateColor::Orange, is_eio: false }),
             ),
@@ -370,10 +441,12 @@ mod test {
                 &partitions_data,
                 &mut partitions_to_verify,
                 Ok(AvbDeviceStatus { is_unlocked: true, is_dm_verity_error: false }),
-                // Rollback index result
-                Ok(0),
-                // Slot
-                0,
+                KeyValidationStatus::Valid,
+                // FW rollback index result.
+                Ok(TEST_ROLLBACK_INDEX_BEFORE_VERIFY),
+                slot_successful('a'),
+                // Device is unlocked. Index hasn't been updated.
+                Some(TEST_ROLLBACK_INDEX_BEFORE_VERIFY),
                 // Expected verification status
                 Some(VerificationStatus { color: BootStateColor::Orange, is_eio: false }),
             ),
@@ -399,10 +472,12 @@ mod test {
                 &partitions_data,
                 &mut partitions_to_verify,
                 Ok(AvbDeviceStatus { is_unlocked: true, is_dm_verity_error: false }),
-                // Get rollback index is failed
+                KeyValidationStatus::Valid,
+                // FW rollback index result.
                 Err(IoError::NoSuchValue),
-                // Slot
-                0,
+                slot_successful('a'),
+                // Getting FW rollback index is failed. Index cannot be updated and checked.
+                None,
                 // Expected verification status
                 Some(VerificationStatus { color: BootStateColor::Red, is_eio: false }),
             ),
@@ -429,10 +504,12 @@ mod test {
                 &partitions_data,
                 &mut partitions_to_verify,
                 Ok(AvbDeviceStatus { is_unlocked: false, is_dm_verity_error: false }),
-                // Rollback index result
-                Ok(0),
-                // Slot
-                0,
+                KeyValidationStatus::Valid,
+                // FW rollback index result.
+                Ok(TEST_ROLLBACK_INDEX_BEFORE_VERIFY),
+                slot_successful('a'),
+                // Verification failed. Index hasn't been updated.
+                Some(TEST_ROLLBACK_INDEX_BEFORE_VERIFY),
                 // Expected verification status
                 Some(VerificationStatus { color: BootStateColor::Red, is_eio: false }),
             ),
@@ -459,10 +536,12 @@ mod test {
                 &partitions_data,
                 &mut partitions_to_verify,
                 Ok(AvbDeviceStatus { is_unlocked: false, is_dm_verity_error: true }),
-                // Rollback index result
-                Ok(0),
-                // Slot
-                0,
+                KeyValidationStatus::Valid,
+                // FW rollback index result.
+                Ok(TEST_ROLLBACK_INDEX_BEFORE_VERIFY),
+                slot_successful('a'),
+                // Rollback index is expected to be updated.
+                Some(TEST_ROLLBACK_INDEX),
                 // Expected verification status
                 Some(VerificationStatus { color: BootStateColor::Green, is_eio: true }),
             ),
@@ -480,10 +559,12 @@ mod test {
                 &mut partitions_to_verify,
                 // Device status
                 Err(avb::IoError::NoSuchValue),
-                // Rollback index result
-                Ok(0),
-                // Slot
-                0,
+                KeyValidationStatus::Valid,
+                // FW rollback index result.
+                Ok(TEST_ROLLBACK_INDEX_BEFORE_VERIFY),
+                slot_successful('a'),
+                // Verification isn't started. Index hasn't been updated.
+                Some(TEST_ROLLBACK_INDEX_BEFORE_VERIFY),
                 // Expected verification status
                 None,
             ),
