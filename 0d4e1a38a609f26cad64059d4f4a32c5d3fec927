@@ -222,6 +222,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a5f74c5_4d52942b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-11T13:50:07Z",
+      "side": 1,
+      "message": "\u003e Why would VM secret/identity stability across device unlocked \"modes\" be more important than having an accurate DICE chain?\n\nI assumed prioritising VM secret stability over accurate DICE chain may make sense taking the Andrew input above:\n\n\u003e AVF doesn\u0027t attempt to give guarantees on an unlocked device, the thing that AVF want to ensure is stable CDIs whenever the device is locked and functioning as intended.\n\n---\n\n\u003e  If the auth input is always zeroed when the device is unlocked, a remote entity wouldn\u0027t be able to do any meaningful attestation from the pVM chain, AFAIU, because it can\u0027t identify the signing entity\n\nMy question here is do we actually want to do the attestation if we use `kDiceModeDebug` for DICE chain? If so, I\u0027m more then fine to provide a proper auth hash, but we need to be ready that it could be zeroed in case something happened with `vbmeta`, so it\u0027s not verifiable anymore.",
+      "parentUuid": "f8d89b10_3c2dd516",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4984d0b0_8755e837",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 16
