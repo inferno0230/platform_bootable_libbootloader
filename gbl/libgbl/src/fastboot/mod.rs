@@ -25,7 +25,7 @@ use crate::{
 use crate::{
     android_boot::{android_load_verify_fixup, get_boot_slot, load::sub_slice_range, BootBuffer},
     gbl_println,
-    ops::{FastbootEraseAction, RambootOps},
+    ops::{CommandExecType, FastbootEraseAction, RambootOps},
     partition::{check_part_unique, GblDisk, PartitionIo},
     GblOps,
 };
@@ -572,11 +572,7 @@ where
     }
 
     /// Implementation for "fastboot oem gbl-sync-tasks".
-    async fn oem_sync_tasks(
-        &self,
-        mut _responder: impl InfoSender,
-        _res: &mut [u8],
-    ) -> CommandResult<()> {
+    async fn oem_sync_tasks(&self, mut _responder: impl InfoSender) -> CommandResult<()> {
         self.sync_all_blocks().await?;
         Ok(())
     }
@@ -938,12 +934,11 @@ where
         &mut self,
         cmd_str: &str,
         mut responder: impl InfoSender + OkaySender + FailSender,
-        res: &mut [u8],
     ) -> CommandResult<()> {
         let mut args = cmd_str.split(' ');
         let cmd = args.next().ok_or("Missing command")?;
         match cmd {
-            "gbl-sync-tasks" => self.oem_sync_tasks(responder, res).await,
+            "gbl-sync-tasks" => self.oem_sync_tasks(responder).await,
             "gbl-enable-async-task" => {
                 self.enable_async_task = true;
                 Ok(())
@@ -978,11 +973,7 @@ where
                 smash::stack_smash_demo(self.gbl_ops);
                 Err("Stack smash demo failed to restart system".into())
             }
-            _ => {
-                let mut dl = self.take_download();
-                let dl = dl.as_mut().map(|(v, sz)| &mut v[..*sz]).unwrap_or(&mut [][..]);
-                Ok(self.gbl_ops.fastboot_run_oem(cmd_str, dl, responder)?)
-            }
+            _ => Err("Command not found".into()),
         }
     }
 
@@ -1007,24 +998,20 @@ where
         Ok(self.gbl_ops.fastboot_set_lock(lock_type, lock_state)?)
     }
 
-    async fn is_command_allowed(
+    async fn command_exec(
         &mut self,
         args: impl Iterator<Item = &'_ CStr> + Clone,
-    ) -> CommandResult<()> {
-        let mut err: CommandError = "Command rejected by platform".into();
-        match self.gbl_ops.fastboot_is_command_allowed(
-            args,
+        responder: impl InfoSender + OkaySender + FailSender,
+    ) -> CommandResult<CommandExecType> {
+        let res = self.gbl_ops.fastboot_command_exec(
+            args.clone(),
             self.current_download_buffer
                 .as_mut()
                 .map_or(&mut [][..], |v| &mut v[..self.current_download_size]),
-            err.formatted_bytes().buffer(),
-        )? {
-            true => Ok(()),
-            _ => {
-                err.formatted_bytes().update_as_c_str()?;
-                Err(err)
-            }
-        }
+            responder,
+        )?;
+
+        Ok(res)
     }
 }
 
@@ -1234,7 +1221,7 @@ pub(crate) mod test {
         constants::KiB,
         constants::KERNEL_ALIGNMENT,
         ops::{
-            test::{into_refmut_bytes, slot, FakeGblOps, FakeGblOpsStorage},
+            test::{into_refmut_bytes, slot, FakeGblOps, FakeGblOpsStorage, SenderMessage},
             Partition, PartitionBuffer,
         },
         slots::SlotsMetadata,
@@ -1248,7 +1235,7 @@ pub(crate) mod test {
         mem::size_of,
         pin::{pin, Pin},
     };
-    use fastboot::{test_utils::TestUploadBuilder, MAX_RESPONSE_SIZE};
+    use fastboot::{test_utils::TestUploadBuilder, CommandExecType, MAX_RESPONSE_SIZE};
     use gbl_async::{block_on, poll, poll_n_times};
     use gbl_storage::GPT_GUID_LEN;
     use liberror::Error;
@@ -1716,8 +1703,17 @@ pub(crate) mod test {
         oem_cmd: &str,
         resp: impl InfoSender + OkaySender + FailSender,
     ) -> CommandResult<()> {
-        let mut res = [0u8; MAX_RESPONSE_SIZE];
-        fb.oem(oem_cmd, resp, &mut res[..]).await?;
+        let end = oem_cmd.len();
+        let mut cmd_bytes = [0u8; MAX_COMMAND_SIZE];
+        cmd_bytes[..end].clone_from_slice(oem_cmd.as_bytes());
+
+        // Replace ':' with NULL.
+        cmd_bytes.iter_mut().filter(|v| **v == b':').for_each(|v| *v = 0);
+        let _it = cmd_bytes[..end + 1]
+            .split_inclusive(|v| *v == 0)
+            .map(|v| CStr::from_bytes_until_nul(v).unwrap());
+
+        fb.oem(oem_cmd, resp).await?;
         Ok(())
     }
 
@@ -2534,7 +2530,7 @@ pub(crate) mod test {
             listener.dump_usb_out_queue()
         );
 
-        assert_eq!(gbl_ops.oem_cmd_download, vec![0x55u8; 0x1000]);
+        assert_eq!(gbl_ops.command_exec_download, vec![0x55u8; 0x1000]);
     }
 
     #[test]
@@ -3811,18 +3807,119 @@ pub(crate) mod test {
     }
 
     #[test]
-    fn test_fastboot_is_command_allowed() {
+    fn test_fastboot_command_exec_custom_impl() {
+        let storage = FakeGblOpsStorage::default();
+        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut download_trace = vec![];
+        let mut handler = |cmd: Vec<String>, download: &mut [u8]| {
+            download_trace.push(download.to_vec());
+            match cmd.join(":").as_str() {
+                "getvar:custom_test_okay" => Ok(CommandExecType::CustomImpl),
+                "getvar:custom_test_fail" => Ok(CommandExecType::CustomImpl),
+                _ => Ok(CommandExecType::DefaultImpl),
+            }
+        };
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        gbl_ops.command_exec_send_messages = vec![
+            vec![
+                SenderMessage::Info("okay info 1".to_string()),
+                SenderMessage::Info("okay info 2".to_string()),
+                SenderMessage::Okay("ok".to_string()),
+            ],
+            vec![
+                SenderMessage::Info("fail info".to_string()),
+                SenderMessage::Fail("fail".to_string()),
+            ],
+        ]
+        .into();
+        gbl_ops.fastboot_command_exec_handler = Some(&mut handler);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+        listener.add_usb_input(b"getvar:custom_test_okay");
+        listener.add_usb_input(b"getvar:custom_test_fail");
+        listener.add_usb_input(b"continue");
+        block_on(run_gbl_fastboot_stack::<2>(
+            &mut gbl_ops,
+            buffers,
+            Some(&mut TestLocalSession::default()),
+            Some(usb),
+            Some(tcp),
+            Default::default(),
+        ));
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"INFOokay info 1",
+                b"INFOokay info 2",
+                b"OKAYok",
+                b"INFOfail info",
+                b"FAILfail",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+
+        assert_eq!(download_trace, vec![vec![], vec![], vec![]]);
+    }
+
+    #[test]
+    fn test_fastboot_command_exec_custom_no_reply() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", [0u8; KiB!(4)]);
         let buffers = vec![vec![0u8; KiB!(1)]; 1];
         let mut download_trace = vec![];
-        let mut handler = |cmd: Vec<String>, download: &mut [u8], out_msg: &mut [u8]| {
+        let mut handler = |cmd: Vec<String>, download: &mut [u8]| {
             download_trace.push(download.to_vec());
-            snprintf!(out_msg, "Command rejected.\0");
-            Ok(cmd.join(":") != "getvar:all")
+            match cmd.join(":").as_str() {
+                "getvar:custom_test_no_reply" => Ok(CommandExecType::CustomImpl),
+                _ => Ok(CommandExecType::DefaultImpl),
+            }
         };
         let mut gbl_ops = FakeGblOps::new(&storage);
-        gbl_ops.fastboot_is_command_allowed_handler = Some(&mut handler);
+        gbl_ops.fastboot_command_exec_handler = Some(&mut handler);
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+        listener.add_usb_input(b"getvar:custom_test_no_reply");
+        listener.add_usb_input(b"continue");
+        block_on(run_gbl_fastboot_stack::<2>(
+            &mut gbl_ops,
+            buffers,
+            Some(&mut TestLocalSession::default()),
+            Some(usb),
+            Some(tcp),
+            Default::default(),
+        ));
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"FAILCustom implementation didn't okay/fail.",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+
+        assert_eq!(download_trace, vec![vec![], vec![]]);
+    }
+
+    #[test]
+    fn test_fastboot_command_exec() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device(c"boot_a", [0u8; KiB!(4)]);
+        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut download_trace = vec![];
+        let mut handler = |cmd: Vec<String>, download: &mut [u8]| {
+            download_trace.push(download.to_vec());
+            match cmd.join(":").as_str() {
+                "getvar:all" => Ok(CommandExecType::Prohibited),
+                _ => Ok(CommandExecType::DefaultImpl),
+            }
+        };
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        gbl_ops.fastboot_command_exec_handler = Some(&mut handler);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
         let download_data = &[0xaau8; 0x400];
@@ -3846,7 +3943,7 @@ pub(crate) mod test {
                 b"DATA00000400",
                 b"OKAY",
                 b"OKAY",
-                b"FAILCommand rejected.",
+                b"FAILCommand not allowed.",
                 b"INFOSyncing storage...",
                 b"OKAY",
             ]),
