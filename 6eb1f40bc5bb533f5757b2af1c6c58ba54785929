@@ -1,5 +1,46 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1391faac_b8f67c58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3735963
+      },
+      "writtenOn": "2025-09-12T17:12:45Z",
+      "side": 1,
+      "message": "Why executable perms for gbl/docs/gbl_fit.md file?",
+      "revId": "6eb1f40bc5bb533f5757b2af1c6c58ba54785929",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe8455b_6d7f3a2f",
+        "filename": "gbl/docs/gbl_fit.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3735963
+      },
+      "writtenOn": "2025-09-12T17:12:45Z",
+      "side": 1,
+      "message": "duplicate",
+      "range": {
+        "startLine": 21,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "6eb1f40bc5bb533f5757b2af1c6c58ba54785929",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
