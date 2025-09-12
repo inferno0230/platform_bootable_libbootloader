@@ -46,13 +46,12 @@ typedef struct _GBL_EFI_FASTBOOT_PROTOCOL {
   CHAR8                                         SerialNumber[GBL_EFI_FASTBOOT_SERIAL_NUMBER_MAX_LEN_UTF8];
   GBL_EFI_FASTBOOT_GET_VAR                      GetVar;
   GBL_EFI_FASTBOOT_GET_VAR_ALL                  GetVarAll;
-  GBL_EFI_FASTBOOT_RUN_OEM_FUNCTION             RunOemFunction;
   GBL_EFI_FASTBOOT_GET_STAGED                   GetStaged;
   GBL_EFI_FASTBOOT_SET_LOCK                     SetLock;
   GBL_EFI_FASTBOOT_GET_LOCK                     GetLock;
   GBL_EFI_FASTBOOT_VENDOR_ERASE                 VendorErase;
   GBL_EFI_FASTBOOT_SHOULD_STOP_IN_FASTBOOT      ShouldStopInFastboot;
-  GBL_EFI_FASTBOOT_IS_COMMAND_ALLOWED           IsCommandAllowed;
+  GBL_EFI_FASTBOOT_COMMAND_EXEC                 CommandExec;
   GBL_EFI_FASTBOOT_START_LOCAL_SESSION          StartLocalSession;
   GBL_EFI_FASTBOOT_UPDATE_LOCAL_SESSION         UpdateLocalSession;
   GBL_EFI_FASTBOOT_CLOSE_LOCAL_SESSION          CloseLocalSession;
@@ -83,11 +82,6 @@ See [`GBL_EFI_FASTBOOT_PROTOCOL.GetVar()`](#gbl_efi_fastboot_protocolgetvar).
 Iterates all combinations of arguments and values for all fastboot variables.
 See [`GBL_EFI_FASTBOOT_PROTOCOL.GetVarAll()`](#gbl_efi_fastboot_protocolgetvarall).
 
-**RunOemFunction**
-
-Runs an OEM-defined command on the device.
-See [`GBL_EFI_FASTBOOT_PROTOCOL.RunOemFunction()`](#gbl_efi_fastboot_protocolrunoemfunction).
-
 **GetStaged**
 
 Read OEM provided payload for uploading to fastboot host by command
@@ -115,10 +109,10 @@ See [`GBL_EFI_FASTBOOT_PROTOCOL.VendorErase()`](#gbl_efi_fastboot_protocolvendor
 Checks whether boot should stop in fastboot mode. See
 [`GBL_EFI_FASTBOOT_PROTOCOL.ShouldStopInFastboot()`](#gbl_efi_fastboot_protocolshouldstopinfastboot)
 
-**IsCommandAllowed**
+**CommandExec**
 
-Checks if a fastboot command is allowed by the platform.
-See [`GBL_EFI_FASTBOOT_PROTOCOL.IsCommandAllowed()`](#gbl_efi_fastboot_protocoliscommandallowed).
+Allows custom overriding of fastboot commands.
+See [`GBL_EFI_FASTBOOT_PROTOCOL.CommandExec()`](#gbl_efi_fastboot_protocolcommandexec).
 
 **StartLocalSession**
 
@@ -697,26 +691,26 @@ button press is active. In particular, if the device supports
 
 Any errors should cause a return value of `false`.
 
-## `GBL_EFI_FASTBOOT_PROTOCOL.IsCommandAllowed()`
+## `GBL_EFI_FASTBOOT_PROTOCOL.CommandExec()`
 
 ### Summary
 
-Checks whether a fastboot command is allowed.
+Allows for command filtering and implementation override.
 
 ### Prototype
 
 ```c
 typedef
 EFI_STATUS
-(EFIAPI * GBL_EFI_FASTBOOT_IS_COMMAND_ALLOWED)(
+(EFIAPI * GBL_EFI_FASTBOOT_COMMAND_EXEC)(
     IN GBL_EFI_FASTBOOT_PROTOCOL* Self,
-    IN UINTN                      NumArgs,
-    IN CONST CHAR8* CONST*        Args,
-    IN UINTN                      DownloadDataLen,
-    IN UINT8*                     DownloadData,
-    OUT BOOLEAN                   *Allowed,
-    IN UINTN                      MsgBufSize,
-    OUT CHAR8*                    MsgBuf,
+    IN UINTN                              NumArgs,
+    IN CONST CHAR8* CONST*                Args,
+    IN UINTN                              DownloadDataLen,
+    IN UINT8*                             DownloadData,
+    OUT EFI_FASTBOOT_COMMAND_EXEC_RESULT* Implementation,
+    IN UINTN                              MsgBufSize,
+    OUT CHAR8*                            MsgBuf,
 );
 ```
 
@@ -724,7 +718,8 @@ EFI_STATUS
 
 *Self*
 
-A pointer to the [`GBL_EFI_FASTBOOT_PROTOCOL`](#protocol-interface-structure) instance.
+A pointer to the [`GBL_EFI_FASTBOOT_PROTOCOL`](#protocol-interface-structure)
+instance.
 
 *NumArgs*
 
@@ -746,9 +741,16 @@ The size of the download data in `DownloadData`.
 `DownloadData` and `DownloadDataLen` provide additional context for commands
 such as `fastboot flash`.
 
-*Allowed*
+*Implementation*
 
-On exit, set to TRUE if the command is allowed. Set to FALSE otherwise.
+On exit, set to one of the values:
+* EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED - command is not allowed
+* EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL - GBL should use default
+implementation to handle the command. This is the initial value when the
+function is called. So there is no need to set it if it is the desired return
+value. Function can just return `EFI_SUCCESS` in this case.
+* EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL - GBL should ignore the command
+since custom implementation was used
 
 *MsgBufSize*
 
@@ -760,20 +762,49 @@ On exit, stores a NULL-terminated UTF-8 output message.
 
 ### Description
 
-`IsCommandAllowed()` queries whether a fastboot command is allowed by the
-platform. When command is not allowed, firmware can output an optional
-NULL-terminated message in `MsgBuf`.
+`CommandExec()` queries whether a fastboot command is allowed and what
+implementation to use. When command is not allowed, firmware can output an
+optional NULL-terminated message in `MsgBuf`.
 
 It's up to the caller to decide how to proceed in the case of error, i.e base
 on the level of security requirement.
+
+When default implementation requested. GBL will run default implementation to
+handle the command.
+
+When custom implementation indicated. GBL assume there is an override and the
+command was handled.
 
 ### Status Codes Returned
 
 | Return Code             | Semantics                                          |
 |:------------------------|:---------------------------------------------------|
 | `EFI_SUCCESS`           | The call completed successfully.                   |
-| `EFI_INVALID_PARAMETER` | `Command` or `Allowed` or `MsgBuf` is NULL. `DownloadDataLen` is non-zero but `DownloadData` is NULL. |
+| `EFI_INVALID_PARAMETER` | `Command` or `Implementation` or `MsgBuf` is NULL. `DownloadDataLen` is non-zero but `DownloadData` is NULL. |
 | `EFI_DEVICE_ERROR`      | An internal error occurred. |
+
+### Related Definitions
+
+```c
+typedef enum EFI_FASTBOOT_COMMAND_EXEC_RESULT {
+  EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED,
+  EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
+  EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL,
+} EFI_FASTBOOT_COMMAND_EXEC_RESULT;
+```
+
+*EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED* - indicates that command is not
+allowed. And GBL will handle communicating it to the user. This is a convenience
+common case and GBL will send generic error message. This can also be done via
+`EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL`.
+
+*EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL* - GBL will use its own default
+implementation to handle the command.
+
+*EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL* - command is handled by running
+custom implementation. Vendors firmware is responsible for the implementation to
+finish running before returning this value. GBL will ignore the command assuming
+it has been handled.
 
 ## `GBL_EFI_FASTBOOT_PROTOCOL.StartLocalSession()`
 

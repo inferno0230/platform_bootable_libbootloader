@@ -22,8 +22,9 @@ use core::{ffi::CStr, fmt::Write};
 pub use efi::protocol::{gbl_efi_image_loading::EfiImageBufferInfo, Revision, Versioned};
 use efi_types::{
     EfiInputKey, EfiTimestampProperties, GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus,
-    GblEfiAvbPartition, GblEfiAvbVerificationResult, GblEfiFastbootEraseAction,
-    GblEfiFastbootMessageType, GblEfiImageInfo, GblEfiVerifiedDeviceTree,
+    GblEfiAvbPartition, GblEfiAvbVerificationResult, GblEfiFastbootCommandExecResult,
+    GblEfiFastbootEraseAction, GblEfiFastbootMessageType, GblEfiImageInfo,
+    GblEfiVerifiedDeviceTree,
 };
 use liberror::Result;
 use mockall::mock;
@@ -383,13 +384,13 @@ pub mod gbl_efi_fastboot {
             unimplemented!()
         }
 
-        /// Protocol<'_, GblFastbootProtocol>::is_command_allowed()`
-        pub fn is_command_allowed<'a>(
+        /// Protocol<'_, GblFastbootProtocol>::command_exec()`
+        pub fn command_exec<'a>(
             &self,
             _: impl Iterator<Item = &'a CStr> + Clone,
             _: &mut [u8],
-            _: &mut [u8],
-        ) -> Result<bool> {
+            _: impl FnMut(GblEfiFastbootMessageType, &str) -> Result<()>,
+        ) -> Result<GblEfiFastbootCommandExecResult> {
             unimplemented!()
         }
     }

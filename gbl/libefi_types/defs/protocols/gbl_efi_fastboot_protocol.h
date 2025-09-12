@@ -51,13 +51,18 @@ typedef EfiStatus (*FastbootMessageSender)(void* context,
                                            const char* msg, size_t msg_len);
 
 static const uint64_t GBL_EFI_FASTBOOT_PROTOCOL_REVISION =
-    GBL_PROTOCOL_REVISION(0, 1);
+    GBL_PROTOCOL_REVISION(0, 2);
 
 EFI_ENUM(GBL_EFI_FASTBOOT_ERASE_ACTION, GblEfiFastbootEraseAction, uint32_t,
          // Treats the partition as a physical on disk partition and erases it.
          GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION,
          // Ignores the partition.
          GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP);
+
+EFI_ENUM(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT, GblEfiFastbootCommandExecResult,
+         uint32_t, GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED,
+         GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
+         GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL);
 
 typedef struct GblEfiFastbootProtocol {
   uint64_t revision;
@@ -72,6 +77,7 @@ typedef struct GblEfiFastbootProtocol {
                            GetVarAllCallback cb);
 
   // Fastboot oem function methods
+  // TODO(sergii) REMOVE
   EfiStatus (*run_oem_function)(struct GblEfiFastbootProtocol* self,
                                 const char* cmd, size_t len,
                                 uint8_t* download_buffer,
@@ -93,11 +99,11 @@ typedef struct GblEfiFastbootProtocol {
                             const uint8_t* part_name, size_t part_name_len,
                             GblEfiFastbootEraseAction* action);
   bool (*should_stop_in_fastboot)(struct GblEfiFastbootProtocol* self);
-  EfiStatus (*is_command_allowed)(struct GblEfiFastbootProtocol* self,
-                                  size_t num_args, const char* const* args,
-                                  size_t download_data_len,
-                                  uint8_t* download_data, bool* allowed,
-                                  size_t msg_buf_size, uint8_t* msg_buf);
+  EfiStatus (*command_exec)(struct GblEfiFastbootProtocol* self,
+                            size_t num_args, const char* const* args,
+                            size_t download_data_len, uint8_t* download_data,
+                            GblEfiFastbootCommandExecResult* implementation,
+                            FastbootMessageSender sender, void* ctx);
 
   // Local session methods
   EfiStatus (*start_local_session)(struct GblEfiFastbootProtocol* self,
