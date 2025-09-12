@@ -39,7 +39,7 @@ use libutils::aligned_subslice;
 pub use avb::{
     CertPermanentAttributes, IoError as AvbIoError, IoResult as AvbIoResult, SHA256_DIGEST_SIZE,
 };
-pub use fastboot::{FailSender, InfoSender, LockState, LockType, OkaySender};
+pub use fastboot::{CommandExecType, FailSender, InfoSender, LockState, LockType, OkaySender};
 pub use gbl_storage::{BlockIo, Disk, Gpt};
 use liberror::Error;
 pub use slots::{Slot, SlotsMetadata};
@@ -506,26 +506,6 @@ pub trait GblOps<'a, 'd> {
     /// Ok(LockState::Locked) if locked, Ok(LockState::Unlocked) if unlocked.
     fn fastboot_get_lock(&mut self, lock_type: LockType) -> Result<LockState, Error>;
 
-    /// Executes a fastboot oem command.
-    ///
-    /// # Args
-    ///
-    /// * `cmd`: The oem command string.
-    /// * `download`: The most recent download data.
-    /// * `sender`: An implementation that provides APIs for sending fastboot OKAY/FAIL/INFO
-    ///   messages.
-    ///
-    /// * If implementation does not attempt to return, it should send an OKAY or FAIL message via
-    /// sender to prevent the host from waiting for device response.
-    /// * If implementation returns without sending OKAY/FAIL message, GBL fastboot will send the
-    ///   message depending on the return result.
-    fn fastboot_run_oem(
-        &mut self,
-        cmd: &str,
-        download: &mut [u8],
-        sender: impl InfoSender + OkaySender + FailSender,
-    ) -> Result<(), Error>;
-
     /// Reads out data staged by the platform to upload to the host during `fastboot get_staged`.
     ///
     /// # Args
@@ -548,16 +528,16 @@ pub trait GblOps<'a, 'd> {
     ///
     /// * `args`: An iterator of CStrs. The first one is the command, followed by arguments.
     /// * `download`: The current downloaded data.
-    /// * `out_msg`: Buffer for optionally constructing a UTF8 message in the case the command is
-    ///   not allowed.
+    /// * `sender`: An implementation that provides APIs for sending fastboot OKAY/FAIL/INFO
+    ///   messages.
     ///
     /// Returns Ok((true, _)) if allowed, Ok((false, <msg>)) if disallowed.
-    fn fastboot_is_command_allowed<'arg>(
+    fn fastboot_command_exec<'arg>(
         &mut self,
         args: impl Iterator<Item = &'arg CStr> + Clone,
         download: &mut [u8],
-        out_msg: &mut [u8],
-    ) -> Result<bool, Error>;
+        sender: impl InfoSender + OkaySender + FailSender,
+    ) -> Result<CommandExecType, Error>;
 
     /// Returns a [SlotsMetadata] for the platform.
     fn slots_metadata(&mut self) -> Result<SlotsMetadata, Error>;
@@ -954,16 +934,6 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         unreachable!();
     }
 
-    fn fastboot_run_oem(
-        &mut self,
-        _: &str,
-        _: &mut [u8],
-        _: impl InfoSender + OkaySender + FailSender,
-    ) -> Result<(), Error> {
-        // Ramboot should not need this.
-        unreachable!();
-    }
-
     fn fastboot_get_staged(&mut self, _: &mut [u8]) -> Result<(usize, usize), Error> {
         // Ramboot should not need this.
         unreachable!();
@@ -984,12 +954,12 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         unreachable!();
     }
 
-    fn fastboot_is_command_allowed<'arg>(
+    fn fastboot_command_exec<'arg>(
         &mut self,
         _: impl Iterator<Item = &'arg CStr> + Clone,
         _: &mut [u8],
-        _: &mut [u8],
-    ) -> Result<bool, Error> {
+        _: impl InfoSender + OkaySender + FailSender,
+    ) -> Result<CommandExecType, Error> {
         // Ramboot should not need this.
         unreachable!();
     }
@@ -1180,9 +1150,6 @@ pub(crate) mod test {
         /// For returned by `avf_is_supported`
         pub avf_is_supported: bool,
 
-        /// Download data seen by the most recent oem command
-        pub oem_cmd_download: Vec<u8>,
-
         /// Handler of `fastboot_get_staged`
         pub get_staged_handler:
             Option<&'a mut dyn FnMut(&mut [u8]) -> Result<(usize, usize), Error>>,
@@ -1211,9 +1178,12 @@ pub(crate) mod test {
         pub vendor_erase_handler:
             Option<&'a mut dyn FnMut(&str) -> Result<FastbootEraseAction, Error>>,
 
-        /// Handler for `Self::fastboot_is_command_allowed`.
-        pub fastboot_is_command_allowed_handler:
-            Option<&'a mut dyn FnMut(Vec<String>, &mut [u8], &mut [u8]) -> Result<bool, Error>>,
+        /// Handler for `Self::fastboot_command_exec`.
+        pub fastboot_command_exec_handler:
+            Option<&'a mut dyn FnMut(Vec<String>, &mut [u8]) -> Result<CommandExecType, Error>>,
+
+        /// Download data seen by the most recent command_exec command
+        pub command_exec_download: Vec<u8>,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -1609,19 +1579,6 @@ pub(crate) mod test {
             Ok(())
         }
 
-        fn fastboot_run_oem(
-            &mut self,
-            cmd: &str,
-            download: &mut [u8],
-            mut sender: impl InfoSender + OkaySender + FailSender,
-        ) -> Result<(), Error> {
-            self.oem_cmd_download = download.to_vec();
-            match cmd {
-                "test-oem" => block_on(sender.send_info(Self::GBL_OEM_CMD_INFO_MSG)),
-                _ => Err(Error::NotFound),
-            }
-        }
-
         fn fastboot_get_staged(&mut self, out: &mut [u8]) -> Result<(usize, usize), Error> {
             (self.get_staged_handler.as_mut().unwrap())(out)
         }
@@ -1646,17 +1603,18 @@ pub(crate) mod test {
                 .unwrap_or(Ok(FastbootEraseAction::EraseAsPhysicalPartition))
         }
 
-        fn fastboot_is_command_allowed<'arg>(
+        fn fastboot_command_exec<'arg>(
             &mut self,
             args: impl Iterator<Item = &'arg CStr> + Clone,
             download: &mut [u8],
-            out_msg: &mut [u8],
-        ) -> Result<bool, Error> {
+            _sender: impl InfoSender + OkaySender + FailSender,
+        ) -> Result<CommandExecType, Error> {
             let args = args.map(|v| v.to_str().unwrap());
-            self.fastboot_is_command_allowed_handler
+            self.command_exec_download = download.to_vec();
+            self.fastboot_command_exec_handler
                 .as_mut()
-                .map(|v| v(args.map(|v| String::from(v)).collect::<Vec<_>>(), download, out_msg))
-                .unwrap_or(Ok(true))
+                .map(|v| v(args.map(|v| String::from(v)).collect::<Vec<_>>(), download))
+                .unwrap_or(Ok(CommandExecType::DefaultImpl))
         }
 
         fn slots_metadata(&mut self) -> Result<SlotsMetadata, Error> {
