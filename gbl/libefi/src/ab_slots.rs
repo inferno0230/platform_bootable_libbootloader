@@ -145,10 +145,10 @@ mod test {
     use crate::EfiEntry;
     use core::{ops::DerefMut, time::Duration};
     use efi_types::{
-        EfiStatus, GblEfiABSlotProtocol, GblEfiBootMode, GblEfiSlotInfo, GblEfiSlotMetadataBlock,
-        GblEfiUnbootableReason, EFI_STATUS_INVALID_PARAMETER, EFI_STATUS_SUCCESS,
-        GBL_EFI_BOOT_MODE_NORMAL as MODE_NORMAL, GBL_EFI_SLOT_MERGE_STATUS_NONE,
-        GBL_EFI_UNBOOTABLE_REASON_UNKNOWN_REASON,
+        EfiStatus, GblEfiABSlotProtocol, GblEfiBootMode, GblEfiFastbootCommandExecResult,
+        GblEfiSlotInfo, GblEfiSlotMetadataBlock, GblEfiUnbootableReason,
+        EFI_STATUS_INVALID_PARAMETER, EFI_STATUS_SUCCESS, GBL_EFI_BOOT_MODE_NORMAL as MODE_NORMAL,
+        GBL_EFI_SLOT_MERGE_STATUS_NONE, GBL_EFI_UNBOOTABLE_REASON_UNKNOWN_REASON,
     };
     use gbl::{
         ops::{
@@ -450,12 +450,12 @@ mod test {
             unimplemented!()
         }
 
-        fn fastboot_is_command_allowed<'arg>(
+        fn fastboot_command_exec<'arg>(
             &mut self,
             _: impl Iterator<Item = &'arg CStr> + Clone,
             _: &mut [u8],
             _: &mut [u8],
-        ) -> Result<bool> {
+        ) -> Result<GblEfiFastbootCommandExecResult> {
             unimplemented!()
         }
 

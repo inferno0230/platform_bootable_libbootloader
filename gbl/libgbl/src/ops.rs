@@ -30,6 +30,7 @@ pub use crate::{constants::Partition, image_buffer::ImageBuffer};
 pub use abr::{set_one_shot_bootloader, set_one_shot_recovery, Ops as AbrOps, SlotIndex};
 use bytes::buf::UninitSlice;
 use core::{ffi::CStr, fmt::Write, num::NonZeroUsize, ops::DerefMut, result::Result};
+use efi_types::GblEfiFastbootCommandExecResult;
 use gbl_async::block_on;
 use libprofile::ProfileBackend;
 #[cfg(feature = "fuchsia")]
@@ -552,12 +553,12 @@ pub trait GblOps<'a, 'd> {
     ///   not allowed.
     ///
     /// Returns Ok((true, _)) if allowed, Ok((false, <msg>)) if disallowed.
-    fn fastboot_is_command_allowed<'arg>(
+    fn fastboot_command_exec<'arg>(
         &mut self,
         args: impl Iterator<Item = &'arg CStr> + Clone,
         download: &mut [u8],
         out_msg: &mut [u8],
-    ) -> Result<bool, Error>;
+    ) -> Result<GblEfiFastbootCommandExecResult, Error>;
 
     /// Returns a [SlotsMetadata] for the platform.
     fn slots_metadata(&mut self) -> Result<SlotsMetadata, Error>;
@@ -984,12 +985,12 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         unreachable!();
     }
 
-    fn fastboot_is_command_allowed<'arg>(
+    fn fastboot_command_exec<'arg>(
         &mut self,
         _: impl Iterator<Item = &'arg CStr> + Clone,
         _: &mut [u8],
         _: &mut [u8],
-    ) -> Result<bool, Error> {
+    ) -> Result<GblEfiFastbootCommandExecResult, Error> {
         // Ramboot should not need this.
         unreachable!();
     }
@@ -1017,6 +1018,7 @@ pub(crate) mod test {
         ops::{Deref, DerefMut},
         time::Duration,
     };
+    use efi_types::GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL;
     use fdt::Fdt;
     use gbl_async::block_on;
     use gbl_storage::{new_gpt_max, Disk, GptMax, RamBlockIo};
@@ -1211,9 +1213,14 @@ pub(crate) mod test {
         pub vendor_erase_handler:
             Option<&'a mut dyn FnMut(&str) -> Result<FastbootEraseAction, Error>>,
 
-        /// Handler for `Self::fastboot_is_command_allowed`.
-        pub fastboot_is_command_allowed_handler:
-            Option<&'a mut dyn FnMut(Vec<String>, &mut [u8], &mut [u8]) -> Result<bool, Error>>,
+        /// Handler for `Self::fastboot_command_exec`.
+        pub fastboot_command_exec_handler: Option<
+            &'a mut dyn FnMut(
+                Vec<String>,
+                &mut [u8],
+                &mut [u8],
+            ) -> Result<GblEfiFastbootCommandExecResult, Error>,
+        >,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -1646,17 +1653,17 @@ pub(crate) mod test {
                 .unwrap_or(Ok(FastbootEraseAction::EraseAsPhysicalPartition))
         }
 
-        fn fastboot_is_command_allowed<'arg>(
+        fn fastboot_command_exec<'arg>(
             &mut self,
             args: impl Iterator<Item = &'arg CStr> + Clone,
             download: &mut [u8],
             out_msg: &mut [u8],
-        ) -> Result<bool, Error> {
+        ) -> Result<GblEfiFastbootCommandExecResult, Error> {
             let args = args.map(|v| v.to_str().unwrap());
-            self.fastboot_is_command_allowed_handler
+            self.fastboot_command_exec_handler
                 .as_mut()
                 .map(|v| v(args.map(|v| String::from(v)).collect::<Vec<_>>(), download, out_msg))
-                .unwrap_or(Ok(true))
+                .unwrap_or(Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL))
         }
 
         fn slots_metadata(&mut self) -> Result<SlotsMetadata, Error> {

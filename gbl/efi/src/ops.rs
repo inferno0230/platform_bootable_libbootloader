@@ -45,10 +45,12 @@ use efi::{
 };
 use efi_types::{
     EfiInputKey, GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus, GblEfiAvbProperty,
-    GblEfiAvbVerificationResult, GblEfiBootMode, GblEfiDeviceTreeMetadata, GblEfiImageInfo,
-    GblEfiVerifiedDeviceTree, GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION,
-    GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP, GBL_EFI_FASTBOOT_MESSAGE_TYPE_FAIL,
-    GBL_EFI_FASTBOOT_MESSAGE_TYPE_INFO, GBL_EFI_FASTBOOT_MESSAGE_TYPE_OKAY, PARTITION_NAME_LEN_U16,
+    GblEfiAvbVerificationResult, GblEfiBootMode, GblEfiDeviceTreeMetadata,
+    GblEfiFastbootCommandExecResult, GblEfiImageInfo, GblEfiVerifiedDeviceTree,
+    GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
+    GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION, GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP,
+    GBL_EFI_FASTBOOT_MESSAGE_TYPE_FAIL, GBL_EFI_FASTBOOT_MESSAGE_TYPE_INFO,
+    GBL_EFI_FASTBOOT_MESSAGE_TYPE_OKAY, PARTITION_NAME_LEN_U16,
 };
 use fdt::Fdt;
 use gbl_async::block_on;
@@ -806,20 +808,20 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         }
     }
 
-    fn fastboot_is_command_allowed<'arg>(
+    fn fastboot_command_exec<'arg>(
         &mut self,
         args: impl Iterator<Item = &'arg CStr> + Clone,
         download: &mut [u8],
         out_msg: &mut [u8],
-    ) -> Result<bool> {
+    ) -> Result<GblEfiFastbootCommandExecResult> {
         match self
             .efi_entry
             .system_table()
             .boot_services()
             .find_first_and_open::<GblFastbootProtocol>()
         {
-            Ok(v) => v.is_command_allowed(args, download, out_msg),
-            Err(Error::NotFound) => Ok(true),
+            Ok(v) => v.command_exec(args, download, out_msg),
+            Err(Error::NotFound) => Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL),
             Err(e) => Err(e),
         }
     }

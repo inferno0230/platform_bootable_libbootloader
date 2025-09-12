@@ -27,6 +27,7 @@ rust_library(
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
         "@gbl//libasync",
+        "@gbl//libefi_types",
         "@gbl//liberror",
         "@gbl//libutils",
     ],

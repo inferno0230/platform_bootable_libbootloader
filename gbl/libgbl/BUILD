@@ -64,6 +64,7 @@ rust_library(
         "@gbl//libbootparams",
         "@gbl//libbuild_number",
         "@gbl//libdttable",
+        "@gbl//libefi_types",
         "@gbl//liberror",
         "@gbl//libfastboot",
         "@gbl//libfdt",

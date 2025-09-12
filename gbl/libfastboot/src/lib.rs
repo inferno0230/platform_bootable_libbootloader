@@ -72,6 +72,11 @@ use core::{
     fmt::{Debug, Display, Formatter, Write},
     str::{from_utf8, Split},
 };
+use efi_types::{
+    GblEfiFastbootCommandExecResult, GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL,
+    GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
+    GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED,
+};
 use gbl_async::{block_on, yield_now};
 use liberror::{Error, Result};
 use libutils::{snprintf, FormattedBytes};
@@ -465,14 +470,13 @@ pub trait FastbootImplementation {
         lock_state: LockState,
     ) -> CommandResult<()>;
 
-    /// Checks whether a command is allowed.
+    /// Checks whether a command is allowed and if to use custom implementation or default.
     ///
-    /// Returns Ok(()) if command is allowed.
-    /// Returns Err(e) otherweise.
-    async fn is_command_allowed(
+    /// Returns GblEfiFastbootCommandExecResult
+    async fn command_exec(
         &mut self,
         args: impl Iterator<Item = &'_ CStr> + Clone,
-    ) -> CommandResult<()>;
+    ) -> CommandResult<GblEfiFastbootCommandExecResult>;
 
     // TODO(b/322540167): Add methods for other commands.
 }
@@ -1074,9 +1078,23 @@ pub async fn process_next_command(
         return Ok(false);
     };
     let (cmd_c_args, cmd_len) = cmd_to_c_string_args(&mut packet[..]);
-    if let Err(e) = fb_impl.is_command_allowed(cmd_c_args).await {
-        transport.send_packet(fastboot_fail!(packet, "{}", e.to_str())).await?;
-        return Ok(false);
+    match fb_impl.command_exec(cmd_c_args).await {
+        Err(e) => {
+            transport.send_packet(fastboot_fail!(packet, "{}", e.to_str())).await?;
+            return Ok(false);
+        }
+        Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL) => (),
+        Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL) => return Ok(false),
+        Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED) => {
+            transport.send_packet(fastboot_fail!(packet, "Command rejected.",)).await?;
+            return Ok(false);
+        }
+        Ok(val) => {
+            transport
+                .send_packet(fastboot_fail!(packet, "Invalid command exec result: {:?}", val))
+                .await?;
+            return Ok(false);
+        }
     }
     packet[..cmd_len].iter_mut().filter(|v| **v == 0).for_each(|v| *v = b':');
     let cmd_str = from_utf8(&packet[..cmd_size]).unwrap();
@@ -1201,8 +1219,8 @@ mod test {
         active_slot: Option<String>,
         boot_result: Option<CommandResult<()>>,
         last_set_lock_call: Option<(LockType, LockState)>,
-        is_command_allowed_args: String,
-        is_command_allowed: Option<CommandResult<()>>,
+        command_exec_args: String,
+        command_exec_res: Option<CommandResult<GblEfiFastbootCommandExecResult>>,
     }
 
     impl FastbootImplementation for FastbootTest {
@@ -1327,13 +1345,15 @@ mod test {
             Ok(())
         }
 
-        async fn is_command_allowed(
+        async fn command_exec(
             &mut self,
             args: impl Iterator<Item = &'_ CStr> + Clone,
-        ) -> CommandResult<()> {
-            self.is_command_allowed_args =
+        ) -> CommandResult<GblEfiFastbootCommandExecResult> {
+            self.command_exec_args =
                 args.map(|v| String::from(v.to_str().unwrap())).collect::<Vec<_>>().join(":");
-            self.is_command_allowed.take().unwrap_or(Ok(()))
+            self.command_exec_res
+                .take()
+                .unwrap_or(Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL))
         }
     }
 
@@ -2057,13 +2077,13 @@ mod test {
     }
 
     #[test]
-    fn test_is_command_allowed() {
+    fn test_command_exec() {
         let mut fastboot_impl: FastbootTest = Default::default();
-        fastboot_impl.is_command_allowed = Some(Err("test".into()));
+        fastboot_impl.command_exec_res = Some(Err("test".into()));
         let mut transport = TestTransport::new();
         transport.add_input(b"getvar:all");
         block_on(process_next_command(&mut transport, &mut fastboot_impl)).unwrap();
         assert_eq!(transport.out_queue, VecDeque::<Vec<u8>>::from([b"FAILtest".into()]));
-        assert_eq!(&fastboot_impl.is_command_allowed_args, "getvar:all");
+        assert_eq!(&fastboot_impl.command_exec_args, "getvar:all");
     }
 }
