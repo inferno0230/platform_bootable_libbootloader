@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e28c8785_cd707c97",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-12T19:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3e32460_3fc7e086",
+      "range": {
+        "startLine": 649,
+        "startChar": 45,
+        "endLine": 649,
+        "endChar": 54
+      },
+      "revId": "711d14295f47deaa3002b9beadc9cc5cca82ed88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52ea44b0_5bb14bb5",
@@ -77,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2504adae_f6e11ef0",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-12T19:30:43Z",
+      "side": 1,
+      "message": "Great call. I haven\u0027t noticed rollback stuff is already handled for Fuchsia, my bad. Moved `update_rollback_indexes` into GBL `avb_ops`, and re-used for both Fuchsia and Android.\n\n\u003e IMO we might as well put it here now to make it simpler to add cert support in the future if we want\n\nDone so. Now `update_rollback_indexes` inside GBL `avb_ops` is handling both.",
+      "parentUuid": "52ea44b0_5bb14bb5",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "711d14295f47deaa3002b9beadc9cc5cca82ed88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "560d32b2_88ddd306",
         "filename": "gbl/libgbl/src/android_boot/vboot.rs",
         "patchSetId": 2
@@ -88,6 +136,30 @@
       "writtenOn": "2025-09-11T21:04:53Z",
       "side": 1,
       "message": "I think we want to take a `GblAvbOps` here, not a `GblOps`. IIUC `GblOps` is the thin wrapper around the specific platform implementations, whereas `GblAvbOps` holds more of the high-level logic - in this case, the logic to continue as a no-op on dev boards if rollbacks aren\u0027t implemented.\n\n(This is admittedly pretty confusing and too easy to get wrong - I wonder if we want to try to somehow improve these APIs in the future to restrict visibility or make it more obvious when to use one vs the other)",
+      "range": {
+        "startLine": 97,
+        "startChar": 19,
+        "endLine": 97,
+        "endChar": 25
+      },
+      "revId": "711d14295f47deaa3002b9beadc9cc5cca82ed88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbc513a_757e985f",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-12T19:30:43Z",
+      "side": 1,
+      "message": "\u003e I think we want to take a GblAvbOps here, not a GblOps. IIUC GblOps is the thin wrapper around the specific platform implementations, whereas GblAvbOps holds more of the high-level logic - in this case, the logic to continue as a no-op on dev boards if rollbacks aren\u0027t implemented.\n\nGreat call, done so.\n\n\u003e (This is admittedly pretty confusing and too easy to get wrong - I wonder if we want to try to somehow improve these APIs in the future to restrict visibility or make it more obvious when to use one vs the other)\n\nYeah, the easiest option that would work in my case is making [GblAvbOps.gbl_ops](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/gbl_avb/ops.rs;l\u003d61) private, so we cannot access it but:\n\n1. We will need to proxy some of the useful APIs (for example `gbl_println`) by `GblAvbOps`.\n2. We still can call into avb methods inside `gbl_ops` if `GblAvbOps` hasn\u0027t been created, so it\u0027s not a full solution.\n\nPlease, let me know if you have better ideas, I can add TODO to take a look once more important stuff is done.",
+      "parentUuid": "560d32b2_88ddd306",
       "range": {
         "startLine": 97,
         "startChar": 19,
@@ -169,6 +241,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14cb388f_264bb5bd",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-12T19:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "233254d2_488c14df",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 12
+      },
+      "revId": "711d14295f47deaa3002b9beadc9cc5cca82ed88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "880348c0_e808c74d",
@@ -182,6 +278,30 @@
       "writtenOn": "2025-09-11T21:04:53Z",
       "side": 1,
       "message": "Related to `GblAvbOps` vs `GblOps`, would it be relatively straightforward to add a dev-only test here to verify that we can still boot successfully even when the rollback APIs are not implemented?",
+      "range": {
+        "startLine": 255,
+        "startChar": 7,
+        "endLine": 255,
+        "endChar": 27
+      },
+      "revId": "711d14295f47deaa3002b9beadc9cc5cca82ed88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a8524b_64b069d9",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-12T19:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "880348c0_e808c74d",
       "range": {
         "startLine": 255,
         "startChar": 7,
