@@ -150,6 +150,7 @@ mod test {
         GBL_EFI_BOOT_MODE_NORMAL as MODE_NORMAL, GBL_EFI_SLOT_MERGE_STATUS_NONE,
         GBL_EFI_UNBOOTABLE_REASON_UNKNOWN_REASON,
     };
+    use fastboot::CommandExecType;
     use gbl::{
         ops::{
             AvbDeviceStatus, AvbIoResult, AvbProperty, CertPermanentAttributes,
@@ -433,15 +434,6 @@ mod test {
             unimplemented!()
         }
 
-        fn fastboot_run_oem(
-            &mut self,
-            _: &str,
-            _: &mut [u8],
-            _: impl InfoSender + OkaySender + FailSender,
-        ) -> Result<()> {
-            unimplemented!()
-        }
-
         fn fastboot_get_staged(&mut self, _: &mut [u8]) -> Result<(usize, usize)> {
             unimplemented!()
         }
@@ -450,12 +442,12 @@ mod test {
             unimplemented!()
         }
 
-        fn fastboot_is_command_allowed<'arg>(
+        fn fastboot_command_exec<'arg>(
             &mut self,
             _: impl Iterator<Item = &'arg CStr> + Clone,
             _: &mut [u8],
-            _: &mut [u8],
-        ) -> Result<bool> {
+            _: impl InfoSender + OkaySender + FailSender,
+        ) -> Result<CommandExecType> {
             unimplemented!()
         }
 
