@@ -59,6 +59,11 @@ EFI_ENUM(GBL_EFI_FASTBOOT_ERASE_ACTION, GblEfiFastbootEraseAction, uint32_t,
          // Ignores the partition.
          GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP);
 
+EFI_ENUM(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT, GblEfiFastbootCommandExecResult,
+         uint32_t, GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED,
+         GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
+         GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL);
+
 typedef struct GblEfiFastbootProtocol {
   uint64_t revision;
   // Null-terminated UTF-8 encoded string
@@ -93,11 +98,11 @@ typedef struct GblEfiFastbootProtocol {
                             const uint8_t* part_name, size_t part_name_len,
                             GblEfiFastbootEraseAction* action);
   bool (*should_stop_in_fastboot)(struct GblEfiFastbootProtocol* self);
-  EfiStatus (*is_command_allowed)(struct GblEfiFastbootProtocol* self,
-                                  size_t num_args, const char* const* args,
-                                  size_t download_data_len,
-                                  uint8_t* download_data, bool* allowed,
-                                  size_t msg_buf_size, uint8_t* msg_buf);
+  EfiStatus (*command_exec)(struct GblEfiFastbootProtocol* self,
+                            size_t num_args, const char* const* args,
+                            size_t download_data_len, uint8_t* download_data,
+                            GblEfiFastbootCommandExecResult* implementation,
+                            size_t msg_buf_size, uint8_t* msg_buf);
 
   // Local session methods
   EfiStatus (*start_local_session)(struct GblEfiFastbootProtocol* self,

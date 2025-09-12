@@ -26,9 +26,10 @@ use core::{
     str::from_utf8,
 };
 use efi_types::{
-    EfiGuid, EfiStatus, GblEfiFastbootEraseAction, GblEfiFastbootMessageType,
-    GblEfiFastbootProtocol, GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION,
-    GBL_EFI_FASTBOOT_PROTOCOL_REVISION,
+    EfiGuid, EfiStatus, GblEfiFastbootCommandExecResult, GblEfiFastbootEraseAction,
+    GblEfiFastbootMessageType, GblEfiFastbootProtocol,
+    GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
+    GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION, GBL_EFI_FASTBOOT_PROTOCOL_REVISION,
 };
 use liberror::{result_to_efi_status, Error, Result};
 
@@ -241,37 +242,37 @@ impl Protocol<'_, GblFastbootProtocol> {
         Ok(out)
     }
 
-    /// Wrapper of `GBL_EFI_FASTBOOT_PROTOCOL.is_command_allowed()`
-    pub fn is_command_allowed<'a>(
+    /// Wrapper of `GBL_EFI_FASTBOOT_PROTOCOL.command_exec()`
+    pub fn command_exec<'a>(
         &self,
         args: impl Iterator<Item = &'a CStr> + Clone,
         download: &mut [u8],
         out_msg: &mut [u8],
-    ) -> Result<bool> {
+    ) -> Result<GblEfiFastbootCommandExecResult> {
         // Consider using ArrayVec to simplify the logic and the Clone bound.
         let mut args_arr = [null(); MAX_ARGS];
         let args_arr = args_arr.get_mut(..args.clone().count()).ok_or(Error::InvalidInput)?;
         args_arr.iter_mut().zip(args).for_each(|(l, r)| *l = r.as_ptr());
-        let mut out_allowed = true;
+        let mut out_impl = GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL;
         // SAFETY:
         // *`self.interface()?` guarantees self.interface is non-null and points to a valid object
         // * established by `Protocol::new()`.
-        // * `cmd`, `download`, `out_msg`, and `out_allowed` are for input/output only. They
+        // * `cmd`, `download`, `out_msg`, and `out_impl` are for input/output only. They
         //   outlive the call and won't be retained.
         unsafe {
             efi_call!(
-                self.interface().is_command_allowed,
+                self.interface().command_exec,
                 self.interface_ptr(),
                 args_arr.len(),
                 args_arr.as_ptr() as _,
                 download.len(),
                 download.as_mut_ptr(),
-                &mut out_allowed,
+                &mut out_impl,
                 out_msg.len(),
                 out_msg.as_mut_ptr(),
             )?;
         }
-        Ok(out_allowed)
+        Ok(out_impl)
     }
 
     /// Wrapper of `GBL_EFI_FASTBOOT_PROTOCOL.start_local_session()`
