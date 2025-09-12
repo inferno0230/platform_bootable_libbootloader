@@ -123,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c13a1f9_c968e879",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-12T19:58:01Z",
+      "side": 1,
+      "message": "Perfect, thanks!",
+      "parentUuid": "2504adae_f6e11ef0",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "711d14295f47deaa3002b9beadc9cc5cca82ed88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "560d32b2_88ddd306",
@@ -160,6 +184,30 @@
       "side": 1,
       "message": "\u003e I think we want to take a GblAvbOps here, not a GblOps. IIUC GblOps is the thin wrapper around the specific platform implementations, whereas GblAvbOps holds more of the high-level logic - in this case, the logic to continue as a no-op on dev boards if rollbacks aren\u0027t implemented.\n\nGreat call, done so.\n\n\u003e (This is admittedly pretty confusing and too easy to get wrong - I wonder if we want to try to somehow improve these APIs in the future to restrict visibility or make it more obvious when to use one vs the other)\n\nYeah, the easiest option that would work in my case is making [GblAvbOps.gbl_ops](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/gbl_avb/ops.rs;l\u003d61) private, so we cannot access it but:\n\n1. We will need to proxy some of the useful APIs (for example `gbl_println`) by `GblAvbOps`.\n2. We still can call into avb methods inside `gbl_ops` if `GblAvbOps` hasn\u0027t been created, so it\u0027s not a full solution.\n\nPlease, let me know if you have better ideas, I can add TODO to take a look once more important stuff is done.",
       "parentUuid": "560d32b2_88ddd306",
+      "range": {
+        "startLine": 97,
+        "startChar": 19,
+        "endLine": 97,
+        "endChar": 25
+      },
+      "revId": "711d14295f47deaa3002b9beadc9cc5cca82ed88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c3db29_92673328",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-12T19:58:01Z",
+      "side": 1,
+      "message": "Yeah that\u0027s probably the best solution, TODO and/or a bug sounds great, definitely not worth worrying about too much right now. Thanks!",
+      "parentUuid": "ffbc513a_757e985f",
       "range": {
         "startLine": 97,
         "startChar": 19,
