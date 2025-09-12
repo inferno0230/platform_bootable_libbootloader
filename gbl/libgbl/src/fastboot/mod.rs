@@ -42,6 +42,7 @@ use core::{
     pin::Pin,
     str::from_utf8,
 };
+use efi_types::GblEfiFastbootCommandExecResult;
 use fastboot::{
     local_session::LocalSession, next_arg, next_arg_u64, process_next_command, run_tcp_session,
     CommandError, CommandResult, FailSender, FastbootImplementation, InfoSender, LockState,
@@ -1010,24 +1011,18 @@ where
         Ok(self.gbl_ops.fastboot_set_lock(lock_type, lock_state)?)
     }
 
-    async fn is_command_allowed(
+    async fn command_exec(
         &mut self,
         args: impl Iterator<Item = &'_ CStr> + Clone,
-    ) -> CommandResult<()> {
+    ) -> CommandResult<GblEfiFastbootCommandExecResult> {
         let mut err: CommandError = "Command rejected by platform".into();
-        match self.gbl_ops.fastboot_is_command_allowed(
+        Ok(self.gbl_ops.fastboot_command_exec(
             args,
             self.current_download_buffer
                 .as_mut()
                 .map_or(&mut [][..], |v| &mut v[..self.current_download_size]),
             err.formatted_bytes().buffer(),
-        )? {
-            true => Ok(()),
-            _ => {
-                err.formatted_bytes().update_as_c_str()?;
-                Err(err)
-            }
-        }
+        )?)
     }
 }
 
@@ -1250,6 +1245,10 @@ pub(crate) mod test {
     use core::{
         mem::size_of,
         pin::{pin, Pin},
+    };
+    use efi_types::{
+        GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
+        GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED,
     };
     use fastboot::{test_utils::TestUploadBuilder, MAX_RESPONSE_SIZE};
     use gbl_async::{block_on, poll, poll_n_times};
@@ -3814,7 +3813,8 @@ pub(crate) mod test {
     }
 
     #[test]
-    fn test_fastboot_is_command_allowed() {
+    // TODO(sergiip) add custom impl test
+    fn test_fastboot_command_exec() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", [0u8; KiB!(4)]);
         let buffers = vec![vec![0u8; KiB!(1)]; 1];
@@ -3822,10 +3822,14 @@ pub(crate) mod test {
         let mut handler = |cmd: Vec<String>, download: &mut [u8], out_msg: &mut [u8]| {
             download_trace.push(download.to_vec());
             snprintf!(out_msg, "Command rejected.\0");
-            Ok(cmd.join(":") != "getvar:all")
+            if cmd.join(":") == "getvar:all" {
+                Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL)
+            } else {
+                Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED)
+            }
         };
         let mut gbl_ops = FakeGblOps::new(&storage);
-        gbl_ops.fastboot_is_command_allowed_handler = Some(&mut handler);
+        gbl_ops.fastboot_command_exec_handler = Some(&mut handler);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
         let download_data = &[0xaau8; 0x400];
