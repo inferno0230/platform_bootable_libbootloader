@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad161423_7fdf40eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4342651
+      },
+      "writtenOn": "2025-09-13T05:08:18Z",
+      "side": 1,
+      "message": "3761367: wip | https://android-review.googlesource.com/c/platform/bootable/libbootloader/+/3761367",
+      "revId": "69be60d2c0ca55bda093532bd6481f5f6f8f1047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
