@@ -118,13 +118,13 @@ pub fn build_pvmfw_data_region<'a, 'b>(
 /// Add a device tree node describing pvmfw memory carveout. This is default behavior, required for
 /// pKVM, and can be overridden for other hypervisors by removing the
 /// `/reserved-memory/pkvm_guest_firmware` node in `ops.fixup_device_tree`.
-fn pkvm_describe_pvmfw_resvmem<'a, T>(fdt: &mut Fdt<T>, buffer: &[u8]) -> Result<()>
+fn pkvm_describe_pvmfw_resvmem<'a, T>(fdt: &mut Fdt<T>, buffer: &[u8], bin_len: usize) -> Result<()>
 where
     T: AsMut<[u8]> + AsRef<[u8]>,
 {
     const RESVMEM_PATH: &str = "/reserved-memory";
     const PVMFW_RESVMEM_PATH: &str = "/reserved-memory/pkvm_guest_firmware";
-    const MAX_REG_CELLS: usize = 8;
+    const MAX_REG_CELLS: usize = 16;
     const FDT_CELL_SIZE: usize = 4;
 
     let mut reg_buf = [0u8; MAX_REG_CELLS * FDT_CELL_SIZE];
@@ -134,8 +134,14 @@ where
     let size_cells = fdt.get_property_u32(RESVMEM_PATH, std_props::SIZE_CELLS).unwrap_or(1u32);
 
     // Serialize region address and size, and write DT node properties
+    // The property contains two pairs of values: address and total size of pvmfw region (binary +
+    // config), and address and size of pvmfw config data only.
+    let pvmfw_reg_addr = buffer.as_ptr() as usize;
+    let pvmfw_reg_total_size = buffer.len();
+    let pvmfw_conf_addr = pvmfw_reg_addr + bin_len;
+    let pvmfw_conf_size = pvmfw_reg_total_size - bin_len;
     let reg_bytes = fdt_encode_cell_sized_property(
-        &[(buffer.as_ptr() as usize), buffer.len()],
+        &[pvmfw_reg_addr, pvmfw_reg_total_size, pvmfw_conf_addr, pvmfw_conf_size],
         &[addr_cells, size_cells],
         &mut reg_buf,
     )?;
@@ -316,12 +322,13 @@ pub fn avf_fixup_host_dt<'a, 'b, 'c, T>(
     ops: &mut impl GblOps<'a, 'b>,
     host_dt: &mut Fdt<T>,
     pvmfw_buf: &[u8],
+    pvmfw_bin_len: usize,
     verify_data: &impl AVFVerificationData,
 ) -> Result<()>
 where
     T: AsMut<[u8]> + AsRef<[u8]>,
 {
-    pkvm_describe_pvmfw_resvmem(host_dt, pvmfw_buf)?;
+    pkvm_describe_pvmfw_resvmem(host_dt, pvmfw_buf, pvmfw_bin_len)?;
     write_ref_dt_properties(ops, host_dt, HOST_DT_AVF_PATH, verify_data)
 }
 
@@ -421,6 +428,7 @@ pub(crate) mod test {
     #[test]
     fn test_pkvm_describe_pvmfw_resvmem() {
         let buf = AlignedBuffer::new(10, PVMFW_DATA_ALIGNMENT);
+        let dummy_bin_len = 4usize;
 
         let init = include_bytes!("../../../libfdt/test/data/res_mem_min_dt.dtb").to_vec();
         let mut fdt_buf = vec![0u8; init.len() + 512];
@@ -436,7 +444,7 @@ pub(crate) mod test {
         );
         assert!(fdt.get_property("/reserved-memory/pkvm_guest_firmware", std_props::REG).is_err());
 
-        assert!(pkvm_describe_pvmfw_resvmem(&mut fdt, &buf).is_ok());
+        assert!(pkvm_describe_pvmfw_resvmem(&mut fdt, &buf, dummy_bin_len).is_ok());
         assert_eq!(
             fdt.get_property("/reserved-memory/pkvm_guest_firmware", std_props::COMPATIBLE)
                 .unwrap(),
@@ -448,8 +456,12 @@ pub(crate) mod test {
         );
         let reg_prop =
             fdt.get_property("/reserved-memory/pkvm_guest_firmware", std_props::REG).unwrap();
-        assert_eq!(&reg_prop[..8], (buf.as_ptr() as usize).to_be_bytes());
-        assert_eq!(&reg_prop[8..], buf.len().to_be_bytes());
+
+        let buf_start_addr = buf.as_ptr() as usize;
+        assert_eq!(&reg_prop[..8], buf_start_addr.to_be_bytes());
+        assert_eq!(&reg_prop[8..16], buf.len().to_be_bytes());
+        assert_eq!(&reg_prop[16..24], (buf_start_addr + dummy_bin_len).to_be_bytes());
+        assert_eq!(&reg_prop[24..], (buf.len() - dummy_bin_len).to_be_bytes());
     }
 
     #[test]
@@ -508,11 +520,12 @@ pub(crate) mod test {
         let mut ops = FakeGblOps::new(&[][..]);
         ops.avf_is_supported = true;
         let dummy_buf = [0u8; 4];
+        let dummy_len = 2;
 
         let mut hostdt_buf = AlignedBuffer::new(1024, 8);
         let mut fdt = Fdt::new_empty(&mut hostdt_buf[..]).unwrap();
 
-        avf_fixup_host_dt(&mut ops, &mut fdt, &dummy_buf, &digest).unwrap();
+        avf_fixup_host_dt(&mut ops, &mut fdt, &dummy_buf, dummy_len, &digest).unwrap();
 
         assert_eq!(fdt.get_property(HOST_DT_AVF_PATH, VENDOR_HASH_PROP).unwrap(), test_digest);
         assert_eq!(fdt.get_property(HOST_DT_AVF_PATH, SK_PUB_KEY_PROP).unwrap(), sk_key);
