@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6599b8_205e539d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-15T16:55:54Z",
+      "side": 1,
+      "message": "No problem. This was inspired by the cleanups you did in aosp/3761530 \u003d)",
+      "parentUuid": "50256de4_12564a0f",
+      "revId": "e3a51c7d1455a9f512be7d0b70a45d148e732092",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73bc25a3_10b0a144",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-15T14:45:22Z",
       "side": 1,
       "message": "nit: Right now we’re doing a slightly awkward thingconverting the slot `Suffix` into a `u8` index in `android_load_verify_fixup`, passing it here, and then converting it back to `Suffix`.  \n\nDo you think this function and `android_load_verified` could take a `Suffix` reference or copy directly, so we can avoid the back-and-forth conversion?",
+      "revId": "e3a51c7d1455a9f512be7d0b70a45d148e732092",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84fce59_43f44b42",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-15T16:55:54Z",
+      "side": 1,
+      "message": "Yeah I think that\u0027s absolutely doable. As the Suffix object is trivially Copy-able, we could just pass it around by value.\nI had the same idea when working on my previous ab_slot change, and I wanted to get rid of the weird casting to u8 and back.\nIt\u0027s just that I haven\u0027t looked into `android_load_verify_fixup` much, I expect that the `slot: u8` parameter would be passed into many other helper functions, so I likely need to replace a whole bunch of functions.\n\nYour previous change already done some of the replacements, right? So that\u0027s a start...\n\nAnyway, as this commit is a pretty standalone refactor, I\u0027ll make a stab in a follow up change.",
+      "parentUuid": "73bc25a3_10b0a144",
       "revId": "e3a51c7d1455a9f512be7d0b70a45d148e732092",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
