@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e62420e_b720fd03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-15T18:39:02Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d7b8c083aba8f6cea63b79b6250e2c896d0fe047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ffac710_ce41b754",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-15T18:39:02Z",
+      "side": 1,
+      "message": "nit: we aren\u0027t 100% consistent, but try to keep readmes to 80-column width for consistency. I\u0027ll do a full pass at some point and update existing outliers.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 358
+      },
+      "revId": "d7b8c083aba8f6cea63b79b6250e2c896d0fe047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
