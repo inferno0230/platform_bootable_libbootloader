@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50256de4_12564a0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-15T14:45:22Z",
+      "side": 1,
+      "message": "Thank you, I like this change.",
+      "revId": "e3a51c7d1455a9f512be7d0b70a45d148e732092",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73bc25a3_10b0a144",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-15T14:45:22Z",
+      "side": 1,
+      "message": "nit: Right now we’re doing a slightly awkward thingconverting the slot `Suffix` into a `u8` index in `android_load_verify_fixup`, passing it here, and then converting it back to `Suffix`.  \n\nDo you think this function and `android_load_verified` could take a `Suffix` reference or copy directly, so we can avoid the back-and-forth conversion?",
+      "revId": "e3a51c7d1455a9f512be7d0b70a45d148e732092",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962bc300_2345111e",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-15T14:45:22Z",
+      "side": 1,
+      "message": "nit: using match may be useful to make the statement a bit shorter and easier to read.",
+      "fixSuggestions": [
+        {
+          "fixId": "5b53895b_746f73de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/slots.rs",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "        match suffix.is_ascii_lowercase() {\n            true \u003d\u003e Ok(Self(suffix)),\n            false \u003d\u003e Err(Error::Other(Some(\"Invalid slot suffix char\"))),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e3a51c7d1455a9f512be7d0b70a45d148e732092",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
