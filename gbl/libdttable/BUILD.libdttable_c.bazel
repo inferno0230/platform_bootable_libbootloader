@@ -28,6 +28,6 @@ genrule(
 cc_library(
     name = "libdttable_c",
     srcs = [":bindgen_noop_cc"],
-    hdrs = ["dt_table.h"],
+    hdrs = ["dt_table.h", "dt_table_core.h"],
     includes = ["."],
 )
