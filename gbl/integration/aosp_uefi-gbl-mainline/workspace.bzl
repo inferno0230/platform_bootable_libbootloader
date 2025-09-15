@@ -17,7 +17,6 @@ This file contains rules and logic for setting up GBL workspace dependencies in 
 u-boot-mainline branch.
 """
 
-load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe")
 load("@gbl//toolchain:gbl_new_local_repository.bzl", "gbl_new_local_repository")
 load("@gbl//toolchain:gbl_workspace_util.bzl", "GBL_RUST_VERSION", "gbl_config", "gbl_llvm_prebuilts")
 load("@gbl//toolchain:rust_crate_build_file.bzl", "rust_crate_build_file")
