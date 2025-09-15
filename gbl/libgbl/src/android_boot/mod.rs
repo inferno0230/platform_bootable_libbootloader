@@ -52,7 +52,7 @@ pub use vboot::{avb_verify_slot, PartitionsToVerify};
 pub(crate) mod load;
 #[cfg(feature = "fuchsia")]
 pub(crate) use load::get_kernel;
-use load::{android_load_verified, BootBufferLoader};
+use load::{android_load_verified, slotted_part, BootBufferLoader};
 
 /// Device tree bootargs property to store kernel command line.
 pub const BOOTARGS_PROP: &CStr = c"bootargs";
@@ -107,7 +107,10 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
                 preloaded.push((part, v))
             }
             Err(Error::NotFound) => {
-                if ops.partition_size(&part.slotted(slot.suffix.as_index())?)?.is_some() {
+                if ops
+                    .partition_size(&slotted_part(part.name(), slot.suffix.as_index())?)?
+                    .is_some()
+                {
                     partitions.try_push(part.name_cstr())?
                 }
             }
@@ -402,7 +405,7 @@ pub(crate) fn get_boot_slot<'a, 'b>(ops: &mut impl GblOps<'a, 'b>) -> Result<Slo
                 "Slotting is not supported. Default to 'a' slot. This would not be allowed for \
                 production in the near future when slotting becomes mandatory."
             );
-            Ok(Slot { suffix: 'a'.into(), ..Default::default() })
+            Ok(Slot { suffix: 'a'.try_into().unwrap(), ..Default::default() })
         }
         Err(e) => {
             gbl_println!(ops, "Failed to get boot slot: {e}");
