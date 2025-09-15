@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5648398_953ed7f2",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-15T22:43:08Z",
+      "side": 1,
+      "message": "false. Otherwise fastboot exits and later commands are ignored.",
+      "range": {
+        "startLine": 1087,
+        "startChar": 74,
+        "endLine": 1087,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "63e4fa87_f6d8bd7e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfastboot/src/lib.rs",
+              "range": {
+                "startLine": 1087,
+                "startChar": 0,
+                "endLine": 1088,
+                "endChar": 0
+              },
+              "replacement": "        Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL) \u003d\u003e return Ok(false),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4a1285193565184fb67031d72d611b432ef2087f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
