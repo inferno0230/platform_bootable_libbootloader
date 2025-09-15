@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47189e49_b7a5d06d",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-15T17:10:29Z",
+      "side": 1,
+      "message": "Ack, good.",
+      "parentUuid": "f84fce59_43f44b42",
+      "revId": "e3a51c7d1455a9f512be7d0b70a45d148e732092",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "962bc300_2345111e",
