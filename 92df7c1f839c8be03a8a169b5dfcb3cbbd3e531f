@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e31f03_beaf4291",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-09-15T19:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86b4f9f_55d70a6d",
+      "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ce47d30_1cc4a8e2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-10T13:18:14Z",
       "side": 1,
       "message": "We need safety comments here and below.",
+      "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8490e903_bc070636",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-09-15T19:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce47d30_1cc4a8e2",
       "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9685d63_7221c5b3",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-09-15T19:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b60021f5_7c2cf8c4",
+      "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b965f6ed_e924d8a5",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-09-10T13:18:14Z",
       "side": 1,
       "message": "nit: we can do it in a bit more rust ideomatic way to avoid mixing the chain and loop here:\n\n```\nlet mut hasher \u003d Sha512::new();\n\nself.vbmeta_data()\n    .iter()\n    .filter(|data| {\n        matches!(\n            data.partition_name().to_str(),\n            Ok(\"vbmeta\" | \"vbmeta_system\" | \"vbmeta_vendor\")\n        )\n    })\n    .try_for_each(|data| {\n        hasher.update(data.get_public_key()?);\n        Ok(())\n    })?;\n\nOk(hasher.finish())\n```",
+      "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "033794f1_b8b09778",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-09-15T19:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b965f6ed_e924d8a5",
       "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0155a7b5_e799fbc4",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-09-15T19:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d3073b4_bd277c60",
+      "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82572554_83849c7c",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-09-10T13:18:14Z",
       "side": 1,
       "message": "Do we still need this TODO? I guess we should be able to remove it.",
+      "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb559f15_0763d727",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-09-15T19:01:22Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "82572554_83849c7c",
       "revId": "92df7c1f839c8be03a8a169b5dfcb3cbbd3e531f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

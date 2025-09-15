@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffa52db_403f65b6",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-09-15T19:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "913b6097_994e2a95",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d766f7fe_0227ca0b",
@@ -340,6 +364,24 @@
       "side": 1,
       "message": "Updated",
       "parentUuid": "672c989a_c75a91ff",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef79d9b_5f8d68fb",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-09-15T19:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a90898_236594fc",
       "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
