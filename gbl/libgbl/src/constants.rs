@@ -16,7 +16,7 @@
 
 // TODO(b/380392958) Cleanup other used of the constants. Move them here as well.
 
-use crate::{android_boot::load::SlotSuffix, partition::RawName};
+use crate::{partition::RawName, slots::Suffix};
 use arrayvec::ArrayString;
 use core::{
     ffi::CStr,
@@ -180,7 +180,7 @@ impl Partition {
     /// Returns the slotted name.
     pub fn slotted(&self, slot: u8) -> Result<PartitionImageName, Error> {
         let mut res = ArrayString::new_const();
-        write!(res, "{}{}", self.name(), &SlotSuffix::new(slot)? as &str).unwrap();
+        write!(res, "{}_{}", self.name(), Suffix::from_index(slot)?.0).unwrap();
         Ok(res)
     }
 }

@@ -402,7 +402,7 @@ pub(crate) fn get_boot_slot<'a, 'b>(ops: &mut impl GblOps<'a, 'b>) -> Result<Slo
                 "Slotting is not supported. Default to 'a' slot. This would not be allowed for \
                 production in the near future when slotting becomes mandatory."
             );
-            Ok(Slot { suffix: 'a'.into(), ..Default::default() })
+            Ok(Slot { suffix: 'a'.try_into().unwrap(), ..Default::default() })
         }
         Err(e) => {
             gbl_println!(ops, "Failed to get boot slot: {e}");
