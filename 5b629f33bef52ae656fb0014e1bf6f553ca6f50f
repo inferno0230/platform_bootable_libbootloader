@@ -20,6 +20,93 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d347ac2d_75d06536",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-16T16:24:50Z",
+      "side": 1,
+      "message": "We were going to delete this as well since it can be handled just as well by our new function right?",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 62
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8649bb2_abdac893",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-16T16:24:50Z",
+      "side": 1,
+      "message": "nit: maybe something more general here and leave the specifics for the detailed section below, e.g. something like \"Allows custom overriding of fastboot commands\".",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 107
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "218af899_11e7e9a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_protocol.md",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "Allows custom overriding of fastboot commands.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f83ee4_7fa89c14",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-16T16:24:50Z",
+      "side": 1,
+      "message": "optional: it may be useful to guarantee that this will always be the initial value when this function is called, so that backends that want GBL to handle commands can just return `EFI_SUCCESS` and don\u0027t have to worry about setting this arg.",
+      "range": {
+        "startLine": 753,
+        "startChar": 2,
+        "endLine": 753,
+        "endChar": 14
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ddb27a5_5bc1c9b6",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 3
@@ -31,6 +118,197 @@
       "writtenOn": "2025-09-16T15:34:21Z",
       "side": 1,
       "message": "If custom override, how can the method return a FAIL fastboot status.\nHow can the override send any INFO or TEXT packet to the fastboot transport?",
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6bb6441_af5f3292",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-16T16:24:50Z",
+      "side": 1,
+      "message": "+1 we should probably use the RunOemFunction `Sender` args here rather than a single message buffer, basically a callback back into GBL to issue OKAY/INFO/FAIL messages so the backend can send whatever response(s) they need.",
+      "parentUuid": "7ddb27a5_5bc1c9b6",
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a721ea_4e5fd3e3",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-16T16:24:50Z",
+      "side": 1,
+      "message": "enum names need `GBL_EFI_*` prefix so they don\u0027t pollute the global namespace",
+      "range": {
+        "startLine": 788,
+        "startChar": 2,
+        "endLine": 788,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ebb7ab11_c0e59612",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_protocol.md",
+              "range": {
+                "startLine": 752,
+                "startChar": 0,
+                "endLine": 755,
+                "endChar": 0
+              },
+              "replacement": "* `GBL_EFI_FASTBOOT_PROHIBITED` - command is not allowed\n* `GBL_EFI_FASTBOOT_DEFAULT_IMPL` - GBL should use default implementation to handle the command\n* `GBL_EFI_FASTBOOT_CUSTOM_IMPL` - GBL should ignore the command since custom implementation was used\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_protocol.md",
+              "range": {
+                "startLine": 787,
+                "startChar": 0,
+                "endLine": 791,
+                "endChar": 0
+              },
+              "replacement": "typedef enum GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT {\n  GBL_EFI_FASTBOOT_PROHIBITED,\n  GBL_EFI_FASTBOOT_DEFAULT_IMPL,\n  GBL_EFI_FASTBOOT_CUSTOM_IMPL,\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_protocol.md",
+              "range": {
+                "startLine": 794,
+                "startChar": 0,
+                "endLine": 795,
+                "endChar": 0
+              },
+              "replacement": "*`GBL_EFI_FASTBOOT_PROHIBITED`* - indicates that command is not allowed. And GBL will handle communicating it to the user.\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_protocol.md",
+              "range": {
+                "startLine": 796,
+                "startChar": 0,
+                "endLine": 797,
+                "endChar": 0
+              },
+              "replacement": "*`GBL_EFI_FASTBOOT_DEFAULT_IMPL`* - GBL will use its own default implementation to handle the command.\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_protocol.md",
+              "range": {
+                "startLine": 798,
+                "startChar": 0,
+                "endLine": 799,
+                "endChar": 0
+              },
+              "replacement": "*`GBL_EFI_FASTBOOT_CUSTOM_IMPL`* - command is handled by running custom implementation. GBL will ignore the command assuming it was handled.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b686695e_a86dff2b",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-16T16:24:50Z",
+      "side": 1,
+      "message": "It may be useful to add some quick note here that this is provided as a convenience for a common case where GBL will send a generic error message, but implementations can also use `CUSTOM_IMPL` to prohibit commands with a custom error message.",
+      "range": {
+        "startLine": 794,
+        "startChar": 15,
+        "endLine": 794,
+        "endChar": 103
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0053df57_ba1016e3",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-16T16:24:50Z",
+      "side": 1,
+      "message": "nit: we aren\u0027t 100% consistent yet but try to keep readme files to 80-columns. I\u0027ll go through and do a pass at some point to correct existing outliers.",
+      "range": {
+        "startLine": 798,
+        "startChar": 0,
+        "endLine": 798,
+        "endChar": 121
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65dcd53_ee3b512a",
+        "filename": "gbl/libfastboot/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-16T16:24:50Z",
+      "side": 1,
+      "message": "libfastboot should not have any dependencies on EFI types, this needs to be platform-agnostic. It\u0027s a bit annoying since it\u0027ll probably mean defining similar enums twice and then converting between then in libefi, but we may need to get libgbl running on non-EFI platforms in the future so it\u0027ll really help to keep the non-EFI-specific code platform-agnostic.\n\nAn example is how we convert between the EFI and libgbl erase action enum: https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d790;drc\u003dcf966a28f8a3c1cb26f4fa27779c6862d4514390\n\n(liberror is one exception, it does currently rely on libefi_types to be able to convert EFI errors, but I think that should be fixable and I\u0027d like to avoid adding any more EFI dependencies)",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d87734_05f5ff89",
+        "filename": "gbl/libgbl/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-16T16:24:50Z",
+      "side": 1,
+      "message": "same here re: avoiding EFI dependency",
+      "range": {
+        "startLine": 67,
+        "startChar": 15,
+        "endLine": 67,
+        "endChar": 27
+      },
       "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
