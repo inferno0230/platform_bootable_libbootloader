@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "280ac0f5_bc4b0ca8",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-16T14:47:35Z",
+      "side": 1,
+      "message": "We shouldn\u0027t allow no public key for locked device even if we boot into `recovery`. My proposal is to keep the main logic based only on `unlocked` flag and then override `mode` to `kDiceModeMaintenance` if `is_recovery` specifically. WDYT?",
+      "revId": "c57bdd85688127fe1493271b29205244381f9fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb139e4a_5ec44f7d",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 20
@@ -20,6 +37,47 @@
         "endLine": 473,
         "endChar": 34
       },
+      "revId": "c57bdd85688127fe1493271b29205244381f9fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a85036ef_cf2919ef",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-16T14:47:35Z",
+      "side": 1,
+      "message": "Yes, we should use [SlotVerifyData.rollback_indexes](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:external/avb/rust/src/verify.rs;l\u003d362) through `AVFVerificationData` here instead. The rollback index stored on the FW side may not be up to date for unlocked flows, so it’s better to always represent the actual boot artifacts.",
+      "parentUuid": "bb139e4a_5ec44f7d",
+      "range": {
+        "startLine": 473,
+        "startChar": 33,
+        "endLine": 473,
+        "endChar": 34
+      },
+      "revId": "c57bdd85688127fe1493271b29205244381f9fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7408ed45_10ac6b58",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-16T14:47:35Z",
+      "side": 1,
+      "message": "nit: Could we also test result handover attributes such as `mode` and code/security inputs in unittests? Could be a TODO if not trivial to add now.",
       "revId": "c57bdd85688127fe1493271b29205244381f9fce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

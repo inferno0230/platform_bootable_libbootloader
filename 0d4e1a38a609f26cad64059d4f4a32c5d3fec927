@@ -316,6 +316,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad6c81d_ada3d018",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-16T14:47:35Z",
+      "side": 1,
+      "message": "\u003e I\u0027m putting together a DD around AVF+unlocked ABL so let\u0027s use that\n\nGreat, will be happy to take a look once it ready. Thanks.",
+      "parentUuid": "383615a1_5c72b1fe",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4984d0b0_8755e837",
