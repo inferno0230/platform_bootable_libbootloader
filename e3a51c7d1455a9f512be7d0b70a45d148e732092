@@ -122,6 +122,24 @@
       ],
       "revId": "e3a51c7d1455a9f512be7d0b70a45d148e732092",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c31d6022_de855774",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-16T02:42:15Z",
+      "side": 1,
+      "message": "Fix applied.\n\nI usually prefer `if-else` for boolean expressions, as it naturally exhausts the two possible outcomes.",
+      "parentUuid": "962bc300_2345111e",
+      "revId": "e3a51c7d1455a9f512be7d0b70a45d148e732092",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
