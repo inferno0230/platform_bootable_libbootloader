@@ -107,6 +107,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5927054d_1257c348",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-16T17:28:03Z",
+      "side": 1,
+      "message": "Somewhere in this doc we should make it clear that by \u0027default implementation\u0027 we mean \u0027GBL is responsible for any actions\u0027 and \u0027custom implementation\u0027 means \u0027vendor firmware is responsible\u0027.",
+      "range": {
+        "startLine": 753,
+        "startChar": 17,
+        "endLine": 753,
+        "endChar": 76
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ddb27a5_5bc1c9b6",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 3
@@ -136,6 +159,29 @@
       "side": 1,
       "message": "+1 we should probably use the RunOemFunction `Sender` args here rather than a single message buffer, basically a callback back into GBL to issue OKAY/INFO/FAIL messages so the backend can send whatever response(s) they need.",
       "parentUuid": "7ddb27a5_5bc1c9b6",
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc40e58d_d7c17741",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-16T17:28:03Z",
+      "side": 1,
+      "message": "Since we use NOT_FOUND to indicate that the method is not implemented, we should add a warning to not return NOT_FOUND explicitly.",
+      "range": {
+        "startLine": 778,
+        "startChar": 1,
+        "endLine": 778,
+        "endChar": 59
+      },
       "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -262,6 +308,29 @@
         "startChar": 0,
         "endLine": 798,
         "endChar": 121
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1eecce9_d6bba0d1",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-16T17:28:03Z",
+      "side": 1,
+      "message": "We should increment the minor version because we\u0027re making a pre-stabilization breaking change.",
+      "range": {
+        "startLine": 54,
+        "startChar": 25,
+        "endLine": 54,
+        "endChar": 31
       },
       "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
