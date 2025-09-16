@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb139e4a_5ec44f7d",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-09-16T12:25:15Z",
+      "side": 1,
+      "message": "Isn\u0027t GBL supposed to read this index location from the `vbmeta`?",
+      "range": {
+        "startLine": 473,
+        "startChar": 33,
+        "endLine": 473,
+        "endChar": 34
+      },
+      "revId": "c57bdd85688127fe1493271b29205244381f9fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

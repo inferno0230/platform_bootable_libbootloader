@@ -282,6 +282,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec9fca6f_cfef725c",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-09-16T12:25:15Z",
+      "side": 1,
+      "message": "In any case, the length of this discussion shows that a design discussion is needed. I suggest we merge this CL to replicate the existing behavior of ABL implementations and revisit this code once we have an agreement on defining the DICE inputs when GBL is unlocked. I\u0027m putting together a DD around AVF+unlocked ABL so let\u0027s use that. I\u0027ll give +1 accordingly.",
+      "parentUuid": "115c5d0b_de383a56",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4984d0b0_8755e837",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 16
