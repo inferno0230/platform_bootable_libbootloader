@@ -89,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15665ac_9ef7a631",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-16T08:21:11Z",
+      "side": 1,
+      "message": "turns out the change is pretty trivial, just `s/slot: u8/slot: Slot` is pretty much it, so done in this change. This also allows me to remove the `as_index` / `from_index` castings.",
+      "parentUuid": "47189e49_b7a5d06d",
+      "revId": "e3a51c7d1455a9f512be7d0b70a45d148e732092",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "962bc300_2345111e",
