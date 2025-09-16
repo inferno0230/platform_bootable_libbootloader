@@ -264,6 +264,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "115c5d0b_de383a56",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-09-16T12:11:43Z",
+      "side": 1,
+      "message": "\u003e do we actually want to do the attestation if we use `kDiceModeDebug` for DICE chain?\n\nYes, some use-cases require supporting pVMs running with an unlocked BL; hence the DICE chain needing to be as accurate as possible.\n\n\u003e we need to be ready that it could be zeroed in case something happened with `vbmeta`, so it\u0027s not verifiable anymore.\n\nThe point of DICE is to represent the software running and how it\u0027s been validated so what you\u0027re describing SGTM.",
+      "parentUuid": "1a5f74c5_4d52942b",
+      "revId": "0d4e1a38a609f26cad64059d4f4a32c5d3fec927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4984d0b0_8755e837",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 16
