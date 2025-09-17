@@ -21,9 +21,8 @@ use crate::{
     versioned_protocol,
 };
 use efi_types::{
-    EfiGuid, GblEfiABSlotProtocol, GblEfiBootMode, GblEfiSlotInfo, GblEfiSlotMetadataBlock,
-    GblEfiUnbootableReason, GBL_EFI_AB_SLOT_PROTOCOL_REVISION,
-    GBL_EFI_UNBOOTABLE_REASON_NO_MORE_TRIES as NO_MORE_TRIES,
+    EfiGuid, GblEfiABSlotProtocol, GblEfiSlotInfo, GblEfiSlotMetadataBlock, GblEfiUnbootableReason,
+    GBL_EFI_AB_SLOT_PROTOCOL_REVISION, GBL_EFI_UNBOOTABLE_REASON_NO_MORE_TRIES as NO_MORE_TRIES,
     GBL_EFI_UNBOOTABLE_REASON_SYSTEM_UPDATE as SYSTEM_UPDATE,
     GBL_EFI_UNBOOTABLE_REASON_USER_REQUESTED as USER_REQUESTED,
     GBL_EFI_UNBOOTABLE_REASON_VERIFICATION_FAILURE as VERIFICATION_FAILURE,
@@ -123,57 +122,5 @@ impl<'a> Protocol<'a, GblABSlotProtocol> {
         // `self.interface_ptr()` points to a valid object established by `Protocol::new()`.
         // `self.interface_ptr()` is an input parameter and will not be retained. It outlives the call.
         unsafe { efi_call!(self.interface().set_active_slot, self.interface_ptr(), idx) }
-    }
-
-    /// Wrapper of `GBL_EFI_SLOT_PROTOCOL.set_slot_unbootable()`
-    pub fn set_slot_unbootable(&self, idx: u8, reason: GblEfiUnbootableReason) -> Result<()> {
-        // SAFETY:
-        // `self.interface_ptr()` points to a valid object established by `Protocol::new()`.
-        // `self.interface_ptr()` is an input parameter and will not be retained. It outlives the call.
-        unsafe {
-            efi_call!(self.interface().set_slot_unbootable, self.interface_ptr(), idx, reason)
-        }
-    }
-
-    /// Wrapper of `GBL_EFI_SLOT_PROTOCOL.reinitialize()`
-    pub fn reinitialize(&self) -> Result<()> {
-        // SAFETY:
-        // `self.interface_ptr()` points to a valid object established by `Protocol::new()`.
-        // `self.interface_ptr()` is an input parameter and will not be retained. It outlives the call.
-        unsafe { efi_call!(self.interface().reinitialize, self.interface_ptr()) }
-    }
-
-    /// Wrapper of `GBL_EFI_SLOT_PROTOCOL.get_boot_mode()`
-    pub fn get_boot_mode(&self) -> Result<GblEfiBootMode> {
-        let mut mode = GblEfiBootMode(0);
-        // SAFETY:
-        // `self.interface_ptr()` points to a valid object established by `Protocol::new()`.
-        // `self.interface_ptr()` is an input parameter and will not be retained. It outlives the call.
-        // `mode` is an output parameter. It is not retained, and it outlives the call.
-        unsafe { efi_call!(self.interface().get_boot_mode, self.interface_ptr(), &mut mode)? }
-
-        Ok(mode)
-    }
-
-    /// Wrapper of `GBL_EFI_SLOT_PROTOCOL.set_boot_mode()`
-    pub fn set_boot_mode(&self, mode: GblEfiBootMode) -> Result<()> {
-        // SAFETY:
-        // `self.interface_ptr()` points to a valid object established by `Protocol::new()`.
-        // `self.interface_ptr()` is an input parameter and will not be retained. It outlives the call.
-        unsafe {
-            efi_call!(
-                self.interface().set_boot_mode,
-                self.interface_ptr(),
-                mode.try_into().or(Err(Error::InvalidInput))?,
-            )
-        }
-    }
-
-    /// Wrapper of `GBL_EFI_SLOT_PROTOCOL.flush()`
-    pub fn flush(&self) -> Result<()> {
-        // SAFETY:
-        // `self.interface_ptr()` points to a valid object established by `Protocol::new()`.
-        // `self.interface_ptr()` is an input parameter and will not be retained. It outlives the call.
-        unsafe { efi_call!(self.interface().flush, self.interface_ptr()) }
     }
 }
