@@ -593,9 +593,6 @@ pub trait GblOps<'a, 'd> {
     /// Sets the reboot mode for the next reboot.
     fn set_reboot_mode(&mut self, _mode: RebootMode) -> Result<(), Error>;
 
-    /// Gets the reboot mode for this boot.
-    fn get_reboot_mode(&mut self) -> Result<RebootMode, Error>;
-
     /// Returns the base stack pointer if available
     fn get_base_sp(&mut self) -> Option<usize>;
 
@@ -916,12 +913,6 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         unreachable!()
     }
 
-    fn get_reboot_mode(&mut self) -> Result<RebootMode, Error> {
-        // Assumes that ramboot use normal boot mode. But we might consider supporting recovery
-        // if there is a usecase.
-        Ok(RebootMode::Normal)
-    }
-
     fn get_base_sp(&mut self) -> Option<usize> {
         self.ops.get_base_sp()
     }
@@ -1140,9 +1131,6 @@ pub(crate) mod test {
 
         /// slot index last set active by `set_active()`,
         pub last_set_active_slot: Option<u8>,
-
-        /// For returned by `get_reboot_mode()`
-        pub reboot_mode: Option<Result<RebootMode, Error>>,
 
         /// For returned by `set_reboot_mode()`
         pub set_reboot_mode_result: Option<Result<(), Error>>,
@@ -1663,10 +1651,6 @@ pub(crate) mod test {
         fn set_reboot_mode(&mut self, mode: RebootMode) -> Result<(), Error> {
             self.reboot_mode = Some(Ok(mode));
             self.set_reboot_mode_result.unwrap()
-        }
-
-        fn get_reboot_mode(&mut self) -> Result<RebootMode, Error> {
-            self.reboot_mode.unwrap()
         }
 
         fn get_base_sp(&mut self) -> Option<usize> {

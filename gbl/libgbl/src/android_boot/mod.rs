@@ -24,7 +24,7 @@ use crate::{
         GblUsbTransport, LoadedImageInfo, PinFutContainer, Shared,
     },
     gbl_println,
-    ops::{PartitionBuffer, RebootMode},
+    ops::PartitionBuffer,
     slots::Slot,
     GblOps, Result,
 };
@@ -570,19 +570,9 @@ pub fn android_main<'a, 'b, 'c, G: GblOps<'a, 'b>>(
         )?;
     }
 
-    // Checks platform reboot reason.
-    let reboot_mode = ops
-        .get_reboot_mode()
-        .inspect_err(|e| {
-            gbl_println!(ops, "Failed to get reboot reason from platform: {e}. Ignored.")
-        })
-        .unwrap_or(RebootMode::Normal);
-    gbl_println!(ops, "Reboot reason from platform: {reboot_mode:?}");
-
     // Checks and enters fastboot.
     let result = &mut Default::default();
-    if matches!(reboot_mode, RebootMode::Bootloader)
-        || matches!(boot_mode, AndroidBootMode::BootloaderBootOnce)
+    if matches!(boot_mode, AndroidBootMode::BootloaderBootOnce)
         || ops
             .should_stop_in_fastboot()
             .inspect_err(|e| {
@@ -613,8 +603,7 @@ pub fn android_main<'a, 'b, 'c, G: GblOps<'a, 'b>>(
         return Err(Error::UnexpectedReturn.into());
     }
 
-    let is_recovery = matches!(reboot_mode, RebootMode::Recovery)
-        || matches!(boot_mode, AndroidBootMode::Recovery);
+    let is_recovery = matches!(boot_mode, AndroidBootMode::Recovery);
     android_load_verify_fixup(ops, slot, is_recovery, boot_buffer)
 }
 
