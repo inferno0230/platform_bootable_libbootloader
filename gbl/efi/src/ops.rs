@@ -837,31 +837,57 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         download_used: usize,
         sender: impl InfoSender + OkaySender + FailSender,
     ) -> Result<CommandExecType> {
-        match self
-            .efi_entry
-            .system_table()
-            .boot_services()
-            .find_first_and_open::<GblFastbootProtocol>()
-        {
-            Ok(v) => {
-                let sender = &mut Some(sender);
-                match v.command_exec(args, download, download_used, |msg_type, msg| {
-                    command_exec_message_sender(msg_type, msg, sender)
-                }) {
-                    Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED) => {
-                        Ok(CommandExecType::Prohibited)
+        let mut args = args.peekable();
+        match args.peek().map_or("", |a| CStr::to_str(*a).unwrap_or("")) {
+            #[cfg(all(not(test), feature = "gbl_dev"))]
+            // Thes tests depend heavily on libefi and libefi_types, and we don't want
+            // to add those dependencies to libgbl.
+            "gbl-integration-test" => {
+                use libprotocol_test::{test_all_optional_protocols, test_all_required_protocols};
+
+                let mut res = Ok(());
+                if let Err(e) = test_all_required_protocols(self.efi_entry) {
+                    res = Err(e);
+                }
+                if let Err(e) = test_all_optional_protocols(self.efi_entry) {
+                    res = Err(e);
+                }
+
+                if res.is_ok() {
+                    block_on(sender.send_okay("integration test passed"))
+                } else {
+                    block_on(sender.send_fail("integration test failed"))
+                }
+                .map(|_| CommandExecType::DefaultImpl)
+            }
+            _ => {
+                match self
+                    .efi_entry
+                    .system_table()
+                    .boot_services()
+                    .find_first_and_open::<GblFastbootProtocol>()
+                {
+                    Ok(v) => {
+                        let sender = &mut Some(sender);
+                        match v.command_exec(args, download, download_used, |msg_type, msg| {
+                            command_exec_message_sender(msg_type, msg, sender)
+                        }) {
+                            Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED) => {
+                                Ok(CommandExecType::Prohibited)
+                            }
+                            Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL)
+                            | Err(Error::NotFound) => Ok(CommandExecType::DefaultImpl),
+                            Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL) => {
+                                Ok(CommandExecType::CustomImpl)
+                            }
+                            Ok(_) => Err(Error::InvalidState),
+                            Err(e) => Err(e),
+                        }
                     }
-                    Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL)
-                    | Err(Error::NotFound) => Ok(CommandExecType::DefaultImpl),
-                    Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL) => {
-                        Ok(CommandExecType::CustomImpl)
-                    }
-                    Ok(_) => Err(Error::InvalidState),
+                    Err(Error::NotFound) => Ok(Default::default()),
                     Err(e) => Err(e),
                 }
             }
-            Err(Error::NotFound) => Ok(Default::default()),
-            Err(e) => Err(e),
         }
     }
 
