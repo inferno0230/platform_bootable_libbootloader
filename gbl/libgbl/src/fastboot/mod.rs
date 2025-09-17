@@ -21,6 +21,7 @@ use crate::{
         zbi_split_unused_buffer_ref, zircon_load_verify_abr_with_buffer, GblAbrOps,
         LoadedVerifiedZircon,
     },
+    ops::Os,
 };
 use crate::{
     android_boot::{android_load_verify_fixup, get_boot_slot, load::sub_slice_range, BootBuffer},
@@ -52,6 +53,7 @@ use gbl_storage::{BlockIo, Disk, Gpt};
 use liberror::Error;
 use libutils::snprintf;
 use libutils::FormattedBytes;
+use misc::{AndroidBootMode, COMMAND_FIELD_OFFSET, COMMAND_FIELD_SIZE};
 use safemath::SafeNum;
 #[cfg(feature = "fuchsia")]
 use zbi::{ZbiContainer, ZbiType};
@@ -77,6 +79,9 @@ pub use fastboot::{TcpStream, Transport};
 
 /// Reserved name for indicating flashing GPT.
 const FLASH_GPT_PART: &str = "gpt";
+
+/// The partition that contains the bootloader_message.
+const MISC_PARTITION: &str = "misc";
 
 /// Represents the workload of a GBL Fastboot async task.
 enum TaskWorkload<'a, 'b, B: BlockIo, P: BufferPool> {
@@ -235,6 +240,35 @@ impl GblFastbootResult {
 /// Helper for computing the length of a pointer range.
 fn ptr_range_len(range: &Range<*const u8>) -> usize {
     (range.end as usize).checked_sub(range.start as _).unwrap()
+}
+
+fn update_bootloader_message<'a, 'b>(
+    ops: &mut impl GblOps<'a, 'b>,
+    command: &[u8],
+) -> Result<(), Error> {
+    let mut command_buf = [0u8; COMMAND_FIELD_SIZE];
+    command_buf[..command.len()].copy_from_slice(command);
+    ops.write_to_partition_sync(MISC_PARTITION, COMMAND_FIELD_OFFSET as u64, &mut command_buf)
+}
+
+fn fastboot_reboot_recovery<'a, 'b>(ops: &mut impl GblOps<'a, 'b>) -> Result<(), Error> {
+    match ops.expected_os()? {
+        #[cfg(feature = "fuchsia")]
+        Some(Os::Fuchsia) => set_one_shot_recovery(&mut GblAbrOps(ops), true),
+        _ => update_bootloader_message(ops, AndroidBootMode::Recovery.as_bytes()),
+    }
+}
+
+fn fastboot_reboot_fastboot<'a, 'b>(ops: &mut impl GblOps<'a, 'b>) -> Result<(), Error> {
+    update_bootloader_message(ops, AndroidBootMode::Fastboot.as_bytes())
+}
+
+fn fastboot_reboot_bootloader<'a, 'b>(ops: &mut impl GblOps<'a, 'b>) -> Result<(), Error> {
+    match ops.expected_os()? {
+        #[cfg(feature = "fuchsia")]
+        Some(Os::Fuchsia) => set_one_shot_bootloader(&mut GblAbrOps(ops), true),
+        _ => update_bootloader_message(ops, AndroidBootMode::BootloaderBootOnce.as_bytes()),
+    }
 }
 
 /// `GblFastboot` implements fastboot commands in the GBL context.
@@ -592,28 +626,22 @@ where
         match mode {
             RebootMode::Normal => {
                 resp.send_info("Rebooting...").await?;
-                resp.send_okay("").await?;
-                self.gbl_ops.reboot();
             }
             RebootMode::Bootloader => {
-                let f = self.gbl_ops.reboot_bootloader()?;
+                fastboot_reboot_bootloader(self.gbl_ops)?;
                 resp.send_info("Rebooting to bootloader...").await?;
-                resp.send_okay("").await?;
-                f()
             }
             RebootMode::Fastboot => {
-                let f = self.gbl_ops.reboot_fastboot()?;
+                fastboot_reboot_fastboot(self.gbl_ops)?;
                 resp.send_info("Rebooting to userspace fastboot...").await?;
-                resp.send_okay("").await?;
-                f()
             }
             RebootMode::Recovery => {
-                let f = self.gbl_ops.reboot_recovery()?;
+                fastboot_reboot_recovery(self.gbl_ops)?;
                 resp.send_info("Rebooting to recovery...").await?;
-                resp.send_okay("").await?;
-                f()
             }
         }
+        resp.send_okay("").await?;
+        self.gbl_ops.reboot();
         Ok(())
     }
 

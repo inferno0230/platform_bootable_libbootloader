@@ -36,6 +36,8 @@ pub enum AndroidBootMode {
     Normal = 0,
     /// Boot into recovery mode using A/B slots.
     Recovery,
+    /// Boot into userspace fastboot.
+    Fastboot,
     /// Stop in bootloader fastboot mode.
     BootloaderBootOnce,
 }
@@ -45,8 +47,40 @@ impl core::fmt::Display for AndroidBootMode {
         match *self {
             AndroidBootMode::Normal => write!(f, "AndroidBootMode::Normal"),
             AndroidBootMode::Recovery => write!(f, "AndroidBootMode::Recovery"),
+            AndroidBootMode::Fastboot => write!(f, "AndroidBootMode::Fastboot"),
             AndroidBootMode::BootloaderBootOnce => write!(f, "AndroidBootMode::BootloaderBootOnce"),
         }
+    }
+}
+
+impl TryFrom<&str> for AndroidBootMode {
+    type Error = Error;
+
+    fn try_from(s: &str) -> Result<Self> {
+        match s {
+            "" => Ok(AndroidBootMode::Normal),
+            "boot-recovery" => Ok(AndroidBootMode::Recovery),
+            "boot-fastboot" => Ok(AndroidBootMode::Fastboot),
+            "bootonce-bootloader" => Ok(AndroidBootMode::BootloaderBootOnce),
+            _ => Err(Error::Other(Some("Wrong BCB command"))),
+        }
+    }
+}
+
+impl AndroidBootMode {
+    /// Get the bootloader_message command as string.
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            AndroidBootMode::Normal => "",
+            AndroidBootMode::Recovery => "boot-recovery",
+            AndroidBootMode::Fastboot => "boot-fastboot",
+            AndroidBootMode::BootloaderBootOnce => "bootonce-bootloader",
+        }
+    }
+
+    /// Get the bootloader_message command as bytes.
+    pub fn as_bytes(&self) -> &'static [u8] {
+        self.as_str().as_bytes()
     }
 }
 
@@ -86,17 +120,11 @@ impl BootloaderMessage {
 
     /// Extract AndroidBootMode from BCB command field
     pub fn boot_mode(&self) -> Result<AndroidBootMode> {
-        let command = CStr::from_bytes_until_nul(&self.command)
+        CStr::from_bytes_until_nul(&self.command)
             .map_err(|_| Error::Other(Some("Cannot read BCB command")))?
             .to_str()
-            .map_err(|_| Error::InvalidInput)?;
-
-        match command {
-            "" => Ok(AndroidBootMode::Normal),
-            "boot-recovery" | "boot-fastboot" => Ok(AndroidBootMode::Recovery),
-            "bootonce-bootloader" => Ok(AndroidBootMode::BootloaderBootOnce),
-            _ => Err(Error::Other(Some("Wrong BCB command"))),
-        }
+            .map_err(|_| Error::InvalidInput)?
+            .try_into()
     }
 }
 
@@ -150,14 +178,14 @@ mod test {
     }
 
     #[test]
-    fn test_bcb_to_fastboot_parsed_as_recovery() {
+    fn test_bcb_to_fastboot_parsed() {
         let command = "boot-fastboot";
         let mut bcb = BootloaderMessage::default();
         bcb.command[..command.len()].copy_from_slice(command.as_bytes());
 
         assert_eq!(
             BootloaderMessage::from_bytes_ref(bcb.as_bytes()).unwrap().boot_mode().unwrap(),
-            AndroidBootMode::Recovery
+            AndroidBootMode::Fastboot
         );
     }
 

@@ -14,8 +14,6 @@
 
 //! GblOps trait that defines GBL callbacks.
 
-#[cfg(feature = "fuchsia")]
-use crate::fuchsia_boot::GblAbrOps;
 use crate::{
     constants::ImageType,
     error::Result as GblResult,
@@ -56,19 +54,6 @@ pub enum Os {
     Android,
     /// Fuchsia
     Fuchsia,
-}
-
-/// Contains reboot mode for instructing GBL to boot to different modes.
-#[derive(Copy, Clone, Debug, PartialEq)]
-pub enum RebootMode {
-    /// Normal boot.
-    Normal,
-    /// Recovery mode.
-    Recovery,
-    /// Userspace Fastboot mode.
-    FastbootD,
-    /// Bootloader Fastboot mode.
-    Bootloader,
 }
 
 /// Represents a partition buffer for return by `GblOps::get_partition_buffer()`.
@@ -137,44 +122,6 @@ pub trait GblOps<'a, 'd> {
     /// absolutely can't be taken, implementation should hang and notify platform user in its own
     /// way.
     fn reboot(&mut self);
-
-    /// Reboots into recovery mode
-    ///
-    /// On success, returns a closure that performs the reboot.
-    fn reboot_recovery(&mut self) -> Result<impl FnOnce() + '_, Error> {
-        match self.set_reboot_mode(RebootMode::Recovery) {
-            #[cfg(feature = "fuchsia")]
-            Err(Error::Unsupported) if self.expected_os_is_fuchsia()? => {
-                set_one_shot_recovery(&mut GblAbrOps(self), true)?;
-            }
-            Err(e) => return Err(e),
-            _ => {}
-        }
-        Ok(|| self.reboot())
-    }
-
-    /// Reboots into bootloader fastboot mode
-    ///
-    /// On success, returns a closure that performs the reboot.
-    fn reboot_bootloader(&mut self) -> Result<impl FnOnce() + '_, Error> {
-        match self.set_reboot_mode(RebootMode::Bootloader) {
-            #[cfg(feature = "fuchsia")]
-            Err(Error::Unsupported) if self.expected_os_is_fuchsia()? => {
-                set_one_shot_bootloader(&mut GblAbrOps(self), true)?;
-            }
-            Err(e) => return Err(e),
-            _ => {}
-        }
-        Ok(|| self.reboot())
-    }
-
-    /// Reboots into userspace fastboot mode
-    ///
-    /// On success, returns a closure that performs the reboot.
-    fn reboot_fastboot(&mut self) -> Result<impl FnOnce() + '_, Error> {
-        self.set_reboot_mode(RebootMode::FastbootD)?;
-        Ok(|| self.reboot())
-    }
 
     /// Returns the list of disk devices on this platform.
     ///
@@ -590,12 +537,6 @@ pub trait GblOps<'a, 'd> {
     /// * `slot`: The numeric index of the slot.
     fn set_active_slot(&mut self, _slot: u8) -> Result<(), Error>;
 
-    /// Sets the reboot mode for the next reboot.
-    fn set_reboot_mode(&mut self, _mode: RebootMode) -> Result<(), Error>;
-
-    /// Gets the reboot mode for this boot.
-    fn get_reboot_mode(&mut self) -> Result<RebootMode, Error>;
-
     /// Returns the base stack pointer if available
     fn get_base_sp(&mut self) -> Option<usize>;
 
@@ -911,17 +852,6 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         unreachable!()
     }
 
-    fn set_reboot_mode(&mut self, _: RebootMode) -> Result<(), Error> {
-        // Ramboot is not suppose to call this interface.
-        unreachable!()
-    }
-
-    fn get_reboot_mode(&mut self) -> Result<RebootMode, Error> {
-        // Assumes that ramboot use normal boot mode. But we might consider supporting recovery
-        // if there is a usecase.
-        Ok(RebootMode::Normal)
-    }
-
     fn get_base_sp(&mut self) -> Option<usize> {
         self.ops.get_base_sp()
     }
@@ -1140,12 +1070,6 @@ pub(crate) mod test {
 
         /// slot index last set active by `set_active()`,
         pub last_set_active_slot: Option<u8>,
-
-        /// For returned by `get_reboot_mode()`
-        pub reboot_mode: Option<Result<RebootMode, Error>>,
-
-        /// For returned by `set_reboot_mode()`
-        pub set_reboot_mode_result: Option<Result<(), Error>>,
 
         /// For returned by `slot_metadata`
         pub slot_metadata_result: Option<Result<SlotsMetadata, Error>>,
@@ -1658,15 +1582,6 @@ pub(crate) mod test {
         fn set_active_slot(&mut self, slot: u8) -> Result<(), Error> {
             self.last_set_active_slot = Some(slot);
             Ok(())
-        }
-
-        fn set_reboot_mode(&mut self, mode: RebootMode) -> Result<(), Error> {
-            self.reboot_mode = Some(Ok(mode));
-            self.set_reboot_mode_result.unwrap()
-        }
-
-        fn get_reboot_mode(&mut self) -> Result<RebootMode, Error> {
-            self.reboot_mode.unwrap()
         }
 
         fn get_base_sp(&mut self) -> Option<usize> {

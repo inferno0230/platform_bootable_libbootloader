@@ -45,7 +45,7 @@ use efi::{
 };
 use efi_types::{
     EfiInputKey, GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus, GblEfiAvbProperty,
-    GblEfiAvbVerificationResult, GblEfiBootMode, GblEfiDeviceTreeMetadata, GblEfiImageInfo,
+    GblEfiAvbVerificationResult, GblEfiDeviceTreeMetadata, GblEfiImageInfo,
     GblEfiVerifiedDeviceTree, GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION,
     GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP, GBL_EFI_FASTBOOT_MESSAGE_TYPE_FAIL,
     GBL_EFI_FASTBOOT_MESSAGE_TYPE_INFO, GBL_EFI_FASTBOOT_MESSAGE_TYPE_OKAY, PARTITION_NAME_LEN_U16,
@@ -65,7 +65,7 @@ use libgbl::{
     ops::{
         AvbDeviceStatus, AvbIoError, AvbIoResult, AvbProperty, CertPermanentAttributes, FailSender,
         FastbootEraseAction, ImageBuffer, InfoSender, LockState, LockType, OkaySender, Partition,
-        PartitionBuffer, RebootMode, Slot, SlotsMetadata, SHA256_DIGEST_SIZE,
+        PartitionBuffer, Slot, SlotsMetadata, SHA256_DIGEST_SIZE,
     },
     partition::GblDisk,
     slots::{BootToken, Cursor},
@@ -836,14 +836,6 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         self.open_slot_protocol()?.set_active_slot(slot)
     }
 
-    fn set_reboot_mode(&mut self, mode: RebootMode) -> Result<()> {
-        self.open_slot_protocol()?.set_boot_mode(gbl_to_efi_boot_mode(mode))
-    }
-
-    fn get_reboot_mode(&mut self) -> Result<RebootMode> {
-        self.open_slot_protocol()?.get_boot_mode().map(|v| efi_to_gbl_boot_mode(v))
-    }
-
     fn slots_metadata(&mut self) -> Result<SlotsMetadata> {
         Ok(SlotsMetadata {
             slot_count: self.open_slot_protocol()?.load_boot_data()?.slot_count.try_into().unwrap(),
@@ -856,27 +848,6 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
 
     fn get_profiling_backend(&self) -> impl ProfileBackend {
         EfiProfileBackend::new(self.efi_entry)
-    }
-}
-
-/// Converts a [GblEfiBootMode] to [RebootMode].
-fn efi_to_gbl_boot_mode(mode: GblEfiBootMode) -> RebootMode {
-    match mode {
-        efi_types::GBL_EFI_BOOT_MODE_NORMAL => RebootMode::Normal,
-        efi_types::GBL_EFI_BOOT_MODE_RECOVERY => RebootMode::Recovery,
-        efi_types::GBL_EFI_BOOT_MODE_FASTBOOTD => RebootMode::FastbootD,
-        efi_types::GBL_EFI_BOOT_MODE_BOOTLOADER => RebootMode::Bootloader,
-        _ => panic!("Unexpected boot mode"),
-    }
-}
-
-/// Converts a [RebootMode] to [GblEfiBootMode].
-fn gbl_to_efi_boot_mode(mode: RebootMode) -> GblEfiBootMode {
-    match mode {
-        RebootMode::Normal => efi_types::GBL_EFI_BOOT_MODE_NORMAL,
-        RebootMode::Recovery => efi_types::GBL_EFI_BOOT_MODE_RECOVERY,
-        RebootMode::FastbootD => efi_types::GBL_EFI_BOOT_MODE_FASTBOOTD,
-        RebootMode::Bootloader => efi_types::GBL_EFI_BOOT_MODE_BOOTLOADER,
     }
 }
 

@@ -85,18 +85,7 @@ typedef struct GblEfiABSlotProtocol {
   // Slot metadata manipulation methods
   EfiStatus (*set_active_slot)(struct GblEfiABSlotProtocol* self,
                                /* in */ uint8_t index);
-  EfiStatus (*set_slot_unbootable)(
-      struct GblEfiABSlotProtocol* self,
-      /* in */ uint8_t index,
-      /* in */ GblEfiUnbootableReason unbootable_reason);
-  EfiStatus (*reinitialize)(struct GblEfiABSlotProtocol* self);
-  // Boot mode
-  EfiStatus (*get_boot_mode)(struct GblEfiABSlotProtocol* self,
-                             /* out */ GblEfiBootMode* mode);
-  EfiStatus (*set_boot_mode)(struct GblEfiABSlotProtocol* self,
-                             /* in */ GblEfiBootMode mode);
-  // Miscellaneous methods
-  EfiStatus (*flush)(struct GblEfiABSlotProtocol* self);
+  void* _reserved2[5];
 } GblEfiABSlotProtocol;
 
 #endif  // __GBL_EFI_AB_SLOT_PROTOCOL_H__
