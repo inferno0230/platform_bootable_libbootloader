@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e27d521_cec1ee93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-17T10:52:00Z",
+      "side": 1,
+      "message": "IIUC, we prefer to just use GblOps directly, so this struct is not used anymore?",
+      "revId": "93e2f601d8a5984a0e2416a4fdffdd805b99ecc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
