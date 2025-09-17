@@ -1,0 +1,102 @@
+# Copyright (C) 2025 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+load("@gbl//toolchain:gbl_toolchain.bzl", "build_with_platform", "extract_pdb_file")
+load("@gbl//toolchain:gbl_workspace_util.bzl", "ANDROID_RUST_LINTS")
+load("@rules_rust//rust:defs.bzl", "rust_binary")
+
+package(
+    default_visibility = ["//visibility:public"],
+)
+
+TEST_NAME = select({
+    "@gbl//toolchain:gbl_rust_elf_riscv64": "gbl_riscv64",
+    "@gbl//toolchain:gbl_rust_uefi_x86_64": "gbl_x86_64",
+    "@gbl//toolchain:gbl_rust_uefi_aarch64": "gbl_aarch64",
+    "//conditions:default": "gbl_unknown",
+}) + "_protocol_integration_test"
+
+rust_binary(
+    name = "app",
+    srcs = glob(["src/**/*.rs"]),
+    binary_name = TEST_NAME,
+    linker_script = select(
+        {
+            "@gbl//toolchain:gbl_rust_elf_riscv64": "@gbl//efi/arch/riscv64:riscv64_efi.lds",
+            "//conditions:default": None,
+        },
+    ),
+    rustc_flags = ANDROID_RUST_LINTS + [
+        "-C",
+        "panic=abort",
+    ],
+    deps = [
+        "@avb",
+        "@avb//:libavb_c_sha_staticlib",
+        "@boringssl//:boringssl_bindgen",
+        "@boringssl//:libcrypto_c_baremetal_static",
+        "@cfg_if",
+        "@gbl//libasync",
+        "@gbl//libgbl",
+        "@gbl//libavb:sysdeps",
+        "@gbl//libboringssl:sysdeps",
+        "@gbl//libefi",
+        "@gbl//libefi_types",
+        "@gbl//liberror",
+        "@gbl//libstack",
+        "@zerocopy",
+    ] + select(
+        {
+            "@gbl//toolchain:gbl_rust_elf_riscv64": [
+                "@gbl//efi/arch/riscv64:efi_arch_deps_riscv64",
+            ],
+            "//conditions:default": [],
+        },
+    ),
+)
+
+extract_pdb_file(
+    name = "app_pdb",
+    target = ":app",
+)
+
+build_with_platform(
+    name = "aarch64",
+    mode = "dbg",
+    platform = "@gbl//toolchain:gbl_uefi_aarch64_debug_prod",
+    deps = [":app_pdb"],
+)
+
+build_with_platform(
+    name = "x86_64",
+    mode = "dbg",
+    platform = "@gbl//toolchain:gbl_uefi_x86_64_debug_prod",
+    deps = [":app_pdb"],
+)
+
+build_with_platform(
+    name = "riscv64",
+    mode = "dbg",
+    platform = "@gbl//toolchain:gbl_elf_riscv64_prod",
+    deps = [":app_pdb"],
+)
+
+filegroup(
+    name = "protocol_integration",
+    srcs = [
+        ":aarch64",
+        ":riscv64",
+        ":x86_64",
+    ],
+)
