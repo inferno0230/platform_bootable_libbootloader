@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fcedebe_2d0e7b3b",
+        "filename": "gbl/toolchain/BUILD.android_rust_prebuilts.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-17T03:44:21Z",
+      "side": 0,
+      "message": "NOTE: this path does not exist anymore.",
+      "range": {
+        "startLine": 65,
+        "startChar": 42,
+        "endLine": 65,
+        "endChar": 63
+      },
+      "revId": "16ce20ddef8dfdb07f1a16ae68b46c5b1dfbe0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
