@@ -402,7 +402,7 @@ pub mod gbl_efi_fastboot {
 pub mod gbl_efi_ab_slot {
     use super::*;
     use efi::protocol::gbl_efi_ab_slot::GblSlot;
-    use efi_types::{GblEfiBootMode, GblEfiSlotMetadataBlock};
+    use efi_types::{GblEfiSlotMetadataBlock};
 
     mock! {
         /// Mock of [GblABSlotProtocol]
@@ -418,12 +418,6 @@ pub mod gbl_efi_ab_slot {
 
             /// Mock of GblABSlotProtocol::set_active_slot.
             pub fn set_active_slot(&self, idx: u8) -> Result<()>;
-
-            /// Mock of GblABSlotProtocol::set_boot_mode.
-            pub fn set_boot_mode(&self, mode: GblEfiBootMode) -> Result<()>;
-
-            /// Mock of GblABSlotProtocol::get_boot_mode.
-            pub fn get_boot_mode(&self) -> Result<GblEfiBootMode>;
         }
     }
 
