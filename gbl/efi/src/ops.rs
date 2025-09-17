@@ -754,24 +754,59 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         download: &mut [u8],
         sender: impl InfoSender + OkaySender + FailSender,
     ) -> Result<()> {
-        let protocol = self
-            .efi_entry
-            .system_table()
-            .boot_services()
-            .find_first_and_open::<GblFastbootProtocol>()?;
         let sender = &mut Some(sender);
-        protocol.run_oem_function(cmd, download, |msg_type, msg| match msg_type {
-            GBL_EFI_FASTBOOT_MESSAGE_TYPE_INFO => {
-                block_on(sender.as_mut().ok_or(Error::ProtocolError)?.send_info(msg))
+        match cmd {
+            // The integration test handling logic lives here instead of in libgbl
+            // because the integration test functions have dependencies on libefi and
+            // libefi_types. We want to prevent libgbl depending on these libraries.
+            #[cfg(feature = "gbl_dev")]
+            "gbl-integration-test" => {
+                use libprotocol_test::{test_all_optional_protocols, test_all_required_protocols};
+
+                let mut res = Ok(());
+                if let Err(e) = test_all_required_protocols(self.efi_entry) {
+                    res = Err(e);
+                }
+                if let Err(e) = test_all_optional_protocols(self.efi_entry) {
+                    res = Err(e);
+                }
+
+                if res.is_ok() {
+                    block_on(
+                        sender
+                            .take()
+                            .ok_or(Error::ProtocolError)?
+                            .send_okay("integration test passed"),
+                    )
+                } else {
+                    block_on(
+                        sender
+                            .take()
+                            .ok_or(Error::ProtocolError)?
+                            .send_fail("integration test failed"),
+                    )
+                }
             }
-            GBL_EFI_FASTBOOT_MESSAGE_TYPE_OKAY => {
-                block_on(sender.take().ok_or(Error::ProtocolError)?.send_okay(msg))
+            _ => {
+                let protocol = self
+                    .efi_entry
+                    .system_table()
+                    .boot_services()
+                    .find_first_and_open::<GblFastbootProtocol>()?;
+                protocol.run_oem_function(cmd, download, |msg_type, msg| match msg_type {
+                    GBL_EFI_FASTBOOT_MESSAGE_TYPE_INFO => {
+                        block_on(sender.as_mut().ok_or(Error::ProtocolError)?.send_info(msg))
+                    }
+                    GBL_EFI_FASTBOOT_MESSAGE_TYPE_OKAY => {
+                        block_on(sender.take().ok_or(Error::ProtocolError)?.send_okay(msg))
+                    }
+                    GBL_EFI_FASTBOOT_MESSAGE_TYPE_FAIL => {
+                        block_on(sender.take().ok_or(Error::ProtocolError)?.send_fail(msg))
+                    }
+                    _ => Err(Error::InvalidInput),
+                })
             }
-            GBL_EFI_FASTBOOT_MESSAGE_TYPE_FAIL => {
-                block_on(sender.take().ok_or(Error::ProtocolError)?.send_fail(msg))
-            }
-            _ => Err(Error::InvalidInput),
-        })
+        }
     }
 
     fn fastboot_get_staged(&mut self, out: &mut [u8]) -> Result<(usize, usize)> {
