@@ -21,6 +21,7 @@ use crate::{
         zbi_split_unused_buffer_ref, zircon_load_verify_abr_with_buffer, GblAbrOps,
         LoadedVerifiedZircon,
     },
+    ops::Os,
 };
 use crate::{
     android_boot::{android_load_verify_fixup, get_boot_slot, load::sub_slice_range, BootBuffer},
@@ -52,6 +53,7 @@ use gbl_storage::{BlockIo, Disk, Gpt};
 use liberror::Error;
 use libutils::snprintf;
 use libutils::FormattedBytes;
+use misc::{AndroidBootMode, COMMAND_FIELD_OFFSET, COMMAND_FIELD_SIZE};
 use safemath::SafeNum;
 #[cfg(feature = "fuchsia")]
 use zbi::{ZbiContainer, ZbiType};
@@ -77,6 +79,9 @@ pub use fastboot::{TcpStream, Transport};
 
 /// Reserved name for indicating flashing GPT.
 const FLASH_GPT_PART: &str = "gpt";
+
+/// The partition that contains the bootloader_message (BCB).
+const MISC_PARTITION: &str = "misc";
 
 /// Represents the workload of a GBL Fastboot async task.
 enum TaskWorkload<'a, 'b, B: BlockIo, P: BufferPool> {
@@ -581,6 +586,38 @@ where
         Ok(())
     }
 
+    /// Update the bootloader message boot command in the `misc` partition.
+    fn update_bootloader_message(&mut self, command: &[u8]) -> CommandResult<()> {
+        let mut command_buf = [0u8; COMMAND_FIELD_SIZE];
+        command_buf[..command.len()].copy_from_slice(command);
+        self.gbl_ops.write_to_partition_sync(
+            MISC_PARTITION,
+            COMMAND_FIELD_OFFSET as u64,
+            &mut command_buf,
+        )?;
+        Ok(())
+    }
+
+    fn reboot_bootloader(&mut self) -> CommandResult<()> {
+        match self.gbl_ops.expected_os()? {
+            #[cfg(feature = "fuchsia")]
+            Some(Os::Fuchsia) => Ok(set_one_shot_bootloader(&mut GblAbrOps(self.gbl_ops), true)?),
+            _ => self.update_bootloader_message(AndroidBootMode::BootloaderBootOnce.as_bytes()),
+        }
+    }
+
+    fn reboot_fastboot(&mut self) -> CommandResult<()> {
+        self.update_bootloader_message(AndroidBootMode::Fastboot.as_bytes())
+    }
+
+    fn reboot_recovery(&mut self) -> CommandResult<()> {
+        match self.gbl_ops.expected_os()? {
+            #[cfg(feature = "fuchsia")]
+            Some(Os::Fuchsia) => Ok(set_one_shot_recovery(&mut GblAbrOps(self.gbl_ops), true)?),
+            _ => self.update_bootloader_message(AndroidBootMode::Recovery.as_bytes()),
+        }
+    }
+
     /// Syncs all storage devices and reboots.
     async fn sync_tasks_and_reboot(
         &mut self,
@@ -589,31 +626,24 @@ where
     ) -> CommandResult<()> {
         resp.send_info("Syncing storage...").await?;
         self.sync_all_blocks().await?;
-        match mode {
-            RebootMode::Normal => {
-                resp.send_info("Rebooting...").await?;
-                resp.send_okay("").await?;
-                self.gbl_ops.reboot();
-            }
+        let msg = match mode {
+            RebootMode::Normal => "Rebooting...",
             RebootMode::Bootloader => {
-                let f = self.gbl_ops.reboot_bootloader()?;
-                resp.send_info("Rebooting to bootloader...").await?;
-                resp.send_okay("").await?;
-                f()
+                self.reboot_bootloader()?;
+                "Rebooting to bootloader..."
             }
             RebootMode::Fastboot => {
-                let f = self.gbl_ops.reboot_fastboot()?;
-                resp.send_info("Rebooting to userspace fastboot...").await?;
-                resp.send_okay("").await?;
-                f()
+                self.reboot_fastboot()?;
+                "Rebooting to userspace fastboot..."
             }
             RebootMode::Recovery => {
-                let f = self.gbl_ops.reboot_recovery()?;
-                resp.send_info("Rebooting to recovery...").await?;
-                resp.send_okay("").await?;
-                f()
+                self.reboot_recovery()?;
+                "Rebooting to recovery..."
             }
-        }
+        };
+        resp.send_info(msg).await?;
+        resp.send_okay("").await?;
+        self.gbl_ops.reboot();
         Ok(())
     }
 
@@ -1253,6 +1283,7 @@ pub(crate) mod test {
     use gbl_storage::GPT_GUID_LEN;
     use liberror::Error;
     use libtestutils::AlignedBuffer;
+    use misc::BootloaderMessage;
     use spin::{Mutex, MutexGuard};
     use std::{
         cell::RefCell,
@@ -3141,6 +3172,83 @@ pub(crate) mod test {
         );
     }
 
+    fn get_bootloader_message<'a, 'b>(ops: &mut impl GblOps<'a, 'b>) -> BootloaderMessage {
+        let mut bcb_buffer = [0u8; BootloaderMessage::SIZE_BYTES];
+        ops.read_from_partition_sync(MISC_PARTITION, 0, bcb_buffer.as_mut()).unwrap();
+        BootloaderMessage::from_bytes_ref(&bcb_buffer).copied().unwrap()
+    }
+
+    macro_rules! test_fastboot_reboot {
+        ($name:ident, $fb_command:expr, $fb_info:expr, $expected_boot_mode:expr) => {
+            #[test]
+            fn $name() {
+                let mut storage = FakeGblOpsStorage::default();
+                storage.add_raw_device(c"misc", [0u8; KiB!(4)]);
+                let mut gbl_ops = FakeGblOps::new(&storage);
+                gbl_ops.os = Some(Os::Android);
+                let buffers = vec![vec![0u8; KiB!(128)]; 2];
+                let listener: SharedTestListener = Default::default();
+                let (usb, tcp) = (&listener, &listener);
+
+                listener.add_usb_input($fb_command);
+                listener.add_usb_input(b"continue");
+                block_on(run_gbl_fastboot_stack::<3>(
+                    &mut gbl_ops,
+                    buffers,
+                    Some(&mut TestLocalSession::default()),
+                    Some(usb),
+                    Some(tcp),
+                    Default::default(),
+                ));
+
+                assert_eq!(
+                    listener.usb_out_queue(),
+                    make_expected_usb_out(&[
+                        b"INFOSyncing storage...",
+                        $fb_info,
+                        b"OKAY",
+                        b"FAILUnknown",
+                        b"INFOSyncing storage...",
+                        b"OKAY",
+                    ]),
+                    "\nActual USB output:\n{}",
+                    listener.dump_usb_out_queue()
+                );
+                let bcb = get_bootloader_message(&mut gbl_ops);
+                assert_eq!(bcb.boot_mode(), Ok($expected_boot_mode));
+                assert!(gbl_ops.rebooted);
+            }
+        };
+    }
+
+    test_fastboot_reboot!(
+        test_run_gbl_fastboot_reboot,
+        b"reboot",
+        b"INFORebooting...",
+        AndroidBootMode::Normal
+    );
+
+    test_fastboot_reboot!(
+        test_run_gbl_fastboot_reboot_bootloader,
+        b"reboot-bootloader",
+        b"INFORebooting to bootloader...",
+        AndroidBootMode::BootloaderBootOnce
+    );
+
+    test_fastboot_reboot!(
+        test_run_gbl_fastboot_reboot_fastboot,
+        b"reboot-fastboot",
+        b"INFORebooting to userspace fastboot...",
+        AndroidBootMode::Fastboot
+    );
+
+    test_fastboot_reboot!(
+        test_run_gbl_fastboot_reboot_recovery,
+        b"reboot-recovery",
+        b"INFORebooting to recovery...",
+        AndroidBootMode::Recovery
+    );
+
     #[test]
     #[cfg(feature = "fuchsia")]
     fn test_run_gbl_fastboot_fuchsia_reboot_bootloader_abr() {
@@ -3149,7 +3257,6 @@ pub(crate) mod test {
         let buffers = vec![vec![0u8; KiB!(128)]; 2];
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.os = Some(Os::Fuchsia);
-        gbl_ops.set_reboot_mode_result = Some(Err(Error::Unsupported));
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
 
@@ -3189,7 +3296,6 @@ pub(crate) mod test {
         let buffers = vec![vec![0u8; KiB!(128)]; 2];
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.os = Some(Os::Fuchsia);
-        gbl_ops.set_reboot_mode_result = Some(Err(Error::Unsupported));
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
 
