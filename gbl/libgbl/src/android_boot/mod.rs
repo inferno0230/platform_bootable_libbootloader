@@ -24,7 +24,7 @@ use crate::{
         GblUsbTransport, LoadedImageInfo, PinFutContainer, Shared,
     },
     gbl_println,
-    ops::{PartitionBuffer, RebootMode},
+    ops::PartitionBuffer,
     slots::Slot,
     GblOps, Result,
 };
@@ -41,7 +41,7 @@ use gbl_async::block_on;
 use libbuild_number::BUILD_NUMBER;
 use liberror::Error;
 use libutils::aligned_subslice;
-use misc::{AndroidBootMode, BootloaderMessage};
+use misc::AndroidBootMode;
 
 mod avf;
 use avf::{avf_fixup_host_dt, avf_update_bootconfig, build_pvmfw_data_region};
@@ -546,43 +546,30 @@ pub fn android_main<'a, 'b, 'c, G: GblOps<'a, 'b>>(
     mut boot_buffer: BootBuffer<'c>,
     run_fastboot: impl FnOnce(GblFastbootEntry<'_, G>),
 ) -> Result<(&'c mut [u8], &'c mut [u8], &'c mut [u8], &'c mut [u8])> {
-    let (bcb_buffer, _) = boot_buffer
-        .general
-        .split_at_mut_checked(BootloaderMessage::SIZE_BYTES)
-        .ok_or(Error::BufferTooSmall(Some(BootloaderMessage::SIZE_BYTES)))
-        .inspect_err(|e| gbl_println!(ops, "Buffer too small for reading misc. {e}"))?;
-    ops.read_from_partition_sync("misc", 0, &mut *bcb_buffer)
-        .inspect_err(|e| gbl_println!(ops, "Failed to read misc partition: {e}"))?;
-    let bcb = BootloaderMessage::from_bytes_ref(bcb_buffer)
-        .inspect_err(|e| gbl_println!(ops, "Failed to parse bootloader messgae: {e}"))?;
-    let boot_mode = bcb
-        .boot_mode()
-        .inspect_err(|e| gbl_println!(ops, "Failed to parse BCB boot mode ({e}). Ignored"))
-        .unwrap_or(AndroidBootMode::Normal);
-    gbl_println!(ops, "Boot mode from BCB: {}", boot_mode);
+    let boot_mode = {
+        let mut bcb = ops.read_bootloader_message().inspect_err(|e| {
+            gbl_println!(ops, "Failed to read bootloader message from misc partition: {e}")
+        })?;
+        let boot_mode = bcb
+            .boot_mode()
+            .inspect_err(|e| {
+                let cmd = bcb.boot_command();
+                gbl_println!(ops, "Failed to parse BCB boot command {cmd:?}: {e}");
+            })
+            .unwrap_or(AndroidBootMode::Normal);
 
-    if matches!(boot_mode, AndroidBootMode::BootloaderBootOnce) {
-        let mut zeroed_command = [0u8; misc::COMMAND_FIELD_SIZE];
-        ops.write_to_partition_sync(
-            "misc",
-            misc::COMMAND_FIELD_OFFSET.try_into().unwrap(),
-            &mut zeroed_command,
-        )?;
-    }
+        if matches!(boot_mode, AndroidBootMode::BootloaderBootOnce) {
+            bcb.update_boot_command(AndroidBootMode::Normal);
+            ops.write_bootloader_message(bcb)?;
+        }
 
-    // Checks platform reboot reason.
-    let reboot_mode = ops
-        .get_reboot_mode()
-        .inspect_err(|e| {
-            gbl_println!(ops, "Failed to get reboot reason from platform: {e}. Ignored.")
-        })
-        .unwrap_or(RebootMode::Normal);
-    gbl_println!(ops, "Reboot reason from platform: {reboot_mode:?}");
+        boot_mode
+    };
+    gbl_println!(ops, "Boot mode from BCB: {boot_mode}");
 
     // Checks and enters fastboot.
     let result = &mut Default::default();
-    if matches!(reboot_mode, RebootMode::Bootloader)
-        || matches!(boot_mode, AndroidBootMode::BootloaderBootOnce)
+    if matches!(boot_mode, AndroidBootMode::BootloaderBootOnce)
         || ops
             .should_stop_in_fastboot()
             .inspect_err(|e| {
@@ -613,9 +600,7 @@ pub fn android_main<'a, 'b, 'c, G: GblOps<'a, 'b>>(
         return Err(Error::UnexpectedReturn.into());
     }
 
-    let is_recovery = matches!(reboot_mode, RebootMode::Recovery)
-        || matches!(boot_mode, AndroidBootMode::Recovery);
-    android_load_verify_fixup(ops, slot, is_recovery, boot_buffer)
+    android_load_verify_fixup(ops, slot, boot_mode.should_enter_recovery(), boot_buffer)
 }
 
 #[cfg(test)]
@@ -1819,7 +1804,6 @@ androidboot.veritymode.managed=yes
         ops.avb_ops.rollbacks = HashMap::from([(TEST_ROLLBACK_INDEX_LOCATION, Ok(0))]);
         ops.avb_key_validation_status = Some(Ok(KeyValidationStatus::Valid));
         ops.current_slot = Some(Ok(slot('a')));
-        ops.reboot_mode = Some(Ok(RebootMode::Normal));
         ops
     }
 
@@ -1935,21 +1919,6 @@ androidboot.veritymode.managed=yes
         checks_loaded_v2_slot_a_recovery_mode(ramdisk, kernel)
     }
 
-    #[test]
-    fn test_android_main_reboot_reason_recovery_mode() {
-        let mut storage = FakeGblOpsStorage::default();
-        storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
-        storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
-
-        let mut ops = default_test_gbl_ops(&storage);
-        ops.reboot_mode = Some(Ok(RebootMode::Recovery));
-        let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
-        let load_buffer = (&mut load_buffer[..]).into();
-        let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
-        checks_loaded_v2_slot_a_recovery_mode(ramdisk, kernel)
-    }
-
     /// Helper for checking V2 image loaded from slot B and in normal mode.
     pub(crate) fn checks_loaded_v2_slot_b_normal_mode(ramdisk: &[u8], kernel: &[u8]) {
         let expected_bootconfig = AvbResultBootconfigBuilder::new()
@@ -2049,9 +2018,7 @@ androidboot.veritymode.managed=yes
         ops.write_to_partition_sync("misc", 0, &mut b"bootonce-bootloader".to_vec()).unwrap();
         test_fastboot_is_triggered(&mut ops);
 
-        let mut bcb_buffer = [0u8; BootloaderMessage::SIZE_BYTES];
-        ops.read_from_partition_sync("misc", 0, &mut bcb_buffer[..]).unwrap();
-        let bcb = BootloaderMessage::from_bytes_ref(&bcb_buffer).unwrap();
+        let bcb = ops.read_bootloader_message().unwrap();
         assert_eq!(
             bcb.boot_mode().unwrap(),
             AndroidBootMode::Normal,
@@ -2067,17 +2034,6 @@ androidboot.veritymode.managed=yes
         storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
         let mut ops = default_test_gbl_ops(&storage);
         ops.write_to_partition_sync("misc", 0, &mut b"bootonce-bootloader".to_vec()).unwrap();
-        test_fastboot_is_triggered(&mut ops);
-    }
-
-    #[test]
-    fn test_android_main_enter_fastboot_via_reboot_reason() {
-        let mut storage = FakeGblOpsStorage::default();
-        storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
-        storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
-        let mut ops = default_test_gbl_ops(&storage);
-        ops.reboot_mode = Some(Ok(RebootMode::Bootloader));
         test_fastboot_is_triggered(&mut ops);
     }
 
