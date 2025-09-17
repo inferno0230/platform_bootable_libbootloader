@@ -258,6 +258,30 @@ impl<'a, 'b> Ops<'a, 'b> {
             v => Ok(v?),
         }
     }
+
+    /// Run protocol integration tests.
+    #[cfg(all(not(test), feature = "gbl_dev"))]
+    fn run_integration_test<Sender: InfoSender + OkaySender + FailSender>(
+        &self,
+        sender: Sender,
+    ) -> Result<CommandExecType> {
+        use libprotocol_test::{test_all_optional_protocols, test_all_required_protocols};
+
+        let mut res = Ok(());
+        if let Err(e) = test_all_required_protocols(self.efi_entry) {
+            res = Err(e);
+        }
+        if let Err(e) = test_all_optional_protocols(self.efi_entry) {
+            res = Err(e);
+        }
+
+        if res.is_ok() {
+            block_on(sender.send_okay("integration test passed"))
+        } else {
+            block_on(sender.send_fail("integration test failed"))
+        }
+        .map(|_| CommandExecType::DefaultImpl)
+    }
 }
 
 impl Write for Ops<'_, '_> {
@@ -830,38 +854,54 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         }
     }
 
-    fn fastboot_command_exec<'arg>(
+    fn fastboot_command_exec<'arg, Sender: InfoSender + OkaySender + FailSender>(
         &mut self,
         args: impl Iterator<Item = &'arg CStr> + Clone,
         download: &mut [u8],
         download_used: usize,
-        sender: impl InfoSender + OkaySender + FailSender,
+        sender: Sender,
     ) -> Result<CommandExecType> {
-        match self
-            .efi_entry
-            .system_table()
-            .boot_services()
-            .find_first_and_open::<GblFastbootProtocol>()
+        let exec_funcs: &[(&'static str, fn(&Ops<'a, 'b>, Sender) -> Result<CommandExecType>)] = &[
+            #[cfg(all(not(test), feature = "gbl_dev"))]
+            // These tests depend heavily on libefi and libefi_types, and we don't
+            // want to add those dependencies to libgbl, so move the invocation here
+            // instead of libgbl/src/ops.rs
+            ("gbl-integration-test", Self::run_integration_test),
+        ];
+
+        let mut args = args.peekable();
+        let key = args.peek().map_or("", |a| CStr::to_str(*a).unwrap_or(""));
+        if let Some(exec_cmd) =
+            exec_funcs.iter().find_map(|(k, v)| if *k == key { Some(v) } else { None })
         {
-            Ok(v) => {
-                let sender = &mut Some(sender);
-                match v.command_exec(args, download, download_used, |msg_type, msg| {
-                    command_exec_message_sender(msg_type, msg, sender)
-                }) {
-                    Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED) => {
-                        Ok(CommandExecType::Prohibited)
+            exec_cmd(self, sender)
+        } else {
+            match self
+                .efi_entry
+                .system_table()
+                .boot_services()
+                .find_first_and_open::<GblFastbootProtocol>()
+            {
+                Ok(v) => {
+                    let sender = &mut Some(sender);
+                    match v.command_exec(args, download, download_used, |msg_type, msg| {
+                        command_exec_message_sender(msg_type, msg, sender)
+                    }) {
+                        Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED) => {
+                            Ok(CommandExecType::Prohibited)
+                        }
+                        Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL)
+                        | Err(Error::NotFound) => Ok(CommandExecType::DefaultImpl),
+                        Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL) => {
+                            Ok(CommandExecType::CustomImpl)
+                        }
+                        Ok(_) => Err(Error::InvalidState),
+                        Err(e) => Err(e),
                     }
-                    Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL)
-                    | Err(Error::NotFound) => Ok(CommandExecType::DefaultImpl),
-                    Ok(GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL) => {
-                        Ok(CommandExecType::CustomImpl)
-                    }
-                    Ok(_) => Err(Error::InvalidState),
-                    Err(e) => Err(e),
                 }
+                Err(Error::NotFound) => Ok(Default::default()),
+                Err(e) => Err(e),
             }
-            Err(Error::NotFound) => Ok(Default::default()),
-            Err(e) => Err(e),
         }
     }
 
