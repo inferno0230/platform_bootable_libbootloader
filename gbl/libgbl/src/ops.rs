@@ -34,6 +34,8 @@ use gbl_async::block_on;
 use libprofile::ProfileBackend;
 #[cfg(feature = "fuchsia")]
 use libutils::aligned_subslice;
+use misc::{AndroidBootMode, BootloaderMessage, MISC_PARTITION};
+use zerocopy::IntoBytes;
 
 // Re-exports of types from other dependencies that appear in the APIs of this library.
 pub use avb::{
@@ -56,19 +58,6 @@ pub enum Os {
     Android,
     /// Fuchsia
     Fuchsia,
-}
-
-/// Contains reboot mode for instructing GBL to boot to different modes.
-#[derive(Copy, Clone, Debug, PartialEq)]
-pub enum RebootMode {
-    /// Normal boot.
-    Normal,
-    /// Recovery mode.
-    Recovery,
-    /// Userspace Fastboot mode.
-    FastbootD,
-    /// Bootloader Fastboot mode.
-    Bootloader,
 }
 
 /// Represents a partition buffer for return by `GblOps::get_partition_buffer()`.
@@ -138,42 +127,24 @@ pub trait GblOps<'a, 'd> {
     /// way.
     fn reboot(&mut self);
 
-    /// Reboots into recovery mode
-    ///
-    /// On success, returns a closure that performs the reboot.
-    fn reboot_recovery(&mut self) -> Result<impl FnOnce() + '_, Error> {
-        match self.set_reboot_mode(RebootMode::Recovery) {
+    /// Sets the boot mode for the next reboot.
+    fn set_boot_mode(&mut self, mode: AndroidBootMode) -> Result<(), Error> {
+        match mode {
             #[cfg(feature = "fuchsia")]
-            Err(Error::Unsupported) if self.expected_os_is_fuchsia()? => {
-                set_one_shot_recovery(&mut GblAbrOps(self), true)?;
+            AndroidBootMode::BootloaderBootOnce if self.expected_os_is_fuchsia()? => {
+                set_one_shot_bootloader(&mut GblAbrOps(self), true)
             }
-            Err(e) => return Err(e),
-            _ => {}
-        }
-        Ok(|| self.reboot())
-    }
-
-    /// Reboots into bootloader fastboot mode
-    ///
-    /// On success, returns a closure that performs the reboot.
-    fn reboot_bootloader(&mut self) -> Result<impl FnOnce() + '_, Error> {
-        match self.set_reboot_mode(RebootMode::Bootloader) {
             #[cfg(feature = "fuchsia")]
-            Err(Error::Unsupported) if self.expected_os_is_fuchsia()? => {
-                set_one_shot_bootloader(&mut GblAbrOps(self), true)?;
+            AndroidBootMode::Recovery if self.expected_os_is_fuchsia()? => {
+                set_one_shot_recovery(&mut GblAbrOps(self), true)
             }
-            Err(e) => return Err(e),
-            _ => {}
+            _ => {
+                // Update the bootloader message (BCB) in the `misc` partition.
+                let mut bcb = BootloaderMessage::default();
+                bcb.update_boot_command(mode);
+                self.write_to_partition_sync(MISC_PARTITION, 0, bcb.as_mut_bytes())
+            }
         }
-        Ok(|| self.reboot())
-    }
-
-    /// Reboots into userspace fastboot mode
-    ///
-    /// On success, returns a closure that performs the reboot.
-    fn reboot_fastboot(&mut self) -> Result<impl FnOnce() + '_, Error> {
-        self.set_reboot_mode(RebootMode::FastbootD)?;
-        Ok(|| self.reboot())
     }
 
     /// Returns the list of disk devices on this platform.
@@ -590,12 +561,6 @@ pub trait GblOps<'a, 'd> {
     /// * `slot`: The numeric index of the slot.
     fn set_active_slot(&mut self, _slot: u8) -> Result<(), Error>;
 
-    /// Sets the reboot mode for the next reboot.
-    fn set_reboot_mode(&mut self, _mode: RebootMode) -> Result<(), Error>;
-
-    /// Gets the reboot mode for this boot.
-    fn get_reboot_mode(&mut self) -> Result<RebootMode, Error>;
-
     /// Returns the base stack pointer if available
     fn get_base_sp(&mut self) -> Option<usize>;
 
@@ -911,17 +876,6 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         unreachable!()
     }
 
-    fn set_reboot_mode(&mut self, _: RebootMode) -> Result<(), Error> {
-        // Ramboot is not suppose to call this interface.
-        unreachable!()
-    }
-
-    fn get_reboot_mode(&mut self) -> Result<RebootMode, Error> {
-        // Assumes that ramboot use normal boot mode. But we might consider supporting recovery
-        // if there is a usecase.
-        Ok(RebootMode::Normal)
-    }
-
     fn get_base_sp(&mut self) -> Option<usize> {
         self.ops.get_base_sp()
     }
@@ -993,8 +947,8 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
 pub(crate) mod test {
     use super::*;
     use crate::{
-        android_boot::BOOTARGS_PROP, device_tree::DeviceTreeComponentType, error::IntegrationError,
-        partition::GblDisk, slots::Bootability,
+        android_boot::BOOTARGS_PROP, constants::KiB, device_tree::DeviceTreeComponentType,
+        error::IntegrationError, partition::GblDisk, slots::Bootability,
     };
     #[cfg(feature = "fuchsia")]
     use abr::{get_and_clear_one_shot_bootloader, get_boot_slot};
@@ -1141,12 +1095,6 @@ pub(crate) mod test {
         /// slot index last set active by `set_active()`,
         pub last_set_active_slot: Option<u8>,
 
-        /// For returned by `get_reboot_mode()`
-        pub reboot_mode: Option<Result<RebootMode, Error>>,
-
-        /// For returned by `set_reboot_mode()`
-        pub set_reboot_mode_result: Option<Result<(), Error>>,
-
         /// For returned by `slot_metadata`
         pub slot_metadata_result: Option<Result<SlotsMetadata, Error>>,
 
@@ -1272,6 +1220,13 @@ pub(crate) mod test {
             self.read_from_partition_sync(name, off, &mut contents[..]).unwrap();
             contents.iter_mut().for_each(|v| *v = !*v);
             self.write_to_partition_sync(name, off, &mut contents[..]).unwrap();
+        }
+
+        /// Gets the bootloader_message (BCB).
+        pub fn get_bootloader_message(&mut self) -> BootloaderMessage {
+            let mut bcb = BootloaderMessage::default();
+            self.read_from_partition_sync(MISC_PARTITION, 0, bcb.as_mut_bytes()).unwrap();
+            bcb
         }
     }
 
@@ -1660,15 +1615,6 @@ pub(crate) mod test {
             Ok(())
         }
 
-        fn set_reboot_mode(&mut self, mode: RebootMode) -> Result<(), Error> {
-            self.reboot_mode = Some(Ok(mode));
-            self.set_reboot_mode_result.unwrap()
-        }
-
-        fn get_reboot_mode(&mut self) -> Result<RebootMode, Error> {
-            self.reboot_mode.unwrap()
-        }
-
         fn get_base_sp(&mut self) -> Option<usize> {
             self.base_sp
         }
@@ -1679,80 +1625,67 @@ pub(crate) mod test {
     }
 
     #[test]
+    fn test_set_boot_mode_bootloader() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device(c"misc", [0u8; KiB!(4)]);
+        let mut gbl_ops = FakeGblOps::new(&storage);
+
+        gbl_ops.set_boot_mode(AndroidBootMode::BootloaderBootOnce).unwrap();
+
+        assert_eq!(
+            gbl_ops.get_bootloader_message().boot_mode(),
+            Ok(AndroidBootMode::BootloaderBootOnce)
+        );
+    }
+
+    #[test]
+    fn test_set_boot_mode_recovery() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device(c"misc", [0u8; KiB!(4)]);
+        let mut gbl_ops = FakeGblOps::new(&storage);
+
+        gbl_ops.set_boot_mode(AndroidBootMode::Recovery).unwrap();
+
+        assert_eq!(gbl_ops.get_bootloader_message().boot_mode(), Ok(AndroidBootMode::Recovery));
+    }
+
+    #[test]
+    fn test_set_boot_mode_fastboot() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device(c"misc", [0u8; KiB!(4)]);
+        let mut gbl_ops = FakeGblOps::new(&storage);
+
+        gbl_ops.set_boot_mode(AndroidBootMode::Fastboot).unwrap();
+
+        assert_eq!(gbl_ops.get_bootloader_message().boot_mode(), Ok(AndroidBootMode::Fastboot));
+    }
+
+    #[test]
     #[cfg(feature = "fuchsia")]
-    fn test_fuchsia_reboot_bootloader_abr() {
+    fn test_fuchsia_set_boot_mode_bootloader_abr() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"durable_boot", [0x00u8; 4 * 1024]);
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.os = Some(Os::Fuchsia);
-        gbl_ops.set_reboot_mode_result = Some(Err(Error::Unsupported));
-        (gbl_ops.reboot_bootloader().unwrap())();
-        assert!(gbl_ops.rebooted);
+
+        gbl_ops.set_boot_mode(AndroidBootMode::BootloaderBootOnce).unwrap();
+
         assert_eq!(get_and_clear_one_shot_bootloader(&mut GblAbrOps(&mut gbl_ops)), Ok(true));
     }
 
     #[test]
     #[cfg(feature = "fuchsia")]
-    fn test_fuchsia_reboot_bootloader_via_set_reboot_mode() {
+    fn test_fuchsia_set_boot_mode_recovery_abr() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"durable_boot", [0x00u8; 4 * 1024]);
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.os = Some(Os::Fuchsia);
-        gbl_ops.set_reboot_mode_result = Some(Ok(()));
-        (gbl_ops.reboot_bootloader().unwrap())();
-        assert!(gbl_ops.rebooted);
-        assert_eq!(gbl_ops.reboot_mode, Some(Ok(RebootMode::Bootloader)));
-        assert_eq!(get_and_clear_one_shot_bootloader(&mut GblAbrOps(&mut gbl_ops)), Ok(false));
-    }
 
-    #[test]
-    fn test_non_fuchsia_reboot_bootloader() {
-        let storage = FakeGblOpsStorage::default();
-        let mut gbl_ops = FakeGblOps::new(&storage);
-        gbl_ops.set_reboot_mode_result = Some(Ok(()));
-        (gbl_ops.reboot_bootloader().unwrap())();
-        assert!(gbl_ops.rebooted);
-        assert_eq!(gbl_ops.reboot_mode, Some(Ok(RebootMode::Bootloader)));
-    }
+        gbl_ops.set_boot_mode(AndroidBootMode::Recovery).unwrap();
 
-    #[test]
-    #[cfg(feature = "fuchsia")]
-    fn test_fuchsia_reboot_recovery_abr() {
-        let mut storage = FakeGblOpsStorage::default();
-        storage.add_raw_device(c"durable_boot", [0x00u8; 4 * 1024]);
-        let mut gbl_ops = FakeGblOps::new(&storage);
-        gbl_ops.os = Some(Os::Fuchsia);
-        gbl_ops.set_reboot_mode_result = Some(Err(Error::Unsupported));
-        (gbl_ops.reboot_recovery().unwrap())();
-        assert!(gbl_ops.rebooted);
         // One shot recovery is set.
         assert_eq!(get_boot_slot(&mut GblAbrOps(&mut gbl_ops), true), (SlotIndex::R, false));
         assert_eq!(get_boot_slot(&mut GblAbrOps(&mut gbl_ops), true), (SlotIndex::A, false));
-    }
-
-    #[test]
-    #[cfg(feature = "fuchsia")]
-    fn test_fuchsia_reboot_recovery_via_set_reboot_mode() {
-        let mut storage = FakeGblOpsStorage::default();
-        storage.add_raw_device(c"durable_boot", [0x00u8; 4 * 1024]);
-        let mut gbl_ops = FakeGblOps::new(&storage);
-        gbl_ops.os = Some(Os::Fuchsia);
-        gbl_ops.set_reboot_mode_result = Some(Ok(()));
-        (gbl_ops.reboot_recovery().unwrap())();
-        assert!(gbl_ops.rebooted);
-        assert_eq!(gbl_ops.reboot_mode, Some(Ok(RebootMode::Recovery)));
-        // One shot recovery not set.
-        assert_eq!(get_boot_slot(&mut GblAbrOps(&mut gbl_ops), true), (SlotIndex::A, false));
-    }
-
-    #[test]
-    fn test_non_fuchsia_reboot_recovery() {
-        let storage = FakeGblOpsStorage::default();
-        let mut gbl_ops = FakeGblOps::new(&storage);
-        gbl_ops.set_reboot_mode_result = Some(Ok(()));
-        (gbl_ops.reboot_recovery().unwrap())();
-        assert!(gbl_ops.rebooted);
-        assert_eq!(gbl_ops.reboot_mode, Some(Ok(RebootMode::Recovery)));
     }
 
     /// Helper for creating a slot object.
