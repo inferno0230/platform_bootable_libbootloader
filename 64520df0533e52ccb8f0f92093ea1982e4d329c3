@@ -22,6 +22,30 @@
       },
       "revId": "64520df0533e52ccb8f0f92093ea1982e4d329c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c31992_e804aa60",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-17T11:25:59Z",
+      "side": 1,
+      "message": "Looks good to me as long as pKVM can handle it properly.",
+      "parentUuid": "051ffda0_f4079df7",
+      "range": {
+        "startLine": 153,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 81
+      },
+      "revId": "64520df0533e52ccb8f0f92093ea1982e4d329c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
