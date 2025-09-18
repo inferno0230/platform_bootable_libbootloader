@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71c102e5_52427720",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-18T10:29:26Z",
+      "side": 1,
+      "message": "WIP",
+      "parentUuid": "d347ac2d_75d06536",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 62
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8649bb2_abdac893",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 3
@@ -78,6 +102,30 @@
           ]
         }
       ],
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad1dede_8b6a5694",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-18T10:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8649bb2_abdac893",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 107
+      },
       "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -128,6 +176,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a471ab_156c7f27",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-18T10:29:26Z",
+      "side": 1,
+      "message": "It\u0027s in the description of the enum:\n```\n*PROHIBITED* - indicates that command is not allowed. And GBL will handle communicating it to the user.\n*DEFAULT_IMPL* - GBL will use its own default implementation to handle the command.\n*CUSTOM_IMPL* - command is handled by running custom implementation. GBL will ignore the command assuming it was handled.\n```\nUpdated wording a bit. Let me know if it works.",
+      "parentUuid": "5927054d_1257c348",
+      "range": {
+        "startLine": 753,
+        "startChar": 17,
+        "endLine": 753,
+        "endChar": 76
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a28cb2ac_2085de3e",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-18T10:29:26Z",
+      "side": 1,
+      "message": "This is actually the case in the implementation. I\u0027ll add it to the doc.",
+      "parentUuid": "d5f83ee4_7fa89c14",
+      "range": {
+        "startLine": 753,
+        "startChar": 2,
+        "endLine": 753,
+        "endChar": 14
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ddb27a5_5bc1c9b6",
@@ -163,6 +259,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6d50d37_f5e994e5",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-18T10:29:26Z",
+      "side": 1,
+      "message": "Good point. Added `Sender` from `RunOemFunction`.",
+      "parentUuid": "f6bb6441_af5f3292",
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc40e58d_d7c17741",
@@ -176,6 +290,30 @@
       "writtenOn": "2025-09-16T17:28:03Z",
       "side": 1,
       "message": "Since we use NOT_FOUND to indicate that the method is not implemented, we should add a warning to not return NOT_FOUND explicitly.",
+      "range": {
+        "startLine": 778,
+        "startChar": 1,
+        "endLine": 778,
+        "endChar": 59
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "752cc9dc_35ace1c1",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-18T10:29:26Z",
+      "side": 1,
+      "message": "Maybe this protocol can be optional. And if it is not implemented we use default implementation?",
+      "parentUuid": "cc40e58d_d7c17741",
       "range": {
         "startLine": 778,
         "startChar": 1,
@@ -267,6 +405,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a42ef9_e412b8ac",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-18T10:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42a721ea_4e5fd3e3",
+      "range": {
+        "startLine": 788,
+        "startChar": 2,
+        "endLine": 788,
+        "endChar": 12
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b686695e_a86dff2b",
@@ -280,6 +442,30 @@
       "writtenOn": "2025-09-16T16:24:50Z",
       "side": 1,
       "message": "It may be useful to add some quick note here that this is provided as a convenience for a common case where GBL will send a generic error message, but implementations can also use `CUSTOM_IMPL` to prohibit commands with a custom error message.",
+      "range": {
+        "startLine": 794,
+        "startChar": 15,
+        "endLine": 794,
+        "endChar": 103
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8275e306_5c40ebba",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-18T10:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b686695e_a86dff2b",
       "range": {
         "startLine": 794,
         "startChar": 15,
@@ -313,6 +499,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30394c0e_421257d2",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-18T10:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0053df57_ba1016e3",
+      "range": {
+        "startLine": 798,
+        "startChar": 0,
+        "endLine": 798,
+        "endChar": 121
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1eecce9_d6bba0d1",
@@ -326,6 +536,30 @@
       "writtenOn": "2025-09-16T17:28:03Z",
       "side": 1,
       "message": "We should increment the minor version because we\u0027re making a pre-stabilization breaking change.",
+      "range": {
+        "startLine": 54,
+        "startChar": 25,
+        "endLine": 54,
+        "endChar": 31
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0cc802_25fe9ba7",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-18T10:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1eecce9_d6bba0d1",
       "range": {
         "startLine": 54,
         "startChar": 25,
@@ -359,6 +593,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7df13e4_63307bb2",
+        "filename": "gbl/libfastboot/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-18T10:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a65dcd53_ee3b512a",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84d87734_05f5ff89",
@@ -372,6 +630,30 @@
       "writtenOn": "2025-09-16T16:24:50Z",
       "side": 1,
       "message": "same here re: avoiding EFI dependency",
+      "range": {
+        "startLine": 67,
+        "startChar": 15,
+        "endLine": 67,
+        "endChar": 27
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b4cf86_cce835b1",
+        "filename": "gbl/libgbl/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-18T10:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84d87734_05f5ff89",
       "range": {
         "startLine": 67,
         "startChar": 15,
