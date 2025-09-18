@@ -292,6 +292,57 @@
       },
       "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a607ac_ba1e4acb",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-18T17:56:07Z",
+      "side": 1,
+      "message": "It seems this is only set but not used?",
+      "range": {
+        "startLine": 1219,
+        "startChar": 12,
+        "endLine": 1219,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7eae1ae7_ad9a37f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/ops.rs",
+              "range": {
+                "startLine": 1217,
+                "startChar": 0,
+                "endLine": 1220,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libgbl/src/ops.rs",
+              "range": {
+                "startLine": 1659,
+                "startChar": 0,
+                "endLine": 1660,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
