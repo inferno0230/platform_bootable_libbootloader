@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86cc408_b9ca819e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-18T17:44:40Z",
+      "side": 1,
+      "message": "It\u0027s shaping up! Do you need to add new unit tests, or can you tweak existing tests to the new interface?",
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebceb0e2_e8515b66",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-18T17:44:40Z",
+      "side": 1,
+      "message": "Wording/grammar nit: GBL is required to pass this variant as the default value. The callee can leave the parameter untouched if \u0027DEFAULT_IMPL\u0027 is the desired behavior and just return `EFI_SUCCESS`.",
+      "range": {
+        "startLine": 749,
+        "startChar": 38,
+        "endLine": 751,
+        "endChar": 6
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba6f74e_54027574",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-18T17:44:40Z",
+      "side": 1,
+      "message": "Grammar nit: \"When a command is not allowed\" or \"If a command is not allowed\"",
+      "range": {
+        "startLine": 766,
+        "startChar": 23,
+        "endLine": 766,
+        "endChar": 27
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f063dcd_dd1e599c",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-18T17:44:40Z",
+      "side": 1,
+      "message": "Grammar nit: If \"default implementation\" is requested GBL will handle the command using an implementation within GBL.",
+      "range": {
+        "startLine": 772,
+        "startChar": 1,
+        "endLine": 773,
+        "endChar": 19
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f96b7cc6_a55a2b3e",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-18T17:44:40Z",
+      "side": 1,
+      "message": "Grammar nit: If \"custom implementation\" is indicated GBL will assume that the callee handled the command.",
+      "range": {
+        "startLine": 775,
+        "startChar": 0,
+        "endLine": 776,
+        "endChar": 20
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca0f60c_daadd7a6",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-18T17:44:40Z",
+      "side": 1,
+      "message": "Grammar: GBL is responsible for communicating the prohibition to the user.",
+      "range": {
+        "startLine": 797,
+        "startChar": 9,
+        "endLine": 797,
+        "endChar": 57
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ad9148_d90d7f0c",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-18T17:44:40Z",
+      "side": 1,
+      "message": "Phrasing: A custom error message can be sent if the exec result is \"CUSTOM_IMPL.",
+      "range": {
+        "startLine": 798,
+        "startChar": 53,
+        "endLine": 799,
+        "endChar": 47
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23362973_3af818b5",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-18T17:44:40Z",
+      "side": 1,
+      "message": "Grammar/phrasing: Vendor firmware is responsible for guaranteeing that the implementation has run to completion before returning this value.",
+      "range": {
+        "startLine": 805,
+        "startChar": 23,
+        "endLine": 806,
+        "endChar": 42
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5f1d6d_57ee5a2b",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-18T17:44:40Z",
+      "side": 1,
+      "message": "Personal preference nit, feel free to ignore: this block is a little hard to read within the closure. What do you think about lifting it into a helper?",
+      "range": {
+        "startLine": 838,
+        "startChar": 19,
+        "endLine": 849,
+        "endChar": 17
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ea2120_e383d2df",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-18T17:44:40Z",
+      "side": 1,
+      "message": "It\u0027s not `run_oem_function` anymore, is it?",
+      "range": {
+        "startLine": 259,
+        "startChar": 51,
+        "endLine": 259,
+        "endChar": 67
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6a6cd6_623b414e",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-18T17:44:40Z",
+      "side": 1,
+      "message": "Grammar nit: is not referenced",
+      "range": {
+        "startLine": 288,
+        "startChar": 86,
+        "endLine": 288,
+        "endChar": 95
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1fb9267_b012000b",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-18T17:44:40Z",
+      "side": 1,
+      "message": "ASCII or UTF-8?",
+      "range": {
+        "startLine": 290,
+        "startChar": 73,
+        "endLine": 290,
+        "endChar": 85
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "434eb2ec_86d1cd6f",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-18T17:44:40Z",
+      "side": 1,
+      "message": "Would it make sense to derive Default and make DefaultImpl the defaulted variant?",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 1
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
