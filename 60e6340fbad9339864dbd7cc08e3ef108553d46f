@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6ef97ab_e4a42181",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-18T21:41:58Z",
+      "side": 1,
+      "message": "All custom GBL types should use `GBL_EFI_*` prefix, just `EFI_*` indicates an upstream protocol (sorry there\u0027s no reference yet, filed http://b/445982328 for myself to write up a style guide)",
+      "range": {
+        "startLine": 747,
+        "startChar": 2,
+        "endLine": 747,
+        "endChar": 6
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebceb0e2_e8515b66",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 5
@@ -289,6 +312,29 @@
         "startChar": 0,
         "endLine": 255,
         "endChar": 1
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14840f85_de43b3c3",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-18T21:41:58Z",
+      "side": 1,
+      "message": "Hmm yeah this is interesting, we should make sure to send an OKAY/FAIL message if the backend didn\u0027t or else the fastboot protocol will hang, but what if they do something wonky like send an OKAY response but then return `DefaultImpl`? GBL won\u0027t be able to issue any responses itself in the default implementation because the command has already been closed out.\n\nWe could just add documentation that it\u0027s invalid to use the sender callback when returning DefaultImpl/Prohibited, but a buggy implementation could still cause problems. Not sure if there\u0027s a great way around this though, we might just have to accept that if they override fastboot functionality they have to make sure to do it correctly.",
+      "range": {
+        "startLine": 1056,
+        "startChar": 8,
+        "endLine": 1056,
+        "endChar": 55
       },
       "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
