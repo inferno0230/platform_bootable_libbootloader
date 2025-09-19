@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5830ee1_ab51a4fd",
+        "filename": "gbl/libefi/src/efi_hash_c.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-19T10:11:24Z",
+      "side": 1,
+      "message": "Need this to build `libefi_test`, otherwise there would be a linker error",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 29
+      },
+      "revId": "fd1f7cfb053000d804957f4304082116f5deaad3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
