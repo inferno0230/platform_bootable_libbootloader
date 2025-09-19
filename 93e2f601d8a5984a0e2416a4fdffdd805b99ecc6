@@ -33,6 +33,24 @@
       "message": "You may want to look into also removing things from gbl::slots. If we are forcing Fuchsia to adhere more to the BCB, then many of those abstractions may no longer be necessary.",
       "revId": "93e2f601d8a5984a0e2416a4fdffdd805b99ecc6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2e3c82_efd6b9a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-19T08:33:10Z",
+      "side": 1,
+      "message": "Noted.",
+      "parentUuid": "b3a3910f_8a88cf1a",
+      "revId": "93e2f601d8a5984a0e2416a4fdffdd805b99ecc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
