@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc84859_83e361d2",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6ef97ab_e4a42181",
+      "range": {
+        "startLine": 747,
+        "startChar": 2,
+        "endLine": 747,
+        "endChar": 6
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebceb0e2_e8515b66",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-18T17:44:40Z",
       "side": 1,
       "message": "Wording/grammar nit: GBL is required to pass this variant as the default value. The callee can leave the parameter untouched if \u0027DEFAULT_IMPL\u0027 is the desired behavior and just return `EFI_SUCCESS`.",
+      "range": {
+        "startLine": 749,
+        "startChar": 38,
+        "endLine": 751,
+        "endChar": 6
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394b1868_90500f27",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebceb0e2_e8515b66",
       "range": {
         "startLine": 749,
         "startChar": 38,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0433c1_6db3a821",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aba6f74e_54027574",
+      "range": {
+        "startLine": 766,
+        "startChar": 23,
+        "endLine": 766,
+        "endChar": 27
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f063dcd_dd1e599c",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-09-18T17:44:40Z",
       "side": 1,
       "message": "Grammar nit: If \"default implementation\" is requested GBL will handle the command using an implementation within GBL.",
+      "range": {
+        "startLine": 772,
+        "startChar": 1,
+        "endLine": 773,
+        "endChar": 19
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6fe6ad1_ea48bb33",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f063dcd_dd1e599c",
       "range": {
         "startLine": 772,
         "startChar": 1,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47bead8c_3fac1de7",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f96b7cc6_a55a2b3e",
+      "range": {
+        "startLine": 775,
+        "startChar": 0,
+        "endLine": 776,
+        "endChar": 20
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca0f60c_daadd7a6",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-09-18T17:44:40Z",
       "side": 1,
       "message": "Grammar: GBL is responsible for communicating the prohibition to the user.",
+      "range": {
+        "startLine": 797,
+        "startChar": 9,
+        "endLine": 797,
+        "endChar": 57
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "251f35fc_7b94a2b7",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca0f60c_daadd7a6",
       "range": {
         "startLine": 797,
         "startChar": 9,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc7fde1_36b3bb5a",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07ad9148_d90d7f0c",
+      "range": {
+        "startLine": 798,
+        "startChar": 53,
+        "endLine": 799,
+        "endChar": 47
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23362973_3af818b5",
@@ -192,6 +360,30 @@
       "writtenOn": "2025-09-18T17:44:40Z",
       "side": 1,
       "message": "Grammar/phrasing: Vendor firmware is responsible for guaranteeing that the implementation has run to completion before returning this value.",
+      "range": {
+        "startLine": 805,
+        "startChar": 23,
+        "endLine": 806,
+        "endChar": 42
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86e7a70_57f49d4c",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23362973_3af818b5",
       "range": {
         "startLine": 805,
         "startChar": 23,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b0addc_d0871b1f",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c5f1d6d_57ee5a2b",
+      "range": {
+        "startLine": 838,
+        "startChar": 19,
+        "endLine": 849,
+        "endChar": 17
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9ea2120_e383d2df",
@@ -248,6 +464,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8d81d1_95acf3ae",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9ea2120_e383d2df",
+      "range": {
+        "startLine": 259,
+        "startChar": 51,
+        "endLine": 259,
+        "endChar": 67
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d6a6cd6_623b414e",
@@ -261,6 +501,30 @@
       "writtenOn": "2025-09-18T17:44:40Z",
       "side": 1,
       "message": "Grammar nit: is not referenced",
+      "range": {
+        "startLine": 288,
+        "startChar": 86,
+        "endLine": 288,
+        "endChar": 95
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e520ca_fd41b070",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6a6cd6_623b414e",
       "range": {
         "startLine": 288,
         "startChar": 86,
@@ -296,6 +560,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b720876_56d7f253",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "This is copy from \u0027is_command_allowed()` and it looks like it uses ASCII. Should we refactor it?",
+      "parentUuid": "d1fb9267_b012000b",
+      "range": {
+        "startLine": 290,
+        "startChar": 73,
+        "endLine": 290,
+        "endChar": 85
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "434eb2ec_86d1cd6f",
         "filename": "gbl/libfastboot/src/lib.rs",
         "patchSetId": 5
@@ -307,6 +595,30 @@
       "writtenOn": "2025-09-18T17:44:40Z",
       "side": 1,
       "message": "Would it make sense to derive Default and make DefaultImpl the defaulted variant?",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 1
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71698cf6_049c889e",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "434eb2ec_86d1cd6f",
       "range": {
         "startLine": 247,
         "startChar": 0,
@@ -387,6 +699,30 @@
           ]
         }
       ],
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "630d4573_871aaaca",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-20T07:05:09Z",
+      "side": 1,
+      "message": "It was placeholder to be use in stead of oem version. It is used now after removing oem functions.",
+      "parentUuid": "97a607ac_ba1e4acb",
+      "range": {
+        "startLine": 1219,
+        "startChar": 12,
+        "endLine": 1219,
+        "endChar": 33
+      },
       "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
