@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ef904f_2f2ee0e1",
+        "filename": "gbl/protocol_integration/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-22T20:54:21Z",
+      "side": 1,
+      "message": "I suppose it\u0027s not important for SimpleTextOutput to wait if there is another 5 second wait at the end. I\u0027ll remove this one.",
+      "parentUuid": "cbc8504a_d8efd24a",
+      "range": {
+        "startLine": 117,
+        "startChar": 17,
+        "endLine": 117,
+        "endChar": 63
+      },
+      "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f1b16c_851d9c44",
@@ -199,6 +223,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c08dc1d_15a69b63",
+        "filename": "gbl/protocol_integration/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-22T20:54:21Z",
+      "side": 1,
+      "message": "Good point, I\u0027ll make those changes.",
+      "parentUuid": "17f1b16c_851d9c44",
+      "range": {
+        "startLine": 125,
+        "startChar": 3,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b39b5050_ccc17719",
         "filename": "gbl/protocol_integration/src/main.rs",
         "patchSetId": 1
@@ -210,6 +258,30 @@
       "writtenOn": "2025-09-22T20:44:41Z",
       "side": 1,
       "message": "It\u0027ll be helpful to test against the internal max https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/vboot.rs;l\u003d40. Notes that 7 of them will be used for standard partitions in [STANDARD_PARTITIONS](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/mod.rs;l\u003d67).",
+      "range": {
+        "startLine": 163,
+        "startChar": 12,
+        "endLine": 163,
+        "endChar": 27
+      },
+      "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d50477_1fec620a",
+        "filename": "gbl/protocol_integration/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-22T20:54:21Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "b39b5050_ccc17719",
       "range": {
         "startLine": 163,
         "startChar": 12,
@@ -267,6 +339,30 @@
           ]
         }
       ],
+      "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6df682_49c0f00e",
+        "filename": "gbl/protocol_integration/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-22T20:54:21Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "dcbcf8e6_5ce4b57c",
+      "range": {
+        "startLine": 248,
+        "startChar": 8,
+        "endLine": 248,
+        "endChar": 17
+      },
       "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
