@@ -16,6 +16,23 @@
       "message": "This is deliberately a surface-level test. Anything more complicated involves modifying device state, which becomes messy quickly.",
       "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b7a798_2ca59dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-22T19:00:41Z",
+      "side": 1,
+      "message": "One decision I am torn on is making the \u0027required\u0027 and \u0027optional\u0027 protocols into separate tests. If the optional protocols are in a separate test application, it\u0027s easier to justify returning an error code if the test fails. On the other hand, splitting the binary into multiple tests multiplies the implementation and build file complexity more than I feel is warranted.",
+      "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
