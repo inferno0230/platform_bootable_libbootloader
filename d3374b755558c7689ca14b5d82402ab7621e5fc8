@@ -33,6 +33,242 @@
       "message": "One decision I am torn on is making the \u0027required\u0027 and \u0027optional\u0027 protocols into separate tests. If the optional protocols are in a separate test application, it\u0027s easier to justify returning an error code if the test fails. On the other hand, splitting the binary into multiple tests multiplies the implementation and build file complexity more than I feel is warranted.",
       "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc8504a_d8efd24a",
+        "filename": "gbl/protocol_integration/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-22T20:44:41Z",
+      "side": 1,
+      "message": "This seems very long per test. Is it mainly for having a visual progress? Can this be at the very end?",
+      "range": {
+        "startLine": 117,
+        "startChar": 17,
+        "endLine": 117,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "229560a9_cafd3816",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/protocol_integration/src/main.rs",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f1b16c_851d9c44",
+        "filename": "gbl/protocol_integration/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-22T20:44:41Z",
+      "side": 1,
+      "message": "For protocls such as BlockIO/BlockIO2/FastbootTransport, GBL searches and uses all instances. It\u0027ll be helpful to check all.\n\nFor other protocols such as boot memory/slot/AVB, GBL expects them to be unique and only uses the first one (at least for now). Having multiple ones can be a firmware bug. Thus it\u0027ll be helpful check uniqueness for them.",
+      "range": {
+        "startLine": 125,
+        "startChar": 3,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c693617c_26505b4b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/protocol_integration/src/main.rs",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "    let mut overall_res \u003d Ok(());\n"
+            },
+            {
+              "path": "gbl/protocol_integration/src/main.rs",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "    if block_dev_handles.handles().is_empty() {\n        efi_println!(entry, \"No BlockIoProtocol instances found\");\n        return Err(Error::NotFound);\n"
+            },
+            {
+              "path": "gbl/protocol_integration/src/main.rs",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "    for (i, dev_handle) in block_dev_handles.handles().iter().enumerate() {\n        efi_println!(entry, \"Testing BlockIoProtocol instance {}\", i);\n        let block_io \u003d boot_services.open_protocol::\u003cBlockIoProtocol\u003e(*dev_handle)?;\n        let mut res \u003d field_check!(block_io, reset, read_blocks, write_blocks, flush_blocks);\n\n        // Non-function pointers are represented as pointers, which can be NULL,\n        // but for some reason bindgen turns function pointers into Options.\n        // BlockIO `media` is one of the few non-function pointers, so just special case\n        // it instead of complicating the `field_check!` macro.\n        if block_io.interface().media \u003d\u003d core::ptr::null_mut() {\n            efi_println!(entry, \"field is null: media for instance {}\", i);\n            res \u003d Err(Error::InvalidInput);\n        }\n\n        if res.is_err() {\n            overall_res \u003d res;\n        }\n    }\n\n    overall_res\n"
+            },
+            {
+              "path": "gbl/protocol_integration/src/main.rs",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": "    let mut overall_res \u003d Ok(());\n\n    if block_dev_handles.handles().is_empty() {\n        efi_println!(entry, \"No BlockIo2Protocol instances found\");\n        return Err(Error::NotFound);\n    }\n\n    for (i, dev_handle) in block_dev_handles.handles().iter().enumerate() {\n        efi_println!(entry, \"Testing BlockIo2Protocol instance {}\", i);\n        let block_io2 \u003d boot_services.open_protocol::\u003cBlockIo2Protocol\u003e(*dev_handle)?;\n\n        let mut res \u003d\n            field_check!(block_io2, reset, read_blocks_ex, write_blocks_ex, flush_blocks_ex);\n"
+            },
+            {
+              "path": "gbl/protocol_integration/src/main.rs",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "        if block_io2.interface().media \u003d\u003d core::ptr::null_mut() {\n            efi_println!(entry, \"field is null: media for instance {}\", i);\n            res \u003d Err(Error::InvalidInput);\n        }\n"
+            },
+            {
+              "path": "gbl/protocol_integration/src/main.rs",
+              "range": {
+                "startLine": 234,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": "        if res.is_err() {\n            overall_res \u003d res;\n        }\n"
+            },
+            {
+              "path": "gbl/protocol_integration/src/main.rs",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "    overall_res\n"
+            },
+            {
+              "path": "gbl/protocol_integration/src/main.rs",
+              "range": {
+                "startLine": 380,
+                "startChar": 0,
+                "endLine": 391,
+                "endChar": 0
+              },
+              "replacement": "    let boot_services \u003d entry.system_table().boot_services();\n    let handles \u003d\n        boot_services.locate_handle_buffer_by_protocol::\u003cGblFastbootTransportProtocol\u003e()?;\n    let mut overall_res \u003d Ok(());\n\n    if handles.handles().is_empty() {\n        efi_println!(entry, \"Optional protocol not found: {}\", stringify!(GblFastbootTransportProtocol));\n        return Err(Error::NotFound);\n    }\n\n    for (i, handle) in handles.handles().iter().enumerate() {\n        efi_println!(entry, \"Testing GblFastbootTransportProtocol instance {}\", i);\n        let protocol \u003d boot_services.open_protocol::\u003cGblFastbootTransportProtocol\u003e(*handle)?;\n        if field_check!(protocol, start, stop, receive, send, flush).is_err() {\n            overall_res \u003d Err(Error::InvalidInput);\n        }\n    }\n"
+            },
+            {
+              "path": "gbl/protocol_integration/src/main.rs",
+              "range": {
+                "startLine": 392,
+                "startChar": 0,
+                "endLine": 393,
+                "endChar": 0
+              },
+              "replacement": "    overall_res\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39b5050_ccc17719",
+        "filename": "gbl/protocol_integration/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-22T20:44:41Z",
+      "side": 1,
+      "message": "It\u0027ll be helpful to test against the internal max https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/vboot.rs;l\u003d40. Notes that 7 of them will be used for standard partitions in [STANDARD_PARTITIONS](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/mod.rs;l\u003d67).",
+      "range": {
+        "startLine": 163,
+        "startChar": 12,
+        "endLine": 163,
+        "endChar": 27
+      },
+      "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbcf8e6_5ce4b57c",
+        "filename": "gbl/protocol_integration/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-22T20:44:41Z",
+      "side": 1,
+      "message": "erase_block",
+      "range": {
+        "startLine": 248,
+        "startChar": 8,
+        "endLine": 248,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "191fcf50_b93fb9df",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/protocol_integration/src/main.rs",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "    let erase_block \u003d boot_services.open_protocol::\u003cEraseBlockProtocol\u003e(*dev_handle)?;\n"
+            },
+            {
+              "path": "gbl/protocol_integration/src/main.rs",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "    field_check!(erase_block, erase_blocks)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
