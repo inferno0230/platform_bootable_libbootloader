@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bfc14c_686bd360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-22T18:58:52Z",
+      "side": 1,
+      "message": "This is deliberately a surface-level test. Anything more complicated involves modifying device state, which becomes messy quickly.",
+      "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
