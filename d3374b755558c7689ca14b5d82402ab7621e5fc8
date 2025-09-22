@@ -245,6 +245,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a77fc2e_29316d18",
+        "filename": "gbl/protocol_integration/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-22T22:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c08dc1d_15a69b63",
+      "range": {
+        "startLine": 125,
+        "startChar": 3,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "d3374b755558c7689ca14b5d82402ab7621e5fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b39b5050_ccc17719",
