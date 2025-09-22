@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faaae6dd_9d8f0562",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-22T09:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b49dca8_c5c9ee7d",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "343f8ea1_b25b5b47",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-19T22:47:58Z",
       "side": 1,
       "message": "Uncomment once `Option` is returned.",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b713767_bb901a2c",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-22T09:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343f8ea1_b25b5b47",
       "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "857c0d62_bb33b6e3",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-22T09:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26000364_694fb1ac",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2a7b3d5_0ea4db72",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-08-19T22:47:58Z",
       "side": 1,
       "message": "Please update safety comment for this method.",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f88f5b_d950d960",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-22T09:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2a7b3d5_0ea4db72",
       "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db941ce_558a84a1",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-22T09:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a947f471_3470a796",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "199583ec_20aa9377",
@@ -103,6 +193,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73de2530_a7a3dd38",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-22T09:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "199583ec_20aa9377",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d99c6a7_ecfcb785",
@@ -116,6 +224,24 @@
       "writtenOn": "2025-08-19T22:47:58Z",
       "side": 1,
       "message": "As mentioned in the parent CL, could we move this part of the change there to ensure that the protocol-related change can be landed sooner?",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d79cc0_e1fe207e",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_os_configuration_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-22T09:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d99c6a7_ecfcb785",
       "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -151,6 +277,24 @@
           ]
         }
       ],
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "754c369b_be0eb65b",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-22T09:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f7dd25f_6aefd2d1",
       "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -202,6 +346,42 @@
       "writtenOn": "2025-08-19T22:47:58Z",
       "side": 1,
       "message": "We also have couple of more unittests-related `GblOps` implementations that are failing ATM due to lack of `select_fit_config` noop implementations. You can catch such cases by running unittests locally by: `./tools/bazel test @gbl//tests`.\n\nOnce you rebase this change on top of GBL and fix merge conflicts this will be catched by GBL presubmit.",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1697c7e_22215720",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-22T09:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "392eadef_311ea6d4",
+      "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e158e43_e4baee5b",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-22T09:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0f7373c_b8be4e3e",
       "revId": "0cb78ebc5d224413226f16450573a2c19f3dca2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
