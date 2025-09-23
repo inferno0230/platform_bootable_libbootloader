@@ -1,0 +1,331 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4ea3ad_836c8b39",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T01:14:49Z",
+      "side": 1,
+      "message": "nit: remove extra line?",
+      "fixSuggestions": [
+        {
+          "fixId": "80af1a21_b5331023",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/ops.rs",
+              "range": {
+                "startLine": 712,
+                "startChar": 0,
+                "endLine": 713,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9dd5029_64663ee0",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T01:14:49Z",
+      "side": 1,
+      "message": "We try to keep line length under 100.",
+      "fixSuggestions": [
+        {
+          "fixId": "18f17eae_a3e9a0a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "        // * `selected_configuration` is non-null usize buffer available for write, used only within\n        //   the call.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cf228c_00804542",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T01:14:49Z",
+      "side": 1,
+      "message": "`@bufsize` is only used to handle `EFI_STATUS_BUFFER_TOO_SMALL` situations which is not required for this call. So we can remove this line.",
+      "fixSuggestions": [
+        {
+          "fixId": "cd5c0e67_fd062a0c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1aed12_0da406a9",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T01:14:49Z",
+      "side": 1,
+      "message": "Empty `metadata` slice wouldn\u0027t return `null` via `metadata.as_ptr()`. As already mentioned in `ops`, we should pass `Option\u003c\u0026[u8]\u003e` and fallback to null/0. Here is [example](https://cs.android.com/android/kernel/superproject/+/b1490a6f89aa428783edb08dfad218b0b52c723c:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d509) how to do so.",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf24ddae_50e452fe",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T01:14:49Z",
+      "side": 1,
+      "message": "Can we define `const FIT_BUFFER` at the beginning of the test, so it can be reused here and in the call below.",
+      "fixSuggestions": [
+        {
+          "fixId": "8aba767b_e7bf0433",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+              "range": {
+                "startLine": 306,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "        // placeholder data\n        const FIT_BUFFER: \u0026[u8] \u003d \u0026[0x00, 0x01, 0x02, 0x03];\n\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+              "range": {
+                "startLine": 315,
+                "startChar": 0,
+                "endLine": 316,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+              "range": {
+                "startLine": 338,
+                "startChar": 0,
+                "endLine": 340,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+              "range": {
+                "startLine": 344,
+                "startChar": 0,
+                "endLine": 345,
+                "endChar": 0
+              },
+              "replacement": "                os_config_protocol.select_fit_configuration(FIT_BUFFER, METADATA).unwrap();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55201567_c1915752",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T01:14:49Z",
+      "side": 1,
+      "message": "Can you add a `// SAFETY:` comment explaining why this is safe from a Rust language perspective?\n\nnit: I also think the current comment doesn\u0027t add much value, but up to you if you\u0027d like to keep it.",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9ae3b91_fc71d6e0",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T01:14:49Z",
+      "side": 1,
+      "message": "Can we define `const EXPECTED_SELECTED_CONFIGURATION_OFFSET \u003d 0x20` at the beginning of the test, so it can be reused here and in the check below?",
+      "fixSuggestions": [
+        {
+          "fixId": "5b0f03b7_8aa33822",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+              "range": {
+                "startLine": 306,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "        const EXPECTED_SELECTED_CONFIGURATION_OFFSET: usize \u003d 0x20;\n\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+              "range": {
+                "startLine": 326,
+                "startChar": 0,
+                "endLine": 327,
+                "endChar": 0
+              },
+              "replacement": "                *selected_configuration_offset \u003d EXPECTED_SELECTED_CONFIGURATION_OFFSET;\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+              "range": {
+                "startLine": 345,
+                "startChar": 0,
+                "endLine": 346,
+                "endChar": 0
+              },
+              "replacement": "            assert_eq!(selected_configuration, EXPECTED_SELECTED_CONFIGURATION_OFFSET);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934e9b55_1a25aee5",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T01:14:49Z",
+      "side": 1,
+      "message": "We should be able to remove this definition. We can pass empty (`None` after fix) here.",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c916c05_6a7c3b86",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T01:14:49Z",
+      "side": 1,
+      "message": "What `placeholder data` / `arbitrary metadata` means here?",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21818b29_d7095382",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T01:14:49Z",
+      "side": 1,
+      "message": "I think it\u0027s useful to use `Option\u003c\u0026[u8]\u003e` for `metadata` to clearly indicate that it\u0027s optional.",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc225223_216a3c0f",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T01:14:49Z",
+      "side": 1,
+      "message": "I think we should just return `Ok(None)` here to ignore FIT in unittests for now?",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
