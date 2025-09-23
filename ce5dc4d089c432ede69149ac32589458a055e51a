@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dea672fb_53ff8ebf",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-23T06:21:37Z",
+      "side": 1,
+      "message": "Can we add checks here to ensure some special commands are never overridden?\n\nFor example, `continue` / `reboot*` / `set_active` should never be overridden as it affects GBL state.\n\n`download` / `fetch` / `upload` manipulates the download buffer and deals with DATA transport, so should always be done in GBL.\n\n`getvar` is handled by fastboot protocol GET_VAR, so should not be overridden.",
+      "range": {
+        "startLine": 1133,
+        "startChar": 0,
+        "endLine": 1155,
+        "endChar": 7
+      },
+      "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

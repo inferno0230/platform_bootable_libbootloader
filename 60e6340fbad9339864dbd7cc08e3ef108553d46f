@@ -702,6 +702,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c493327e_1320fddc",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-23T06:21:37Z",
+      "side": 1,
+      "message": "How about we only pass the fastboot_exec method an InfoSender (so that they cannot send OKAY / FAIL messages) and require OEM fastboot_exec to return a fastboot status code. GBL then send the OKAY/FAIL message according to the returned status?\n\nWe could also queue the INFO messages in the InfoSender, and only sent out the INFO messages if `CustomImpl` or `Prohibited`. If `DefaultImpl` is returned and InfoSender is called, then we can treat this as error and send FAIL to host.",
+      "parentUuid": "14840f85_de43b3c3",
+      "range": {
+        "startLine": 1056,
+        "startChar": 8,
+        "endLine": 1056,
+        "endChar": 55
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97a607ac_ba1e4acb",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 5
