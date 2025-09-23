@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0172bc_3e621519",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-23T18:05:25Z",
+      "side": 1,
+      "message": "There\u0027s a complication with making the integration test a fastboot command; the test references libefi and libefi_types heavily, and fastboot command parsing lives in libgbl, to which we don\u0027t want to add efi dependencies. I\u0027ll try making some abstractions to fudge the problem.",
+      "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
