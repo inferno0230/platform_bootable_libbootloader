@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a05d66a_4faca8b9",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-23T14:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be4ea3ad_836c8b39",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9dd5029_64663ee0",
@@ -67,6 +85,24 @@
           ]
         }
       ],
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1916398f_2dfd50e5",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-23T14:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9dd5029_64663ee0",
       "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -106,6 +142,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "901da5aa_02eb5039",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-23T14:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2cf228c_00804542",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a1aed12_0da406a9",
@@ -119,6 +173,24 @@
       "writtenOn": "2025-09-23T01:14:49Z",
       "side": 1,
       "message": "Empty `metadata` slice wouldn\u0027t return `null` via `metadata.as_ptr()`. As already mentioned in `ops`, we should pass `Option\u003c\u0026[u8]\u003e` and fallback to null/0. Here is [example](https://cs.android.com/android/kernel/superproject/+/b1490a6f89aa428783edb08dfad218b0b52c723c:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d509) how to do so.",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5cf559_8e81e7ab",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-23T14:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a1aed12_0da406a9",
       "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -188,6 +260,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca0ffb5_104c9131",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-23T14:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf24ddae_50e452fe",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55201567_c1915752",
@@ -201,6 +291,24 @@
       "writtenOn": "2025-09-23T01:14:49Z",
       "side": 1,
       "message": "Can you add a `// SAFETY:` comment explaining why this is safe from a Rust language perspective?\n\nnit: I also think the current comment doesn\u0027t add much value, but up to you if you\u0027d like to keep it.",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ba79d0_6dd11c0c",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-23T14:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55201567_c1915752",
       "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -260,6 +368,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c145672_c51abbbd",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-23T14:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9ae3b91_fc71d6e0",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "934e9b55_1a25aee5",
@@ -273,6 +399,24 @@
       "writtenOn": "2025-09-23T01:14:49Z",
       "side": 1,
       "message": "We should be able to remove this definition. We can pass empty (`None` after fix) here.",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da731fe_365d6002",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-23T14:33:43Z",
+      "side": 1,
+      "message": "I have kept the metadata as \u0026[u8] in protocol definition as making it Option\u003c\u0026[u8]\u003e would require similar changes in mock protocol and Option can\u0027t be directly added there. I tried adding it with \u0027static lifetime in mock protocol, but it was causing other issues. Please let me know if this approach seems fine.",
+      "parentUuid": "934e9b55_1a25aee5",
       "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -296,6 +440,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16925cf6_2dd60724",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-23T14:33:43Z",
+      "side": 1,
+      "message": "I have removed the comments.",
+      "parentUuid": "8c916c05_6a7c3b86",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21818b29_d7095382",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 3
@@ -307,6 +469,24 @@
       "writtenOn": "2025-09-23T01:14:49Z",
       "side": 1,
       "message": "I think it\u0027s useful to use `Option\u003c\u0026[u8]\u003e` for `metadata` to clearly indicate that it\u0027s optional.",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2c7593_9738c063",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-23T14:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21818b29_d7095382",
       "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -324,6 +504,24 @@
       "writtenOn": "2025-09-23T01:14:49Z",
       "side": 1,
       "message": "I think we should just return `Ok(None)` here to ignore FIT in unittests for now?",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7dd50f_69800f22",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-23T14:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc225223_216a3c0f",
       "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
