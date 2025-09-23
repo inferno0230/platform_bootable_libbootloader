@@ -3,6 +3,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1076609a_d7a52bab",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:50:29Z",
+      "side": 1,
+      "message": "formatting",
+      "fixSuggestions": [
+        {
+          "fixId": "8ca856dc_8eb4d436",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/mocks/protocol.rs",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 202,
+                "endChar": 0
+              },
+              "replacement": "            pub fn select_fit_configuration(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a8289f2a4f2d0ec3165a3f35b7d5c0bfcc51b56d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0645c19_eaaf6d2d",
         "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
         "patchSetId": 4
