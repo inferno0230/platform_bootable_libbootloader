@@ -194,6 +194,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c65f5847_4fc20c83",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:12:07Z",
+      "side": 1,
+      "message": "`get_fdt_offset` doesn’t really convey the purpose of this method. What do you think of something like this: `fn select_fit_configuration(...) -\u003e Result\u003cFitConfiguration\u003e`?\n\n`FitConfiguration` could be a `libfit`-defined structure containing already parsed data from the FIT image. We could also provide references to the external appended payloads, not just offsets.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446c075e_16bb6052",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:12:07Z",
+      "side": 1,
+      "message": "We need to go through FIT structures to detect image with `type \u003d\u003d metadata` rather then take first appended payload. I assume once we introduce `libfit` it would be easy to do.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e3d469_9207ae8b",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:12:07Z",
+      "side": 1,
+      "message": "If FIT selection implementation isn\u0027t provided we should fallback into [default configuration](https://fitspec.osfw.foundation/#id3). If both are missed, I think we should fail.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d193f8_9527b179",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:12:07Z",
+      "side": 1,
+      "message": "We have a lot of FIT-specific details in this code which makes it hard to understand, change and test. I think we should introduce top level `libfit` library to abstract out some of the FIT implementation details so we can focus on actual logic here.\n\nI think having something like this should cover our needs?\n\n```\nstruct Fit(\u0026[u8])\n  fn from_bytes(\u0026[u8]) -\u003e Result\u003cSelf\u003e;\n  fn metadata_image() -\u003e Result\u003cFitImage\u003e;\n  fn configuration_at_offset(offset: usize) -\u003e Result\u003cFitConfiguration\u003e;\n  fn default_configuration() -\u003e Result\u003cOption\u003cFitConfiguration\u003e\u003e;\n```\n\nHere are couple of examples of similar abstractions: [libdttable](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libdttable/src/lib.rs;l\u003d105-110), [libmisc](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libmisc/src/lib.rs;l\u003d65), [libfdt](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libfdt/src/lib.rs;l\u003d250).\n\nWhat do you think? Please let me know if you have any questions / problems.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd0bfce8_0a29b86c",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 2
@@ -205,6 +273,40 @@
       "writtenOn": "2025-09-23T15:34:36Z",
       "side": 1,
       "message": "Handling FDT stringlists feels generic enough to belong in `libfdt` instead of duplicating details here. C `libfdt` already provides some [stringlist helpers](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:common/scripts/dtc/libfdt/libfdt.h;l\u003d1161-1237), but they don’t seem very useful for GBL. I’d suggest we extend `libfdt` with a simpler helper returning the iterator on top of the binary data to avoid redundant allocations (pseudocode):\n\n```\npub fn get_property_stringlist(\u0026self, path: \u0026str, name: \u0026CStr) -\u003e Result\u003cIterator\u003c\u0026CStr\u003e\u003e;\n```\n\n`.to_vec()` causes a dynamic allocation, which we generally avoid in GBL.  \nSince the items are already null-terminated, we could instead return an iterator over them and skip the extra allocation.  \n\nWhat do you think?",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7db40c_ae048914",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:12:07Z",
+      "side": 1,
+      "message": "We know that FDT payloads are 8-byte aligned within the FIT partition, so we can extract slices directly from the partition buffer without extra copying. This makes this method unnecessary.\n\nThe `dttable` doesn’t guarantee alignment, so we still copy for the DT table, but for FIT we can safely avoid it.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0170be04_542029c6",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:12:07Z",
+      "side": 1,
+      "message": "We already have [`MAXIMUM_OVERLAYS_TO_APPLY`](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libfdt/src/lib.rs;l\u003d37-38) defining the maximum number of partitions that can be applied at once. Should we expose this constant for reuse here?",
       "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -273,6 +375,40 @@
       "writtenOn": "2025-09-23T15:34:36Z",
       "side": 1,
       "message": "Is the `/model` property guaranteed in every FDT across manufacturers? It might be too firmware-specific. Instead of relying on it for debug, maybe we could print the selected configuration name, or the base device tree / overlay image names, so avoid touching an actual content.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d82f13_72be82dd",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:12:07Z",
+      "side": 1,
+      "message": "Could we use `SafeMath` here?",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "068f9432_8f69d216",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:12:07Z",
+      "side": 1,
+      "message": "As mentioned above I think GBL should avoid touching payloads content.",
       "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
