@@ -190,6 +190,91 @@
       "message": "One of the [requirements](https://doc.rust-lang.org/std/ptr/index.html#pointer-to-reference-conversion) for pointer-to-reference conversion is that no concurrent modification must occur. Is that guaranteed here? If so, please add that to the `SAFETY:` comment.\n\nAlso, I would rewrite that comment to something of the form\n\n```\n// SAFETY: On error, `fdt_get_property` returns NULL and sets `len` to an error\n// value. On success, it returns a pointer to a `const struct fdt_property`\n// containing a byte array pointed to by `v.data`, with its length in `v.len`.\n// The length is in big-endian byte order, so we convert it before using it.\n```",
       "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0bfce8_0a29b86c",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T15:34:36Z",
+      "side": 1,
+      "message": "Handling FDT stringlists feels generic enough to belong in `libfdt` instead of duplicating details here. C `libfdt` already provides some [stringlist helpers](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:common/scripts/dtc/libfdt/libfdt.h;l\u003d1161-1237), but they don’t seem very useful for GBL. I’d suggest we extend `libfdt` with a simpler helper returning the iterator on top of the binary data to avoid redundant allocations (pseudocode):\n\n```\npub fn get_property_stringlist(\u0026self, path: \u0026str, name: \u0026CStr) -\u003e Result\u003cIterator\u003c\u0026CStr\u003e\u003e;\n```\n\n`.to_vec()` causes a dynamic allocation, which we generally avoid in GBL.  \nSince the items are already null-terminated, we could instead return an iterator over them and skip the extra allocation.  \n\nWhat do you think?",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce48cca_2900313a",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T15:34:36Z",
+      "side": 1,
+      "message": "This TODO is tied to the `append_from_dttable` calls below. Could you move it closer to those usages?",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d234d07_a14d1ed6",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T15:34:36Z",
+      "side": 1,
+      "message": "You assume that a failure to parse the DTB(O) `dt_table` implies the image is a FIT, which is incorrect.\n\nWe should model possible DTB(O) structures with an enum (pseudocode):\n\n```\n/// Represents possible structures inside dtb/dtbo partitions.\nenum DtbPartitionContent {\n    DtTable(libdttable::DtTableImage),\n    Fit(libfit::FitPartition),\n}\n```\n\nSo if a partition contains data, we can parse either `dttable` or `FIT`, and fail if neither works. Once both `dtb` and `dtbo` are parsed, we can decide between FIT or traditional flow or fail. This should help reduce duplication below.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a07e4d1_493c79aa",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T15:34:36Z",
+      "side": 1,
+      "message": "This branch and the next one duplicate logic. We could reduce it by first selecting the expected flow and partitions, then invoking the FIT flow with either `dtb` or `dtbo` as proposed above.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a38c331_7e0632c7",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T15:34:36Z",
+      "side": 1,
+      "message": "Is the `/model` property guaranteed in every FDT across manufacturers? It might be too firmware-specific. Instead of relying on it for debug, maybe we could print the selected configuration name, or the base device tree / overlay image names, so avoid touching an actual content.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
