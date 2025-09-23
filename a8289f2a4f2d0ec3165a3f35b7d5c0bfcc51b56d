@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0645c19_eaaf6d2d",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:45:23Z",
+      "side": 1,
+      "message": "redundant empty line",
+      "revId": "a8289f2a4f2d0ec3165a3f35b7d5c0bfcc51b56d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47445141_9994d0c6",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:45:23Z",
+      "side": 1,
+      "message": "Could you please add TODO to migrate metadata argument to `Option` once mock issue is resolved?",
+      "fixSuggestions": [
+        {
+          "fixId": "80eaa086_2fa472dc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "                // TODO(b/323042272): Migrate metadata argument to Option once mock issue is resolved.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a8289f2a4f2d0ec3165a3f35b7d5c0bfcc51b56d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2abc62_ed9e3583",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:45:23Z",
+      "side": 1,
+      "message": "It could be also useful to check we properly handle empty buffer, check for null pointer and 0 len here.",
+      "fixSuggestions": [
+        {
+          "fixId": "e0361792_a16afc15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+              "range": {
+                "startLine": 316,
+                "startChar": 0,
+                "endLine": 318,
+                "endChar": 0
+              },
+              "replacement": "            metadata_size: usize,\n            metadata: *const u8,\n"
+            },
+            {
+              "path": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+              "range": {
+                "startLine": 321,
+                "startChar": 0,
+                "endLine": 321,
+                "endChar": 0
+              },
+              "replacement": "            assert!(!fit.is_null());\n\n            assert_eq!(metadata_size, 0);\n            assert!(metadata.is_null());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a8289f2a4f2d0ec3165a3f35b7d5c0bfcc51b56d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

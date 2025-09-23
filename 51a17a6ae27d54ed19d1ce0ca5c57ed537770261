@@ -421,6 +421,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ce9b10_5fc8ccc1",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:45:23Z",
+      "side": 1,
+      "message": "Yes, now I remember. `mockall` can be a bit annoying at times. I will eventually migrate os config from it. Thanks, let\u0027s keep it for now.",
+      "parentUuid": "8da731fe_365d6002",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c916c05_6a7c3b86",
@@ -452,6 +470,24 @@
       "side": 1,
       "message": "I have removed the comments.",
       "parentUuid": "8c916c05_6a7c3b86",
+      "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "578a7e02_a4e2467b",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-23T22:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16925cf6_2dd60724",
       "revId": "51a17a6ae27d54ed19d1ce0ca5c57ed537770261",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
