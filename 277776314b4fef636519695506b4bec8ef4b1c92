@@ -64,6 +64,47 @@
       },
       "revId": "277776314b4fef636519695506b4bec8ef4b1c92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4098265a_194fd529",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-23T18:02:33Z",
+      "side": 1,
+      "message": "Not used in this patch? Also OEM command is treated as a whole and shouldn\u0027t be parsed. Format is vendor specific and `:` can mean entirely different thing.",
+      "range": {
+        "startLine": 1707,
+        "startChar": 0,
+        "endLine": 1714,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "581fbd76_f5df2c45",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1706,
+                "startChar": 0,
+                "endLine": 1716,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "277776314b4fef636519695506b4bec8ef4b1c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
