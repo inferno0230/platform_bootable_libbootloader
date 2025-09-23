@@ -34,6 +34,109 @@
       "parentUuid": "ee0172bc_3e621519",
       "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca76e05_e4147269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-09-23T23:49:57Z",
+      "side": 1,
+      "message": "Unsafe Rust reviewer here. I\u0027ve left some comments inline.",
+      "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40fa70fa_a96ba59d",
+        "filename": "gbl/libefi/src/protocol/simple_text_output.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-09-23T23:49:57Z",
+      "side": 1,
+      "message": "Should this not be `\u0026mut self`? I imagine `reset` at least logically changes the state.",
+      "fixSuggestions": [
+        {
+          "fixId": "1da9b5c1_6ec994b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/protocol/simple_text_output.rs",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "    pub fn reset(\u0026mut self, extended: bool) -\u003e Result\u003c()\u003e {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f22c46_55cd20c4",
+        "filename": "gbl/protocol_integration/app/main.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-09-23T23:49:57Z",
+      "side": 1,
+      "message": "I would document that requirement in a `# Safety` section in the doc comment for the function, then reference that here.",
+      "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa705de3_8fecdba8",
+        "filename": "gbl/protocol_integration/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-09-23T23:49:57Z",
+      "side": 1,
+      "message": "This needs to explain *how* these conditions have been met. It\u0027s not clear just looking at this line what the safety requirements are and how they have been met. I suggest something like:\n\n```\n// SAFETY:\n// Each GblEfiAvbPartition in the slice passed to read_partitions_to_verify must\n// have its base_name pointing to memory of at least base_name_len writable bytes.\n// This is ensured by the initialization of `partitions` above.\n```",
+      "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "753701bb_a26f47c4",
+        "filename": "gbl/protocol_integration/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-09-23T23:49:57Z",
+      "side": 1,
+      "message": "This function is harder to use safely than it really needs to be.\n\nSince we know the string we\u0027re hashing and the hash algorithm, we can simply pass in the expected hash instead of calling the unsafe C function.",
+      "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

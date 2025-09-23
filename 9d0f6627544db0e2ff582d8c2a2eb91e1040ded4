@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c40789_11ec59be",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-09-23T23:49:57Z",
+      "side": 1,
+      "message": "In addition to documenting that in this comment, can we also mark the method? Perhaps by moving this into a separate trait or renaming it to `test_interface()`?",
+      "revId": "9d0f6627544db0e2ff582d8c2a2eb91e1040ded4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
