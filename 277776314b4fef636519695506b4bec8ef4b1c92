@@ -40,6 +40,30 @@
       ],
       "revId": "277776314b4fef636519695506b4bec8ef4b1c92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8660c97_75b2fca0",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-23T17:30:10Z",
+      "side": 1,
+      "message": "nm. Looks like the result only indicates whether it is a default implementation.",
+      "parentUuid": "9da40fc2_cb35788c",
+      "range": {
+        "startLine": 1058,
+        "startChar": 10,
+        "endLine": 1058,
+        "endChar": 17
+      },
+      "revId": "277776314b4fef636519695506b4bec8ef4b1c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -46,6 +46,30 @@
       },
       "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef63bfc2_f17d741c",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-23T17:30:10Z",
+      "side": 1,
+      "message": "I agree `CustomImpl` doesn\u0027t make sense for `download/fetch/upload` because our sender doesn\u0027t support custom DATA phase anyway. But it looks like it can be used as an alternative to `Prohibited` for sending custom FAIL message. Is that intended?",
+      "parentUuid": "45b03922_b3d17140",
+      "range": {
+        "startLine": 1133,
+        "startChar": 0,
+        "endLine": 1155,
+        "endChar": 7
+      },
+      "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
