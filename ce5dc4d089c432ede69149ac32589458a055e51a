@@ -22,6 +22,30 @@
       },
       "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b03922_b3d17140",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-23T06:27:53Z",
+      "side": 1,
+      "message": "We probably can. But this starts to complicate things. We discussed that overriding is dangerous. And prefered way is to only to override `oem ...` commands.\n\nBut some vendors are asking for unusual overrides. And this is potentially dangerous anyway.",
+      "parentUuid": "dea672fb_53ff8ebf",
+      "range": {
+        "startLine": 1133,
+        "startChar": 0,
+        "endLine": 1155,
+        "endChar": 7
+      },
+      "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
