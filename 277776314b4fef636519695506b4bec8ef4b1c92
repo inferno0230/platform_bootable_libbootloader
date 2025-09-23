@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da40fc2_cb35788c",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-23T16:55:56Z",
+      "side": 1,
+      "message": "Is `CommandExecType::CustomImpl` + `resp.result_message_sent\u003dtrue` considered success?",
+      "range": {
+        "startLine": 1058,
+        "startChar": 10,
+        "endLine": 1058,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6823bde6_90beaa9f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfastboot/src/lib.rs",
+              "range": {
+                "startLine": 1059,
+                "startChar": 0,
+                "endLine": 1060,
+                "endChar": 0
+              },
+              "replacement": "        // If the backend already sent a result message (OKAY/FAIL), we are done.\n        // This covers cases like `Ok(CommandExecType::CustomImpl)` where the custom impl\n        // sent its own response.\n        _ if resp.result_message_sent \u003d\u003e Err(Error::Other(None)),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "277776314b4fef636519695506b4bec8ef4b1c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
