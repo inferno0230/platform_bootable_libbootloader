@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c92c50a_2cc1b936",
+        "filename": "gbl/docs/gbl_efi_ab_slot_protocol.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-24T19:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "960a81a1_0d73d874",
+      "range": {
+        "startLine": 19,
+        "startChar": 68,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "c273e09cb06582383f14044254e883faf092b80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bbac735_7e48e8b0",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-24T18:04:01Z",
       "side": 1,
       "message": "Should also log the version mismatch to console.",
+      "range": {
+        "startLine": 261,
+        "startChar": 20,
+        "endLine": 261,
+        "endChar": 43
+      },
+      "revId": "c273e09cb06582383f14044254e883faf092b80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a13ffe_903e8707",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-24T19:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bbac735_7e48e8b0",
       "range": {
         "startLine": 261,
         "startChar": 20,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9abf111_34fcc209",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 3178,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-24T19:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af5efcdc_d227f4e6",
+      "range": {
+        "startLine": 3138,
+        "startChar": 4,
+        "endLine": 3178,
+        "endChar": 5
+      },
+      "revId": "c273e09cb06582383f14044254e883faf092b80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7233aad4_1964f6e0",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-09-24T18:04:01Z",
       "side": 1,
       "message": "The bootloader message is large. It may be worthwhile to use uninitialized memory as the output buffer.",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 51
+      },
+      "revId": "c273e09cb06582383f14044254e883faf092b80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c865ef24_659c1d96",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-24T19:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7233aad4_1964f6e0",
       "range": {
         "startLine": 152,
         "startChar": 8,
