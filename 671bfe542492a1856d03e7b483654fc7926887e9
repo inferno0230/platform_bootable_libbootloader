@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5956961e_00e4520a",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-24T17:20:39Z",
+      "side": 1,
+      "message": "BTW, why shouldn\u0027t `BootloaderMessage::default()` be exported? If there is no default() available, I\u0027ll just be doing this anyway:\n\n```\nlet mut bcb_buffer \u003d [u8; BCB_SIZE];\nlet BCB \u003d BootloaderMessage::from_bytes_ref(\u0026bcb_buffer[..]).copied().unwrap();\n```\n\nwhich accomplish the same thing as `::default()`, but more verbose and hackey.",
+      "parentUuid": "3c81397e_959bb0be",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8fdac60_ca20444b",
         "filename": "gbl/libmisc/src/lib.rs",
         "patchSetId": 17
