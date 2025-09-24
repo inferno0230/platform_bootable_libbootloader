@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e1a9028_9135543e",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-24T17:06:37Z",
+      "side": 1,
+      "message": "I\u0027m fine with adding a more generic read/write_bcb method, but I\u0027m unsure where the Android vs. Fuchsia logic should go? I think those logic shouldn\u0027t go to fastboot/mod.rs as it is not related to the fastboot protocol. however adding the logic in GblOps means we still make it more complex, cause we still add logic to decide if we call `write_bcb` or the update ABR methods.",
+      "parentUuid": "c4f61d24_e7c341c3",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e705be0e_080ff429",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 17
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c81397e_959bb0be",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-24T17:06:37Z",
+      "side": 1,
+      "message": "I thought I needed to wipe the `recovery` field in BCB when changing Boot mode according to this https://cs.android.com/android/kernel/superproject/+/common-android-mainline:system/core/init/reboot.cpp;l\u003d969?q\u003df:reboot.cpp\u0026ss\u003dandroid%2Fkernel%2Fsuperproject\n\nbut reading the code again, it only wipes BCB for boot-fastboot. For boot-recovery and bootonce-bootloader, it modifies the `command` field only. so yeah we should modify the `command` part only.\n\nThat said, is it really the intended behavior to preserve the `recovery` field when switching Boot mode? For example, if changing Boot mode from `recovery` to `fastboot` while keeping the `recovery` field, then the BCB command and `recovery` options combination surely won\u0027t make sense? because the BCB `recovery` field contains options intended for the `recovery` Boot mode?",
+      "parentUuid": "e705be0e_080ff429",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8fdac60_ca20444b",
         "filename": "gbl/libmisc/src/lib.rs",
         "patchSetId": 17
@@ -65,6 +101,24 @@
       "writtenOn": "2025-09-24T14:38:32Z",
       "side": 1,
       "message": "nit: could you please provide couple of simple unittests for this part?",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe8c7c7_399f5521",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-24T17:06:37Z",
+      "side": 1,
+      "message": "I\u0027m afraid that would become a change detector test, which I don\u0027t like to write. Do you have any suggestions to test this code without making a change detector?",
+      "parentUuid": "c8fdac60_ca20444b",
       "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
