@@ -182,26 +182,19 @@ pub enum LoadedImageInfo {
         /// Selected slot,
         slot: SlotIndex,
     },
+    ///
+    #[cfg(not(feature = "fuchsia"))]
+    Fuchsia,
 }
 
-/// Contains result data returned by GBL Fastboot.
-#[derive(Clone, Debug, Default, PartialEq)]
-pub struct GblFastbootResult {
-    /// Buffer layout for images loaded by "fastboot boot"
-    pub loaded_image_info: Option<LoadedImageInfo>,
-    /// Slot suffix that was last set active by "fastboot set_active"
-    pub last_set_active_slot: Option<char>,
-}
-
-impl GblFastbootResult {
-    /// Splits the given buffer into `(ramdisk, fdt, kernel, unused)` according to layout info in
-    ///  `Self::loaded_image_info` if it is a `Some(LoadedImageInfo::Android)`.
+impl LoadedImageInfo {
+    /// Splits the given buffer into `(ramdisk, fdt, kernel, unused)` according to layout if self
+    /// is `LoadedImageInfo::Android`.
     pub(crate) fn split_loaded_android<'a>(
         &self,
         mut boot_buffer: BootBuffer<'a>,
     ) -> Option<(&'a [u8], &'a [u8], &'a [u8], &'a mut [u8])> {
-        let Some(LoadedImageInfo::Android { ramdisk, fdt, kernel }) = &self.loaded_image_info
-        else {
+        let LoadedImageInfo::Android { ramdisk, fdt, kernel } = self else {
             return None;
         };
 
@@ -225,6 +218,26 @@ impl GblFastbootResult {
         let fdt = &mut boot_buffer.fdt.unwrap_or(general_fdt)[..fdt_sz];
         let kernel = &mut boot_buffer.kernel.unwrap_or(general_kernel)[..kernel_sz];
         Some((ramdisk, fdt, kernel, unused))
+    }
+}
+
+/// Contains result data returned by GBL Fastboot.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct GblFastbootResult {
+    /// Buffer layout for images loaded by "fastboot boot"
+    pub loaded_image_info: Option<LoadedImageInfo>,
+    /// Slot suffix that was last set active by "fastboot set_active"
+    pub last_set_active_slot: Option<char>,
+}
+
+impl GblFastbootResult {
+    /// Splits the given buffer into `(ramdisk, fdt, kernel, unused)` according to layout info in
+    ///  `Self::loaded_image_info` if it is a `Some(LoadedImageInfo::Android)`.
+    pub(crate) fn split_loaded_android<'a>(
+        &self,
+        boot_buffer: BootBuffer<'a>,
+    ) -> Option<(&'a [u8], &'a [u8], &'a [u8], &'a mut [u8])> {
+        self.loaded_image_info.as_ref()?.split_loaded_android(boot_buffer)
     }
 
     /// Splits the given buffer into `(zbi_items, kernel)` according to layout info in
@@ -250,6 +263,13 @@ impl GblFastbootResult {
 /// Helper for computing the length of a pointer range.
 fn ptr_range_len(range: &Range<*const u8>) -> usize {
     (range.end as usize).checked_sub(range.start as _).unwrap()
+}
+
+// Represents GBL specific stage data type
+enum StageDataType {
+    LoadedKernel,
+    LoadedRamdisk,
+    LoadedFdt,
 }
 
 /// `GblFastboot` implements fastboot commands in the GBL context.
@@ -296,6 +316,8 @@ where
     expected_download_crc: Option<u32>,
     default_block: Option<usize>,
     boot_buffer: BootBuffer<'b>,
+    stage_data_type: Option<StageDataType>,
+    dry_run_loaded_image_info: Option<LoadedImageInfo>,
     result: GblFastbootResult,
     // Introduces marker type so that we can enforce constraint 'd <= min('b, 'c).
     // The constraint is expressed in the implementation block for the `FastbootImplementation`
@@ -355,6 +377,8 @@ where
             expected_download_crc: None,
             default_block: None,
             boot_buffer,
+            dry_run_loaded_image_info: None,
+            stage_data_type: None,
             result: Default::default(),
             _tasks_context_lifetime: PhantomData,
             _get_image_buffer_lifetime: PhantomData,
@@ -853,11 +877,55 @@ where
         }
     }
 
+    /// Gets or allocates download buffer.
     async fn get_download_buffer(&mut self) -> &mut [u8] {
         if self.current_download_buffer.is_none() {
             self.current_download_buffer = Some(self.buffer_pool.allocate_async().await);
         }
         self.current_download_buffer.as_mut().unwrap()
+    }
+
+    /// Upload OEM specific data.
+    async fn upload_oem_data(
+        &mut self,
+        mut responder: impl UploadBuilder + InfoSender,
+    ) -> CommandResult<()> {
+        // Makes sure a download buffer can be allocated.
+        if let Some(_) = self.take_download() {
+            responder.send_info("A previous download is discarded.").await?;
+        }
+        self.get_download_buffer().await;
+        let mut buffer = self.current_download_buffer.take().unwrap();
+        let (_, total) = self.gbl_ops.fastboot_get_staged(&mut [][..])?;
+        if total == 0 {
+            return Err("No data staged.".into());
+        } else if total >= 0x7fffffff {
+            return Err("Cannot upload more than 0x7fffffff bytes of data".into());
+        }
+
+        responder
+            .send_formatted_info(|v| write!(v, "Uploading {} bytes...", total).unwrap())
+            .await?;
+        // `total` already checked to be no more than 0x7fffffff.
+        let mut uploader = responder.initiate_upload(total.try_into().unwrap()).await?;
+        let mut left = total;
+        let mut read_len: CommandResult<usize> = Ok(0);
+        while left > 0 {
+            read_len = read_len
+                .and_then(|_| Ok(self.gbl_ops.fastboot_get_staged(&mut buffer)?))
+                .and_then(|(read, remains)| match left >= remains && left - remains == read {
+                    true => Ok(read),
+                    _ => Err("Staged data size changed when uploading".into()),
+                });
+            // On success, upload the actual amount of read data. On any failure, continue to upload
+            // arbitrary data until we pass the data phase, so that we can send the error message
+            // and process future fastboot commands.
+            let to_upload = read_len.as_ref().cloned().unwrap_or(min(left, buffer.len()));
+            uploader.upload(&mut buffer[..to_upload]).await?;
+            left -= to_upload
+        }
+        read_len?;
+        Ok(())
     }
 }
 
@@ -1006,46 +1074,23 @@ where
         Ok(())
     }
 
-    async fn upload(
-        &mut self,
-        mut responder: impl UploadBuilder + InfoSender,
-    ) -> CommandResult<()> {
-        // Makes sure a download buffer can be allocated.
-        if let Some(_) = self.take_download() {
-            responder.send_info("A previous download is discarded.").await?;
-        }
-        self.get_download_buffer().await;
-        let mut buffer = self.current_download_buffer.take().unwrap();
-        let (_, total) = self.gbl_ops.fastboot_get_staged(&mut [][..])?;
-        if total == 0 {
-            return Err("No data staged.".into());
-        } else if total >= 0x7fffffff {
-            return Err("Cannot upload more than 0x7fffffff bytes of data".into());
-        }
+    async fn upload(&mut self, responder: impl UploadBuilder + InfoSender) -> CommandResult<()> {
+        let Some(data_type) = self.stage_data_type.take() else {
+            return self.upload_oem_data(responder).await;
+        };
 
-        responder
-            .send_formatted_info(|v| write!(v, "Uploading {} bytes...", total).unwrap())
-            .await?;
-        // `total` already checked to be no more than 0x7fffffff.
-        let mut uploader = responder.initiate_upload(total.try_into().unwrap()).await?;
-        let mut left = total;
-        let mut read_len: CommandResult<usize> = Ok(0);
-        while left > 0 {
-            read_len = read_len
-                .and_then(|_| Ok(self.gbl_ops.fastboot_get_staged(&mut buffer)?))
-                .and_then(|(read, remains)| match left >= remains && left - remains == read {
-                    true => Ok(read),
-                    _ => Err("Staged data size changed when uploading".into()),
-                });
-            // On success, upload the actual amount of read data. On any failure, continue to upload
-            // arbitrary data until we pass the data phase, so that we can send the error message
-            // and process future fastboot commands.
-            let to_upload = read_len.as_ref().cloned().unwrap_or(min(left, buffer.len()));
-            uploader.upload(&mut buffer[..to_upload]).await?;
-            left -= to_upload
-        }
-        read_len?;
-        Ok(())
+        let dry_run_images = self.dry_run_loaded_image_info.as_ref();
+        let boot_buffer = self.boot_buffer.as_borrowed();
+        let dry_run_loaded = dry_run_images
+            .and_then(|v| v.split_loaded_android(boot_buffer))
+            .ok_or("No images loaded, Please run \"oem gbl-dry-run\"");
+        let data = match data_type {
+            StageDataType::LoadedRamdisk => dry_run_loaded?.0,
+            StageDataType::LoadedFdt => dry_run_loaded?.1,
+            StageDataType::LoadedKernel => dry_run_loaded?.2,
+        };
+        let mut uploader = responder.initiate_upload(data.len().try_into().unwrap()).await?;
+        Ok(uploader.upload(data).await?)
     }
 
     async fn fetch(
@@ -1103,6 +1148,7 @@ where
     ) -> CommandResult<()> {
         let mut args = cmd_str.split(' ');
         let cmd = args.next().ok_or("Missing command")?;
+        self.stage_data_type = None;
         match cmd {
             "gbl-sync-tasks" => self.oem_sync_tasks(responder).await,
             "gbl-enable-async-task" => {
@@ -1160,6 +1206,34 @@ where
                 let arg = next_arg(&mut args).ok_or("Missing tag")?;
                 let (data, sz) = self.take_download().ok_or("No download")?;
                 Ok(self.boot_item_container()?.append_blob(arg, &data[..sz])?)
+            }
+            "gbl-dry-run" => {
+                gbl_println!(self.gbl_ops, "Dry run load-verfiy-fixup.");
+                // Re-sync preloaded partitions. Device state or disk content might have changed
+                // due to flashing etc.
+                self.gbl_ops.sync_partition_buffer(true)?;
+                let slot = get_boot_slot(self.gbl_ops)?;
+                let boot_buffer = self.boot_buffer.as_borrowed();
+                // Consider supporting configurable recovery mode and slot from cmdline.
+                let (ramdisk, fdt, kernel, _) =
+                    android_load_verify_fixup(self.gbl_ops, slot, false, boot_buffer)?;
+                self.dry_run_loaded_image_info = Some(LoadedImageInfo::Android {
+                    ramdisk: ramdisk.as_ptr_range(),
+                    fdt: fdt.as_ptr_range(),
+                    kernel: kernel.as_ptr_range(),
+                });
+                gbl_println!(self.gbl_ops, "Dry run load-verfiy-fixup done.");
+                Ok(())
+            }
+            "gbl-stage" => {
+                let arg = next_arg(&mut args).ok_or("Missing data type")?;
+                match arg {
+                    "kernel" => self.stage_data_type = Some(StageDataType::LoadedKernel),
+                    "ramdisk" => self.stage_data_type = Some(StageDataType::LoadedRamdisk),
+                    "fdt" => self.stage_data_type = Some(StageDataType::LoadedFdt),
+                    _ => return Err("Unknown data type".into()),
+                };
+                Ok(())
             }
             #[cfg(feature = "gbl_dev")]
             "stack-smash-demo" => {
@@ -2704,9 +2778,14 @@ pub(crate) mod test {
         /// A helper for decoding Transport output packets as a string
         pub(crate) fn dump_transport_out_queue(&self) -> String {
             let mut res = String::from("");
-            for v in self.lock().transport_out_queue.iter() {
-                let v = String::from_utf8(v.clone()).unwrap_or(format!("{:?}", v));
-                res += format!("b{:?},\n", v).as_str();
+            for (i, v) in self.lock().transport_out_queue.iter().enumerate() {
+                let v = match v.len() <= MAX_RESPONSE_SIZE {
+                    true => {
+                        format!("b{:?}", String::from_utf8(v.clone()).unwrap_or(format!("{:?}", v)))
+                    }
+                    _ => format!("(packet #{i}, {} bytes)", v.len()),
+                };
+                res += format!("{v},\n").as_str();
             }
             res
         }
@@ -4932,5 +5011,84 @@ pub(crate) mod test {
             "\nActual USB output:\n{}",
             listener.dump_transport_out_queue()
         );
+    }
+
+    fn test_fastboot_boot_dry_run(
+        idx: u8,
+        suffix: char,
+        load_buffer: &mut [u8],
+    ) -> (Vec<u8>, Vec<u8>) {
+        let mut storage = FakeGblOpsStorage::default();
+        let vbmeta = CString::new(format!("vbmeta_{suffix}")).unwrap();
+        let vbmeta_img = read_test_data(format!("vbmeta_v2_{suffix}.img"));
+        storage.add_raw_device(&vbmeta, vbmeta_img);
+        let boot = CString::new(format!("boot_{suffix}")).unwrap();
+        let boot_img = read_test_data(format!("boot_v2_{suffix}.img"));
+        storage.add_raw_device(&boot, boot_img);
+        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let mut gbl_ops = default_test_gbl_ops(&storage);
+        gbl_ops.current_slot = Some(Ok(idx));
+        let listener: SharedTestListener = Default::default();
+        let (transports, tcp) = (&mut [&listener], &listener);
+
+        listener.add_transport_input(b"oem gbl-dry-run");
+        listener.add_transport_input(b"oem gbl-stage kernel");
+        listener.add_transport_input(b"upload");
+        listener.add_transport_input(b"oem gbl-stage ramdisk");
+        listener.add_transport_input(b"upload");
+        listener.add_transport_input(b"oem gbl-stage fdt");
+        listener.add_transport_input(b"upload");
+        listener.add_transport_input(b"continue");
+
+        block_on(run_gbl_fastboot_stack::<2>(
+            &mut gbl_ops,
+            buffers,
+            transports,
+            Some(tcp),
+            (&mut load_buffer[..]).into(),
+        ));
+
+        assert_eq!(
+            listener.transport_out_queue(),
+            make_expected_transport_out(&[
+                b"OKAY",
+                b"OKAY",
+                b"DATA00001000",
+                &listener.transport_out_queue()[3],
+                b"OKAY",
+                b"OKAY",
+                b"DATA00002375",
+                &listener.transport_out_queue()[7],
+                b"OKAY",
+                b"OKAY",
+                b"DATA0000098e",
+                &listener.transport_out_queue()[11],
+                b"OKAY",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_transport_out_queue()
+        );
+        // Checks that we have uploaded a valid device tree.
+        let fdt = &listener.transport_out_queue()[11];
+        let fdt = fdt::Fdt::new(fdt).unwrap();
+        fdt.get_property("/chosen", c"linux,initrd-start").unwrap();
+        // kernel, ramdisk
+        (listener.transport_out_queue()[3].to_vec(), listener.transport_out_queue()[7].to_vec())
+    }
+
+    #[test]
+    fn test_fastboot_gbl_dry_run_slot_a() {
+        let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let (kernel, ramdisk) = test_fastboot_boot_dry_run(0, 'a', &mut load_buffer);
+        checks_loaded_v2_slot_a_normal_mode(&ramdisk, &kernel);
+    }
+
+    #[test]
+    fn test_fastboot_gbl_dry_run_slot_b() {
+        let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let (kernel, ramdisk) = test_fastboot_boot_dry_run(1, 'b', &mut load_buffer);
+        checks_loaded_v2_slot_b_normal_mode(&ramdisk, &kernel);
     }
 }
