@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20024c1b_8e4ece9f",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-24T18:00:34Z",
+      "side": 1,
+      "message": "Is it better now?\n\nI\u0027ve split it into three methods:\n\nset_boot_mode(): provides abstraction for setting Boot mode.\nread_bootloader_message(): provides abstraction for reading BCB.\nwrite_bootloader_message(): provides abstraction for writing BCB.\n\nAll of above can be overridden by implementors should they have a specialized implementation of boot mode metadata or BCB format",
+      "parentUuid": "2e1a9028_9135543e",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e705be0e_080ff429",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 17
