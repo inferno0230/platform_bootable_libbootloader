@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c2ad30b_2b4ed2bf",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-24T20:21:40Z",
+      "side": 1,
+      "message": "I think 323042272 was just a hallucination by the suggestion AI, continuing to use 385690995 seems correct.",
+      "parentUuid": "0a9b1909_eebc5629",
+      "revId": "a8289f2a4f2d0ec3165a3f35b7d5c0bfcc51b56d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb2abc62_ed9e3583",
         "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
         "patchSetId": 4
