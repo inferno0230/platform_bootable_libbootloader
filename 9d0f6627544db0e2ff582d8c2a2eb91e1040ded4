@@ -34,6 +34,24 @@
       "parentUuid": "b1c40789_11ec59be",
       "revId": "9d0f6627544db0e2ff582d8c2a2eb91e1040ded4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067da08a_47d773e5",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-24T23:38:32Z",
+      "side": 1,
+      "message": "None of my attempts to move or rename `interface` were entirely satisfactory. If you think it\u0027s important I can keep working the problem, but my vote would be to keep it as is.",
+      "parentUuid": "01c3a627_59aa81e5",
+      "revId": "9d0f6627544db0e2ff582d8c2a2eb91e1040ded4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
