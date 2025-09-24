@@ -106,6 +106,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "790dede0_0c358e56",
+        "filename": "gbl/libefi/src/protocol/simple_text_output.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-24T18:34:13Z",
+      "side": 1,
+      "message": "@dpursell@google.com has pointed out that there are limitations in UEFI that prevent making receivers mut from adding safety: http://b/447163092\n\nIn particular:\n* \u0026mut just fundamentally cannot work since UEFI gives the same protocol pointer to multiple clients at the same time.\n\nThere is a planned migration to a new protocol API system that should fix many of these issues.\nKeeping as `\u0026self` for now.",
+      "parentUuid": "ea897aa1_23a8d5a1",
+      "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9f22c46_55cd20c4",
