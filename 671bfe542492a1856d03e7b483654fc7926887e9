@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f63181_7729d34f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-24T14:38:32Z",
+      "side": 1,
+      "message": "Looks good to me besides couple of moments I mentioned. This affect fuchsia flow, so want @dovs@google.com or @dpursell@google.com to give it a quick look as well.",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f61d24_e7c341c3",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-24T14:38:32Z",
+      "side": 1,
+      "message": "`GblOps` is used to abstract FW-specific operations and already feels complex enough, so extending it to also cover Android/Fuchsia differences feels a bit too much for me.\n\nWhat do you think about creating a `misc.rs` in `libgbl` with top-level helpers instead?\n\n```\npub fn read_bcb(ops) -\u003e Result\u003cBootloaderMessage\u003e;\npub fn write_bcb(ops, BootloaderMessage) -\u003e Result\u003c()\u003e;\n\n// Later can be extended with virtual AB / MTE related stuff.\n```\n\nSo we could use it directly from the Android flow. We still need to consider supporting both Android and Fuchsia logic in the common fastboot path, but I don’t think this should come at the cost of adding more complexity to `GblOps`.\n\nWhat do you think?",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e705be0e_080ff429",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-24T14:38:32Z",
+      "side": 1,
+      "message": "We clear the rest of BCB potentially removing some useful data. For example this way we may remove wipe indicator provided by `recovery` BCB field.\n\nI think we should either write the specific `command` offset or ensure we always use BCB we originally read from disk. Also `BootloaderMessage::default()` shouldn\u0027t be visible to non-testing code.",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8fdac60_ca20444b",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-24T14:38:32Z",
+      "side": 1,
+      "message": "nit: could you please provide couple of simple unittests for this part?",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
