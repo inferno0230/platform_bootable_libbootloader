@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a9b1909_eebc5629",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-24T08:31:28Z",
+      "side": 1,
+      "message": "Have you created a new buganizer with 323042272 ID? I\u0027m not able to see this buganizer. Can I use the same FIT buganizer(385690995)?",
+      "parentUuid": "47445141_9994d0c6",
+      "revId": "a8289f2a4f2d0ec3165a3f35b7d5c0bfcc51b56d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb2abc62_ed9e3583",
         "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
         "patchSetId": 4
