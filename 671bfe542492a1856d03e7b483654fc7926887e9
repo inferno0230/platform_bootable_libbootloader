@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd1fed28_8132e134",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-24T21:38:31Z",
+      "side": 1,
+      "message": "\u003e I\u0027m unsure where the Android vs. Fuchsia logic should go?\n\nAndroid/Fuchsia-specific logic should live in the `android_boot` and `fuchsia_boot` folders, but since `fastboot/mod.rs` is shared by both, this becomes a bit tricky. Ideally, `fastboot/mod.rs` should let clients provide a custom `set_boot_mode` implementation (just a lambda for simplicity?), allowing different implementations for Android and Fuchsia.  \n\nFor now, I think we can simply define top-level functions called directly from `android_boot`, `fuchsia_boot`, and `fastboot/mod.rs`. The key point is to keep this logic out of `GblOps`, which is already overloaded.\n\n\u003e Is it better now?\n\nYes, I like this from the structure perspective, but we also need to get them off `GblOps`. Something as simple as top level functions should be good.\n\n\u003e All of above can be overridden by implementors should they have a specialized implementation of boot mode metadata or BCB format\n\nUsing BCB and ABR is a part of core GBL logic. `GblOps` is only used to abstract-out the FW-specific logic, so I don\u0027t think we need to provide this capability.\n\n\u003e Thus IMO, if we don\u0027t expect these logic to be overridden or used outside of android_main, we can move these APIs out of GblOps as crate internal helpers to make it cleaner.\n\n+1",
+      "parentUuid": "e319f793_94604439",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e705be0e_080ff429",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 17
@@ -144,6 +162,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a31ef1d_2039312e",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-24T21:38:31Z",
+      "side": 1,
+      "message": "\u003e That said, is it really the intended behavior to preserve the recovery field when switching Boot mode?",
+      "parentUuid": "5956961e_00e4520a",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9c4fd1_4ea4d6be",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-24T21:38:31Z",
+      "side": 1,
+      "message": "\u003e That said, is it really the intended behavior to preserve the recovery field when switching Boot mode? \n\nGood point. Normally, the destination boot target should be responsible for clearing its own mode. For example, if `recovery` mode is set with a wipe indicator, it’s the responsibility of recovery to clear the indicator once the wipe is complete. But, I agree that if recovery fails to boot and we end up in GBL fastboot, it may be useful to ensure the BCB state is consistent.\n\nI checked the production FW that uses BCB, and it doesn’t seem to modify the `recovery` field (only updates `command`). I suggest we follow this approach for now—we can always adjust if we encounter related issues later.\n\n\u003e BTW, why shouldn\u0027t BootloaderMessage::default() be exported? If there is no default() available\n\nThe idea is to encourage the client side to follow the `read`/`update`/`write` pattern to avoid accidentally overriding the entire BCB. Also `BootloaderMessage` takes significant amount of memory on stack if we create it using `BootloaderMessage::default()` so it\u0027s better for us to always use partition-backed reference.\n\n\u003e I\u0027ll just be doing this anyway:\n\nI agree it\u0027s easy to work around, so it should be fine to expose this if we actually have production use cases for it. I don\u0027t see any at the moment.",
+      "parentUuid": "5956961e_00e4520a",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8fdac60_ca20444b",
         "filename": "gbl/libmisc/src/lib.rs",
         "patchSetId": 17
@@ -173,6 +227,24 @@
       "side": 1,
       "message": "I\u0027m afraid that would become a change detector test, which I don\u0027t like to write. Do you have any suggestions to test this code without making a change detector?",
       "parentUuid": "c8fdac60_ca20444b",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a9c406_0d402d50",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-24T21:38:31Z",
+      "side": 1,
+      "message": "Thanks, agreed. Not using `_` here also looks useful.",
+      "parentUuid": "2fe8c7c7_399f5521",
       "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
