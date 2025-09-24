@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e319f793_94604439",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-24T18:10:38Z",
+      "side": 1,
+      "message": "The reboot*() provided methods were added because we previously thought they may be needed in external code such as efi_main in some situations. But that has not been the case. Thus IMO, if we don\u0027t expect these logic to be overridden or used outside of `android_main`, we can move these APIs out of GblOps as crate internal helpers to make it cleaner. Unless in the future, we still expect needs for custom  set_boot_mode/read/write_bootloader_message() from EFI interface.",
+      "parentUuid": "20024c1b_8e4ece9f",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e705be0e_080ff429",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 17
