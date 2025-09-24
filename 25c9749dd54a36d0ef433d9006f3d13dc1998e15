@@ -16,6 +16,24 @@
       "message": "Should we also support `boot-rescue` mode as another way to enter recovery? I checked FW that already relies on BCB and they support it. Upstream recovery also [depends on it](https://cs.android.com/android/platform/superproject/main/+/main:bootable/recovery/recovery_main.cpp;l\u003d171).",
       "revId": "25c9749dd54a36d0ef433d9006f3d13dc1998e15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43b6aee_5753e8b2",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-24T08:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "651b7373_3a0cb571",
+      "revId": "25c9749dd54a36d0ef433d9006f3d13dc1998e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
