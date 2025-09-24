@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea897aa1_23a8d5a1",
+        "filename": "gbl/libefi/src/protocol/simple_text_output.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-24T17:52:33Z",
+      "side": 1,
+      "message": "This is something we haven\u0027t been consistent about in the rest of the EFI interface wrappers. Immediately below, in `output_string`, the position of the cursor has changed (if console based) or an output buffer has been modified (if UART based).\n\nAny state managed by the UEFI runtime or by hardware state is mostly opaque to us, and we\u0027ve been making inconsistent judgement calls about whether the corresponding methods should take a const or mut receiver.\n\nI\u0027ll make this one mut and file an issue to clean up other interfaces.",
+      "parentUuid": "40fa70fa_a96ba59d",
+      "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9f22c46_55cd20c4",
@@ -101,6 +119,24 @@
       "writtenOn": "2025-09-23T23:49:57Z",
       "side": 1,
       "message": "I would document that requirement in a `# Safety` section in the doc comment for the function, then reference that here.",
+      "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e523c3de_288b2a66",
+        "filename": "gbl/protocol_integration/app/main.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-24T17:52:33Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e9f22c46_55cd20c4",
       "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -122,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f822828_a3510271",
+        "filename": "gbl/protocol_integration/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-24T17:52:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa705de3_8fecdba8",
+      "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "753701bb_a26f47c4",
@@ -135,6 +189,24 @@
       "writtenOn": "2025-09-23T23:49:57Z",
       "side": 1,
       "message": "This function is harder to use safely than it really needs to be.\n\nSince we know the string we\u0027re hashing and the hash algorithm, we can simply pass in the expected hash instead of calling the unsafe C function.",
+      "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45d6dc8_17efedcd",
+        "filename": "gbl/protocol_integration/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-24T17:52:33Z",
+      "side": 1,
+      "message": "To clarify, are you suggesting that we precompute the expected digests and not invoke BoringSSL sha256/sha512 during the test?",
+      "parentUuid": "753701bb_a26f47c4",
       "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

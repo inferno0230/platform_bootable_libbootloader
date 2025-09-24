@@ -16,6 +16,24 @@
       "message": "In addition to documenting that in this comment, can we also mark the method? Perhaps by moving this into a separate trait or renaming it to `test_interface()`?",
       "revId": "9d0f6627544db0e2ff582d8c2a2eb91e1040ded4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c3a627_59aa81e5",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-24T17:52:33Z",
+      "side": 1,
+      "message": "It\u0027s convenient to have this method named `interface` and live as part of the impl for Client to keep a unified naming convention for the `field_check!` macro in `protocol_integration/src/lib.rs`. I\u0027ll try moving the method around to see if there\u0027s another way to factor it while making it more clear that this is a test convenience method.",
+      "parentUuid": "b1c40789_11ec59be",
+      "revId": "9d0f6627544db0e2ff582d8c2a2eb91e1040ded4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
