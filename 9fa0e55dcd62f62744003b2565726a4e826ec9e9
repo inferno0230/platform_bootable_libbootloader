@@ -209,6 +209,24 @@
       "parentUuid": "753701bb_a26f47c4",
       "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a1d410_c7aa63d2",
+        "filename": "gbl/protocol_integration/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-09-24T17:55:23Z",
+      "side": 1,
+      "message": "Yes, exactly.",
+      "parentUuid": "e45d6dc8_17efedcd",
+      "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
