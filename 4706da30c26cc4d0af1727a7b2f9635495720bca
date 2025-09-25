@@ -63,6 +63,30 @@
       },
       "revId": "4706da30c26cc4d0af1727a7b2f9635495720bca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ace6ffb_419feccf",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-25T19:55:28Z",
+      "side": 1,
+      "message": "Actually, it looks like @sergiip@google.com \u0027s current CL lifts some of the complexity. I\u0027ll wait until that\u0027s merged and then try again.",
+      "parentUuid": "56fde5c9_83bde3b1",
+      "range": {
+        "startLine": 763,
+        "startChar": 38,
+        "endLine": 763,
+        "endChar": 39
+      },
+      "revId": "4706da30c26cc4d0af1727a7b2f9635495720bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
