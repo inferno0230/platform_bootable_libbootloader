@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e42c21f6_0ddf0e76",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-25T10:11:37Z",
+      "side": 1,
+      "message": "\u003e reboot into the last set boot mode\n\nI\u0027m OK removing this part of the comment. Boot mode is persistent by design, so it\u0027s already implied changes take effect on the next boot. We can skip mentioning boot mode as unrelated context.",
+      "parentUuid": "1a2742f4_34a8d2b7",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e705be0e_080ff429",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 17
