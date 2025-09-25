@@ -162,6 +162,47 @@
       },
       "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2dc8f50_b6b8728f",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-25T23:04:44Z",
+      "side": 1,
+      "message": "I probably won\u0027t worry about initialization of a 2k buffer especially when it\u0027s followed by a disk access.I probably will just create a `BootloaderMessage::new_zeroed()` and save myself from having to maintain the safety justification of several unsafe blocks.",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "df67e6e5_35d1e264",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/misc.rs",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "    let mut bcb \u003d BootloaderMessage::new_zeroed();\n    // SAFETY: `bcb` is non-null and points to a valid BootloaderMessage.\n    unsafe { read_bootloader_message_to(ops, \u0026mut bcb as *mut BootloaderMessage) }?;\n    Ok(bcb)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
