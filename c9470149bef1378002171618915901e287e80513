@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e4b4658_34961195",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-25T22:38:24Z",
+      "side": 1,
+      "message": "This is pretty cool, I didn\u0027t know the match syntax allowed this.",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 68
+      },
+      "revId": "c9470149bef1378002171618915901e287e80513",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
