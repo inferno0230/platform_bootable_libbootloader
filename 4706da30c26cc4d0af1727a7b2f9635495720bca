@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60806110_088830ef",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-25T16:53:19Z",
+      "side": 1,
+      "message": "optional: it may help readability to extract this to a helper function that looks more similar to the oem function API, I imagine we will probably want to add additional GBL oem functions in the future and it might be helpful to set the stage now.\n\nIdeally I\u0027m thinking of something like this, though this is an oversimplification and doesn\u0027t work as-is:\n\n```\nlet oem_impl \u003d match cmd {\n  #[cfg(feature \u003d \"gbl_dev\")]\n  \"gbl-integration-test\" \u003d\u003e gbl_integration_test,\n  \"gbl-foo\" \u003d\u003e gbl_foo,\n  _ \u003d\u003e protocol.run_oem_function\n}\n\n// Now we have a single place where we uniformly send the response.\noem_impl(cmd, download, |msg_type, msg| match msg_type {\n  GBL_EFI_FASTBOOT_MESSAGE_TYPE_INFO \u003d\u003e ...\n  GBL_EFI_FASTBOOT_MESSAGE_TYPE_OKAY \u003d\u003e ...\n  GBL_EFI_FASTBOOT_MESSAGE_TYPE_FAIL \u003d\u003e ...\n  _ \u003d\u003e Err(Error::InvalidInput),\n})\n```",
+      "range": {
+        "startLine": 763,
+        "startChar": 38,
+        "endLine": 763,
+        "endChar": 39
+      },
+      "revId": "4706da30c26cc4d0af1727a7b2f9635495720bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
