@@ -124,6 +124,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8325d3de_05860e35",
+        "filename": "gbl/libefi/src/protocol/simple_text_output.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-09-25T17:26:03Z",
+      "side": 1,
+      "message": "I\u0027ve asked a few other people for their input and the consensus is that we can continue with `\u0026self` for now and look to the new API to improve things.",
+      "parentUuid": "790dede0_0c358e56",
+      "revId": "9fa0e55dcd62f62744003b2565726a4e826ec9e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9f22c46_55cd20c4",

@@ -52,6 +52,24 @@
       "parentUuid": "01c3a627_59aa81e5",
       "revId": "9d0f6627544db0e2ff582d8c2a2eb91e1040ded4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54dbe2d_1fa6a156",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-09-25T17:26:03Z",
+      "side": 1,
+      "message": "Thanks for taking a look. We can leave it as is.",
+      "parentUuid": "067da08a_47d773e5",
+      "revId": "9d0f6627544db0e2ff582d8c2a2eb91e1040ded4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
