@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15fd3e64_08875778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-25T21:38:00Z",
+      "side": 1,
+      "message": "Second pass, looking good!",
+      "revId": "40a8cc316434850d113aa73fe6428d7511124040",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf0ec6fd_418722f4",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 13
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-25T21:38:00Z",
+      "side": 1,
+      "message": "Spelling: exchange",
+      "range": {
+        "startLine": 634,
+        "startChar": 36,
+        "endLine": 634,
+        "endChar": 45
+      },
+      "revId": "40a8cc316434850d113aa73fe6428d7511124040",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d27e7b_ac7ec796",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 13
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-25T21:38:00Z",
+      "side": 1,
+      "message": "Phrasing is a little awkward. What do you think about:\n\n\nIt is the caller\u0027s responsibility to provide a `sender` function that verifies that at most one `OKAY` OR `FAIL` message is sent and returns `EFI_PROTOCOL_ERROR` if the implementation violates this requirement.",
+      "range": {
+        "startLine": 634,
+        "startChar": 56,
+        "endLine": 637,
+        "endChar": 5
+      },
+      "revId": "40a8cc316434850d113aa73fe6428d7511124040",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cbb2cbf_3e31eb63",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-25T21:38:00Z",
+      "side": 1,
+      "message": "Minor, minor nit: add a space between \"elsewhere\" and \"(declared\" while we\u0027re changing things here.",
+      "range": {
+        "startLine": 132,
+        "startChar": 33,
+        "endLine": 132,
+        "endChar": 35
+      },
+      "revId": "40a8cc316434850d113aa73fe6428d7511124040",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90697748_d23fd77c",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-25T21:38:00Z",
+      "side": 1,
+      "message": "This is the functional programming nerd in me speaking, but I think returning Result in this case is mixing some distinct concepts. We want to know if there was a command error of some kind, a prohibition on running the command, or if the command has been handled by the backend or if we are supposed to handle it within GBL.\n\nWe may want to return something that looks like\n```\nenum CommandExecStatus {\n\tDefaultImpl,\n\tCustomImpl,\n\tProhibited,\n\tError(Error),\n}\n```\n\nand then in the call to `command_exec.await`\n\n```\nif matches!(command_exec(cmd_c_args, transport, fb_impl).await, CustomImpl | Prohibited | Error(_)) {\n\treturn Ok(false);\n}\n```\n\nThis feels more clear.",
+      "range": {
+        "startLine": 1055,
+        "startChar": 5,
+        "endLine": 1055,
+        "endChar": 15
+      },
+      "revId": "40a8cc316434850d113aa73fe6428d7511124040",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15bfcac9_c099d0ba",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-25T21:38:00Z",
+      "side": 1,
+      "message": "See above statement about return type of `command_exec`.",
+      "range": {
+        "startLine": 1123,
+        "startChar": 4,
+        "endLine": 1126,
+        "endChar": 5
+      },
+      "revId": "40a8cc316434850d113aa73fe6428d7511124040",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
