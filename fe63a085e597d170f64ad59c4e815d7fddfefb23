@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2719fc19_3ef8ec4c",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-25T23:57:42Z",
+      "side": 1,
+      "message": "\u003e That seems like it would risk making a board unbootable if we\u0027re not careful\n\nI think unbootable could be a good outcome here. We just eventually fallback to the previous slot in this case. Silently falling back to default, however, may cause undefined behavior on some devices. For example, if we fall back to DT auto-selection due to the wrong version of `os_configuration`, we might boot with an incorrect device tree, which is risky.",
+      "parentUuid": "7fb503d7_68a0e7a5",
+      "range": {
+        "startLine": 267,
+        "startChar": 16,
+        "endLine": 267,
+        "endChar": 39
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10547aec_c4215772",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 21
@@ -219,6 +243,30 @@
       "side": 1,
       "message": "Note: [new_zeroed](https://docs.rs/zerocopy/latest/zerocopy/trait.FromZeros.html#method.new_zeroed) is already available for BootloaderMessage since it implements FromBytes.",
       "parentUuid": "b2dc8f50_b6b8728f",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ba20a7_8df6cba9",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-25T23:57:42Z",
+      "side": 1,
+      "message": "I missed `read`/`update`/`write` flow requires us to have writtable `BootloaderMessage` instance on stack, that\u0027s why you wanted to use `Default`. I\u0027m agree with Yecheng. Reviving `Default` or `new_zeroed` should work well to avoid the pointers/unsafe here.",
+      "parentUuid": "774f33a9_6d21f174",
       "range": {
         "startLine": 46,
         "startChar": 3,
