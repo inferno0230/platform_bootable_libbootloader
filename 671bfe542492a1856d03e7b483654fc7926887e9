@@ -143,6 +143,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8a4d24_ede5abe2",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-25T10:44:21Z",
+      "side": 1,
+      "message": "Done\n\nAdded read_bootloader_message() which reads a BootloaderMessage on stack\nand read_bootloader_message_to() which reads into a buffer.",
+      "parentUuid": "e42c21f6_0ddf0e76",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e705be0e_080ff429",
@@ -228,6 +246,24 @@
       "side": 1,
       "message": "\u003e That said, is it really the intended behavior to preserve the recovery field when switching Boot mode? \n\nGood point. Normally, the destination boot target should be responsible for clearing its own mode. For example, if `recovery` mode is set with a wipe indicator, it’s the responsibility of recovery to clear the indicator once the wipe is complete. But, I agree that if recovery fails to boot and we end up in GBL fastboot, it may be useful to ensure the BCB state is consistent.\n\nI checked the production FW that uses BCB, and it doesn’t seem to modify the `recovery` field (only updates `command`). I suggest we follow this approach for now—we can always adjust if we encounter related issues later.\n\n\u003e BTW, why shouldn\u0027t BootloaderMessage::default() be exported? If there is no default() available\n\nThe idea is to encourage the client side to follow the `read`/`update`/`write` pattern to avoid accidentally overriding the entire BCB. Also `BootloaderMessage` takes significant amount of memory on stack if we create it using `BootloaderMessage::default()` so it\u0027s better for us to always use partition-backed reference.\n\n\u003e I\u0027ll just be doing this anyway:\n\nI agree it\u0027s easy to work around, so it should be fine to expose this if we actually have production use cases for it. I don\u0027t see any at the moment.",
       "parentUuid": "5956961e_00e4520a",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f958e3d5_9f91ea7f",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-25T10:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f9c4fd1_4ea4d6be",
       "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
