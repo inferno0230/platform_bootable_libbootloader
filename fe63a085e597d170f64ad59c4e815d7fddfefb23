@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05e6549_2c976b3d",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-25T21:45:28Z",
+      "side": 1,
+      "message": "Checking the version here is so much nicer than random ABI changes to the protocol that we couldn\u0027t detect, thanks for adding this!",
+      "range": {
+        "startLine": 260,
+        "startChar": 12,
+        "endLine": 260,
+        "endChar": 24
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7868db8d_3737eee1",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-25T21:45:28Z",
+      "side": 1,
+      "message": "optional: @dimorinny@google.com made a good point in one of my CLs that if a board does provide a protocol but it\u0027s not the right version, it should probably be a fatal error and not allow fallback to default behavior (which IIUC is what `Unsupported` does here?). Because in this case the device intends to provide specific behavior but we are ignoring it, as opposed to not providing it at all which would allow fallback to defaults.",
+      "range": {
+        "startLine": 267,
+        "startChar": 16,
+        "endLine": 267,
+        "endChar": 39
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd46d506_cf704b52",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-25T21:45:28Z",
+      "side": 1,
+      "message": "Shoot I just thought of a case that we might be missing now - what about hardware-triggered boot modes? e.g. I think most phones allow some combination of Power/Volume buttons to force booting into fastboot, and watches usually do as well. For Fuchsia at least, some devices also have hardware triggers to enter recovery mode, not sure if that\u0027s standard for Android.\n\nHow would a device signal these triggers to GBL now with the new API surface?",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 63
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
