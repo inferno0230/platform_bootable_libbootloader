@@ -87,6 +87,30 @@
       },
       "revId": "4706da30c26cc4d0af1727a7b2f9635495720bca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec1a8684_4c86ff25",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-25T20:31:29Z",
+      "side": 1,
+      "message": "Ack sg thanks, if it doesn\u0027t end up making things much easier then it\u0027s not worth spending a ton of time on.",
+      "parentUuid": "0ace6ffb_419feccf",
+      "range": {
+        "startLine": 763,
+        "startChar": 38,
+        "endLine": 763,
+        "endChar": 39
+      },
+      "revId": "4706da30c26cc4d0af1727a7b2f9635495720bca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
