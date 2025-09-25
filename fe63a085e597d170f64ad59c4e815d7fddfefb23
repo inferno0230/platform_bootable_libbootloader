@@ -203,6 +203,30 @@
       ],
       "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "774f33a9_6d21f174",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-25T23:17:27Z",
+      "side": 1,
+      "message": "Note: [new_zeroed](https://docs.rs/zerocopy/latest/zerocopy/trait.FromZeros.html#method.new_zeroed) is already available for BootloaderMessage since it implements FromBytes.",
+      "parentUuid": "b2dc8f50_b6b8728f",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
