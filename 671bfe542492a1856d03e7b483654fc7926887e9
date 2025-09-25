@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a2742f4_34a8d2b7",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-25T08:20:02Z",
+      "side": 1,
+      "message": "I\u0027m fine with moving logic to fastboot/mod.rs. My only nit pick is that we then would have a `reboot` method in `GblOps` (whose code comment says \"reboot into the last set boot mode\"), however `GblOps` would have no way to set the boot mode. The actual `set_boot_mode` logic would be scattered across `android_boot` `fuchsia_boot` and `fastboot/mod.rs`.",
+      "parentUuid": "dd1fed28_8132e134",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e705be0e_080ff429",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 17
@@ -245,6 +263,24 @@
       "side": 1,
       "message": "Thanks, agreed. Not using `_` here also looks useful.",
       "parentUuid": "2fe8c7c7_399f5521",
+      "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b0436a_a2fcc7ef",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-25T08:20:02Z",
+      "side": 1,
+      "message": "yeah not using `_` forces any changes to the AndroidBootMode enum to be reflected here as well.",
+      "parentUuid": "93a9c406_0d402d50",
       "revId": "671bfe542492a1856d03e7b483654fc7926887e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
