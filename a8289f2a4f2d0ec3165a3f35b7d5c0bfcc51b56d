@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c717d9_5c3e70cb",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-25T13:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1076609a_d7a52bab",
+      "revId": "a8289f2a4f2d0ec3165a3f35b7d5c0bfcc51b56d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0645c19_eaaf6d2d",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-09-23T22:45:23Z",
       "side": 1,
       "message": "redundant empty line",
+      "revId": "a8289f2a4f2d0ec3165a3f35b7d5c0bfcc51b56d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "126ce1e3_b691f387",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-25T13:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0645c19_eaaf6d2d",
       "revId": "a8289f2a4f2d0ec3165a3f35b7d5c0bfcc51b56d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -124,6 +160,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "486fa49a_cec92f1a",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-25T13:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c2ad30b_2b4ed2bf",
+      "revId": "a8289f2a4f2d0ec3165a3f35b7d5c0bfcc51b56d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb2abc62_ed9e3583",
@@ -165,6 +219,24 @@
           ]
         }
       ],
+      "revId": "a8289f2a4f2d0ec3165a3f35b7d5c0bfcc51b56d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a2e113_5283759f",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_os_configuration.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-09-25T13:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb2abc62_ed9e3583",
       "revId": "a8289f2a4f2d0ec3165a3f35b7d5c0bfcc51b56d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
