@@ -166,6 +166,30 @@
       },
       "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc577d7_623bb5a4",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-25T18:00:36Z",
+      "side": 1,
+      "message": "\u003e There isn\u0027t much besides logging error we can do.\n\nIn addition to logging and sending info message, we want to override it back to DefaultImpl so that we don\u0027t stuck or hang in fastboot.\n\n\u003e Are there any other commands besides:\n\nPlus `getvar` or at least cover critical vars max-download-size/max-fetch-size.",
+      "parentUuid": "ca6c7518_833af483",
+      "range": {
+        "startLine": 1133,
+        "startChar": 0,
+        "endLine": 1155,
+        "endChar": 7
+      },
+      "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
