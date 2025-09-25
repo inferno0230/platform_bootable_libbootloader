@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5403213e_360adcdf",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-25T10:33:10Z",
+      "side": 1,
+      "message": "Thanks, it helps us a lot.",
+      "revId": "55c59c11e0563da3f29190d2aa6c2c19330a0a2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
