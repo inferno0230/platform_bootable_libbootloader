@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10547aec_c4215772",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-25T22:21:05Z",
+      "side": 1,
+      "message": "This is probably the result of a previous review comment/iteration, but this block is factored a little oddly. Why add the nested scope?",
+      "range": {
+        "startLine": 551,
+        "startChar": 4,
+        "endLine": 576,
+        "endChar": 6
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd46d506_cf704b52",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 21
@@ -65,6 +88,29 @@
         "startChar": 4,
         "endLine": 581,
         "endChar": 63
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bbd29dc_7634354c",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-25T22:21:05Z",
+      "side": 1,
+      "message": "I don\u0027t think the safety preconditions for `slice::from_raw_parts_mut` are met correctly. The documentation states that \"data must be non-null, valid for both reads and writes for len * size_of::\u003cT\u003e() many bytes, and it must be properly aligned.\"\n\nWould it be better to change the signature to\n\n```\npub(crate) fn read_bootlaoder_message_to\u003c\u0027a, \u0027b, \u0027c\u003e(\n    ops: \u0026mut impl GblOps\u003c\u0027a, \u0027b\u003e,\n    bcb: \u0026mut MaybeUninit\u003cBootloaderMessage\u003e,\n) -\u003e Result\u003c\u0026BootloaderMessage\u003e\n```\n?\n\nThis lets the caller chain the call better.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 98
       },
       "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
