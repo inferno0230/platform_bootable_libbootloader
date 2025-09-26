@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bba27eb_834421b3",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-26T17:55:36Z",
+      "side": 1,
+      "message": "Nit: sent",
+      "range": {
+        "startLine": 1076,
+        "startChar": 61,
+        "endLine": 1076,
+        "endChar": 65
+      },
+      "revId": "1702ddccd85e9b5bcf8c0c04c86d38800706b942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5c2460e_d6a11c7a",
         "filename": "gbl/libfastboot/src/lib.rs",
         "patchSetId": 15
@@ -37,6 +60,30 @@
       "writtenOn": "2025-09-26T16:03:19Z",
       "side": 1,
       "message": "This list should also be maintained in the protocol documentation to avoid confusion",
+      "range": {
+        "startLine": 1123,
+        "startChar": 3,
+        "endLine": 1123,
+        "endChar": 23
+      },
+      "revId": "1702ddccd85e9b5bcf8c0c04c86d38800706b942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4aeb83_61626fce",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-26T17:55:36Z",
+      "side": 1,
+      "message": "Lifting them into a global constant could be helpful for documentation.",
+      "parentUuid": "2f96753b_f1185b12",
       "range": {
         "startLine": 1123,
         "startChar": 3,
