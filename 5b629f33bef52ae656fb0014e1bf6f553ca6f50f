@@ -366,6 +366,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "101a85d9_b3696160",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-26T06:37:40Z",
+      "side": 1,
+      "message": "The protocol is optional. And default implementation will be used if `NOT_FOUND` returned. But this would be incorrect implementation. I think if we want to we could catch this case in protocol wrapper.",
+      "parentUuid": "752cc9dc_35ace1c1",
+      "range": {
+        "startLine": 778,
+        "startChar": 1,
+        "endLine": 778,
+        "endChar": 59
+      },
+      "revId": "5b629f33bef52ae656fb0014e1bf6f553ca6f50f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42a721ea_4e5fd3e3",

@@ -190,6 +190,30 @@
       },
       "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e29f66_d6429720",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-26T06:37:40Z",
+      "side": 1,
+      "message": "I don\u0027t think we can go back to DefaultImpl. Since there is a single function to check if command permitted and run custom implementation.\nIf we want some commands protected, we probably could have list of commands that can\u0027t be prohibited and overriden. They will to be passed to `command_exec`.",
+      "parentUuid": "cdc577d7_623bb5a4",
+      "range": {
+        "startLine": 1133,
+        "startChar": 0,
+        "endLine": 1155,
+        "endChar": 7
+      },
+      "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
