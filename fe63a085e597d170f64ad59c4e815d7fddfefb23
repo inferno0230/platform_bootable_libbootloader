@@ -335,6 +335,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58baea6f_85d12fe3",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-26T18:05:14Z",
+      "side": 1,
+      "message": "\u003e Leaving one method for just bootloader/recovery oneshot modes in ABSlotProtocol and removing should_stop_in_fastboot seems like the cleanest approach to me\n\nI remember the discussion going back and forth a little on whether `should_stop_in_fastboot` should live in GblFastbootProtocol or GblABSlotProtocol; Android doesn\u0027t have oneshot boot targets in the same way that Fuchsia does, and there isn\u0027t a field for that data in the BCB.\n\nOne way to handle this would be a standalone boot mode protocol with a single method, returning \"recovery\", \"fastbood\", \"normal\".",
+      "parentUuid": "9234cf4a_7f9ec722",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 63
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bbd29dc_7634354c",
         "filename": "gbl/libgbl/src/misc.rs",
         "patchSetId": 21
