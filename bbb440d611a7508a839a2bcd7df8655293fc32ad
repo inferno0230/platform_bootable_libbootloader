@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ce4e25_a7047478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-26T22:58:38Z",
+      "side": 1,
+      "message": "This is great thank you for figuring all this out! Super impressive",
+      "revId": "bbb440d611a7508a839a2bcd7df8655293fc32ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b45e12_964c23ae",
+        "filename": "gbl/qemu_gdb_example/lldb_load_gbl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-26T22:58:38Z",
+      "side": 1,
+      "message": "nit: duplicate import",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "bbb440d611a7508a839a2bcd7df8655293fc32ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668c6a70_115d159b",
+        "filename": "gbl/qemu_gdb_example/lldb_load_gbl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-26T22:58:38Z",
+      "side": 1,
+      "message": "nit: prefer not to combine `pathlib` and `os.path`",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "55127fad_88692119",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/qemu_gdb_example/lldb_load_gbl.py",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/qemu_gdb_example/lldb_load_gbl.py",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "SCRIPT_DIR \u003d pathlib.Path(__file__).resolve().parent\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bbb440d611a7508a839a2bcd7df8655293fc32ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
