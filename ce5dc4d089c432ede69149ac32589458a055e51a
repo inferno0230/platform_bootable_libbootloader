@@ -214,6 +214,30 @@
       },
       "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c92a23_f9a33205",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-26T17:57:26Z",
+      "side": 1,
+      "message": "I was thinking about the `continue/reboot*` command. In original logic, if vendor returns CustomImpl and instead of not returnning, GBL still skips the command, returns Ok(false) and we stuck in fastboot forever. In this case we probably want falling back to default implementation.\n\nCompletely protecting the command is fine too. Though not allowing to prohibit might be a problem later for commands such as `fetch/upload` which I imagine some vendors might want to disallow in some cases. But let\u0027s leave this for now and investigate later if it is requested.",
+      "parentUuid": "94e29f66_d6429720",
+      "range": {
+        "startLine": 1133,
+        "startChar": 0,
+        "endLine": 1155,
+        "endChar": 7
+      },
+      "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

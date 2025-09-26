@@ -119,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de0d701c_1dc2fb84",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-26T17:57:26Z",
+      "side": 1,
+      "message": "+1. Adding a log interface is useful. Vendor commonly logs the received fastboot command to console for debug/info purpose. So this can be helpful for many things.",
+      "parentUuid": "7263b03e_7da086bf",
+      "range": {
+        "startLine": 1153,
+        "startChar": 19,
+        "endLine": 1153,
+        "endChar": 39
+      },
+      "revId": "1702ddccd85e9b5bcf8c0c04c86d38800706b942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04a04b5c_23c3542e",
         "filename": "gbl/libfastboot/src/lib.rs",
         "patchSetId": 15
