@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a945a47e_ed99824d",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-26T14:44:47Z",
+      "side": 1,
+      "message": "\u003e That seems like it would risk making a board unbootable if we\u0027re not careful\n\nGood thinking, yes once we release GBL v1.0 we absolutely cannot do this, we need to maintain backwards-compatibility at all times. I was just thinking that for now where we\u0027re still free to break ABI when needed, it\u0027s better that our devices complain loudly when these protocols get out of sync so we can update the firmware rather than silently start ignoring them.\n\n\u003e Reading the gbl/docs again, I realized I also need a new GUID as the new protocol version is not backwards compatible with v0.1.\n\nAck thanks, this is definitely the cleanest solution, we\u0027ve been a bit less picky about this for the time being (pre-v1.0) so it would be OK either way, but once we officially lock the APIs then yeah this sort of breakage would definitely require a new GUID as well as maintaining compatibility support for the old GUID.",
+      "parentUuid": "62559bb8_d02dd63c",
+      "range": {
+        "startLine": 267,
+        "startChar": 16,
+        "endLine": 267,
+        "endChar": 39
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10547aec_c4215772",
@@ -274,6 +298,30 @@
       "writtenOn": "2025-09-26T14:27:10Z",
       "side": 1,
       "message": "\u003e Can\u0027t the firmware just write the intended oneshot boot mode into the misc partition before transitioning to GBL?\n\nI don’t see BCB using one-shot recovery status anywhere. Also, I don’t like the idea of a key-combination triggered mode being persisted, since it could unintentionally affect the next boot rather than just the current one.",
+      "parentUuid": "961d8667_ceb3f038",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 63
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9234cf4a_7f9ec722",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-26T14:44:47Z",
+      "side": 1,
+      "message": "Ack thanks all, I thought we had removed `should_stop_in_fastboot` for some reason, but that makes sense.\n\n\u003e If we also want to support recovery (which seems reasonable to me) I\u0027d suggest providing a single method in ABSlotProtocol to return the one-shot mode (none / bootloader / recovery), so remove should_stop_in_fastboot.\n\nA quick Google search does indicate that most phones support Power + Vol as the \"boot to recovery\" key combo so I think we will probably want to support one-shot hardware triggers for both modes. Leaving one method for just bootloader/recovery oneshot modes in ABSlotProtocol and removing `should_stop_in_fastboot` seems like the cleanest approach to me, but happy to hear differing opinions.\n\n\u003e Can\u0027t the firmware just write the intended oneshot boot mode into the misc partition before transitioning to GBL?\n\nYeah it\u0027s a good question, technically this is definitely feasible, but one of the purposes of GBL is to encapsulate Android standards so that devices don\u0027t have to know anything except the GBL requirements. Requiring them to write into the BCB to achieve certain boot flows adds the additional BCB standard that they have to understand, and adds another surface of required ABI compatibility between GBL and the firmware.\n\nAt first, odds are that devices will realistically still keep support for some Android standards - devicetree stuff, maybe BCB, etc. But the more we can encapsulate inside GBL and rely solely on the UEFI interfaces, the more likely it is that over time the devices will do less itself and allow GBL to handle this kind of thing.",
       "parentUuid": "961d8667_ceb3f038",
       "range": {
         "startLine": 581,
