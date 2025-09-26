@@ -515,6 +515,30 @@
       },
       "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a22c22_d4b03a1d",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-26T16:29:17Z",
+      "side": 1,
+      "message": "I see. Sorry for the back and forth. I wasn\u0027t aware of the comment. Just my personal opinion, I tend to think of each `unsafe` used as a potential safety hazard that the compiler cannot verify and may be broken anytime in future udpate. Thus unless it really makes a non-trivial difference, I usually try hard to avoid the use of unsafe and rely on compiler established safety as much as possible.\n\nBut it\u0027s up to you. If you believe this is low risk enough then we can leave it for now.",
+      "parentUuid": "e6da2988_10ee63ed",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
