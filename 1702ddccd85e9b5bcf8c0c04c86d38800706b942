@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5c2460e_d6a11c7a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-26T16:03:19Z",
+      "side": 1,
+      "message": "I think this case is fine, if the backend does a custom implementation and returns EFI_SUCCESS without sending the response itself GBL can just send the OKAY response. The documentation seems to indicate this as well:\n\n\u003e Likewise if implementation returns without sending any OKAY/FAIL message, caller\nshould send a default one based on the return value of this API.",
+      "range": {
+        "startLine": 1082,
+        "startChar": 12,
+        "endLine": 1082,
+        "endChar": 43
+      },
+      "revId": "1702ddccd85e9b5bcf8c0c04c86d38800706b942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f96753b_f1185b12",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-26T16:03:19Z",
+      "side": 1,
+      "message": "This list should also be maintained in the protocol documentation to avoid confusion",
+      "range": {
+        "startLine": 1123,
+        "startChar": 3,
+        "endLine": 1123,
+        "endChar": 23
+      },
+      "revId": "1702ddccd85e9b5bcf8c0c04c86d38800706b942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7263b03e_7da086bf",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-26T16:03:19Z",
+      "side": 1,
+      "message": "This feels a bit awkward, what if we add a function to the `FastbootImplementation` trait to support printing directly? It doesn\u0027t have to be quite as fully-featured as e.g. `gbl_println!`, it could just be a simple static-only oneline printer:\n\n```\n// in libfastboot\ntrait FastbootImplementation {\n  fn log_line(\u0026mut self, message: \u0026str);\n}\n\n// in libgbl\nimpl FastbootImplementation for GblFastboot {\n  fn log_line(\u0026mut self, message: \u0026str) {\n    gbl_println!(self.gbl_ops, \"{message}\");\n  }\n}\n```",
+      "range": {
+        "startLine": 1153,
+        "startChar": 19,
+        "endLine": 1153,
+        "endChar": 39
+      },
+      "revId": "1702ddccd85e9b5bcf8c0c04c86d38800706b942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a04b5c_23c3542e",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-26T16:03:19Z",
+      "side": 1,
+      "message": "Special-case handling for `Error::Other` should be documented in the function since it\u0027s slightly confusing (although I think this might go away if we add logging to `FastbootImplementation` as mentioned above)",
+      "range": {
+        "startLine": 1167,
+        "startChar": 8,
+        "endLine": 1167,
+        "endChar": 37
+      },
+      "revId": "1702ddccd85e9b5bcf8c0c04c86d38800706b942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
