@@ -16,6 +16,24 @@
       "message": "We should be able to avoid unsafe code here and on `android_boot/mod.rs` side by doing something like this:\n\n```\npub(crate) fn read_bootloader_message_to\u003c\u0027a, \u0027b, \u0027c\u003e(\n    ops: \u0026mut impl GblOps\u003c\u0027a, \u0027b\u003e,\n    buff: \u0026\u0027c mut [u8],\n) -\u003e Result\u003c\u0026\u0027c mut BootloaderMessage\u003e {\n    ops.read_from_partition_sync(MISC_PARTITION, 0, \u0026mut buff[..BootloaderMessage::SIZE_BYTES])?;\n    BootloaderMessage::mut_from_prefix(buff)\n        .map_err(|_| Error::BufferTooSmall(Some(BootloaderMessage::SIZE_BYTES)))\n        .map(|(m, _)| m)\n}\n```\n\nI also think it could be useful to introduce a `ZeroOnDrop` wrapper which will clear underlying buffer on `Drop`, so we sure temporarly used memory is cleared out once BCB object goes out of scope. If you think it\u0027s reasonable we should add a TODO for that.\n\nWhat do you think?",
       "revId": "ec29f20b9f46e2ebf4fa0c6400e9d0f78b768872",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6e6138_cc779f1e",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-26T19:53:43Z",
+      "side": 1,
+      "message": "UPD:\n\nThis is how the caller side may looks like in this case:\n\n```\nlet boot_mode \u003d {\n    let bcb \u003d read_bootloader_message_to(ops, boot_buffer.general)?;\n    let boot_mode \u003d bcb\n        .boot_mode()\n        .inspect_err(|e| {\n            let cmd \u003d bcb.boot_command();\n            gbl_println!(ops, \"Failed to parse BCB boot command {cmd:?}: {e}\");\n        })\n        .unwrap_or(AndroidBootMode::Normal);\n\n    if matches!(boot_mode, AndroidBootMode::BootloaderBootOnce) {\n        bcb.update_boot_command(AndroidBootMode::Normal);\n        write_bootloader_message(ops, bcb)?;\n    }\n\n    boot_mode\n};\n```",
+      "parentUuid": "4b33a692_9a4778a5",
+      "revId": "ec29f20b9f46e2ebf4fa0c6400e9d0f78b768872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
