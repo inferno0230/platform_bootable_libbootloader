@@ -587,6 +587,30 @@
       },
       "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6571121d_af71a1a4",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-26T21:49:17Z",
+      "side": 1,
+      "message": "That should be good too. For more context, `self.boot_buffer` won\u0027t be use until `fastboot boot`, after which no more fastboot commands will be processed. Thus you can freely use it as scratch buffer.",
+      "parentUuid": "99f5e443_b448187d",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
