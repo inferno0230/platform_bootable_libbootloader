@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62559bb8_d02dd63c",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-26T10:40:40Z",
+      "side": 1,
+      "message": "Done.\n\nReading the gbl/docs again, I realized I also need a new GUID as the new protocol version is not backwards compatible with v0.1.\n\nGenerated a new GUID, and change version error to `Error::UnsupportedVersion`",
+      "parentUuid": "2719fc19_3ef8ec4c",
+      "range": {
+        "startLine": 267,
+        "startChar": 16,
+        "endLine": 267,
+        "endChar": 39
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10547aec_c4215772",
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "BootloaderMessage::SIZE_BYTES is guaranteed to be at least size_of::\u003cBootloaderMessage\u003e()\nBootloaderMessage is also unaligned / byte-aligned\n\ndoes this not satisfy the SAFETY precondition?",
       "parentUuid": "9bbd29dc_7634354c",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 98
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68272b6_3a603ba8",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-26T10:40:40Z",
+      "side": 1,
+      "message": "Done.\n\nas a result, the caller might need to `transmute` a `\u0026mut BootloaderMessage` to `\u0026mut MaybeUninit\u003cBootloaderMessage\u003e` in order to pass into this method.\n\nThe transmute is sound because `read_bootlaoder_message_to` only write initialized data to `bcb`, never `MaybeUninit::\u003cBootloaderMessage\u003e::uninit()`",
+      "parentUuid": "92aa21e0_cc27ec0e",
       "range": {
         "startLine": 36,
         "startChar": 4,
