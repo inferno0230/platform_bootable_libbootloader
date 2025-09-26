@@ -3,6 +3,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "29a7434d_3db2db2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2025-09-26T18:55:59Z",
+      "side": 1,
+      "message": "A few comments on some DICE inputs that are harder to select. Other than the authority, I think it best to merge what\u0027s in this CL, to continue making progress, and look into refinement as a follow up.",
+      "revId": "c9470149bef1378002171618915901e287e80513",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f852cf3_0c1f63cf",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2025-09-26T18:55:59Z",
+      "side": 1,
+      "message": "This shouldn\u0027t block the merge of this implementation, but we\u0027ll need to validate whether devices allow other public keys for the same vbmeta structs. If there are multiple keys allowed, all need to be described in order to keep this field the same not matter which key was used to sign.\n\nIf we\u0027re only going to support a single key for each vbmeta and rotation be a significant event with data loss (e.g. require a factory reset) then I think the API should ask the OEM to provide the trusted key rather than pass the key to the OEM to verify.",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 24
+      },
+      "revId": "c9470149bef1378002171618915901e287e80513",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5e4b4658_34961195",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 21
@@ -20,6 +60,64 @@
         "endLine": 122,
         "endChar": 68
       },
+      "revId": "c9470149bef1378002171618915901e287e80513",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88007f6_e2207220",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2025-09-26T18:55:59Z",
+      "side": 1,
+      "message": "From conversation, the objective is to collect all the authorities so better to remove the filter and just collect from all the vbmeta struct (similar to how vbmeta digest works).",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "88fdb5b3_54d8a622",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c9470149bef1378002171618915901e287e80513",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45254899_c95d82af",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2025-09-26T18:55:59Z",
+      "side": 1,
+      "message": "Also shouldn\u0027t block the boot of this implementation, but please chat with Shikha to make sure that the security version isn\u0027t important in this certificate because GBL is enforcing rollback protection already. I.e. we could just as well always set it to 0 and have the same security properties.\n\n(The concern otherwise is that the chained vbmeta structs have their own rollback indices which are not being represented and there isn\u0027t an easy way to do so coming to mind.)",
       "revId": "c9470149bef1378002171618915901e287e80513",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
