@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed58d87c_19144e3e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-26T05:57:34Z",
+      "side": 1,
+      "message": "I wanted to restrict the scope of `bcb` so we borrow `boot_buffer.general` as short as possible.",
+      "parentUuid": "10547aec_c4215772",
+      "range": {
+        "startLine": 551,
+        "startChar": 4,
+        "endLine": 576,
+        "endChar": 6
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd46d506_cf704b52",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 21
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "\u003e case that we might be missing now\n\nPresumably this change doesn\u0027t make it worse, since removed methods already require boot modes to come from persistent storage rather than being result of some one-shot event.\n\n\u003e For Fuchsia at least, some devices also have hardware triggers to enter recovery mode, not sure if that\u0027s standard for Android\n\nAs Dov mentioned, we can already detect one-shot fastboot mode. If we also want to support recovery (which seems reasonable to me) I\u0027d suggest providing a single method in `ABSlotProtocol` to return the one-shot mode (none / bootloader / recovery), so remove `should_stop_in_fastboot`.\n\nWhat do you think?",
       "parentUuid": "c788ca83_8f0786f2",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 63
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961d8667_ceb3f038",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-26T05:57:34Z",
+      "side": 1,
+      "message": "Can\u0027t the firmware just write the intended oneshot boot mode into the misc partition before transitioning to GBL?",
+      "parentUuid": "7d5a6cd8_d8a2d703",
       "range": {
         "startLine": 581,
         "startChar": 4,
@@ -291,6 +339,30 @@
       "side": 1,
       "message": "I missed `read`/`update`/`write` flow requires us to have writtable `BootloaderMessage` instance on stack, that\u0027s why you wanted to use `Default`. I\u0027m agree with Yecheng. Reviving `Default` or `new_zeroed` should work well to avoid the pointers/unsafe here.",
       "parentUuid": "774f33a9_6d21f174",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6da2988_10ee63ed",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-26T05:57:34Z",
+      "side": 1,
+      "message": "I added this mostly to address https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3770725/comment/7233aad4_1964f6e0/\n\nsince we are going to override the content of `BootloaderMessage` with the content read from `misc` immediately. We took the opportunity to omit initialization of `BootloaderMessage`. Otherwise we waste CPU cycles writing zero to the memory buffer.",
+      "parentUuid": "b7ba20a7_8df6cba9",
       "range": {
         "startLine": 46,
         "startChar": 3,
