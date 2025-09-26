@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d5a6cd8_d8a2d703",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-26T02:34:13Z",
+      "side": 1,
+      "message": "\u003e case that we might be missing now\n\nPresumably this change doesn\u0027t make it worse, since removed methods already require boot modes to come from persistent storage rather than being result of some one-shot event.\n\n\u003e For Fuchsia at least, some devices also have hardware triggers to enter recovery mode, not sure if that\u0027s standard for Android\n\nAs Dov mentioned, we can already detect one-shot fastboot mode. If we also want to support recovery (which seems reasonable to me) I\u0027d suggest providing a single method in `ABSlotProtocol` to return the one-shot mode (none / bootloader / recovery), so remove `should_stop_in_fastboot`.\n\nWhat do you think?",
+      "parentUuid": "c788ca83_8f0786f2",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 63
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bbd29dc_7634354c",
         "filename": "gbl/libgbl/src/misc.rs",
         "patchSetId": 21
