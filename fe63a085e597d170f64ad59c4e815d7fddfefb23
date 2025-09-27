@@ -611,6 +611,30 @@
       },
       "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af57f3d_61c74743",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-27T11:43:20Z",
+      "side": 1,
+      "message": "I view `unsafe` code differently. For me, unsafe just means code that the compiler cannot prove. It doesn\u0027t mean code that is inherently dangerous, just that the logic is too convoluted for the compiler to inference.\nI think unsafe when used sparingly is benign, and can make otherwise complex \"safe\" code more concise. For example, transmuting an uninitialized BootloaderMessage into a write buffer should be benign, just like reading data into a buffer and then borrowing as BootloaderMessage is safe.\nConsider the two function signatures:\n\n* `fn read_bootloader_message_to(ops, out: \u0026mut MaybeUninit\u003cBootloaderMessge\u003e)`\n* `fn read_bootloader_message_to(ops, out_buffer: \u0026mut [u8])`\n\nThe first case requires the function body to be implemented with `unsafe`, but the type system also guarantees that the `out` parameter must be sufficient size to hold a `BootloaderMessage` instance. Thus satisfying the safety precondition.\n\nThe second case doesn\u0027t require any unsafe code, but we also lost the size information of the out buffer. This means the function body would need to check the case where the buffer is too small or unaligned (doesn\u0027t apply to `BootloaderMessage`, but could happen if we are borrowing the buffer as another type). This implementation, while being \"safe\", actually has more points of failure than the previous \"unsafe\" implementation.",
+      "parentUuid": "6571121d_af71a1a4",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
