@@ -238,6 +238,30 @@
       },
       "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3123031e_629645a0",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-27T00:22:39Z",
+      "side": 1,
+      "message": "BTW it seems to leave only commands `boot`, `flash`, `flashing`, `oem`.",
+      "parentUuid": "94e29f66_d6429720",
+      "range": {
+        "startLine": 1133,
+        "startChar": 0,
+        "endLine": 1155,
+        "endChar": 7
+      },
+      "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
