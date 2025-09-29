@@ -16,6 +16,24 @@
       "message": "After some thought, I decided to provide all partitions instead of only the requested ones, since this may be useful for FW (e.g., accessing `os_version` from the `boot` header). I also don’t see much value in artificially hiding them, as FW could still access all partition buffers by using the provided pointers if they  really want. As a bonus, this also reduces logic and testing on the GBL side a bit.\n\n@dpursell@google.com wdyt?",
       "revId": "8f6ade8a1fb04d4771eacda462c369215d99d3f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c2cc98_0944201d",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T17:43:14Z",
+      "side": 1,
+      "message": "Yeah I think that sounds good thanks, but we should add a quick note here to explain that behavior.",
+      "parentUuid": "636791fc_a9c31a64",
+      "revId": "8f6ade8a1fb04d4771eacda462c369215d99d3f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

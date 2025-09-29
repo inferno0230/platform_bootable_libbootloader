@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e418c617_35306293",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T17:43:14Z",
+      "side": 1,
+      "message": "nit: IMO we should generally avoid bools in protocols and use a u32 bitflag instead, it gives us a lot more flexibility going forward in case we need to put more state here.",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 9
+      },
+      "revId": "9c07e1fdfa6a61090da3e8089bf4b05911239879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81db4d18_cebd1ec1",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T17:43:14Z",
+      "side": 1,
+      "message": "optional: I think it might be slightly more natural to make \"required\" be the default state and use a flag to indicate \"optional\" instead, since I think required will probably be a lot more common, and it\u0027s also the safer default (i.e. if they forget to set this field, it\u0027s safer to default to making it required)",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 73
+      },
+      "revId": "9c07e1fdfa6a61090da3e8089bf4b05911239879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41fd2d04_34c2dcac",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T17:43:14Z",
+      "side": 1,
+      "message": "It may also be useful to give a quick example of when a partition might want to be optional",
+      "revId": "9c07e1fdfa6a61090da3e8089bf4b05911239879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
