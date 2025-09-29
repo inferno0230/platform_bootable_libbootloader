@@ -44,11 +44,12 @@ use efi::{
     EfiEntry,
 };
 use efi_types::{
-    EfiInputKey, GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus, GblEfiAvbProperty,
-    GblEfiAvbVerificationResult, GblEfiBootMode, GblEfiDeviceTreeMetadata, GblEfiImageInfo,
-    GblEfiVerifiedDeviceTree, GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION,
-    GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP, GBL_EFI_FASTBOOT_MESSAGE_TYPE_FAIL,
-    GBL_EFI_FASTBOOT_MESSAGE_TYPE_INFO, GBL_EFI_FASTBOOT_MESSAGE_TYPE_OKAY, PARTITION_NAME_LEN_U16,
+    EfiInputKey, GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus, GblEfiAvbLoadedPartition,
+    GblEfiAvbPartition, GblEfiAvbProperty, GblEfiAvbVerificationResult, GblEfiBootMode,
+    GblEfiDeviceTreeMetadata, GblEfiImageInfo, GblEfiVerifiedDeviceTree,
+    GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION, GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP,
+    GBL_EFI_FASTBOOT_MESSAGE_TYPE_FAIL, GBL_EFI_FASTBOOT_MESSAGE_TYPE_INFO,
+    GBL_EFI_FASTBOOT_MESSAGE_TYPE_OKAY, PARTITION_NAME_LEN_U16,
 };
 use fdt::Fdt;
 use gbl_async::block_on;
@@ -60,12 +61,16 @@ use libgbl::{
         DeviceTreeComponent, DeviceTreeComponentSource, DeviceTreeComponentType,
         DeviceTreeComponentsRegistry, MAXIMUM_DEVICE_TREE_COMPONENTS,
     },
-    gbl_avb::state::{BootStateColor, KeyValidationStatus, VerificationStatus},
+    gbl_avb::{
+        state::{BootStateColor, KeyValidationStatus, VerificationStatus},
+        ArrayMaxParts, AvbDeviceStatus, AvbPartition, AvbProperty, RequestedPartition,
+        MAX_REQUESTED_PARTITIONS_TO_VERIFY,
+    },
     gbl_println,
     ops::{
-        AvbDeviceStatus, AvbIoError, AvbIoResult, AvbProperty, CertPermanentAttributes, FailSender,
-        FastbootEraseAction, ImageBuffer, InfoSender, LockState, LockType, OkaySender, Partition,
-        PartitionBuffer, RebootMode, Slot, SlotsMetadata, SHA256_DIGEST_SIZE,
+        AvbIoError, AvbIoResult, CertPermanentAttributes, FailSender, FastbootEraseAction,
+        ImageBuffer, InfoSender, LockState, LockType, OkaySender, Partition, PartitionBuffer,
+        RebootMode, Slot, SlotsMetadata, SHA256_DIGEST_SIZE,
     },
     partition::GblDisk,
     slots::{BootToken, Cursor},
@@ -350,6 +355,52 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         unimplemented!();
     }
 
+    fn avb_read_partitions_to_verify(
+        &mut self,
+        partitions: &mut [RequestedPartition; MAX_REQUESTED_PARTITIONS_TO_VERIFY],
+    ) -> AvbIoResult<usize> {
+        // TODO(b/337846185): Cover `avb_read_partitions_to_verify` with unittests.
+        match self.efi_entry.system_table().boot_services().find_first_and_open::<GblAvbProtocol>()
+        {
+            Ok(protocol) => {
+                let mut partitions_ffi: [GblEfiAvbPartition; MAX_REQUESTED_PARTITIONS_TO_VERIFY] =
+                    Default::default();
+
+                partitions.iter_mut().zip(partitions_ffi.iter_mut()).for_each(
+                    |(partition, partition_ffi)| {
+                        let buffer = partition.name_buffer_mut();
+                        // -1 to ensure we can null-terminate after the FW call.
+                        partition_ffi.base_name_len = buffer.len() - 1;
+                        partition_ffi.base_name = buffer.as_mut_ptr();
+                        partition_ffi.required = true;
+                    },
+                );
+
+                // SAFETY:
+                // * Each `partitions_ffi[N].base_name` points to a non-null, writable buffer of at
+                //   least `partitions_ffi[N].base_name_len` bytes guaranteed to be available during
+                //   `read_partitions_to_verify`.
+                let num_provided =
+                    unsafe { protocol.read_partitions_to_verify(&mut partitions_ffi) }
+                        .map_err(efi_error_to_avb_error)?;
+
+                partitions_ffi.iter().take(num_provided).zip(partitions.iter_mut()).for_each(
+                    |(partition_ffi, partition)| {
+                        let provided_len = partition_ffi.base_name_len;
+                        let buffer = partition.name_buffer_mut();
+                        assert!(provided_len < buffer.len(), "Provided partition name is too long");
+                        // Add the null terminator.
+                        buffer[provided_len] = 0;
+                        partition.required = partition_ffi.required;
+                    },
+                );
+
+                Ok(num_provided)
+            }
+            Err(_) => Err(AvbIoError::NotImplemented),
+        }
+    }
+
     fn avb_read_device_status(&mut self) -> AvbIoResult<AvbDeviceStatus> {
         match self.efi_entry.system_table().boot_services().find_first_and_open::<GblAvbProtocol>()
         {
@@ -455,6 +506,7 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         status: VerificationStatus,
         digest: Option<&CStr>,
         properties: Option<impl Iterator<Item = AvbProperty<'c>>>,
+        partitions: Option<impl Iterator<Item = AvbPartition<'c>>>,
     ) -> AvbIoResult<()> {
         // TODO(b/337846185): Cover `avb_handle_verification_result` with unittests.
 
@@ -503,13 +555,18 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
                     }
                 }
 
+                let partitions_efi: ArrayMaxParts<GblEfiAvbLoadedPartition> = partitions
+                    .map_or_else(ArrayMaxParts::new, |p| p.map(gbl_to_efi_avb_partition).collect());
+
                 protocol
                     .handle_verification_result(&GblEfiAvbVerificationResult {
                         color_flags: gbl_verification_status_to_efi_color_flags(status),
                         digest: digest.map_or(null(), |p| p.as_ptr() as _),
-                        // TODO(b/337846185): Provide loaded partitions to the FW.
-                        num_partitions: 0,
-                        partitions: null(),
+                        num_partitions: partitions_efi.len(),
+                        partitions: match partitions_efi.is_empty() {
+                            false => partitions_efi.as_ptr(),
+                            true => null(),
+                        },
                         num_properties: avb_properties_efi.0.len(),
                         properties: match avb_properties_efi.0.is_empty() {
                             false => avb_properties_efi.0.as_ptr(),
@@ -902,6 +959,15 @@ fn gbl_to_efi_boot_mode(mode: RebootMode) -> GblEfiBootMode {
         RebootMode::Recovery => efi_types::GBL_EFI_BOOT_MODE_RECOVERY,
         RebootMode::FastbootD => efi_types::GBL_EFI_BOOT_MODE_FASTBOOTD,
         RebootMode::Bootloader => efi_types::GBL_EFI_BOOT_MODE_BOOTLOADER,
+    }
+}
+
+/// Converts a [AvbPartition] to [GblEfiAvbLoadedPartition]
+fn gbl_to_efi_avb_partition(partition: AvbPartition) -> GblEfiAvbLoadedPartition {
+    GblEfiAvbLoadedPartition {
+        base_name: partition.name.as_ptr() as _,
+        data_size: partition.data.len(),
+        data: partition.data.as_ptr(),
     }
 }
 

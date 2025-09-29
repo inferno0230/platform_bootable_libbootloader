@@ -18,6 +18,7 @@
 //! to either one using the same path.
 
 use crate::{DeviceHandle, MOCK_EFI};
+use alloc::vec::Vec;
 use core::{ffi::CStr, fmt::Write};
 pub use efi::protocol::{gbl_efi_image_loading::EfiImageBufferInfo, Revision, Versioned};
 use efi_types::{
@@ -25,8 +26,9 @@ use efi_types::{
     GblEfiAvbPartition, GblEfiAvbVerificationResult, GblEfiFastbootEraseAction,
     GblEfiFastbootMessageType, GblEfiImageInfo, GblEfiVerifiedDeviceTree,
 };
-use liberror::Result;
+use liberror::{Error, Result};
 use mockall::mock;
+use std::{ptr, string::String};
 
 /// Mock `Protocol` type.
 pub type Protocol<'a, T> = T;
@@ -249,7 +251,7 @@ pub mod gbl_efi_avb {
     #[derive(Clone, Default)]
     pub struct GblAvbProtocol {
         /// Expected return value from `read_partitions_to_verify`.
-        pub read_partitions_to_verify_result: Option<Result<usize>>,
+        pub read_partitions_to_verify_result: Option<Result<Vec<(String, bool)>>>,
         /// Expected return value from `read_device_status`
         pub read_device_status_result: Option<Result<GblEfiAvbDeviceStatus>>,
         /// Expected return value from `validate_vbmeta_public_key`.
@@ -268,11 +270,36 @@ pub mod gbl_efi_avb {
 
     impl GblAvbProtocol {
         /// Wraps `GBL_EFI_AVB_PROTOCOL.read_partitions_to_verify()`.
-        pub fn read_partitions_to_verify(
+        ///
+        /// SAFETY:
+        /// * Each `partitions[N].base_name` must point to non-null writable buffer of at least
+        /// `partitions[N].base_name_len` bytes.
+        pub unsafe fn read_partitions_to_verify(
             &self,
-            _partitions: &mut [GblEfiAvbPartition],
+            partitions: &mut [GblEfiAvbPartition],
         ) -> Result<usize> {
-            self.read_partitions_to_verify_result.unwrap()
+            let names = self
+                .read_partitions_to_verify_result
+                .clone()
+                .unwrap_or(Err(Error::NotImplemented))?;
+
+            names.iter().zip(partitions.iter_mut()).for_each(|((name, required), partition)| {
+                let name_bytes = name.as_bytes();
+                let name_len = name_bytes.len();
+
+                assert!(name_len <= partition.base_name_len);
+                // SAFETY:
+                // * `name_bytes.as_ptr()` points to `name_len` valid bytes.
+                // * `partition.base_name` points to writable buffer of at least
+                //   `name_len` bytes (per contract and assert).
+                unsafe {
+                    ptr::copy_nonoverlapping(name_bytes.as_ptr(), partition.base_name, name_len);
+                }
+                partition.base_name_len = name_len;
+                partition.required = *required;
+            });
+
+            Ok(names.len())
         }
 
         /// Wraps `GBL_EFI_AVB_PROTOCOL.read_device_status()`.

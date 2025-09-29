@@ -37,7 +37,8 @@ pub const RAW_PARTITION_NAME_LEN: usize = 72;
 pub struct RawName([u8; RAW_PARTITION_NAME_LEN]);
 
 impl RawName {
-    fn new(name: &CStr) -> Result<Self, Error> {
+    /// Creates a `RawName` instance by copying the given name.
+    pub fn new(name: &CStr) -> Result<Self, Error> {
         let mut buf = [0u8; RAW_PARTITION_NAME_LEN];
         name.to_str().map_err(|_| Error::InvalidInput)?;
         let name = name.to_bytes_with_nul();
