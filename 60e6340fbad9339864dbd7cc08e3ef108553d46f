@@ -772,6 +772,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf82fa69_625d1ef8",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T23:37:12Z",
+      "side": 1,
+      "message": "LGTM thanks",
+      "parentUuid": "e7084084_015514b5",
+      "range": {
+        "startLine": 1056,
+        "startChar": 8,
+        "endLine": 1056,
+        "endChar": 55
+      },
+      "revId": "60e6340fbad9339864dbd7cc08e3ef108553d46f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a607ac_ba1e4acb",

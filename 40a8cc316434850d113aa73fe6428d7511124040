@@ -256,6 +256,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "250ecf9b_8aa69c44",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T23:37:12Z",
+      "side": 1,
+      "message": "+1 to changing the return type, `Error` feels weird for the \"handled\" case, it would be too easy to have bugs due to misuse e.g. `?` operator bubbling this up as a failure.\n\n`Result\u003cbool\u003e` would be fine in the simplest case, as long as the function name clearly indicates what the true/false cases are e.g.\n\n```\n// true \u003d custom handler ran, false \u003d it did not\nfn command_run_custom_handler(...) -\u003e Result\u003cbool\u003e;\n```\n\nBut being more explicit with an enum as Dov mentioned could work too if it helps simplify the call site.",
+      "parentUuid": "8b214e5c_a398fbf3",
+      "range": {
+        "startLine": 1055,
+        "startChar": 5,
+        "endLine": 1055,
+        "endChar": 15
+      },
+      "revId": "40a8cc316434850d113aa73fe6428d7511124040",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15bfcac9_c099d0ba",
         "filename": "gbl/libfastboot/src/lib.rs",
         "patchSetId": 13
