@@ -431,6 +431,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aafb4d80_6bc4a86d",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T20:07:46Z",
+      "side": 1,
+      "message": "\u003e I would prefer to extend AbProtocol for that. Not ideally related, but probably the closest one. This method alone doesn\u0027t sound like a new protocol case for me.\n\n+1, I think it might be useful to also rename the protocol to something like `BootSelectionProtocol` since it now encompasses more general boot behavior not just A/B slots.\n\n\u003e One-shot boot mode must be considered before persistent boot mode. We should avoid reading or clearing the BCB boot mode if the vendor has already provided a one-shot mode.\n\nAgreed that one-shot should take priority - a user physically holding down buttons should always expect that this would be respected regardless of any other state - but I actually think we should clear the BCB even if it got overridden by one-shot. For example, if I did `adb reboot bootloader` but then also held the fastboot keys, I wouldn\u0027t expect this to \"double up\" on fastboot reboots, that would be confusing.\n\nYou could argue that different modes could co-exist i.e. `adb reboot recovery` then holding the fastboot keys could do both, but I think that over-complicates it and might still be confusing for users. Basically the BCB should always take effect immediately, and if it can\u0027t it should be dropped - it shouldn\u0027t stay on disk to take effect on any future reboots.\n\n\u003e Instead of \"normal\", which specifies a particular boot mode, we could leave it as \"no-override\"\n\nPhrasing it as \"override\" makes sense to me.",
+      "parentUuid": "d748c1a4_a9e18367",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 63
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bbd29dc_7634354c",
         "filename": "gbl/libgbl/src/misc.rs",
         "patchSetId": 21
