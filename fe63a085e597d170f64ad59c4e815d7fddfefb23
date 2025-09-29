@@ -407,6 +407,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d748c1a4_a9e18367",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-29T17:31:44Z",
+      "side": 1,
+      "message": "This problem can be worked around depending on how the semantics of the protocol method work. Instead of \"normal\", which specifies a particular boot mode, we could leave it as \"no-override\". This implies that other logic may come into play for determining the boot mode.\n\nSimilarly, we can change the name from `get_one_shot_boot_mode` to `get_boot_target_override` and define the enum and interface like so:\n\n```\nenum GBL_EFI_BOOT_TARGET_OVERRIDE {\n\tGBL_EFI_BOOT_TARGET_OVERRIDE_NO_OVERRRIDE,\n\tGBL_EFI_BOOT_TARGET_OVERRIDE_FASTBOOT,\n\tGBL_EFI_BOOT_TARGET_OVERRIDE_RECOVERY,\n\t// Any other modes we care about?\n};\n\nstruct GBL_EFI_BOOT_TARGET_OVERRIDE_PROTOCOL {\n\tuint64_t revision;\n\tEFI_STATUS get_boot_target_override(self*, GBL_EFI_BOOT_TARGET_OVERRRIDE *out);\n};\n```",
+      "parentUuid": "b75aaf2f_9a061cc5",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 63
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bbd29dc_7634354c",
         "filename": "gbl/libgbl/src/misc.rs",
         "patchSetId": 21
