@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3688db4_12754787",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T17:13:51Z",
+      "side": 1,
+      "message": "The CL description should also mention adding required/optional partition verification since it\u0027s a pretty significant piece, generating the test data seems more like a side-effect of needing to test this feature.",
+      "revId": "fe563573431758f9100e9211eefea9de740b314b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1415e92e_888cb5fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T17:13:51Z",
+      "side": 1,
+      "message": "Optional side note: in the future I would generally recommend splitting out unrelated changes like this unless the total CL is very small; even though it touches largely the same files, it makes it slightly harder to review separate concepts at the same time. Not a huge deal though, definitely not worth splitting this CL at this point.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "fe563573431758f9100e9211eefea9de740b314b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779ea96d_f173b182",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T17:13:51Z",
+      "side": 1,
+      "message": "optional: personally I\u0027ve been leaning away from using bools for state like this - they\u0027re fine for short-lived variables within a function, but for struct state where the usage might not be near the definition it\u0027s too easy to accidentally switch true/false meaning, especially when it\u0027s an unnamed tuple. I would suggest making this an enum to enforce some self-documentation, or defining a small struct to give it a name.\n\nBut if that introduces a lot of extra boilerplate then it\u0027s also OK to leave as-is.",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 45
+      },
+      "revId": "fe563573431758f9100e9211eefea9de740b314b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a892b27_a73d9850",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T17:13:51Z",
+      "side": 1,
+      "message": "nit: it looks like this might allocate if for some reason the CStr isn\u0027t valid UTF-8, could we use `{:?}` debug printing instead which IIUC outputs the same thing but without allocation? This could also allow us to print directly from a single statement without needing to loop ourselves e.g.\n\n```\ngbl_print!(avb_ops.gbl_ops,\n           \"AVB verification passed, but required partitions missed: {:?}\",\n           names);\n```",
+      "range": {
+        "startLine": 151,
+        "startChar": 60,
+        "endLine": 151,
+        "endChar": 75
+      },
+      "revId": "fe563573431758f9100e9211eefea9de740b314b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf4b46a_4c672a56",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T17:13:51Z",
+      "side": 1,
+      "message": "optional nit: it might be slightly more informative to print the # of missing partitions e.g. `(\"... Missing partitions: {} ...\", names.len())`\n\nAlternatively it would probably also be fine to omit this from the common log since it should be a fairly rare case and we already log each missing partition name above.",
+      "range": {
+        "startLine": 173,
+        "startChar": 66,
+        "endLine": 173,
+        "endChar": 92
+      },
+      "revId": "fe563573431758f9100e9211eefea9de740b314b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005b2f68_d9732f64",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T17:13:51Z",
+      "side": 1,
+      "message": "This logic is a little hard to follow, it seems pretty dependent on our required partition handling above but it\u0027s not obvious why a failure to unwrap here means `NoSuchPartition`. A quick comment might be helpful.\n\n(In the longer-term, this function is getting a little complex, it might be helpful to break it down or provide some more explicit state management e.g. an internal enum to track exactly what our verification state is and the corresponding data. But I don\u0027t think it should be part of this CL, we can worry about that later)",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 65
+      },
+      "revId": "fe563573431758f9100e9211eefea9de740b314b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
