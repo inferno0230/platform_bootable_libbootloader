@@ -52,6 +52,24 @@
       "parentUuid": "1c6e6138_cc779f1e",
       "revId": "ec29f20b9f46e2ebf4fa0c6400e9d0f78b768872",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61630ac_48fd1328",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-29T17:29:08Z",
+      "side": 1,
+      "message": "As been discussed in the separate thread, this proposal also has some drawbacks, so existing option also make sense to keep.",
+      "parentUuid": "6be13e53_04caed69",
+      "revId": "ec29f20b9f46e2ebf4fa0c6400e9d0f78b768872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
