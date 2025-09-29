@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37240a0a_48d2f7c5",
+        "filename": "gbl/qemu_gdb_example/lldb_load_gbl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-29T23:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8b45e12_964c23ae",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "bbb440d611a7508a839a2bcd7df8655293fc32ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "668c6a70_115d159b",
@@ -88,6 +112,30 @@
           ]
         }
       ],
+      "revId": "bbb440d611a7508a839a2bcd7df8655293fc32ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93819c79_c01b255c",
+        "filename": "gbl/qemu_gdb_example/lldb_load_gbl.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-29T23:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "668c6a70_115d159b",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 58
+      },
       "revId": "bbb440d611a7508a839a2bcd7df8655293fc32ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
