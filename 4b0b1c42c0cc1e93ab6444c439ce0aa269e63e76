@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e70a031_0b381490",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T21:40:14Z",
+      "side": 1,
+      "message": "optional: if possible I would make this API more idiomatic Rust e.g. something like\n\n```\nfn avb_read_partitions_to_verify(\u0026mut self) -\u003e ArrayMaxParts\u003cRequestedPartition\u003e;\n```\n\nit should be more of a UEFI implementation detail that the list has to be passed as an output-param rather than returned directly.",
+      "range": {
+        "startLine": 360,
+        "startChar": 8,
+        "endLine": 360,
+        "endChar": 82
+      },
+      "revId": "4b0b1c42c0cc1e93ab6444c439ce0aa269e63e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e2e25a_58e8e3a8",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T21:40:14Z",
+      "side": 1,
+      "message": "Assert makes sense here but since it\u0027s slightly unusual I would add a quick comment explaining that we should not continue here because there has likely been memory corruption.",
+      "range": {
+        "startLine": 391,
+        "startChar": 24,
+        "endLine": 391,
+        "endChar": 100
+      },
+      "revId": "4b0b1c42c0cc1e93ab6444c439ce0aa269e63e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68a161c5_7051ad68",
         "filename": "gbl/libefi/mocks/protocol.rs",
         "patchSetId": 2
@@ -36,6 +82,144 @@
         "startChar": 17,
         "endLine": 283,
         "endChar": 22
+      },
+      "revId": "4b0b1c42c0cc1e93ab6444c439ce0aa269e63e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17724fce_4bcb627f",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T21:40:14Z",
+      "side": 1,
+      "message": "optional: personally I\u0027ve been leaning away from using bools for state like this - they\u0027re fine for short-lived variables within a function, but for struct state where the usage might not be near the definition it\u0027s too easy to accidentally switch true/false meaning, especially when it\u0027s an unnamed tuple. I would suggest making this an enum to enforce some self-documentation, or defining a small struct to give it a name.\n\nBut if that introduces a lot of extra boilerplate then it\u0027s also OK to leave as-is.",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 45
+      },
+      "revId": "4b0b1c42c0cc1e93ab6444c439ce0aa269e63e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fccc7d8_0cf93f5b",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T21:40:14Z",
+      "side": 1,
+      "message": "nit: it looks like this might allocate if for some reason the CStr isn\u0027t valid UTF-8, could we use {:?} debug printing instead which IIUC outputs the same thing but without allocation? This could also allow us to print directly from a single statement without needing to loop ourselves e.g.\n\n```\ngbl_print!(avb_ops.gbl_ops,\n           \"AVB verification passed, but required partitions missed: {:?}\",\n           names);\n```",
+      "range": {
+        "startLine": 151,
+        "startChar": 60,
+        "endLine": 151,
+        "endChar": 75
+      },
+      "revId": "4b0b1c42c0cc1e93ab6444c439ce0aa269e63e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "185084cb_688fb76e",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T21:40:14Z",
+      "side": 1,
+      "message": "optional nit: it might be slightly more informative to print the # of missing partitions e.g. `(\"... Missing partitions: {} ...\", names.len())`\n\nAlternatively it would probably also be fine to omit this from the common log since it should be a fairly rare case and we already log each missing partition name above.",
+      "range": {
+        "startLine": 173,
+        "startChar": 66,
+        "endLine": 173,
+        "endChar": 88
+      },
+      "revId": "4b0b1c42c0cc1e93ab6444c439ce0aa269e63e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ccefe1_8d93511d",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T21:40:14Z",
+      "side": 1,
+      "message": "This logic is a little hard to follow, it seems pretty dependent on our required partition handling above but it\u0027s not obvious why a failure to unwrap here means NoSuchPartition. A quick comment might be helpful.\n\n(In the longer-term, this function is getting a little complex, it might be helpful to break it down or provide some more explicit state management e.g. an internal enum to track exactly what our verification state is and the corresponding data. But I don\u0027t think it should be part of this CL, we can worry about that later)",
+      "range": {
+        "startLine": 243,
+        "startChar": 13,
+        "endLine": 243,
+        "endChar": 65
+      },
+      "revId": "4b0b1c42c0cc1e93ab6444c439ce0aa269e63e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ff8dce_563485f4",
+        "filename": "gbl/libgbl/src/gbl_avb/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T21:40:14Z",
+      "side": 1,
+      "message": "optional: would it be useful to use `ArrayString` here so that we could avoid requiring null-termination in our Rust code? The [`zero_filled()`](https://docs.rs/arrayvec/latest/arrayvec/struct.ArrayString.html#method.zero_filled) initializer in particular seems like it\u0027s designed for this kind of thing.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 47
+      },
+      "revId": "4b0b1c42c0cc1e93ab6444c439ce0aa269e63e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b8e6f8_d04be0f5",
+        "filename": "gbl/libgbl/src/gbl_avb/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-29T21:40:14Z",
+      "side": 1,
+      "message": "Which libavb function requires us to leave space for appending the slot suffix?",
+      "range": {
+        "startLine": 78,
+        "startChar": 19,
+        "endLine": 78,
+        "endChar": 63
       },
       "revId": "4b0b1c42c0cc1e93ab6444c439ce0aa269e63e76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
