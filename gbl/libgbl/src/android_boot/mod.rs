@@ -23,6 +23,7 @@ use crate::{
         run_gbl_fastboot, run_gbl_fastboot_stack, BufferPool, GblFastbootResult, GblTcpStream,
         GblUsbTransport, LoadedImageInfo, PinFutContainer, Shared,
     },
+    gbl_avb::{avb_read_partitions_to_verify, ArrayMaxParts},
     gbl_println,
     ops::{PartitionBuffer, RebootMode},
     slots::Slot,
@@ -85,41 +86,63 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
 ) -> Result<(&'a mut [u8], &'a mut [u8], &'a mut [u8], &'a mut [u8])> {
     let mut loader = BootBufferLoader::new(boot_buffer);
 
-    // Performs libavb verification first.
+    let mut partitions: ArrayMaxParts<(Partition, bool)> = ArrayMaxParts::new();
+    let requested_num = avb_read_partitions_to_verify(ops, &mut partitions).inspect_err(|e| {
+        gbl_println!(ops, "Failed to read FW-specific partitions to verify: {e}")
+    })?;
+    gbl_println!(ops, "FW requested {requested_num} extra partitions to be loaded/verified");
 
-    // Collects preloaded partition buffers from the platform.
+    // Treat all standard partitions as optional. The loading logic will decide which ones
+    // are actually required.
+    for &partition in STANDARD_PARTITIONS {
+        partitions
+            .try_push((partition, false))
+            .map_err(|_| Error::TooManyPartitions(partitions.len()))?;
+    }
+
     // We need to first store all buffers and then create slices from them. Because they are
     // opaque objects that need to be dereferenced to yield slices.
-    let mut preloaded = vboot::ArrayMaxParts::new();
-    let mut partitions = PartitionsToVerify::default();
-    // Adds all standard partitions on this device to verification. AVB will only verify
-    // partitions that have a hash descriptor in the vbmeta. Others will be ignored.
-    //
-    // TODO(b/430068343): Also include vendor provided partitions for verification.
-    for part in STANDARD_PARTITIONS {
-        match ops.get_partition_buffer(*part) {
-            Ok(v) => {
-                let info = match v {
+    let mut buffers = ArrayMaxParts::new();
+    // Collects preloaded partition buffers from the platform.
+    for (part, _) in &partitions {
+        let b = match ops.get_partition_buffer(*part) {
+            Ok(b) => {
+                let info = match b {
                     PartitionBuffer::Preloaded(_) => "preloaded",
                     PartitionBuffer::Designated(_) => "designated load",
                 };
                 gbl_println!(ops, "Found {info} buffer for {:?}", part.name());
-                preloaded.push((part, v))
+                Some(b)
             }
-            Err(Error::NotFound) => {
-                if ops.partition_size(&slotted_part(part.name(), slot)?)?.is_some() {
-                    partitions.try_push(part.name_cstr())?
-                }
-            }
+            Err(Error::NotFound) => None,
             Err(e) => return Err(e.into()),
-        }
-    }
-    // Adds all preloaded partition buffers.
-    for (n, b) in &mut preloaded {
-        partitions.try_push_preloaded(n.name_cstr(), b)?;
+        };
+        buffers.push(b)
     }
 
-    let (verify_data, status, unlocked) = avb_verify_slot(ops, slot, &mut partitions)?;
+    let mut partitions_to_verify = PartitionsToVerify::default();
+    // Adds partitions for verification. AVB will only verify partitions that contain a hash
+    // descriptor in vbmeta. Missing firmware-specific partitions will cause a verification
+    // failure on locked devices.
+    for ((partition, required), buffer) in partitions.iter().zip(buffers.iter_mut()) {
+        let required = *required;
+        match buffer {
+            Some(buffer) => {
+                partitions_to_verify.try_push_preloaded(partition.name_cstr(), buffer, required)?
+            }
+            None => {
+                // TODO(b/337846185): Android partitions listed in vbmeta must be loaded or boot
+                // fails, so this size check should be removed. For now, it's kept to allow reusing
+                // the same vbmeta in unit tests without providing all partitions.
+                if required || ops.partition_size(&slotted_part(partition.name(), slot)?)?.is_some()
+                {
+                    partitions_to_verify.try_push(partition.name_cstr(), required)?
+                }
+            }
+        }
+    }
+
+    let (verify_data, status, unlocked) = avb_verify_slot(ops, slot, &mut partitions_to_verify)?;
     let images = android_load_verified(ops, slot, unlocked, &verify_data)?;
 
     let pvmfw = match images.pvmfw.is_empty() {
@@ -266,8 +289,9 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     // or release them.
     drop(images);
     drop(verify_data);
+    drop(partitions_to_verify);
+    drop(buffers);
     drop(partitions);
-    drop(preloaded);
     ops.sync_partition_buffer(false)?;
 
     // Backend FDT fixup.
@@ -624,10 +648,13 @@ pub(crate) mod tests {
     use crate::{
         constants::{KERNEL_ALIGNMENT, PAGE_SIZE, PVMFW_DATA_ALIGNMENT},
         fastboot::test::{make_expected_usb_out, SharedTestListener, TestLocalSession},
-        gbl_avb::state::{BootStateColor, KeyValidationStatus},
+        gbl_avb::{
+            state::{BootStateColor, KeyValidationStatus},
+            AvbPartition, AvbProperty,
+        },
         ops::{
             test::{into_refmut_bytes, slot, FakeGblOps, FakeGblOpsStorage},
-            AvbProperty, PartitionBuffer,
+            PartitionBuffer,
         },
     };
     use avf::test::dummy_pvmfw_partition;
@@ -659,6 +686,12 @@ pub(crate) mod tests {
     /// Digest of public key used to execute AVB.
     pub(crate) const TEST_PUBLIC_KEY_DIGEST: &str =
         "7ec02ee1be696366f3fa91240a8ec68125c4145d698f597aa2b3464b59ca7fc3";
+
+    /// Expected AVB properties provided by the test data.
+    pub(crate) const EXPECTED_AVB_PROPS: &[(&str, &str)] = &[
+        ("com.android.build.system.os_version", "1"),
+        ("com.android.build.system.security_patch", "1"),
+    ];
 
     // Test data path
     const TEST_DATA_PATH: &str = "external/gbl/libgbl/testdata/android";
@@ -887,7 +920,7 @@ androidboot.veritymode.managed=yes
     ///
     /// * `slot`: Slot.
     /// * `partitions`: Partition data for disk.
-    /// * `preloaded`: Preloaded partitions.
+    /// * `extra_partitions`: FW-specific partition requested to load/verify.
     /// * `unlock`: Unlock state.
     /// * `rollback_idx`: Rollback index at location TEST_ROLLBACK_INDEX_LOCATION.
     /// * `load`: A BootBuffer.
@@ -899,6 +932,7 @@ androidboot.veritymode.managed=yes
     fn test_android_load_verify_fixup_internal<'a>(
         slot: Slot,
         partitions: &[(String, String)],
+        extra_partitions: &[&str],
         unlock: bool,
         rollback_idx: u64,
         boot_buffer: BootBuffer<'_>,
@@ -917,12 +951,31 @@ androidboot.veritymode.managed=yes
         ops.avb_device_status.is_unlocked = unlock;
         ops.avb_ops.rollbacks = HashMap::from([(TEST_ROLLBACK_INDEX_LOCATION, Ok(rollback_idx))]);
         let mut out_status = None;
-        let mut handler = |status, _: Option<&CStr>, _: Option<Vec<AvbProperty<'_>>>| {
+        let mut handler = |status,
+                           _: Option<&CStr>,
+                           _: Option<Vec<AvbProperty<'_>>>,
+                           partitions: Option<Vec<AvbPartition<'_>>>| {
+            // Checks presence of each `extra_partitions` in reported partitions
+            if let Some(partitions) = partitions {
+                for &extra_part_name in extra_partitions {
+                    let extra_part_name_cstr = CString::new(extra_part_name).unwrap();
+                    assert!(
+                        partitions.iter().any(|p| p.name == extra_part_name_cstr.as_c_str()),
+                        "Requested partition: {} isn't reported by handle_verification_result",
+                        extra_part_name
+                    );
+                }
+            }
             out_status = Some(status);
             Ok(())
         };
         ops.avb_handle_verification_result = Some(&mut handler);
         ops.avb_key_validation_status = Some(Ok(KeyValidationStatus::Valid));
+        ops.avb_partitions_to_verify = Some(Ok(extra_partitions
+            .into_iter()
+            .cloned()
+            .map(|p| p.to_owned())
+            .collect::<Vec<String>>()));
 
         let designated_ramdisk = boot_buffer.ramdisk.as_ref().map(|v| v.as_ptr());
         let designated_fdt = boot_buffer.fdt.as_ref().map(|v| v.as_ptr());
@@ -980,6 +1033,7 @@ androidboot.veritymode.managed=yes
     fn test_android_load_verify_fixup(
         slot: Slot,
         partitions: &[(String, String)],
+        extra_partitions: &[&str],
         unlock: bool,
         rollback_idx: u64,
         expected_kernel: &[u8],
@@ -1007,6 +1061,7 @@ androidboot.veritymode.managed=yes
             test_android_load_verify_fixup_internal(
                 slot,
                 partitions,
+                extra_partitions,
                 unlock,
                 rollback_idx,
                 buffers,
@@ -1034,6 +1089,7 @@ androidboot.veritymode.managed=yes
     ) {
         let mut partitions = partitions.to_vec();
         partitions.push((format!("vbmeta_{slot_name}"), vbmeta.into()));
+        partitions.push((format!("fw_{slot_name}"), format!("fw_{slot_name}.img")));
         let test_common = |unlock, color, rollback_idx| {
             let expected_bootconfig = make_expected_bootconfig(
                 &partitions,
@@ -1053,6 +1109,7 @@ androidboot.veritymode.managed=yes
             test_android_load_verify_fixup(
                 slot(slot_name),
                 &partitions,
+                &["fw"],
                 unlock,
                 rollback_idx,
                 expected_kernel,
@@ -1602,6 +1659,7 @@ androidboot.veritymode.managed=yes
         test_android_load_verify_fixup(
             slot('a'),
             &parts,
+            &[],
             false,
             0,
             &read_test_data(format!("gki_boot_{compression}_kernel_uncompressed")),
@@ -1641,7 +1699,10 @@ androidboot.veritymode.managed=yes
         ops.avb_device_status.is_unlocked = unlocked;
         ops.avb_ops.rollbacks = HashMap::from([(TEST_ROLLBACK_INDEX_LOCATION, Ok(0))]);
         let mut out_status = None;
-        let mut handler = |status, _: Option<&CStr>, _: Option<Vec<AvbProperty<'_>>>| {
+        let mut handler = |status,
+                           _: Option<&CStr>,
+                           _: Option<Vec<AvbProperty<'_>>>,
+                           _: Option<Vec<AvbPartition<'_>>>| {
             out_status = Some(status);
             Ok(())
         };
