@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9cef46_95569c58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-29T17:47:38Z",
+      "side": 1,
+      "message": "Just some documentation comments, then +2 from me.",
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c602852e_d4ed9970",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-29T17:47:38Z",
+      "side": 1,
+      "message": "It may be helpful to add a `Warning:` prefix to this comment and reword to remove the pronouns for clarity.\n\nWarning: The *Sender* parameter should only be used for commands that are `CUSTOM_IMPL`. Using *Sender* to send messages for commands that are `PROHIBITED` or `DEFAULT_IMPL` will result in undefined behavior, incorrect output, or will leave the fastboot protocol in a bad state.",
+      "range": {
+        "startLine": 629,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 20
+      },
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ede37ea_d6d07de0",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-29T17:47:38Z",
+      "side": 1,
+      "message": "Reword: caller should send either an OKAY or a FAIL",
+      "range": {
+        "startLine": 639,
+        "startChar": 74,
+        "endLine": 640,
+        "endChar": 26
+      },
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
