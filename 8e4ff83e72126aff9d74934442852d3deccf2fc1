@@ -18,6 +18,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b1f8ae_cb2fc7d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-29T23:35:52Z",
+      "side": 1,
+      "message": "Second documentation pass, LGTM now.",
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4883f6f_83ce6f43",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-29T23:35:52Z",
+      "side": 1,
+      "message": "We should make it clear that there are commands that cannot be overridden and list what they are.",
+      "range": {
+        "startLine": 562,
+        "startChar": 4,
+        "endLine": 562,
+        "endChar": 42
+      },
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c602852e_d4ed9970",
@@ -43,6 +83,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bcbcddb_ed658b8f",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-29T23:35:52Z",
+      "side": 1,
+      "message": "Reword: Sending more than one OKAY or FAIL or sending both may break the fastboot exchange sequence.",
+      "range": {
+        "startLine": 633,
+        "startChar": 45,
+        "endLine": 634,
+        "endChar": 53
+      },
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ede37ea_d6d07de0",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 17
@@ -59,6 +122,29 @@
         "startChar": 74,
         "endLine": 640,
         "endChar": 26
+      },
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70b823a9_7985e945",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-09-29T23:35:52Z",
+      "side": 1,
+      "message": "Nit: send a generic error message.",
+      "range": {
+        "startLine": 695,
+        "startChar": 42,
+        "endLine": 695,
+        "endChar": 68
       },
       "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
