@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f12670cf_683337f4",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-29T00:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bba27eb_834421b3",
+      "range": {
+        "startLine": 1076,
+        "startChar": 61,
+        "endLine": 1076,
+        "endChar": 65
+      },
+      "revId": "1702ddccd85e9b5bcf8c0c04c86d38800706b942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5c2460e_d6a11c7a",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-26T16:03:19Z",
       "side": 1,
       "message": "I think this case is fine, if the backend does a custom implementation and returns EFI_SUCCESS without sending the response itself GBL can just send the OKAY response. The documentation seems to indicate this as well:\n\n\u003e Likewise if implementation returns without sending any OKAY/FAIL message, caller\nshould send a default one based on the return value of this API.",
+      "range": {
+        "startLine": 1082,
+        "startChar": 12,
+        "endLine": 1082,
+        "endChar": 43
+      },
+      "revId": "1702ddccd85e9b5bcf8c0c04c86d38800706b942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df7d648_15ea6e77",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-29T00:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5c2460e_d6a11c7a",
       "range": {
         "startLine": 1082,
         "startChar": 12,
@@ -84,6 +132,30 @@
       "side": 1,
       "message": "Lifting them into a global constant could be helpful for documentation.",
       "parentUuid": "2f96753b_f1185b12",
+      "range": {
+        "startLine": 1123,
+        "startChar": 3,
+        "endLine": 1123,
+        "endChar": 23
+      },
+      "revId": "1702ddccd85e9b5bcf8c0c04c86d38800706b942",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c924120_8bff7da9",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-29T00:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e4aeb83_61626fce",
       "range": {
         "startLine": 1123,
         "startChar": 3,
