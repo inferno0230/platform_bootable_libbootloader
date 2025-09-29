@@ -731,6 +731,30 @@
       },
       "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "033bce8b_5a17b05e",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-09-29T18:37:35Z",
+      "side": 1,
+      "message": "I\u0027m the appointed Unsafe Rust reviewer. I appreciate the discussion here.\n\nI think we are all in agreement that, in general, `unsafe` should not be used gratuitously, and that there is always a risk us reviewers may miss something or a usage that is safe today may be replaced with an unsafe one in a future CL.\n\nHaving said that, the particular pattern being used here is exactly how `MaybeUninit` is designed to be used. IMO there is no need to initialize `bcb` with some value which we then immediately overwrite with a different value.\n\nWhat I *would* suggest:\n\n1. If you are always using `read_bootloader_message_to` with a newly created `MaybeUninit`, make a `read_bootloader_message` that creates the `MaybeUninit` itself and returns the initialized `BootloaderMessage`:\n\n   ```\n   pub(crate) fn read_bootloader_message\u003c...\u003e(...) -\u003e BootloaderMessage {\n       let mut bcb \u003d MaybeUninit::\u003cBootloaderMessage\u003e::uninit();\n       // SAFETY: bcb holds a buffer of the correct size (and alignment if necessary).\n       ops.read_from_partition_sync(MISC_PARTITION, 0, bcb.as_mut_ptr().cast())?;\n       // SAFETY: bcb was initialized by read_from_partition_sync() above.\n       return unsafe { bcb.assume_init() };\n   }\n   ```\n\n2. Do all combinations of bytes that might possibly be read in result in valid values for the tyes in `BootloaderRecord`? If not (for example, booleans occupy 1 byte, but only 2 of the 256 possible values are valid), the code should validate this and only call `assume_init()` if everything in the struct has a valid value for its type.",
+      "parentUuid": "7af57f3d_61c74743",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
