@@ -65,6 +65,7 @@ typedef struct {
   // On output - actual `base_name` length
   size_t base_name_len;
   uint8_t* base_name;
+  bool required;
 } GblEfiAvbPartition;
 
 typedef struct {
@@ -89,8 +90,8 @@ typedef struct {
   // Pointer to nul-terminated ASCII hex digest calculated by libavb. May be
   // null in case of verification failed (RED boot state color).
   const uint8_t* digest;
-  size_t num_loaded_partitions;
-  const GblEfiAvbLoadedPartition* loaded_partitions;
+  size_t num_partitions;
+  const GblEfiAvbLoadedPartition* partitions;
   size_t num_properties;
   const GblEfiAvbProperty* properties;
   uint64_t reserved[8];
