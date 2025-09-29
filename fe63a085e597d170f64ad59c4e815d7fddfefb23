@@ -779,6 +779,30 @@
       },
       "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ed0b0e_ca79f4d8",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-29T20:16:27Z",
+      "side": 1,
+      "message": "Thanks for all the thoughts. This is very helpful to guiding our unsafe practices in the future.\n\n\u003e there is always a risk us reviewers may miss something or a usage that is safe today may be replaced with an unsafe one in a future CL.\n\nThis is what I\u0027m concerned with. In particular, I want to point out that safety of this code also depends on the condition that `ready_from_partiton_sync` API fills every byte with initialized value. If future `libstorage` maintainers decides to change this property for optimization, and is not aware of the context of your code in this library, this can become problems. I wouldn\u0027t say this is highly likely to happen. But I do think it\u0027s a maintenance risk.\n\nIMO, I would agree with the decision if `BootloaderMessage` is 64mb. But for a 2k structure, I do want to make sure that we have given enough thought before going unsafe. Because I can\u0027t see of any measurable improvement from doing this.\n\nBut I don\u0027t really think this is worth spending too much time back-and-forth. If `BootloaderMessage` continues to be 2k, I lean towards using`BootloaderMessage::new_zeroed()`. But I can agree `MaybeUninit\u003cBootloaderMessage\u003e` is low risk enough and fine to leave it. But if in the future `BootloaderMessage` extends to be multi MB where initialization cost actually becomes a thing, you can\u0027t put it on stack anyway and we\u0027ll need to use general buffer. In this sense, the buffer solution is more future proof.",
+      "parentUuid": "7f47d079_10319e22",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
