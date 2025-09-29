@@ -46,6 +46,30 @@
       },
       "revId": "64520df0533e52ccb8f0f92093ea1982e4d329c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34ee6e9_5452414e",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-09-29T09:44:07Z",
+      "side": 1,
+      "message": "As discussed offline, something I should have added above is that any change to the DT ABI will need to be upstreamable to Linux. As agreed, Jakob please create a bug for this specific problem so that we can agree on the ABI with the pKVM team.",
+      "parentUuid": "99c31992_e804aa60",
+      "range": {
+        "startLine": 153,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 81
+      },
+      "revId": "64520df0533e52ccb8f0f92093ea1982e4d329c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
