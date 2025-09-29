@@ -803,6 +803,30 @@
       },
       "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c3a8a6_4222b3fd",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-09-29T23:46:58Z",
+      "side": 1,
+      "message": "I didn\u0027t address this in my earlier comment, but I also considered \"Why don\u0027t we just initialize it?\" As Yecheng points out, this may not hurt that much, and I would add that the compiler might well optimize it away since that value is never read. From a performance perspective, it\u0027s not a problem until we can measure that it is.\n\nHaving said that, the reason I did not recommend that approach is that I think it ultimately doesn\u0027t help us much. At the end of the day, we\u0027re still reading in bytes and we need to ensure that those are safe as a `BootloaderMessage`. The `unsafe` annotation around `assume_init()` calls this out as an area that requires extra attention. If we have a safe value to initialize the struct to, we could do that and remove `MaybeUninit`, `assume_init()`, and `unsafe`. But as soon as we overwrite the bytes in the struct with what we read in, the safety promised by the earlier initialization no longer applies. But without `MaybeUninit`, the compiler still thinks its assumptions about `BootloaderMessage` are valid. So we would avoid the `unsafe` keyword, but the code might well actually be less safe.\n\nI see your point about ensuring that the entire struct is initialized. I am not familiar enough with the code to say how concerned we should be about that; I\u0027ll leave that up to the other reviewers.",
+      "parentUuid": "e8ed0b0e_ca79f4d8",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
