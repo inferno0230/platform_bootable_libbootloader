@@ -262,6 +262,30 @@
       },
       "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "071913d9_2bdcceb0",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-29T06:47:36Z",
+      "side": 1,
+      "message": "Added protected commands that can\u0027t be overridden.",
+      "parentUuid": "3123031e_629645a0",
+      "range": {
+        "startLine": 1133,
+        "startChar": 0,
+        "endLine": 1155,
+        "endChar": 7
+      },
+      "revId": "ce5dc4d089c432ede69149ac32589458a055e51a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
