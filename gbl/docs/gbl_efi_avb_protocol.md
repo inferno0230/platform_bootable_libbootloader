@@ -120,7 +120,7 @@ typedef
 EFI_STATUS
 (EFIAPI *GBL_EFI_AVB_READ_PARTITIONS_TO_VERIFY) (
   IN GBL_EFI_AVB_PROTOCOL *Self,
-  IN OUT UINTN *NumberOfPartitions,
+  IN OUT UINTN *NumPartitions,
   IN OUT GBL_EFI_AVB_PARTITION *Partitions);
 ```
 
@@ -133,6 +133,7 @@ typedef
 struct GblEfiAvbPartition {
   UINTN BaseNameLen;
   UINT8* BaseName;
+  BOOLEAN Required;
 } GBL_EFI_AVB_PARTITION;
 ```
 
@@ -147,7 +148,7 @@ the number of bytes copied into the buffer pointed by `BaseName`.
 
 A pointer to a buffer of `BaseNameLen` bytes available for the implementation to
 copy the UTF-8 slotless partition name (e.g `boot` for `boot_a`). A null
-terminator is not required be included.
+terminator is not required to be included.
 
 ### Parameters
 
@@ -155,17 +156,22 @@ terminator is not required be included.
 
 A pointer to the `GBL_EFI_AVB_PROTOCOL` instance.
 
-#### NumberOfPartitions
+#### NumPartitions
 
 Number of `Partitions` available to be filled by the FW. Must be updated to the
 number of partitions returned. If there are no extra partitions to be verified,
-`NumberOfPartitions` must be set to 0.
+`NumPartitions` must be set to 0.
 
 #### Partitions
 
 Pointer to an array of [`GBL_EFI_AVB_PARTITION`](#gbl_efi_avb_partition) with
-`NumberOfPartitions` elements, to be filled by the FW with additional partitions
-that GBL will load and verify.
+`NumPartitions` elements, to be filled by the FW with additional partitions that
+GBL will load and verify.
+
+#### Required
+
+Indicates the partition must be loaded and verified. If missing or not
+referenced by `vbmeta` structures, GBL fails to boot (`RED` boot status).
 
 ### Description
 
@@ -181,12 +187,12 @@ the firmware to handle device-specific partitions content via
 complete.
 
 For example, to provide N additional partitions, firmware must update the
-`NumberOfPartitions` to N and fill first N elements of `Partitions` following
-the [`GBL_EFI_AVB_PARTITION`](#gbl_efi_avb_partition) format. If no extra
-partitions are required to be verified, `NumberOfPartitions` must be set to 0 or
+`NumPartitions` to N and fill first N elements of `Partitions` following the
+[`GBL_EFI_AVB_PARTITION`](#gbl_efi_avb_partition) format. If no extra partitions
+are requested to be verified, `NumPartitions` must be set to 0 or
 `EFI_UNSUPPORTED` is returned.
 
-If a requested partition does not have a corresponding hash descriptor in
+If a required partition does not have a corresponding hash descriptor in
 `vbmeta` or chained partition then it cannot be verified. GBL will treat it the
 following way:
 
@@ -199,7 +205,7 @@ following way:
 | --- | --- |
 | `EFI_SUCCESS` | Successfully provided additional partitions to verify |
 | `EFI_UNSUPPORTED` | No extra partitions need to be verified |
-| `EFI_BUFFER_TOO_SMALL` | Provided list of `Partitions` is too small; `NumberOfPartitions` has been updated with the required amount. GBL will call this method again with extended `Partitions`. |
+| `EFI_BUFFER_TOO_SMALL` | Provided list of `Partitions` is too small; `NumPartitions` has been updated with the required amount. GBL will call this method again with extended `Partitions`. |
 | `EFI_BAD_BUFFER_SIZE` | One of provided `Partition.NameLen` values is not sufficient to hold the partition name. GBL will fail to boot. |
 
 ## GBL_EFI_AVB_PROTOCOL.ReadDeviceStatus()
@@ -630,9 +636,10 @@ STATIC CONST GBL_EFI_AVB_BOOT_COLOR GBL_EFI_AVB_BOOT_COLOR_RED_EIO = 0x1 << 4;
 
 ##### GBL_EFI_AVB_BOOT_COLOR_RED
 
-Flag indicating that verification failed (including fatal errors on an unlocked
-device). A corresponding notification [must][boot_flow_red] be shown to inform
-the user that no valid OS is detected. Boot cannot proceed.
+Flag indicating verification failure, including fatal errors on unlocked devices
+and missing required partitions on locked devices. A corresponding notification
+[must][boot_flow_red] be shown to inform the user that no valid OS was detected.
+Boot cannot proceed.
 
 ##### GBL_EFI_AVB_BOOT_COLOR_ORANGE
 
@@ -719,8 +726,8 @@ Points to a buffer containing the loaded partition data of `DataSize` bytes.
 typedef struct {
   GBL_EFI_AVB_BOOT_COLOR             ColorFlags;
   CONST CHAR8                        *Digest;
-  UINTN                              NumLoadedPartitions;
-  CONST GBL_EFI_AVB_LOADED_PARTITION *LoadedPartitions;
+  UINTN                              NumPartitions;
+  CONST GBL_EFI_AVB_LOADED_PARTITION *Partitions;
   UINTN                              NumProperties;
   CONST GBL_EFI_AVB_PROPERTY         *Properties;
   UINT32                             Reserved[8];
@@ -750,18 +757,16 @@ See the corresponding section above for more details.
 Points to null-terminated UTF-8 hex string with the result digest calculated by
 the `libavb`.
 
-##### NumLoadedPartitions
+##### NumPartitions
 
-The number of loaded partitions referenced by the `LoadedPartitions` array. May
-be `0` if no extra partitions were requested or if verification fails (so `RED`
-state color).
+The number of verified partitions referenced by the `Partitions` array. May be
+`0` if verification fails (so `RED` state color).
 
-##### LoadedPartitions
+##### Partitions
 
-Pointer to an array of `NumLoadedPartitions` `GBL_EFI_AVB_LOADED_PARTITION`
-items containing the loaded data for extra partitions that were requested by
-[`ReadPartitionsToVerify()`][readpartitionstoverify]. May be `NULL` if no extra
-partitions are requested or if verification fails (so `RED` state color).
+Pointer to an array of `NumPartitions` `GBL_EFI_AVB_LOADED_PARTITION` items
+containing the loaded data for verified partitions. May be `NULL` if
+verification fails (so `RED` state color).
 
 ##### NumProperties
 
@@ -799,7 +804,7 @@ used for:
 
 1. Update the root of trust along with the device state.
 2. Handle anti-tampering mechanisms.
-3. Handle device-specific partitions data requested via
+3. Handle default and device-specific partitions data requested via
    [`ReadPartitionsToVerify()`][readpartitionstoverify].
 4. Display the appropriate UI and obtaining user confirmation for states
    that may affect the device's security guarantees.
