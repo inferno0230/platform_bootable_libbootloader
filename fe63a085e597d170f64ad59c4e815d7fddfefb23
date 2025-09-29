@@ -359,6 +359,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b75aaf2f_9a061cc5",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-29T13:29:02Z",
+      "side": 1,
+      "message": "let\u0027s say we add a new boot mode protocol:\n\n```c\nenum GBL_EFI_BOOT_MODE { /**/ };\n\nstruct GBL_EFI_BOOT_MODE_PROTOCOL {\n\tuint64_t revision;\n\tEFI_STATUS get_one_shot_boot_mode(self, GBL_EFI_BOOT_MODE* out);\n}\n```\n\nwhat should we do when the boot mode specified by the BCB is different from the protocol specified one? Should we always let the protocol method to override the BCB command?\n\nIf BCB says to boot to bootloader, but boot_mode_protocol says to boot to normal, do we somehow combine the two value, for example \"boot to bootloader if any of BCB OR boot_mode_protocol specifies the _BOOTLOADER_ boot mode\".",
+      "parentUuid": "58baea6f_85d12fe3",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 63
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bbd29dc_7634354c",
         "filename": "gbl/libgbl/src/misc.rs",
         "patchSetId": 21
