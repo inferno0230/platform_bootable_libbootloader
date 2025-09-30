@@ -361,11 +361,6 @@ pub mod gbl_efi_fastboot {
             unimplemented!()
         }
 
-        /// Protocol<'_, GblFastbootProtocol>::should_stop_in_fastboot.
-        pub fn should_stop_in_fastboot(&self) -> bool {
-            unimplemented!()
-        }
-
         /// Protocol<'_, GblFastbootProtocol>::set_lock()`
         pub fn set_lock(&self, _: bool, _: bool) -> Result<()> {
             unimplemented!()
