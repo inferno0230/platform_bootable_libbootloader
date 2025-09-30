@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f153b2_05eb8280",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-30T17:37:04Z",
+      "side": 1,
+      "message": "Could you please add a TODO to revisit the fact we only consider `rollback_index_location` from main vbmeta here skipping the chained partitions index?",
+      "revId": "29492ca0a3ce31999ce191b656b2f0af9dcb78ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
