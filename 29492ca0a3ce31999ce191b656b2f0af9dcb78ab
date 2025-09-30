@@ -16,6 +16,23 @@
       "message": "Could you please add a TODO to revisit the fact we only consider `rollback_index_location` from main vbmeta here skipping the chained partitions index?",
       "revId": "29492ca0a3ce31999ce191b656b2f0af9dcb78ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8595d38a_0c1db5f0",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-30T17:44:12Z",
+      "side": 1,
+      "message": "Let\u0027s return the `core::result::Result\u003cOption\u003cu64\u003e, VbmetaVerifyError\u003e` here to allow the caller side to differentiate between `not found` and `header verification failed` cases?",
+      "revId": "29492ca0a3ce31999ce191b656b2f0af9dcb78ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
