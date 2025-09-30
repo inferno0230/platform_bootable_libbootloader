@@ -405,37 +405,42 @@ pub mod gbl_efi_fastboot {
     pub type Var = MockVar;
 }
 
-/// Mock gbl_efi_ab_slot
-pub mod gbl_efi_ab_slot {
+/// Mock gbl_efi_bootloader_metadata
+pub mod gbl_efi_bootloader_metadata {
     use super::*;
-    use efi::protocol::gbl_efi_ab_slot::GblSlot;
-    use efi_types::{GblEfiBootMode, GblEfiSlotMetadataBlock};
+    use efi::protocol::gbl_efi_bootloader_metadata::GblSlot;
+    use efi_types::{GblEfiBootModeOverride, GblEfiSlotMetadataBlock};
 
     mock! {
-        /// Mock of [GblABSlotProtocol]
-        pub GblABSlotProtocol {
-            /// Mock of GblABSlotProtocol::get_slot_info.
+        /// Mock of [GblBootloaderMetadataProtocol]
+        pub GblBootloaderMetadataProtocol {
+            /// Mock of GblBootloaderMetadataProtocol::get_slot_info.
             pub fn get_slot_info(&mut self, idx: u8) -> Result<GblSlot>;
 
-            /// Mock of GblABSlotProtocol::get_current_slot.
+            /// Mock of GblBootloaderMetadataProtocol::get_current_slot.
             pub fn get_current_slot(&self) -> Result<GblSlot>;
 
-            /// Mock of GblABSlotProtocol::load_boot_data.
+            /// Mock of GblBootloaderMetadataProtocol::load_boot_data.
             pub fn load_boot_data(&self) -> Result<GblEfiSlotMetadataBlock>;
 
-            /// Mock of GblABSlotProtocol::set_active_slot.
+            /// Mock of GblBootloaderMetadataProtocol::set_active_slot.
             pub fn set_active_slot(&self, idx: u8) -> Result<()>;
 
-            /// Mock of GblABSlotProtocol::set_boot_mode.
-            pub fn set_boot_mode(&self, mode: GblEfiBootMode) -> Result<()>;
+            /// Mock of GblBootloaderMetadataProtocol::get_boot_mode_override.
+            pub fn get_boot_mode_override(&self) -> Result<GblEfiBootModeOverride>;
+        }
+    }
 
-            /// Mock of GblABSlotProtocol::get_boot_mode.
-            pub fn get_boot_mode(&self) -> Result<GblEfiBootMode>;
+    impl Versioned for MockGblBootloaderMetadataProtocol {
+        const REVISION: Revision = Revision { major: 0, minor: 2 };
+
+        fn revision(&self) -> Revision {
+            Self::REVISION
         }
     }
 
     /// Map to the libefi name so code under test can just use one name.
-    pub type GblABSlotProtocol = MockGblABSlotProtocol;
+    pub type GblBootloaderMetadataProtocol = MockGblBootloaderMetadataProtocol;
 }
 
 /// Mock gbl_efi_boot_memory
