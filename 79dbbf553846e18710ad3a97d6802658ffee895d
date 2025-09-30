@@ -69,6 +69,29 @@
       "parentUuid": "6515f1aa_6eecf034",
       "revId": "79dbbf553846e18710ad3a97d6802658ffee895d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b084cc58_b4dfaa43",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 20
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-30T20:43:57Z",
+      "side": 1,
+      "message": "@zyecheng@google.com I just realized that if the backend is trying to do something custom with an image e.g. unzip it before flashing, it might be convenient to allow them to access the full download buffer as scratch space, or potentially even modify the download buffer. Have we talked about this before? Sorry if so, it feels familiar but I can\u0027t remember :/\n\nWould this be feasible, e.g. if we also provide them with the total buffer size, or do you think this would break some assumptions in GBL?",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 59
+      },
+      "revId": "79dbbf553846e18710ad3a97d6802658ffee895d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
