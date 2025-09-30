@@ -25,7 +25,7 @@ use crate::{
     },
     gbl_println,
     misc::{read_bootloader_message_to, write_bootloader_message},
-    ops::PartitionBuffer,
+    ops::{BootModeOverride, PartitionBuffer},
     slots::Slot,
     GblOps, Result,
 };
@@ -564,16 +564,19 @@ pub fn android_main<'a, 'b, 'c, G: GblOps<'a, 'b>>(
     }
     gbl_println!(ops, "Boot mode from BCB: {boot_mode:?}");
 
+    let boot_mode_override = ops
+        .get_boot_mode_override()
+        .inspect_err(|e| {
+            gbl_println!(ops, "Failed to check hardware triggered boot mode override: {e}");
+            gbl_println!(ops, "Ignoring error and assuming not triggered");
+        })
+        .unwrap_or(None);
+    gbl_println!(ops, "Hardware triggered boot mode override: {boot_mode_override:?}");
+
     // Checks and enters fastboot.
     let result = &mut Default::default();
     if matches!(boot_mode, AndroidBootMode::BootloaderBootOnce)
-        || ops
-            .should_stop_in_fastboot()
-            .inspect_err(|e| {
-                gbl_println!(ops, "Warning: error while checking fastboot trigger ({:?})", e);
-                gbl_println!(ops, "Ignoring error and continuing with normal boot");
-            })
-            .unwrap_or(false)
+        || matches!(boot_mode_override, Some(BootModeOverride::Bootloader))
     {
         gbl_println!(ops, "Entering fastboot mode...");
         // TODO(b/430068343): Support designated buffers for `fastboot boot`.
@@ -597,7 +600,8 @@ pub fn android_main<'a, 'b, 'c, G: GblOps<'a, 'b>>(
         return Err(Error::UnexpectedReturn.into());
     }
 
-    let is_recovery = boot_mode.should_enter_recovery();
+    let is_recovery = boot_mode.should_enter_recovery()
+        || matches!(boot_mode_override, Some(BootModeOverride::Recovery));
     android_load_verify_fixup(ops, slot, is_recovery, boot_buffer)
 }
 
@@ -2040,14 +2044,28 @@ androidboot.veritymode.managed=yes
     }
 
     #[test]
-    fn test_android_main_enter_fastboot_via_should_stop_in_fastboot() {
+    fn test_android_main_enter_fastboot_via_get_boot_mode_override() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
         storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
         let mut ops = default_test_gbl_ops(&storage);
-        ops.stop_in_fastboot = Some(Ok(true));
+        ops.boot_mode_override = Some(BootModeOverride::Bootloader);
         test_fastboot_is_triggered(&mut ops);
+    }
+
+    #[test]
+    fn test_android_main_enter_recovery_mode_via_get_boot_mode_override() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
+        storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
+        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        let mut ops = default_test_gbl_ops(&storage);
+        ops.boot_mode_override = Some(BootModeOverride::Recovery);
+        let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let (ramdisk, _, kernel, _) =
+            android_main(&mut ops, load_buffer.as_mut().into(), |_| {}).unwrap();
+        checks_loaded_v2_slot_a_recovery_mode(ramdisk, kernel)
     }
 
     #[test]
@@ -2056,7 +2074,7 @@ androidboot.veritymode.managed=yes
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
         storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
         let mut ops = default_test_gbl_ops(&storage);
-        ops.stop_in_fastboot = Some(Ok(true));
+        ops.boot_mode_override = Some(BootModeOverride::Bootloader);
         ops.current_slot = Some(Ok(slot('a')));
 
         let listener: SharedTestListener = Default::default();
@@ -2098,7 +2116,7 @@ androidboot.veritymode.managed=yes
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
         storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
         let mut ops = default_test_gbl_ops(&storage);
-        ops.stop_in_fastboot = Some(Ok(true));
+        ops.boot_mode_override = Some(BootModeOverride::Bootloader);
         ops.current_slot = Some(Ok(slot('a')));
 
         let general = &mut AlignedBuffer::new(64 * 1024 * 1024, KERNEL_ALIGNMENT);
@@ -2153,7 +2171,7 @@ androidboot.veritymode.managed=yes
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
         let mut ops = default_test_gbl_ops(&storage);
-        ops.stop_in_fastboot = Some(Ok(true));
+        ops.boot_mode_override = Some(BootModeOverride::Bootloader);
         ops.current_slot = Some(Ok(slot('a')));
 
         let listener: SharedTestListener = Default::default();
@@ -2207,7 +2225,7 @@ androidboot.veritymode.managed=yes
         let mut ops = default_test_gbl_ops(&storage);
         ops.get_partition_buffer_handler = Some(&get_partition_buffer_handler);
         ops.sync_partition_buffer_handler = Some(&mut sync_partition_buffer_handler);
-        ops.stop_in_fastboot = Some(Ok(true));
+        ops.boot_mode_override = Some(BootModeOverride::Bootloader);
         ops.current_slot = Some(Ok(slot('a')));
 
         let listener: SharedTestListener = Default::default();
@@ -2268,7 +2286,7 @@ androidboot.veritymode.managed=yes
         let mut ops = default_test_gbl_ops(&storage);
         ops.get_partition_buffer_handler = Some(&get_partition_buffer_handler);
         ops.sync_partition_buffer_handler = Some(&mut sync_partition_buffer_handler);
-        ops.stop_in_fastboot = Some(Ok(true));
+        ops.boot_mode_override = Some(BootModeOverride::Bootloader);
         ops.current_slot = Some(Ok(slot('a')));
 
         let listener: SharedTestListener = Default::default();

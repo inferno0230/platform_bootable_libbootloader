@@ -119,10 +119,6 @@ pub trait GblOps<'a, 'd> {
         "\n"
     }
 
-    /// This method can be used to implement platform specific mechanism for deciding whether boot
-    /// should abort and enter Fastboot mode.
-    fn should_stop_in_fastboot(&mut self) -> Result<bool, Error>;
-
     /// Reboots the system into the last set boot mode.
     ///
     /// The method is not expected to return. Errors should be handled internally by the
@@ -643,10 +639,6 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         self.ops.console_out()
     }
 
-    fn should_stop_in_fastboot(&mut self) -> Result<bool, Error> {
-        self.ops.should_stop_in_fastboot()
-    }
-
     fn reboot(&mut self) {
         self.ops.reboot()
     }
@@ -1037,9 +1029,6 @@ pub(crate) mod test {
         /// fake storage, so that we can more accurately test our storage implementation.
         pub avb_ops: AvbTestOps<'static>,
 
-        /// Value returned by `should_stop_in_fastboot`.
-        pub stop_in_fastboot: Option<Result<bool, Error>>,
-
         /// For returned by `fn get_zbi_bootloader_files_buffer()`
         #[cfg(feature = "fuchsia")]
         pub zbi_bootloader_files_buffer: Vec<u8>,
@@ -1245,10 +1234,6 @@ pub(crate) mod test {
     impl<'a, 'd> GblOps<'a, 'd> for FakeGblOps<'a, 'd> {
         fn console_out(&mut self) -> Option<&mut dyn Write> {
             Some(self)
-        }
-
-        fn should_stop_in_fastboot(&mut self) -> Result<bool, Error> {
-            self.stop_in_fastboot.unwrap_or(Ok(false))
         }
 
         fn reboot(&mut self) {
