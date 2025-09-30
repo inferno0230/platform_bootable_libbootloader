@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d38fbf7_1d94bd8b",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-30T00:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4883f6f_83ce6f43",
+      "range": {
+        "startLine": 562,
+        "startChar": 4,
+        "endLine": 562,
+        "endChar": 42
+      },
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c602852e_d4ed9970",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-09-29T17:47:38Z",
       "side": 1,
       "message": "It may be helpful to add a `Warning:` prefix to this comment and reword to remove the pronouns for clarity.\n\nWarning: The *Sender* parameter should only be used for commands that are `CUSTOM_IMPL`. Using *Sender* to send messages for commands that are `PROHIBITED` or `DEFAULT_IMPL` will result in undefined behavior, incorrect output, or will leave the fastboot protocol in a bad state.",
+      "range": {
+        "startLine": 629,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 20
+      },
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469c0cf0_3cd3f360",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-30T00:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c602852e_d4ed9970",
       "range": {
         "startLine": 629,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c1951b_eb70e312",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-30T00:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bcbcddb_ed658b8f",
+      "range": {
+        "startLine": 633,
+        "startChar": 45,
+        "endLine": 634,
+        "endChar": 53
+      },
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ede37ea_d6d07de0",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-09-29T17:47:38Z",
       "side": 1,
       "message": "Reword: caller should send either an OKAY or a FAIL",
+      "range": {
+        "startLine": 639,
+        "startChar": 74,
+        "endLine": 640,
+        "endChar": 26
+      },
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238ddcad_cd9cd260",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-30T00:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ede37ea_d6d07de0",
       "range": {
         "startLine": 639,
         "startChar": 74,
@@ -144,6 +240,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6693feec_238f27b2",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-30T00:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "378ad3e0_d20b54fb",
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70b823a9_7985e945",
@@ -157,6 +271,30 @@
       "writtenOn": "2025-09-29T23:35:52Z",
       "side": 1,
       "message": "Nit: send a generic error message.",
+      "range": {
+        "startLine": 695,
+        "startChar": 42,
+        "endLine": 695,
+        "endChar": 68
+      },
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "605f7a2f_401f124e",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 17
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-30T00:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70b823a9_7985e945",
       "range": {
         "startLine": 695,
         "startChar": 42,
@@ -190,6 +328,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d09c58_5195303d",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-30T00:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "407cd5b3_fc03129a",
+      "range": {
+        "startLine": 514,
+        "startChar": 34,
+        "endLine": 514,
+        "endChar": 40
+      },
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8e23cfd_93a8f3db",
@@ -203,6 +365,30 @@
       "writtenOn": "2025-09-29T23:37:12Z",
       "side": 1,
       "message": "I think it might be slightly more readable to put this directly next to `PROTECTED_FASTBOOT_COMMANDS` since they\u0027re closely related.\n\nAlternatively, it may not be necessary to define the list as an external constant, I think the point on some earlier comments was that we want these commands to be documented somehow so one way to do that is to define them as constants at the *protocol* definition.\n\nI\u0027m not sure that\u0027s totally necessary myself, since I don\u0027t see any case where the firmware developer would want to refer to these commands in their own code i.e. it\u0027s just informational for them.\n\nI think my ideal case would be to use [IfThisThenThat](http://go/gerrit-ifthisthenthat) to wrap the list here and in the readme so that Gerrit warns us if they get out of sync. e.g. something like this? (Untested - I\u0027m not 100% sure that our markdown renderer allows HTML comments like this)\n\n```\n# \u003d\u003d\u003d readme file \u003d\u003d\u003d\nCommands that cannot be overridden:\n\n\u003c!-- LINT.IfChange --\u003e\n* `continue`\n* `download`\n... etc ...\n\u003c!-- LINT.ThenChange(/gbl/libfastboot/src/lib.rs) --\u003e\n\n# \u003d\u003d\u003d this file \u003d\u003d\u003d\nfn is_protected_command(...) {\n  const PROTECTED_COMMANDS \u003d [\n    // LINT.IfChange\n    c\"continue\",\n    c\"download\",\n    ... etc ...\n    // LINT.ThenChange(/gbl/docs/gbl_efi_fastboot_protocol.md)\n  ];\n  ... check against PROTECTED_COMMANDS ...\n}\n```",
+      "range": {
+        "startLine": 1142,
+        "startChar": 3,
+        "endLine": 1142,
+        "endChar": 23
+      },
+      "revId": "8e4ff83e72126aff9d74934442852d3deccf2fc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2169473_5ca8513a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 17
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-30T00:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e23cfd_93a8f3db",
       "range": {
         "startLine": 1142,
         "startChar": 3,

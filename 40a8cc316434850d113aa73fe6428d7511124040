@@ -278,6 +278,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb643e4_e3bcc896",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-30T00:09:28Z",
+      "side": 1,
+      "message": "Talked with Dov about this change. Even though it is not necessary with recent changes since it was simplified. We still agreed that more explicit code would be benefitial.\nChanged return type to contain `CommandExecType` and caller decides on logic based on this values.",
+      "parentUuid": "250ecf9b_8aa69c44",
+      "range": {
+        "startLine": 1055,
+        "startChar": 5,
+        "endLine": 1055,
+        "endChar": 15
+      },
+      "revId": "40a8cc316434850d113aa73fe6428d7511124040",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15bfcac9_c099d0ba",
@@ -291,6 +315,30 @@
       "writtenOn": "2025-09-25T21:38:00Z",
       "side": 1,
       "message": "See above statement about return type of `command_exec`.",
+      "range": {
+        "startLine": 1123,
+        "startChar": 4,
+        "endLine": 1126,
+        "endChar": 5
+      },
+      "revId": "40a8cc316434850d113aa73fe6428d7511124040",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b19fd3c_5136c13a",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-30T00:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15bfcac9_c099d0ba",
       "range": {
         "startLine": 1123,
         "startChar": 4,
