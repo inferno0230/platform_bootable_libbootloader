@@ -167,6 +167,23 @@
       },
       "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82b2611_80e269ae",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-30T18:52:51Z",
+      "side": 1,
+      "message": "I think we should add `@static_assertions` and do:\n\n```\nstatic_assertions::const_assert!(\n    BootloaderMessage::SIZE_BYTES \u003e\u003d core::mem::size_of::\u003cBootloaderMessage\u003e()\n);\n```\n\nright after `BootloaderMessage` struct.",
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
