@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8660552_33722fed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-30T00:27:52Z",
+      "side": 1,
+      "message": "LGTM thanks!\n\n+cc @dimorinny@google.com FYI, let us know if you think this will not satisfy the vendor requests for overriding fastboot commands",
+      "revId": "79dbbf553846e18710ad3a97d6802658ffee895d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
