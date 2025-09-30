@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "19c07b75_4fb0ab65",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-30T14:47:41Z",
+      "side": 1,
+      "message": "Thanks Andrew, reasonable note, created a [bug](https://b.corp.google.com/issues/448364431) to follow up later.",
+      "parentUuid": "1a7f22cb_2d71a083",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 24
+      },
+      "revId": "c9470149bef1378002171618915901e287e80513",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5e4b4658_34961195",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 21
@@ -184,6 +208,24 @@
       "side": 1,
       "message": "Ack, will check and follow up if required.",
       "parentUuid": "45254899_c95d82af",
+      "revId": "c9470149bef1378002171618915901e287e80513",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5add353a_22b7e436",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-30T14:47:41Z",
+      "side": 1,
+      "message": "Thanks Andrew, reasonable note, created a [bug](https://b.corp.google.com/issues/448363880) to follow up later.",
+      "parentUuid": "66c3505a_e87919ba",
       "revId": "c9470149bef1378002171618915901e287e80513",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
