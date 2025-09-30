@@ -455,6 +455,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f906653_119f615e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-30T03:20:28Z",
+      "side": 1,
+      "message": "Thanks for the suggestions. I like the suggestion to rename the protocol to a general name. \nAs the protocol not only selects the boot target / slot, it also modifies persistent states such as the boot slot, how about name like `BootloaderMetadataProtocol` or `BootloaderConfigurationProtocol`.\n\n```\nenum GBL_EFI_BOOT_TARGET_OVERRIDE {\n    GBL_EFI_BOOT_TARGET_OVERRIDE_NO_OVERRRIDE \u003d 0,\n    GBL_EFI_BOOT_TARGET_OVERRIDE_FASTBOOT,\n    GBL_EFI_BOOT_TARGET_OVERRIDE_RECOVERY,\n    // Any other modes we care about?\n};\n\nstruct GBL_EFI_BOOTLOADER_PROTOCOL {\n    uint64_t revision;\n    /* get boot slot metadata methods */\n    EFI_STATUS load_boot_data(...);\n    EFI_STATUS get_slot_info(...);\n    /* get/set boot slot methods */\n    EFI_STATUS get_current_slot(...);\n    EFI_STATUS set_active_slot(...);\n    /* Boot mode override methods */\n    EFI_STATUS get_boot_target_override(self*, GBL_EFI_BOOT_TARGET_OVERRRIDE *out);\n};\n```",
+      "parentUuid": "aafb4d80_6bc4a86d",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 63
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bbd29dc_7634354c",
         "filename": "gbl/libgbl/src/misc.rs",
         "patchSetId": 21
@@ -819,6 +843,30 @@
       "side": 1,
       "message": "I didn\u0027t address this in my earlier comment, but I also considered \"Why don\u0027t we just initialize it?\" As Yecheng points out, this may not hurt that much, and I would add that the compiler might well optimize it away since that value is never read. From a performance perspective, it\u0027s not a problem until we can measure that it is.\n\nHaving said that, the reason I did not recommend that approach is that I think it ultimately doesn\u0027t help us much. At the end of the day, we\u0027re still reading in bytes and we need to ensure that those are safe as a `BootloaderMessage`. The `unsafe` annotation around `assume_init()` calls this out as an area that requires extra attention. If we have a safe value to initialize the struct to, we could do that and remove `MaybeUninit`, `assume_init()`, and `unsafe`. But as soon as we overwrite the bytes in the struct with what we read in, the safety promised by the earlier initialization no longer applies. But without `MaybeUninit`, the compiler still thinks its assumptions about `BootloaderMessage` are valid. So we would avoid the `unsafe` keyword, but the code might well actually be less safe.\n\nI see your point about ensuring that the entire struct is initialized. I am not familiar enough with the code to say how concerned we should be about that; I\u0027ll leave that up to the other reviewers.",
       "parentUuid": "e8ed0b0e_ca79f4d8",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65da2077_973a90eb",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-30T03:20:28Z",
+      "side": 1,
+      "message": "\u003e Addressing my second point, do you think we can use general buffer in fastboot_mode/mod.rs to avoid stack allocation?\n\nyes\n\n\u003e Do all combinations of bytes that might possibly be read in result in valid values for the tyes in BootloaderRecord?\n\nyes. The contract we had between the bootloader and HLOS is that the `misc` partition should contain valid BootloaderMessage data. The BootloaderMessage is the on disk serialized format. We shall validate and parse the fields into rust enum if we were to read or modify the fields anyway. So on one hand the HLOS should validate the data before writing to `misc`, on the other hand the bootloader should validate it again after reading data out of `misc`.\n\n\u003e  If we have a safe value to initialize the struct to, we could do that and remove MaybeUninit, assume_init(), and unsafe. But as soon as we overwrite the bytes in the struct with what we read in, the safety promised by the earlier initialization no longer applies. \n\nThat\u0027s a great point!\n\n\u003e If BootloaderMessage continues to be 2k, I lean towards usingBootloaderMessage::new_zeroed().\n\nI think `BootloaderMessage` should continue to be fixed sized to 2K. What would happen in the future is that we would read other regions of the `misc` disk, the \"system\" section [32K:64K].\n\nHow large is \"too large\" for stack-allocation for GBL and Fuchsia. I feel like a 2K or even 32K buffer could comfortably live on stack of an Android device, and I agree this is almost premature optimization. But for Fuchsia platform do we have that much space to spare? (32K on stack)",
+      "parentUuid": "14c3a8a6_4222b3fd",
       "range": {
         "startLine": 46,
         "startChar": 3,
