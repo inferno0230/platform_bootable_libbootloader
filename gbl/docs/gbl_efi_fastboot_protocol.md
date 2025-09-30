@@ -664,7 +664,6 @@ Following commands can not be overridden:
 <!-- LINT.IfChange -->
 
 * `continue`
-* `download`
 * `fetch`
 * `getvar`
 * `reboot`
