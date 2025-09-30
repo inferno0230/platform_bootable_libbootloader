@@ -1,0 +1,172 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44756117_30c04dda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-30T16:30:42Z",
+      "side": 1,
+      "message": "LG just some minor nits, thanks!",
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6243895e_2e437528",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-30T16:30:42Z",
+      "side": 1,
+      "message": "nit: I think we might be able to elide these lifetimes since they aren\u0027t part of the output type, either by omitting the `\u003c\u0027a, \u0027b\u003e` entirely or using `\u003c\u0027_, \u0027_\u003e` lifetimes.",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e4cad6_57f47e37",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-30T16:30:42Z",
+      "side": 1,
+      "message": "nit: might as well derive `Eq` too as long as we\u0027re here",
+      "range": {
+        "startLine": 33,
+        "startChar": 29,
+        "endLine": 33,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "227ed688_332f10ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libmisc/src/lib.rs",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "#[derive(Copy, Clone, Debug, PartialEq, Eq)]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15f4ea4_a8c86884",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-30T16:30:42Z",
+      "side": 1,
+      "message": "I think we could use the debug printer here instead of switching on each case:\n\n```\nwrite!(f, \"AndroidBootMode::{:?}\", self);\n```\n\nOptionally, I\u0027m not sure the `AndroidBootMode` prefix is super important here so we could just do `{:?}`, but I don\u0027t really have a preference either way.",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b66423d2_0b4f9c65",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libmisc/src/lib.rs",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "        write!(f, \"AndroidBootMode::{:?}\", self)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad771926_f2d45fdb",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-30T16:30:42Z",
+      "side": 1,
+      "message": "optional: could this be `From` instead just to be a bit more idiomatic? e.g.\n\n```\nimpl From\u003cAndroidBootMode\u003e for \u0026\u0027static [u8] {  // (see below comment re: \u0026[u8])\n  ...\n}\n```",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fbdf094_a3925d4b",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-09-30T16:30:42Z",
+      "side": 1,
+      "message": "optional: it looks like the only usage of this immediately converts it to `\u0026[u8]` via `as_bytes()`, would it be feasible to return `\u0026static [u8]` here directly? If so, I think we could extract these hardcoded strings to `\u0026static [u8]` constants which would be nice just to make absolutely sure they\u0027re the exact same for both directions",
+      "range": {
+        "startLine": 76,
+        "startChar": 41,
+        "endLine": 76,
+        "endChar": 52
+      },
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
