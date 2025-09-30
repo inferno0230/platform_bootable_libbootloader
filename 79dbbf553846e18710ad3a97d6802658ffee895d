@@ -116,6 +116,30 @@
       },
       "revId": "79dbbf553846e18710ad3a97d6802658ffee895d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98f453f_9f8c9aa2",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 20
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-30T23:57:30Z",
+      "side": 1,
+      "message": "@zyecheng@google.com could you take a look at last patch. I\u0027ve added used/full size for download buffer. But I didn\u0027t seed 2 chunks you mentioned.\nLet me know if you think there might be issues with current change.",
+      "parentUuid": "fe2042c1_0ad8595b",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 59
+      },
+      "revId": "79dbbf553846e18710ad3a97d6802658ffee895d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
