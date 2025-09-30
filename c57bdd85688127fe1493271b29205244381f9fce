@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c756a001_0cd17872",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-09-30T14:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "280ac0f5_bc4b0ca8",
+      "revId": "c57bdd85688127fe1493271b29205244381f9fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb139e4a_5ec44f7d",
@@ -65,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73789ac_e8359d5e",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-09-30T14:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a85036ef_cf2919ef",
+      "range": {
+        "startLine": 473,
+        "startChar": 33,
+        "endLine": 473,
+        "endChar": 34
+      },
+      "revId": "c57bdd85688127fe1493271b29205244381f9fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7408ed45_10ac6b58",
@@ -78,6 +120,24 @@
       "writtenOn": "2025-09-16T14:47:35Z",
       "side": 1,
       "message": "nit: Could we also test result handover attributes such as `mode` and code/security inputs in unittests? Could be a TODO if not trivial to add now.",
+      "revId": "c57bdd85688127fe1493271b29205244381f9fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5dc1b9_a3355631",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-09-30T14:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7408ed45_10ac6b58",
       "revId": "c57bdd85688127fe1493271b29205244381f9fce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
