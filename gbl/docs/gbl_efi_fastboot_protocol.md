@@ -673,7 +673,7 @@ Following commands can not be overridden:
 * `reboot-recovery`
 * `set_active`
 * `upload`
-<!-- LINT.ThenChange(/gbl/libfastboot/src/lib.rs) -->
+<!-- LINT.ThenChange(gbl/libfastboot/src/lib.rs) -->
 
 ### Status Codes Returned
 

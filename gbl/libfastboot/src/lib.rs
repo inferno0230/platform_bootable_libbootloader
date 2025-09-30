@@ -123,7 +123,6 @@ fn is_protected_command<'a>(mut args: impl Iterator<Item = &'a CStr> + Clone) ->
     const PROTECTED_FASTBOOT_COMMANDS: &[&CStr] = &[
         // LINT.IfChange
         c"continue",
-        c"download",
         c"fetch",
         c"getvar",
         c"reboot",
@@ -132,7 +131,7 @@ fn is_protected_command<'a>(mut args: impl Iterator<Item = &'a CStr> + Clone) ->
         c"reboot-recovery",
         c"set_active",
         c"upload",
-        // LINT.ThenChange(/gbl/docs/gbl_efi_fastboot_protocol.md)
+        // LINT.ThenChange(gbl/docs/gbl_efi_fastboot_protocol.md)
     ];
 
     if let Some(cmd) = args.next() {
