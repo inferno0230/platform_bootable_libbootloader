@@ -190,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec267168_34f6d409",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-30T12:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed58d87c_19144e3e",
+      "range": {
+        "startLine": 551,
+        "startChar": 4,
+        "endLine": 576,
+        "endChar": 6
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd46d506_cf704b52",
@@ -467,6 +491,30 @@
       "side": 1,
       "message": "Thanks for the suggestions. I like the suggestion to rename the protocol to a general name. \nAs the protocol not only selects the boot target / slot, it also modifies persistent states such as the boot slot, how about name like `BootloaderMetadataProtocol` or `BootloaderConfigurationProtocol`.\n\n```\nenum GBL_EFI_BOOT_TARGET_OVERRIDE {\n    GBL_EFI_BOOT_TARGET_OVERRIDE_NO_OVERRRIDE \u003d 0,\n    GBL_EFI_BOOT_TARGET_OVERRIDE_FASTBOOT,\n    GBL_EFI_BOOT_TARGET_OVERRIDE_RECOVERY,\n    // Any other modes we care about?\n};\n\nstruct GBL_EFI_BOOTLOADER_PROTOCOL {\n    uint64_t revision;\n    /* get boot slot metadata methods */\n    EFI_STATUS load_boot_data(...);\n    EFI_STATUS get_slot_info(...);\n    /* get/set boot slot methods */\n    EFI_STATUS get_current_slot(...);\n    EFI_STATUS set_active_slot(...);\n    /* Boot mode override methods */\n    EFI_STATUS get_boot_target_override(self*, GBL_EFI_BOOT_TARGET_OVERRRIDE *out);\n};\n```",
       "parentUuid": "aafb4d80_6bc4a86d",
+      "range": {
+        "startLine": 581,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 63
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1723de9_91b2d55c",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-30T12:56:33Z",
+      "side": 1,
+      "message": "Move these changes to follow up change as this commit is growing too large and unreviewable.",
+      "parentUuid": "6f906653_119f615e",
       "range": {
         "startLine": 581,
         "startChar": 4,
@@ -915,6 +963,30 @@
       "side": 1,
       "message": "In other words, we should explicitly zero initialize the `bcb` buffer (boot_buffer.generic) before writing anything to it? Would this be sufficient?",
       "parentUuid": "ce7e3484_b4c39b49",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38237b9_37d8474f",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-09-30T12:56:33Z",
+      "side": 1,
+      "message": "Done\n\nAlways explicitly zero initialize the `BootloaderMessage` buffer. As a result, remove all unsafe-blocks.",
+      "parentUuid": "7e74797c_c210830f",
       "range": {
         "startLine": 46,
         "startChar": 3,
