@@ -33,6 +33,24 @@
       "message": "@sergiip@google.com - can we also make the download command be overridable?",
       "revId": "79dbbf553846e18710ad3a97d6802658ffee895d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6515f1aa_6eecf034",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-09-30T04:45:18Z",
+      "side": 1,
+      "message": "Yes, but Yecheng pointed out that\n\u003e `CustomImpl` doesn\u0027t make sense for download/fetch/upload because our sender doesn\u0027t support custom DATA phase anyway. But it looks like it can be used as an alternative to Prohibited for sending custom FAIL message.",
+      "parentUuid": "e2d545ee_9a0c23f4",
+      "revId": "79dbbf553846e18710ad3a97d6802658ffee895d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
