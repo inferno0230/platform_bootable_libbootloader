@@ -123,7 +123,6 @@ fn is_protected_command<'a>(mut args: impl Iterator<Item = &'a CStr> + Clone) ->
     const PROTECTED_FASTBOOT_COMMANDS: &[&CStr] = &[
         // LINT.IfChange
         c"continue",
-        c"download",
         c"fetch",
         c"getvar",
         c"reboot",
