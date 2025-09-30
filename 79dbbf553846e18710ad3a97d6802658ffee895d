@@ -16,6 +16,23 @@
       "message": "LGTM thanks!\n\n+cc @dimorinny@google.com FYI, let us know if you think this will not satisfy the vendor requests for overriding fastboot commands",
       "revId": "79dbbf553846e18710ad3a97d6802658ffee895d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d545ee_9a0c23f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-09-30T02:04:35Z",
+      "side": 1,
+      "message": "@sergiip@google.com - can we also make the download command be overridable?",
+      "revId": "79dbbf553846e18710ad3a97d6802658ffee895d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
