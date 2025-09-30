@@ -229,6 +229,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b05be6a3_4c8b264e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-30T19:36:07Z",
+      "side": 1,
+      "message": "\u003e But, fn select_fit_configuration(...) would have be defined in this file itself\n\nYes, you\u0027re correct. If it turn to be a big amount of code, you can also decide to move it into separate `fit.rs` inside `android_boot` folder.\n\n\u003e ops.select_fit_configuration can\u0027t be called directly in libfit as it will cause a cyclic dependency between libfit and libgbl\n\nYes. I\u0027m sorry if my previous message wasn\u0027t fully on point. We should continue using use `ops.select_fit_configuration` in this file since `libfit` is for FIT-specific stuff only. What I meant is we can operate `libfit`-defined `FitConfiguration` structure in this file since `libgbl` naturally depends on `libfit`.",
+      "parentUuid": "47cac9d9_331242bf",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "446c075e_16bb6052",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 2
@@ -334,6 +352,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5511b2d8_5b74b6fd",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-30T19:36:07Z",
+      "side": 1,
+      "message": "\u003e is calling select_fit_configuration from libfit defined methods\n\nYou\u0027re right — `libfit` should not depend on `libgbl`.",
+      "parentUuid": "5d0bc29e_4f8ee335",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd0bfce8_0a29b86c",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 2
@@ -363,6 +399,24 @@
       "side": 1,
       "message": "Sounds good. Since fdt_get_property is already available, using iterator seems simpler than using fdt_stringlist_count and fdt_stringlist_get functions coming from libfdt.",
       "parentUuid": "fd0bfce8_0a29b86c",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc96c57b_5943f283",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-09-30T19:36:07Z",
+      "side": 1,
+      "message": "Agree",
+      "parentUuid": "192646a8_af63770e",
       "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
