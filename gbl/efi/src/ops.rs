@@ -14,18 +14,14 @@
 
 //! Implements [Gbl::Ops] for the EFI environment.
 
-use crate::{
-    efi,
-    efi_blocks::EfiGblDisk,
-    utils::{get_efi_fdt, wait_key_stroke},
-};
+use crate::{efi, efi_blocks::EfiGblDisk, utils::get_efi_fdt};
 use alloc::alloc::{alloc, handle_alloc_error, Layout};
 #[cfg(feature = "fuchsia")]
 use alloc::vec::Vec;
 use arrayvec::ArrayVec;
 use core::{
     ffi::CStr, fmt::Write, mem::MaybeUninit, num::NonZeroUsize, ops::DerefMut, ptr::null,
-    slice::from_raw_parts_mut, time::Duration,
+    slice::from_raw_parts_mut,
 };
 use efi::{
     efi_print, efi_println,
@@ -44,9 +40,11 @@ use efi::{
     EfiEntry,
 };
 use efi_types::{
-    EfiInputKey, GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus, GblEfiAvbProperty,
+    GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus, GblEfiAvbProperty,
     GblEfiAvbVerificationResult, GblEfiDeviceTreeMetadata, GblEfiFastbootMessageType,
-    GblEfiImageInfo, GblEfiVerifiedDeviceTree, GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL,
+    GblEfiImageInfo, GblEfiVerifiedDeviceTree, GBL_EFI_BOOT_MODE_OVERRIDE_BOOTLOADER,
+    GBL_EFI_BOOT_MODE_OVERRIDE_NONE, GBL_EFI_BOOT_MODE_OVERRIDE_RECOVERY,
+    GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL,
     GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
     GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED,
     GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION, GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP,
@@ -316,35 +314,6 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
     /// UEFI console uses \r\n newline.
     fn console_newline(&self) -> &'static str {
         "\r\n"
-    }
-
-    fn should_stop_in_fastboot(&mut self) -> Result<bool> {
-        match self
-            .efi_entry
-            .system_table()
-            .boot_services()
-            .find_first_and_open::<GblFastbootProtocol>()
-            .map(|v| v.should_stop_in_fastboot())
-        {
-            // If protocol is not implemented or unsupported, provides a built-in mechanism of
-            // stopping in fastboot by pressing f key from the console.
-            Err(Error::NotFound) | Err(Error::Unsupported) => {
-                efi_println!(self.efi_entry, "Press 'f' to enter fastboot");
-                let pred = |key: EfiInputKey| key.unicode_char == b'f' as _;
-                let res = wait_key_stroke(self.efi_entry, pred, Duration::from_secs(2))
-                    .inspect_err(|e| efi_println!(self.efi_entry, "Failed to wait for key: {e}"));
-                res.is_ok_and(|v| v).then(|| efi_println!(self.efi_entry, "'f' pressed"));
-                res
-            }
-            Err(e) => {
-                efi_println!(
-                    self.efi_entry,
-                    "Error when checking should_stop_in_fastboot: {e}, Continues."
-                );
-                Ok(false)
-            }
-            v => return v,
-        }
     }
 
     /// Reboots the system into the last set boot mode.
@@ -899,7 +868,36 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
     }
 
     fn get_boot_mode_override(&mut self) -> Result<Option<BootModeOverride>> {
-        Ok(None)
+        match self.open_boot_target_protocol().and_then(|p| p.get_boot_mode_override()) {
+            Ok(GBL_EFI_BOOT_MODE_OVERRIDE_NONE) => Ok(None),
+            Ok(GBL_EFI_BOOT_MODE_OVERRIDE_BOOTLOADER) => Ok(Some(BootModeOverride::Bootloader)),
+            Ok(GBL_EFI_BOOT_MODE_OVERRIDE_RECOVERY) => Ok(Some(BootModeOverride::Recovery)),
+            Ok(v) => {
+                efi_println!(self.efi_entry, "Unexpected GBL_EFI_BOOT_MODE_OVERRIDE value: {v:?}");
+                Err(Error::InvalidInput)
+            }
+            // If protocol method is not implemented or unsupported, provides a built-in mechanism
+            // of stopping in fastboot by pressing f key from the console.
+            #[cfg(feature = "gbl_dev")]
+            Err(Error::NotFound | Error::Unsupported) => {
+                use crate::utils::wait_key_stroke;
+                use core::time::Duration;
+                efi_println!(self.efi_entry, "Press 'f' to enter fastboot");
+                let pred = |key: efi_types::EfiInputKey| key.unicode_char == b'f' as _;
+                match wait_key_stroke(self.efi_entry, pred, Duration::from_secs(2)) {
+                    Ok(true) => {
+                        efi_println!(self.efi_entry, "'f' pressed");
+                        Ok(Some(BootModeOverride::Bootloader))
+                    }
+                    Ok(false) => Ok(None),
+                    Err(e) => {
+                        efi_println!(self.efi_entry, "wait_key_stroke failed: {e}");
+                        Err(e)
+                    }
+                }
+            }
+            Err(e) => Err(e),
+        }
     }
 
     fn slots_metadata(&mut self) -> Result<SlotsMetadata> {
