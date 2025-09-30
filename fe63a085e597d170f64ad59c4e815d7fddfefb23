@@ -875,6 +875,30 @@
       },
       "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7e3484_b4c39b49",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-30T06:33:38Z",
+      "side": 1,
+      "message": "\u003e How large is \"too large\" for stack-allocation for GBL and Fuchsia. \n\nHere\u0027s some data for platforms that I know (from experiment):\n\n1. Q* UEFI firmware for pixel watch has about 210K stack space when running ABL.\n2. Public EDK prebuilt OVMF (from `apt-get install ovmf`) has round 100+k stack space.\n3. u-boot by default probably has multi MB stack space. I can run fasdtboot mode with unoptimized GBL no problem.\n\n32k might make things a little tight for cases such as 1 and 2.\n\nFor future products we can document stack space requirement. But it\u0027ll be great to keep existing prebuilts working if possible.\n\nWe have a utility macro [gbl_log_stack_usage](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/ops.rs;l\u003d641) for investigating stack usage at callsite.\n\n\n\u003e  But as soon as we overwrite the bytes in the struct with what we read in, the safety promised by the earlier initialization no longer applies. \n\nFrom rust\u0027s perspective, `BootloaderMessage` has `derive(zerocopy::FromBytes)`, which mandates that any bit pattern should be valid for its type. Thus my worry is the opposite: If future maintainers of `read_from_partition_sync` decide to allow partial read and and forget to update the code here, unfilled bytes will be left Uninit and it becomes undef behavior, i.e. compiler can choose any result when reading a `BootloaderMessage` to enable optimization. We could see different result even when reading the same instance. Though it\u0027ll still be a logic error when using a fixed initialized value, it won\u0027t be undef behavior and probably less damaging. I don\u0027t mean this change will necessarily happen. My point is if unsafe does bring unique benefit that other alternatives can\u0027t I think we should consider it. But otherwise there is no reason to introduce risks of undef.",
+      "parentUuid": "14c3a8a6_4222b3fd",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "fe63a085e597d170f64ad59c4e815d7fddfefb23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
