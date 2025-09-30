@@ -92,6 +92,30 @@
       },
       "revId": "79dbbf553846e18710ad3a97d6802658ffee895d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe2042c1_0ad8595b",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 20
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-09-30T21:37:34Z",
+      "side": 1,
+      "message": "Yes we can pass that information if it is helpful.\n\nOne thing to note is that GBL splits the download buffer into multiple chunks (currently 2) for parallel download/flash. If the buffer is provided from vendor, it may be different from what vendor may be expecting. But we can still pass the total size.",
+      "parentUuid": "b084cc58_b4dfaa43",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 59
+      },
+      "revId": "79dbbf553846e18710ad3a97d6802658ffee895d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
