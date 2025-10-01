@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03652d46_5fdb1a55",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-01T03:47:03Z",
+      "side": 1,
+      "message": "I hope we can elide these, but...\n\n```\nerror[E0658]: anonymous lifetimes in `impl Trait` are unstable\n\nhelp: add `#![feature(anonymous_lifetime_in_impl_trait)]` to the crate attributes to enable\n```\n\nThere might be a good reason that this is not allowed by default, but this just feels like noise to me that we cannot elide these lifetime markers D:",
+      "parentUuid": "6243895e_2e437528",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7e4cad6_57f47e37",
@@ -82,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45a1075_9ba1c691",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-01T03:47:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7e4cad6_57f47e37",
+      "range": {
+        "startLine": 33,
+        "startChar": 29,
+        "endLine": 33,
+        "endChar": 38
+      },
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a15f4ea4_a8c86884",
@@ -119,6 +167,30 @@
           ]
         }
       ],
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb87f4f_d31528cc",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-01T03:47:03Z",
+      "side": 1,
+      "message": "I actually felt the same way about this. I\u0027ll just remove Display here, and use the derived Debug trait for printing.",
+      "parentUuid": "a15f4ea4_a8c86884",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 10
+      },
       "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -169,6 +241,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4047f53d_f0390d50",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-01T03:47:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad771926_f2d45fdb",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96507d20_1f80bce4",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-01T03:47:03Z",
+      "side": 1,
+      "message": "I added the as_boot_command() methods because I originally thought it would be useful to print the boot commands ([u8] is more human readable than str)\nit\u0027s also cheaper to convert \u0026str to [u8] as there wouldn\u0027t be any utf-8 encoding failures.\n\nAs it turns out we only needed the derive(Debug) trait for printing, so add `Into\u003c\u0026[u8]\u003e` to convert to [u8] directly and remove the as_str() methods.",
+      "parentUuid": "4fbdf094_a3925d4b",
+      "range": {
+        "startLine": 76,
+        "startChar": 41,
+        "endLine": 76,
+        "endChar": 52
+      },
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f82b2611_80e269ae",
@@ -200,6 +320,24 @@
       "side": 1,
       "message": "\u003e `@static_assertions`\n\nI meant dependency in BUILD file.",
       "parentUuid": "f82b2611_80e269ae",
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ac6235_d4ea102b",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-01T03:47:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbb867d8_2d232cf0",
       "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
