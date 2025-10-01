@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c10008_624d80fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-01T00:00:51Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "4c234aae6f683b02a97a6afd67eb6cf7a1cc9c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d628c18c_22608b24",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-01T00:00:51Z",
+      "side": 1,
+      "message": "Protocol documentation file needs to be updated as well",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 59
+      },
+      "revId": "4c234aae6f683b02a97a6afd67eb6cf7a1cc9c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1908df2b_bb43a0ba",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-01T00:00:51Z",
+      "side": 1,
+      "message": "nit: update docs",
+      "range": {
+        "startLine": 530,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2b7ee37f_adb2a36f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/ops.rs",
+              "range": {
+                "startLine": 530,
+                "startChar": 0,
+                "endLine": 531,
+                "endChar": 0
+              },
+              "replacement": "    /// * `download`: The buffer containing the downloaded data.\n    /// * `download_used`: The number of bytes currently used in the `download` buffer.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4c234aae6f683b02a97a6afd67eb6cf7a1cc9c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
