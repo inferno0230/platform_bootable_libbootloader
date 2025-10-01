@@ -33,6 +33,29 @@
       "message": "If we want to change the protocol name to ensure it covers boot mode additions, I\u0027d prefer something more specific like `GblBootFlowProtocol` or `GblBootTargetProtocol` instead of `GblBootloaderMetadataProtocol`, since a wide range of things could be considered bootloader metadata.\n\nBut, I don\u0027t think `GblAbSlotProtocol` is too bad here. I\u0027d actually prefer to keep the name unless we plan to add other non-AB-related functionality, in which case making it more generic could be beneficial in the long term.",
       "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cc60b6_dfa20d42",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-01T19:47:16Z",
+      "side": 1,
+      "message": "Couple of nitpicking tweaks.\n\nWe can lift the match logic and turn it into the body of \n\n```\nimpl TryFrom\u003cGblEfiBootModeOverride\u003e for BootModeOverride {\n\t...\n}\n```\n\nNesting `Result` and `Option` feels unergonomic. What do you think about mapping errors to `None` but logging the error? The result would look something like\n\n```\nfn get_boot_mode_override(\u0026mut self) -\u003e Option\u003cBootModeOverride\u003e {\n\tself.open_bootloader_metadata_protocol().inspect_err(|_| efi_println!(self.entry, \"Error getting boot mode override: {e}\")).unwrap_or(GBL_EFI_BOOT_MODE_OVERRIDE_NONE).try_into().inspect_err(|o| efi_println!(self.entry, \"Unexpected boot mode override: {o}\").ok()\n}\n```",
+      "range": {
+        "startLine": 906,
+        "startChar": 1,
+        "endLine": 913,
+        "endChar": 5
+      },
+      "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
