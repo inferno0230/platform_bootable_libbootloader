@@ -16,6 +16,24 @@
       "message": "I wonder if someone still rely on this logic. Actually I think we may need to keep it for dev GBL flavor for cases where `AbSlotProtocol` isn\u0027t provided (dev boards). The easiest option to do so is to move this logic into `get_boot_mode_override` in EFI GblOps implementation.",
       "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096645d4_251cc6f9",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-01T16:03:46Z",
+      "side": 0,
+      "message": "+1 \u0027f\u0027 key over serial to stop in fastboot is a Fuchsia standard that we rely on pretty heavily in our infrastructure, and as Dmitrii mentioned can also be broadly useful on dev boards for Android or Fuchsia",
+      "parentUuid": "44cc1348_66e911da",
+      "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

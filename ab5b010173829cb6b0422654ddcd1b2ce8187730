@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78fac15_c6fd6a35",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-01T16:03:46Z",
+      "side": 1,
+      "message": "This is a bit of a niche corner-case, but what do we think should happen if the user issues `adb reboot bootloader` but then holds down the keys for a recovery boot?\n\nThe logic here favors \"bootloader\" over any other boot mode, but if we want to actually treat the override as the highest-priority indicator, it should probably be something like:\n\n```\nif boot_mode_override \u003d\u003d Some(BootModeOverride::Bootloader)\n  || (boot_mode_override.is_none() \u0026\u0026 boot_mode \u003d\u003d AndroidBootMode::BootloaderBootOnce)\n```\n\nBased on the \"override\" name, I think this is probably the more intuitive behavior, otherwise we should call out in the docs that fastboot always takes priority which feels a bit odd.",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 75
+      },
+      "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ca315d_a946a9cd",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-01T16:03:46Z",
+      "side": 1,
+      "message": "optional: this one might be OK since we\u0027ve already handled fastboot mode so there can\u0027t be a conflict? But it may be useful in general to extract to a helper function to avoid dependencies on which order we process these in, e.g. I\u0027m thinking something like this that can be used anywhere we make a boot mode decision:\n\n```\n// A bit annoying to have to define yet another boot mode enum,\n// maybe we could consolidate?\nenum BootMode {\n  Normal,\n  Fastboot,\n  Recovery\n};\n\nimpl From\u003cAndroidBootMode\u003e for BootMode {\n  fn from(...) {\n    match (self, self.should_enter_recovery) {\n      (Normal, false) \u003d\u003e BootMode::Normal\n      (BootloaderBootOnce, false) \u003d\u003e BootMode::Fastboot,\n      (_, true) \u003d\u003e BootMode::Recovery,\n    }\n  }\n}\n\nimpl From\u003cBootModeOverride\u003e for BootMode {\n  fn from(...) {\n    // 1-to-1 matching\n  }\n}\n\nfn get_final_boot_mode(\n    bcb_mode: \u0026AndroidBootMode,\n    override: \u0026Option\u003cBootModeOverride\u003e) -\u003e BootMode {\n  // override always takes priority\n  match override {\n    Some(override) \u003d\u003e override.into(),\n    None \u003d\u003e bcb_mode.into()\n  }\n}\n```\n\n(Though this is a bit much, depending on how complex this gets it may not be worth it)",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 74
+      },
+      "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
