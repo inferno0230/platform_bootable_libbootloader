@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "653c0586_38c5e092",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 24
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-01T15:21:22Z",
+      "side": 1,
+      "message": "Ah bummer thanks for trying anyway!",
+      "parentUuid": "03652d46_5fdb1a55",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "940180c57cb75b41abac2a09fe27ca115591302f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7e4cad6_57f47e37",
