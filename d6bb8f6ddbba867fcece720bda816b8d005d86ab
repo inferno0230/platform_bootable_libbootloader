@@ -70,6 +70,24 @@
       "parentUuid": "961dd43f_f95000b1",
       "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "246b8403_6fc194e1",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-01T16:52:59Z",
+      "side": 0,
+      "message": "\u003e I\u0027m thinking that the f trigger could still be useful for infra/testing/development but users will have to know and anticipate it exists to send the key in a narrow window, whereas dev builds print to console and delay so there\u0027s more of a user-facing indication of the feature.\n\nI considered this as well, but think if vendor want to have something like that on prod GBL they can always listen for any key inside their `get_boot_mode_override` implementation. Providing option not to do this check per every production boot seems also a reasonable option to provide.",
+      "parentUuid": "ba07d33d_4072669c",
+      "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
