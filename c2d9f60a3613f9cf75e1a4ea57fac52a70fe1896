@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0699d403_d49b43c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962190
+      },
+      "writtenOn": "2025-10-01T21:46:39Z",
+      "side": 1,
+      "message": "Unsafe Rust LGTM",
+      "revId": "c2d9f60a3613f9cf75e1a4ea57fac52a70fe1896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86759f83_ecaba130",
+        "filename": "gbl/protocol_integration/app/main.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1962190
+      },
+      "writtenOn": "2025-10-01T21:46:39Z",
+      "side": 1,
+      "message": "Should this be `EfiHandle`? They\u0027re the same type, but `libefi` uses the alias for `initialize`.",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0d7b7d4e_77ac4083",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/protocol_integration/app/main.rs",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "use efi_types::{EfiHandle, EfiStatus, EfiSystemTable, EFI_STATUS_PROTOCOL_ERROR, EFI_STATUS_SUCCESS};\n"
+            },
+            {
+              "path": "gbl/protocol_integration/app/main.rs",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    image_handle: EfiHandle,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c2d9f60a3613f9cf75e1a4ea57fac52a70fe1896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
