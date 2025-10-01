@@ -106,6 +106,24 @@
       "parentUuid": "246b8403_6fc194e1",
       "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92a94512_1a0b586f",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-01T23:52:26Z",
+      "side": 0,
+      "message": "\u003e Do techs just manually locate and re-flash the device every time this happens?\n\nI\u0027m not completely sure, but I assume the approach depends on how bad the device\u0027s state is, for example, using fastboot if available, FW-specific tools like QDL if fastboot isn’t accessible, or manual/remote methods as a last resort. Given that, I see the value in keeping it. Thanks for the additional context.",
+      "parentUuid": "b4f2a247_d2188b25",
+      "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
