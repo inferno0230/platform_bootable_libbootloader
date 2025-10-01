@@ -34,6 +34,24 @@
       "parentUuid": "44cc1348_66e911da",
       "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961dd43f_f95000b1",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-01T16:27:51Z",
+      "side": 0,
+      "message": "Ah sorry I misrembered our previous discussion. I thought this piece of logic (pause and wait key stroke) is not used anymore. Reading the previous discussion thread again, the previous consensus was that to keep this for dev build, but not for prod build?",
+      "parentUuid": "096645d4_251cc6f9",
+      "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
