@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec0066f_17b706a4",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-01T14:34:34Z",
+      "side": 1,
+      "message": "If we want to change the protocol name to ensure it covers boot mode additions, I\u0027d prefer something more specific like `GblBootFlowProtocol` or `GblBootTargetProtocol` instead of `GblBootloaderMetadataProtocol`, since a wide range of things could be considered bootloader metadata.\n\nBut, I don\u0027t think `GblAbSlotProtocol` is too bad here. I\u0027d actually prefer to keep the name unless we plan to add other non-AB-related functionality, in which case making it more generic could be beneficial in the long term.",
+      "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
