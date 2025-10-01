@@ -52,6 +52,24 @@
       "parentUuid": "096645d4_251cc6f9",
       "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba07d33d_4072669c",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-01T16:48:47Z",
+      "side": 0,
+      "message": "Yeah good point we don\u0027t want to incur an unconditional 2-second wait in the normal boot flow.\n\nWould it be feasible to do something like check for `f` with no delay in prod builds, and 2-second delay in dev builds? I\u0027m thinking that the `f` trigger could still be useful for infra/testing/development but users will have to know and anticipate it exists to send the key in a narrow window, whereas dev builds print to console and delay so there\u0027s more of a user-facing indication of the feature.",
+      "parentUuid": "961dd43f_f95000b1",
+      "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
