@@ -88,6 +88,24 @@
       "parentUuid": "ba07d33d_4072669c",
       "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f2a247_d2188b25",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-01T17:00:14Z",
+      "side": 0,
+      "message": "My main thinking is that for test infra purposes, it\u0027s incredibly useful to have a single common trigger to enter fastboot mode on any device - having to wire up a variety of GPIO pins based on each device\u0027s specific triggers does not scale well and isn\u0027t always feasible.\n\nHow does Android infra handle this kind of thing, e.g. if a bad build gets flashed during presubmit which breaks the `adb reboot bootloader` behavior? Do techs just manually locate and re-flash the device every time this happens? Having a common \"escape hatch\" to drop into the bootloader regardless of OS state can be super beneficial.",
+      "parentUuid": "246b8403_6fc194e1",
+      "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
