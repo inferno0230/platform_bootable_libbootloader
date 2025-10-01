@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dee16ad_deac08c0",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-01T00:06:59Z",
+      "side": 1,
+      "message": "Totally forgot about it.",
+      "parentUuid": "d628c18c_22608b24",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 59
+      },
+      "revId": "4c234aae6f683b02a97a6afd67eb6cf7a1cc9c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1908df2b_bb43a0ba",
@@ -78,6 +102,30 @@
           ]
         }
       ],
+      "revId": "4c234aae6f683b02a97a6afd67eb6cf7a1cc9c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b07326e8_86eeb78d",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-01T00:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1908df2b_bb43a0ba",
+      "range": {
+        "startLine": 530,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 50
+      },
       "revId": "4c234aae6f683b02a97a6afd67eb6cf7a1cc9c90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
