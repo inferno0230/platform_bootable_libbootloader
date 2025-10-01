@@ -67,6 +67,30 @@
       ],
       "revId": "c2d9f60a3613f9cf75e1a4ea57fac52a70fe1896",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd7289c8_eaa33469",
+        "filename": "gbl/protocol_integration/app/main.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-01T22:39:22Z",
+      "side": 1,
+      "message": "Yes, it should be `EfiHandle`. We make this same mistake in `efi/app/main.rs`, and I just copied the pattern. Will change in both.",
+      "parentUuid": "86759f83_ecaba130",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "c2d9f60a3613f9cf75e1a4ea57fac52a70fe1896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
