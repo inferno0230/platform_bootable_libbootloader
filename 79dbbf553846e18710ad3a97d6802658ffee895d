@@ -140,6 +140,30 @@
       },
       "revId": "79dbbf553846e18710ad3a97d6802658ffee895d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ce4675_4e982931",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 20
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-01T01:17:39Z",
+      "side": 1,
+      "message": "It\u0027s a GBL side logic: https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/efi/src/fastboot.rs;l\u003d353.\n\nThe change looks good.",
+      "parentUuid": "a98f453f_9f8c9aa2",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 59
+      },
+      "revId": "79dbbf553846e18710ad3a97d6802658ffee895d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0d11a3_d625eadf",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 22
+      },
+      "lineNbr": 3904,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-01T01:17:39Z",
+      "side": 1,
+      "message": "Let\u0027s make this 2k so we can test the difference between full buffer length and data size.",
+      "range": {
+        "startLine": 3904,
+        "startChar": 37,
+        "endLine": 3904,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "823cfb7e_f10cee9c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 3904,
+                "startChar": 0,
+                "endLine": 3905,
+                "endChar": 0
+              },
+              "replacement": "        let buffers \u003d vec![vec![0u8; KiB!(2)]; 1];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c77046c8db456c22fef98fb42bd53e5f47580f19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ac8090_9568dde9",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 22
+      },
+      "lineNbr": 3908,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-01T01:17:39Z",
+      "side": 1,
+      "message": "I would push the both value to the trace and test they are propagated correctly.",
+      "range": {
+        "startLine": 3907,
+        "startChar": 12,
+        "endLine": 3908,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ac4a049c_6789c74f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 3907,
+                "startChar": 0,
+                "endLine": 3909,
+                "endChar": 0
+              },
+              "replacement": "            download_trace.push((download.to_vec(), download_used));\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 3947,
+                "startChar": 0,
+                "endLine": 3948,
+                "endChar": 0
+              },
+              "replacement": "        assert_eq!(\n            download_trace,\n            vec![(download_data.to_vec(), download_data.len()), (vec![], 0)]\n        );\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c77046c8db456c22fef98fb42bd53e5f47580f19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
