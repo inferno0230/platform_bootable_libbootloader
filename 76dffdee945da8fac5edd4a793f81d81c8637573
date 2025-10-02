@@ -285,6 +285,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5166a44_c223dee1",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-02T17:28:45Z",
+      "side": 1,
+      "message": "Really? Do we not want to call the protocol method?",
+      "range": {
+        "startLine": 901,
+        "startChar": 4,
+        "endLine": 903,
+        "endChar": 5
+      },
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "125a2510_5039200b",
         "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
         "patchSetId": 8
