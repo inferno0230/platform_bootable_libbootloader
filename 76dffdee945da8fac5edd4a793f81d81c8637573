@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc63975_ddc77681",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-02T17:37:49Z",
+      "side": 1,
+      "message": "I honestly don\u0027t know the reason why it is stated this way. @dimorinny@google.com should we rephrase this paragraph after we remove the get/set boot mode methods?",
+      "parentUuid": "add856b7_13c49987",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 78
+      },
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9c12bc45_7185b4a9",
@@ -185,6 +209,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3f0a98_17fe053c",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-02T17:37:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e749a424_902df11e",
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5281c36_a1b9852c",
@@ -308,6 +350,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9ca9d5d_9ca24576",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-02T17:37:49Z",
+      "side": 1,
+      "message": "I only added stubs / fake implementations in this change. Main logic is added in the next commit.",
+      "parentUuid": "c5166a44_c223dee1",
+      "range": {
+        "startLine": 901,
+        "startChar": 4,
+        "endLine": 903,
+        "endChar": 5
+      },
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "125a2510_5039200b",
         "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
         "patchSetId": 8
@@ -319,6 +385,30 @@
       "writtenOn": "2025-10-02T17:02:42Z",
       "side": 1,
       "message": "Now that the protocol does have support for hardware reboot-to-fastboot could we replace the previous code with that?\n\nIf it\u0027s a pain though feel free to leave as-is and I can come back later",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 94
+      },
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c593b3de_2056dda6",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-02T17:37:49Z",
+      "side": 1,
+      "message": "hardware trigger is added to `zircon_check_enter_fastboot` in the next commit.",
+      "parentUuid": "125a2510_5039200b",
       "range": {
         "startLine": 157,
         "startChar": 4,

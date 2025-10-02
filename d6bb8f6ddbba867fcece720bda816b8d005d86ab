@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ec9d51_6e32d506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-02T17:37:49Z",
+      "side": 1,
+      "message": "excellent suggestion. I\u0027ll do that just now. This is not only useful for reviewer, but also useful for me as well. As I\u0027m doing a lot of bulk rename with `sed` and I also can lost track of what lines were changed.",
+      "parentUuid": "48d82d97_70e007f9",
+      "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bec0066f_17b706a4",
