@@ -1,0 +1,151 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b72d19b7_52af8281",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-02T10:53:44Z",
+      "side": 1,
+      "message": "nit: EDK2 style requires the asterisk in pointer declarations is bound to the variable name rather than the type.",
+      "fixSuggestions": [
+        {
+          "fixId": "94a8a448_034e3d79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_boot_target_protocol.md",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "    IN GBL_EFI_BOOT_TARGET_PROTOCOL  *Self,\n    OUT GBL_EFI_SLOT_METADATA_BLOCK  *Metadata\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_boot_target_protocol.md",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": "    IN GBL_EFI_BOOT_TARGET_PROTOCOL  *Self,\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_boot_target_protocol.md",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "    OUT GBL_EFI_SLOT_INFO            *Info\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_boot_target_protocol.md",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "    IN GBL_EFI_BOOT_TARGET_PROTOCOL  *Self,\n    OUT GBL_EFI_SLOT_INFO            *Info\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_boot_target_protocol.md",
+              "range": {
+                "startLine": 294,
+                "startChar": 0,
+                "endLine": 296,
+                "endChar": 0
+              },
+              "replacement": "    IN GBL_EFI_BOOT_TARGET_PROTOCOL  *Self,\n    IN UINT8                          Idx\n"
+            },
+            {
+              "path": "gbl/docs/gbl_efi_boot_target_protocol.md",
+              "range": {
+                "startLine": 342,
+                "startChar": 0,
+                "endLine": 344,
+                "endChar": 0
+              },
+              "replacement": "    IN GBL_EFI_BOOT_TARGET_PROTOCOL  *Self,\n    OUT UINT32                       *Mode\n"
+            }
+          ]
+        }
+      ],
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5281c36_a1b9852c",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-02T10:53:44Z",
+      "side": 1,
+      "message": "I guess we only need to keep `SlotCount` here? I\u0027m ok to remove it in the separate CL.",
+      "fixSuggestions": [
+        {
+          "fixId": "0a6d4178_8ee824fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_boot_target_protocol.md",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/docs/gbl_efi_boot_target_protocol.md",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa30dc48_273e7663",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-02T10:53:44Z",
+      "side": 1,
+      "message": "I guess we don\u0027t need `UnbootableReason`/`Priority`/`Tries` anymore? I\u0027m ok to remove it in the separate CL.",
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
