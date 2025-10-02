@@ -247,6 +247,30 @@
       },
       "revId": "4b0b1c42c0cc1e93ab6444c439ce0aa269e63e76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d57edef_3c9cd52e",
+        "filename": "gbl/libgbl/src/gbl_avb/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T23:29:53Z",
+      "side": 1,
+      "message": "Ah I see, I had thought that this exact buffer gets appended with the slot which seemed confusing, but that makes sense that it\u0027s a separate buffer but the restriction is just because we\u0027re using the same max length constant. Thanks!",
+      "parentUuid": "fb98d047_3ca0c429",
+      "range": {
+        "startLine": 78,
+        "startChar": 19,
+        "endLine": 78,
+        "endChar": 63
+      },
+      "revId": "4b0b1c42c0cc1e93ab6444c439ce0aa269e63e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
