@@ -141,6 +141,30 @@
       },
       "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e7eccfd_bb938c76",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-02T18:01:04Z",
+      "side": 1,
+      "message": "I think the flow you described, albeit weird, *is* the current behavior vendor bootloaders behave. so I think this is the more familiar behavior to developers, and also the safer choice, although weird.\n\nJust like `bootonce-bootloader` command is cleared by entering the bootloader,\n`boot-recovery` command is cleared by entering recovery mode.\n\nIf the device failed to enter bootloader / recovery, then the device would reset and retry the same boot mode again, until the slot retry count is exhausted and triggers the fallback slot. This makes the boot-recovery boot mode behave consistent with bootonce-bootloader.\n\nThis is also the safer choice for example:\n* say a failed partition upgrade triggers a reboot to recovery\n* User holds down the \"reboot bootloader\" button combo\n* boot-to-recovery is interrupt by a hardware boot-bootloader trigger\n* `fastboot continue` or `fastboot reboot` to exit bootloader\n* there are no guarantees that the device images are restored to a \"good\" state after exiting bootloader. The only way to check that the device is indeed \"fixed\" is to enter recovery, and let recovery runs its job and clear the \"boot-recovery\" command. Thus it made sense that the \"boot-recovery\" command persists until recovery can be entered successfully.",
+      "parentUuid": "d25eb611_0f0976bc",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 74
+      },
+      "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
