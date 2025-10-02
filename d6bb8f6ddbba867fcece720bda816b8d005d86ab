@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3eb1f5_0d6449d6",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-02T09:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec0066f_17b706a4",
+      "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5cc60b6_dfa20d42",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-10-01T19:47:16Z",
       "side": 1,
       "message": "Couple of nitpicking tweaks.\n\nWe can lift the match logic and turn it into the body of \n\n```\nimpl TryFrom\u003cGblEfiBootModeOverride\u003e for BootModeOverride {\n\t...\n}\n```\n\nNesting `Result` and `Option` feels unergonomic. What do you think about mapping errors to `None` but logging the error? The result would look something like\n\n```\nfn get_boot_mode_override(\u0026mut self) -\u003e Option\u003cBootModeOverride\u003e {\n\tself.open_bootloader_metadata_protocol().inspect_err(|_| efi_println!(self.entry, \"Error getting boot mode override: {e}\")).unwrap_or(GBL_EFI_BOOT_MODE_OVERRIDE_NONE).try_into().inspect_err(|o| efi_println!(self.entry, \"Unexpected boot mode override: {o}\").ok()\n}\n```",
+      "range": {
+        "startLine": 906,
+        "startChar": 1,
+        "endLine": 913,
+        "endChar": 5
+      },
+      "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03549286_e2d983bb",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-02T09:41:12Z",
+      "side": 1,
+      "message": "I prefer returning explicit Errors and let caller decide what to log, instead of logging the error here and coalescing the error with None.\n\nAnyway. Move logic changes to the follow-up CL.",
+      "parentUuid": "a5cc60b6_dfa20d42",
       "range": {
         "startLine": 906,
         "startChar": 1,
