@@ -223,6 +223,30 @@
       },
       "revId": "4b0b1c42c0cc1e93ab6444c439ce0aa269e63e76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb98d047_3ca0c429",
+        "filename": "gbl/libgbl/src/gbl_avb/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-02T22:47:36Z",
+      "side": 1,
+      "message": "We use libavb-defined [`PARTITION_NAME_MAX_SIZE`](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_cmdline.h;l\u003d42). This size is used for stack allocation and [provided](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_slot_verify.c;l\u003d500-514) to [`avb_str_concat`](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_util.c;l\u003d190), which ensures AB slot suffix is appended, so we cannot go over `32 - 2` length.\n\nActually we do not need to reserve space for null terminator if GBL ops ensures it (which is the case for our current impl), but I decided to reserve one more byte just to ensure null termination at core app level rather then rely on GBLOps for that.",
+      "parentUuid": "a2b8e6f8_d04be0f5",
+      "range": {
+        "startLine": 78,
+        "startChar": 19,
+        "endLine": 78,
+        "endChar": 63
+      },
+      "revId": "4b0b1c42c0cc1e93ab6444c439ce0aa269e63e76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
