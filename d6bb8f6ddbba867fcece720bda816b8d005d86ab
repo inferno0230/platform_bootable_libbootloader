@@ -124,6 +124,24 @@
       "parentUuid": "b4f2a247_d2188b25",
       "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed285934_4dc9423d",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T00:02:25Z",
+      "side": 0,
+      "message": "Thanks for the info! I actually just spoke to Ram about this as well, and he agreed that it\u0027s generally manual recovery if devices are unable to get into fastboot via software trigger.\n\nHowever, he indicated some concern about devices in the field being vulnerable to denial-of-service if someone can quickly plug in a keyboard and reboot to stick it in fastboot mode. I\u0027ll keep discussing with him, for now it\u0027s fine to either leave it in or take it out and I will follow up in a future CL with the final decision.",
+      "parentUuid": "92a94512_1a0b586f",
+      "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
