@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12518ef9_07483eab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T21:58:17Z",
+      "side": 1,
+      "message": "LGTM thanks for doing this!",
+      "revId": "6d5f395530bd58a2ef89762cb085677b34c828af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ed0fa9_5a67fc60",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T21:58:17Z",
+      "side": 1,
+      "message": "We don\u0027t seem to use this value e.g. AFAICT the call site will not automatically send OKAY/FAIL based on this value, it must be done inside this function - should we just document this requirement and not return anything for simplicity?",
+      "range": {
+        "startLine": 267,
+        "startChar": 9,
+        "endLine": 267,
+        "endChar": 32
+      },
+      "revId": "6d5f395530bd58a2ef89762cb085677b34c828af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ca542a_d3a818cb",
+        "filename": "gbl/protocol_integration/app/main.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T21:58:17Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "6d5f395530bd58a2ef89762cb085677b34c828af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f352a4c_2593b12c",
+        "filename": "gbl/protocol_integration/app/main.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T21:58:17Z",
+      "side": 1,
+      "message": "This appears to be different from the fastboot command behavior which fails if either suite fails - I don\u0027t have a preference either way but it might be less confusing if we\u0027re consistent between the two.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 60
+      },
+      "revId": "6d5f395530bd58a2ef89762cb085677b34c828af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ccfb46c_d46435ae",
+        "filename": "gbl/protocol_integration/src/lib.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T21:58:17Z",
+      "side": 1,
+      "message": "optional: if I was doing bringup I would probably initially implement this to return the same value every time and then forget to fix it later, do you think that would be common enough that it\u0027s worth querying this one again and check that the values differ?",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "6d5f395530bd58a2ef89762cb085677b34c828af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
