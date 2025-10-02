@@ -69,6 +69,30 @@
       },
       "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b4aac4_df4324a0",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-02T06:57:37Z",
+      "side": 1,
+      "message": "I think we do want to enter recovery here, even if we already stopped in fastboot. \n\nIf BCB boot mode is recovery and boot_mode_override is bootloader, and we stopped in fastboot but not recovery, then the device would boot to normal (HLOS) while the BCB \"boot-recovery\" message would not be cleared. This would mean the next reboot would bring the device back to recovery any way, and would be even more confusing to the user. consider the sequence of events:\n\n* $ adb reboot recovery\n* HLOS writes \"boot-recovery\" to BCB and triggers a kernel reset\n* while rebooting, the user holds down the hardware trigger for fastboot mode\n* GBL detects the hardware trigger and stops in bootloader/fastboot\n* $ fastboot continue\n* GBL exits fastboot and continues with normal boot\n* Device would boot to Android while the BCB still contains the previous \"boot-recovery\" message\n* $ adb reboot\n* HLOS reboots without writing anything special to the BCB.\n* GBL parses the BCB and boots into recovery mode.\n* User confused because `adb reboot` ends up in recovery???",
+      "parentUuid": "d9ca315d_a946a9cd",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 74
+      },
+      "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
