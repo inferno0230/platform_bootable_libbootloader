@@ -88,6 +88,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4a8e297_10b1db90",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-02T12:57:13Z",
+      "side": 1,
+      "message": "This is the format of the original file, so I was just keeping unchanged lines unchange. but I don\u0027t really have a preference here, so happy to format this. \n\nNote that the libefi_types headers formats are all keeping the asterisk on the left side, is it intended? Should we add a clang-format config to format the asterisk to the right side?",
+      "parentUuid": "b72d19b7_52af8281",
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5281c36_a1b9852c",
         "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
         "patchSetId": 8
