@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "060ea1b3_dc8eed25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-10-02T13:29:44Z",
+      "side": 1,
+      "message": "`Bug: 448854009`",
+      "revId": "2fcb02285001aca2a14161fd04990f5a039c218b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

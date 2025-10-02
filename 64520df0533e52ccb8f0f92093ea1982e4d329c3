@@ -94,6 +94,30 @@
       },
       "revId": "64520df0533e52ccb8f0f92093ea1982e4d329c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be4b6d9_c4748527",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-10-02T13:29:44Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "b599ec59_eb865fda",
+      "range": {
+        "startLine": 153,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 81
+      },
+      "revId": "64520df0533e52ccb8f0f92093ea1982e4d329c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
