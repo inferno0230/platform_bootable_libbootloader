@@ -117,6 +117,30 @@
       },
       "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25eb611_0f0976bc",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T16:16:31Z",
+      "side": 1,
+      "message": "Ack agreed that this flow would be very confusing, I was envisioning instead that GBL would clear the BCB unconditionally on boot even if it gets overridden by the boot mode override protocol, so in this case the `adb reboot recovery` command would just get dropped entirely and replaced by the fastboot override.\n\nOtherwise if we don\u0027t clear the BCB I\u0027m thinking of a flow like this which would also be confusing:\n\n1. `$ adb reboot recovery`\n2. User holds buttons to trigger fastboot mode\n3. GBL sees the override and stops in fastboot\n4. User decides to do a normal reboot: `$ fastboot reboot`\n5. But the BCB still has a pending `boot-recovery` state, so instead we reboot into recovery\n\nI think the root issue with both of our flows is that the BCB should never persist through multiple reboots, because it\u0027s too likely to do something the user didn\u0027t intend and cause confusion. It only gets once chance to take effect, and if it gets overridden during that one chance it should just be dropped.\n\n(See below comment for a different option on how we might look at this)",
+      "parentUuid": "a3b4aac4_df4324a0",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 74
+      },
+      "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
