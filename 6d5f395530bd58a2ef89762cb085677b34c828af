@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa843ef9_22fc12d4",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-02T22:30:35Z",
+      "side": 1,
+      "message": "Let me try another pass at factoring it better.",
+      "parentUuid": "25ed0fa9_5a67fc60",
+      "range": {
+        "startLine": 267,
+        "startChar": 9,
+        "endLine": 267,
+        "endChar": 32
+      },
+      "revId": "6d5f395530bd58a2ef89762cb085677b34c828af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01ca542a_d3a818cb",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-02T21:58:17Z",
       "side": 1,
       "message": "What does this mean?",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "6d5f395530bd58a2ef89762cb085677b34c828af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c20c78c_60f246c6",
+        "filename": "gbl/protocol_integration/app/main.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-02T22:30:35Z",
+      "side": 1,
+      "message": "What I was trying to convey with this terse and cryptic comment is that since the test output occurs on the console, the test will pause for a few seconds so that if it is being run by hand the developer can do a quick glance to see if there is anything important. I\u0027ll reword to make this more clear.",
+      "parentUuid": "01ca542a_d3a818cb",
       "range": {
         "startLine": 58,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3084498a_938b402a",
+        "filename": "gbl/protocol_integration/app/main.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-02T22:30:35Z",
+      "side": 1,
+      "message": "I was on the fence about this in both the binary and the fastboot command and made an inconsistent decision. On the one hand, if vendors use the test at all, we shouldn\u0027t worry them with false negative results. On the other hand, we don\u0027t want to swallow errors if they are in fact trying to implement optional protocols.\n\nOne thing I had considered was to split the test into two binaries, required and optional, and have them both return error codes on failure. The fastboot test should also be easy to split. That seems like the right call now that I think about it further.",
+      "parentUuid": "7f352a4c_2593b12c",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 60
+      },
+      "revId": "6d5f395530bd58a2ef89762cb085677b34c828af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ccfb46c_d46435ae",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-10-02T21:58:17Z",
       "side": 1,
       "message": "optional: if I was doing bringup I would probably initially implement this to return the same value every time and then forget to fix it later, do you think that would be common enough that it\u0027s worth querying this one again and check that the values differ?",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "6d5f395530bd58a2ef89762cb085677b34c828af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c403d5_387e9c72",
+        "filename": "gbl/protocol_integration/src/lib.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-02T22:30:35Z",
+      "side": 1,
+      "message": "That check is easy to do, and I think it should be added, but there\u0027s a near infinite universe of bugs + quick bringup hacks that are plausible, e.g. return an incrementing counter, return the value of the saved instruction pointer, etc. At some point we just have to trust that the implementors are doing their jobs.",
+      "parentUuid": "9ccfb46c_d46435ae",
       "range": {
         "startLine": 170,
         "startChar": 4,
