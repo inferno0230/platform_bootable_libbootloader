@@ -165,6 +165,30 @@
       },
       "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b9002a2_fe20e0ea",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T20:12:07Z",
+      "side": 1,
+      "message": "\u003e `fastboot continue` or `fastboot reboot` to exit bootloader\n\nI think what\u0027s confusing to me here is that `fastboot reboot bootloader` would break this - technically I see why because the BCB only allows one or the other, but logically there\u0027s no reason why this particular command should violate the expected behavior of keeping the \"recovery\" flag around until we actually get into recovery. So it seems to create an inconsistency if this is the desired behavior.\n\n\u003e I think the flow you described, albeit weird, is the current behavior vendor bootloaders behave\n\nAck that\u0027s reasonable to continue with current behavior if that is the de facto standard. I think we should formalize this behavior in the documentation though since it is a bit nuanced. If I\u0027m understanding correctly, we expect the behavior to be:\n\n1. BCB fastboot mode: cleared on entering fastboot\n2. BCB recovery mode: cleared on booting to recovery or `fastboot reboot bootloader`\n3. Logic for each mode is `(hardware trigger || BCB)`, so it\u0027s not really an override - we should probably adjust the naming to reflect this\n\nIs this accurate?",
+      "parentUuid": "0e7eccfd_bb938c76",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 74
+      },
+      "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
