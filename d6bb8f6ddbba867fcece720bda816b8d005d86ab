@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d82d97_70e007f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T17:02:42Z",
+      "side": 1,
+      "message": "Optional tip for future CLs - if I\u0027m going to rename and modify a file in the same CL, I\u0027ll sometimes upload the first patchset of just the rename with zero modifications, then reviewers can use the Gerrit patch selection UI to view the diff from that first patchset to isolate just the changes",
+      "parentUuid": "3cdf7f5e_17e71058",
+      "revId": "d6bb8f6ddbba867fcece720bda816b8d005d86ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bec0066f_17b706a4",

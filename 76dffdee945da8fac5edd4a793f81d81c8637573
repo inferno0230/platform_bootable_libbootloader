@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b6da83_c6995843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T17:02:42Z",
+      "side": 1,
+      "message": "Thanks for the nice cleanup!",
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add856b7_13c49987",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T17:02:42Z",
+      "side": 1,
+      "message": "Is this accurate? I would expect A/B metadata to always survive warm or cold reboots.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 78
+      },
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c12bc45_7185b4a9",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T17:02:42Z",
+      "side": 1,
+      "message": "optional: since you established a new GUID you could start at 1 here if you want as it\u0027s a brand-new protocol, but it doesn\u0027t really matter either way since we\u0027re going to bump these all to (1, 0) by the end of the month anyway.",
+      "range": {
+        "startLine": 41,
+        "startChar": 71,
+        "endLine": 41,
+        "endChar": 72
+      },
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b72d19b7_52af8281",
@@ -106,6 +169,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e749a424_902df11e",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T17:02:42Z",
+      "side": 1,
+      "message": "\u003e Note that the libefi_types headers formats are all keeping the asterisk on the left side, is it intended\n\nIt\u0027s a good point, I could see going either way. As with UEFI, the docs should be the \"source of truth\" rather than any specific implementation so I do like keeping with UEFI standards here to match upstream protocols, and the .h files are really just our particular implementations of the docs.\n\nI could see value in making the code match UEFI style though to make it easier for vendors to copy and reuse it if they don\u0027t want to implement from the docs themselves (which we would like to encourage to avoid mistakes). I don\u0027t have a strong preference one way or another at the moment.",
+      "parentUuid": "f4a8e297_10b1db90",
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5281c36_a1b9852c",
         "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
         "patchSetId": 8
@@ -151,6 +232,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "278a2bda_1a4b4cce",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T17:02:42Z",
+      "side": 1,
+      "message": "I think fastboot is required to take certain actions depending on `MergeStatus` so we probably need that still (https://source.android.com/docs/core/ota/virtual_ab/implement#fastboot-tooling-changes).\n\nAgreed `MaxRetries` and `UnbootableMetadata` can probably go.",
+      "parentUuid": "f5281c36_a1b9852c",
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa30dc48_273e7663",
         "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
         "patchSetId": 8
@@ -162,6 +261,47 @@
       "writtenOn": "2025-10-02T10:53:44Z",
       "side": 1,
       "message": "I guess we don\u0027t need `UnbootableReason`/`Priority`/`Tries` anymore? I\u0027m ok to remove it in the separate CL.",
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b88232a_6b04803b",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T17:02:42Z",
+      "side": 1,
+      "message": "`Tries` are usually reported from fastboot which can be very useful.\n\n`UnbootableReason` is something that I think not many devices do at the moment, but can be extremely useful particularly for RMA analysis - often we see devices returned that have a slot marked unbootable but it\u0027s not clear why it got marked that way, and having this reason stored can really help diagnosis and debugging. So if we could leave it in just in case devices optionally want to use it, I think it might be valuable. (Though I\u0027m not sure looking at this now how to actually tell if a device is unbootable or not - I might have to take a closer look at this in a follow-up)\n\n`Priority` can probably go away since we only care which slot is active, not the relative priorities.",
+      "parentUuid": "fa30dc48_273e7663",
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125a2510_5039200b",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-02T17:02:42Z",
+      "side": 1,
+      "message": "Now that the protocol does have support for hardware reboot-to-fastboot could we replace the previous code with that?\n\nIf it\u0027s a pain though feel free to leave as-is and I can come back later",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 94
+      },
       "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
