@@ -390,14 +390,11 @@ fn fixup_bootconfig<'a, 'b, 'c>(
 }
 
 /// Gets the target slot to boot.
-///
-/// Defaults to `a` slot if slotting backend is not implemented on the platform.
 pub(crate) fn get_boot_slot<'a, 'b>(ops: &mut impl GblOps<'a, 'b>) -> Result<Slot> {
     match ops.get_current_slot() {
         Ok(slot) => Ok(slot),
+        #[cfg(feature = "gbl_dev")]
         Err(Error::Unsupported | Error::NotFound) => {
-            // TODO(b/442975038): Make this an error in production, allow fallback only for
-            // #[cfg(feature = "gbl_dev")]
             gbl_println!(
                 ops,
                 "Slotting is not supported. Default to 'a' slot. This would not be allowed for \
@@ -1973,21 +1970,6 @@ androidboot.veritymode.managed=yes
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
         checks_loaded_v2_slot_b_normal_mode(ramdisk, kernel)
-    }
-
-    #[test]
-    fn test_android_main_unsupported_slot_default_to_a() {
-        let mut storage = FakeGblOpsStorage::default();
-        storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
-        storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
-
-        let mut ops = default_test_gbl_ops(&storage);
-        ops.current_slot = Some(Err(Error::Unsupported));
-        let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
-        let load_buffer = (&mut load_buffer[..]).into();
-        let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
-        checks_loaded_v2_slot_a_normal_mode(ramdisk, kernel)
     }
 
     /// Helper for testing that fastboot mode is triggered.
