@@ -189,6 +189,30 @@
       },
       "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9539f790_ca58e33e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-03T10:27:30Z",
+      "side": 1,
+      "message": "yes, that\u0027s how I understand it too.\n\nbut I think it is debatable if we document the \"`fastboot reboot bootloader` clears pending `boot-recovery` command\" behavior, because\n1. This is implementation detail of how GBL uses BCB.\n2. This is non-standard boot sequence. This only happens if we managed to interrupt a boot-recovery sequence with a \"boot-bootloader\"-hardware-trigger. This is pretty niche, if even possible, scenario to begin with.",
+      "parentUuid": "4b9002a2_fe20e0ea",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 74
+      },
+      "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

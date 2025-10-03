@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d81c21_bba4ef61",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-03T10:27:30Z",
+      "side": 1,
+      "message": "For recovery boot modes (recovery, fastbootd, rescue), the BCB is reset by recovery. If we wipe the BCB here, then recovery will not know which recovery command is to be executed.",
+      "parentUuid": "db8c32f8_f4f803be",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 5
+      },
+      "revId": "8bb4b022b1eefe83302bc7a6947b7a43b08fc234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f96e2048_9b416b5e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-02T16:16:31Z",
       "side": 1,
       "message": "This is an interesting case as well - IIUC you\u0027re testing when the BCB says recovery but the override says fastboot, and in the current code the resulting boot flow does *both* by stopping in fastboot but then `fastboot continue` goes to recovery.\n\nThis does kind of make sense, but it\u0027s no longer an override in this case it\u0027s more of an OR operator. So maybe what we really want is something like this?\n\n```\n// BCB is read exactly once, and is always cleared immediately to make sure\n// it doesn\u0027t affect any future boots.\nlet bcb_mode \u003d get_and_clear_bcb_boot_mode();\n\n// Check for either fastboot trigger.\nif bcb_mode \u003d\u003d Fastboot || get_custom_boot_mode() \u003d\u003d Fastboot {\n  do_fastboot();\n}\n\n// Check for either recovery trigger.\nlet is_recovery \u003d (bcb_mode \u003d\u003d Recovery || get_custom_boot_mode() \u003d\u003d Recovery);\n```\n\nDoes that seem like we want, or is this worse?",
+      "range": {
+        "startLine": 2088,
+        "startChar": 8,
+        "endLine": 2088,
+        "endChar": 45
+      },
+      "revId": "8bb4b022b1eefe83302bc7a6947b7a43b08fc234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a728d3f0_497670ee",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-03T10:27:30Z",
+      "side": 1,
+      "message": "resolved from the other thread",
+      "parentUuid": "f96e2048_9b416b5e",
       "range": {
         "startLine": 2088,
         "startChar": 8,
