@@ -106,11 +106,10 @@ pub mod profiling;
 pub mod protocol;
 pub mod utils;
 
-#[cfg(not(test))]
-use core::panic::PanicInfo;
-
 use cfg_if::cfg_if;
-use core::{marker::PhantomData, ptr::null_mut, slice::from_raw_parts, time::Duration};
+use core::{
+    fmt::Display, marker::PhantomData, ptr::null_mut, slice::from_raw_parts, time::Duration,
+};
 use efi_types::{
     defs::{
         EfiAllocatorType, EfiBootService, EfiConfigurationTable, EfiEvent, EfiGuid, EfiHandle,
@@ -120,6 +119,7 @@ use efi_types::{
         EFI_EVENT_TYPE_SIGNAL_EXIT_BOOT_SERVICES, EFI_EVENT_TYPE_SIGNAL_VIRTUAL_ADDRESS_CHANGE,
         EFI_EVENT_TYPE_TIMER, EFI_LOCATE_HANDLE_SEARCH_TYPE_BY_PROTOCOL,
         EFI_OPEN_PROTOCOL_ATTRIBUTE_BY_HANDLE_PROTOCOL, EFI_RESET_TYPE_COLD, EFI_STATUS_SUCCESS,
+        GBL_EFI_DEBUG_ERROR_TAG_UNKNOWN,
     },
     tpl::TplControl,
 };
@@ -1105,8 +1105,12 @@ macro_rules! efi_println {
 pub fn reset() -> ! {
     efi_try_print!("Resetting...\r\n");
     match allocation::internal_efi_entry_and_rt().1 {
-        Some(rt) => rt.cold_reset(),
-        _ => efi_try_print!("Runtime services not supported. Hangs...\r\n"),
+        Some(rt) => {
+            rt.cold_reset();
+        }
+        _ => {
+            efi_try_print!("Runtime services not supported. Hangs...\r\n");
+        }
     }
     loop {}
 }
@@ -1115,20 +1119,26 @@ pub fn reset() -> ! {
 /// In the long term, to improve flexibility, consider allowing application to install a custom
 /// handler into `EfiEntry` to be called here.
 /// Don't set this as the panic handler so that other crates' tests can depend on libefi.
-#[cfg(not(test))]
-pub fn panic(panic: &PanicInfo) -> ! {
-    allocation::internal_efi_entry_and_rt()
-        .0
-        .and_then(|entry| {
-            entry
-                .system_table()
-                .boot_services()
-                .find_first_and_open::<protocol::gbl_efi_debug::GblDebugProtocol>()
-                .ok()
-        })
-        .map(|protocol| protocol.fatal_error());
+///
+/// Note: as of Rust 1.82.0 std::panic::PanicHookInfo and core::panic::PanicInfo
+///       are different types with no useful common traits besides Display.
+///       Parameterizing the panic info type is useful for testing.
+pub fn efi_panic<'a, P: Display>(panic: &'a P) {
+    fn log_error(entry: &EfiEntry) {
+        let _ = entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<protocol::gbl_efi_debug::GblDebugProtocol>()
+            .map(|protocol| protocol.fatal_error(GBL_EFI_DEBUG_ERROR_TAG_UNKNOWN));
+    }
+
+    // Safety:
+    // * It is the responsibility of the environment to initialize the global EFI entry
+    //   whether in test or in an EFI application.
+    // * For production EFI applications, the first thing we do is initialize the
+    //   global EFI entry, and it is only initialized once.
+    let _ = unsafe { with_global_efi_entry(log_error) };
     efi_try_print!("Panic! {}\r\n", panic);
-    reset();
 }
 
 /// Cryptographic hash interfaces based on the EfiHash2Protocol.
@@ -1165,9 +1175,10 @@ mod test {
     use efi_types::{
         EfiBlockIoProtocol, EfiEventNotify, EfiHandle, EfiLocateHandleSearchType,
         EfiMemoryAttribute, EfiOpenProtocolAttributes, EfiSimpleTextOutputProtocol, EfiStatus,
-        EfiTpl, EFI_MEMORY_TYPE_LOADER_CODE, EFI_MEMORY_TYPE_LOADER_DATA, EFI_STATUS_DEVICE_ERROR,
-        EFI_STATUS_INVALID_PARAMETER, EFI_STATUS_NOT_FOUND, EFI_STATUS_NOT_READY,
-        EFI_STATUS_SUCCESS, EFI_STATUS_UNSUPPORTED, EFI_TIMER_DELAY_TIMER_PERIODIC,
+        EfiTpl, GblEfiDebugErrorTag, GblEfiDebugProtocol, EFI_MEMORY_TYPE_LOADER_CODE,
+        EFI_MEMORY_TYPE_LOADER_DATA, EFI_STATUS_DEVICE_ERROR, EFI_STATUS_INVALID_PARAMETER,
+        EFI_STATUS_NOT_FOUND, EFI_STATUS_NOT_READY, EFI_STATUS_SUCCESS, EFI_STATUS_UNSUPPORTED,
+        EFI_TIMER_DELAY_TIMER_PERIODIC,
     };
     use std::{cell::RefCell, collections::VecDeque, mem::size_of, slice::from_raw_parts_mut};
     use utils::RecurringTimer;
@@ -2426,6 +2437,50 @@ mod test {
         versioned_protocol! {Some(Revision { major: 2112, minor: 1976 }), None};
         versioned_test_helper::<TestProtocol, _>(|t| {
             format!("Opening Protocol<{}>: cannot check revision", std::any::type_name_of_val(&t))
+        });
+    }
+
+    #[test]
+    fn test_panic_handler_logs_fatal_error() {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        thread_local! {
+            static PANICS_CAUGHT:AtomicU64 = AtomicU64::new(0);
+        }
+
+        unsafe extern "efiapi" fn fatal_error(
+            _: *mut GblEfiDebugProtocol,
+            _: *const std::ffi::c_void,
+            _: GblEfiDebugErrorTag,
+        ) -> EfiStatus {
+            let _ = PANICS_CAUGHT.with(|pc| pc.fetch_add(1, Ordering::Relaxed));
+            EFI_STATUS_SUCCESS
+        }
+
+        run_test(|image_handle, systab_ptr| {
+            let efi_entry = EfiEntry { image_handle, systab_ptr };
+            crate::GLOBAL_EFI_ENTRY
+                .with(|e| *e.borrow_mut() = Some(std::ptr::from_ref(&efi_entry)));
+
+            let mut debug_proto =
+                GblEfiDebugProtocol { fatal_error: Some(fatal_error), ..Default::default() };
+
+            let handles = &mut [DeviceHandle::from(1)];
+            efi_call_traces().with(|trace| {
+                let mut trace = trace.borrow_mut();
+
+                trace.locate_handle_buffer_trace.outputs =
+                    VecDeque::from([(handles.len(), handles.as_mut_ptr())]);
+                trace.open_protocol_trace.outputs =
+                    VecDeque::from([(as_efi_handle(&mut debug_proto), EFI_STATUS_SUCCESS)]);
+            });
+
+            // Note: the closure is necessary to satisfy lifetime analysis.
+            std::panic::set_hook(Box::new(|p| efi_panic(p)));
+
+            let res =
+                std::panic::catch_unwind(|| panic!("Don't Panic! You know where your towel is."));
+            assert!(res.is_err());
+            assert_eq!(PANICS_CAUGHT.with(|pc| pc.load(Ordering::Relaxed)), 1);
         });
     }
 }

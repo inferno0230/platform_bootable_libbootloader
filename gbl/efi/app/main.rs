@@ -27,8 +27,9 @@ mod riscv64;
 use cfg_if::cfg_if;
 use core::panic::PanicInfo;
 use efi::{
-    efi_println, initialize, panic,
-    protocol::random_number_generator::RandomNumberGeneratorProtocol, EfiAllocator, EfiEntry,
+    efi_panic, efi_println, initialize,
+    protocol::random_number_generator::RandomNumberGeneratorProtocol, reset, EfiAllocator,
+    EfiEntry,
 };
 use efi_types::{EfiHandle, EfiSystemTable};
 use gbl_efi::app_main;
@@ -37,7 +38,8 @@ use libstack::initialize_canary;
 
 #[panic_handler]
 fn handle_panic(p_info: &PanicInfo) -> ! {
-    panic(p_info)
+    efi_panic(p_info);
+    reset()
 }
 
 #[no_mangle]

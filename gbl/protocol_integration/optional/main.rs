@@ -17,7 +17,7 @@
 #![no_std]
 #![no_main]
 
-use efi::{efi_println, initialize, panic, utils::wait, EfiAllocator};
+use efi::{efi_panic, efi_println, initialize, reset, utils::wait, EfiAllocator};
 use efi_types::{
     EfiHandle, EfiStatus, EfiSystemTable, EFI_STATUS_PROTOCOL_ERROR, EFI_STATUS_SUCCESS,
 };
@@ -26,7 +26,8 @@ use libprotocol_test::test_all_optional_protocols;
 
 #[panic_handler]
 fn handle_panic(p_info: &core::panic::PanicInfo) -> ! {
-    panic(p_info)
+    efi_panic(p_info);
+    reset()
 }
 
 #[no_mangle]
