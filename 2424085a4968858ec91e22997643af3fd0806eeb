@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88a97f25_ab4a2fb0",
+        "filename": "gbl/libgbl/src/gbl_avb/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-03T22:39:03Z",
+      "side": 1,
+      "message": "optional: `Copy` is usually best for very small trivially-copyable types, IMO this is large enough that we should probably only derive `Clone` so that copies have to be explicit",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 13
+      },
+      "revId": "2424085a4968858ec91e22997643af3fd0806eeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a11ef4c_434beed8",
         "filename": "gbl/libgbl/src/gbl_avb/mod.rs",
         "patchSetId": 6
@@ -14,6 +37,24 @@
       "writtenOn": "2025-10-03T21:40:09Z",
       "side": 1,
       "message": "@gbiv@google.com I wonder if this function should be marked `unsafe`, since writing non-ASCII symbols into the buffer could cause panics later. This is a WTF situation, so it\u0027s acceptable behaviour, but it may be worth documenting the reason it is the case in the caller\u0027s safety comment. Please let me know.",
+      "revId": "2424085a4968858ec91e22997643af3fd0806eeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e7910a_6fff5545",
+        "filename": "gbl/libgbl/src/gbl_avb/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-03T22:39:03Z",
+      "side": 1,
+      "message": "IIUC, panics are not \"unsafe\" in the sense of Rust `unsafe` terminology - it won\u0027t cause any undefined behavior or memory corruption, it\u0027s just probably not the desired outcome :) If we\u0027re worried about this we could have a `verify()` function that checks for valid conversion but I don\u0027t think `unsafe` is the right tool here.\n\n(Please correct me if I\u0027m wrong though!)",
+      "parentUuid": "7a11ef4c_434beed8",
       "revId": "2424085a4968858ec91e22997643af3fd0806eeb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
