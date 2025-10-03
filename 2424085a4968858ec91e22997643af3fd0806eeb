@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a11ef4c_434beed8",
+        "filename": "gbl/libgbl/src/gbl_avb/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-03T21:40:09Z",
+      "side": 1,
+      "message": "@gbiv@google.com I wonder if this function should be marked `unsafe`, since writing non-ASCII symbols into the buffer could cause panics later. This is a WTF situation, so it\u0027s acceptable behaviour, but it may be worth documenting the reason it is the case in the caller\u0027s safety comment. Please let me know.",
+      "revId": "2424085a4968858ec91e22997643af3fd0806eeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
