@@ -420,14 +420,11 @@ fn fixup_bootconfig<'a, 'b, 'c>(
 }
 
 /// Gets the target slot to boot.
-///
-/// Defaults to `a` slot if slotting backend is not implemented on the platform.
 pub(crate) fn get_boot_slot<'a, 'b>(ops: &mut impl GblOps<'a, 'b>) -> Result<Slot> {
     match ops.get_current_slot() {
         Ok(slot) => Ok(slot),
+        #[cfg(feature = "gbl_dev")]
         Err(Error::Unsupported | Error::NotFound) => {
-            // TODO(b/442975038): Make this an error in production, allow fallback only for
-            // #[cfg(feature = "gbl_dev")]
             gbl_println!(
                 ops,
                 "Slotting is not supported. Default to 'a' slot. This would not be allowed for \
@@ -2047,6 +2044,7 @@ androidboot.veritymode.managed=yes
     }
 
     #[test]
+    #[cfg(feature = "gbl_dev")]
     fn test_android_main_unsupported_slot_default_to_a() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
