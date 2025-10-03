@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb55f97_94c24ea5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-03T18:26:56Z",
+      "side": 1,
+      "message": "LGTM thanks, just a few last thoughts",
+      "revId": "0905fc3bd16ec1665dd838fc5273c3083440cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56451b2e_48160236",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-03T18:26:56Z",
+      "side": 1,
+      "message": "Based on the discussion, this should probably go back to the previous behavior of `(BCB \u003d\u003d Bootloader || oneshot \u003d\u003d Bootloader)`, sorry for the runaround",
+      "range": {
+        "startLine": 580,
+        "startChar": 8,
+        "endLine": 580,
+        "endChar": 92
+      },
+      "revId": "0905fc3bd16ec1665dd838fc5273c3083440cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b069bd27_246d36db",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-03T18:26:56Z",
+      "side": 1,
+      "message": "optional: another niche case here, but WDYT about re-querying the oneshot protocol rather than using the cached value?\n\nI\u0027m thinking there may be cases where someone wants to hold the fastboot keys to stop in fastboot, then run `fastboot continue` while holding the recovery keys to also force recovery mode in the same boot.",
+      "range": {
+        "startLine": 605,
+        "startChar": 20,
+        "endLine": 605,
+        "endChar": 38
+      },
+      "revId": "0905fc3bd16ec1665dd838fc5273c3083440cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

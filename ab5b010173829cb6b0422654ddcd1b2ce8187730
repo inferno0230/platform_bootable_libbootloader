@@ -213,6 +213,30 @@
       },
       "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1539ab7_49a45b5f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-03T18:26:56Z",
+      "side": 1,
+      "message": "Ack SG, we can add more specific documentation later if OEMs seem confused",
+      "parentUuid": "9539f790_ca58e33e",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 74
+      },
+      "revId": "ab5b010173829cb6b0422654ddcd1b2ce8187730",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

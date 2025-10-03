@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86fe3e09_9469d9ea",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-03T18:26:56Z",
+      "side": 1,
+      "message": "Ah OK that makes more sense, I had thought that this information was supposed to be passed via commandline or bootconfig rather than the OS re-reading the BCB.\n\nThat seems worth adding a unittest to make sure the BCB stays intact in a recovery boot (if there isn\u0027t already). That seems like a fairly crucial behavior that would be easy to accidentally break later on without realizing it. Fine to do in a follow-up CL though if that\u0027s easier",
+      "parentUuid": "a2d81c21_bba4ef61",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 5
+      },
+      "revId": "8bb4b022b1eefe83302bc7a6947b7a43b08fc234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f96e2048_9b416b5e",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 6
