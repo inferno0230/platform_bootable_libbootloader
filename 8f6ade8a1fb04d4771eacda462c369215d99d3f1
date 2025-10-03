@@ -34,6 +34,24 @@
       "parentUuid": "636791fc_a9c31a64",
       "revId": "8f6ade8a1fb04d4771eacda462c369215d99d3f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec6de91_2472c921",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-03T00:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13c2cc98_0944201d",
+      "revId": "8f6ade8a1fb04d4771eacda462c369215d99d3f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
