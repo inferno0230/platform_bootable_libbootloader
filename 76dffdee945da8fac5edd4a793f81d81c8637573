@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0dd0885_ae61c953",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-03T21:52:17Z",
+      "side": 1,
+      "message": "Thanks, David. Yes, we should just mention persistent storage now. The warm/cold distinction was mainly to account for boot modes stored in registers that might not survive a cold reboot.",
+      "parentUuid": "ffc63975_ddc77681",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 78
+      },
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9c12bc45_7185b4a9",
@@ -292,6 +316,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c02e0470_043e4a47",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-03T21:52:17Z",
+      "side": 1,
+      "message": "\u003e I think fastboot is required to take certain actions depending on MergeStatus so we probably need that still (https://source.android.com/docs/core/ota/virtual_ab/implement#fastboot-tooling-changes).\n\nVirtual AB is a [part](https://cs.android.com/android/platform/superproject/main/+/main:bootable/recovery/bootloader_message/include/bootloader_message/bootloader_message.h;l\u003d88) of BCB, so I guess we should be able to use it directly.",
+      "parentUuid": "278a2bda_1a4b4cce",
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa30dc48_273e7663",
         "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
         "patchSetId": 8
@@ -321,6 +363,24 @@
       "side": 1,
       "message": "`Tries` are usually reported from fastboot which can be very useful.\n\n`UnbootableReason` is something that I think not many devices do at the moment, but can be extremely useful particularly for RMA analysis - often we see devices returned that have a slot marked unbootable but it\u0027s not clear why it got marked that way, and having this reason stored can really help diagnosis and debugging. So if we could leave it in just in case devices optionally want to use it, I think it might be valuable. (Though I\u0027m not sure looking at this now how to actually tell if a device is unbootable or not - I might have to take a closer look at this in a follow-up)\n\n`Priority` can probably go away since we only care which slot is active, not the relative priorities.",
       "parentUuid": "fa30dc48_273e7663",
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e23e804_e36adba7",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-03T21:52:17Z",
+      "side": 1,
+      "message": "Thanks for clarifications, I\u0027m agree.",
+      "parentUuid": "8b88232a_6b04803b",
       "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
