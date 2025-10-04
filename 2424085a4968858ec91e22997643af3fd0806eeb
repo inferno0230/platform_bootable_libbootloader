@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51b831e4_24c76151",
+        "filename": "gbl/libgbl/src/gbl_avb/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-04T01:30:47Z",
+      "side": 1,
+      "message": "Make sense. I added it because `Partition` has `Clone` derive, but actually it turned we can use references for `Partition` as well with some adjustments. Got rid of `Copy` for both.",
+      "parentUuid": "88a97f25_ab4a2fb0",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 13
+      },
+      "revId": "2424085a4968858ec91e22997643af3fd0806eeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a11ef4c_434beed8",
         "filename": "gbl/libgbl/src/gbl_avb/mod.rs",
         "patchSetId": 6
