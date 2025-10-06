@@ -16,6 +16,7 @@ use crate::{BlockIo, Disk, Result};
 use core::{
     array::from_fn,
     cell::RefMut,
+    cmp::max,
     cmp::min,
     convert::TryFrom,
     default::Default,
@@ -103,9 +104,22 @@ impl GptHeader {
     }
 }
 
-/// Computes the number of blocks for the 128 partition entries reserved space in GPT.
-fn gpt_entries_blk(block_size: u64) -> Result<u64> {
-    let size = u64::try_from(GPT_MAX_NUM_ENTRIES_SIZE).unwrap();
+fn min_gpt_entries_size(entries: u32) -> SafeNum {
+    gpt_entries_size(max(entries, GPT_MIN_NUM_ENTRIES.try_into().unwrap()))
+}
+
+fn gpt_entries_size(entries: u32) -> SafeNum {
+    SafeNum::from(entries) * GPT_ENTRY_SIZE
+}
+
+/// Computes min number of blocks for the `entries` partitions reserved space in GPT.
+fn min_gpt_entries_blk(block_size: u64, entries: u32) -> Result<u64> {
+    gpt_entries_blk(block_size, max(entries, GPT_MIN_NUM_ENTRIES.try_into().unwrap()))
+}
+
+/// Computes the number of blocks for the `entries` partitions reserved space in GPT.
+fn gpt_entries_blk(block_size: u64, entries: u32) -> Result<u64> {
+    let size: u64 = gpt_entries_size(entries).try_into().unwrap();
     match size % block_size {
         0 => Ok(size / block_size),
         _ => Err(Error::InvalidInput),
@@ -124,7 +138,7 @@ fn check_header(io: &mut impl BlockIo, header: &GptHeader, is_primary: bool) -> 
     let blk_sz = io.info().block_size;
 
     // GPT spec requires that at least 128 entries worth of space be reserved.
-    let min_reserved_entries_blk = gpt_entries_blk(blk_sz)?;
+    let min_reserved_entries_blk = min_gpt_entries_blk(blk_sz, header.entries_count)?;
     // Minimum space needed: 2 * (header + entries) + MBR.
     let min_disk_blks: u64 = ((min_reserved_entries_blk + 1) * 2 + 1).try_into().unwrap();
     if min_disk_blks > u64::try_from(num_blks).unwrap() {
@@ -211,8 +225,7 @@ fn check_header(io: &mut impl BlockIo, header: &GptHeader, is_primary: bool) -> 
 fn check_entries(header: &GptHeader, entries: &[u8]) -> Result<()> {
     // Checks entries CRC.
     assert!(header.entries_count <= GPT_MAX_NUM_ENTRIES.try_into().unwrap());
-    let entries_size: usize =
-        (SafeNum::from(header.entries_count) * GPT_ENTRY_SIZE).try_into().unwrap();
+    let entries_size: usize = gpt_entries_size(header.entries_count).try_into().unwrap();
     let entries = entries.get(..entries_size).ok_or(Error::GptError(GptError::EntriesTruncated))?;
     if header.entries_crc != crc32(entries) {
         return Err(Error::GptError(GptError::IncorrectEntriesCrc));
@@ -337,8 +350,9 @@ impl core::fmt::Display for GptEntry {
 // settings. We pre-compute the value here.
 const GPT_CRC32_OFFSET: usize = 16;
 const GPT_ENTRY_SIZE: usize = size_of::<GptEntry>();
-const GPT_MAX_NUM_ENTRIES: usize = 128;
-const GPT_MAX_NUM_ENTRIES_SIZE: usize = GPT_MAX_NUM_ENTRIES * GPT_ENTRY_SIZE;
+const GPT_MIN_NUM_ENTRIES: usize = 128;
+const GPT_MIN_NUM_ENTRIES_SIZE: usize = GPT_MIN_NUM_ENTRIES * GPT_ENTRY_SIZE;
+const GPT_MAX_NUM_ENTRIES: usize = 256;
 /// GPT header magic bytes ("EFI PART" in ASCII).
 pub const GPT_MAGIC: u64 = 0x5452415020494645;
 
@@ -548,7 +562,7 @@ impl<B: SplitByteSlice> LoadBufferRef<B> {
 /// # Returns
 ///
 /// * Returns Ok(size) on success.
-/// * Returns Err(Error::InvalidInput) if max_entries is greater than 128.
+/// * Returns Err(Error::InvalidInput) if max_entries is greater than 256.
 pub fn gpt_buffer_size(entries: usize) -> Result<usize> {
     match entries > GPT_MAX_NUM_ENTRIES {
         true => Err(Error::InvalidInput),
@@ -591,10 +605,10 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
     ///   exceeds it, verification and sync will eventually fail with `Error::BufferTooSmall`.
     ///   `gpt_buffer_size(num_entries)` can be used to compute the required size of buffer for
     ///   loading a specific number of entries. Note that most tools and OS fix the `entries_count`
-    ///   value to the max 128 regardless of the actual number of partition entries used. Thus
+    ///   value to the max 256 regardless of the actual number of partition entries used. Thus
     ///   unless you have full control of GPT generation in your entire system where you can always
     ///   ensure a smaller bound on it, it is recommended to always provide enough buffer for
-    ///   loading 128 entries.
+    ///   loading 256 entries.
     ///
     /// # Returns
     ///
@@ -697,7 +711,7 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
         // Checks header.
         check_header(disk.io(), &header, matches!(hdr_type, HeaderType::Primary))?;
         // Loads the entries.
-        let entries_size = SafeNum::from(header.entries_count) * GPT_ENTRY_SIZE;
+        let entries_size = gpt_entries_size(header.entries_count);
         let entries_offset = SafeNum::from(header.entries) * blk_sz;
         let out = entries.as_bytes_mut().get_mut(..entries_size.try_into().unwrap()).ok_or(
             Error::BufferTooSmall(Some(
@@ -769,7 +783,7 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
             (Ok(()), v) => {
                 // Restores to secondary
                 let pos = secondary_header_blk * blk_sz;
-                let secondary_entries_pos = pos - GPT_MAX_NUM_ENTRIES_SIZE;
+                let secondary_entries_pos = pos - GPT_MIN_NUM_ENTRIES_SIZE;
                 let secondary_entries_blk = secondary_entries_pos / blk_sz;
 
                 secondary_header.as_bytes_mut().clone_from_slice(primary_header.as_bytes());
@@ -820,9 +834,9 @@ pub fn new_gpt_n<const N: usize>() -> GptN<N> {
     Gpt::new(GptLoadBufferN::<N>::new_zeroed()).unwrap()
 }
 
-/// A [Gpt] that owns a `GptLoadBufferN<128>` and can load the maximum 128 partition entries.
+/// A [Gpt] that owns a `GptLoadBufferN<256>` and can load the maximum 256 partition entries.
 ///
-/// Note: The size of this type is approximately 34K and can be expensive to store on stack. It
+/// Note: The size of this type is approximately 50K and can be expensive to store on stack. It
 /// is typically intended for resource abundant environment such as test.
 pub type GptMax = GptN<GPT_MAX_NUM_ENTRIES>;
 
@@ -835,8 +849,7 @@ pub fn new_gpt_max() -> GptMax {
 ///
 /// # Args
 ///
-/// * `io`: An implementation of [BlockIo]
-/// * `scratch`: Scratch buffer for unaligned read write.
+/// * `disk`: to write GPT
 /// * `mbr_primary`: A buffer containing the MBR block, primary GPT header and entries.
 /// * `resize`: If set to true, the method updates the last partition to cover the rest of the
 ///    storage.
@@ -858,7 +871,7 @@ pub(crate) async fn update_gpt(
     // Adjusts last usable block according to this device in case the GPT was generated for a
     // different disk size. If this results in some partition being out of range, it will be
     // caught during `check_header()`.
-    let entries_blk = SafeNum::from(GPT_MAX_NUM_ENTRIES_SIZE) / blk_sz;
+    let entries_blk = min_gpt_entries_size(header.entries_count) / blk_sz;
     // Reserves only secondary GPT header and entries.
     let num_blks = SafeNum::from(disk.io().info().num_blocks);
     header.last = (num_blks - entries_blk - 2).try_into().unwrap();
@@ -902,7 +915,7 @@ pub(crate) async fn erase_gpt(
         _ => {
             let blk_sz = disk.block_info().block_size;
             let mut load = LoadBufferRef::from(&mut gpt.buffer[..]);
-            let entries_size = SafeNum::from(load.primary_header.entries_count) * GPT_ENTRY_SIZE;
+            let entries_size = gpt_entries_size(load.primary_header.entries_count);
             let scratch = load.primary_entries.as_bytes_mut();
             // Invalidate GPT first.
             load.block_size.0 = None;
@@ -924,7 +937,7 @@ pub(crate) async fn erase_gpt(
 /// Computes the minimum blocks needed for creating a GPT.
 fn min_required_blocks(block_size: u64) -> Result<u64> {
     // MBR + primary/secondary GPT header block + primary/secondary entries blocks.
-    Ok(1 + (1 + gpt_entries_blk(block_size)?) * 2)
+    Ok(1 + (1 + min_gpt_entries_blk(block_size, GPT_MIN_NUM_ENTRIES.try_into().unwrap())?) * 2)
 }
 
 /// `GptBuilder` provides API for modifying/creating GPT partition table on a disk.
@@ -976,7 +989,8 @@ where
         if !has_valid_gpt {
             header.as_bytes_mut().fill(0);
             entries.as_bytes_mut().fill(0);
-            let entries_blk = gpt_entries_blk(disk.block_info().block_size).unwrap();
+            let entries_blk =
+                min_gpt_entries_blk(disk.block_info().block_size, header.entries_count).unwrap();
             // Initializes a secondary header.
             let num_blks = SafeNum::from(disk.block_info().num_blocks);
             header.magic = GPT_MAGIC;
@@ -989,8 +1003,8 @@ where
             header.entries_count = 0;
             header.entries_size = size_of::<GptEntry>().try_into().unwrap();
         }
-        // Normalizes `entries_count` to actual valid entries. Some GPT disk fixes `entry_count` to
-        // 128.
+        // Normalizes `entries_count` to actual valid entries. Some GPT disk fixes `entries_count` to
+        // 256.
         header.entries_count =
             entries.iter().position(|v| v.is_null()).unwrap_or(entries.len()).try_into().unwrap();
         entries.sort_unstable_by_key(|v| match v.is_null() {
@@ -1161,7 +1175,7 @@ pub(crate) mod test {
         TestDisk::new_ram_alloc(512, 512, data.as_ref().to_vec()).unwrap()
     }
 
-    /// A helper for creating a [TestDisk] from given data and a [Gpt] for 128 entries.
+    /// A helper for creating a [TestDisk] from given data and a [Gpt] for 256 entries.
     fn test_disk_and_gpt(data: impl AsRef<[u8]>) -> (TestDisk, GptMax) {
         (test_disk(data), new_gpt_max())
     }
@@ -1203,7 +1217,7 @@ pub(crate) mod test {
         let mut dev = test_disk(include_bytes!("../test/gpt_test_1.bin"));
         let mut gpt = new_gpt_n::<127>();
         assert_eq!(gpt.max_entries(), 127);
-        // Actual entries_count is 128 in the GPT.
+        // Actual entries_count is 256 in the GPT.
         assert!(block_on(dev.sync_gpt(&mut gpt, true)).unwrap().res().is_err());
     }
 
@@ -1460,8 +1474,13 @@ pub(crate) mod test {
         disk.resize((1 + (32 + 1) * 2 - 1) * 512, 0);
         let (mut dev, mut gpt) = test_disk_and_gpt(&disk);
         let sync_res = block_on(dev.sync_gpt(&mut gpt, true)).unwrap();
-        let err = Error::GptError(GptError::DiskTooSmall);
-        assert_eq!(sync_res, GptSyncResult::NoValidGpt { primary: err, secondary: err });
+        assert_eq!(
+            sync_res,
+            GptSyncResult::NoValidGpt {
+                primary: Error::GptError(GptError::DiskTooSmall),
+                secondary: Error::InvalidInput, // Secondary will be garbage
+            }
+        );
     }
 
     #[test]
@@ -1527,7 +1546,7 @@ pub(crate) mod test {
         assert_ne!(dev.io().storage, disk_orig);
         let mut mbr_primary = disk_orig[..34 * 512].to_vec();
         block_on(dev.update_gpt(&mut mbr_primary, true, &mut gpt)).unwrap();
-        let expected_last = (disk.len() - GPT_MAX_NUM_ENTRIES_SIZE - 512) / 512 - 1;
+        let expected_last = (disk.len() - GPT_MIN_NUM_ENTRIES_SIZE - 512) / 512 - 1;
 
         let (primary, secondary) = dev.io().storage().split_last_chunk_mut::<512>().unwrap();
         let primary_hdr = GptHeader::from_bytes_mut(&mut primary[512..]);
@@ -1554,7 +1573,7 @@ pub(crate) mod test {
         let mut mbr_primary = disk_orig[..34 * 512].to_vec();
         block_on(dev.update_gpt(&mut mbr_primary, true, &mut gpt)).unwrap();
         // Last entry is extended.
-        let expected_last = (disk.len() - GPT_MAX_NUM_ENTRIES_SIZE - 512) / 512 - 1;
+        let expected_last = (disk.len() - GPT_MIN_NUM_ENTRIES_SIZE - 512) / 512 - 1;
         assert_eq!({ gpt.entries().unwrap()[1].last }, expected_last.try_into().unwrap());
     }
 
