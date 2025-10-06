@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6385cc1b_a5b073a5",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-06T15:42:34Z",
+      "side": 1,
+      "message": "Ack. It\u0027s a bit weird IMO that (BCB\u003dbootloader + oneshot\u003drecovery) behaves differently than (BCB\u003drecovery + oneshot\u003dbootloader), but it\u0027s probably a rare enough case that we can worry about it later if it becomes a problem.",
+      "parentUuid": "4b0ae991_2e27e060",
+      "range": {
+        "startLine": 580,
+        "startChar": 8,
+        "endLine": 580,
+        "endChar": 92
+      },
+      "revId": "0905fc3bd16ec1665dd838fc5273c3083440cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b069bd27_246d36db",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "I don\u0027t think this case should happen. If they hold down the _force recovery_ key combo after `fastboot continue`, then the expected outcome is that a hardware reset is triggered either from GBL or HLOS (depending on the moment the hardware trigger is triggered), the hardware then executes the boot firmware, which would execute GBL, which would query the firmware `get_one_shot_boot_mode` method.",
       "parentUuid": "b069bd27_246d36db",
+      "range": {
+        "startLine": 605,
+        "startChar": 20,
+        "endLine": 605,
+        "endChar": 38
+      },
+      "revId": "0905fc3bd16ec1665dd838fc5273c3083440cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143ae213_9bdaeb60",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-06T15:42:34Z",
+      "side": 1,
+      "message": "I\u0027m not quite following, why would the recovery key combo cause a reboot? Is that key combo also required to be the hardware reboot key combo?",
+      "parentUuid": "4454634f_f456ba7f",
       "range": {
         "startLine": 605,
         "startChar": 20,
