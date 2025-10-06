@@ -563,6 +563,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25c5fd89_12443643",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-06T23:41:31Z",
+      "side": 1,
+      "message": "\u003e Are you proposing that we maintain two separate instances of DtbPartitionContent—one for the DTB partition and another for the DTBO partition and also remove FitStatus enum? It appears that using a single copy may not be feasible, as we need to store both the DTB and DTBO DtTableImage. Managing two instances might be complex when verifying case where FIT is present in both partitions.\n\nYes, the idea behind the proposal is to store the `dtb`/`dtbo` format information in two `Option\u003cDtbPartitionContent\u003e` instances, and then perform a `match` on both of them to determine the DT flow (traditional vs. FIT) and handle potential error cases.  \n\nHere’s a rough example of what the match might look like:\n\n```\nmatch (dtb_content, dtbo_content) {\n    // Both FIT, fail\n    (Some(Fit(_)), Some(Fit(_))) \u003d\u003e ...,\n    // Load FIT flow\n    (Some(Fit(fit)), _) | (_, Some(Fit(fit))) \u003d\u003e ...,\n    // Traditional flow\n    _ \u003d\u003e ...,\n}\n```\n\nThis is just my suggestion on how you could eliminate duplication. However, you might encounter some limitations along the way, and a different approach could turn out to be a better fit — so feel free to explore your own ideas.\n\n---\n\n\u003e we may need to either introduce a new structure for FitPartition or revise the existing Fit struct to encapsulate the full partition data, along with a method to extract just the FIT FDT buffer\n\nI think `libfit` should handle the full partition data for us, allowing the Android boot logic to rely on high-level APIs and avoid dealing with offsets complexity directly. I\u0027m leaning toward using a single `libfit::Fit` to cover both the configuration table and appended payloads, since external data is part of the FIT spec. However, if during implementation you see value in introducing separate `libfit::Fit` and `libfit::FitPartition` structures, that approach also sounds good to me.",
+      "parentUuid": "176d90ad_d0ce832e",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a07e4d1_493c79aa",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 2
