@@ -123,6 +123,24 @@
       "parentUuid": "c6e7910a_6fff5545",
       "revId": "2424085a4968858ec91e22997643af3fd0806eeb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf42fce4_133c2f26",
+        "filename": "gbl/libgbl/src/gbl_avb/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-06T18:50:49Z",
+      "side": 1,
+      "message": "Thanks, David and George — very useful context. Neither of the proposed options would work in our case, as we receive the N buffer during the cycle and therefore can\u0027t rely on a callback or return wrapper; it would be dropped too early.\n\nI\u0027ve added a quick comment about this behavior, which should be sufficient.",
+      "parentUuid": "0c448332_25a025ec",
+      "revId": "2424085a4968858ec91e22997643af3fd0806eeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
