@@ -106,7 +106,7 @@ unsafe impl BlockIo for EfiBlockDeviceIo<'_> {
     }
 }
 
-const MAX_GPT_ENTRIES: usize = 128;
+const MAX_GPT_ENTRIES: usize = 256;
 
 /// The [GblDisk] type in the GBL EFI context.
 pub type EfiGblDisk<'a> = GblDisk<Disk<EfiBlockDeviceIo<'a>, Vec<u8>>, Gpt<Vec<u8>>>;
