@@ -438,6 +438,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "516e8bbf_738e835e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-10-06T11:59:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3c7db40c_ae048914",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0170be04_542029c6",
@@ -451,6 +469,24 @@
       "writtenOn": "2025-09-23T22:12:07Z",
       "side": 1,
       "message": "We already have [`MAXIMUM_OVERLAYS_TO_APPLY`](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libfdt/src/lib.rs;l\u003d37-38) defining the maximum number of partitions that can be applied at once. Should we expose this constant for reuse here?",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a3d2b7_3c4abd15",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-10-06T11:59:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0170be04_542029c6",
       "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -472,6 +508,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b0e8ec_d320e653",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-10-06T11:59:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dce48cca_2900313a",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d234d07_a14d1ed6",
@@ -485,6 +539,24 @@
       "writtenOn": "2025-09-23T15:34:36Z",
       "side": 1,
       "message": "You assume that a failure to parse the DTB(O) `dt_table` implies the image is a FIT, which is incorrect.\n\nWe should model possible DTB(O) structures with an enum (pseudocode):\n\n```\n/// Represents possible structures inside dtb/dtbo partitions.\nenum DtbPartitionContent {\n    DtTable(libdttable::DtTableImage),\n    Fit(libfit::FitPartition),\n}\n```\n\nSo if a partition contains data, we can parse either `dttable` or `FIT`, and fail if neither works. Once both `dtb` and `dtbo` are parsed, we can decide between FIT or traditional flow or fail. This should help reduce duplication below.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176d90ad_d0ce832e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-10-06T11:59:02Z",
+      "side": 1,
+      "message": "Are you proposing that we maintain two separate instances of DtbPartitionContent—one for the DTB partition and another for the DTBO partition and also remove FitStatus enum? It appears that using a single copy may not be feasible, as we need to store both the DTB and DTBO DtTableImage.\nManaging two instances might be complex when verifying case where FIT is present in both partitions.\nI’d like to discuss how we intend to define libfit::FitPartition. Given that the Fit(\u0026[u8]) struct currently represents only the FIT FDT rather than the entire partition, we may need to either introduce a new structure for FitPartition or revise the existing Fit struct to encapsulate the full partition data, along with a method to extract just the FIT FDT buffer.",
+      "parentUuid": "9d234d07_a14d1ed6",
       "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
