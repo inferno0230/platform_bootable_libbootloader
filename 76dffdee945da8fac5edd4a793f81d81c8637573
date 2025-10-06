@@ -91,6 +91,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1d591a19_162b3966",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-06T09:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0dd0885_ae61c953",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 78
+      },
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9c12bc45_7185b4a9",
         "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
         "patchSetId": 8
@@ -332,6 +356,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52170226_d75bdb38",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-06T09:27:22Z",
+      "side": 1,
+      "message": "let\u0027s do these cleanups in another CL.",
+      "parentUuid": "c02e0470_043e4a47",
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa30dc48_273e7663",
@@ -381,6 +423,24 @@
       "side": 1,
       "message": "Thanks for clarifications, I\u0027m agree.",
       "parentUuid": "8b88232a_6b04803b",
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "411cf0cf_d4984ae3",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-06T09:27:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1e23e804_e36adba7",
       "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
