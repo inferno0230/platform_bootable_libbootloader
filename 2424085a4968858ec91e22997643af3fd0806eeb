@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab01e50_fb59ce48",
+        "filename": "gbl/libgbl/src/gbl_avb/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-06T15:31:57Z",
+      "side": 1,
+      "message": "Even better! Thanks",
+      "parentUuid": "51b831e4_24c76151",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 13
+      },
+      "revId": "2424085a4968858ec91e22997643af3fd0806eeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a11ef4c_434beed8",
