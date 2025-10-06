@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13dbcfc_f1d549cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2025-10-06T17:21:20Z",
+      "side": 1,
+      "message": "unsafe+1 % nit in protocol.rs.\n\nmy approval is good regardless of how the mod.rs discussion is resolved; just leaving it open in case follow-up is wanted.",
+      "revId": "abac7d5a50859e3f14bbd089361894b5fdfee9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461d0461_949ea812",
+        "filename": "gbl/libefi/mocks/protocol.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2025-10-06T17:21:20Z",
+      "side": 1,
+      "message": "nit (w/ better line wrapping, probably):\n\n```suggestion\n                            // * `partition.base_name` points to unique writable buffer of at least\n                            //   `name_len` bytes (per contract, assert, and `iter_mut()`).\n                            unsafe {\n```",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 0
+      },
+      "revId": "abac7d5a50859e3f14bbd089361894b5fdfee9d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -105,6 +105,24 @@
       "parentUuid": "7a11ef4c_434beed8",
       "revId": "2424085a4968858ec91e22997643af3fd0806eeb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c448332_25a025ec",
+        "filename": "gbl/libgbl/src/gbl_avb/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2025-10-06T17:21:20Z",
+      "side": 1,
+      "message": "+1 - `unsafe` is \"you need to uphold extra invariants to protect against undefined behavior,\" and `panic!` is perfectly well-defined. similar vibes to why you can index arrays without `unsafe`; they simply `panic!` if the index is out of bounds.\n\nIf you want verification closer to the point of writing, I can imagine something like either:\n\n```\npub fn with_name_buffer_mut\u003cT\u003e(\u0026mut self, f: impl FnOnce() -\u003e T) -\u003e T {\n  let name_buf \u003d /* your current logic */;\n  let result \u003d f(name_buf);\n  verify_valid_or_panic(name_buf);\n  result\n}\n```\n\nor\n\n```\nstruct VerifiedOnDrop\u003c\u0027a\u003e {\n  x: \u0026\u0027a [u8],\n}\n\nimpl\u003c\u0027a\u003e Drop for VerifiedOnDrop\u003c\u0027a\u003e {\n  fn drop(\u0026mut self) {\n    verify_or_panic(self.x);\n  }\n}\n\npub fn with_name_buffer_mut\u003cT\u003e(\u0026mut self, f: impl FnOnce() -\u003e T) -\u003e VerifiedOnDrop\u003c\u0026mut u8\u003e {\n  // ...\n}\n```\n\nbut that\u0027s totally optional from a safety POV",
+      "parentUuid": "c6e7910a_6fff5545",
+      "revId": "2424085a4968858ec91e22997643af3fd0806eeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
