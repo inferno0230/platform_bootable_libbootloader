@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0ae991_2e27e060",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-06T10:22:17Z",
+      "side": 1,
+      "message": "I prefer just to keep the current behavior because it is easier to write test for. \nThis also leaves us with fewer odd cases to consider. The only _odd_ case right now would be when `BCB \u003d\u003d bootloader \u0026\u0026 one shot \u003d\u003d recovery`, in which we enter both bootloader and recovery modes requentially.",
+      "parentUuid": "56451b2e_48160236",
+      "range": {
+        "startLine": 580,
+        "startChar": 8,
+        "endLine": 580,
+        "endChar": 92
+      },
+      "revId": "0905fc3bd16ec1665dd838fc5273c3083440cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b069bd27_246d36db",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-03T18:26:56Z",
       "side": 1,
       "message": "optional: another niche case here, but WDYT about re-querying the oneshot protocol rather than using the cached value?\n\nI\u0027m thinking there may be cases where someone wants to hold the fastboot keys to stop in fastboot, then run `fastboot continue` while holding the recovery keys to also force recovery mode in the same boot.",
+      "range": {
+        "startLine": 605,
+        "startChar": 20,
+        "endLine": 605,
+        "endChar": 38
+      },
+      "revId": "0905fc3bd16ec1665dd838fc5273c3083440cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4454634f_f456ba7f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-06T10:22:17Z",
+      "side": 1,
+      "message": "I don\u0027t think this case should happen. If they hold down the _force recovery_ key combo after `fastboot continue`, then the expected outcome is that a hardware reset is triggered either from GBL or HLOS (depending on the moment the hardware trigger is triggered), the hardware then executes the boot firmware, which would execute GBL, which would query the firmware `get_one_shot_boot_mode` method.",
+      "parentUuid": "b069bd27_246d36db",
       "range": {
         "startLine": 605,
         "startChar": 20,
