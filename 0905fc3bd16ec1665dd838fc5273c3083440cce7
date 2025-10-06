@@ -206,6 +206,30 @@
       },
       "revId": "0905fc3bd16ec1665dd838fc5273c3083440cce7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d51070_0c8ddabf",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-06T16:37:23Z",
+      "side": 1,
+      "message": "If we decide to call `get_one_shot_boot_mode` again after fastboot, we should document that this method may be invoked multiple times and note that on the second call, only `GBL_EFI_ONE_SHOT_BOOT_MODE_RECOVERY` is supported. In my opinion, this is a very niche case, and we should skip it for now to keep the flow simple.",
+      "parentUuid": "143ae213_9bdaeb60",
+      "range": {
+        "startLine": 605,
+        "startChar": 20,
+        "endLine": 605,
+        "endChar": 38
+      },
+      "revId": "0905fc3bd16ec1665dd838fc5273c3083440cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
