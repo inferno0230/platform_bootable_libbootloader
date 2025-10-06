@@ -182,6 +182,30 @@
       },
       "revId": "0905fc3bd16ec1665dd838fc5273c3083440cce7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8376b1c2_82e2e265",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-06T16:18:50Z",
+      "side": 1,
+      "message": "Ah yeah we don\u0027t want to incur that twice. For now I guess just leave it as-is and I\u0027ll take a look in a follow-up and see how to do this without waiting for `f` when we only want to check recovery, it\u0027s not worth blocking this CL any further on.",
+      "parentUuid": "b2251d2f_525861c3",
+      "range": {
+        "startLine": 605,
+        "startChar": 20,
+        "endLine": 605,
+        "endChar": 38
+      },
+      "revId": "0905fc3bd16ec1665dd838fc5273c3083440cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
