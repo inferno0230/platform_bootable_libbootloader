@@ -158,6 +158,30 @@
       },
       "revId": "0905fc3bd16ec1665dd838fc5273c3083440cce7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2251d2f_525861c3",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-06T16:15:27Z",
+      "side": 1,
+      "message": "oh yeah you are right, the specification only requires the key combo to be held while booting. https://source.android.com/docs/setup/reference/fastboot-keys\n\n\nIt\u0027s just that the device I\u0027m testing with has the additional behavior that \"holding power + vol\" for 5+seconds triggers a hardware reset, thus I previously thought that holding the key combo would cause _reboot_ as well as _stop in fastboot_.\n\nwell if we checked the one-shot boot mode a second time here, we would add even more boot time penalty (because we poll the serial port for 2 seconds for \u0027f\u0027)... is that fine?",
+      "parentUuid": "143ae213_9bdaeb60",
+      "range": {
+        "startLine": 605,
+        "startChar": 20,
+        "endLine": 605,
+        "endChar": 38
+      },
+      "revId": "0905fc3bd16ec1665dd838fc5273c3083440cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
