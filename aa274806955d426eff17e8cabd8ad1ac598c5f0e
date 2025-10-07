@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0489c03c_92082da5",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-07T17:54:33Z",
+      "side": 1,
+      "message": "nit: I guess it should be useful to mention that this method may be called multiple times during the GBL boot/fastboot session.",
+      "revId": "aa274806955d426eff17e8cabd8ad1ac598c5f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "658c1689_04377cdb",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_target_protocol.h",
         "patchSetId": 2
@@ -137,6 +154,23 @@
           ]
         }
       ],
+      "revId": "aa274806955d426eff17e8cabd8ad1ac598c5f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba1b20a7_a3fc4450",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-07T17:54:33Z",
+      "side": 1,
+      "message": "Why do we need to make it `pub(crate)`?",
       "revId": "aa274806955d426eff17e8cabd8ad1ac598c5f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
