@@ -144,6 +144,11 @@ impl<C: 'static + Identified> Client<C> {
         let c_interface = unsafe { c_interface.as_ref() };
         Self(c_interface)
     }
+
+    /// Returns the underlying C struct
+    pub fn c_struct(&self) -> &'static C {
+        self.0
+    }
 }
 
 /// A UEFI protocol provider.
