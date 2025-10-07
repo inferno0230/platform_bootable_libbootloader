@@ -44,6 +44,24 @@
       ],
       "revId": "aa274806955d426eff17e8cabd8ad1ac598c5f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b83875_52756189",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_target_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-07T15:12:06Z",
+      "side": 1,
+      "message": "My opinion is that since we are expected to finalize v1.0 near and we don\u0027t have foreseeable plans to add more fields for v1.0, we could just keep it simple and just return a single usize for slot_count here, instead of a wrapper type.\n\nIf we need to return more data in the future, we can add new methods to query those data. I prefer to not over engineer this, unless you have some idea in mind? Do you plan to add something here in the future?",
+      "parentUuid": "658c1689_04377cdb",
+      "revId": "aa274806955d426eff17e8cabd8ad1ac598c5f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
