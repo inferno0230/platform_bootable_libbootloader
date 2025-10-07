@@ -213,6 +213,30 @@
       },
       "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290d3ed4_85fac13f",
+        "filename": "gbl/libefi_types/defs/protocols/erase_block_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-07T17:29:41Z",
+      "side": 1,
+      "message": "But this CL makes GBL adhere to the typo, which means it will trigger undefined behavior on unmodified EDK2 backends right?",
+      "parentUuid": "a4c9bd81_da70901d",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
