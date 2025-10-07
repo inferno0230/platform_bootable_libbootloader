@@ -82,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad80410d_6fd29bd2",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_target_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-07T17:09:00Z",
+      "side": 1,
+      "message": "Thanks Yi-Yo, David for sharing out opinions. Starting with `get_slot_count()` works for me.",
+      "parentUuid": "a67b9902_5362a1cd",
+      "revId": "aa274806955d426eff17e8cabd8ad1ac598c5f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fa2c6e1_a63f114e",
