@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94ea5921_efcadad9",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-07T14:26:54Z",
+      "side": 1,
+      "message": "This will cause all existing devices to fail unless they implement a boot target protocol. I see some value in forcing them to implement in order to catch some problems, but we should only do so once we sure that protocol signature and documentation is finalized (which is not the case according to what I see) and give them at least 1 week after we notify them.\n\nFYI: @rammuthiah@google.com",
+      "revId": "7927ab605a02e13f52557ba1c6c85b56145f41b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
