@@ -445,6 +445,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bab1de2_8bd68158",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-07T09:38:13Z",
+      "side": 1,
+      "message": "tries and priority are also still used by the fuchsia (abr) slot manager",
+      "parentUuid": "411cf0cf_d4984ae3",
+      "revId": "76dffdee945da8fac5edd4a793f81d81c8637573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5166a44_c223dee1",
