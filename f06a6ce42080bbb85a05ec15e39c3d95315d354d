@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "caf66af2_2590d841",
+        "filename": "gbl/libefi/src/protocol/erase_block.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-07T12:18:27Z",
+      "side": 1,
+      "message": "I checked this, and yes — you’re correct. Whenever we try to use async erase, it hangs indefinitely with UFS as well. I’ll ask them to either support async erase or at least return an `unsupported` error so we can fall back properly.  \n\nWe might need to temporarily disable the I/O attempt on the GBL side, but I’d like to get their confirmation first.",
+      "parentUuid": "f9defab7_6d3543be",
+      "range": {
+        "startLine": 121,
+        "startChar": 16,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6deb25da_00318f99",
         "filename": "gbl/libefi_types/defs/protocols/erase_block_protocol.h",
         "patchSetId": 2
