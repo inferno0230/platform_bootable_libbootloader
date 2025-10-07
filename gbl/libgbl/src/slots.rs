@@ -263,7 +263,7 @@ impl BootTarget {
 }
 
 #[doc(hidden)]
-pub mod private {
+pub(crate) mod private {
     use super::*;
 
     #[doc(hidden)]
@@ -425,13 +425,6 @@ impl Drop for Cursor<'_> {
     fn drop(&mut self) {
         self.ctx.write_back(&mut self.persist);
     }
-}
-
-/// Contains information of the platform's slot scheme.
-#[derive(Copy, Clone, Debug, Default)]
-pub struct SlotsMetadata {
-    /// Number of slots on this platform.
-    pub slot_count: usize,
 }
 
 #[cfg(test)]
