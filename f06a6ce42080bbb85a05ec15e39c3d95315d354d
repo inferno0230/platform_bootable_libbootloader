@@ -189,6 +189,30 @@
       },
       "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c9bd81_da70901d",
+        "filename": "gbl/libefi_types/defs/protocols/erase_block_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-07T17:26:26Z",
+      "side": 1,
+      "message": "As mentioned by Yecheng above, `EfiBlockIoProtocol ` seems to be just a spec signature typo which is getting corrected by the rest of the doc, so I don\u0027t think we should migrate to something custom due to this reason. I can check it with Lief, but for now I suggest to continue using existing protocol.",
+      "parentUuid": "c009877c_575f3c01",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
