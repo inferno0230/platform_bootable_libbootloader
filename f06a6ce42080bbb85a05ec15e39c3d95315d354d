@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7bcf0b26_bbd0a29a",
+        "filename": "gbl/libefi/src/protocol/erase_block.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-07T16:59:35Z",
+      "side": 1,
+      "message": "Yeah, this makes sense, I will check with them. Thanks for the fix.",
+      "parentUuid": "82549dbd_2b0c1506",
+      "range": {
+        "startLine": 121,
+        "startChar": 16,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6deb25da_00318f99",
         "filename": "gbl/libefi_types/defs/protocols/erase_block_protocol.h",
         "patchSetId": 2
