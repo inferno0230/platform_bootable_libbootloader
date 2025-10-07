@@ -1022,14 +1022,8 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
     }
 
     fn slots_metadata(&mut self) -> Result<SlotsMetadata> {
-        Ok(SlotsMetadata {
-            slot_count: self
-                .open_boot_target_protocol()?
-                .load_boot_data()?
-                .slot_count
-                .try_into()
-                .unwrap(),
-        })
+        let slot_count = self.open_boot_target_protocol()?.get_slot_count()?;
+        Ok(SlotsMetadata { slot_count })
     }
 
     fn get_base_sp(&mut self) -> Option<usize> {
