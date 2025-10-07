@@ -22,6 +22,29 @@
       },
       "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6deb25da_00318f99",
+        "filename": "gbl/libefi_types/defs/protocols/erase_block_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-07T10:23:23Z",
+      "side": 1,
+      "message": "just complaining, no need to take any action...\n\nthis looks so weird. I wonder if this is intentional or a typo in the spec.\n\n* all other protocols take a `self/this` parameter as the first argument, but this seems to be the only exception. Even though it is still named `this`, it doesn\u0027t actually point to the EfiEraseBlockProtocol itself, but another protocol interface.\n* this also makes the implementation really weird. It\u0027s forcing the firmware to store some sort of global state in order for EfiEraseBlockProtocol to work.\n* the `EfiEraseBlockProtocol.erase_length_granularity` is inaccessible from `erase_blocks` (unless through global state) because `erase_blocks` doesn\u0027t take a `EfiEraseBlockProtocol *this` receiver.\n\nThis whole thing just looks more wrong the more I look at it. It feels like `erase_blocks` really should be taking a `EfiEraseBlockProtocol* this` parameter, but the author of the UEFI spec had a typo or a stroke so wrote `EfiBlockIoProtocol* this` instead, and now it just sticks and can never be fixed because we want to be backwards compatible.",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
