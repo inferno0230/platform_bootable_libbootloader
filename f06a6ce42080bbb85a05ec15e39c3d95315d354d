@@ -165,6 +165,30 @@
       },
       "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c009877c_575f3c01",
+        "filename": "gbl/libefi_types/defs/protocols/erase_block_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-07T17:08:54Z",
+      "side": 1,
+      "message": "Hmm actually EDK2 appears to implement this using an EfiEraseBlockProtocol parameter, NOT an EfiBlockIoProtocol: https://github.com/search?q\u003drepo%3Atianocore%2Fedk2%20%20EFI_ERASE_BLOCK_PROTOCOL\u0026type\u003dcode\n\nWe might be in trouble if some backends implement this according to the (incorrect) spec and others don\u0027t. I\u0027m not sure there\u0027s any safe way at runtime to tell which was provided - we might have to define our own erase block protocol instead for now?",
+      "parentUuid": "7ae09555_a15fc7bd",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
