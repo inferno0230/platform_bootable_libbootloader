@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9defab7_6d3543be",
+        "filename": "gbl/libefi/src/protocol/erase_block.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-07T08:05:31Z",
+      "side": 1,
+      "message": "@dimorinny@google.com On the watch branch, the uefi firmware has a bug that it does not signal the event we passed when completed, which causes this to hang. It maybe worthwhile to check if the UFS driver has the same issue.",
+      "range": {
+        "startLine": 121,
+        "startChar": 16,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
