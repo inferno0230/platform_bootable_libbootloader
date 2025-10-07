@@ -237,6 +237,30 @@
       },
       "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e1f06d_aba76f0a",
+        "filename": "gbl/libefi_types/defs/protocols/erase_block_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-07T17:40:42Z",
+      "side": 1,
+      "message": "Ah, yes, you\u0027re right, got confused myself. I will cook an email to Lief to clarify.",
+      "parentUuid": "290d3ed4_85fac13f",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
