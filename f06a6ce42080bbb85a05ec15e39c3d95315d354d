@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e9f672_8defde1a",
+        "filename": "gbl/libefi/src/protocol/erase_block.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-07T13:45:55Z",
+      "side": 1,
+      "message": "Hmm, after checking the current behaviour it seems FW actually executes sync erase even if GBL requested async erase. `Token.transaction_status` is getting updated to EFI_SUCCESS once the function is returned without any event notification, so technically GBL should be able to handle this by not waiting for an event if `transaction_status` already has expected value.\n\nThis behaviour looks a bit weird to me since app specifically requested async I/O, but UEFI [spec](https://uefi.org/specs/UEFI/2.10/13_Protocols_Media_Access.html#efi-erase-block-protocol-eraseblocks) isn\u0027t very clear on what is expected FW reaction if APP requested async, but FW can only do sync:\n\n```\nIf Event is NULL, then blocking I/O is performed. If Event is not NULL and non-blocking I/O is supported, then non-blocking I/O is performed, and Event will be signaled when the erase request is completed.\n```\n\nI assume FW should return `EFI_DEVICE_ERROR` and GBL fallback to explicit sync I/O is the proper way. I\u0027m going to ask Lief and QFW team, but before I did so want to confirm with you my understanding is correct.",
+      "parentUuid": "caf66af2_2590d841",
+      "range": {
+        "startLine": 121,
+        "startChar": 16,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "f06a6ce42080bbb85a05ec15e39c3d95315d354d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6deb25da_00318f99",
