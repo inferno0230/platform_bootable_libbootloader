@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af9ef8c_b8cb90d8",
+        "filename": "gbl/docs/gbl_efi_boot_target_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-08T07:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0489c03c_92082da5",
+      "revId": "aa274806955d426eff17e8cabd8ad1ac598c5f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "658c1689_04377cdb",
@@ -188,6 +206,24 @@
       "writtenOn": "2025-10-07T17:54:33Z",
       "side": 1,
       "message": "Why do we need to make it `pub(crate)`?",
+      "revId": "aa274806955d426eff17e8cabd8ad1ac598c5f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90036cc3_4fbc29eb",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-08T07:19:01Z",
+      "side": 1,
+      "message": "I was experimenting with Slots Manager and this hunk was staged by mistake. \n\nOn the side note, I think we can just merge the `SlotGet` trait into `Manager`, and remove this *public private* (???) module. What\u0027s the \nadvantage of having these as two triats? The `SlotGet` trait\u0027s only purpose is for `Manager` to implement `Manager::slots_iter()`.",
+      "parentUuid": "ba1b20a7_a3fc4450",
       "revId": "aa274806955d426eff17e8cabd8ad1ac598c5f0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
