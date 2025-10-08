@@ -193,6 +193,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce6b0a2_ead8934d",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_target_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-08T07:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa2c6e1_a63f114e",
+      "range": {
+        "startLine": 64,
+        "startChar": 40,
+        "endLine": 64,
+        "endChar": 46
+      },
+      "revId": "aa274806955d426eff17e8cabd8ad1ac598c5f0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba1b20a7_a3fc4450",
