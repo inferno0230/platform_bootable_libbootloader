@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f01367fe_82833f1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-08T18:18:36Z",
+      "side": 1,
+      "message": "Since this is a firmware-specific issue, we should uninstall the invalid erase protocol before starting GBL on the firmware side and ensure that GBL uses the correct signature to avoid confusion for other vendors.\n\nThanks, @zyecheng@google.com, for highlighting the root cause of our current failure.",
+      "revId": "5e980242cd3315b0d0e182525eb122d0577820ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
