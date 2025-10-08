@@ -210,6 +210,30 @@
       },
       "revId": "053f9e1e6415f86527bf93c1a656c16dbd0c8302",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8e2c58_d79ec7c0",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-08T18:57:08Z",
+      "side": 1,
+      "message": "Went with just passing the `unsafe` upwards.",
+      "parentUuid": "5b56f1bf_741ac10c",
+      "range": {
+        "startLine": 1132,
+        "startChar": 0,
+        "endLine": 1133,
+        "endChar": 50
+      },
+      "revId": "053f9e1e6415f86527bf93c1a656c16dbd0c8302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
