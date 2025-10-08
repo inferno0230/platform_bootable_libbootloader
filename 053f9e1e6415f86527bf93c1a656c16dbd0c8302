@@ -91,6 +91,29 @@
       },
       "revId": "053f9e1e6415f86527bf93c1a656c16dbd0c8302",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108d28a2_a303e463",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-08T00:05:50Z",
+      "side": 1,
+      "message": "I don\u0027t think we can rely on this unless the function is `unsafe` as well, and the `unsafe` tags must bubble up all the way to a point where we can guarantee this has actually been done.",
+      "range": {
+        "startLine": 1132,
+        "startChar": 0,
+        "endLine": 1133,
+        "endChar": 50
+      },
+      "revId": "053f9e1e6415f86527bf93c1a656c16dbd0c8302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
