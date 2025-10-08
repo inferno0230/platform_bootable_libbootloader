@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "194c19e7_b56c5033",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-08T17:19:23Z",
+      "side": 1,
+      "message": "Going for `PANIC`.",
+      "parentUuid": "88ec29dd_a9f08450",
+      "range": {
+        "startLine": 115,
+        "startChar": 69,
+        "endLine": 115,
+        "endChar": 76
+      },
+      "revId": "053f9e1e6415f86527bf93c1a656c16dbd0c8302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "557641a6_d4743bba",
@@ -60,6 +84,30 @@
       "writtenOn": "2025-10-08T00:03:24Z",
       "side": 1,
       "message": "I\u0027m having a little bit of trouble understanding this, could we re-phrase or expand a little bit?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 29
+      },
+      "revId": "053f9e1e6415f86527bf93c1a656c16dbd0c8302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e4678a_53fe904e",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-08T17:19:23Z",
+      "side": 1,
+      "message": "Of course; what I was trying to convey was that if an error occurs within an EFI driver or runtime that GBL can\u0027t do anything about that and is completely ignorant that an error has occurred. I\u0027ll make that more clear.",
+      "parentUuid": "557641a6_d4743bba",
       "range": {
         "startLine": 118,
         "startChar": 0,
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50328aac_669ae207",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-08T17:19:23Z",
+      "side": 1,
+      "message": "This was part of some fairly invasive changes I did to support the unit test. I\u0027ll rework those so that the `reset` is part of the actual panic function and the fatal error logging is the just set as a panic hook.",
+      "parentUuid": "b8553490_87fcc906",
+      "range": {
+        "startLine": 1122,
+        "startChar": 7,
+        "endLine": 1122,
+        "endChar": 16
+      },
+      "revId": "053f9e1e6415f86527bf93c1a656c16dbd0c8302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "108d28a2_a303e463",
@@ -106,6 +178,30 @@
       "writtenOn": "2025-10-08T00:05:50Z",
       "side": 1,
       "message": "I don\u0027t think we can rely on this unless the function is `unsafe` as well, and the `unsafe` tags must bubble up all the way to a point where we can guarantee this has actually been done.",
+      "range": {
+        "startLine": 1132,
+        "startChar": 0,
+        "endLine": 1133,
+        "endChar": 50
+      },
+      "revId": "053f9e1e6415f86527bf93c1a656c16dbd0c8302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b56f1bf_741ac10c",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-08T17:19:23Z",
+      "side": 1,
+      "message": "I\u0027ll work this a little and try to come up with a satisfactory solution. It\u0027s just so awkward to have this quasi-global variable that we can\u0027t 100% rely on having been initialized.",
+      "parentUuid": "108d28a2_a303e463",
       "range": {
         "startLine": 1132,
         "startChar": 0,
