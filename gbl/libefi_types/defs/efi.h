@@ -40,7 +40,7 @@
 #include "protocols/gbl_efi_avb_protocol.h"
 #include "protocols/gbl_efi_avf_protocol.h"
 #include "protocols/gbl_efi_boot_memory_protocol.h"
-#include "protocols/gbl_efi_boot_target_protocol.h"
+#include "protocols/gbl_efi_boot_control_protocol.h"
 #include "protocols/gbl_efi_debug_protocol.h"
 #include "protocols/gbl_efi_fastboot_protocol.h"
 #include "protocols/gbl_efi_fastboot_transport.h"
