@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1751214_424bc13d",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-08T00:03:24Z",
+      "side": 1,
+      "message": "Good idea to just re-use this function with a tag so they can stacktrace non-panic errors if they want - for some reason I had envisioned a separate API but this seems way better :)",
+      "range": {
+        "startLine": 63,
+        "startChar": 28,
+        "endLine": 63,
+        "endChar": 53
+      },
+      "revId": "053f9e1e6415f86527bf93c1a656c16dbd0c8302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ec29dd_a9f08450",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-08T00:03:24Z",
+      "side": 1,
+      "message": "I would maybe call this `ASSERT` or `PANIC`? That at least provides a little context about why we\u0027re calling this function, even if the underlying root cause is unknown",
+      "range": {
+        "startLine": 115,
+        "startChar": 69,
+        "endLine": 115,
+        "endChar": 76
+      },
+      "revId": "053f9e1e6415f86527bf93c1a656c16dbd0c8302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "557641a6_d4743bba",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-08T00:03:24Z",
+      "side": 1,
+      "message": "I\u0027m having a little bit of trouble understanding this, could we re-phrase or expand a little bit?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 29
+      },
+      "revId": "053f9e1e6415f86527bf93c1a656c16dbd0c8302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8553490_87fcc906",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-08T00:03:24Z",
+      "side": 1,
+      "message": "optional: I would just re-name this as a separate function e.g. `report_fatal_error()`, and then still retain `panic()` as a smaller function that calls `report_fatal_error()` + `reset()`, since all the current usages seem to want to call `reset()` after this anyway.\n\nIt also feels a bit weird to have a `panic()` function which returns, though that\u0027s not as big a deal since I assume the compiler will complain if you try to return from the actual handler.",
+      "range": {
+        "startLine": 1122,
+        "startChar": 7,
+        "endLine": 1122,
+        "endChar": 16
+      },
+      "revId": "053f9e1e6415f86527bf93c1a656c16dbd0c8302",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
