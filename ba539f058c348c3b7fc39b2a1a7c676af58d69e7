@@ -16,6 +16,74 @@
       "message": "Thank you for doing so, looks good to me.",
       "revId": "ba539f058c348c3b7fc39b2a1a7c676af58d69e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd555b6b_95e7c69d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-08T15:38:42Z",
+      "side": 1,
+      "message": "Great idea thanks! Consistency is important",
+      "revId": "ba539f058c348c3b7fc39b2a1a7c676af58d69e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dffe509_066e09ce",
+        "filename": "gbl/libefi_types/defs/efi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-08T15:38:42Z",
+      "side": 1,
+      "message": "nit: keep alphabetized",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "14530914_0c9397b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/defs/efi.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libefi_types/defs/efi.h",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "#include \"protocols/gbl_efi_boot_memory_protocol.h\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba539f058c348c3b7fc39b2a1a7c676af58d69e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
