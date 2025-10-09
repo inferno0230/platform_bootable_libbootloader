@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed249d8_fb4a5d00",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-09T20:51:11Z",
+      "side": 1,
+      "message": "optional: I think if you add any private field to this struct it will prevent users from being able to instantiate it directly, guaranteeing that the only way they can get one of these is via `log_fatal_error`. e.g. something like this maybe?\n\n```\npub(super) struct FatalErrorToken(());\n```",
+      "range": {
+        "startLine": 1110,
+        "startChar": 22,
+        "endLine": 1110,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cd903ba5_523b820c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 1110,
+                "startChar": 0,
+                "endLine": 1111,
+                "endChar": 0
+              },
+              "replacement": "    pub(super) struct FatalErrorToken(());\n"
+            },
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 1114,
+                "startChar": 0,
+                "endLine": 1115,
+                "endChar": 0
+              },
+              "replacement": "            Self(())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f8332d2d3c8f3c67ffa8886f3849a4b5740195f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d167d0c3_801cc947",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-09T20:51:11Z",
+      "side": 1,
+      "message": "nit: do we need this variable declaration?",
+      "range": {
+        "startLine": 1125,
+        "startChar": 12,
+        "endLine": 1125,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c5d6e1ed_aef171a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/lib.rs",
+              "range": {
+                "startLine": 1125,
+                "startChar": 0,
+                "endLine": 1126,
+                "endChar": 0
+              },
+              "replacement": "            entry\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f8332d2d3c8f3c67ffa8886f3849a4b5740195f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16c4324_eca6cc26",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-09T20:51:11Z",
+      "side": 1,
+      "message": "Just checking my understanding here - is it correct that the reason we now have to use `with_global_efi_entry()` (which is unsafe) vs the previous `internal_efi_entry_and_rt()` (which is safe) is because `internal_efi_entry_and_rt()` is not usable in tests? Basically we can make this kind of thing safe in UEFI, but not in a full OS test environment?",
+      "range": {
+        "startLine": 1135,
+        "startChar": 16,
+        "endLine": 1135,
+        "endChar": 22
+      },
+      "revId": "4f8332d2d3c8f3c67ffa8886f3849a4b5740195f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
