@@ -55,7 +55,7 @@ use {
         ops::Ops,
     },
     cfg_if::cfg_if,
-    efi::{efi_println, EfiEntry},
+    efi::{efi_panic, efi_println, EfiEntry},
     libgbl::{Os, Result},
     utils::loaded_image_path,
 };
@@ -107,7 +107,8 @@ pub fn app_main(entry: EfiEntry) -> Result<()> {
         efi_println!(entry, "Image path: {}", v);
     }
 
-    let disks = find_block_devices(&entry)?;
+    let disks = find_block_devices(&entry)
+        .inspect_err(|e| efi_panic(&entry, e, efi_types::GBL_EFI_DEBUG_ERROR_TAG_ENUM_PARTITION))?;
     match get_target_os(&entry, &disks) {
         #[cfg(feature = "fuchsia")]
         TargetOs::Fuchsia => {

@@ -98,7 +98,14 @@ See [`Related Definitions`](#related-definitions) for expected tags and their se
 
 ```c
 enum {
+    // Error was generated automatically by the panic handler
     GBL_EFI_DEBUG_ERROR_TAG_PANIC,
+    // Failed to enumerate partitions
+    GBL_EFI_DEBUG_ERROR_TAG_ENUM_PARTITION,
+    // Failed to load required image
+    GBL_EFI_DEBUG_ERROR_TAG_LOAD_IMAGE,
+    // General boot failure
+    GBL_EFI_DEBUG_ERROR_TAG_BOOT_ERROR
 };
 typedef uint64_t GBL_EFI_DEBUG_ERROR_TAG;
 ```
@@ -120,6 +127,10 @@ Note: only fatal errors that occur within GBL will automatically invoke `FatalEr
 as part of the panic handler. Any errors that occur within protocol drivers or the
 UEFI runtime are not visible to GBL and will not trigger automatic calls to
 `FatalError()`.
+
+Note: additional error tag variants may be added over time.
+This is a non-breaking change: driver code *MUST* include a 'default' or 'else'
+case for handling unknown variants.
 
 ### Status Codes Returned
 
