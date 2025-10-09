@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f6251b_0888e3bc",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-09T23:51:57Z",
+      "side": 1,
+      "message": "The `*_ab` command seems specific to 2 slots, but it might be nice if this one scaled to any # of slots supported. Is there a way we could do that without too much extra complexity?",
+      "range": {
+        "startLine": 553,
+        "startChar": 27,
+        "endLine": 553,
+        "endChar": 67
+      },
+      "revId": "a89d3531fc08f868be3c38ddc892eb1c5f1593e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e7c434_3ae22600",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-09T23:51:57Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 566,
+        "startChar": 28,
+        "endLine": 566,
+        "endChar": 37
+      },
+      "revId": "a89d3531fc08f868be3c38ddc892eb1c5f1593e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
