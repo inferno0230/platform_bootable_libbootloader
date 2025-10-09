@@ -84,6 +84,30 @@
       ],
       "revId": "ba539f058c348c3b7fc39b2a1a7c676af58d69e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a08aca1_62fc9b3d",
+        "filename": "gbl/libefi_types/defs/efi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-09T02:04:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "9dffe509_066e09ce",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "revId": "ba539f058c348c3b7fc39b2a1a7c676af58d69e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
