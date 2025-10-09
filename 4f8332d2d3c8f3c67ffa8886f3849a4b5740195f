@@ -141,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9a9584_14e06621",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-09T21:21:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1fd64d35_a50acfe2",
+      "range": {
+        "startLine": 1125,
+        "startChar": 12,
+        "endLine": 1125,
+        "endChar": 20
+      },
+      "revId": "4f8332d2d3c8f3c67ffa8886f3849a4b5740195f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f16c4324_eca6cc26",
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "That\u0027s exactly correct. In the production code we store the entry by value, so we can guarantee that references to it are always live. On the testing side, we don\u0027t want to store the entry statically by value since we use it directly in tests so much, so we store it by pointer, which generates liveness issues.\n\nStoring the test EfiEntry by value just moves the bubble in the wallpaper because its systab_ptr field also carries liveness issues. We can guarantee that this is a valid pointer for the entire lifetime of a UEFI application, but it is definitely not live for test code outside of a call to run_test.",
       "parentUuid": "f16c4324_eca6cc26",
+      "range": {
+        "startLine": 1135,
+        "startChar": 16,
+        "endLine": 1135,
+        "endChar": 22
+      },
+      "revId": "4f8332d2d3c8f3c67ffa8886f3849a4b5740195f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20fc3824_29c483ae",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-09T21:21:37Z",
+      "side": 1,
+      "message": "Makes sense, thanks!",
+      "parentUuid": "b8929476_f6f6ee80",
       "range": {
         "startLine": 1135,
         "startChar": 16,
