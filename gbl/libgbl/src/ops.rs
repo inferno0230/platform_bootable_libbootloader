@@ -110,7 +110,7 @@ pub trait GblOps<'a, 'd> {
     /// of errors (users can force power cycle anyway). If there are error cases where reboot
     /// absolutely can't be taken, implementation should hang and notify platform user in its own
     /// way.
-    fn reboot(&mut self);
+    fn reboot(&mut self) -> Result<!, Error>;
 
     /// Returns the list of disk devices on this platform.
     ///
@@ -634,7 +634,7 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         self.ops.console_out()
     }
 
-    fn reboot(&mut self) {
+    fn reboot(&mut self) -> Result<!, Error> {
         self.ops.reboot()
     }
 
@@ -1254,8 +1254,9 @@ pub(crate) mod test {
             Some(self)
         }
 
-        fn reboot(&mut self) {
+        fn reboot(&mut self) -> Result<!, Error> {
             self.rebooted = true;
+            Err(Error::Aborted)
         }
 
         fn disks(
