@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01a7965_6474a4cd",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-09T21:14:36Z",
+      "side": 1,
+      "message": "Yes. This is exactly what I was trying to do, and I messed it up :P Thank you for catching it.",
+      "parentUuid": "2ed249d8_fb4a5d00",
+      "range": {
+        "startLine": 1110,
+        "startChar": 22,
+        "endLine": 1110,
+        "endChar": 37
+      },
+      "revId": "4f8332d2d3c8f3c67ffa8886f3849a4b5740195f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d167d0c3_801cc947",
@@ -95,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fd64d35_a50acfe2",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-09T21:14:36Z",
+      "side": 1,
+      "message": "This causes unused `Result` errors when omitted.",
+      "parentUuid": "d167d0c3_801cc947",
+      "range": {
+        "startLine": 1125,
+        "startChar": 12,
+        "endLine": 1125,
+        "endChar": 20
+      },
+      "revId": "4f8332d2d3c8f3c67ffa8886f3849a4b5740195f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f16c4324_eca6cc26",
         "filename": "gbl/libefi/src/lib.rs",
         "patchSetId": 3
@@ -106,6 +154,30 @@
       "writtenOn": "2025-10-09T20:51:11Z",
       "side": 1,
       "message": "Just checking my understanding here - is it correct that the reason we now have to use `with_global_efi_entry()` (which is unsafe) vs the previous `internal_efi_entry_and_rt()` (which is safe) is because `internal_efi_entry_and_rt()` is not usable in tests? Basically we can make this kind of thing safe in UEFI, but not in a full OS test environment?",
+      "range": {
+        "startLine": 1135,
+        "startChar": 16,
+        "endLine": 1135,
+        "endChar": 22
+      },
+      "revId": "4f8332d2d3c8f3c67ffa8886f3849a4b5740195f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8929476_f6f6ee80",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-09T21:14:36Z",
+      "side": 1,
+      "message": "That\u0027s exactly correct. In the production code we store the entry by value, so we can guarantee that references to it are always live. On the testing side, we don\u0027t want to store the entry statically by value since we use it directly in tests so much, so we store it by pointer, which generates liveness issues.\n\nStoring the test EfiEntry by value just moves the bubble in the wallpaper because its systab_ptr field also carries liveness issues. We can guarantee that this is a valid pointer for the entire lifetime of a UEFI application, but it is definitely not live for test code outside of a call to run_test.",
+      "parentUuid": "f16c4324_eca6cc26",
       "range": {
         "startLine": 1135,
         "startChar": 16,
