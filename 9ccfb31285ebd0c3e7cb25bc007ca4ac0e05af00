@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b52d97_767c1cce",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-10T17:22:17Z",
+      "side": 1,
+      "message": "We shouldn\u0027t `panic!` here directly; the signature should change to return a `Result\u003cDeviceTreeComponentType\u003e`.",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 68
+      },
+      "revId": "9ccfb31285ebd0c3e7cb25bc007ca4ac0e05af00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
