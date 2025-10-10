@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a525073f_5698584e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-10T17:43:18Z",
+      "side": 1,
+      "message": "As been discussed via email you can provide multiple base device trees via `vendor_boot` using `dt_table` (the same format as dtb/dtbo). GBL [supports](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/mod.rs;l\u003d235) that.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 42
+      },
+      "revId": "9ccfb31285ebd0c3e7cb25bc007ca4ac0e05af00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1b52d97_767c1cce",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 1
