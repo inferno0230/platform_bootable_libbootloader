@@ -115,6 +115,16 @@ fn dt_component_to_efi_dt(component: &DeviceTreeComponent) -> GblEfiVerifiedDevi
     }
 }
 
+// helper function to convert the GblEfiDeviceTreeType back to a DeviceTreeComponentType
+fn efi_dt_type_to_component_type(efi_type: efi_types::GblEfiDeviceTreeType) -> DeviceTreeComponentType {
+    match efi_type {
+        efi_types::GBL_EFI_DEVICE_TREE_TYPE_DEVICE_TREE => DeviceTreeComponentType::DeviceTree,
+        efi_types::GBL_EFI_DEVICE_TREE_TYPE_OVERLAY => DeviceTreeComponentType::Overlay,
+        efi_types::GBL_EFI_DEVICE_TREE_TYPE_PVM_DA_OVERLAY => DeviceTreeComponentType::PvmDeviceAssignmentOverlay,
+        _ => panic!("Unknown EFI device tree type: {:?}", efi_type),
+    }
+}
+
 /// Helper for getting platform reserved buffer from EFI image loading prototol.
 pub(crate) fn get_buffer_from_protocol(
     efi_entry: &EfiEntry,
@@ -687,6 +697,7 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
                             );
                         }
                         component.selected = uefi_component.selected;
+                        component.component_type = efi_dt_type_to_component_type(uefi_component.metadata.type_);
                     });
 
                 Ok(())
