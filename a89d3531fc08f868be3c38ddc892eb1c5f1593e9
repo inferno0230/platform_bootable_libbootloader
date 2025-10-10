@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f25e6c_f517c333",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-10T17:52:54Z",
+      "side": 1,
+      "message": "Done. Removed this check since we could be supporting arbitrary slot suffix.\n\n`*_ab` can just be a acronym that represents \"all slots\". For general case, we\u0027ll need to iterate through all slots by index, get the suffix and flash them. This can be revisited later.",
+      "parentUuid": "79f6251b_0888e3bc",
+      "range": {
+        "startLine": 553,
+        "startChar": 27,
+        "endLine": 553,
+        "endChar": 67
+      },
+      "revId": "a89d3531fc08f868be3c38ddc892eb1c5f1593e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18e7c434_3ae22600",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-09T23:51:57Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 566,
+        "startChar": 28,
+        "endLine": 566,
+        "endChar": 37
+      },
+      "revId": "a89d3531fc08f868be3c38ddc892eb1c5f1593e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d0e1eb_0634e97e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-10T17:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e7c434_3ae22600",
       "range": {
         "startLine": 566,
         "startChar": 28,
