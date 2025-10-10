@@ -66,12 +66,12 @@ where
 
 /// A helper data structure for writing formatted string to fixed size bytes array.
 #[derive(Debug)]
-pub struct FormattedBytes<T>(T, usize);
+pub struct FormattedBytes<T>(T, usize, Option<usize>);
 
 impl<T: AsMut<[u8]> + AsRef<[u8]>> FormattedBytes<T> {
     /// Create an instance.
     pub fn new(buf: T) -> Self {
-        Self(buf, 0)
+        Self(buf, 0, Some(0))
     }
 
     /// Get the size of content.
@@ -91,6 +91,7 @@ impl<T: AsMut<[u8]> + AsRef<[u8]>> FormattedBytes<T> {
         let to_write = min(buf.len(), bytes.len());
         buf[..to_write].clone_from_slice(&bytes[..to_write]);
         self.1 += to_write;
+        self.2 = self.2.and_then(|v| v.checked_add(bytes.len()));
         &mut self.0.as_mut()[..self.1]
     }
 
@@ -108,6 +109,19 @@ impl<T: AsMut<[u8]> + AsRef<[u8]>> FormattedBytes<T> {
     pub fn update_as_c_str(&mut self) -> Result<()> {
         self.1 = CStr::from_bytes_until_nul(self.0.as_ref())?.count_bytes();
         Ok(())
+    }
+
+    /// Returns the total number bytes attempted to be written.
+    pub fn total_attempted(&self) -> Option<usize> {
+        self.2
+    }
+
+    /// Checks whether oveflow has occurred.
+    pub fn check_overflow(&self) -> Result<()> {
+        match self.total_attempted() {
+            Some(v) if v <= self.size() => Ok(()),
+            v => Err(Error::BufferTooSmall(v)),
+        }
     }
 }
 
