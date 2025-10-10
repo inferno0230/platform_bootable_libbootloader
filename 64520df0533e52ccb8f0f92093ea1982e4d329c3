@@ -118,6 +118,30 @@
       },
       "revId": "64520df0533e52ccb8f0f92093ea1982e4d329c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b547656b_d90dc1f5",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-10-10T13:36:28Z",
+      "side": 1,
+      "message": "Note that, by using the `pvmfw_bin_len` as the `config-data-offset` directly, the code assumes that the binary size was already properly aligned to `PvmfwConfHeader::ALIGNMENT`; does `img.get()` guarantee that? Because I am not aware of any requirement on `pvmfw.img` for this to be the case. I see that `PvmfwConfHeader::init_padded_prefix_mut` panics otherwise so it \"works\" but this seems unnecessarily constraining and fragile.\n\nCould GBL pad the region in case `pvmfw.bin` isn\u0027t already 4KiB-aligned and use the padded size as `config-data-offset`? This would be fine implemented as a follow-up so feel free to Ack.",
+      "parentUuid": "2be4b6d9_c4748527",
+      "range": {
+        "startLine": 153,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 81
+      },
+      "revId": "64520df0533e52ccb8f0f92093ea1982e4d329c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
