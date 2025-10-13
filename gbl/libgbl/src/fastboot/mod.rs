@@ -78,6 +78,9 @@ use pin_fut_container::{PinFutContainerTyped, PinFutSlice};
 // Re-exports dependency types
 pub use fastboot::{TcpStream, Transport};
 
+pub(crate) mod boot_items;
+use boot_items::{BootItem, BootItemContainer};
+
 /// Reserved name for indicating flashing GPT.
 const FLASH_GPT_PART: &str = "gpt";
 
@@ -212,7 +215,8 @@ impl GblFastbootResult {
         assert!(fdt.start >= ramdisk.end && kernel.start >= fdt.end);
         let (rem, unused) = boot_buffer.general.split_at_mut(kernel.end);
         let (rem, general_kernel) = rem.split_at_mut(kernel.start);
-        let (general_ramdisk, general_fdt) = rem.split_at_mut(fdt.start);
+        let (rem, general_fdt) = rem.split_at_mut(fdt.start);
+        let (_, general_ramdisk) = rem.split_at_mut(ramdisk.start);
 
         // Choosess between designated or partitioned general buffer.
         let ramdisk = &mut boot_buffer.ramdisk.unwrap_or(general_ramdisk)[..ramdisk_sz];
@@ -242,6 +246,25 @@ impl GblFastbootResult {
 /// Helper for computing the length of a pointer range.
 fn ptr_range_len(range: &Range<*const u8>) -> usize {
     (range.end as usize).checked_sub(range.start as _).unwrap()
+}
+
+/// Wrapper of `BootBuffer` that internally manages a `BootItemContainer` in the general load
+/// buffer.
+struct FbBootBuffer<'a>(BootBuffer<'a>);
+
+impl<'a> FbBootBuffer<'a> {
+    /// Gets the boot container.
+    fn boot_item_container(&mut self) -> Option<BootItemContainer> {
+        BootItemContainer::from(self.0.general, true).ok()
+    }
+
+    /// Gets unused buffer from general load as scratch.
+    fn scratch(&mut self) -> &mut [u8] {
+        match self.boot_item_container().is_some() {
+            true => self.boot_item_container().unwrap().split_unused(),
+            _ => self.0.general,
+        }
+    }
 }
 
 /// `GblFastboot` implements fastboot commands in the GBL context.
@@ -286,7 +309,7 @@ where
     current_download_size: usize,
     enable_async_task: bool,
     default_block: Option<usize>,
-    boot_buffer: BootBuffer<'b>,
+    boot_buffer: FbBootBuffer<'b>,
     result: GblFastbootResult,
     // Introduces marker type so that we can enforce constraint 'd <= min('b, 'c).
     // The constraint is expressed in the implementation block for the `FastbootImplementation`
@@ -334,6 +357,13 @@ where
         buffer_pool: &'b Shared<P>,
         boot_buffer: BootBuffer<'b>,
     ) -> Self {
+        match boot_items::BootItemContainer::new(&mut boot_buffer.general[..]) {
+            Err(e) => gbl_println!(
+                gbl_ops,
+                "Fail to crate boot item container from general load buffer {e}"
+            ),
+            _ => {}
+        };
         Self {
             gbl_ops,
             disks,
@@ -344,7 +374,7 @@ where
             current_download_size: 0,
             enable_async_task: false,
             default_block: None,
-            boot_buffer,
+            boot_buffer: FbBootBuffer(boot_buffer),
             result: Default::default(),
             _tasks_context_lifetime: PhantomData,
             _get_image_buffer_lifetime: PhantomData,
@@ -654,7 +684,7 @@ where
             }
             _ => {
                 // Update the bootloader message (BCB) in the `misc` partition.
-                let bcb = read_bootloader_message_to(self.gbl_ops, self.boot_buffer.general)?;
+                let bcb = read_bootloader_message_to(self.gbl_ops, self.boot_buffer.scratch())?;
                 bcb.update_boot_command(mode);
                 write_bootloader_message(self.gbl_ops, bcb)?;
             }
@@ -750,7 +780,7 @@ where
         let mut boot_part = [0u8; 16];
         let boot_part = snprintf!(boot_part, "boot_{}", slot.suffix.as_char());
         let mut ramboot_ops = RambootOps { ops: self.gbl_ops, ram_partitions: &[(boot_part, img)] };
-        let boot_buffer = self.boot_buffer.as_borrowed();
+        let boot_buffer = self.boot_buffer.0.as_borrowed();
         let (ramdisk, fdt, kernel, _) =
             android_load_verify_fixup(&mut ramboot_ops, slot, false, boot_buffer)?;
         self.result.loaded_image_info = Some(LoadedImageInfo::Android {
@@ -768,7 +798,7 @@ where
     /// Helper for "fastboot boot" Fuchsia image.
     #[cfg(feature = "fuchsia")]
     async fn boot_fuchsia(&mut self, img: &[u8], mut resp: impl InfoSender) -> CommandResult<()> {
-        let load_buffer = &mut self.boot_buffer.general[..];
+        let load_buffer = &mut self.boot_buffer.0.general[..];
         let load_buffer_addr = load_buffer.as_ptr() as usize;
         // Format is ZBI + Vbmeta.
         let (zbi, vbmeta) = zbi_split_unused_buffer_ref(get_kernel(img)?)?;
@@ -818,6 +848,20 @@ where
             }
         }
         Ok(())
+    }
+
+    /// Helper for checking and getting an `BootItemContainer` from general load buffer.
+    fn boot_item_container(&mut self) -> CommandResult<BootItemContainer> {
+        self.boot_buffer.boot_item_container().ok_or("Not enough general load buffer".into())
+    }
+
+    /// Helper for checking whether device is unlocked.
+    fn check_unlocked(&mut self) -> CommandResult<()> {
+        match self.gbl_ops.fastboot_get_lock(LockType::Device) {
+            Err(e) => Err(format_args!("Fail to get unlock status {e}").into()),
+            Ok(LockState::Locked) => Err("Device is not unlocked".into()),
+            _ => Ok(()),
+        }
     }
 }
 
@@ -1046,6 +1090,16 @@ where
                 Ok(())
             }
             "gbl-partition-info" => self.oem_dump_partition_info(responder).await,
+            "gbl-add-cmdline" => {
+                self.check_unlocked()?;
+                let arg = next_arg(&mut args).ok_or("Missing cmdline arg")?;
+                Ok(self.boot_item_container()?.append_item(BootItem::Cmdline, arg.as_bytes())?)
+            }
+            "gbl-add-bootconfig" => {
+                self.check_unlocked()?;
+                let arg = next_arg(&mut args).ok_or("Missing bootconfig arg")?;
+                Ok(self.boot_item_container()?.append_item(BootItem::Bootconfig, arg.as_bytes())?)
+            }
             #[cfg(feature = "gbl_dev")]
             "stack-smash-demo" => {
                 smash::stack_smash_demo(self.gbl_ops);
@@ -4226,5 +4280,95 @@ pub(crate) mod test {
             "\nActual USB output:\n{}",
             listener.dump_usb_out_queue()
         );
+    }
+
+    #[test]
+    fn test_gbl_oem_add_cmdline_bootconfig() {
+        let storage = FakeGblOpsStorage::default();
+        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        gbl_ops.avb_device_status.is_unlocked = true;
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+        listener.add_usb_input(b"oem gbl-add-cmdline");
+        listener.add_usb_input(b"oem gbl-add-bootconfig");
+        listener.add_usb_input(b"oem gbl-add-cmdline arg0=val0");
+        listener.add_usb_input(b"oem gbl-add-bootconfig arg1=val2");
+        listener.add_usb_input(b"oem gbl-add-cmdline arg2=val2");
+        listener.add_usb_input(b"oem gbl-add-bootconfig arg3=val3");
+        listener.add_usb_input(b"continue");
+        let mut general = vec![0u8; 1024];
+        block_on(run_gbl_fastboot_stack::<2>(
+            &mut gbl_ops,
+            buffers,
+            Some(&mut TestLocalSession::default()),
+            Some(usb),
+            Some(tcp),
+            (&mut general[..]).into(),
+        ));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"FAILMissing cmdline arg",
+                b"FAILMissing bootconfig arg",
+                b"OKAY",
+                b"OKAY",
+                b"OKAY",
+                b"OKAY",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+
+        let container = BootItemContainer::from(&mut general[..], false).unwrap();
+        assert_eq!(
+            container.iter().collect::<Vec<_>>(),
+            vec![
+                (BootItem::Cmdline, b"arg0=val0" as _),
+                (BootItem::Bootconfig, b"arg1=val2" as _),
+                (BootItem::Cmdline, b"arg2=val2" as _),
+                (BootItem::Bootconfig, b"arg3=val3" as _),
+            ]
+        );
+    }
+
+    #[test]
+    fn test_gbl_oem_add_cmdline_bootconfig_fail_whiled_locked() {
+        let storage = FakeGblOpsStorage::default();
+        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        gbl_ops.avb_device_status.is_unlocked = false;
+        let listener: SharedTestListener = Default::default();
+        let (usb, tcp) = (&listener, &listener);
+        listener.add_usb_input(b"oem gbl-add-cmdline arg0=val0");
+        listener.add_usb_input(b"oem gbl-add-bootconfig arg1=val2");
+        listener.add_usb_input(b"continue");
+        let mut general = vec![0u8; 1024];
+        block_on(run_gbl_fastboot_stack::<2>(
+            &mut gbl_ops,
+            buffers,
+            Some(&mut TestLocalSession::default()),
+            Some(usb),
+            Some(tcp),
+            (&mut general[..]).into(),
+        ));
+
+        assert_eq!(
+            listener.usb_out_queue(),
+            make_expected_usb_out(&[
+                b"FAILDevice is not unlocked",
+                b"FAILDevice is not unlocked",
+                b"INFOSyncing storage...",
+                b"OKAY",
+            ]),
+            "\nActual USB output:\n{}",
+            listener.dump_usb_out_queue()
+        );
+
+        let container = BootItemContainer::from(&mut general[..], false).unwrap();
+        assert_eq!(container.iter().next(), None);
     }
 }
