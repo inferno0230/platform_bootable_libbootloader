@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd5173a_045e1671",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-14T23:50:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66107e2a_ea83d817",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 35
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1fc1802_0d53c758",
@@ -84,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b52e1a7_88c02636",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-14T23:50:26Z",
+      "side": 1,
+      "message": "I think in this context that it can hold up to N entries. `GPT_MAX_NUM_ENTRIES` is the correct.",
+      "parentUuid": "e1fc1802_0d53c758",
+      "range": {
+        "startLine": 206,
+        "startChar": 12,
+        "endLine": 206,
+        "endChar": 31
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53398336_f2800fd4",
         "filename": "gbl/libstorage/src/gpt.rs",
         "patchSetId": 5
@@ -95,6 +143,30 @@
       "writtenOn": "2025-10-14T17:37:47Z",
       "side": 1,
       "message": "Nit, wording: includes maximum number of entries that can fit in a given buffer.",
+      "range": {
+        "startLine": 538,
+        "startChar": 4,
+        "endLine": 538,
+        "endChar": 7
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182c3016_3a56294c",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-14T23:50:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53398336_f2800fd4",
       "range": {
         "startLine": 538,
         "startChar": 4,
@@ -148,6 +220,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9b6358f_362df92a",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-14T23:50:26Z",
+      "side": 1,
+      "message": "`check_valid()` doesn\u0027t really garantie validity. It wasn\u0027t changed.\nIt only calls `LoadBufferRef::from()` and checks for `block_size`. It doesn\u0027t do header verification.\n\nIt only checks if buffer big enough for all parts.\n\nThis is why I need to verify if header is good to use. This method seems to be used only in tests. Maybe I can remove it.",
+      "parentUuid": "6ab0c2aa_1ef9fbed",
+      "range": {
+        "startLine": 840,
+        "startChar": 13,
+        "endLine": 840,
+        "endChar": 24
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6290e9f0_519da71a",
         "filename": "gbl/libstorage/src/gpt.rs",
         "patchSetId": 5
@@ -183,6 +279,30 @@
           ]
         }
       ],
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f165e38e_11da8385",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-14T23:50:26Z",
+      "side": 1,
+      "message": "Do we allow this case? it would be easier if min buffer provided can hold full GPT. Is there real need to save on unused entries?\n\nIf yes, I could add logic to take into account empty unused entries. In CRC calculation and writing to disk.\n\nPrevious implementation would do CRC computation only on used entries. Which seems incorrect. I think CRC should use full buffer for entries including unused ones.",
+      "parentUuid": "6290e9f0_519da71a",
+      "range": {
+        "startLine": 1177,
+        "startChar": 30,
+        "endLine": 1177,
+        "endChar": 49
+      },
       "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -244,6 +364,30 @@
           ]
         }
       ],
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3d0334d_8f074c6d",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-14T23:50:26Z",
+      "side": 1,
+      "message": "Builder stores current number of entries in use. `entries_count` is capacity of the GPT header entries. So it would be bigger than currently used partitions.",
+      "parentUuid": "0bdd11e3_e351a560",
+      "range": {
+        "startLine": 1185,
+        "startChar": 42,
+        "endLine": 1185,
+        "endChar": 65
+      },
       "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
