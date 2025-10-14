@@ -16,6 +16,190 @@
       "message": "I think this version has GPT implementation work correctly with different capacities. Specifically supporting 256 entries.\n\nI\u0027m working on extending tests to cover more 256 entries cases.",
       "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1fc1802_0d53c758",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-14T17:21:55Z",
+      "side": 1,
+      "message": "nit: this should be 128 now.",
+      "range": {
+        "startLine": 206,
+        "startChar": 12,
+        "endLine": 206,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d5cdb41b_182cfa4e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libstorage/src/gpt.rs",
+              "range": {
+                "startLine": 206,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "        // `GPT_MIN_NUM_ENTRIES` entries.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab0c2aa_1ef9fbed",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-14T17:21:55Z",
+      "side": 1,
+      "message": "This should have guaranteed that gpt is verified and valid. Can we return `header.entries_count` directly without `check_header_fields` again? Or is this no longer the case after the change?",
+      "range": {
+        "startLine": 840,
+        "startChar": 13,
+        "endLine": 840,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "777ae017_aef1d352",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libstorage/src/gpt.rs",
+              "range": {
+                "startLine": 842,
+                "startChar": 0,
+                "endLine": 849,
+                "endChar": 0
+              },
+              "replacement": "        // If check_valid() is Ok, the primary header in the buffer is guaranteed to be valid\n        // because load_and_sync ensures consistency or restores.\n        Ok(load_buffer.primary_header.entries_count)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6290e9f0_519da71a",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-14T17:21:55Z",
+      "side": 1,
+      "message": "The caller may not be providing that much buffer (in `Self::gpt`) for this number of partition. In that case, this call will panic.",
+      "range": {
+        "startLine": 1177,
+        "startChar": 30,
+        "endLine": 1177,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b6fcdbe0_c8bff2cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libstorage/src/gpt.rs",
+              "range": {
+                "startLine": 1177,
+                "startChar": 0,
+                "endLine": 1178,
+                "endChar": 0
+              },
+              "replacement": "        let max_entries \u003d self.gpt.max_entries();\n        let entries_capacity \u003d min(GPT_MIN_NUM_ENTRIES, max_entries).try_into().unwrap();\n        self.persist_capacity(entries_capacity).await\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bdd11e3_e351a560",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-14T17:21:55Z",
+      "side": 1,
+      "message": "Why is it now necessary to provide the entries_count value? Is there issue using the num entries maintained by the builder?",
+      "range": {
+        "startLine": 1185,
+        "startChar": 42,
+        "endLine": 1185,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aca89438_7fe462f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libstorage/src/gpt.rs",
+              "range": {
+                "startLine": 1182,
+                "startChar": 0,
+                "endLine": 1182,
+                "endChar": 0
+              },
+              "replacement": "    /// The `entries_capacity` is required because the `entries_count` field in the GPT header\n    /// represents the total size of the partition entry array, not just the number of currently\n    /// used entries. This value is often a fixed size, such as 128, regardless of how many\n    /// partitions are actually defined. The CRC of the entries array is calculated over the\n    /// entire array up to this capacity.\n    ///\n"
+            },
+            {
+              "path": "gbl/libstorage/src/gpt.rs",
+              "range": {
+                "startLine": 1184,
+                "startChar": 0,
+                "endLine": 1185,
+                "endChar": 0
+              },
+              "replacement": "    /// * entries_capacity - The total number of entries the GPT partition entry array can hold.\n    ///   This value will be written to the `entries_count` field in the GPT header.\n"
+            },
+            {
+              "path": "gbl/libstorage/src/gpt.rs",
+              "range": {
+                "startLine": 1188,
+                "startChar": 0,
+                "endLine": 1190,
+                "endChar": 0
+              },
+              "replacement": "        // Set `entries_count` in the header to the provided `entries_capacity`. This is crucial\n        // because the GPT specification uses this field to define the size of the entries array,\n        // and the entries CRC is computed over this entire array size. The number of non-null\n        // entries tracked internally by the builder is different from this capacity.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
