@@ -46,12 +46,12 @@ rust_bindgen(
 use zerocopy::{Immutable, IntoBytes, KnownLayout, FromBytes};
 """,
     ],
-    cc_lib = "@libfdt_c",
+    cc_lib = "@dtc//:libfdt",
     clang_flags = [
         "-I{}".format(LLVM_PREBUILTS_C_INCLUDE),
         "-nostdinc",
     ],
-    header = "@libfdt_c//:libfdt.h",
+    header = "@dtc//:libfdt/libfdt.h",
 )
 
 rust_bindgen(

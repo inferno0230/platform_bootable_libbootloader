@@ -18,6 +18,8 @@ This is a stripped down version of Kleaf's MODULE.bazel because this repository 
 kernel.
 """
 
+load("@bazel_tools//tools/build_defs/repo:local.bzl", "local_repository")
+
 module(
     name = "uefi-gbl",
     version = "0.0.0",
@@ -116,4 +118,9 @@ local_path_override(
 local_path_override(
     module_name = "protobuf",
     path = "bootable/libbootloader/gbl/fake_modules/protobuf",
+)
+
+local_repository(
+    name = "dtc",
+    path = "external/dtc",
 )
