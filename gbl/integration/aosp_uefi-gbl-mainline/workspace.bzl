@@ -97,12 +97,6 @@ cc_library(
     )
 
     native.new_local_repository(
-        name = "libfdt_c",
-        path = "external/dtc/libfdt",
-        build_file = "@gbl//libfdt:BUILD.libfdt_c.bazel",
-    )
-
-    native.new_local_repository(
         name = "libufdt_c",
         path = "external/libufdt",
         build_file = "@gbl//libfdt:BUILD.libufdt_c.bazel",
