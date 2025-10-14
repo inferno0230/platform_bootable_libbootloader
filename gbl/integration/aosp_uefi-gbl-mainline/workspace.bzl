@@ -97,21 +97,6 @@ cc_library(
     )
 
     native.new_local_repository(
-        name = "mkbootimg",
-        path = "tools/mkbootimg",
-        build_file_content = """
-load("@rules_cc//cc:defs.bzl", "cc_library")
-exports_files(glob(["**/*"]))
-cc_library(
-    name = "bootimg_header",
-    hdrs = ["include/bootimg/bootimg.h"],
-    includes = ["include"],
-    visibility = ["//visibility:public"],
-)
-""",
-    )
-
-    native.new_local_repository(
         name = "libfdt_c",
         path = "external/dtc/libfdt",
         build_file = "@gbl//libfdt:BUILD.libfdt_c.bazel",
