@@ -22,6 +22,30 @@
       },
       "revId": "77f5b3853685b1811271cee9243fe050d5700bb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad68f07b_3fcc3325",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-10-14T10:13:30Z",
+      "side": 1,
+      "message": "Just a matter of original author style, will address in a follow-up.",
+      "parentUuid": "efef6480_b0ee8cd8",
+      "range": {
+        "startLine": 288,
+        "startChar": 3,
+        "endLine": 289,
+        "endChar": 15
+      },
+      "revId": "77f5b3853685b1811271cee9243fe050d5700bb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

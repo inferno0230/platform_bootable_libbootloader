@@ -142,6 +142,30 @@
       },
       "revId": "64520df0533e52ccb8f0f92093ea1982e4d329c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5efd5170_90ef891d",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-10-14T10:13:30Z",
+      "side": 1,
+      "message": "In this case, correct alignment is ensured by `BootImageV3Info`.",
+      "parentUuid": "b547656b_d90dc1f5",
+      "range": {
+        "startLine": 153,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 81
+      },
+      "revId": "64520df0533e52ccb8f0f92093ea1982e4d329c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
