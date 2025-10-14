@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66107e2a_ea83d817",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-14T17:37:47Z",
+      "side": 1,
+      "message": "This seems like an opportunity to reduce the number of duplicated constants. Can we reuse libstorage `GPT_MAX_NUM_ENTRIES` here?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 35
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1fc1802_0d53c758",
         "filename": "gbl/libstorage/src/gpt.rs",
         "patchSetId": 5
@@ -55,6 +78,29 @@
           ]
         }
       ],
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53398336_f2800fd4",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-14T17:37:47Z",
+      "side": 1,
+      "message": "Nit, wording: includes maximum number of entries that can fit in a given buffer.",
+      "range": {
+        "startLine": 538,
+        "startChar": 4,
+        "endLine": 538,
+        "endChar": 7
+      },
       "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
