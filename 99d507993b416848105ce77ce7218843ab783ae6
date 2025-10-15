@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fcbbdfc_b0886c54",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-15T07:06:09Z",
+      "side": 1,
+      "message": "nit, use string constant `SLOT_COUNT`\n```suggestion\n                gbl_println!(self.gbl_ops, \"Failed to get {SLOT_COUNT}: {e:?}.\");\n```",
+      "revId": "99d507993b416848105ce77ce7218843ab783ae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
