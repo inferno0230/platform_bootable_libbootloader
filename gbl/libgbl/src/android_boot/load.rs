@@ -130,12 +130,36 @@ impl BootImageV3Info {
         cstr_bytes_to_str(&Self::v3(buffer).cmdline[..])
     }
 }
-
+#[derive(Debug)]
+enum VendorBootRamdiskType {
+    NONE = 0,
+    PLTFORM = 1,
+    RECOVERY = 2,
+    DLKM = 3,
+}
+impl TryFrom<u32> for VendorBootRamdiskType {
+    type Error = Error;
+    fn try_from(value: u32) -> Result<Self, Self::Error> {
+        match value {
+            0 => Ok(VendorBootRamdiskType::NONE),
+            1 => Ok(VendorBootRamdiskType::PLTFORM),
+            2 => Ok(VendorBootRamdiskType::RECOVERY),
+            3 => Ok(VendorBootRamdiskType::DLKM),
+            _ => Err(Error::InvalidInput),
+        }
+    }
+}
+#[derive(Debug)]
 /// Contains vendor boot image information.
+struct VendorBootRamdiskEntry {
+    ramdisk_range: Range<usize>,
+    ramdisk_type: VendorBootRamdiskType,
+}
 struct VendorBootImageInfo {
     ramdisk_range: Range<usize>,
     dtb_range: Range<usize>,
     bootconfig_range: Range<usize>,
+    ramdisk_table: arrayvec::ArrayVec<VendorBootRamdiskEntry, 4>,
 }
 
 impl VendorBootImageInfo {
@@ -159,7 +183,27 @@ impl VendorBootImageInfo {
         };
         let table = page_aligned_range(dtb_range.end, table_sz, page_size)?;
         let bootconfig_range = table.end..(table.end + usize::try_from(bootconfig_sz)?);
-        Ok(Self { ramdisk_range, dtb_range, bootconfig_range })
+        let ramdisk_table = match header {
+            VendorImageHeader::V3(_) => arrayvec::ArrayVec::new(),
+            VendorImageHeader::V4(hdr) => {
+                let mut ramdisk_table = arrayvec::ArrayVec::new();
+                let table_data = &buffer[table];
+                for i in 0..hdr.vendor_ramdisk_table_entry_num as usize {
+                    let entry_size: usize = hdr.vendor_ramdisk_table_entry_size.try_into()?;
+                    let entry = &table_data[(i * entry_size)..((i + 1) * entry_size)];
+                    let entry = Ref::<&[u8], vendor_ramdisk_table_entry_v4>::new_from_prefix(entry)
+                        .ok_or(Error::InvalidInput)?
+                        .0;
+
+                    ramdisk_table.push(VendorBootRamdiskEntry {
+                        ramdisk_range: entry.ramdisk_offset as usize..entry.ramdisk_size as usize,
+                        ramdisk_type: entry.ramdisk_type.try_into().unwrap(),
+                    });
+                }
+                ramdisk_table
+            }
+        };
+        Ok(Self { ramdisk_range, dtb_range, bootconfig_range, ramdisk_table })
     }
 
     /// Gets the v3 base header.
@@ -285,6 +329,7 @@ pub(super) fn android_load_verified<'a, 'b, 'c>(
     ops: &mut impl GblOps<'a, 'b>,
     slot: Slot,
     unlocked: bool,
+    is_recovery: bool,
     verify_data: &'c SlotVerifyData,
 ) -> Result<LoadedImages<'c>, Error> {
     let mut images = LoadedImages::default();
@@ -297,9 +342,15 @@ pub(super) fn android_load_verified<'a, 'b, 'c>(
     let boot = get_verified_partition(ops, c"boot", slot, unlocked, false, verify_data)?;
     images.boot_hdr = boot;
     match log_and_parse_bootimg(ops, boot)? {
-        BootImage::V3(_) | BootImage::V4(_) => {
-            load_v3_and_v4_verified(ops, boot, slot, unlocked, verify_data, &mut images)
-        }
+        BootImage::V3(_) | BootImage::V4(_) => load_v3_and_v4_verified(
+            ops,
+            boot,
+            slot,
+            unlocked,
+            is_recovery,
+            verify_data,
+            &mut images,
+        ),
         BootImage::V0(_) | BootImage::V1(_) | BootImage::V2(_) => {
             load_v2_or_lower_verified(boot, &mut images)
         }
@@ -380,6 +431,7 @@ fn load_v3_and_v4_verified<'a, 'b, 'c>(
     boot: &'c [u8],
     slot: Slot,
     unlocked: bool,
+    is_recovery: bool,
     verify_data: &'c SlotVerifyData,
     images: &mut LoadedImages<'c>,
 ) -> Result<(), Error> {
@@ -394,9 +446,19 @@ fn load_v3_and_v4_verified<'a, 'b, 'c>(
     images.vendor_cmdline = VendorBootImageInfo::cmdline(vendor_boot)?;
     images.dtb = get_range(vendor_boot, &vendor_boot_info.dtb_range)?;
     images.vendor_bootconfig = get_range(vendor_boot, &vendor_boot_info.bootconfig_range)?;
-
     images.kernel = get_range(boot, &boot_info.kernel_range)?;
-    images.ramdisks.push(get_range(vendor_boot, &vendor_boot_info.ramdisk_range)?);
+    // Recovery ramdisk is only needed in recovery mode. So if we are not
+    // booting recovery, skip recovery ramdisk
+    if !vendor_boot_info.ramdisk_table.is_empty() && !is_recovery {
+        for entry in vendor_boot_info.ramdisk_table.iter() {
+            if !matches!(entry.ramdisk_type, VendorBootRamdiskType::RECOVERY) {
+                images.ramdisks.push(get_range(vendor_boot, &entry.ramdisk_range)?);
+            }
+        }
+    } else {
+        // If there isn't a ramdisk table(v3 image), just load all ramdisks
+        images.ramdisks.push(get_range(vendor_boot, &vendor_boot_info.ramdisk_range)?);
+    }
 
     // Finds and loads vendor_kernel_boot partition if provided.
     let vendor_kernel_boot =
