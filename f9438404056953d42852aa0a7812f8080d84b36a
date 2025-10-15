@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04399a55_4326c735",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-15T18:40:29Z",
+      "side": 1,
+      "message": "\"Panic handler\" is a pretty Rust-specific thing that OEMs might not really understand, I would phrase this more generally maybe something like \"unexpected runtime error\"?\n\nI think it would also make more sense to fold the first note below here so we\u0027re documenting this fully at the definition, e.g.:\n\n```\n    // Unexpected runtime error, such as accessing an array at an invalid index.\n    GBL_EFI_DEBUG_ERROR_TAG_PANIC\n```",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 61
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea110cc6_4b56acb3",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-15T18:40:29Z",
+      "side": 1,
+      "message": "IMO we could be more general here and make this something like `GBL_EFI_DEBUG_ERROR_TAG_PARTITION` to encompass *all* partition-related failures, but I can\u0027t remember if we had a specific request to be more fine-grained with partition errors. If so this is OK.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 43
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7021c5d_6763cfa3",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-15T18:40:29Z",
+      "side": 1,
+      "message": "Does this mean I/O failure i.e. failed to load from disk, or is it more about image processing (or both)?",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 36
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bfa77ad_7e2ce961",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-15T18:40:29Z",
+      "side": 1,
+      "message": "This one on the other hand seems too generic - could this be narrowed down to something like \"failure to boot kernel after loading all images into memory\"?",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390b641d_9bdcfa55",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-15T18:40:29Z",
+      "side": 1,
+      "message": "This seems to already be covered above via \"Additional tag variants may be\nadded as part of a non-breaking update.\"",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2046b706_a9f1d40e",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-15T18:40:29Z",
+      "side": 1,
+      "message": "This feels a bit wordy for something I suspect we\u0027re going to be using a *lot*, and the return type is a bit weird too e.g. we need the `?` to unwrap but it never actually executes because any error has already caused a fatal error which never returns.\n\nCould we maybe define either a helper function or trait to clean this up a bit? maybe something like:\n\n```\n# option 1: helper function\nlet disks \u003d unwrap_or_fatal(\n    find_block_devices(\u0026entry),\n    \u0026entry,\n    efi_types::GBL_EFI_DEBUG_ERROR_TAG_ENUM_PARTITION);\n\n# option 2: trait defined for `Result\u003c\u003e`\nlet disks \u003d find_block_devices(\u0026entry)\n    .unwrap_or_fatal(\u0026entry, efi_types::GBL_EFI_DEBUG_ERROR_TAG_ENUM_PARTITION);\n```",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 98
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01f7735_a6230609",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-15T18:40:29Z",
+      "side": 1,
+      "message": "It seems like the actual cause here is a too-small buffer, would it be useful to have an error case for that? I think there might be a substantial number of places where if this kind of thing happens we just die, might be worth categorizing them officially.\n\nI guess it also depends on whether the error reporting is intended to indicate *when* the error occurred (during boot) or *why* the error occurred (buffer too small). If it\u0027s \"when\", then the current approach seems correct.",
+      "range": {
+        "startLine": 230,
+        "startChar": 46,
+        "endLine": 230,
+        "endChar": 80
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "444cb569_d2d53d5c",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-15T18:40:29Z",
+      "side": 1,
+      "message": "optional nit: \"log\" in the UEFI context makes me think of console output, something like `report_fatal_error()` might be slightly more intuitive at the call sites\n\nActually, looking further, is there only one call site now? If so it might not be worth having this helper function here at all",
+      "range": {
+        "startLine": 1123,
+        "startChar": 7,
+        "endLine": 1123,
+        "endChar": 10
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c37430_63074b76",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-15T18:40:29Z",
+      "side": 1,
+      "message": "nit: I\u0027m finding all the *panic names a bit confusing, IMO \"panic\" should be reserved for functions that are always associated with a Rust panic i.e. they execute a panic or are called exclusively from the panic handler. Maybe something like `efi_fatal_error()` or `efi_boot_failure()`?",
+      "range": {
+        "startLine": 1174,
+        "startChar": 7,
+        "endLine": 1174,
+        "endChar": 16
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d96b8f_40af5ec6",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-15T18:40:29Z",
+      "side": 1,
+      "message": "If for some reason this returns it might be useful to log to console as well",
+      "range": {
+        "startLine": 1182,
+        "startChar": 24,
+        "endLine": 1182,
+        "endChar": 39
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
