@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b5771a_bda82705",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-15T17:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fcbbdfc_b0886c54",
+      "revId": "99d507993b416848105ce77ce7218843ab783ae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "528f5e66_ea135c24",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-15T09:22:45Z",
       "side": 1,
       "message": "extra semicolon?",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 10
+      },
+      "revId": "99d507993b416848105ce77ce7218843ab783ae6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20132bc2_918ac048",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-15T17:31:17Z",
+      "side": 1,
+      "message": "Done. Removed. Thanks.",
+      "parentUuid": "528f5e66_ea135c24",
       "range": {
         "startLine": 109,
         "startChar": 9,
