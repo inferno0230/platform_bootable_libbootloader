@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b459115f_fb61fb67",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-15T23:13:33Z",
+      "side": 1,
+      "message": "@zhangkelvin@google.com, I do remember you were dealing with hooking the kernel jump to change the security level on one of the boards. Do you think the proposed approach would work for your case?",
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8230956_4664bf9a",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_control_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-15T23:13:33Z",
+      "side": 1,
+      "message": "@dpursell@google.com I\u0027m afraid this could be a bit too Android specific, do you think we may maintain the same artifacts set across both Android and Fuchsia long term or it\u0027s better to introduce OS specific hooks instead?",
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
