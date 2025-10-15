@@ -578,6 +578,37 @@ impl<'a> Gpt<RefMut<'a, [u8]>> {
 }
 
 impl<B: DerefMut<Target = [u8]>> Gpt<B> {
+
+    // async fn get_gpt_header_entry_count(
+    //     disk: &mut Disk<impl BlockIo, impl DerefMut<Target = [u8]>>,
+    //     buffer: &mut [u8],
+    //     hdr_type: HeaderType,
+    // ) -> Result<u32> {
+    //     let blk_sz = disk.io().info().block_size;
+    //     let mut header: Ref<GptHeader>, _ =  Ref::new_from_prefix(buffer)?;
+
+    //     let (header_start) = match hdr_type {
+    //         HeaderType::Primary => blk_sz,
+    //         HeaderType::Secondary => (
+    //             ((SafeNum::from(disk.io().info().num_blocks) - 1) * blk_sz).try_into()?
+    //         ),
+    //     };
+
+    //     // Loads the header
+    //     disk.read(header_start, Ref::bytes_mut(&mut header)).await?;
+    //     // Checks header.
+    //     check_header(disk.io(), &header, matches!(hdr_type, HeaderType::Primary))?;
+    //     // Loads the entries.
+    //     Ok(header.entries_count)
+    // }
+    // pub async fn get_gpt_max_entries(
+    //     disk: &mut Disk<impl BlockIo, impl DerefMut<Target = [u8]>>,
+    //     buffer: &mut [u8],
+    // ) -> Result<u32> {
+    //     let primary_count = Self::get_gpt_header_entry_count(disk, buffer, HeaderType::Primary).await?;
+    //     let secondary_count = Self::get_gpt_header_entry_count(disk, buffer, HeaderType::Secondary).await?;
+    //     Ok(max(primary_count, secondary_count).try_into().unwrap())
+    // }
     /// Create an uninitialized Gpt instance from a provided buffer.
     ///
     /// The created [Gpt] can then be used in `Disk::sync_gpt()` for loading, verifying and syncing
