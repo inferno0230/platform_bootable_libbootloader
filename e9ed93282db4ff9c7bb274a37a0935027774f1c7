@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "311e4fc3_3b929b03",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-15T02:51:13Z",
+      "side": 1,
+      "message": "Your `min_reserved_entries_blk` is calculated based on the 128 entries, which is correct by UEFI spec. Either change to 128 or `GPT_MIN_NUM_ENTRIES`.",
+      "parentUuid": "0b52e1a7_88c02636",
+      "range": {
+        "startLine": 206,
+        "startChar": 12,
+        "endLine": 206,
+        "endChar": 31
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53398336_f2800fd4",
         "filename": "gbl/libstorage/src/gpt.rs",
         "patchSetId": 5
@@ -244,6 +268,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6cbdf72_711f2138",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-15T02:51:13Z",
+      "side": 1,
+      "message": "`block_size` is only set to `Some()` when `load_and_sync` execute to success. This field is intended to be used also as a flag to indicate validity and to avoid unnecessary repeated checks like in this case. I don\u0027t see this invariant is changed by this patch so these checks should be avoidable.",
+      "parentUuid": "c9b6358f_362df92a",
+      "range": {
+        "startLine": 840,
+        "startChar": 13,
+        "endLine": 840,
+        "endChar": 24
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6290e9f0_519da71a",
         "filename": "gbl/libstorage/src/gpt.rs",
         "patchSetId": 5
@@ -297,6 +345,30 @@
       "side": 1,
       "message": "Do we allow this case? it would be easier if min buffer provided can hold full GPT. Is there real need to save on unused entries?\n\nIf yes, I could add logic to take into account empty unused entries. In CRC calculation and writing to disk.\n\nPrevious implementation would do CRC computation only on used entries. Which seems incorrect. I think CRC should use full buffer for entries including unused ones.",
       "parentUuid": "6290e9f0_519da71a",
+      "range": {
+        "startLine": 1177,
+        "startChar": 30,
+        "endLine": 1177,
+        "endChar": 49
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da55361_d6744c22",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-15T02:51:13Z",
+      "side": 1,
+      "message": "The reason we let caller provide the buffer is that product owner may know a stricter lower bound on the number of partitions for their application and therefore don\u0027t need to always use max buffer when they are not going to write that many entries to it.\n\n\u003e Previous implementation would do CRC computation only on used entries. Which seems incorrect. I think CRC should use full buffer for entries including unused ones.\n\nBased on the [UEFI spec](https://uefi.org/specs/UEFI/2.10/05_GUID_Partition_Table_Format.html#gpt-header) below, entries CRC is computed upto `entries_count`*`entry_size`. As long as the computed crc is consistent with `entries_count` set in the header we are fine. Thus I don\u0027t think there will be any problem using smaller `header.entries_count` maintained by the builder. But if we set `entries_count` to more than actually used we are wasting computation.\n\n\n```\nThe CRC32 of the GUID Partition Entry array. Starts at Par titionEntryLBA and is computed over a byte length of NumberOfP artitionEntries * SizeOfP artitionEntry.```",
+      "parentUuid": "f165e38e_11da8385",
       "range": {
         "startLine": 1177,
         "startChar": 30,
@@ -382,6 +454,30 @@
       "side": 1,
       "message": "Builder stores current number of entries in use. `entries_count` is capacity of the GPT header entries. So it would be bigger than currently used partitions.",
       "parentUuid": "0bdd11e3_e351a560",
+      "range": {
+        "startLine": 1185,
+        "startChar": 42,
+        "endLine": 1185,
+        "endChar": 65
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5902c42b_480a8e6d",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-15T02:51:13Z",
+      "side": 1,
+      "message": "`entries_count` only indicates how many partition entries are covered by entry CRC32 and thus contain trustworthy data. The real capacity of entries is determined by first usable block. A GPT table can have `entries_count\u003d10`, while having 128 entries worth of space before the first LBA for extension. Thus if your goal is to set a bigger capacity, it should be used for computing the `header.first` field.",
+      "parentUuid": "c3d0334d_8f074c6d",
       "range": {
         "startLine": 1185,
         "startChar": 42,
