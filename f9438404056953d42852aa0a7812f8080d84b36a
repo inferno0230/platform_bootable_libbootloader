@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9eb14320_3c13c5a2",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-15T23:15:00Z",
+      "side": 1,
+      "message": "A few renaming options:\n\n`ASSERTION_ERROR`\n`RUNTIME_ERROR`\n`GENERAL_FAULT`\n\nLeaning towards `ASSERTION_ERROR`.",
+      "parentUuid": "04399a55_4326c735",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 61
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea110cc6_4b56acb3",
         "filename": "gbl/docs/gbl_efi_debug_protocol.md",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-15T18:40:29Z",
       "side": 1,
       "message": "IMO we could be more general here and make this something like `GBL_EFI_DEBUG_ERROR_TAG_PARTITION` to encompass *all* partition-related failures, but I can\u0027t remember if we had a specific request to be more fine-grained with partition errors. If so this is OK.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 43
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c08a256_addee6f3",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-15T23:15:00Z",
+      "side": 1,
+      "message": "We have not gotten more specific information yet.",
+      "parentUuid": "ea110cc6_4b56acb3",
       "range": {
         "startLine": 103,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48cdbee8_cefb3a44",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-15T23:15:00Z",
+      "side": 1,
+      "message": "This is not clear to me. The information I\u0027m going off of is the enumeration at the beginning of b/446226293, which lacks additional context. Purely going off of the context I would imagine that `ABL_BOOTFAIL_LOAD_IMAGE` is specific to loading images instead of image processing.",
+      "parentUuid": "b7021c5d_6763cfa3",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 36
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bfa77ad_7e2ce961",
         "filename": "gbl/docs/gbl_efi_debug_protocol.md",
         "patchSetId": 2
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2939088_88675e32",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-15T23:15:00Z",
+      "side": 1,
+      "message": "The specific failures enumerated in the protocol are arguably secondary to the general framework enabled by this change. We can tweak/augment the specific errors expected/enumerated based on feedback.",
+      "parentUuid": "0bfa77ad_7e2ce961",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "390b641d_9bdcfa55",
         "filename": "gbl/docs/gbl_efi_debug_protocol.md",
         "patchSetId": 2
@@ -106,6 +202,30 @@
       "writtenOn": "2025-10-15T18:40:29Z",
       "side": 1,
       "message": "This seems to already be covered above via \"Additional tag variants may be\nadded as part of a non-breaking update.\"",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95f2917_c316bad4",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-15T23:15:00Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "390b641d_9bdcfa55",
       "range": {
         "startLine": 130,
         "startChar": 0,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d30ebd2f_fbba6199",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-15T23:15:00Z",
+      "side": 1,
+      "message": "I like the trait, going to try that.",
+      "parentUuid": "2046b706_a9f1d40e",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 98
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c01f7735_a6230609",
         "filename": "gbl/libefi/src/lib.rs",
         "patchSetId": 2
@@ -152,6 +296,30 @@
       "writtenOn": "2025-10-15T18:40:29Z",
       "side": 1,
       "message": "It seems like the actual cause here is a too-small buffer, would it be useful to have an error case for that? I think there might be a substantial number of places where if this kind of thing happens we just die, might be worth categorizing them officially.\n\nI guess it also depends on whether the error reporting is intended to indicate *when* the error occurred (during boot) or *why* the error occurred (buffer too small). If it\u0027s \"when\", then the current approach seems correct.",
+      "range": {
+        "startLine": 230,
+        "startChar": 46,
+        "endLine": 230,
+        "endChar": 80
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31dd4ad_17727919",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-15T23:15:00Z",
+      "side": 1,
+      "message": "I\u0027ll do a pass on the new explicit fatal errors to add more helpful context.",
+      "parentUuid": "c01f7735_a6230609",
       "range": {
         "startLine": 230,
         "startChar": 46,
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4f2279_40022a0a",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-15T23:15:00Z",
+      "side": 1,
+      "message": "Went with refactoring the former `log_fatal_error` into the former `efi_panic_internal`.",
+      "parentUuid": "444cb569_d2d53d5c",
+      "range": {
+        "startLine": 1123,
+        "startChar": 7,
+        "endLine": 1123,
+        "endChar": 10
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6c37430_63074b76",
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3188d7_912ca25f",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-15T23:15:00Z",
+      "side": 1,
+      "message": "Going with the following new names:\n\ns/efi_panic_internal/report_error_and_reset_internal\ns/efi_panic/report_error_and_reset\ns/efi_panic_with_global_entry/report_error_and_reset_with_global_entry\n\nGoing back to descriptive verb phrases.",
+      "parentUuid": "b6c37430_63074b76",
+      "range": {
+        "startLine": 1174,
+        "startChar": 7,
+        "endLine": 1174,
+        "endChar": 16
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93d96b8f_40af5ec6",
@@ -221,6 +437,30 @@
       "writtenOn": "2025-10-15T18:40:29Z",
       "side": 1,
       "message": "If for some reason this returns it might be useful to log to console as well",
+      "range": {
+        "startLine": 1182,
+        "startChar": 24,
+        "endLine": 1182,
+        "endChar": 39
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4760024_a1e61d8a",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-15T23:15:00Z",
+      "side": 1,
+      "message": "It\u0027s unclear whether the compiler considers anything else in that block to be unreachable code, but adding the print on the off chance that it is reachable (and the reset fails).",
+      "parentUuid": "93d96b8f_40af5ec6",
       "range": {
         "startLine": 1182,
         "startChar": 24,
