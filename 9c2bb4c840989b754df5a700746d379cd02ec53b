@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137d2076_efb69d3b",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-15T18:50:20Z",
+      "side": 1,
+      "message": "nit: could this be `parts[1..]` to skip the self-check?",
+      "range": {
+        "startLine": 144,
+        "startChar": 23,
+        "endLine": 144,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "51965122_1b6a9050",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "        for (_, p) in \u0026parts[1..] {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c2bb4c840989b754df5a700746d379cd02ec53b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
