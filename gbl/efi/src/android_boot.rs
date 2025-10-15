@@ -13,7 +13,9 @@
 // limitations under the License.
 
 use crate::{fastboot::efi_gbl_fastboot_entry, ops::Ops};
-use efi::{efi_println, exit_boot_services, EfiEntry};
+use efi::{
+    efi_println, exit_boot_services, protocol::gbl_efi_boot_control::GblEfiOsEntryPoint, EfiEntry,
+};
 use libgbl::{
     android_boot::{android_main, BootBuffer},
     gbl_println, GblOps, Result,
@@ -25,7 +27,7 @@ use libgbl::{
 pub fn efi_android_load<'a>(
     ops: &mut Ops,
     load: BootBuffer<'a>,
-) -> Result<(&'a mut [u8], &'a mut [u8], &'a mut [u8], &'a mut [u8])> {
+) -> Result<(&'a [u8], &'a [u8], &'a [u8], &'a mut [u8])> {
     let entry = ops.efi_entry;
     gbl_println!(ops, "Try booting as Android");
     Ok(android_main(ops, load, |fb| efi_gbl_fastboot_entry(entry, fb))?)
@@ -34,6 +36,7 @@ pub fn efi_android_load<'a>(
 /// Exits boot services and boots loaded android images.
 pub fn efi_android_boot(
     entry: EfiEntry,
+    entry_point: Option<GblEfiOsEntryPoint>,
     kernel: &[u8],
     ramdisk: &[u8],
     fdt: &[u8],
@@ -51,9 +54,16 @@ pub fn efi_android_boot(
 
     #[cfg(target_arch = "aarch64")]
     {
-        let _ = exit_boot_services(entry, remains)?;
-        // SAFETY: We currently targets at Cuttlefish emulator where images are provided valid.
-        unsafe { boot::aarch64::jump_linux_el2_or_lower(kernel, ramdisk, fdt) };
+        let efi_mmap = exit_boot_services(entry, remains)?;
+        match entry_point {
+            Some(entry_point) => {
+                entry_point.call(efi_mmap, kernel, ramdisk, fdt);
+            }
+            None => {
+                // SAFETY: We currently targets at Cuttlefish emulator where images are provided valid.
+                unsafe { boot::aarch64::jump_linux_el2_or_lower(kernel, ramdisk, fdt) };
+            }
+        }
     }
 
     #[cfg(any(target_arch = "x86_64"))]
@@ -64,42 +74,58 @@ pub fn efi_android_boot(
 
         let fdt = Fdt::new(&fdt[..])?;
         let efi_mmap = exit_boot_services(entry, remains)?;
-        // SAFETY: We currently target at Cuttlefish emulator where images are provided valid.
-        unsafe {
-            boot::x86::boot_linux_bzimage(
-                kernel,
-                ramdisk,
-                fdt.get_property("chosen", BOOTARGS_PROP).unwrap(),
-                |e820_entries| {
-                    // Convert EFI memory type to e820 memory type.
-                    if efi_mmap.len() > e820_entries.len() {
-                        return Err(Error::MemoryMapCallbackError(-1));
-                    }
-                    for (idx, mem) in efi_mmap.into_iter().enumerate() {
-                        e820_entries[idx] = boot::x86::e820entry {
-                            addr: mem.physical_start,
-                            size: mem.number_of_pages * 4096,
-                            type_: crate::utils::efi_to_e820_mem_type(mem.memory_type),
-                        };
-                    }
-                    Ok(efi_mmap.len().try_into().unwrap())
-                },
-                0x9_0000,
-            )?;
+        match entry_point {
+            Some(entry_point) => {
+                entry_point.call(efi_mmap, kernel, ramdisk, fdt.as_ref());
+            }
+            None => {
+                // SAFETY: We currently target at Cuttlefish emulator where images are provided valid.
+                unsafe {
+                    boot::x86::boot_linux_bzimage(
+                        kernel,
+                        ramdisk,
+                        fdt.get_property("chosen", BOOTARGS_PROP).unwrap(),
+                        |e820_entries| {
+                            // Convert EFI memory type to e820 memory type.
+                            if efi_mmap.len() > e820_entries.len() {
+                                return Err(Error::MemoryMapCallbackError(-1));
+                            }
+                            for (idx, mem) in efi_mmap.into_iter().enumerate() {
+                                e820_entries[idx] = boot::x86::e820entry {
+                                    addr: mem.physical_start,
+                                    size: mem.number_of_pages * 4096,
+                                    type_: crate::utils::efi_to_e820_mem_type(mem.memory_type),
+                                };
+                            }
+                            Ok(efi_mmap.len().try_into().unwrap())
+                        },
+                        0x9_0000,
+                    )?;
+                }
+            }
         }
         unreachable!();
     }
 
     #[cfg(target_arch = "riscv64")]
     {
-        let boot_hart_id = entry
-            .system_table()
-            .boot_services()
-            .find_first_and_open::<efi::protocol::riscv::RiscvBootProtocol>()?
-            .get_boot_hartid()?;
-        efi_println!(entry, "riscv boot_hart_id: {}", boot_hart_id);
-        let _ = exit_boot_services(entry, remains)?;
-        // SAFETY: We currently target at Cuttlefish emulator where images are provided valid.
-        unsafe { boot::riscv64::jump_linux(kernel, boot_hart_id, fdt) };
+        match entry_point {
+            Some(entry_point) => {
+                let efi_mmap = exit_boot_services(entry, remains)?;
+                entry_point.call(efi_mmap, kernel, ramdisk, fdt);
+            }
+            None => {
+                let boot_hart_id = entry
+                    .system_table()
+                    .boot_services()
+                    .find_first_and_open::<efi::protocol::riscv::RiscvBootProtocol>()?
+                    .get_boot_hartid()?;
+                efi_println!(entry, "riscv boot_hart_id: {}", boot_hart_id);
+
+                let _ = exit_boot_services(entry, remains)?;
+                // SAFETY: We currently target at Cuttlefish emulator where images are provided valid.
+                unsafe { boot::riscv64::jump_linux(kernel, boot_hart_id, fdt) };
+            }
+        }
     }
 }
