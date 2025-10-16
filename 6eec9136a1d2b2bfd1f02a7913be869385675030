@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "490abb98_aa2c0e90",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-16T16:34:15Z",
+      "side": 1,
+      "message": "Do you think we should give them mutable data here? They own the buffers at this point since we never return, is there any reason they might want to do additional fixups?",
+      "range": {
+        "startLine": 420,
+        "startChar": 7,
+        "endLine": 420,
+        "endChar": 12
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee407739_b1ff16e5",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-16T16:34:15Z",
+      "side": 1,
+      "message": "nit: I would put \"parameters\" before \"related definitions\", it\u0027s a bit confusing to have so much other content splitting the function prototype and its parameters.",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 14
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d137d1e1_743e4517",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-16T16:34:15Z",
+      "side": 1,
+      "message": "I would mention something about ownership here e.g. whether this data is only valid for this function or whether they can hang onto it. Might also be useful to mention that the same data will be provided again to `EntryPoint`.",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 77
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b459115f_fb61fb67",
         "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
         "patchSetId": 2
@@ -20,6 +89,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "696b6324_e71093ab",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-16T16:34:15Z",
+      "side": 1,
+      "message": "Can we extract this common code outside the arch-specific blocks? e.g. something like\n\n```\nlet efi_mmap \u003d exit_boot_services(...);\nif let Some(entry_point) \u003d entry_point {\n    entry_point.call(...);\n    return Err(...);\n}\n\n#[cfg(...)\n```",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5565a8_a647b748",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-16T16:34:15Z",
+      "side": 1,
+      "message": "Out of curiosity, does the compiler require us to store this in a variable, or was it just a choice for readability?",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 125,
+        "endChar": 51
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16687511_6fc78890",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-16T16:34:15Z",
+      "side": 1,
+      "message": "Would it work to return the `GblEfiOsEntryPoint` rather than stashing it in `ops`? That makes the control flow a bit more explicit i.e. there\u0027s compile-time enforcement that `handle_loaded_os` must be called first since there\u0027s no other way to get the entry point function, and reduces the amount of internal state.",
+      "range": {
+        "startLine": 1040,
+        "startChar": 8,
+        "endLine": 1040,
+        "endChar": 27
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321917dd_303f119a",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_control.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-16T16:34:15Z",
+      "side": 1,
+      "message": "Can we get this type from bindgen instead to guarantee it matches the definition?",
+      "range": {
+        "startLine": 87,
+        "startChar": 27,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8230956_4664bf9a",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_control_protocol.h",
         "patchSetId": 2
@@ -31,6 +192,24 @@
       "writtenOn": "2025-10-15T23:13:33Z",
       "side": 1,
       "message": "@dpursell@google.com I\u0027m afraid this could be a bit too Android specific, do you think we may maintain the same artifacts set across both Android and Fuchsia long term or it\u0027s better to introduce OS specific hooks instead?",
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b987a5f8_c9e07893",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_control_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-16T16:34:15Z",
+      "side": 1,
+      "message": "Thanks for checking! I think this will be OK actually, Fuchsia boot has pretty much the same set of artifacts (though device_tree will probably be empty, we embed config data into the ramdisk section instead).\n\n@zyecheng@google.com to double-check me - I\u0027m thinking we could just put the ZBI kernel in `kernel` and the remaining ZBI items in `ramdisk` if we wanted to support this for native Fuchsia boot flows, can you think of any reason that wouldn\u0027t work?",
+      "parentUuid": "b8230956_4664bf9a",
       "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
