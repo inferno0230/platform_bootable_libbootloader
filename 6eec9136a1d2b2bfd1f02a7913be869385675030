@@ -212,6 +212,24 @@
       "parentUuid": "b8230956_4664bf9a",
       "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e788d512_95d5ec6a",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_control_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-16T17:03:32Z",
+      "side": 1,
+      "message": "Yes I think that sill work.",
+      "parentUuid": "b987a5f8_c9e07893",
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
