@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d56f7a37_3fee2caf",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T22:52:11Z",
+      "side": 1,
+      "message": "Firmware might want to do this during the actual `handle_loaded_os` to be able to use Boot Services, but not during the jump lambda. I considered adding support for it, but it would heavily overlap with existing methods for modifying different parts of the boot components. Therefore, I prefer to continue using const pointers for both to keep the nature of this to be `handle` (not `fixup`).\n\nIf you think this scenario is likely, I can address it as part of this CL. Please let me know.",
+      "parentUuid": "490abb98_aa2c0e90",
+      "range": {
+        "startLine": 420,
+        "startChar": 7,
+        "endLine": 420,
+        "endChar": 12
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee407739_b1ff16e5",
         "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-16T16:34:15Z",
       "side": 1,
       "message": "nit: I would put \"parameters\" before \"related definitions\", it\u0027s a bit confusing to have so much other content splitting the function prototype and its parameters.",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 14
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180379b0_6fabf9ba",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T22:52:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee407739_b1ff16e5",
       "range": {
         "startLine": 445,
         "startChar": 0,
@@ -60,6 +108,30 @@
       "writtenOn": "2025-10-16T16:34:15Z",
       "side": 1,
       "message": "I would mention something about ownership here e.g. whether this data is only valid for this function or whether they can hang onto it. Might also be useful to mention that the same data will be provided again to `EntryPoint`.",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 77
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cdcde5_9b147782",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T22:52:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d137d1e1_743e4517",
       "range": {
         "startLine": 453,
         "startChar": 0,
@@ -105,6 +177,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b171322c_2d07a04b",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T22:52:11Z",
+      "side": 1,
+      "message": "Yes, your understanding is correct. Thanks for confirmation.",
+      "parentUuid": "eb8bd2ee_7d31faa7",
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "696b6324_e71093ab",
@@ -118,6 +208,30 @@
       "writtenOn": "2025-10-16T16:34:15Z",
       "side": 1,
       "message": "Can we extract this common code outside the arch-specific blocks? e.g. something like\n\n```\nlet efi_mmap \u003d exit_boot_services(...);\nif let Some(entry_point) \u003d entry_point {\n    entry_point.call(...);\n    return Err(...);\n}\n\n#[cfg(...)\n```",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45877c44_c6ae2511",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T22:52:11Z",
+      "side": 1,
+      "message": "riscv64 implementation obtains `boot_hart_id` which requires boot services, I see couple of ways we can work it around, but they all look worse then duplication. Let me know if you have some specific ideas.",
+      "parentUuid": "696b6324_e71093ab",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -153,6 +267,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "742fd57d_5a144ea1",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T22:52:11Z",
+      "side": 1,
+      "message": "Compiler complains:\n\n```\nerror[E0505]: cannot move out of `entry` because it is borrowed\n   --\u003e external/gbl/efi/src/lib.rs:127:44\n    |\n102 | pub fn app_main(entry: EfiEntry) -\u003e Result\u003c()\u003e {\n    |                 ----- binding `entry` declared here\n...\n110 |     let disks \u003d find_block_devices(\u0026entry)?;\n    |                                    ------ borrow of `entry` occurs here\n...\n127 |             android_boot::efi_android_boot(entry, ops.os_entry_point, kernel, ramdisk, fdt, remains)?;\n    |                                            ^^^^^  ------------------ borrow later used here\n    |                                            |\n    |                                            move out of `entry` occurs here\n```",
+      "parentUuid": "7a5565a8_a647b748",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 125,
+        "endChar": 51
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16687511_6fc78890",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 2
@@ -176,6 +314,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e85362b_4b8ce8e7",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T22:52:11Z",
+      "side": 1,
+      "message": "To keep the return type size known at compile time I cannot see any way we can avoid exposing real lambda type and `call` input parameters that are UEFI-specific and cannot be known at `libgbl`. Also since jump logic is very platform specific (UEFI in this case), making `libgbl` aware about it doesn\u0027t provide much value since it\u0027s not meant to be used in platform-agnostic code.",
+      "parentUuid": "16687511_6fc78890",
+      "range": {
+        "startLine": 1040,
+        "startChar": 8,
+        "endLine": 1040,
+        "endChar": 27
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "321917dd_303f119a",
         "filename": "gbl/libefi/src/protocol/gbl_efi_boot_control.rs",
         "patchSetId": 2
@@ -187,6 +349,30 @@
       "writtenOn": "2025-10-16T16:34:15Z",
       "side": 1,
       "message": "Can we get this type from bindgen instead to guarantee it matches the definition?",
+      "range": {
+        "startLine": 87,
+        "startChar": 27,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2cd706_06251d3f",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_control.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T22:52:11Z",
+      "side": 1,
+      "message": "`OsEntryPoint` is bindgen-generated type alias to `Option\u003cfn...\u003e`, but having option doesn\u0027t match well in this case, so I have to use the explicit type name. Actually I can work it around by always expecting `Some` and `unwrap`, but type check is happening at compile time, so I cannot see a way we loose a sync. Let me know which option u prefer.",
+      "parentUuid": "321917dd_303f119a",
       "range": {
         "startLine": 87,
         "startChar": 27,
@@ -246,6 +432,24 @@
       "side": 1,
       "message": "Yes I think that sill work.",
       "parentUuid": "b987a5f8_c9e07893",
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff26391a_d648026f",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_control_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T22:52:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e788d512_95d5ec6a",
       "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
