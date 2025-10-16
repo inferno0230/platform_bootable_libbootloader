@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb8bd2ee_7d31faa7",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-16T17:42:03Z",
+      "side": 1,
+      "message": "So in my understanding, the new workflow looks like:\n\n1. GBL calls GBL_EFI_BOOT_CONTROL_HANDLE_LOADED_OS() into OEM firmware\n2. OEM firmware returns a function pointer `OS_ENTRY_POINT`\n3. GBL calls `OS_ENTRY_POINT` , passes in information on where the kernel/ramdisk/fdt is located.\n\nThen yea this should work, as long as OEM\u0027s custom kernel entry point has access to kernel image, it should be fine.",
+      "parentUuid": "b459115f_fb61fb67",
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "696b6324_e71093ab",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 2
