@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1acc34_c9dcdc3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-16T22:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86eca6cd_c4fe9917",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bfdddfd_28800950",
@@ -52,6 +70,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "164cfc48_4c3e3aac",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-16T22:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bfdddfd_28800950",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7568d7_8ae67fa3",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-16T22:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "779c2d9d_3d8ffe45",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc913245_898e5671",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-10-16T20:57:32Z",
       "side": 1,
       "message": "You may utilize `Ref::new_slice`, so the overall logic may be simplified into something like this:\n\n```\nlet mut ramdisk_table \u003d arrayvec::ArrayVec::new();\nif let VendorImageHeader::V4(hdr) \u003d header {\n    let table_entries: Ref\u003c_, [vendor_ramdisk_table_entry_v4]\u003e \u003d\n        Ref::new_slice(\u0026buffer[table]).ok_or(Error::InvalidInput)?;\n    if hdr.vendor_ramdisk_table_entry_size \u003d\u003d 0\n        || hdr.vendor_ramdisk_table_entry_size !\u003d table_entries.len().try_into().unwrap()\n    {\n        return Err(Error::InvalidInput);\n    }\n\n    ramdisk_table.extend(table_entries.iter().map(|e| VendorBootRamdiskEntry {\n        ramdisk_range: e.ramdisk_offset as usize..e.ramdisk_size as usize,\n        ramdisk_type: e.ramdisk_type.try_into().unwrap(),\n    }));\n}\nOk(Self { ramdisk_range, dtb_range, bootconfig_range, ramdisk_table })\n```",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d579752f_7cef0eb1",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-16T22:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc913245_898e5671",
       "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4248bfbe_7cdab889",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-16T22:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76bdac08_6315e366",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8572587_028df118",
@@ -103,6 +193,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcec5cab_5f9ded55",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-16T22:07:26Z",
+      "side": 1,
+      "message": "\u003e but if ramdisk table provides more then 1 RECOVERY ramdisks \n\nactually nothing stops OEMs from providing more than 1 platform ramdisk either : )\n\n\u003e What do you think about introducing another constant to describe both limits together?\n\nYea, make sense.",
+      "parentUuid": "f8572587_028df118",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc2cb86_851d71c2",
@@ -116,6 +224,24 @@
       "writtenOn": "2025-10-16T20:57:32Z",
       "side": 1,
       "message": "It might seem a bit redundant given the self-describing name, but could you also update the `Args` comment above for this function and any other functions updated by this CL?",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c44dcc_9fa41826",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-16T22:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc2cb86_851d71c2",
       "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -161,6 +287,24 @@
           ]
         }
       ],
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2874b299_fc3c23c1",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-16T22:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26af91ce_6df79288",
       "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

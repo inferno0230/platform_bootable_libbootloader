@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af97fe4_2a7f9833",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-16T22:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31da1660_790e757c",
+      "revId": "b95e9dd830d8c37bba97133aa4eba3f7a28a4996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9910ea5d_5f9bf927",
@@ -59,6 +77,24 @@
           ]
         }
       ],
+      "revId": "b95e9dd830d8c37bba97133aa4eba3f7a28a4996",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9b16fb_86a8c61f",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-16T22:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9910ea5d_5f9bf927",
       "revId": "b95e9dd830d8c37bba97133aa4eba3f7a28a4996",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
