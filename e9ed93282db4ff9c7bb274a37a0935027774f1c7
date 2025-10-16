@@ -451,6 +451,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4957890_d03907a8",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-16T06:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07e52076_e59329cc",
+      "range": {
+        "startLine": 1177,
+        "startChar": 30,
+        "endLine": 1177,
+        "endChar": 49
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bdd11e3_e351a560",
@@ -550,6 +574,30 @@
       "side": 1,
       "message": "`entries_count` only indicates how many partition entries are covered by entry CRC32 and thus contain trustworthy data. The real capacity of entries is determined by first usable block. A GPT table can have `entries_count\u003d10`, while having 128 entries worth of space before the first LBA for extension. Thus if your goal is to set a bigger capacity, it should be used for computing the `header.first` field.",
       "parentUuid": "c3d0334d_8f074c6d",
+      "range": {
+        "startLine": 1185,
+        "startChar": 42,
+        "endLine": 1185,
+        "endChar": 65
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "242a0891_6ce7e1c3",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-16T06:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5902c42b_480a8e6d",
       "range": {
         "startLine": 1185,
         "startChar": 42,
