@@ -34,12 +34,6 @@ def define_gbl_workspace(name = None):
         name (String): Placeholder for buildifier check.
     """
 
-    maybe(
-        repo_rule = native.local_repository,
-        name = "rules_rust_bindgen",
-        path = "external/bazelbuild-rules_rust/extensions/bindgen",
-    )
-
     native.new_local_repository(
         name = "llvm_linux_x86_64_prebuilts",
         path = "prebuilts/clang/host/linux-x86/clang-{}".format(_CLANG_VERSION),
