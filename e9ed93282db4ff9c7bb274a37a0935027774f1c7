@@ -154,6 +154,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64fe17f_c578f3fa",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-16T01:24:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "311e4fc3_3b929b03",
+      "range": {
+        "startLine": 206,
+        "startChar": 12,
+        "endLine": 206,
+        "endChar": 31
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53398336_f2800fd4",
@@ -290,6 +314,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2781663_a2cca5b3",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-16T01:24:53Z",
+      "side": 1,
+      "message": "I see now. Yes this checks are not necessary.",
+      "parentUuid": "e6cbdf72_711f2138",
+      "range": {
+        "startLine": 840,
+        "startChar": 13,
+        "endLine": 840,
+        "endChar": 24
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6290e9f0_519da71a",
@@ -369,6 +417,30 @@
       "side": 1,
       "message": "The reason we let caller provide the buffer is that product owner may know a stricter lower bound on the number of partitions for their application and therefore don\u0027t need to always use max buffer when they are not going to write that many entries to it.\n\n\u003e Previous implementation would do CRC computation only on used entries. Which seems incorrect. I think CRC should use full buffer for entries including unused ones.\n\nBased on the [UEFI spec](https://uefi.org/specs/UEFI/2.10/05_GUID_Partition_Table_Format.html#gpt-header) below, entries CRC is computed upto `entries_count`*`entry_size`. As long as the computed crc is consistent with `entries_count` set in the header we are fine. Thus I don\u0027t think there will be any problem using smaller `header.entries_count` maintained by the builder. But if we set `entries_count` to more than actually used we are wasting computation.\n\n\n```\nThe CRC32 of the GUID Partition Entry array. Starts at Par titionEntryLBA and is computed over a byte length of NumberOfP artitionEntries * SizeOfP artitionEntry.```",
       "parentUuid": "f165e38e_11da8385",
+      "range": {
+        "startLine": 1177,
+        "startChar": 30,
+        "endLine": 1177,
+        "endChar": 49
+      },
+      "revId": "e9ed93282db4ff9c7bb274a37a0935027774f1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e52076_e59329cc",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-16T01:24:53Z",
+      "side": 1,
+      "message": "I see your point. I\u0027ll try to rework it back to use `entries_count` as the actual number of entries instead of the capacity. And use `first`, `last` fields to determite capacity.",
+      "parentUuid": "4da55361_d6744c22",
       "range": {
         "startLine": 1177,
         "startChar": 30,
