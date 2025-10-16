@@ -1,0 +1,168 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86eca6cd_c4fe9917",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T20:57:32Z",
+      "side": 1,
+      "message": "This is actually on our radar ATM. Could you please add `Bug: 431901002` to make sure interested partners are notified.",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfdddfd_28800950",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T20:57:32Z",
+      "side": 1,
+      "message": "The ideal place to have it is bootimg rust [wrapper](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:tools/mkbootimg/rust/bootimg.rs), but this code is internal-first ATM, so we may keep it here, but add some quick comment with a link to C definition could be useful. Could you please do so?",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779c2d9d_3d8ffe45",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T20:57:32Z",
+      "side": 1,
+      "message": "We can actually rely on C constants here to make sure we\u0027re in sync:\n\n```\n/// TODO: comment\n#[repr(u32)]\n#[derive(Debug)]\nenum VendorBootRamdiskType {\n    NONE \u003d VENDOR_RAMDISK_TYPE_NONE,\n    PLTFORM \u003d VENDOR_RAMDISK_TYPE_PLATFORM,\n    RECOVERY \u003d VENDOR_RAMDISK_TYPE_RECOVERY,\n    DLKM \u003d VENDOR_RAMDISK_TYPE_DLKM,\n}\n\nimpl TryFrom\u003cu32\u003e for VendorBootRamdiskType {\n    type Error \u003d Error;\n    fn try_from(value: u32) -\u003e Result\u003cSelf, Self::Error\u003e {\n        match value {\n            VENDOR_RAMDISK_TYPE_NONE \u003d\u003e Ok(VendorBootRamdiskType::NONE),\n            VENDOR_RAMDISK_TYPE_PLATFORM \u003d\u003e Ok(VendorBootRamdiskType::PLTFORM),\n            VENDOR_RAMDISK_TYPE_RECOVERY \u003d\u003e Ok(VendorBootRamdiskType::RECOVERY),\n            VENDOR_RAMDISK_TYPE_DLKM \u003d\u003e Ok(VendorBootRamdiskType::DLKM),\n            _ \u003d\u003e Err(Error::InvalidInput),\n        }\n    }\n}\n```",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc913245_898e5671",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T20:57:32Z",
+      "side": 1,
+      "message": "You may utilize `Ref::new_slice`, so the overall logic may be simplified into something like this:\n\n```\nlet mut ramdisk_table \u003d arrayvec::ArrayVec::new();\nif let VendorImageHeader::V4(hdr) \u003d header {\n    let table_entries: Ref\u003c_, [vendor_ramdisk_table_entry_v4]\u003e \u003d\n        Ref::new_slice(\u0026buffer[table]).ok_or(Error::InvalidInput)?;\n    if hdr.vendor_ramdisk_table_entry_size \u003d\u003d 0\n        || hdr.vendor_ramdisk_table_entry_size !\u003d table_entries.len().try_into().unwrap()\n    {\n        return Err(Error::InvalidInput);\n    }\n\n    ramdisk_table.extend(table_entries.iter().map(|e| VendorBootRamdiskEntry {\n        ramdisk_range: e.ramdisk_offset as usize..e.ramdisk_size as usize,\n        ramdisk_type: e.ramdisk_type.try_into().unwrap(),\n    }));\n}\nOk(Self { ramdisk_range, dtb_range, bootconfig_range, ramdisk_table })\n```",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bdac08_6315e366",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T20:57:32Z",
+      "side": 1,
+      "message": "Ignoring the entire table if amount of entries is larger then GBL\u0027s internal limit could be missleading. Could we remove this check and fail instead? I think this option would be a bit better choice at the current stage of GBL.",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8572587_028df118",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T20:57:32Z",
+      "side": 1,
+      "message": "Bootimg docs [mention](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:tools/mkbootimg/include/bootimg/bootimg.h;l\u003d430-432) device-specific selection logic for ramdisks, so I guess the actual number may be bigger then 4. What do you think about starting with a bit bigger default and mention we don\u0027t have any information ATM, so it\u0027s just a guess?\n\n```\n/// Maximum number of ramdisks provided by ramdisk table. Number is chosen randomly, feel\n/// free to re-adjust.\npub const RAMDISK_TABLE_MAX_ENTRIES: usize \u003d 8;\n```\n\nAlso `ramdisks` max array size is `3` (see line 254), but if ramdisk table provides more then 1 RECOVERY ramdisks (nothing stop the vendors to provide multiple ramdisks with the same type to be used?) we will hit the limit. What do you think about introducing another constant to describe both limits together?\n\n```\n/// Maximum number of ramdisk can be loaded by GBL\n/// potential table entries + vendor_kernel_boot + init_boot/boot\npub const RAMDISK_MAX_ENTRIES: usize \u003d RAMDISK_TABLE_MAX_ENTRIES + 2;\n```",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc2cb86_851d71c2",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T20:57:32Z",
+      "side": 1,
+      "message": "It might seem a bit redundant given the self-describing name, but could you also update the `Args` comment above for this function and any other functions updated by this CL?",
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26af91ce_6df79288",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-16T20:57:32Z",
+      "side": 1,
+      "message": "I would prefer to avoid hiding the real number of ramdisks loaded and append each entry separately if table is provided. This could be also useful if we need to do a ramdisk selection via os configuration protocol (I easily imagine we may want to). I guess something like this may work?\n\n```\nmatch vendor_boot_info.ramdisk_table.is_empty() {\n    // No ramdisk table (v3 image), just load all ramdisks.\n    true \u003d\u003e images.ramdisks.push(get_range(vendor_boot, \u0026vendor_boot_info.ramdisk_range)?),\n    false \u003d\u003e {\n        for e in vendor_boot_info.ramdisk_table.iter() {\n            // Skips recovery ramdisk is booting to normal.\n            if !is_recovery \u0026\u0026 matches!(e.ramdisk_type, VendorBootRamdiskType::RECOVERY) {\n                continue;\n            }\n\n            images.ramdisks.push(get_range(vendor_boot, \u0026e.ramdisk_range)?);\n        }\n    }\n}\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "9e1b4906_101c0bd0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/load.rs",
+              "range": {
+                "startLine": 458,
+                "startChar": 0,
+                "endLine": 464,
+                "endChar": 0
+              },
+              "replacement": "    match vendor_boot_info.ramdisk_table.is_empty() {\n        // No ramdisk table (v3 image), just load all ramdisks.\n        true \u003d\u003e images.ramdisks.push(get_range(vendor_boot, \u0026vendor_boot_info.ramdisk_range)?),\n        false \u003d\u003e {\n            for e in vendor_boot_info.ramdisk_table.iter() {\n                // Skips recovery ramdisk is booting to normal.\n                if !is_recovery \u0026\u0026 matches!(e.ramdisk_type, VendorBootRamdiskType::RECOVERY) {\n                    continue;\n                }\n\n                images.ramdisks.push(get_range(vendor_boot, \u0026e.ramdisk_range)?);\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/load.rs",
+              "range": {
+                "startLine": 466,
+                "startChar": 0,
+                "endLine": 469,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4c5659be798e4a929ad9ee6406bfcd7cb6c15e9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
