@@ -21,9 +21,10 @@ use crate::{
     versioned_protocol, EfiMemoryMap,
 };
 use efi_types::{
-    EfiGuid, EfiMemoryDescriptor, GblEfiBootControlProtocol, GblEfiLoadedOs, GblEfiOneShotBootMode,
-    GblEfiSlotInfo, GblEfiUnbootableReason, OsEntryPoint, GBL_EFI_BOOT_CONTROL_PROTOCOL_REVISION,
-    GBL_EFI_ONE_SHOT_BOOT_MODE_NONE, GBL_EFI_UNBOOTABLE_REASON_NO_MORE_TRIES as NO_MORE_TRIES,
+    EfiGuid, EfiMemoryDescriptor, GblEfiBootControlProtocol, GblEfiLoadedOs, GblEfiMemtagInfo,
+    GblEfiOneShotBootMode, GblEfiSlotInfo, GblEfiUnbootableReason, OsEntryPoint,
+    GBL_EFI_BOOT_CONTROL_PROTOCOL_REVISION, GBL_EFI_ONE_SHOT_BOOT_MODE_NONE,
+    GBL_EFI_UNBOOTABLE_REASON_NO_MORE_TRIES as NO_MORE_TRIES,
     GBL_EFI_UNBOOTABLE_REASON_SYSTEM_UPDATE as SYSTEM_UPDATE,
     GBL_EFI_UNBOOTABLE_REASON_USER_REQUESTED as USER_REQUESTED,
     GBL_EFI_UNBOOTABLE_REASON_VERIFICATION_FAILURE as VERIFICATION_FAILURE,
@@ -201,5 +202,18 @@ impl<'a> Protocol<'a, GblBootControlProtocol> {
             )?;
         }
         Ok(entry_point.map(|e| GblEfiOsEntryPoint(e)))
+    }
+
+    /// Wrapper of `GBL_EFI_BOOT_CONTROL_PROTOCOL.get_memtag_info()`
+    pub fn get_memtag_info(&self) -> Result<GblEfiMemtagInfo> {
+        let mut memtag_info = GblEfiMemtagInfo::default();
+        // SAFETY:
+        // `self.interface_ptr()` points to a valid object established by `Protocol::new()`.
+        // `self.interface_ptr()` is an input parameter and will not be retained. It outlives the call.
+        // `memtag_info` is an output parameter and will not be retained. It outlives the call.
+        unsafe {
+            efi_call!(self.interface().get_memtag_info, self.interface_ptr(), &mut memtag_info)?
+        };
+        Ok(memtag_info)
     }
 }
