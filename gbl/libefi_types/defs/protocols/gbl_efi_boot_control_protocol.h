@@ -70,6 +70,17 @@ typedef void (*OsEntryPoint)(size_t descriptor_size,
                              const EfiMemoryDescriptor* memory_map,
                              const GblEfiLoadedOs* os);
 
+typedef struct GblEfiMemtagInfo {
+  // Default memtag state.
+  bool default_memtag;
+  // Default memtag_kernel (kasan) state.
+  bool default_memtag_kernel;
+  // One-shot memtag trigger.
+  bool memtag_once;
+  // One-shot memtag_kernel trigger.
+  bool memtag_kernel_once;
+} GblEfiMemtagInfo;
+
 static const uint64_t GBL_EFI_BOOT_CONTROL_PROTOCOL_REVISION =
     GBL_PROTOCOL_REVISION(0, 2);
 
@@ -92,6 +103,8 @@ typedef struct GblEfiBootControlProtocol {
   EfiStatus (*handle_loaded_os)(struct GblEfiBootControlProtocol* self,
                                 /* in */ const GblEfiLoadedOs* os,
                                 /* out */ OsEntryPoint* entry_point);
+  EfiStatus (*get_memtag_info)(struct GblEfiBootControlProtocol* self,
+                               /* out */ GblEfiMemtagInfo* memtag_info);
 } GblEfiBootControlProtocol;
 
 #endif  // __GBL_EFI_BOOT_CONTROL_PROTOCOL_H__

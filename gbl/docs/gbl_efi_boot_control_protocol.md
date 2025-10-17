@@ -49,6 +49,7 @@ typedef struct GBL_EFI_BOOT_CONTROL_PROTOCOL {
   GBL_EFI_BOOT_CONTROL_SET_ACTIVE_SLOT        SetActiveSlot;
   GBL_EFI_BOOT_CONTROL_GET_ONE_SHOT_BOOT_MODE GetOneShotBootMode;
   GBL_EFI_BOOT_CONTROL_HANDLE_LOADED_OS       HandleLoadedOs;
+  GBL_EFI_BOOT_CONTROL_GET_MEMTAG_INFO        GetMemtagInfo;
 } GBL_EFI_BOOT_CONTROL_PROTOCOL;
 ```
 
@@ -89,6 +90,11 @@ See [`GBL_EFI_BOOT_CONTROL_PROTOCOL.GetOneShotBootMode()`](#gbl_efi_boot_control
 
 Handles loaded OS images and provides OS entry point.
 See [`GBL_EFI_BOOT_CONTROL_PROTOCOL.HandleLoadedOs()`](#gbl_efi_boot_control_protocol_handleloadedos).
+
+**GetMemtagInfo**
+
+Returns the information about the memtag mode of the hardware platform.
+See [`GBL_EFI_BOOT_CONTROL_PROTOCOL.GetMemtagInfo()`](#gbl_efi_boot_control_protocol_getmemtaginfo).
 
 ## GBL_EFI_BOOT_CONTROL_PROTOCOL.GetSlotCount()
 
@@ -309,7 +315,7 @@ typedef EFI_STATUS (EFIAPI *GBL_EFI_BOOT_CONTROL_GET_ONE_SHOT_BOOT_MODE)(
 ```c
 typedef enum _GBL_EFI_ONE_SHOT_BOOT_MODE {
   GBL_EFI_ONE_SHOT_BOOT_MODE_NONE = 0,
-  GBL_EFI_ONE_SHOT_BOOT_MODE_BOOLOADER,
+  GBL_EFI_ONE_SHOT_BOOT_MODE_BOOTLOADER,
   GBL_EFI_ONE_SHOT_BOOT_MODE_RECOVERY,
 } GBL_EFI_ONE_SHOT_BOOT_MODE;
 ```
@@ -497,3 +503,65 @@ has the same effect - GBL continues the boot process.
 | `EFI_INVALID_PARAMETER`  | One of *Self*, *Os*, or *EntryPoint* is `NULL` or improperly aligned. GBL rejects to boot. |
 | `EFI_SECURITY_VIOLATION` | Provided OS images fail to meet the device's security requirements. GBL rejects to boot.   |
 | `EFI_DEVICE_ERROR`       | Any other error occurred while handling OS images. GBL rejects to boot.                    |
+
+## GBL_EFI_BOOT_CONTROL_PROTOCOL.GetMemtagInfo()
+
+### Summary
+
+Returns the information about the memtag mode of the hardware platform.
+
+### Prototype
+
+```c
+typedef EFI_STATUS (EFIAPI *GBL_EFI_BOOT_CONTROL_GET_MEMTAG_INFO)(
+    IN GBL_EFI_BOOT_CONTROL_PROTOCOL  *Self,
+    OUT GBL_EFI_MEMTAG_INFO           *MemtagInfo
+);
+```
+
+### Related Definitions
+
+```c
+typedef struct {
+    // Default memtag state.
+    BOOL default_memtag;
+    // Default memtag_kernel (kasan) state.
+    BOOL default_memtag_kernel;
+    // One-shot memtag trigger.
+    BOOL memtag_once;
+    // One-shot memtag_kernel trigger.
+    BOOL memtag_kernel_once;
+} GBL_EFI_MEMTAG_INFO;
+```
+
+### Parameters
+
+*Self*
+
+A pointer to the [`GBL_EFI_BOOT_CONTROL_PROTOCOL`](#protocol-interface-structure)
+instance.
+
+*MemtagInfo*
+
+On exit contains the platform memtag information.
+
+### Description
+
+See [MTE bootloader support][memtag_doc] for how the GBL is supposed to
+interpret the value.
+
+In the case where the firmware read the `misc` partition and cleared the
+`MISC_MEMTAG_MODE_MEMTAG_ONCE` and `MISC_MEMTAG_MODE_MEMTAG_KERNEL_ONCE` flags
+before loading GBL, the firmware could specify the one-shot mode triggers to
+inform GBL that the `*_ONCE` flags were specified for the current boot attempt.
+This ensures that GBL can append the correct MTE kernel commandline.
+
+### Status Codes Returned
+
+| Return Code             | Semantics                                                                                                     |
+|:------------------------|:--------------------------------------------------------------------------------------------------------------|
+| `EFI_SUCCESS`           | The call completed successfully.                                                                              |
+| `EFI_UNSUPPORTED`       | Hardware does not support MTE.                                                                                |
+| `EFI_INVALID_PARAMETER` | One of *Self* or *MemtagInfo* is `NULL` or improperly aligned.                                                |
+
+[memtag_doc]: https://source.android.com/docs/security/test/memory-safety/bootloader-support
