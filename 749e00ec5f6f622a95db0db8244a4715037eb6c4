@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7e82e9_5a002d7f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-17T00:11:05Z",
+      "side": 1,
+      "message": "This feels very UEFI-specific, in libgbl here do we actually require that `handle_loaded_os()` is implemented?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 51
+      },
+      "revId": "749e00ec5f6f622a95db0db8244a4715037eb6c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147a9ffc_3c406cc5",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-17T00:11:05Z",
+      "side": 1,
+      "message": "IMO specific error cases are useful across API boundaries (e.g. UEFI definitions) but not so much inside our own libraries. I would combine any cases here that GBL doesn\u0027t take specific action on, since it\u0027s irrelevant for the caller in that case",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 532,
+        "endChar": 30
+      },
+      "revId": "749e00ec5f6f622a95db0db8244a4715037eb6c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

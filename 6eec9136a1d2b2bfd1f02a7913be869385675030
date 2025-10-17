@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f371cd_567958ab",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-17T00:11:05Z",
+      "side": 1,
+      "message": "Nah I think you\u0027re right, let\u0027s keep it const here, thanks.",
+      "parentUuid": "d56f7a37_3fee2caf",
+      "range": {
+        "startLine": 420,
+        "startChar": 7,
+        "endLine": 420,
+        "endChar": 12
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee407739_b1ff16e5",
@@ -244,6 +268,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edcca836_31f22286",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-17T00:11:05Z",
+      "side": 1,
+      "message": "Hmm yeah good point that is a bit annoying. I think it would still be a little cleaner to just have 2 RISC-V blocks:\n\n```\n    #[cfg(target_arch \u003d \"riscv64\")]\n    {\n        let boot_hart_id \u003d entry\n            .system_table()\n            .boot_services()\n            .find_first_and_open::\u003cefi::protocol::riscv::RiscvBootProtocol\u003e()?\n            .get_boot_hartid()?;\n        efi_println!(entry, \"riscv boot_hart_id: {}\", boot_hart_id);\n    }\n    \n    ... exit boot services \u0026 custom entry point ...\n    \n    ... arch-specific jump code ...\n```\n\nIf that doesn\u0027t work, maybe a helper function? Then at least we reduce duplication and avoid having to nest quite so deeply in each case.\n\n```\nfn finalize_uefi(entry: EfiEntry, kernel: ....) -\u003e Result\u003cEfiMemoryMap\u003e {\n    let efi_mmap \u003d exit_boot_services(entry, remains)?;\n    if let Some(entry_point) \u003d entry_point {\n        entry_point.call(efi_mmap, kernel, ramdisk, fdt.as_ref());\n        return Err(...);\n    }\n}\n```",
+      "parentUuid": "45877c44_c6ae2511",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a5565a8_a647b748",
         "filename": "gbl/efi/src/lib.rs",
         "patchSetId": 2
@@ -279,6 +327,30 @@
       "side": 1,
       "message": "Compiler complains:\n\n```\nerror[E0505]: cannot move out of `entry` because it is borrowed\n   --\u003e external/gbl/efi/src/lib.rs:127:44\n    |\n102 | pub fn app_main(entry: EfiEntry) -\u003e Result\u003c()\u003e {\n    |                 ----- binding `entry` declared here\n...\n110 |     let disks \u003d find_block_devices(\u0026entry)?;\n    |                                    ------ borrow of `entry` occurs here\n...\n127 |             android_boot::efi_android_boot(entry, ops.os_entry_point, kernel, ramdisk, fdt, remains)?;\n    |                                            ^^^^^  ------------------ borrow later used here\n    |                                            |\n    |                                            move out of `entry` occurs here\n```",
       "parentUuid": "7a5565a8_a647b748",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 125,
+        "endChar": 51
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3721faf_53cf971f",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-17T00:11:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "742fd57d_5a144ea1",
       "range": {
         "startLine": 125,
         "startChar": 12,
@@ -338,6 +410,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d5ddebd_0fed040f",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-17T00:11:05Z",
+      "side": 1,
+      "message": "That\u0027s a good point, though this overall structure of a 2-part jump hook is itself fairly UEFI-specific anyway (since the only reason we need 2 phases is due to `ExitBootServices()`).\n\nI think it\u0027s fine to leave as-is but I would recommend making it more explicit that this must be called first before trying to use `os_entry_point` - it\u0027s a bit hard to follow in the current flow because they are so far apart in the code. If nothing else, we could rename this to e.g. something like `load_os_entry_point()` and document that effect since it\u0027s pretty crucial for correct behavior.",
+      "parentUuid": "2e85362b_4b8ce8e7",
+      "range": {
+        "startLine": 1040,
+        "startChar": 8,
+        "endLine": 1040,
+        "endChar": 27
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "321917dd_303f119a",
         "filename": "gbl/libefi/src/protocol/gbl_efi_boot_control.rs",
         "patchSetId": 2
@@ -373,6 +469,30 @@
       "side": 1,
       "message": "`OsEntryPoint` is bindgen-generated type alias to `Option\u003cfn...\u003e`, but having option doesn\u0027t match well in this case, so I have to use the explicit type name. Actually I can work it around by always expecting `Some` and `unwrap`, but type check is happening at compile time, so I cannot see a way we loose a sync. Let me know which option u prefer.",
       "parentUuid": "321917dd_303f119a",
+      "range": {
+        "startLine": 87,
+        "startChar": 27,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf89000_1270607a",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_control.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-17T00:11:05Z",
+      "side": 1,
+      "message": "Isn\u0027t `Option\u003cfn\u003e` exactly what we want for a potentially-NULL function pointer? That\u0027s how bindgen represents them, I\u0027m not quite seeing how `Result\u003cOption\u003cGblEfiOsEntryPoint\u003e\u003e` would be easier than `Result\u003cOsEntryPoint\u003e`",
+      "parentUuid": "ab2cd706_06251d3f",
       "range": {
         "startLine": 87,
         "startChar": 27,
