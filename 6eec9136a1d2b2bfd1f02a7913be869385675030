@@ -290,6 +290,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85852b20_3fc8842a",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-17T15:35:08Z",
+      "side": 1,
+      "message": "Not biggest fan of splitting the logic this way, but `finalize_uefi` proposal works just well. Done so. Thank you!",
+      "parentUuid": "edcca836_31f22286",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a5565a8_a647b748",
@@ -434,6 +458,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4f0e3cd_44003159",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-17T15:35:08Z",
+      "side": 1,
+      "message": "\u003e I think it\u0027s fine to leave as-is but I would recommend making it more explicit that this must be called first before trying to use os_entry_point - it\u0027s a bit hard to follow in the current flow because they are so far apart in the code. If nothing else, we could rename this to e.g. something like load_os_entry_point() and document that effect since it\u0027s pretty crucial for correct behavior.\n\nI\u0027m sorry, didn\u0027t get your idea here. Overall I\u0027m agree that flow is a bit indirect, so added some quick comments here and near to entrypoint declaration. Please let me know if that works?",
+      "parentUuid": "1d5ddebd_0fed040f",
+      "range": {
+        "startLine": 1040,
+        "startChar": 8,
+        "endLine": 1040,
+        "endChar": 27
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "321917dd_303f119a",
         "filename": "gbl/libefi/src/protocol/gbl_efi_boot_control.rs",
         "patchSetId": 2
@@ -493,6 +541,30 @@
       "side": 1,
       "message": "Isn\u0027t `Option\u003cfn\u003e` exactly what we want for a potentially-NULL function pointer? That\u0027s how bindgen represents them, I\u0027m not quite seeing how `Result\u003cOption\u003cGblEfiOsEntryPoint\u003e\u003e` would be easier than `Result\u003cOsEntryPoint\u003e`",
       "parentUuid": "ab2cd706_06251d3f",
+      "range": {
+        "startLine": 87,
+        "startChar": 27,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d434744_89fcd948",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_control.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-17T15:35:08Z",
+      "side": 1,
+      "message": "The main rational behind introducing `GblEfiOsEntryPoint` wrapper is to keep both `handle_os_call` and `os_entry_point` calls within the same file to avoid splitting the context (which is specifically useful for safety comment). Also it helps to provide a bit better API to the EFI boot code by taking `EfiMemoryMap` and hide `GblEfiLoadedOs` creation details.\n\nPlease let me know if you think it\u0027s an overengineering situation 😊, since we have a helper on EFI boot side, I can do low-level call right there.",
+      "parentUuid": "abf89000_1270607a",
       "range": {
         "startLine": 87,
         "startChar": 27,
