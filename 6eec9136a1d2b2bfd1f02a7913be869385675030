@@ -480,6 +480,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "441f77b6_b21e2c66",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-17T21:20:55Z",
+      "side": 1,
+      "message": "Yeah the comments help thanks, this should be fine.",
+      "parentUuid": "d4f0e3cd_44003159",
+      "range": {
+        "startLine": 1040,
+        "startChar": 8,
+        "endLine": 1040,
+        "endChar": 27
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "321917dd_303f119a",
@@ -565,6 +589,30 @@
       "side": 1,
       "message": "The main rational behind introducing `GblEfiOsEntryPoint` wrapper is to keep both `handle_os_call` and `os_entry_point` calls within the same file to avoid splitting the context (which is specifically useful for safety comment). Also it helps to provide a bit better API to the EFI boot code by taking `EfiMemoryMap` and hide `GblEfiLoadedOs` creation details.\n\nPlease let me know if you think it\u0027s an overengineering situation 😊, since we have a helper on EFI boot side, I can do low-level call right there.",
       "parentUuid": "abf89000_1270607a",
+      "range": {
+        "startLine": 87,
+        "startChar": 27,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "6eec9136a1d2b2bfd1f02a7913be869385675030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9273e4c2_1605fe71",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_boot_control.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-17T21:20:55Z",
+      "side": 1,
+      "message": "OK thanks for the info, I think it makes sense to keep it as-is.",
+      "parentUuid": "0d434744_89fcd948",
       "range": {
         "startLine": 87,
         "startChar": 27,
