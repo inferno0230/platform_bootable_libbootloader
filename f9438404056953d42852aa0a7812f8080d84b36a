@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b320ece_9198e281",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-17T22:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb14320_3c13c5a2",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 61
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea110cc6_4b56acb3",
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "I like the trait, going to try that.",
       "parentUuid": "2046b706_a9f1d40e",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 98
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac527f9_c7e00c41",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-17T22:36:02Z",
+      "side": 1,
+      "message": "The initial experiment has run into type system limitations centered around nevertype. Patterns that should be irrefutable are not being treated as such. Unless you feel strongly about it, I\u0027m going to hold off on making a more ergonomic pattern/wrapper until we bump to 1.89.0 \u003e\u003d and get better compiler support for nevertype.",
+      "parentUuid": "d30ebd2f_fbba6199",
       "range": {
         "startLine": 111,
         "startChar": 8,
