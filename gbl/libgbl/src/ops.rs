@@ -51,7 +51,7 @@ use super::device_tree;
 use super::slots;
 
 /// Target Type of OS to boot.
-#[derive(Copy, Clone, Debug, PartialEq)]
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
 pub enum Os {
     /// Android
     Android,
@@ -66,6 +66,19 @@ pub enum OneShotBootMode {
     Bootloader,
     /// Recovery.
     Recovery,
+}
+
+/// Platform memtag info.
+#[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
+pub struct MemtagInfo {
+    /// Default memtag state.
+    pub default_memtag: bool,
+    /// Default memtag_kernel (kasan) state.
+    pub default_memtag_kernel: bool,
+    /// One-shot memtag trigger.
+    pub memtag_once: bool,
+    /// One-shot memtag_kernel trigger.
+    pub memtag_kernel_once: bool,
 }
 
 /// Represents a partition buffer for return by `GblOps::get_partition_buffer()`.
@@ -516,6 +529,9 @@ pub trait GblOps<'a, 'd> {
     /// Gets the one-shot boot mode.
     fn get_one_shot_boot_mode(&mut self) -> Result<Option<OneShotBootMode>, Error>;
 
+    /// Gets the platform memtag info.
+    fn get_memtag_info(&mut self) -> Result<MemtagInfo, Error>;
+
     /// Returns the base stack pointer if available
     fn get_base_sp(&mut self) -> Option<usize>;
 
@@ -847,6 +863,10 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         unreachable!()
     }
 
+    fn get_memtag_info(&mut self) -> Result<MemtagInfo, Error> {
+        self.ops.get_memtag_info()
+    }
+
     fn get_base_sp(&mut self) -> Option<usize> {
         self.ops.get_base_sp()
     }
@@ -1067,6 +1087,9 @@ pub(crate) mod test {
 
         /// For returned by `slot_count`.
         pub slot_count: Option<Result<u8, Error>>,
+
+        /// For returned by `get_memtag_info`.
+        pub memtag_info: Option<Result<MemtagInfo, Error>>,
 
         /// For returned by `get_base_sp`.
         pub base_sp: Option<usize>,
@@ -1629,6 +1652,10 @@ pub(crate) mod test {
 
         fn get_one_shot_boot_mode(&mut self) -> Result<Option<OneShotBootMode>, Error> {
             Ok(self.one_shot_boot_mode)
+        }
+
+        fn get_memtag_info(&mut self) -> Result<MemtagInfo, Error> {
+            self.memtag_info.unwrap_or(Err(Error::Unsupported))
         }
 
         fn get_base_sp(&mut self) -> Option<usize> {
