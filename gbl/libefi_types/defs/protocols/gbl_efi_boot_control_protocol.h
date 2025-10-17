@@ -54,6 +54,17 @@ typedef struct {
   uint8_t successful;
 } GblEfiSlotInfo;
 
+typedef struct GblEfiMemtagInfo {
+  // Default memtag state.
+  bool default_memtag;
+  // Default memtag_kernel (kasan) state.
+  bool default_memtag_kernel;
+  // One-shot memtag trigger.
+  bool memtag_once;
+  // One-shot memtag_kernel trigger.
+  bool memtag_kernel_once;
+} GblEfiMemtagInfo;
+
 static const uint64_t GBL_EFI_BOOT_CONTROL_PROTOCOL_REVISION =
     GBL_PROTOCOL_REVISION(0, 2);
 
@@ -73,6 +84,8 @@ typedef struct GblEfiBootControlProtocol {
   // Boot mode methods
   EfiStatus (*get_one_shot_boot_mode)(struct GblEfiBootControlProtocol* self,
                                       /* out */ GblEfiOneShotBootMode* mode);
+  EfiStatus (*get_memtag_info)(struct GblEfiBootControlProtocol* self,
+                               /* out */ GblEfiMemtagInfo* memtag_info);
 } GblEfiBootControlProtocol;
 
 #endif  // __GBL_EFI_BOOT_CONTROL_PROTOCOL_H__
