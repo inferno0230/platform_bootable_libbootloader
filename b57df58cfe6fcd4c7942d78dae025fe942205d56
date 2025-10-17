@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed91eb90_aba5d08e",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-17T18:05:01Z",
+      "side": 1,
+      "message": "Is there a doc link we can put here for reference?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d516ffc3_bafb5366",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/misc.rs",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "// See go/android-misc-partition-layout for details on the misc partition layout.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b57df58cfe6fcd4c7942d78dae025fe942205d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
