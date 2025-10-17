@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4507c279_651a697b",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-17T14:19:11Z",
+      "side": 1,
+      "message": "nit: could we avoid hardcode for left side?",
+      "fixSuggestions": [
+        {
+          "fixId": "6586dec9_4786f696",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/load.rs",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "            VENDOR_RAMDISK_TYPE_NONE \u003d\u003e Ok(VendorBootRamdiskType::NONE),\n            VENDOR_RAMDISK_TYPE_PLATFORM \u003d\u003e Ok(VendorBootRamdiskType::PLTFORM),\n            VENDOR_RAMDISK_TYPE_RECOVERY \u003d\u003e Ok(VendorBootRamdiskType::RECOVERY),\n            VENDOR_RAMDISK_TYPE_DLKM \u003d\u003e Ok(VendorBootRamdiskType::DLKM),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03d7d048e5ff4d183dc8f4f89d373c907f39f48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611287b3_63cd3b71",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-17T14:19:11Z",
+      "side": 1,
+      "message": "nit: `Error::InvalidInput` isn\u0027t the best option here since input is actually valid, but GBL doesn\u0027t support that much items. I\u0027m thinking of `Error::BufferTooSmall` (which isn\u0027t perfect as well) or `Error::Other` with custom message.\n\nAlso we can skip this check and rely on `ArrayVec::try_push` to catch the problem. What do you think about something like that?\n\n```\nfor e in table_entries.iter() {\n    ramdisk_table\n        .try_push(VendorBootRamdiskEntry { ... })\n        .map_err(|_| Error::Other(Some(\"...\")))?;\n}\n```",
+      "revId": "03d7d048e5ff4d183dc8f4f89d373c907f39f48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d92b6d72_45464019",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-17T14:19:11Z",
+      "side": 1,
+      "message": "nit: new line",
+      "fixSuggestions": [
+        {
+          "fixId": "5e728fe5_3da13a4f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/load.rs",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 230,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03d7d048e5ff4d183dc8f4f89d373c907f39f48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e968c3b5_c193b25a",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-17T14:19:11Z",
+      "side": 1,
+      "message": "nit: comment",
+      "fixSuggestions": [
+        {
+          "fixId": "bfa8718b_c4dc64f1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/load.rs",
+              "range": {
+                "startLine": 404,
+                "startChar": 0,
+                "endLine": 405,
+                "endChar": 0
+              },
+              "replacement": "/// * `unlocked`: Whether the device is unlocked.\n/// * `is_recovery`: Whether we are booting to recovery.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03d7d048e5ff4d183dc8f4f89d373c907f39f48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
