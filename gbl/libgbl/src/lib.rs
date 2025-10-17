@@ -49,6 +49,7 @@ pub mod fastboot;
 pub mod gbl_avb;
 pub mod ops;
 pub mod partition;
+pub mod misc;
 
 #[cfg(feature = "fuchsia")]
 pub mod fuchsia_boot;
@@ -58,7 +59,6 @@ pub mod fuchsia_boot;
 pub mod slots;
 
 mod image_buffer;
-mod misc;
 
 use slots::{BootTarget, BootToken, Cursor, SuffixBytes};
 
