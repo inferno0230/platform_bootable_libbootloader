@@ -25,10 +25,17 @@ use crate::{
     },
     gbl_avb::{ArrayMaxParts, ArrayMaxRequestedParts},
     gbl_println,
-    misc::{read_bootloader_message_to, write_bootloader_message},
+    misc::{read_bootloader_message_to, write_bootloader_message, AndroidBootMode},
     ops::{OneShotBootMode, PartitionBuffer},
     slots::Slot,
     GblOps, Result,
+};
+#[cfg(any(test, target_arch = "aarch64"))]
+use crate::{
+    misc::{
+        read_misc_memtag_message, write_misc_memtag_message, MiscMemtagMode, MiscMemtagModeSet,
+    },
+    ops::MemtagInfo,
 };
 use avb::IoError;
 use bootparams::{
@@ -44,7 +51,6 @@ use gbl_async::block_on;
 use libbuild_number::BUILD_NUMBER;
 use liberror::Error;
 use libutils::aligned_subslice;
-use misc::AndroidBootMode;
 
 mod avf;
 use avf::{avf_fixup_host_dt, avf_update_bootconfig, build_pvmfw_data_region};
@@ -193,6 +199,59 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     if pvmfw.is_some() {
         avf_update_bootconfig(ops, &mut bootconfig_builder)?;
     }
+    // Adds ARM64-specific memtag support.
+    // Also enable for [test] targets for ease of testing.
+    #[cfg(any(test, target_arch = "aarch64"))]
+    match ops.get_memtag_info() {
+        Ok(MemtagInfo {
+            default_memtag,
+            default_memtag_kernel,
+            memtag_once,
+            memtag_kernel_once,
+        }) => {
+            let memtag_mode = match read_misc_memtag_message(ops) {
+                Ok(mut mmm) => {
+                    let memtag_mode = mmm.get_memtag_mode();
+                    let memtag_once_flags =
+                        MiscMemtagMode::MemtagOnce | MiscMemtagMode::MemtagKernelOnce;
+                    if !memtag_mode.is_disjoint(memtag_once_flags) {
+                        mmm.set_memtag_mode(memtag_mode - memtag_once_flags);
+                        write_misc_memtag_message(ops, mmm)?;
+                    }
+                    memtag_mode
+                }
+                Err(Error::NotFound) => MiscMemtagModeSet::empty(),
+                Err(e) => {
+                    gbl_println!(ops, "Failed to parse misc_memtag_message: {e}");
+                    MiscMemtagModeSet::empty()
+                }
+            };
+            let memtag = memtag_once
+                || (default_memtag && !memtag_mode.contains(MiscMemtagMode::MemtagOff))
+                || memtag_mode.contains(MiscMemtagMode::Memtag)
+                || memtag_mode.contains(MiscMemtagMode::MemtagOnce);
+            if memtag {
+                let memtag_kernel = memtag_kernel_once
+                    || default_memtag_kernel
+                    || memtag_mode.contains(MiscMemtagMode::MemtagKernel)
+                    || memtag_mode.contains(MiscMemtagMode::MemtagKernelOnce);
+                if memtag_kernel {
+                    bootconfig_builder.add("kasan=on\n")?;
+                } else {
+                    bootconfig_builder.add("kasan=off\n")?;
+                }
+            } else {
+                bootconfig_builder.add("arm64.nomte\n")?;
+            }
+        }
+        Err(e) => {
+            if !matches!(e, Error::Unsupported) {
+                gbl_println!(ops, "Failed to get memtag info: {e}\nIgnoring misc_memtag_message");
+            }
+            bootconfig_builder.add("arm64.nomte\n")?;
+        }
+    }
+
     let bootconfig_sz = bootconfig_builder.config_bytes().len();
     loader.set_bootconfig_size(bootconfig_sz);
     // Notes: We keep bootconfig in the ramdisk regardless of whether it is supported for simplicity
@@ -646,7 +705,7 @@ pub(crate) mod tests {
             state::{BootStateColor, KeyValidationStatus},
             AvbPartition, AvbProperty,
         },
-        misc::test::read_bootloader_message,
+        misc::{test::read_bootloader_message, MiscMemtagMessage},
         ops::{
             test::{into_refmut_bytes, slot, FakeGblOps, FakeGblOpsStorage},
             PartitionBuffer,
@@ -891,6 +950,7 @@ androidboot.veritymode.managed=yes
             .extra("androidboot.gbl.version=0\n")
             .extra(format!("androidboot.gbl.build_number={BUILD_NUMBER}\n"))
             .extra(vendor_config)
+            .extra("arm64.nomte\n")
             .extra(fixup_config);
         for (part, _) in partitions {
             let slotless = part.strip_suffix(&format!("_{slot}")).unwrap_or(part).to_string();
@@ -1851,6 +1911,7 @@ androidboot.veritymode.managed=yes
             .extra(format!("androidboot.slot_suffix=_a\n"))
             .extra("androidboot.gbl.version=0\n")
             .extra(format!("androidboot.gbl.build_number={BUILD_NUMBER}\n"))
+            .extra("arm64.nomte\n")
             .extra(FakeGblOps::GBL_TEST_BOOTCONFIG)
             .build();
         check_ramdisk(ramdisk, &read_test_data("generic_ramdisk_a.img"), &expected_bootconfig);
@@ -1867,6 +1928,7 @@ androidboot.veritymode.managed=yes
             .extra(format!("androidboot.slot_suffix=_a\n"))
             .extra("androidboot.gbl.version=0\n")
             .extra(format!("androidboot.gbl.build_number={BUILD_NUMBER}\n"))
+            .extra("arm64.nomte\n")
             .extra(FakeGblOps::GBL_TEST_BOOTCONFIG)
             .build();
         check_ramdisk(ramdisk, &read_test_data("generic_ramdisk_a.img"), &expected_bootconfig);
@@ -1967,6 +2029,206 @@ androidboot.veritymode.managed=yes
         assert!(&general[1..][..0xc00].iter().all(|&b| b == TEST_PVMFW_FILL_VALUE));
     }
 
+    fn test_android_load_verify_fixup_mte(
+        memtag_info: core::result::Result<MemtagInfo, Error>,
+        misc_mte_mode: impl Into<MiscMemtagModeSet> + std::fmt::Debug,
+        expected_kernel_cmdline: &str,
+    ) {
+        dbg!(&memtag_info, &misc_mte_mode, expected_kernel_cmdline);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
+        storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
+        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        let mut ops = default_test_gbl_ops(&storage);
+        ops.memtag_info = Some(memtag_info);
+        let mut mmm = MiscMemtagMessage::default();
+        mmm.set_memtag_mode(misc_mte_mode);
+        write_misc_memtag_message(&mut ops, mmm).unwrap();
+        let mut load = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let (ramdisk, _, _, _) =
+            android_load_verify_fixup(&mut ops, slot('a'), false, load.as_mut().into()).unwrap();
+        let bootconfig: Vec<&str> = extract_bootconfig(ramdisk).unwrap().split('\n').collect();
+        assert!(
+            bootconfig.contains(&expected_kernel_cmdline),
+            "expected kernel cmdline to include: {expected_kernel_cmdline}"
+        );
+    }
+
+    #[test]
+    fn test_android_load_verify_fixup_mte_unsupported() {
+        test_android_load_verify_fixup_mte(Err(Error::Unsupported), None, "arm64.nomte");
+        test_android_load_verify_fixup_mte(
+            Err(Error::Unsupported),
+            MiscMemtagMode::Memtag,
+            "arm64.nomte",
+        );
+        test_android_load_verify_fixup_mte(
+            Err(Error::Unsupported),
+            MiscMemtagMode::Memtag | MiscMemtagMode::MemtagKernel,
+            "arm64.nomte",
+        );
+    }
+
+    #[test]
+    fn test_android_load_verify_fixup_mte_default_off() {
+        test_android_load_verify_fixup_mte(Ok(Default::default()), None, "arm64.nomte");
+        test_android_load_verify_fixup_mte(
+            Ok(Default::default()),
+            MiscMemtagMode::MemtagOff,
+            "arm64.nomte",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(Default::default()),
+            MiscMemtagMode::Memtag,
+            "kasan=off",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(Default::default()),
+            MiscMemtagMode::MemtagKernel,
+            "arm64.nomte",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(Default::default()),
+            MiscMemtagMode::Memtag | MiscMemtagMode::MemtagKernel,
+            "kasan=on",
+        );
+    }
+
+    #[test]
+    fn test_android_load_verify_fixup_mte_default_memtag() {
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo { default_memtag: true, ..Default::default() }),
+            None,
+            "kasan=off",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo { default_memtag: true, ..Default::default() }),
+            MiscMemtagMode::MemtagOff,
+            "arm64.nomte",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo { default_memtag: true, ..Default::default() }),
+            MiscMemtagMode::Memtag,
+            "kasan=off",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo { default_memtag: true, ..Default::default() }),
+            MiscMemtagMode::MemtagKernel,
+            "kasan=on",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo { default_memtag: true, ..Default::default() }),
+            MiscMemtagMode::Memtag | MiscMemtagMode::MemtagKernel,
+            "kasan=on",
+        );
+    }
+
+    #[test]
+    fn test_android_load_verify_fixup_mte_default_memtag_kernel() {
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo { default_memtag_kernel: true, ..Default::default() }),
+            None,
+            "arm64.nomte",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo { default_memtag_kernel: true, ..Default::default() }),
+            MiscMemtagMode::MemtagOff,
+            "arm64.nomte",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo { default_memtag_kernel: true, ..Default::default() }),
+            MiscMemtagMode::Memtag,
+            "kasan=on",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo { default_memtag_kernel: true, ..Default::default() }),
+            MiscMemtagMode::MemtagKernel,
+            "arm64.nomte",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo { default_memtag_kernel: true, ..Default::default() }),
+            MiscMemtagMode::Memtag | MiscMemtagMode::MemtagKernel,
+            "kasan=on",
+        );
+    }
+
+    #[test]
+    fn test_android_load_verify_fixup_mte_default_memtag_and_memtag_kernel() {
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo {
+                default_memtag: true,
+                default_memtag_kernel: true,
+                ..Default::default()
+            }),
+            None,
+            "kasan=on",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo {
+                default_memtag: true,
+                default_memtag_kernel: true,
+                ..Default::default()
+            }),
+            MiscMemtagMode::MemtagOff,
+            "arm64.nomte",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo {
+                default_memtag: true,
+                default_memtag_kernel: true,
+                ..Default::default()
+            }),
+            MiscMemtagMode::Memtag,
+            "kasan=on",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo {
+                default_memtag: true,
+                default_memtag_kernel: true,
+                ..Default::default()
+            }),
+            MiscMemtagMode::MemtagKernel,
+            "kasan=on",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(MemtagInfo {
+                default_memtag: true,
+                default_memtag_kernel: true,
+                ..Default::default()
+            }),
+            MiscMemtagMode::Memtag | MiscMemtagMode::MemtagKernel,
+            "kasan=on",
+        );
+    }
+
+    #[test]
+    fn test_android_load_verify_fixup_mte_memtag_once() {
+        test_android_load_verify_fixup_mte(
+            Ok(Default::default()),
+            MiscMemtagMode::MemtagOnce,
+            "kasan=off",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(Default::default()),
+            MiscMemtagMode::MemtagOnce | MiscMemtagMode::MemtagKernel,
+            "kasan=on",
+        );
+    }
+
+    #[test]
+    fn test_android_load_verify_fixup_mte_memtag_kernel_once() {
+        test_android_load_verify_fixup_mte(
+            Ok(Default::default()),
+            MiscMemtagMode::MemtagKernelOnce,
+            "arm64.nomte",
+        );
+        test_android_load_verify_fixup_mte(
+            Ok(Default::default()),
+            MiscMemtagMode::Memtag | MiscMemtagMode::MemtagKernelOnce,
+            "kasan=on",
+        );
+    }
+
     #[test]
     fn test_android_main_bcb_normal_mode() {
         let mut storage = FakeGblOpsStorage::default();
@@ -2010,6 +2272,7 @@ androidboot.veritymode.managed=yes
             .extra(format!("androidboot.slot_suffix=_b\n"))
             .extra("androidboot.gbl.version=0\n")
             .extra(format!("androidboot.gbl.build_number={BUILD_NUMBER}\n"))
+            .extra("arm64.nomte\n")
             .extra(FakeGblOps::GBL_TEST_BOOTCONFIG)
             .build();
         check_ramdisk(ramdisk, &read_test_data("generic_ramdisk_b.img"), &expected_bootconfig);

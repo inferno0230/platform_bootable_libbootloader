@@ -431,7 +431,7 @@ pub mod gbl_efi_fastboot {
 pub mod gbl_efi_boot_control {
     use super::*;
     use efi::protocol::gbl_efi_boot_control::GblSlot;
-    use efi_types::GblEfiOneShotBootMode;
+    use efi_types::{GblEfiMemtagInfo, GblEfiOneShotBootMode};
 
     mock! {
         /// Mock of [GblBootControlProtocol]
@@ -450,6 +450,9 @@ pub mod gbl_efi_boot_control {
 
             /// Mock of GblBootControlProtocol::get_one_shot_boot_mode.
             pub fn get_one_shot_boot_mode(&self) -> Result<GblEfiOneShotBootMode>;
+
+            /// Mock of GblBootControlProtocol::get_memtag_info.
+            pub fn get_memtag_info(&self) -> Result<GblEfiMemtagInfo>;
         }
     }
 
