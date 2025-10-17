@@ -42,7 +42,7 @@ use efi::{
 use efi_types::{
     GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus, GblEfiAvbLoadedPartition,
     GblEfiAvbPartition, GblEfiAvbProperty, GblEfiAvbVerificationResult, GblEfiDeviceTreeMetadata,
-    GblEfiFastbootMessageType, GblEfiImageInfo, GblEfiVerifiedDeviceTree,
+    GblEfiFastbootMessageType, GblEfiImageInfo, GblEfiMemtagInfo, GblEfiVerifiedDeviceTree,
     GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL,
     GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
     GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED,
@@ -70,8 +70,8 @@ use libgbl::{
     gbl_println,
     ops::{
         AvbIoError, AvbIoResult, CertPermanentAttributes, FailSender, FastbootEraseAction,
-        ImageBuffer, InfoSender, LockState, LockType, OkaySender, OneShotBootMode, Partition,
-        PartitionBuffer, Slot, SHA256_DIGEST_SIZE,
+        ImageBuffer, InfoSender, LockState, LockType, MemtagInfo, OkaySender, OneShotBootMode,
+        Partition, PartitionBuffer, Slot, SHA256_DIGEST_SIZE,
     },
     partition::GblDisk,
     slots::{BootToken, Cursor},
@@ -1054,12 +1054,31 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         Ok(())
     }
 
+    fn get_memtag_info(&mut self) -> Result<MemtagInfo> {
+        self.open_boot_control_protocol()?.get_memtag_info().map(EfiType).map(Into::into)
+    }
+
     fn get_base_sp(&mut self) -> Option<usize> {
         Some(self.base_sp)
     }
 
     fn get_profiling_backend(&self) -> impl ProfileBackend {
         EfiProfileBackend::new(self.efi_entry)
+    }
+}
+
+/// Wrapper type for the newtype idiom.
+struct EfiType<T>(T);
+
+impl From<EfiType<GblEfiMemtagInfo>> for MemtagInfo {
+    fn from(efi_memtag_info: EfiType<GblEfiMemtagInfo>) -> Self {
+        let GblEfiMemtagInfo {
+            default_memtag,
+            default_memtag_kernel,
+            memtag_once,
+            memtag_kernel_once,
+        } = efi_memtag_info.0;
+        Self { default_memtag, default_memtag_kernel, memtag_once, memtag_kernel_once }
     }
 }
 

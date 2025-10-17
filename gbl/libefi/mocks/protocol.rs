@@ -431,7 +431,7 @@ pub mod gbl_efi_fastboot {
 pub mod gbl_efi_boot_control {
     use super::*;
     use efi::protocol::gbl_efi_boot_control::GblSlot;
-    use efi_types::{GblEfiLoadedOs, GblEfiOneShotBootMode};
+    use efi_types::{GblEfiLoadedOs, GblEfiMemtagInfo, GblEfiOneShotBootMode};
 
     mock! {
         /// Empty mock of [GblEfiOsEntryPoint]
@@ -461,6 +461,9 @@ pub mod gbl_efi_boot_control {
                 &self,
                 os: &GblEfiLoadedOs
             ) -> Result<Option<GblEfiOsEntryPoint>>;
+
+            /// Mock of GblBootControlProtocol::get_memtag_info.
+            pub fn get_memtag_info(&self) -> Result<GblEfiMemtagInfo>;
         }
     }
 
