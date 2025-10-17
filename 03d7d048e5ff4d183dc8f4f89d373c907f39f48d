@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "378f36fe_72055a3a",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-17T17:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4507c279_651a697b",
+      "revId": "03d7d048e5ff4d183dc8f4f89d373c907f39f48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "611287b3_63cd3b71",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-10-17T14:19:11Z",
       "side": 1,
       "message": "nit: `Error::InvalidInput` isn\u0027t the best option here since input is actually valid, but GBL doesn\u0027t support that much items. I\u0027m thinking of `Error::BufferTooSmall` (which isn\u0027t perfect as well) or `Error::Other` with custom message.\n\nAlso we can skip this check and rely on `ArrayVec::try_push` to catch the problem. What do you think about something like that?\n\n```\nfor e in table_entries.iter() {\n    ramdisk_table\n        .try_push(VendorBootRamdiskEntry { ... })\n        .map_err(|_| Error::Other(Some(\"...\")))?;\n}\n```",
+      "revId": "03d7d048e5ff4d183dc8f4f89d373c907f39f48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f4be30_8a6271f2",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-17T17:57:32Z",
+      "side": 1,
+      "message": "\u003e  I\u0027m thinking of Error::BufferTooSmall\n\nDone\n\n\u003e Also we can skip this check and rely on ArrayVec::try_push to catch the problem. What do you think about something like that?\n\nI rather perform the check once than checking in every iteration. Not that the performance difference matters",
+      "parentUuid": "611287b3_63cd3b71",
       "revId": "03d7d048e5ff4d183dc8f4f89d373c907f39f48d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -88,6 +124,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a15534f_e0169f2f",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-17T17:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d92b6d72_45464019",
+      "revId": "03d7d048e5ff4d183dc8f4f89d373c907f39f48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e968c3b5_c193b25a",
@@ -119,6 +173,24 @@
           ]
         }
       ],
+      "revId": "03d7d048e5ff4d183dc8f4f89d373c907f39f48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae4542b_b74eb92d",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-17T17:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e968c3b5_c193b25a",
       "revId": "03d7d048e5ff4d183dc8f4f89d373c907f39f48d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
