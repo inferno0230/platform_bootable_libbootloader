@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb563c1_cc34c8c4",
+        "filename": "gbl/libgbl/src/fastboot/boot_items.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-17T23:01:15Z",
+      "side": 1,
+      "message": "A bit more description here might be helpful, e.g. what is this used for, are there any external dependencies (i.e. is this a format used anywhere else or just custom in GBL) etc.\n\nThis AI recommendation actually isn\u0027t terrible if you just want to use that :)",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9f536479_4a2902b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/boot_items.rs",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "//! Boot item container. This module defines a custom container format used within GBL\n//! to pass various boot-related items (like kernel command line arguments and bootconfig)\n//! between different stages of the boot process. It is not dependent on any external\n//! formats and is specific to GBL\u0027s internal workings.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d900d2ed751cf7d9af476575ff62914e7037d90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9c7cc9_f8f7e3ab",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-17T23:01:15Z",
+      "side": 1,
+      "message": "A little more documentation would be helpful here as well, it\u0027s a clever idea to have the items grow dynamically from the front and scratch fill the back without doing a hard split, but not immediately obvious from reading the code what\u0027s happening.",
+      "revId": "d900d2ed751cf7d9af476575ff62914e7037d90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bae40ef_defefd1e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-17T23:01:15Z",
+      "side": 1,
+      "message": "Would it be useful/feasible to incorporate the items directly into `BootBuffer` rather than a separate wrapper here?\n\nI\u0027m thinking this might help consolidate buffer management, and would eliminate the need for an items header/count embedded into the buffer itself (since `BootBuffer` could just track the number of items). Might also potentially help reduce bugs since `BootBuffer` could prevent access to the entire general buffer to avoid accidentally clobbering any items.",
+      "range": {
+        "startLine": 255,
+        "startChar": 9,
+        "endLine": 255,
+        "endChar": 21
+      },
+      "revId": "d900d2ed751cf7d9af476575ff62914e7037d90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "315173d0_e6fcd93a",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-17T23:01:15Z",
+      "side": 1,
+      "message": "We\u0027ll also need to wipe these items when transitioning between lock states so that users can\u0027t unlock -\u003e add item -\u003e lock -\u003e boot with item. (You might already be doing this in the follow-up CL, if so ignore this)\n\nThis seems a bit subtle but super important to get right, not sure the best way to do it though. The device might have other ways to lock/unlock (i.e. a UX menu) so we can\u0027t necessarily depend on fastboot commands.\n\nMaybe we check the lock state during the boot flow and if locked explicitly wipe any boot items?",
+      "range": {
+        "startLine": 1094,
+        "startChar": 21,
+        "endLine": 1094,
+        "endChar": 35
+      },
+      "revId": "d900d2ed751cf7d9af476575ff62914e7037d90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
