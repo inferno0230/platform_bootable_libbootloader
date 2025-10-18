@@ -40,6 +40,30 @@
       ],
       "revId": "b57df58cfe6fcd4c7942d78dae025fe942205d56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54bf6bb9_11819bcb",
+        "filename": "gbl/libgbl/src/misc.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-18T05:24:04Z",
+      "side": 1,
+      "message": "good idea. let me just move this to libmisc, as these constants are defined in bootable/recovery/bootloader_message/include/bootloader_message/bootloader_message.h as well",
+      "parentUuid": "ed91eb90_aba5d08e",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 77
+      },
+      "revId": "b57df58cfe6fcd4c7942d78dae025fe942205d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
