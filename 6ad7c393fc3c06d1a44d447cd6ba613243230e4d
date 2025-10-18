@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1505adb2_f562953a",
+        "filename": "gbl/libmisc/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-18T05:35:41Z",
+      "side": 1,
+      "message": "ditto. doc link.",
+      "revId": "6ad7c393fc3c06d1a44d447cd6ba613243230e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
