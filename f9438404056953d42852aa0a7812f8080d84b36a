@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e3e733_3137d5ff",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-20T15:59:40Z",
+      "side": 1,
+      "message": "Oops sorry forgot to get back to you here, `ASSERTION_ERROR` sounds great thanks!",
+      "parentUuid": "1b320ece_9198e281",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 61
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea110cc6_4b56acb3",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "We have not gotten more specific information yet.",
       "parentUuid": "ea110cc6_4b56acb3",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 43
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17858ced_a9af5980",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-20T15:59:40Z",
+      "side": 1,
+      "message": "Ack. Let\u0027s make it more general Partition error for now I think, I don\u0027t see any other partition errors in that list and we don\u0027t want to over-specify on one particular set of devices.\n\nCould also do this in a follow-up instead as you mentioned.",
+      "parentUuid": "6c08a256_addee6f3",
       "range": {
         "startLine": 103,
         "startChar": 0,
@@ -166,6 +214,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ddf00a3_1258163d",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-20T15:59:40Z",
+      "side": 1,
+      "message": "Ack this seems fine for now then",
+      "parentUuid": "48cdbee8_cefb3a44",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 36
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bfa77ad_7e2ce961",
@@ -203,6 +275,30 @@
       "side": 1,
       "message": "The specific failures enumerated in the protocol are arguably secondary to the general framework enabled by this change. We can tweak/augment the specific errors expected/enumerated based on feedback.",
       "parentUuid": "0bfa77ad_7e2ce961",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3233f833_15492194",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-20T15:59:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f2939088_88675e32",
       "range": {
         "startLine": 107,
         "startChar": 4,
@@ -331,6 +427,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4592316_c287a619",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-20T15:59:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4ac527f9_c7e00c41",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 98
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c01f7735_a6230609",
@@ -368,6 +488,30 @@
       "side": 1,
       "message": "I\u0027ll do a pass on the new explicit fatal errors to add more helpful context.",
       "parentUuid": "c01f7735_a6230609",
+      "range": {
+        "startLine": 230,
+        "startChar": 46,
+        "endLine": 230,
+        "endChar": 80
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa6e5ac_895560a7",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-20T15:59:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a31dd4ad_17727919",
       "range": {
         "startLine": 230,
         "startChar": 46,
@@ -509,6 +653,30 @@
       "side": 1,
       "message": "It\u0027s unclear whether the compiler considers anything else in that block to be unreachable code, but adding the print on the off chance that it is reachable (and the reset fails).",
       "parentUuid": "93d96b8f_40af5ec6",
+      "range": {
+        "startLine": 1182,
+        "startChar": 24,
+        "endLine": 1182,
+        "endChar": 39
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d660aeb_aaf83a5a",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-20T15:59:40Z",
+      "side": 1,
+      "message": "Ah right, yeah if the function returns `!` I think it\u0027s safe to assume we don\u0027t need to handle it, but with `Result\u003c!\u003e` this makes sense.",
+      "parentUuid": "e4760024_a1e61d8a",
       "range": {
         "startLine": 1182,
         "startChar": 24,

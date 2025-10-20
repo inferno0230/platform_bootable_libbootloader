@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0344f85d_027af2ce",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-20T15:59:40Z",
+      "side": 1,
+      "message": "nit: IIUC this is now for both panics and non-panic fatal errors, may be worth generalizing this slightly (also probably the \"Panic!\" log below, since it would be confusing for us to see \"Panic!\" on the console when no panic actually occurred)",
+      "range": {
+        "startLine": 1127,
+        "startChar": 34,
+        "endLine": 1127,
+        "endChar": 49
+      },
+      "revId": "14973623a438cc2d1a27f449c53f09ff65992b73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "326d3310_8b8384b9",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-20T15:59:40Z",
+      "side": 1,
+      "message": "nit: leftover from development?",
+      "range": {
+        "startLine": 641,
+        "startChar": 8,
+        "endLine": 641,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "349b2dcc_6659faa9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/mod.rs",
+              "range": {
+                "startLine": 641,
+                "startChar": 0,
+                "endLine": 642,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "14973623a438cc2d1a27f449c53f09ff65992b73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed7129d_d9285398",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-20T15:59:40Z",
+      "side": 1,
+      "message": "I think this is no longer accurate",
+      "range": {
+        "startLine": 111,
+        "startChar": 35,
+        "endLine": 112,
+        "endChar": 12
+      },
+      "revId": "14973623a438cc2d1a27f449c53f09ff65992b73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
