@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9280bd4f_21f7b5c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-20T22:01:35Z",
+      "side": 1,
+      "message": "Inspired by [POC](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3800903) proposed by @zyecheng@google.com. Migrated to custom `AvbOps` to avoid rollback indexes related logic in `RambootOps` since unrelated use case.",
+      "revId": "bb12e944efd6d28f4967ba65dd6bf409fd5567c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
