@@ -167,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23085df2_80d48d6e",
+        "filename": "gbl/docs/gbl_efi_debug_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-20T17:35:58Z",
+      "side": 1,
+      "message": "Currently renaming as \u0027PARTITION\u0027.",
+      "parentUuid": "17858ced_a9af5980",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 43
+      },
+      "revId": "f9438404056953d42852aa0a7812f8080d84b36a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7021c5d_6763cfa3",
