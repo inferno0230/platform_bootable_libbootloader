@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6de58eb_8b520905",
+        "filename": "gbl/libgbl/src/fastboot/boot_items.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-20T20:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cb563c1_cc34c8c4",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "d900d2ed751cf7d9af476575ff62914e7037d90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd9c7cc9_f8f7e3ab",
@@ -55,6 +79,24 @@
       "writtenOn": "2025-10-17T23:01:15Z",
       "side": 1,
       "message": "A little more documentation would be helpful here as well, it\u0027s a clever idea to have the items grow dynamically from the front and scratch fill the back without doing a hard split, but not immediately obvious from reading the code what\u0027s happening.",
+      "revId": "d900d2ed751cf7d9af476575ff62914e7037d90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be6faac_403fb51c",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-20T20:02:06Z",
+      "side": 1,
+      "message": "Done. This is now the BootBuffer::scratch method and should be self explanatory.",
+      "parentUuid": "bd9c7cc9_f8f7e3ab",
       "revId": "d900d2ed751cf7d9af476575ff62914e7037d90c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -82,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0112f9_da1e09e3",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-20T20:02:06Z",
+      "side": 1,
+      "message": "Done. BootItemContainer is now embedded into BootBuffer.",
+      "parentUuid": "7bae40ef_defefd1e",
+      "range": {
+        "startLine": 255,
+        "startChar": 9,
+        "endLine": 255,
+        "endChar": 21
+      },
+      "revId": "d900d2ed751cf7d9af476575ff62914e7037d90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "315173d0_e6fcd93a",
@@ -95,6 +161,30 @@
       "writtenOn": "2025-10-17T23:01:15Z",
       "side": 1,
       "message": "We\u0027ll also need to wipe these items when transitioning between lock states so that users can\u0027t unlock -\u003e add item -\u003e lock -\u003e boot with item. (You might already be doing this in the follow-up CL, if so ignore this)\n\nThis seems a bit subtle but super important to get right, not sure the best way to do it though. The device might have other ways to lock/unlock (i.e. a UX menu) so we can\u0027t necessarily depend on fastboot commands.\n\nMaybe we check the lock state during the boot flow and if locked explicitly wipe any boot items?",
+      "range": {
+        "startLine": 1094,
+        "startChar": 21,
+        "endLine": 1094,
+        "endChar": 35
+      },
+      "revId": "d900d2ed751cf7d9af476575ff62914e7037d90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03539eb9_463f14a1",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-20T20:02:06Z",
+      "side": 1,
+      "message": "This will be done in `android_load_verify_fixup`. If device is locked (queried via GBL protocols), it\u0027ll be ignored. Since this is only dev/debug data, we can leave the content as is accross lock/unlock. As long we eventually ignore it when locked, it should be fine.",
+      "parentUuid": "315173d0_e6fcd93a",
       "range": {
         "startLine": 1094,
         "startChar": 21,
