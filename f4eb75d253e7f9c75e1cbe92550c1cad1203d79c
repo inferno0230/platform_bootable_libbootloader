@@ -16,6 +16,65 @@
       "message": "@zyecheng@google.com I\u0027ve updated tests to run for 256 binary disk as well. Could you take a look if it still looks OK to you.",
       "revId": "f4eb75d253e7f9c75e1cbe92550c1cad1203d79c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb21ca9_e6043b89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-20T17:35:53Z",
+      "side": 1,
+      "message": "LGTM. Thanks.",
+      "parentUuid": "d1785ec6_646ecf95",
+      "revId": "f4eb75d253e7f9c75e1cbe92550c1cad1203d79c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e93a75_7c761161",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-20T17:35:53Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 1041,
+        "startChar": 0,
+        "endLine": 1041,
+        "endChar": 101
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "398af6cf_95e8fa66",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libstorage/src/gpt.rs",
+              "range": {
+                "startLine": 1041,
+                "startChar": 0,
+                "endLine": 1043,
+                "endChar": 0
+              },
+              "replacement": "        // Normalizes `entries_count` to actual valid entries. Some GPT disk fixes `entries_count`\n        // to 128.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f4eb75d253e7f9c75e1cbe92550c1cad1203d79c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
