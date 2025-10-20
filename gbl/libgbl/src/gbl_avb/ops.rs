@@ -267,6 +267,18 @@ impl<'a, 'b, 'c, 'p, 'q, T: GblOps<'p, 'q>> GblAvbOps<'a, 'b, 'c, T> {
             .position(|(name, _)| *name == partition_name)
             .ok_or_else(|| IoError::NotImplemented)
     }
+
+    /// Helper function to ensure that the persistent value name is not related to the
+    /// persistent digest feature, which is considered deprecated.
+    fn assert_not_persistent_digest(&self, name: &CStr) {
+        if let Ok(name) = name.to_str() {
+            assert!(
+                !name.starts_with("avb.persistent_digest"),
+                "AVB persistent digest is considered deprecated. Please contact the GBL team \
+                if you encounter this error."
+            );
+        }
+    }
 }
 
 /// A helper function for converting `CStr` to `str`
@@ -431,6 +443,8 @@ impl<'a, 'b, 'c, 'p, 'q, T: GblOps<'p, 'q>> AvbOps<'a> for GblAvbOps<'a, 'b, 'c,
     }
 
     fn read_persistent_value(&mut self, name: &CStr, value: &mut [u8]) -> IoResult<usize> {
+        self.assert_not_persistent_digest(name);
+
         // TODO(b/337846185): Use Option<&mut [u8]> for `value` to support checking the value's
         // availability and size documented by `libavb`.
         let result = self.gbl_ops.avb_read_persistent_value(name, value);
@@ -445,6 +459,8 @@ impl<'a, 'b, 'c, 'p, 'q, T: GblOps<'p, 'q>> AvbOps<'a> for GblAvbOps<'a, 'b, 'c,
     }
 
     fn write_persistent_value(&mut self, name: &CStr, value: &[u8]) -> IoResult<()> {
+        self.assert_not_persistent_digest(name);
+
         let result = self.gbl_ops.avb_write_persistent_value(name, value);
 
         // On dev boards default to no persistent values. libavb will handle

@@ -549,10 +549,8 @@ value. May be `NULL` if GBL only wants to check value's availability.
 
 ### Description
 
-GBL requests `avb.persistent_digest.<partition_name>` persistent values to
-support the [persistent digest][pd] `libavb` feature. Additionally, GBL may
-request the `avb.managed_verity_mode` persistent value to detect HLOS updates to
-handle [dm-verity][dmv_error] errors and EIO mode.
+GBL requests `avb.managed_verity_mode` persistent value to detect HLOS updates
+to handle [dm-verity][dmv_error] errors and EIO mode.
 
 ### Status Codes Returned
 
@@ -604,11 +602,9 @@ Points to a buffer of `ValueSize` bytes containing the value to set.
 
 ### Description
 
-GBL initializes `avb.persistent_digest.<partition_name>` persistent values to
-support the [persistent digest][pd] `libavb` feature. Additionally, if a
-[dm-verity][dmv_error] error occurs, GBL updates the `avb.managed_verity_mode`
-persistent value with the current vbmeta digest. This allows detection of HLOS
-updates in order to disable EIO mode.
+If a [dm-verity][dmv_error] error occurs, GBL uses this method to update the
+`avb.managed_verity_mode` persistent value with the current vbmeta digest. This
+allows detection of HLOS updates in order to disable EIO mode.
 
 ### Status Codes Returned
 
@@ -863,7 +859,6 @@ following UEFI error codes are used to communicate results back to the library:
 [dmv_error]: https://android.googlesource.com/platform/external/avb/+/master/README.md#handling-dm_verity-errors
 [rp]: https://android.googlesource.com/platform/external/avb/+/android16-release/README.md#rollback-protection
 [update_ri]: https://android.googlesource.com/platform/external/avb/+/android16-release/README.md#updating-stored-rollback-indexes
-[pd]: https://android.googlesource.com/platform/external/avb/+/android16-release/README.md#persistent-digests
 [boot_flow]: https://source.android.com/docs/security/features/verifiedboot/boot-flow
 [boot_flow_red]: https://source.android.com/docs/security/features/verifiedboot/boot-flow#no-valid-os-found
 [boot_flow_orange]: https://source.android.com/docs/security/features/verifiedboot/boot-flow#unlocked-devices
