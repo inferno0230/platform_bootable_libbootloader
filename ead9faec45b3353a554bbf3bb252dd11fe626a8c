@@ -16,6 +16,24 @@
       "message": "Need to confirm\n\nhttps://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/README.md;l\u003d43",
       "revId": "ead9faec45b3353a554bbf3bb252dd11fe626a8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8925a4ac_1b0db24e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-10-20T21:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df1a09eb_4397a712",
+      "revId": "ead9faec45b3353a554bbf3bb252dd11fe626a8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
