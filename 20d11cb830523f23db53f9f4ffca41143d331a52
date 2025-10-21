@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17bc4f96_ff57a96f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-21T22:33:47Z",
+      "side": 1,
+      "message": "Here\u0027s what I would expect as an OEM:\n\n1. If I report the device is locked, always require verification to succeed for both dev and prod builds\n2. If I report the device is unlocked, allow boot even if verification fails\n3. If I don\u0027t implement the lock state protocol, default to unlocked for dev build only\n\nWhat I\u0027m worried about is cases where they report \"locked\" but we basically ignore it and just boot unsigned images anyway. Is that the case here or am I misunderstanding the code?",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 23
+      },
+      "revId": "20d11cb830523f23db53f9f4ffca41143d331a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

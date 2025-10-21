@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "401e1852_10f406ec",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-21T22:33:47Z",
+      "side": 1,
+      "message": "Oh sorry I may have been mis-reading the code, I think I prefer how it was previously. Will follow-up on the latest patch set.",
+      "parentUuid": "85eb7ec5_e1f14794",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 94
+      },
+      "revId": "bb12e944efd6d28f4967ba65dd6bf409fd5567c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "407533b1_a8a98bfd",
