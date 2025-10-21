@@ -525,6 +525,146 @@ impl<'a, 'b, T: GblOps<'a, 'b>> CertOps for GblAvbOps<'_, '_, '_, T> {
     }
 }
 
+/// To be used as `AvbOps` wrapper to allow running verification on top of custom
+/// RAM-provided `vbmeta` partition.
+#[cfg(feature = "gbl_dev")]
+pub struct CustomVbmetaAvbOps<'a, T> {
+    /// Original AVB ops.
+    pub ops: &'a mut T,
+    /// Custom vbmeta data to boot with.
+    pub vbmeta: &'a [u8],
+    /// Override rollback indexes for custom vbmeta.
+    pub rollback_indexes: &'a [(usize, u64)],
+}
+
+#[cfg(feature = "gbl_dev")]
+const VBMETA: &'static str = "vbmeta";
+
+/// Inherits everything from `AvbOps` but override a few to support run verification
+/// on top of custom RAM-provided `vbmeta` partition.
+#[cfg(feature = "gbl_dev")]
+impl<'a, T: AvbOps<'a>> AvbOps<'a> for CustomVbmetaAvbOps<'_, T> {
+    fn get_unique_guid_for_partition(&mut self, partition: &CStr) -> IoResult<Uuid> {
+        let (partition_name, _) =
+            split_slotted(partition.to_str().unwrap()).map_err(|_| IoError::Io)?;
+
+        match partition_name == VBMETA {
+            true => Ok(Uuid::nil()),
+            false => self.ops.get_unique_guid_for_partition(partition),
+        }
+    }
+
+    fn get_size_of_partition(&mut self, partition: &CStr) -> IoResult<u64> {
+        let (partition_name, _) =
+            split_slotted(partition.to_str().unwrap()).map_err(|_| IoError::Io)?;
+
+        match partition_name == VBMETA {
+            true => Ok(self.vbmeta.len().try_into().unwrap()),
+            false => self.ops.get_size_of_partition(partition),
+        }
+    }
+
+    fn read_from_partition(
+        &mut self,
+        partition: &CStr,
+        offset: i64,
+        buffer: &mut [u8],
+    ) -> IoResult<usize> {
+        let (partition_name, _) =
+            split_slotted(partition.to_str().unwrap()).map_err(|_| IoError::Io)?;
+
+        match partition_name == VBMETA {
+            true => {
+                let vbmeta_size = SafeNum::from(self.vbmeta.len());
+                let read_off = match offset < 0 {
+                    true => vbmeta_size - offset.abs(),
+                    _ => SafeNum::from(offset),
+                };
+                let read_sz = vbmeta_size - read_off;
+                let read_off = read_off.try_into().or(Err(IoError::RangeOutsidePartition))?;
+                let read_sz =
+                    min(buffer.len(), read_sz.try_into().or(Err(IoError::RangeOutsidePartition))?);
+
+                let vbmeta = self
+                    .vbmeta
+                    .get(read_off..)
+                    .and_then(|v| v.get(..read_sz))
+                    .ok_or(IoError::RangeOutsidePartition)?;
+                buffer
+                    .get_mut(..read_sz)
+                    .ok_or(IoError::RangeOutsidePartition)?
+                    .copy_from_slice(vbmeta);
+
+                Ok(read_sz)
+            }
+            false => self.ops.read_from_partition(partition, offset, buffer),
+        }
+    }
+
+    fn read_rollback_index(&mut self, rollback_index_location: usize) -> IoResult<u64> {
+        match self.rollback_indexes.iter().find(|(v, _)| *v == rollback_index_location) {
+            Some((_, v)) => Ok(*v),
+            _ => Err(IoError::NoSuchValue),
+        }
+    }
+
+    fn validate_vbmeta_public_key(
+        &mut self,
+        _public_key: &[u8],
+        _public_key_metadata: Option<&[u8]>,
+    ) -> IoResult<bool> {
+        // Always treats public key as invalid during custom vbmeta flow.
+        Ok(false)
+    }
+
+    fn get_preloaded_partition(
+        &mut self,
+        partition: &CStr,
+        num_bytes: usize,
+    ) -> IoResult<&'a [u8]> {
+        self.ops.get_preloaded_partition(partition, num_bytes)
+    }
+
+    fn cert_ops(&mut self) -> Option<&mut dyn CertOps> {
+        None
+    }
+
+    // Unexpected to be called during custom vbmeta flow.
+
+    fn write_rollback_index(
+        &mut self,
+        _rollback_index_location: usize,
+        _index: u64,
+    ) -> IoResult<()> {
+        unreachable!();
+    }
+
+    fn read_is_device_unlocked(&mut self) -> IoResult<bool> {
+        unreachable!();
+    }
+
+    fn read_persistent_value(&mut self, _name: &CStr, _value: &mut [u8]) -> IoResult<usize> {
+        unreachable!();
+    }
+
+    fn write_persistent_value(&mut self, _name: &CStr, _value: &[u8]) -> IoResult<()> {
+        unreachable!();
+    }
+
+    fn erase_persistent_value(&mut self, _name: &CStr) -> IoResult<()> {
+        unreachable!();
+    }
+
+    fn validate_public_key_for_partition(
+        &mut self,
+        _partition: &CStr,
+        _public_key: &[u8],
+        _public_key_metadata: Option<&[u8]>,
+    ) -> IoResult<PublicKeyForPartitionInfo> {
+        unreachable!();
+    }
+}
+
 #[cfg(test)]
 mod test {
     use super::*;
