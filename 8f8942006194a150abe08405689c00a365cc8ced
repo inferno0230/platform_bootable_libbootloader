@@ -22,6 +22,30 @@
       },
       "revId": "8f8942006194a150abe08405689c00a365cc8ced",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64af9b4d_9ec42702",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-21T16:11:58Z",
+      "side": 1,
+      "message": "I see, good to know. @ascull@google.com could you please help by providing some context here?",
+      "parentUuid": "6fbb6229_1635a5e4",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 66
+      },
+      "revId": "8f8942006194a150abe08405689c00a365cc8ced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
