@@ -1315,6 +1315,8 @@ fn is_fuchsia_fastboot_boot_image(img: &[u8]) -> bool {
 #[cfg(test)]
 pub(crate) mod test {
     use super::*;
+    #[cfg(not(feature = "gbl_dev"))]
+    use crate::ops::{test::into_refmut_bytes, Partition, PartitionBuffer};
     use crate::{
         android_boot::tests::{
             checks_loaded_v2_slot_a_normal_mode, checks_loaded_v2_slot_b_normal_mode,
@@ -1322,10 +1324,7 @@ pub(crate) mod test {
         },
         constants::{KiB, MiB, KERNEL_ALIGNMENT},
         misc::test::read_bootloader_message,
-        ops::{
-            test::{into_refmut_bytes, slot, FakeGblOps, FakeGblOpsStorage, SenderMessage},
-            Partition, PartitionBuffer,
-        },
+        ops::test::{slot, FakeGblOps, FakeGblOpsStorage, SenderMessage},
         Os,
     };
     #[cfg(feature = "fuchsia")]
@@ -1342,12 +1341,9 @@ pub(crate) mod test {
     use liberror::Error;
     use libtestutils::AlignedBuffer;
     use spin::{Mutex, MutexGuard};
-    use std::{
-        cell::RefCell,
-        collections::{HashMap, VecDeque},
-        ffi::CString,
-        io::Read,
-    };
+    #[cfg(not(feature = "gbl_dev"))]
+    use std::{cell::RefCell, collections::HashMap};
+    use std::{collections::VecDeque, ffi::CString, io::Read};
     #[cfg(feature = "fuchsia")]
     use zerocopy::IntoBytes;
 
@@ -3675,6 +3671,9 @@ pub(crate) mod test {
         checks_loaded_v2_slot_b_normal_mode(ramdisk, kernel);
     }
 
+    // Dev GBL will fallback to fake AVB flow, so never fail. Run this test against
+    // prod GBL only to test fail case as well.
+    #[cfg(not(feature = "gbl_dev"))]
     #[test]
     fn test_fastboot_boot_reentrant() {
         // Tests that "fastboot boot" is reentrant valid.
