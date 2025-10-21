@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fbb6229_1635a5e4",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-21T15:50:49Z",
+      "side": 1,
+      "message": "Fuchsia actually does use persistent digests, I didn\u0027t know it was deprecated :/ Is there any documentation I can read about this?\n\nFor context, we use it for factory data partitions - the contents are often device-specific e.g. sensor calibration information or per-device API credentials, so we use persistent digests to \"lock\" this data with a signature once it has been finalized so that we can detect corruption or modification.",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 66
+      },
+      "revId": "8f8942006194a150abe08405689c00a365cc8ced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
