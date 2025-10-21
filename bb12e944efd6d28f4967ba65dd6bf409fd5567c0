@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a20d402_b1b664be",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-21T21:09:38Z",
+      "side": 1,
+      "message": "It seems unexpected if a device explicitly reports that it wants to operate in locked mode but we just ignore it here - it\u0027s often very useful to run dev boards in locked mode to test out the behavior including making sure improperly-signed kernels refuse to boot.\n\nIs the feature requirement here that it *must* operate on an unmodified production UEFI firmware and only GBL can be different? It would be super helpful if this could somehow be opt-in e.g. via UEFI variable or if they could just modify the AVB protocol to report \"unlocked\"",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 94
+      },
+      "revId": "bb12e944efd6d28f4967ba65dd6bf409fd5567c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "407533b1_a8a98bfd",
         "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
         "patchSetId": 1
