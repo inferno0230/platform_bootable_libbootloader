@@ -87,6 +87,30 @@
       },
       "revId": "8f8942006194a150abe08405689c00a365cc8ced",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6edc927_6880fc5b",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-21T20:24:22Z",
+      "side": 1,
+      "message": "Haha yeah our use cases do tend to be a bit unusual and perhaps not super generally applicable.\n\nIn some cases we\u0027ve needed to OTA to Fuchsia in the field rather than coming out of the factory. For some of these devices, they had no factory partition integrity checks at all, so we used persistent digests to add them over OTA - the first time booting Fuchsia libavb would see that a persistent digest didn\u0027t exist and would lock it in, and from then on this would be part of the verified boot chain to ensure no future modifications are made.\n\nAgreed that generally if you\u0027re in control of the factory provisioning, it probably makes more sense to sign the data in the factory, we just didn\u0027t have that option and persistent digests perfectly worked for what we wanted.\n\nI don\u0027t think it\u0027s necessarily make-or-break for Fuchsia if there\u0027s a strong desire to deprecate and remove support, I can check with our security folks, but it was quite a handy feature to have available for our case. Also happy to have a quick meeting if it would be helpful to chat further.",
+      "parentUuid": "b6ef6a4f_54238ba2",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 66
+      },
+      "revId": "8f8942006194a150abe08405689c00a365cc8ced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
