@@ -14,11 +14,16 @@
 
 //! Android virtualization framework support for GBL
 
-use crate::{android_boot::load::split, constants::PAGE_SIZE, gbl_println, GblOps, KiB};
-use avb::{SlotVerifyData, VbmetaVerifyError};
-use avb_bindgen::{
-    avb_sha512_final, avb_sha512_init, avb_sha512_update, AvbSHA512Ctx, AVB_SHA512_DIGEST_SIZE,
+use crate::{
+    android_boot::{
+        hasher::{Hasher, Sha256, Sha512},
+        load::split,
+    },
+    constants::PAGE_SIZE,
+    gbl_avb::state::BootStateColor,
+    gbl_println, GblOps, KiB,
 };
+use avb::{SlotVerifyData, VbmetaData, VbmetaVerifyError};
 use bootparams::bootconfig::BootConfigBuilder;
 use core::{
     ffi::CStr,
@@ -37,42 +42,6 @@ use zerocopy::{FromBytes, Immutable, IntoBytes, KnownLayout};
 
 const NUM_PVMFW_CONFIG_ENTRIES: usize = 4;
 
-// TODO: replace this with a dedicated hash crate (b/429168146).
-struct Sha512(AvbSHA512Ctx);
-
-impl Sha512 {
-    const DIGEST_SIZE: usize = AVB_SHA512_DIGEST_SIZE as usize;
-
-    fn new() -> Sha512 {
-        let mut ctx = AvbSHA512Ctx::default();
-        // Safety: We are passing a non-null, aligned pointer to a valid, stack-allocated instance.
-        // The pointer is valid for the duration of the C call.
-        unsafe { avb_sha512_init(&mut ctx as *mut AvbSHA512Ctx) };
-        Self(ctx)
-    }
-
-    fn update(&mut self, data: &[u8]) {
-        // Safety: The first argument is a non-null, aligned pointer to `self.0`, which is a valid
-        // `AvbSHA512Ctx` guaranteed to be initialized by the `new()` constructor. `data.as_ptr()`
-        // points to a valid buffer (a byte slice), which is guaranteed to be readable for
-        // `data.len()` bytes.
-        unsafe { avb_sha512_update(&mut self.0 as *mut AvbSHA512Ctx, data.as_ptr(), data.len()) };
-    }
-
-    fn finish(&mut self) -> [u8; Sha512::DIGEST_SIZE] {
-        // Safety: The first argument is a non-null, aligned pointer to `self.0`, which is a valid
-        // `AvbSHA512Ctx` guaranteed to be initialized by the `new()` constructor. The C function
-        // `avb_sha512_final` valid, non-null pointer to an internal buffer containing the final
-        // digest. The C API guarantees this buffer is at least `DIGEST_SIZE` bytes. The pointer's
-        // lifetime is tied to `&mut self`. It is used immediately with `from_raw_parts` to create a
-        // slice and copy the data into an array (via `try_into`).
-        unsafe {
-            let ptr = avb_sha512_final(&mut self.0 as *mut AvbSHA512Ctx);
-            core::slice::from_raw_parts(ptr, Self::DIGEST_SIZE).try_into().unwrap()
-        }
-    }
-}
-
 fn align_up(size: usize, alignment: usize) -> Result<usize> {
     Ok(SafeNum::from(size).round_up(alignment).try_into().map_err(Error::ArithmeticOverflow)?)
 }
@@ -87,11 +56,17 @@ pub(crate) trait AVFVerificationData {
     /// Returns the vendor hashtree digest if it exists.
     fn vendor_hashtree_digest(&self) -> Option<&[u8]>;
 
-    /// Returns the root vbmeta hash.
-    fn vbmeta_digest(&self) -> [u8; HASH_SIZE];
+    /// Returns the Sha256 vbmeta digest
+    fn vbmeta_digest_sha256(&self) -> [u8; Sha256::DIGEST_SIZE];
+
+    /// Returns the Sha512 vbmeta digest
+    fn vbmeta_digest_sha512(&self) -> [u8; Sha512::DIGEST_SIZE];
 
     /// Returns the hash of the vbmeta public key
-    fn public_key_digest(&self) -> core::result::Result<[u8; HASH_SIZE], VbmetaVerifyError>;
+    fn public_key_digest<T: Hasher>(
+        &self,
+        filter_fn: impl Fn(&VbmetaData) -> bool,
+    ) -> core::result::Result<T::Output, VbmetaVerifyError>;
 
     /// Returns vbmeta rollback index
     fn vbmeta_rollback_index(&self) -> core::result::Result<Option<u64>, VbmetaVerifyError>;
@@ -108,15 +83,22 @@ impl AVFVerificationData for SlotVerifyData<'_> {
         self.vbmeta_data().iter().find_map(|data| data.get_property_value(HASHTREE_DIGEST_PROPNAME))
     }
 
-    fn vbmeta_digest(&self) -> [u8; HASH_SIZE] {
+    fn vbmeta_digest_sha256(&self) -> [u8; Sha256::DIGEST_SIZE] {
+        self.calculate_sha256_digest()
+    }
+
+    fn vbmeta_digest_sha512(&self) -> [u8; Sha512::DIGEST_SIZE] {
         self.calculate_sha512_digest()
     }
 
-    fn public_key_digest(&self) -> core::result::Result<[u8; HASH_SIZE], VbmetaVerifyError> {
+    fn public_key_digest<T: Hasher>(
+        &self,
+        filter_fn: impl Fn(&VbmetaData) -> bool,
+    ) -> core::result::Result<T::Output, VbmetaVerifyError> {
         // TODO: a more precise approach identifying vbmetas that cover relevant partitions, and
         // extracting their public keys (b/429168146).
-        let mut hasher = Sha512::new();
-        self.vbmeta_data().iter().try_for_each(|data| {
+        let mut hasher = T::new();
+        self.vbmeta_data().iter().filter(|d| filter_fn(d)).try_for_each(|data| {
             hasher.update(data.header_verified()?.public_key());
             Ok(())
         })?;
@@ -132,6 +114,78 @@ impl AVFVerificationData for SlotVerifyData<'_> {
         };
         let idx_loc = data.header_verified()?.rollback_index_location() as usize;
         Ok(self.rollback_indexes().get(idx_loc).copied())
+    }
+}
+
+/// A container for relevant boot parameters
+pub(crate) struct BootInfo<'a, T: AVFVerificationData> {
+    unlocked: bool,
+    is_recovery: bool,
+    color: BootStateColor,
+    verify_data: &'a T,
+}
+
+impl<'a, T> BootInfo<'a, T>
+where
+    T: AVFVerificationData,
+{
+    /// Create a new `BootInfo` instance.
+    pub(crate) fn new(
+        unlocked: bool,
+        is_recovery: bool,
+        color: BootStateColor,
+        verify_data: &'a T,
+    ) -> Self {
+        Self { unlocked, is_recovery, color, verify_data }
+    }
+
+    fn device_state(&self) -> &CStr {
+        match self.unlocked {
+            true => c"unlocked",
+            false => c"locked",
+        }
+    }
+
+    fn vb_state(&self) -> &CStr {
+        match self.color {
+            BootStateColor::Green => c"green",
+            BootStateColor::Yellow => c"yellow",
+            BootStateColor::Orange => c"orange",
+            BootStateColor::Red => c"red",
+        }
+    }
+
+    fn pkey_digest(&self) -> Result<[u8; Sha256::DIGEST_SIZE]> {
+        match self
+            .verify_data
+            .public_key_digest::<Sha256>(|d| d.partition_name().to_str() == Ok("vbmeta"))
+        {
+            Ok(h) => Ok(h),
+            _ if self.unlocked => Ok([0u8; Sha256::DIGEST_SIZE]),
+            _ => Err(Error::Other(Some("vbmeta verify error"))),
+        }
+    }
+
+    fn as_avb_dt_props<U>(&self, target_dt: &mut Fdt<U>, node_path: &str) -> Result<()>
+    where
+        U: AsMut<[u8]> + AsRef<[u8]>,
+    {
+        const DEVICE_STATE_PROP: &CStr = c"host.vbmeta.device_state";
+        const VBMETA_DIGEST_PROP: &CStr = c"host.vbmeta.digest";
+        const VBMETA_PUBKEY_DIGEST_PROP: &CStr = c"host.vbmeta.public_key_digest";
+        const VB_STATE_PROP: &CStr = c"host.verifiedbootstate";
+
+        target_dt.ensure_node(node_path)?;
+        target_dt.set_property(node_path, std_props::COMPATIBLE, b"android,firmware\0")?;
+        target_dt.set_property(node_path, DEVICE_STATE_PROP, self.device_state().to_bytes())?;
+        target_dt.set_property(node_path, VBMETA_PUBKEY_DIGEST_PROP, &self.pkey_digest()?)?;
+        target_dt.set_property(
+            node_path,
+            VBMETA_DIGEST_PROP,
+            &self.verify_data.vbmeta_digest_sha256(),
+        )?;
+        target_dt.set_property(node_path, VB_STATE_PROP, self.vb_state().to_bytes())?;
+        Ok(())
     }
 }
 
@@ -166,13 +220,11 @@ impl AVFVerificationData for SlotVerifyData<'_> {
 /// * `Err(BadBufferSize)` - if pvmfw binary cannot be extracted or the size data is invalid
 /// * `Err(BufferTooSmall)` - of the pvmfw binary and config data doesn't fit into the target buffer
 /// * `Err(ArithmeticOverflow)` - on overflow when calculating image buffer size
-pub fn build_pvmfw_data_region<'a, 'b>(
+pub fn build_pvmfw_data_region<'a, 'b, T: AVFVerificationData>(
     ops: &mut impl GblOps<'a, 'b>,
     output_buffer: &mut [u8],
     pvmfw_binary: &[u8],
-    verify_data: &impl AVFVerificationData,
-    unlocked: bool,
-    is_recovery: bool,
+    boot_info: &BootInfo<T>,
 ) -> Result<usize> {
     // Split the pvmfw region into binary and configuration buffers
     let pvmfw_bin_size = pvmfw_binary.len();
@@ -181,7 +233,7 @@ pub fn build_pvmfw_data_region<'a, 'b>(
         .ok_or(Error::BufferTooSmall(Some(pvmfw_bin_size)))?;
 
     // Write the pvmfw configuration data to the config region
-    let config_size = write_pvmfw_config(ops, config, verify_data, unlocked, is_recovery, binary)?;
+    let config_size = write_pvmfw_config(ops, config, binary, boot_info)?;
     // Copy the binary to the start of pvmfw region
     binary.copy_from_slice(pvmfw_binary);
     // Size must be aligned to the page size used by the hypervisor
@@ -315,26 +367,18 @@ impl PvmfwConfHeader {
 
 /// Write the pvmfw configuration to the output buffer. Creates the configuration header and appends
 /// the configuration entries.
-fn write_pvmfw_config<'a, 'b>(
+fn write_pvmfw_config<'a, 'b, T: AVFVerificationData>(
     ops: &mut impl GblOps<'a, 'b>,
     config_out: &mut [u8],
-    verify_data: &impl AVFVerificationData,
-    unlocked: bool,
-    is_recovery: bool,
     scratch_buffer: &mut [u8],
+    boot_info: &BootInfo<T>,
 ) -> Result<usize> {
     let (header, entries) = PvmfwConfHeader::init_padded_prefix_mut(config_out)?;
 
     // Write pvmfw config entries
-    let (bcc_len, bcc_padded_len, rest) = pvmfw_build_dice_handover(
-        ops,
-        entries,
-        verify_data,
-        unlocked,
-        is_recovery,
-        scratch_buffer,
-    )?;
-    let (ref_dt_len, ref_dt_padded_len, _) = pvmfw_build_reference_dt(ops, rest, verify_data)?;
+    let (bcc_len, bcc_padded_len, rest) =
+        pvmfw_build_dice_handover(ops, entries, boot_info, scratch_buffer)?;
+    let (ref_dt_len, ref_dt_padded_len, _) = pvmfw_build_reference_dt(ops, rest, boot_info)?;
     let entry_sizes = [(bcc_len, bcc_padded_len), (0, 0), (0, 0), (ref_dt_len, ref_dt_padded_len)];
 
     // Finally, update header config entries
@@ -350,19 +394,21 @@ fn pad_entry_split_rest(buffer: &mut [u8], entry_size: usize) -> Result<(usize, 
 }
 
 const REF_DT_AVF_PATH: &str = "/avf";
+const REF_DT_AVB_PATH: &str = "/firmware/android";
 const HOST_DT_AVF_PATH: &str = "/avf/reference/avf";
 const SK_PUB_KEY_PROP: &CStr = c"secretkeeper_public_key";
 const VENDOR_HASH_PROP: &CStr = c"vendor_hashtree_descriptor_root_digest";
 
 /// Write an FDT (the VM reference DT) to the output buffer and return its size, its padded size,
 /// and the unused portion of the buffer.
-fn pvmfw_build_reference_dt<'a, 'b, 'c>(
+fn pvmfw_build_reference_dt<'a, 'b, 'c, T: AVFVerificationData>(
     ops: &mut impl GblOps<'a, 'b>,
     output_buffer: &'c mut [u8],
-    verify_data: &impl AVFVerificationData,
+    boot_info: &BootInfo<T>,
 ) -> Result<(usize, usize, &'c mut [u8])> {
     let mut ref_dt = Fdt::new_empty(&mut output_buffer[..])?;
-    write_ref_dt_properties(ops, &mut ref_dt, REF_DT_AVF_PATH, verify_data)?;
+    write_ref_dt_properties(ops, &mut ref_dt, REF_DT_AVF_PATH, boot_info.verify_data)?;
+    boot_info.as_avb_dt_props(&mut ref_dt, REF_DT_AVB_PATH)?;
     ref_dt.shrink_to_fit()?;
     let entry_size = ref_dt.size()?;
     let (entry_padded_size, rest) = pad_entry_split_rest(output_buffer, entry_size)?;
@@ -416,7 +462,8 @@ where
     T: AsMut<[u8]> + AsRef<[u8]>,
 {
     pkvm_describe_pvmfw_resvmem(host_dt, pvmfw_buf, pvmfw_bin_len)?;
-    write_ref_dt_properties(ops, host_dt, HOST_DT_AVF_PATH, verify_data)
+    write_ref_dt_properties(ops, host_dt, HOST_DT_AVF_PATH, verify_data)?;
+    Ok(())
 }
 
 /// Add AVF-specific parameters to bootconfig
@@ -455,16 +502,18 @@ fn prepare_dice_inputs(
     is_recovery: bool,
 ) -> Result<DiceInputs> {
     let authority = if unlocked {
-        verify_data.public_key_digest().unwrap_or([0u8; Sha512::DIGEST_SIZE])
+        verify_data.public_key_digest::<Sha512>(|_| true).unwrap_or([0u8; Sha512::DIGEST_SIZE])
     } else {
-        verify_data.public_key_digest().map_err(|_| Error::Other(Some("vbmeta verify error")))?
+        verify_data
+            .public_key_digest::<Sha512>(|_| true)
+            .map_err(|_| Error::Other(Some("vbmeta verify error")))?
     };
     let mode = match (is_recovery, unlocked) {
         (false, false) => DiceMode::kDiceModeNormal,
         (false, true) => DiceMode::kDiceModeDebug,
         (true, _) => DiceMode::kDiceModeMaintenance,
     };
-    let code = verify_data.vbmeta_digest();
+    let code = verify_data.vbmeta_digest_sha512();
     let hidden = [0u8; HIDDEN_SIZE]; // Leave hidden input empty.
     let rollback_idx = verify_data
         .vbmeta_rollback_index()
@@ -476,12 +525,10 @@ fn prepare_dice_inputs(
 }
 
 /// Prepare the DICE handover config entry of pvmfw
-fn pvmfw_build_dice_handover<'a, 'b, 'c>(
+fn pvmfw_build_dice_handover<'a, 'b, 'c, T: AVFVerificationData>(
     ops: &mut impl GblOps<'a, 'b>,
     output_buffer: &'c mut [u8],
-    verify_data: &impl AVFVerificationData,
-    unlocked: bool,
-    is_recovery: bool,
+    boot_info: &BootInfo<T>,
     scratch_buffer: &mut [u8],
 ) -> Result<(usize, usize, &'c mut [u8])> {
     const MAX_CONFIG_SIZE: usize = 64; // Enough for our config descriptor
@@ -497,7 +544,7 @@ fn pvmfw_build_dice_handover<'a, 'b, 'c>(
         return Err(Error::Other(Some("empty vendor handover")));
     }
     let (authority, code, hidden, mode, rollback_idx) =
-        prepare_dice_inputs(verify_data, unlocked, is_recovery)
+        prepare_dice_inputs(boot_info.verify_data, boot_info.unlocked, boot_info.is_recovery)
             .inspect_err(|e| gbl_println!(ops, "Error preparing DICE inputs: {e}"))?;
 
     // Create config
