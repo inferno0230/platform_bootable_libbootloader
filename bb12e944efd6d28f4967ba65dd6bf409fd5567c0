@@ -16,6 +16,47 @@
       "message": "Inspired by [POC](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3800903) proposed by @zyecheng@google.com. Migrated to custom `AvbOps` to avoid rollback indexes related logic in `RambootOps` since unrelated use case.",
       "revId": "bb12e944efd6d28f4967ba65dd6bf409fd5567c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407533b1_a8a98bfd",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-21T17:07:14Z",
+      "side": 1,
+      "message": "Is it safe to assume that libavb will never try to read backwards from vbmeta? where `offset \u003c 0`",
+      "range": {
+        "startLine": 579,
+        "startChar": 20,
+        "endLine": 579,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "62b968bb_e5d37183",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/gbl_avb/ops.rs",
+              "range": {
+                "startLine": 578,
+                "startChar": 0,
+                "endLine": 581,
+                "endChar": 0
+              },
+              "replacement": "                let vbmeta_size \u003d SafeNum::from(self.vbmeta.len());\n                let read_off \u003d match offset \u003c 0 {\n                    true \u003d\u003e vbmeta_size - offset.abs(),\n                    _ \u003d\u003e SafeNum::from(offset),\n                };\n                let read_sz \u003d vbmeta_size - read_off;\n\n                let read_off \u003d read_off.try_into().or(Err(IoError::RangeOutsidePartition))?;\n                let read_size \u003d\n                    min(buffer.len(), read_sz.try_into().or(Err(IoError::RangeOutsidePartition))?);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bb12e944efd6d28f4967ba65dd6bf409fd5567c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
