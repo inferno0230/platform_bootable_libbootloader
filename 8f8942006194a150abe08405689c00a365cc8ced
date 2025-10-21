@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ebc59c_09f5dc58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2025-10-21T17:17:39Z",
+      "side": 1,
+      "message": "-1 while we chat with David",
+      "revId": "8f8942006194a150abe08405689c00a365cc8ced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fbb6229_1635a5e4",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "I see, good to know. @ascull@google.com could you please help by providing some context here?",
       "parentUuid": "6fbb6229_1635a5e4",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 66
+      },
+      "revId": "8f8942006194a150abe08405689c00a365cc8ced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ef6a4f_54238ba2",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2025-10-21T17:17:39Z",
+      "side": 1,
+      "message": "It\u0027s not explicitly deprecated but the original reasons for introducing it seemed to have passed. The way it breaks some of the AB and vbmeta digests expectations also make it undesirable.\n\nThe factory provisioning that you mention just doesn\u0027t feels slightly odd being attached to AVB  rather than a vendor provisioning process so I\u0027m curious how AVB came to be used for this?",
+      "parentUuid": "64af9b4d_9ec42702",
       "range": {
         "startLine": 271,
         "startChar": 0,
