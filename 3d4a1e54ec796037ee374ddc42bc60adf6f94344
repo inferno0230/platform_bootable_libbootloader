@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0cb5551_b0e10d59",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2025-10-21T19:35:04Z",
+      "side": 1,
+      "message": "Slight tangent, does GBL pass this value to android for the `ro.vendor.boot_security_patch` property?",
+      "fixSuggestions": [
+        {
+          "fixId": "2f964535_c47a38cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "        // This device tree property is typically used by Android to set `ro.vendor.boot_security_patch`.\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": "        // The AVB property name for the vendor boot security patch.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3d4a1e54ec796037ee374ddc42bc60adf6f94344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
