@@ -47,7 +47,9 @@ use libutils::aligned_subslice;
 use misc::AndroidBootMode;
 
 mod avf;
-use avf::{avf_fixup_host_dt, avf_update_bootconfig, build_pvmfw_data_region};
+use avf::{avf_fixup_host_dt, avf_update_bootconfig, build_pvmfw_data_region, BootInfo};
+
+mod hasher;
 
 pub mod vboot;
 pub use vboot::{avb_verify_slot, PartitionsToVerify};
@@ -151,11 +153,20 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     }
 
     let (verify_data, status, unlocked) = avb_verify_slot(ops, slot, &mut partitions_to_verify)?;
+    let boot_info = BootInfo::new(unlocked, status.color, &verify_data);
+
     let images = android_load_verified(ops, slot, unlocked, &verify_data)?;
 
     let pvmfw = match images.pvmfw.is_empty() {
         true => None,
-        _ => Some(loader.pvmfw_load(ops, images.pvmfw, &verify_data, unlocked, is_recovery)?),
+        _ => Some(loader.pvmfw_load(
+            ops,
+            images.pvmfw,
+            &verify_data,
+            unlocked,
+            is_recovery,
+            &boot_info,
+        )?),
     };
     loader.ramdisk_load(&images.ramdisks[..])?;
     loader.kernel_load(ops, images.kernel)?;
@@ -286,7 +297,7 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     fdt_append_bootarg(ops, &mut fdt, [images.boot_cmdline, images.vendor_cmdline], 1024)?;
 
     match pvmfw {
-        Some((ref v, s)) => avf_fixup_host_dt(ops, &mut fdt, v, s, &verify_data)?,
+        Some((ref v, s)) => avf_fixup_host_dt(ops, &mut fdt, v, s, &verify_data, &boot_info)?,
         _ => {}
     }
 

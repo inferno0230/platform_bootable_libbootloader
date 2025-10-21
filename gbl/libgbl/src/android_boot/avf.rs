@@ -14,11 +14,16 @@
 
 //! Android virtualization framework support for GBL
 
-use crate::{android_boot::load::split, constants::PAGE_SIZE, gbl_println, GblOps, KiB};
-use avb::{SlotVerifyData, VbmetaVerifyError};
-use avb_bindgen::{
-    avb_sha512_final, avb_sha512_init, avb_sha512_update, AvbSHA512Ctx, AVB_SHA512_DIGEST_SIZE,
+use crate::{
+    android_boot::{
+        hasher::{Sha256, Sha512},
+        load::split,
+    },
+    constants::PAGE_SIZE,
+    gbl_avb::state::BootStateColor,
+    gbl_println, GblOps, KiB,
 };
+use avb::{SlotVerifyData, VbmetaVerifyError};
 use bootparams::bootconfig::BootConfigBuilder;
 use core::{
     ffi::CStr,
@@ -37,42 +42,6 @@ use zerocopy::{FromBytes, Immutable, IntoBytes, KnownLayout};
 
 pub const DEFAULT_PVMFW_PART_NAME_CSTR: &CStr = c"pvmfw";
 const NUM_PVMFW_CONFIG_ENTRIES: usize = 4;
-
-// TODO: replace this with a dedicated hash crate (b/429168146).
-struct Sha512(AvbSHA512Ctx);
-
-impl Sha512 {
-    const DIGEST_SIZE: usize = AVB_SHA512_DIGEST_SIZE as usize;
-
-    fn new() -> Sha512 {
-        let mut ctx = AvbSHA512Ctx::default();
-        // Safety: We are passing a non-null, aligned pointer to a valid, stack-allocated instance.
-        // The pointer is valid for the duration of the C call.
-        unsafe { avb_sha512_init(&mut ctx as *mut AvbSHA512Ctx) };
-        Self(ctx)
-    }
-
-    fn update(&mut self, data: &[u8]) {
-        // Safety: The first argument is a non-null, aligned pointer to `self.0`, which is a valid
-        // `AvbSHA512Ctx` guaranteed to be initialized by the `new()` constructor. `data.as_ptr()`
-        // points to a valid buffer (a byte slice), which is guaranteed to be readable for
-        // `data.len()` bytes.
-        unsafe { avb_sha512_update(&mut self.0 as *mut AvbSHA512Ctx, data.as_ptr(), data.len()) };
-    }
-
-    fn finish(&mut self) -> [u8; Sha512::DIGEST_SIZE] {
-        // Safety: The first argument is a non-null, aligned pointer to `self.0`, which is a valid
-        // `AvbSHA512Ctx` guaranteed to be initialized by the `new()` constructor. The C function
-        // `avb_sha512_final` valid, non-null pointer to an internal buffer containing the final
-        // digest. The C API guarantees this buffer is at least `DIGEST_SIZE` bytes. The pointer's
-        // lifetime is tied to `&mut self`. It is used immediately with `from_raw_parts` to create a
-        // slice and copy the data into an array (via `try_into`).
-        unsafe {
-            let ptr = avb_sha512_final(&mut self.0 as *mut AvbSHA512Ctx);
-            core::slice::from_raw_parts(ptr, Self::DIGEST_SIZE).try_into().unwrap()
-        }
-    }
-}
 
 fn align_up(size: usize, alignment: usize) -> Result<usize> {
     Ok(SafeNum::from(size).round_up(alignment).try_into().map_err(Error::ArithmeticOverflow)?)
@@ -136,6 +105,100 @@ impl AVFVerificationData for SlotVerifyData<'_> {
     }
 }
 
+pub(crate) struct BootInfo<'a, 'b> {
+    unlocked: bool,
+    color: BootStateColor,
+    verify_data: &'a SlotVerifyData<'b>,
+}
+
+impl<'a, 'b> BootInfo<'a, 'b> {
+    pub(crate) fn new(
+        unlocked: bool,
+        color: BootStateColor,
+        verify_data: &'a SlotVerifyData<'b>,
+    ) -> Self {
+        Self { unlocked, color, verify_data }
+    }
+
+    fn read_avb_prop(&self, propname: &str) -> Option<&[u8]> {
+        self.verify_data.vbmeta_data().iter().find_map(|data| data.get_property_value(propname))
+    }
+
+    fn device_state(&self) -> &CStr {
+        match self.unlocked {
+            true => c"unlocked",
+            false => c"locked",
+        }
+    }
+
+    fn vb_state(&self) -> &CStr {
+        match self.color {
+            BootStateColor::Green => c"green",
+            BootStateColor::Yellow => c"yellow",
+            BootStateColor::Orange => c"orange",
+            BootStateColor::Red => c"red",
+        }
+    }
+
+    fn pkey_digest(&self) -> Result<[u8; Sha256::DIGEST_SIZE]> {
+        let header = self
+            .verify_data
+            .vbmeta_data()
+            .iter()
+            .find(|d| d.partition_name().to_str() == Ok("vbmeta"))
+            .ok_or(Error::NotFound)?
+            .header_verified();
+        if let Ok(hdr) = header {
+            let mut hasher = Sha256::new();
+            hasher.update(hdr.public_key());
+            Ok(hasher.finish())
+        } else if self.unlocked {
+            let mut hasher = Sha256::new();
+            hasher.update(&[0u8; Sha256::DIGEST_SIZE]);
+            Ok(hasher.finish())
+        } else {
+            Err(Error::Other(Some("vbmeta verify error")))
+        }
+    }
+
+    fn as_avb_dt_props<T>(&self, target_dt: &mut Fdt<T>, node_path: &str) -> Result<()>
+    where
+        T: AsMut<[u8]> + AsRef<[u8]>,
+    {
+        const DEVICE_STATE_PROP: &CStr = c"vbmeta.device_state";
+        const VBMETA_DIGEST_PROP: &CStr = c"vbmeta.digest";
+        const VBMETA_PUBKEY_DIGEST_PROP: &CStr = c"vbmeta.public_key_digest";
+        const VB_STATE_PROP: &CStr = c"verifiedbootstate";
+        const VENDOR_PATCH_PROP: &CStr = c"vendor_security_patch";
+        const VENDOR_BOOT_PATCH_PROP: &CStr = c"vendor_boot_security_patch";
+        const OS_PATCH_PROP: &CStr = c"os_security_patch";
+
+        const AVB_OS_PATCH: &str = "com.android.build.system.security_patch";
+        const AVB_VENDOR_PATCH: &str = "com.android.build.vendor.security_patch";
+        const AVB_VENDOR_BOOT_PATCH: &str = "com.android.build.vendor_boot.security_patch";
+
+        target_dt.ensure_node(node_path)?;
+        target_dt.set_property(node_path, DEVICE_STATE_PROP, self.device_state().to_bytes())?;
+        target_dt.set_property(node_path, VBMETA_PUBKEY_DIGEST_PROP, &self.pkey_digest()?)?;
+        target_dt.set_property(
+            node_path,
+            VBMETA_DIGEST_PROP,
+            &self.verify_data.calculate_sha256_digest(),
+        )?;
+        target_dt.set_property(node_path, VB_STATE_PROP, self.vb_state().to_bytes())?;
+        if let Some(os_patch) = self.read_avb_prop(AVB_OS_PATCH) {
+            target_dt.set_property(node_path, OS_PATCH_PROP, os_patch)?;
+        }
+        if let Some(vendor_patch) = self.read_avb_prop(AVB_VENDOR_PATCH) {
+            target_dt.set_property(node_path, VENDOR_PATCH_PROP, vendor_patch)?;
+        }
+        if let Some(vendor_boot_patch) = self.read_avb_prop(AVB_VENDOR_BOOT_PATCH) {
+            target_dt.set_property(node_path, VENDOR_BOOT_PATCH_PROP, vendor_boot_patch)?;
+        }
+        Ok(())
+    }
+}
+
 /// Places pvmfw firmware binary and configuration data into reserved memory region
 ///
 /// Copies the pvmfw binary, builds its configuration data, assembles them into a single blob, and
@@ -174,6 +237,7 @@ pub fn build_pvmfw_data_region<'a, 'b>(
     verify_data: &impl AVFVerificationData,
     unlocked: bool,
     is_recovery: bool,
+    boot_info: &BootInfo,
 ) -> Result<usize> {
     // Copy the binary to the start of pvmfw region
     let pvmfw_bin_size = pvmfw_binary.len();
@@ -183,7 +247,8 @@ pub fn build_pvmfw_data_region<'a, 'b>(
     binary.copy_from_slice(pvmfw_binary);
 
     // Append the pvmfw configuration data and update host dt
-    let config_size = write_pvmfw_config(ops, config, verify_data, unlocked, is_recovery)?;
+    let config_size =
+        write_pvmfw_config(ops, config, verify_data, unlocked, is_recovery, boot_info)?;
     // Size must be aligned to the page size used by the hypervisor
     let total_size = align_up(
         (SafeNum::from(pvmfw_bin_size) + config_size)
@@ -321,13 +386,15 @@ fn write_pvmfw_config<'a, 'b>(
     verify_data: &impl AVFVerificationData,
     unlocked: bool,
     is_recovery: bool,
+    boot_info: &BootInfo,
 ) -> Result<usize> {
     let (header, entries) = PvmfwConfHeader::init_padded_prefix_mut(config_out)?;
 
     // Write pvmfw config entries
     let (bcc_len, bcc_padded_len, rest) =
         pvmfw_build_dice_handover(ops, entries, verify_data, unlocked, is_recovery)?;
-    let (ref_dt_len, ref_dt_padded_len, _) = pvmfw_build_reference_dt(ops, rest, verify_data)?;
+    let (ref_dt_len, ref_dt_padded_len, _) =
+        pvmfw_build_reference_dt(ops, rest, verify_data, boot_info)?;
     let entry_sizes = [(bcc_len, bcc_padded_len), (0, 0), (0, 0), (ref_dt_len, ref_dt_padded_len)];
 
     // Finally, update header config entries
@@ -343,7 +410,9 @@ fn pad_entry_split_rest(buffer: &mut [u8], entry_size: usize) -> Result<(usize, 
 }
 
 const REF_DT_AVF_PATH: &str = "/avf";
+const REF_DT_AVB_PATH: &str = "/avf/avb_boot_info";
 const HOST_DT_AVF_PATH: &str = "/avf/reference/avf";
+const HOST_DT_AVB_PATH: &str = "/avf/reference/avf/avb_boot_info";
 const SK_PUB_KEY_PROP: &CStr = c"secretkeeper_public_key";
 const VENDOR_HASH_PROP: &CStr = c"vendor_hashtree_descriptor_root_digest";
 
@@ -353,9 +422,11 @@ fn pvmfw_build_reference_dt<'a, 'b, 'c>(
     ops: &mut impl GblOps<'a, 'b>,
     output_buffer: &'c mut [u8],
     verify_data: &impl AVFVerificationData,
+    boot_info: &BootInfo,
 ) -> Result<(usize, usize, &'c mut [u8])> {
     let mut ref_dt = Fdt::new_empty(&mut output_buffer[..])?;
     write_ref_dt_properties(ops, &mut ref_dt, REF_DT_AVF_PATH, verify_data)?;
+    boot_info.as_avb_dt_props(&mut ref_dt, REF_DT_AVB_PATH)?;
     ref_dt.shrink_to_fit()?;
     let entry_size = ref_dt.size()?;
     let (entry_padded_size, rest) = pad_entry_split_rest(output_buffer, entry_size)?;
@@ -404,12 +475,15 @@ pub fn avf_fixup_host_dt<'a, 'b, 'c, T>(
     pvmfw_buf: &[u8],
     pvmfw_bin_len: usize,
     verify_data: &impl AVFVerificationData,
+    boot_info: &BootInfo,
 ) -> Result<()>
 where
     T: AsMut<[u8]> + AsRef<[u8]>,
 {
     pkvm_describe_pvmfw_resvmem(host_dt, pvmfw_buf, pvmfw_bin_len)?;
-    write_ref_dt_properties(ops, host_dt, HOST_DT_AVF_PATH, verify_data)
+    write_ref_dt_properties(ops, host_dt, HOST_DT_AVF_PATH, verify_data)?;
+    boot_info.as_avb_dt_props(host_dt, HOST_DT_AVB_PATH)?;
+    Ok(())
 }
 
 /// Add AVF-specific parameters to bootconfig
@@ -477,11 +551,13 @@ fn pvmfw_build_dice_handover<'a, 'b, 'c>(
     is_recovery: bool,
 ) -> Result<(usize, usize, &'c mut [u8])> {
     const MAX_CONFIG_SIZE: usize = 64; // Enough for our config descriptor
+
     const VENDOR_HANDOVER_SIZE: usize = KiB!(1); // Enough for vendor DICE handover
 
     // Get vendor handover
     let mut vendor_handover_buffer = [0u8; VENDOR_HANDOVER_SIZE];
     let vendor_handover = ops.avf_read_vendor_dice_handover(&mut vendor_handover_buffer)?;
+
     if vendor_handover.is_empty() {
         return Err(Error::Other(Some("empty vendor handover")));
     }
