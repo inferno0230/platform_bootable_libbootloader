@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b567aa_0e5b036d",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-21T18:03:04Z",
+      "side": 0,
+      "message": "nit: let\u0027s keep original comment for `VendorBootImageInfo`",
+      "revId": "d47ff9bf1dea1ceaff36361dbbbef16d89ef55fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe53fef_742f28ac",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-21T18:03:04Z",
+      "side": 0,
+      "message": "nit: let\u0027s keep original comment for `LoadedImages`",
+      "revId": "d47ff9bf1dea1ceaff36361dbbbef16d89ef55fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830f46e8_e0250f7c",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-21T18:03:04Z",
+      "side": 1,
+      "message": "I played with it locally with unittests and we actually have an issue here. `\u0026buffer[table]` is PAGE_SIZE aligned due to `page_aligned_range` we used for `table`, so we cannot use the entire buffer due to padding. Since we know amount of entries, we can use `from_prefix_with_elems` to ref expected number of elements from prefix:\n\n```\nlet table_entries: Ref\u003c_, [vendor_ramdisk_table_entry_v4]\u003e \u003d\n    Ref::from_prefix_with_elems(\n        \u0026buffer[table],\n        hdr.vendor_ramdisk_table_entry_num as usize,\n    )\n    .map_err(|_| Error::InvalidInput)?\n    .0;\n```",
+      "revId": "8455c7c505c4e48bec173b2672d32a4afccede57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c95716f_cdf952bd",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-21T18:03:04Z",
+      "side": 1,
+      "message": "`vendor_ramdisk_table_entry_size` is the size of each entry, so we shouldn\u0027t compare it with table size. Also I don\u0027t think we need this check if we migrate to `from_prefix_with_elems` following comment from above.",
+      "revId": "8455c7c505c4e48bec173b2672d32a4afccede57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6426cc7e_0d9474d3",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-21T18:03:04Z",
+      "side": 1,
+      "message": "Here is another cause for unittests failures. `e.ramdisk_offset` is offset within the provided ramdisk buffer (not within partition buffer), so we should do:\n\n```\nramdisk_table.extend(table_entries.iter().map(|e| {\n    let start \u003d ramdisk_range.start + e.ramdisk_offset as usize;\n    let end \u003d start + e.ramdisk_size as usize;\n\n    VendorBootRamdiskEntry {\n        ramdisk_range: start..end,\n        ramdisk_type: e.ramdisk_type.try_into().unwrap(),\n    }\n}));\n```\n\nOr keep it as-is but use entries offsets as a subranges below inside `load_v3_and_v4_verified`.",
+      "revId": "8455c7c505c4e48bec173b2672d32a4afccede57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fe441f_ff9e5f77",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-21T18:03:04Z",
+      "side": 1,
+      "message": "I guess this is also possible to have ramdisk table in `vendor_kernel_boot`, should we also handle that?",
+      "revId": "8455c7c505c4e48bec173b2672d32a4afccede57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
