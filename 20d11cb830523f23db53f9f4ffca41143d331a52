@@ -22,6 +22,30 @@
       },
       "revId": "20d11cb830523f23db53f9f4ffca41143d331a52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519aab66_5f801b1c",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-22T00:06:11Z",
+      "side": 1,
+      "message": "\u003e What I\u0027m worried about is cases where they report \"locked\" but we basically ignore it and just boot unsigned images anyway. Is that the case here or am I misunderstanding the code?\n\nYes, it was. Get back to allow fake AVB flow only when FW reported `unlocked` state (or protocol not implemented).\n\n\u003e 2. If I report the device is unlocked, allow boot even if verification fails\n\nYes, but fatal AVB errors can be recovered (fake AVB) only with dev GBL. I would like to avoid having fake AVB flow in prod GBL at compile time.\n\nFor other points current CL do this.",
+      "parentUuid": "17bc4f96_ff57a96f",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 23
+      },
+      "revId": "20d11cb830523f23db53f9f4ffca41143d331a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
