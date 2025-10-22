@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db7a5cc_dc9f141e",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-22T13:41:14Z",
+      "side": 1,
+      "message": "\u003e but seems like Ref already does this\n\nI don’t think so. `from_prefix_with_elems` fully relies on `sizeof(vendor_ramdisk_table_entry_v4)`. It could be useful to check whether `vendor_ramdisk_table_entry_size \u003d\u003d sizeof(vendor_ramdisk_table_entry_v4)`, but since we already verify that `vendor_boot.header_version` is `4`, I don’t think this check is essential.",
+      "parentUuid": "d8e8e49a_55ae2592",
+      "revId": "8455c7c505c4e48bec173b2672d32a4afccede57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6426cc7e_0d9474d3",
