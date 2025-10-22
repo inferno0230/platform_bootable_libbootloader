@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5edc9700_2839e6a9",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-22T23:04:27Z",
+      "side": 1,
+      "message": "Can we use this same `unlocked` state as the boot items check? Normally it shouldn\u0027t matter since we don\u0027t expect the lock state to change in the middle of this function, but technically the backend could do anything here and I don\u0027t want to be able to get into a situation where we\u0027re doing a partial-locked boot based on mismatched lock states.",
+      "range": {
+        "startLine": 156,
+        "startChar": 30,
+        "endLine": 156,
+        "endChar": 38
+      },
+      "revId": "c0b835093e095cb973130e194ddd54049556ea1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e93ed08_6b4501a1",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-22T23:04:27Z",
+      "side": 1,
+      "message": "optional: could we use `if let` here instead to simplify slightly? (same below)",
+      "range": {
+        "startLine": 290,
+        "startChar": 4,
+        "endLine": 290,
+        "endChar": 20
+      },
+      "revId": "c0b835093e095cb973130e194ddd54049556ea1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4a8f98_da27a2a5",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-22T23:04:27Z",
+      "side": 1,
+      "message": "optional: it\u0027s a bit odd that `CommandlineBuilder` above automatically adds whitespace when necessary, but `BootconfigBuilder` here doesn\u0027t. Should we automatically append the `\\n` if it doesn\u0027t exist in `BootconfigBuilder` as well, or are there use cases where we don\u0027t want newlines injected?",
+      "range": {
+        "startLine": 328,
+        "startChar": 45,
+        "endLine": 328,
+        "endChar": 94
+      },
+      "revId": "c0b835093e095cb973130e194ddd54049556ea1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda2ecad_e8019140",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-22T23:04:27Z",
+      "side": 1,
+      "message": "Why are we switching to 1-aligned here? If this is intentional, do we still need `AlignedBuffer` at all or could this just be `Vec\u003cu8\u003e`?",
+      "range": {
+        "startLine": 2053,
+        "startChar": 66,
+        "endLine": 2053,
+        "endChar": 67
+      },
+      "revId": "c0b835093e095cb973130e194ddd54049556ea1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11e7f55_a933ad0f",
+        "filename": "gbl/libgbl/src/fastboot/boot_items.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-22T23:04:27Z",
+      "side": 1,
+      "message": "I would just use the raw arg as the bootconfig name rather than adding these internal prefixes so the caller has full control over the name - is there a reason we need this additional namespacing here for correct functionality?",
+      "range": {
+        "startLine": 196,
+        "startChar": 19,
+        "endLine": 196,
+        "endChar": 28
+      },
+      "revId": "c0b835093e095cb973130e194ddd54049556ea1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b623e6_edf8c2cd",
+        "filename": "gbl/libgbl/src/fastboot/boot_items.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-22T23:04:27Z",
+      "side": 1,
+      "message": "It looks like we might have the `base64` crate available in Android already, would it be feasible to use `encode_slice()` instead of re-implementing?",
+      "range": {
+        "startLine": 212,
+        "startChar": 3,
+        "endLine": 212,
+        "endChar": 16
+      },
+      "revId": "c0b835093e095cb973130e194ddd54049556ea1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e826d564_e0be5ce7",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-22T23:04:27Z",
+      "side": 1,
+      "message": "nit: I would mention \"bootconfig\" in this command as well to be clear about where the data is going. Maybe `add-bootconfig-staged`?",
+      "range": {
+        "startLine": 1081,
+        "startChar": 17,
+        "endLine": 1081,
+        "endChar": 32
+      },
+      "revId": "c0b835093e095cb973130e194ddd54049556ea1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
