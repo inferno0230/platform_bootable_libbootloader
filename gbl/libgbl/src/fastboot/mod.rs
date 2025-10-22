@@ -839,6 +839,103 @@ where
     }
 }
 
+const MAX_OEM_COMMANDS: usize = 256;
+
+#[derive(Copy, Clone)]
+enum OemCommands {
+    GblSyncTasks,
+    GblEnableAsyncTask,
+    GblDisableAsyncTask,
+    GblUnsetDefaultBlock,
+    GblSetDefaultBlock,
+    #[cfg(feature = "fuchsia")]
+    AddStagedBootloaderFile,
+    GblPartitionInfo,
+    GblAddCmdline,
+    GblAddBootconfig,
+    #[cfg(feature = "gbl_dev")]
+    StackSmashDemo,
+}
+
+// TODO: This FromStr impl and command_str function can be achieved with a
+// derive macro to avoid code duplication and errors.
+//
+// Something of form:
+//
+// #[derive(EnumString)]
+// enum Example {
+//   #[repr("one")]
+//   One,
+//   #[repr("TWO")]
+//   Two
+// }
+
+impl core::str::FromStr for OemCommands {
+    type Err = Error; // Define a custom error type for the conversion failure
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        if s.is_empty() {
+            return Err(Error::Other(Some("Empty OEM Command")));
+        }
+        match s {
+            "gbl-sync-tasks" => Ok(Self::GblSyncTasks),
+            "gbl-enable-async-task" => Ok(Self::GblEnableAsyncTask),
+            "gbl-disable-async-task" => Ok(Self::GblDisableAsyncTask),
+            "gbl-unset-default-block" => Ok(Self::GblUnsetDefaultBlock),
+            "gbl-set-default-block" => Ok(Self::GblSetDefaultBlock),
+            #[cfg(feature = "fuchsia")]
+            "add-staged-bootloader-file" => Ok(Self::AddStagedBootloaderFile),
+            "gbl-partition-info" => Ok(Self::GblPartitionInfo),
+            "gbl-add-cmdline" => Ok(Self::GblAddCmdline),
+            "gbl-add-bootconfig" => Ok(Self::GblAddBootconfig),
+            #[cfg(feature = "gbl_dev")]
+            "stack-smash-demo" => Ok(Self::StackSmashDemo),
+            _ => Err(Error::Other(Some("Unknown OEM Command"))),
+        }
+    }
+}
+impl OemCommands {
+    fn command_str(&self) -> &str {
+        match self {
+            Self::GblSyncTasks => "gbl-sync-tasks",
+            Self::GblEnableAsyncTask => "gbl-enable-async-task",
+            Self::GblDisableAsyncTask => "gbl-disable-async-task",
+            Self::GblUnsetDefaultBlock => "gbl-unset-default-block",
+            Self::GblSetDefaultBlock => "gbl-set-default-block",
+            #[cfg(feature = "fuchsia")]
+            Self::AddStagedBootloaderFile => "add-staged-bootloader-file",
+            Self::GblPartitionInfo => "gbl-partition-info",
+            Self::GblAddCmdline => "gbl-add-cmdline",
+            Self::GblAddBootconfig => "gbl-add-bootconfig",
+            #[cfg(feature = "gbl_dev")]
+            Self::StackSmashDemo => "stack-smash-demo",
+        }
+    }
+
+    /// Returns all the variants of this Enum.
+    /// TODO: This is best handled generically from a derive macro
+    fn all_variants() -> ArrayVec<OemCommands, MAX_OEM_COMMANDS> {
+        let mut variants: ArrayVec<OemCommands, MAX_OEM_COMMANDS> = ArrayVec::new();
+        variants
+            .try_extend_from_slice(&[
+                Self::GblSyncTasks,
+                Self::GblEnableAsyncTask,
+                Self::GblDisableAsyncTask,
+                Self::GblUnsetDefaultBlock,
+                Self::GblSetDefaultBlock,
+                #[cfg(feature = "fuchsia")]
+                Self::AddStagedBootloaderFile,
+                Self::GblPartitionInfo,
+                Self::GblAddCmdline,
+                Self::GblAddBootconfig,
+                #[cfg(feature = "gbl_dev")]
+                Self::StackSmashDemo,
+            ])
+            .unwrap();
+        variants
+    }
+}
+
 // See definition of [GblFastboot] for docs on lifetimes and generics parameters.
 impl<'a: 'c, 'b: 'c, 'c, 'e, G, B, S, T, P, C, F> FastbootImplementation
     for GblFastboot<'a, 'b, 'c, '_, 'e, G, B, S, T, P, C, F>
@@ -851,6 +948,14 @@ where
     C: PinFutContainerTyped<'c, F>,
     F: Future<Output = ()> + 'c,
 {
+    async fn oem_list(&mut self, mut responder: impl InfoSender) -> CommandResult<()> {
+        let variants = OemCommands::all_variants();
+        for var in variants {
+            responder.send_info(var.command_str()).await?;
+        }
+        Ok(())
+    }
+
     async fn get_var(
         &mut self,
         var: &CStr,
@@ -1030,21 +1135,23 @@ where
     ) -> CommandResult<()> {
         let mut args = cmd_str.split(' ');
         let cmd = args.next().ok_or("Missing command")?;
-        match cmd {
-            "gbl-sync-tasks" => self.oem_sync_tasks(responder).await,
-            "gbl-enable-async-task" => {
+        let oem_cmd: OemCommands =
+            cmd.parse().map_err(|_| Error::Other(Some("Command not found")))?;
+        match oem_cmd {
+            OemCommands::GblSyncTasks => self.oem_sync_tasks(responder).await,
+            OemCommands::GblEnableAsyncTask => {
                 self.enable_async_task = true;
                 Ok(())
             }
-            "gbl-disable-async-task" => {
+            OemCommands::GblDisableAsyncTask => {
                 self.enable_async_task = false;
                 Ok(())
             }
-            "gbl-unset-default-block" => {
+            OemCommands::GblUnsetDefaultBlock => {
                 self.default_block = None;
                 Ok(())
             }
-            "gbl-set-default-block" => {
+            OemCommands::GblSetDefaultBlock => {
                 let id = next_arg_u64(&mut args)?.ok_or("Missing block device ID")?;
                 let id = usize::try_from(id)?;
                 self.disks.get(id).ok_or("Out of range")?;
@@ -1055,28 +1162,27 @@ where
                 Ok(())
             }
             #[cfg(feature = "fuchsia")]
-            "add-staged-bootloader-file" => {
+            OemCommands::AddStagedBootloaderFile => {
                 let file_name = next_arg(&mut args).ok_or("Missing file name")?;
                 self.add_staged_bootloader_file(file_name).await?;
                 Ok(())
             }
-            "gbl-partition-info" => self.oem_dump_partition_info(responder).await,
-            "gbl-add-cmdline" => {
+            OemCommands::GblPartitionInfo => self.oem_dump_partition_info(responder).await,
+            OemCommands::GblAddCmdline => {
                 self.check_unlocked()?;
                 let arg = next_arg(&mut args).ok_or("Missing cmdline arg")?;
                 Ok(self.boot_item_container()?.append_item(BootItem::Cmdline, arg.as_bytes())?)
             }
-            "gbl-add-bootconfig" => {
+            OemCommands::GblAddBootconfig => {
                 self.check_unlocked()?;
                 let arg = next_arg(&mut args).ok_or("Missing bootconfig arg")?;
                 Ok(self.boot_item_container()?.append_item(BootItem::Bootconfig, arg.as_bytes())?)
             }
             #[cfg(feature = "gbl_dev")]
-            "stack-smash-demo" => {
+            OemCommands::StackSmashDemo => {
                 smash::stack_smash_demo(self.gbl_ops);
                 Err("Stack smash demo failed to restart system".into())
             }
-            _ => Err("Command not found".into()),
         }
     }
 
