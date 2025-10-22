@@ -70,6 +70,30 @@
       },
       "revId": "20d11cb830523f23db53f9f4ffca41143d331a52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac41682_fd3c813f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-22T18:04:37Z",
+      "side": 1,
+      "message": "\u003e avoid having fake AVB flow in prod GBL\n\nCan be revisited later. But if user purposefully flash the vbmeta_disabled.img to disk, should we fail the boot in prod unlocked mode or should we acknowledge the user\u0027s intention? I\u0027m thinking if we allow this scenario, which means it is always doable by flashing to disk after all, the prod/dev guard doesn\u0027t seem very different.",
+      "parentUuid": "203bf825_ab80fa0a",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 23
+      },
+      "revId": "20d11cb830523f23db53f9f4ffca41143d331a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
