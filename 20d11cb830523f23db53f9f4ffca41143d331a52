@@ -46,6 +46,30 @@
       },
       "revId": "20d11cb830523f23db53f9f4ffca41143d331a52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "203bf825_ab80fa0a",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-22T15:59:26Z",
+      "side": 1,
+      "message": "Ack this makes sense to me, sorry for the runaround!",
+      "parentUuid": "519aab66_5f801b1c",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 23
+      },
+      "revId": "20d11cb830523f23db53f9f4ffca41143d331a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
