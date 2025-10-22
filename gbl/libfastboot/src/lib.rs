@@ -525,6 +525,8 @@ pub trait FastbootImplementation {
     /// * `message`: string to be printed.
     fn log_line(&mut self, message: &str);
 
+    /// Lists the oem commands
+    async fn oem_list(&mut self, responder: impl InfoSender) -> CommandResult<()>;
     // TODO(b/322540167): Add methods for other commands.
 }
 
@@ -978,6 +980,22 @@ async fn upload(
     }
 }
 
+/// Helper for "fastboot oem listcmds"
+async fn oem_list(
+    transport: &mut impl Transport,
+    fb_impl: &mut impl FastbootImplementation,
+) -> Result<()> {
+    let mut resp = Responder::new(transport);
+    let upload_res = fb_impl.oem_list(&mut resp).await;
+    match resp.remaining_upload > 0 {
+        true => return Err(Error::InvalidInput),
+        _ => match upload_res {
+            Err(e) => reply_fail!(resp, "{}", e.to_str()),
+            _ => reply_okay!(resp, ""),
+        },
+    }
+}
+
 /// Helper for handling "fastboot fetch ...".
 async fn fetch(
     cmd: &str,
@@ -1199,6 +1217,7 @@ pub async fn process_next_command(
         "reboot-recovery" => reboot(RebootMode::Recovery, transport, fb_impl).await?,
         "set_active" => set_active(args, transport, fb_impl).await,
         "upload" => upload(transport, fb_impl).await,
+        "oemcmds" => oem_list(transport, fb_impl).await,
         _ if cmd_str.starts_with("flashing ") => {
             flashing(cmd_str.strip_prefix("flashing ").unwrap(), transport, fb_impl).await
         }
@@ -1302,6 +1321,7 @@ mod test {
         command_exec_args: String,
         command_exec_res: Option<CommandResult<CommandExecType>>,
         log_lines: Vec<String>,
+        oem_commands: Vec<&'static str>,
     }
 
     impl FastbootImplementation for FastbootTest {
@@ -1414,6 +1434,16 @@ mod test {
                 _ => {}
             }
             res.take().unwrap_or(Ok(()))
+        }
+
+        async fn oem_list(
+            &mut self,
+            mut responder: impl InfoSender,
+        ) -> CommandResult<()> {
+            for ele in &self.oem_commands {
+                responder.send_info(ele).await?;
+            }
+            Ok(())
         }
 
         async fn flashing_set_lock(
@@ -1594,6 +1624,25 @@ mod test {
                 b"OKAYval_2_e_f".into(),
                 b"FAILNot Found".into(),
                 b"FAILMissing variable".into(),
+            ])
+        );
+    }
+
+    #[test]
+    fn test_oem_listcmds() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        fastboot_impl.download_buffer = vec![0u8; 2048];
+        let mut transport = TestTransport::new();
+        transport.add_input(b"oemcmds");
+        fastboot_impl.oem_commands =
+            vec!["add-staged-bootloader-file".into(), "some-other-oem-command".into()];
+        let _ = block_on(run(&mut transport, &mut fastboot_impl));
+        assert_eq!(
+            transport.out_queue,
+            VecDeque::<Vec<u8>>::from([
+                b"INFOadd-staged-bootloader-file".into(),
+                b"INFOsome-other-oem-command".into(),
+                b"OKAY".into(),
             ])
         );
     }
