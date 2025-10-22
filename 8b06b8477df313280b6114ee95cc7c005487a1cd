@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a15a4f_4ab69bce",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-22T22:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbd935d1_670e5322",
+      "range": {
+        "startLine": 659,
+        "startChar": 28,
+        "endLine": 659,
+        "endChar": 48
+      },
+      "revId": "8b06b8477df313280b6114ee95cc7c005487a1cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57f8c8bb_e6ef207f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-22T15:59:26Z",
       "side": 1,
       "message": "Not something to worry about now, but I wonder if we might want to end up using this vbmeta injection technique in the prod build as well in order to support preloaded vbmeta partitions via `GBL_EFI_BOOT_MEMORY_PROTOCOL.GetPartitionBuffer()`?\n\nIIUC, currently it\u0027s impossible for the device to provide us a preloaded vbmeta partition, but if we use this, even though libavb will still dynamically allocate a buffer, the backend could at least give us preloaded data that we will copy rather than load from disk.",
+      "range": {
+        "startLine": 531,
+        "startChar": 11,
+        "endLine": 531,
+        "endChar": 29
+      },
+      "revId": "8b06b8477df313280b6114ee95cc7c005487a1cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e3634b_97193211",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-22T22:48:41Z",
+      "side": 1,
+      "message": "Yeah, thought about this option as well. I don\u0027t think it would be very useful to cover no-AVB flow though, since it requires FW implementation which is inconvenient for dev boards case.\n\nSupporting overriding `vbmeta` could cause some additional security questions (not critical, since we still rely on FW to read the data though). Taking that I would prefer to avoid introducing something like this unless we know the use case for sure.",
+      "parentUuid": "57f8c8bb_e6ef207f",
       "range": {
         "startLine": 531,
         "startChar": 11,
@@ -128,6 +176,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "470a0fd1_7a03d436",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-22T22:48:41Z",
+      "side": 1,
+      "message": "Compiler complains about `VBMETA` not being part of `AvbOps` that we\u0027re trying to impl here:\n\n```\nconst `VBMETA` is not a member of trait `AvbOps`\n```\n\nI moved `CustomVbmeta` related stuff into separate module to keep the single `cfg`:\n\n```\n#[cfg(feature \u003d \"gbl_dev\")]\npub(crate) mod custom_vbmeta {\n    ...\n}\n```",
+      "parentUuid": "4d1c289f_3127ddd0",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 541,
+        "endChar": 38
+      },
+      "revId": "8b06b8477df313280b6114ee95cc7c005487a1cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2eedd1f_73e09dd0",
@@ -141,6 +213,30 @@
       "writtenOn": "2025-10-22T15:59:26Z",
       "side": 1,
       "message": "optional: a lot of this index math seems common to the \"real\" `read_from_partition()` - is there any useful way to extract that part to a helper function?",
+      "range": {
+        "startLine": 567,
+        "startChar": 7,
+        "endLine": 567,
+        "endChar": 26
+      },
+      "revId": "8b06b8477df313280b6114ee95cc7c005487a1cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6086e53_c133186f",
+        "filename": "gbl/libgbl/src/gbl_avb/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-22T22:48:41Z",
+      "side": 1,
+      "message": "Introduced `calculate_partition_read_range` to return expected read range and reused it.",
+      "parentUuid": "e2eedd1f_73e09dd0",
       "range": {
         "startLine": 567,
         "startChar": 7,

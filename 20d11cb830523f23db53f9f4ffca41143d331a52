@@ -94,6 +94,30 @@
       },
       "revId": "20d11cb830523f23db53f9f4ffca41143d331a52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "590acced_15b95380",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-22T22:48:41Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned about packaging a fake vbmeta together with the GBL binary and having this code path available in the production GBL, but, I agree we can revisit this if there\u0027s a strong need to support a no-AVB flow for the production GBL unlocked mode.\n\n\u003e But if user purposefully flash the vbmeta_disabled.img to disk, should we fail the boot in prod unlocked mode or should we acknowledge the user\u0027s intention.\n\nSince this is a valid `vbmeta` on disk, GBL will be able to boot an unlocked device. Falling back to a fake `vbmeta`, however, is a different story — doing so implicitly could cause confusion, as users would need to check the serial output carefully to tell whether the device booted normally or via fake AVB. So I\u0027d prefer to avoid introducing such complexity for the production GBL, at least for now.",
+      "parentUuid": "8ac41682_fd3c813f",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 23
+      },
+      "revId": "20d11cb830523f23db53f9f4ffca41143d331a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
