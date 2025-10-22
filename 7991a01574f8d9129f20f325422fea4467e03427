@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be411f8a_62f7a95e",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-22T00:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a830c7a_303fccfc",
+      "revId": "7991a01574f8d9129f20f325422fea4467e03427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9888a13_1d97ae9a",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-10-22T00:33:16Z",
       "side": 1,
       "message": "Since we also parse `vendor_kernel_boot` now we should also update this into:\n\n```\npub const RAMDISK_MAX_ENTRIES: usize \u003d RAMDISK_TABLE_MAX_ENTRIES * 2 + 2;\n```\n\nAlong with extending the comment.",
+      "revId": "7991a01574f8d9129f20f325422fea4467e03427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9722d05b_0b034898",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-22T00:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9888a13_1d97ae9a",
       "revId": "7991a01574f8d9129f20f325422fea4467e03427",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
