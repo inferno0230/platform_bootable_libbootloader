@@ -926,9 +926,9 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
             // want to add those dependencies to libgbl, so move the invocation here
             // instead of libgbl/src/ops.rs
             #[cfg(all(not(test), feature = "gbl_dev"))]
-            ("gbl-integration-test-required", Self::run_integration_test_required),
+            ("oem gbl-integration-test-required", Self::run_integration_test_required),
             #[cfg(all(not(test), feature = "gbl_dev"))]
-            ("gbl-integration-test-optional", Self::run_integration_test_optional),
+            ("oem gbl-integration-test-optional", Self::run_integration_test_optional),
         ];
 
         fn send_func<Sender: InfoSender + OkaySender + FailSender>(
@@ -948,7 +948,11 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         if let Some(exec_cmd) =
             exec_funcs.iter().find_map(|(k, v)| if *k == key { Some(v) } else { None })
         {
-            exec_cmd(self, sender, send_func).map(|_| CommandExecType::DefaultImpl)
+            // Even though they are not handled by vendor firmware in via
+            // GblFastbootProtocol.command_exec, these commands are technically
+            // custom: we don't want the logic in fastboot::process_next_command to
+            // handle anything besides this initial dispatch.
+            exec_cmd(self, sender, send_func).map(|_| CommandExecType::CustomImpl)
         } else {
             match self
                 .efi_entry
