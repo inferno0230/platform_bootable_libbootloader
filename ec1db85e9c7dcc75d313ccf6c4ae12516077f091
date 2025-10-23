@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f827824_7f719b51",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-23T22:26:34Z",
+      "side": 1,
+      "message": "Would it work to just include the `oem` prefix in the command string instead? Seems a bit simpler and more self-documenting.",
+      "range": {
+        "startLine": 952,
+        "startChar": 12,
+        "endLine": 952,
+        "endChar": 49
+      },
+      "revId": "ec1db85e9c7dcc75d313ccf6c4ae12516077f091",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b9725c_e1f2c115",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-23T22:26:34Z",
+      "side": 1,
+      "message": "Not new to this CL, but I guess technically we should give vendors a chance to override this command first - I don\u0027t know why they would, but there\u0027s no reason to prohibit it and it keeps the behavior more consistent. Could we move this to after the protocol check and only execute it if the backend doesn\u0027t override or prohibit it?",
+      "revId": "ec1db85e9c7dcc75d313ccf6c4ae12516077f091",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
