@@ -283,6 +283,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c95206_177c6225",
+        "filename": "gbl/libgbl/src/fastboot/boot_items.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-23T18:36:30Z",
+      "side": 1,
+      "message": "Looks like all changes are in. Swtiched.",
+      "parentUuid": "01d0f331_6c0b4375",
+      "range": {
+        "startLine": 212,
+        "startChar": 3,
+        "endLine": 212,
+        "endChar": 16
+      },
+      "revId": "c0b835093e095cb973130e194ddd54049556ea1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e826d564_e0be5ce7",
