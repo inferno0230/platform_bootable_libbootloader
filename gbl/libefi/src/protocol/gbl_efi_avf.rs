@@ -40,10 +40,6 @@ impl ProtocolInfo for GblAvfProtocol {
 impl Protocol<'_, GblAvfProtocol> {
     /// Wraps `GBL_EFI_AVF_PROTOCOL.read_vendor_dice_handover()`.
     pub fn read_vendor_dice_handover(&self, handover_buffer: &mut [u8]) -> Result<usize> {
-        if handover_buffer.is_empty() {
-            return Err(Error::InvalidInput);
-        }
-
         let mut used_size = handover_buffer.len();
         // SAFETY:
         // * `self.interface_ptr()` points to a valid object established by `Protocol::new()`.

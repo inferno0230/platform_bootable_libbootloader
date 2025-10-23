@@ -1413,7 +1413,11 @@ pub(crate) mod test {
             }
             let data =
                 self.avf_vendor_dice_handover.unwrap_or(Self::GBL_TEST_AVF_VENDOR_DICE_HANDOVER);
-            let (out, _) = buffer.split_at_mut(data.len());
+            let handover_size = data.len();
+            if buffer.len() < handover_size {
+                return Err(Error::BufferTooSmall(Some(handover_size)));
+            }
+            let (out, _) = buffer.split_at_mut(handover_size);
             out.copy_from_slice(data);
             Ok(out)
         }

@@ -468,6 +468,29 @@ fn prepare_dice_inputs(
     Ok((authority, code, hidden, mode, rollback_idx))
 }
 
+fn read_vendor_handover_measured_buffer<'a, 'b, 'c>(
+    ops: &mut impl GblOps<'a, 'b>,
+    output_buffer: &'c mut [u8],
+) -> Result<(&'c mut [u8], &'c [u8])> {
+    // Use zero-size array to get required size first.
+    match ops.avf_read_vendor_dice_handover(&mut [0u8; 0]) {
+        Err(Error::BufferTooSmall(Some(sz))) => {
+            let available_size = output_buffer.len();
+            if available_size < sz {
+                return Err(Error::BufferTooSmall(Some(sz)));
+            }
+            let (rest, vendor_handover_buf) = output_buffer.split_at_mut(available_size - sz);
+            let vendor_handover = ops.avf_read_vendor_dice_handover(vendor_handover_buf)?;
+            if vendor_handover.is_empty() {
+                return Err(Error::Other(Some("empty vendor handover")));
+            }
+            Ok((rest, vendor_handover))
+        }
+        Err(e) => Err(e),
+        Ok(_) => Err(Error::Other(Some("empty vendor handover"))),
+    }
+}
+
 /// Prepare the DICE handover config entry of pvmfw
 fn pvmfw_build_dice_handover<'a, 'b, 'c>(
     ops: &mut impl GblOps<'a, 'b>,
@@ -477,14 +500,10 @@ fn pvmfw_build_dice_handover<'a, 'b, 'c>(
     is_recovery: bool,
 ) -> Result<(usize, usize, &'c mut [u8])> {
     const MAX_CONFIG_SIZE: usize = 64; // Enough for our config descriptor
-    const VENDOR_HANDOVER_SIZE: usize = KiB!(1); // Enough for vendor DICE handover
 
     // Get vendor handover
-    let mut vendor_handover_buffer = [0u8; VENDOR_HANDOVER_SIZE];
-    let vendor_handover = ops.avf_read_vendor_dice_handover(&mut vendor_handover_buffer)?;
-    if vendor_handover.is_empty() {
-        return Err(Error::Other(Some("empty vendor handover")));
-    }
+    let (next_stage_buffer, vendor_handover) =
+        read_vendor_handover_measured_buffer(ops, output_buffer)?;
     let (authority, code, hidden, mode, rollback_idx) =
         prepare_dice_inputs(verify_data, unlocked, is_recovery)
             .inspect_err(|e| gbl_println!(ops, "Error preparing DICE inputs: {e}"))?;
@@ -506,7 +525,7 @@ fn pvmfw_build_dice_handover<'a, 'b, 'c>(
     // Get next handover
     let input_values = InputValues::new(code, config_desc, authority, mode, hidden);
     let entry_size =
-        dice_android_handover_main_flow(&vendor_handover, &input_values, output_buffer)
+        dice_android_handover_main_flow(&vendor_handover, &input_values, next_stage_buffer)
             .map_err(Error::DiceError)?;
 
     let (entry_padded_size, rest) = pad_entry_split_rest(output_buffer, entry_size)?;
