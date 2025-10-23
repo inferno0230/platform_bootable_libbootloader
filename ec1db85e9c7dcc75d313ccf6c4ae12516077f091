@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "616a95f3_060788fb",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-23T23:16:11Z",
+      "side": 1,
+      "message": "Yeah I think I would lean towards having it embedded directly in the command, it makes it easier to quickly scan the code and see exactly what the fastboot command we\u0027re handling it. Thanks!",
+      "parentUuid": "6556dc23_3d691450",
+      "range": {
+        "startLine": 952,
+        "startChar": 12,
+        "endLine": 952,
+        "endChar": 49
+      },
+      "revId": "ec1db85e9c7dcc75d313ccf6c4ae12516077f091",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14b9725c_e1f2c115",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 2
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "I\u0027m concerned that vendors may adopt a default-prohibited policy, which then makes it difficult for us to add special commands like this. One thing we could do is make \"gbl \" a sub-prefix and document that oem commands with this prefix are special, possibly testing only, i.e. \"oem gbl integration-test-required\".",
       "parentUuid": "14b9725c_e1f2c115",
+      "revId": "ec1db85e9c7dcc75d313ccf6c4ae12516077f091",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bfc17ad_eb35104e",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-23T23:16:11Z",
+      "side": 1,
+      "message": "Yeah I suspect they will do a default-prohibit a lot of the time unfortunately, but talking to Ram I think it is important that if that\u0027s what they want to do, then they are able to. It\u0027s a bummer that some of our cool new stuff might be blocked by this behavior so we\u0027ll add some documentation explaining the built-in commands and the benefits of keeping them, but I think it is important we allow them to disable these commands if they prefer.",
+      "parentUuid": "76f0f83f_d7b2d1ad",
       "revId": "ec1db85e9c7dcc75d313ccf6c4ae12516077f091",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
