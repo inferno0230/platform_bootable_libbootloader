@@ -925,6 +925,8 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
             // These tests depend heavily on libefi and libefi_types, and we don't
             // want to add those dependencies to libgbl, so move the invocation here
             // instead of libgbl/src/ops.rs
+            //
+            // Note: the actual commands come with the "oem " prefix.
             #[cfg(all(not(test), feature = "gbl_dev"))]
             ("gbl-integration-test-required", Self::run_integration_test_required),
             #[cfg(all(not(test), feature = "gbl_dev"))]
@@ -944,11 +946,19 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         }
 
         let mut args = args.peekable();
-        let key = args.peek().map_or("", |a| a.to_str().unwrap_or(""));
+        let key = args
+            .peek()
+            .and_then(|a| a.to_str().ok())
+            .and_then(|s| s.strip_prefix("oem "))
+            .unwrap_or("");
         if let Some(exec_cmd) =
             exec_funcs.iter().find_map(|(k, v)| if *k == key { Some(v) } else { None })
         {
-            exec_cmd(self, sender, send_func).map(|_| CommandExecType::DefaultImpl)
+            // Even though they are not handled by vendor firmware in via
+            // GblFastbootProtocol.command_exec, these commands are technically
+            // custom: we don't want the logic in fastboot::process_next_command to
+            // handle anything besides this initial dispatch.
+            exec_cmd(self, sender, send_func).map(|_| CommandExecType::CustomImpl)
         } else {
             match self
                 .efi_entry
