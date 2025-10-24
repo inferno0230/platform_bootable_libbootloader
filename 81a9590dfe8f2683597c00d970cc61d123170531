@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1207f383_ee17e4d9",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-24T15:31:08Z",
+      "side": 1,
+      "message": "Empty slice pointer in Rust isn\u0027t `null`, so we need to explicitly check for it here and pass `null()` in case of empty slice.",
+      "revId": "81a9590dfe8f2683597c00d970cc61d123170531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b17e4e_15883c2d",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-24T15:31:08Z",
+      "side": 1,
+      "message": "Missed this option initially. Is my understanding correct that vendor DICE handover is always going to be relatively small? If I\u0027m not wrong 1.5kb was the request, correct?\n\nIn this case we can actually utilize some static memory (we could start with 16kb and potentially grow it up to 32kb if needed in the future).\n\nUsing this approach we can avoid carving out the PVMFW buffer which require us mentioning in the buffer documentation that some extra space is required.\n\nI played with it locally a bit:\n\n```\nuse spin::mutex::Mutex;\nlet entry_size \u003d {\n    // Enough for vendor DICE handover\n    const VENDOR_HANDOVER_SIZE: usize \u003d KiB!(16);\n    static VENDOR_HANDOVER_BUFFER: Mutex\u003c[u8; VENDOR_HANDOVER_SIZE]\u003e \u003d\n        Mutex::new([0; VENDOR_HANDOVER_SIZE]);\n\n    #[cfg(not(test))]\n    let mut hanover_buffer \u003d VENDOR_HANDOVER_BUFFER.try_lock().unwrap();\n    // Blocking lock is used in unittests to ensure this function can be safely called\n    // from the separate threads, which must cause an error in UEFI environment.\n    #[cfg(test)]\n    let mut hanover_buffer \u003d VENDOR_HANDOVER_BUFFER.lock();\n    hanover_buffer.fill(0);\n    let vendor_handover \u003d ops.avf_read_vendor_dice_handover(\u0026mut *hanover_buffer)?;\n\n    dice_android_handover_main_flow(\u0026vendor_handover, \u0026input_values, output_buffer)\n        .map_err(Error::DiceError)?\n};\n```\n\nIt seems to work well and doesn\u0027t affect the binary size since data is zeroed, but will cost UEFI loader extra space before starting the GBL due to `.data`/`VirtualSize` bump from 12k to 28k.\n\n@dpursell@google.com do you think 16k (potentially 32k) of extra space UEFI loader have to allocate is a reasonable cost to avoid minor complications around BOOT_MEMORY-provided PVMFW buffer?",
+      "revId": "81a9590dfe8f2683597c00d970cc61d123170531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc11635f_52cdd0a1",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-24T15:31:08Z",
+      "side": 1,
+      "message": "We should update AVF doc to explicitly mention this API can be used this way (so provided buffer could be null pointer and input buffer size will be `0` in this case).",
+      "revId": "81a9590dfe8f2683597c00d970cc61d123170531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2c0ee9_8a62f1d3",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-24T15:31:08Z",
+      "side": 1,
+      "message": "Does OpenDice have any requirements on wrapped handover alignment? If so, we need to ensure it here. Right now it\u0027s random alignment.",
+      "revId": "81a9590dfe8f2683597c00d970cc61d123170531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
