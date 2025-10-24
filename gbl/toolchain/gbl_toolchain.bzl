@@ -270,6 +270,31 @@ build_with_platform = rule(
     },
 )
 
+def _kpartition_transition_impl(_, attr):
+    return {
+        "//command_line_option:platforms": attr.platform,
+        "@gbl//libgbl:use_kparts" : True,
+    }
+
+_kpartition_transition = transition(
+    implementation = _kpartition_transition_impl,
+    inputs = [],
+    outputs = ["//command_line_option:platforms", "@gbl//libgbl:use_kparts"],
+)
+
+build_with_kpartitions = rule(
+    implementation = _forward_and_symlink,
+    cfg = _kpartition_transition,
+    attrs = {
+        # Mandatory attribute for rules with transition.
+        "_allowlist_function_transition": attr.label(
+            default = Label("@bazel_tools//tools/allowlists/function_transition_allowlist"),
+        ),
+        "platform": attr.string(mandatory = True),
+        "deps": attr.label_list(allow_files = True, mandatory = True),
+    },
+)
+
 # Unconditionally transitions to the host dev platform.
 def _dev_transition_impl(_settings, _attr):
     return {"//command_line_option:platforms": "@gbl//toolchain:host_x86_64_dev"}

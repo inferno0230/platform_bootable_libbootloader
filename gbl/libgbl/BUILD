@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+load("@bazel_skylib//rules:common_settings.bzl", "bool_flag")
 load("@gbl//toolchain:gbl_toolchain.bzl", "dev_test")
 load("@gbl//toolchain:gbl_workspace_util.bzl", "ANDROID_RUST_LINTS")
 load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
@@ -19,6 +20,23 @@ load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
 package(
     default_visibility = ["//visibility:public"],
 )
+
+bool_flag(name = "use_kparts", build_setting_default = False)
+
+config_setting(
+    name = "use_kparts_setting",
+    flag_values = {":use_kparts": "1"},
+)
+
+config_setting(
+    name = "dont_use_kparts_setting",
+    flag_values = {":use_kparts": "0"},
+)
+
+addtl_rustc_flags = select({
+    ":use_kparts_setting" : ["--cfg", "kparts"],
+    ":dont_use_kparts_setting" : [],
+})
 
 rust_library(
     name = "libgbl",
@@ -34,7 +52,7 @@ rust_library(
     }),
     edition = "2021",
     proc_macro_deps = ["@gbl//libprofile:libprofile_macros"],
-    rustc_flags = ANDROID_RUST_LINTS,
+    rustc_flags = ANDROID_RUST_LINTS + addtl_rustc_flags,
     visibility = ["//visibility:public"],
     deps = [
         "@arrayvec",

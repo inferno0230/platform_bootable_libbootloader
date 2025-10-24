@@ -158,6 +158,7 @@ impl Partition {
 
     /// Returns slotless partition name as &CStr.
     pub fn name_cstr(&self) -> &CStr {
+        #[cfg(not(use_kparts))]
         match self {
             Self::Boot => c"boot",
             Self::VendorBoot => c"vendor_boot",
@@ -167,6 +168,19 @@ impl Partition {
             Self::Dtbo => c"dtbo",
             Self::Pvmfw => c"pvmfw",
             Self::PlatformSpecific(v) => v.to_cstr(),
+        }
+
+        #[cfg(use_kparts)]
+        match self {
+            Self::Boot => c"kboot",
+            Self::VendorBoot => c"kvendor_boot",
+            Self::VendorKernelBoot => c"kvendor_kernel_boot",
+            Self::InitBoot => c"kinit_boot",
+            Self::Dtb => c"kdtb",
+            Self::Dtbo => c"kdtbo",
+            Self::Pvmfw => c"pvmfw",
+            Self::PlatformSpecific(v) => v.to_cstr(),
+            
         }
     }
 

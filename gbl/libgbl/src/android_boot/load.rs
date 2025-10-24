@@ -319,13 +319,28 @@ pub(super) fn android_load_verified<'a, 'b, 'c>(
     verify_data: &'c SlotVerifyData,
 ) -> Result<LoadedImages<'c>, Error> {
     let mut images = LoadedImages::default();
-    images.dtb_part = get_verified_partition(ops, c"dtb", slot, unlocked, true, verify_data)?;
-    images.dtbo = get_verified_partition(ops, c"dtbo", slot, unlocked, true, verify_data)?;
+    images.dtb_part =
+        if cfg!(kparts) {
+            get_verified_partition(ops, c"kdtb", slot, unlocked, true, verify_data)?
+        } else {
+            get_verified_partition(ops, c"dtb", slot, unlocked, true, verify_data)?
+        };
+    images.dtbo =
+        if cfg!(kparts) {
+            get_verified_partition(ops, c"kdtbo", slot, unlocked, true, verify_data)?
+        } else {
+            get_verified_partition(ops, c"dtbo", slot, unlocked, true, verify_data)?
+        };
     if ops.avf_is_supported()? {
         let pvmfw = DEFAULT_PVMFW_PART_NAME_CSTR;
         images.pvmfw = get_verified_partition(ops, pvmfw, slot, unlocked, true, verify_data)?;
     }
-    let boot = get_verified_partition(ops, c"boot", slot, unlocked, false, verify_data)?;
+    let boot =
+        if cfg!(kparts) {
+            get_verified_partition(ops, c"kboot", slot, unlocked, false, verify_data)?
+        } else {
+            get_verified_partition(ops, c"boot", slot, unlocked, false, verify_data)?
+        };
     images.boot_hdr = boot;
     match log_and_parse_bootimg(ops, boot)? {
         BootImage::V3(_) | BootImage::V4(_) => {
@@ -419,7 +434,11 @@ fn load_v3_and_v4_verified<'a, 'b, 'c>(
 
     // Loads vendor_boot partition, including ramdisk, dtb, commandline etc.
     let vendor_boot =
-        get_verified_partition(ops, c"vendor_boot", slot, unlocked, false, verify_data)?;
+        if cfg!(kparts) {
+            get_verified_partition(ops, c"kvendor_boot", slot, unlocked, false, verify_data)?
+        } else {
+            get_verified_partition(ops, c"vendor_boot", slot, unlocked, false, verify_data)?
+        };
     images.vendor_boot = &vendor_boot[..];
     let vendor_boot_info = VendorBootImageInfo::new(vendor_boot)?;
     images.vendor_cmdline = VendorBootImageInfo::cmdline(vendor_boot)?;
@@ -443,7 +462,11 @@ fn load_v3_and_v4_verified<'a, 'b, 'c>(
     let generic_ramdisk = match boot_info.ramdisk_range.is_empty() {
         true => {
             images.init_boot =
-                get_verified_partition(ops, c"init_boot", slot, unlocked, false, verify_data)?;
+                if cfg!(kparts) {
+                    get_verified_partition(ops, c"kinit_boot", slot, unlocked, false, verify_data)?
+                } else {
+                    get_verified_partition(ops, c"init_boot", slot, unlocked, false, verify_data)?
+                };
             images.init_boot
         }
         false => boot,

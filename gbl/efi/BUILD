@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-load("@gbl//toolchain:gbl_toolchain.bzl", "build_with_platform", "dev_test")
+load("@gbl//toolchain:gbl_toolchain.bzl", "build_with_kpartitions", "build_with_platform", "dev_test")
 load("@gbl//toolchain:gbl_workspace_util.bzl", "ANDROID_RUST_LINTS")
 load("@gbl_config//:variables.bzl", "BUILD_NUMBER")
 load("@gbl_llvm_prebuilts//:info.bzl", "gbl_llvm_tool_path")
@@ -207,6 +207,18 @@ build_with_platform(
     deps = [":gbl_efi_testkey"],
 )
 
+build_with_kpartitions(
+    name = "kaarch64_dev",
+    platform = "@gbl//toolchain:gbl_uefi_aarch64_dev",
+    deps = [":gbl_efi_testkey"],
+)
+
+build_with_kpartitions(
+    name = "kaarch64_prod",
+    platform = "@gbl//toolchain:gbl_uefi_aarch64_prod",
+    deps = [":gbl_efi_testkey"],
+)
+
 build_with_platform(
     name = "aarch64_debug_dev",
     mode = "dbg",
@@ -266,6 +278,8 @@ filegroup(
     srcs = [
         ":aarch64_dev",
         ":aarch64_prod",
+        ":kaarch64_dev",
+        ":kaarch64_prod",
         ":copies_for_tests",
         ":riscv64_dev",
         ":riscv64_prod",
@@ -278,6 +292,7 @@ filegroup(
     name = "all_platforms_prod",
     srcs = [
         ":aarch64_prod",
+        ":kaarch64_prod",
         ":x86_64_prod",
     ],
 )
