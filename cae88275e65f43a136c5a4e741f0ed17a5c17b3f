@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98634ce_bfcd8595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-10-24T16:21:43Z",
+      "side": 1,
+      "message": "Note: This immediately fails. Let\u0027s fix the build issues first.",
+      "revId": "cae88275e65f43a136c5a4e741f0ed17a5c17b3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
