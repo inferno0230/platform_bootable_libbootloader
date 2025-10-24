@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0915e6_ea2f4b76",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-24T23:27:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "616a95f3_060788fb",
+      "range": {
+        "startLine": 952,
+        "startChar": 12,
+        "endLine": 952,
+        "endChar": 49
+      },
+      "revId": "ec1db85e9c7dcc75d313ccf6c4ae12516077f091",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14b9725c_e1f2c115",
@@ -121,6 +145,24 @@
       "side": 1,
       "message": "Yeah I suspect they will do a default-prohibit a lot of the time unfortunately, but talking to Ram I think it is important that if that\u0027s what they want to do, then they are able to. It\u0027s a bummer that some of our cool new stuff might be blocked by this behavior so we\u0027ll add some documentation explaining the built-in commands and the benefits of keeping them, but I think it is important we allow them to disable these commands if they prefer.",
       "parentUuid": "76f0f83f_d7b2d1ad",
+      "revId": "ec1db85e9c7dcc75d313ccf6c4ae12516077f091",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "835fd0c3_50c312d0",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-24T23:27:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bfc17ad_eb35104e",
       "revId": "ec1db85e9c7dcc75d313ccf6c4ae12516077f091",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
