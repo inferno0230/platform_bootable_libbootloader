@@ -262,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "179202a1_e8554d24",
+        "filename": "gbl/libgbl/src/fastboot/boot_items.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-24T22:50:31Z",
+      "side": 1,
+      "message": "Having a standard prefix allow platform to manage these blob/files instead of by vendors code. In particular in fuchsia, components are not allowed to directly access commandline or bootconfig (the BootArg FIDL is being deprecated and no more use is allowed). The intended usage to let bootshim translate each entry into a corresponding ZBI item for component to access. In this case, bootshim will need to know which bootconfig entry is a bootloader file. I expect we eventually want to make a platform generic android-compatible-bootshim, where it should just forward whatever is appended instead of harcoding vendor/product specific file names. In this case we\u0027ll need a platform standard prefix. It\u0027s better to be a GBL standard because android can use it too and our developers don\u0027t have to remember adding custom prefix when running fastboot command. Only GBL+OS need to agree. vendor component access files via platform bootloader file service component, which transparently handles the standard prefix.",
+      "parentUuid": "dad2fff0_3d946fd3",
+      "range": {
+        "startLine": 196,
+        "startChar": 19,
+        "endLine": 196,
+        "endChar": 28
+      },
+      "revId": "c0b835093e095cb973130e194ddd54049556ea1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b623e6_edf8c2cd",
         "filename": "gbl/libgbl/src/fastboot/boot_items.rs",
         "patchSetId": 2
