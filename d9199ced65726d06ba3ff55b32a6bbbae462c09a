@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32337cb6_39582d9e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-24T21:04:52Z",
+      "side": 1,
+      "message": "Let\u0027s add a quick comment here that boot items *must* be ignored in locked mode since it grants essentially the same power as modifying the kernel image - and maybe mention that this should use the same lock check as verification as well just to make sure we don\u0027t forget later. It will be helpful to provide this context for future readers.",
+      "revId": "d9199ced65726d06ba3ff55b32a6bbbae462c09a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

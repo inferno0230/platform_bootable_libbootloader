@@ -238,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dad2fff0_3d946fd3",
+        "filename": "gbl/libgbl/src/fastboot/boot_items.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-24T21:04:52Z",
+      "side": 1,
+      "message": "But doesn\u0027t the fastboot caller need to provide the tag anyway? Allowing them to specify the full tag gives them more control, i.e. they could choose to do `fastboot oem gbl-add-staged-data gbl.blob.foo` if they want this namespacing, but they could also just do `fastboot oem gbl-add-staged-data foo` if that works better for their use case.\n\nForcing a prefix here adds one more dependency that has to agree on this naming (caller + GBL + OS) vs the raw tag only requires (caller + OS) to agree on the naming.",
+      "parentUuid": "be7b2ef4_e3456eb9",
+      "range": {
+        "startLine": 196,
+        "startChar": 19,
+        "endLine": 196,
+        "endChar": 28
+      },
+      "revId": "c0b835093e095cb973130e194ddd54049556ea1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b623e6_edf8c2cd",
         "filename": "gbl/libgbl/src/fastboot/boot_items.rs",
         "patchSetId": 2
@@ -344,6 +368,30 @@
       "side": 1,
       "message": "I worry this can be too easily misunderstood as adding additional bootconfig stored in  downloaded file. We\u0027ll add separate document for each GBL specific OEM command and explain the use in detail.",
       "parentUuid": "e826d564_e0be5ce7",
+      "range": {
+        "startLine": 1081,
+        "startChar": 17,
+        "endLine": 1081,
+        "endChar": 32
+      },
+      "revId": "c0b835093e095cb973130e194ddd54049556ea1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5de6d72_ae1dc7cc",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-24T21:04:52Z",
+      "side": 1,
+      "message": "Ack. My concern is that if we ever decide to expand, e.g. by adding a command that puts base64 data on the commandline instead, it makes the API awkward because the raw commands are explicit `add-cmdline`/`add-bootconfig` but the base64 extensions won\u0027t follow the same pattern.\n\nBut if you\u0027re pretty confident that we won\u0027t ever need those or you have in mind a good naming scheme that will make sense to a user, then we can leave it as-is.",
+      "parentUuid": "161d0381_fe022028",
       "range": {
         "startLine": 1081,
         "startChar": 17,
