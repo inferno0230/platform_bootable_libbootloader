@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b962e2d_b84bb506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-24T00:08:55Z",
+      "side": 1,
+      "message": "This is cool, I think it would be really useful! A few quick thoughts but I know this is still an early draft so no pressure to respond anytime soon",
+      "revId": "81f844b9feeaa93bf469972fc9987ac3da60b3cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea5c1fa8_c77e87ed",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-24T00:08:55Z",
+      "side": 1,
+      "message": "The `remaining_upload` part I think is only relevant for `upload()` (checking if there\u0027s any leftover bytes that didn\u0027t get uploaded properly) - this function can probably just check the result of `fb_impl.oem_list()` and send the corresponding OKAY/FAIL response.",
+      "range": {
+        "startLine": 990,
+        "startChar": 0,
+        "endLine": 996,
+        "endChar": 5
+      },
+      "revId": "81f844b9feeaa93bf469972fc9987ac3da60b3cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8804bfbb_eafa5227",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-24T00:08:55Z",
+      "side": 1,
+      "message": "I think this probably will have to be an `oem` command itself, we could make this current approach work in FFX but fastboot has no way to send arbitrary commands like this (i.e. `fastboot oemcmds` would just error out, it has to be `fastboot oem ...`)",
+      "range": {
+        "startLine": 1220,
+        "startChar": 8,
+        "endLine": 1220,
+        "endChar": 17
+      },
+      "revId": "81f844b9feeaa93bf469972fc9987ac3da60b3cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6fcaac_769b21c8",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-24T00:08:55Z",
+      "side": 1,
+      "message": "One interesting question is how we might extend this to allow devices to include their own custom oem commands in this list as well - but that\u0027s probably not super important since we\u0027re really concerned with standardization here i.e. oem commands that might apply across a variety of devices.\n\nSomewhat related: we actually have another couple oem commands in https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d912 (or rather, they will be oem commands after https://r.android.com/3817623 lands). The reason they are there instead of here is that they are specific to EFI (checking whether certain protocols exist) so they need to be in the `efi` build target, whereas `libgbl` is intended to be platform-agnostic. But it is quite awkward to have this split. I\u0027m not sure of a good way to unify them or be able to report them both cleanly at the moment unfortunately :(",
+      "revId": "81f844b9feeaa93bf469972fc9987ac3da60b3cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b60a41_cbdaf739",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-24T00:08:55Z",
+      "side": 1,
+      "message": "I would probably just make this a static array/slice and return it directly, we *should* have plenty of stack space but I\u0027m always a bit nervous about putting anything more than ~100 bytes on the stack in bootloaders",
+      "range": {
+        "startLine": 920,
+        "startChar": 36,
+        "endLine": 933,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1302a0de_7cddc9e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 916,
+                "startChar": 0,
+                "endLine": 936,
+                "endChar": 0
+              },
+              "replacement": "    fn all_variants() -\u003e \u0026\u0027static [OemCommands] {\n        \u0026[\n            Self::GblSyncTasks,\n            Self::GblEnableAsyncTask,\n            Self::GblDisableAsyncTask,\n            Self::GblUnsetDefaultBlock,\n            Self::GblSetDefaultBlock,\n            #[cfg(feature \u003d \"fuchsia\")]\n            Self::AddStagedBootloaderFile,\n            Self::GblPartitionInfo,\n            Self::GblAddCmdline,\n            Self::GblAddBootconfig,\n            #[cfg(feature \u003d \"gbl_dev\")]\n            Self::StackSmashDemo,\n        ]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "81f844b9feeaa93bf469972fc9987ac3da60b3cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
