@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d00ff8ca_d8140bd5",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-24T20:10:10Z",
+      "side": 1,
+      "message": "Thanks for providing the context!\n\n\u003e If the PVMFW buffer is just a temporary buffer for assembling the final data and not itself passed into the kernel at all, then it does seem odd to provide a specific BOOT_MEMORY buffer for it - i.e. it\u0027s an internal implementation detail, not anything the device should care about.\n\n\u003e IIUC the GENERAL_LOAD buffer is used if PVMFW isn\u0027t provided, would it make sense to just remove the PVMFW buffer and always use GENERAL_LOAD?\n\nThen this buffer is getting [referred](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/mod.rs;l\u003d311-314) by host DT. The reason we introduced a separate `BOOT_MEMORY` image is vendors want (we already know for sure they do) to provide pre-defined special memory area which then could be donated to their hypervisor via resource manager, so we cannot always rely on general load for that.\n\nThis \"special\" nature of this buffer also make me a bit concerned on carving out some temporary memory from it this way.\n\n@jakobvukalovic@google.com probably even better option could be building configuration before we put `pvmfw_bin` into prefix, so this space can be used as a temporary buffer while configuration is getting built. What do you think?",
+      "parentUuid": "1c97de24_c3f045f1",
+      "revId": "81a9590dfe8f2683597c00d970cc61d123170531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc11635f_52cdd0a1",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 1
