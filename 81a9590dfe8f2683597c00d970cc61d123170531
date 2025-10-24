@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c97de24_c3f045f1",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-24T17:40:18Z",
+      "side": 1,
+      "message": "Hmm it\u0027s a good question. If the PVMFW buffer is just a temporary buffer for assembling the final data and not itself passed into the kernel at all, then it does seem odd to provide a specific `BOOT_MEMORY` buffer for it - i.e. it\u0027s an internal implementation detail, not anything the device should care about.\n\nI don\u0027t think there\u0027s going to be any issues with increasing static memory - compared to how much memory the full OS requires, bootloaders take almost nothing so we should have a large amount available - my bigger concerns here are:\n\n1. added code complexity - not too bad here, but `static` and `cfg(...)` do make the code a little trickier\n2. no device workaround if we do ever exceed this preallocated buffer - whereas with `BOOT_MEMORY` the device can solve this by providing larger buffers\n\nIIUC the `GENERAL_LOAD` buffer [is used if PVMFW isn\u0027t provided](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/android_boot/load.rs;l\u003d634), would it make sense to just remove the PVMFW buffer and always use `GENERAL_LOAD`? Then we can skip the initial 0-length check and just offer the entire `output_buffer` (which will be `GENERAL_LOAD`) here:\n\n```\n// Offer the entire buffer - if this fails, the device can fix it by increasing\n// `GENERAL_LOAD` buffer size.\nlet handover_size \u003d ops.avf_read_vendor_dice_handover(output_buffer)?.len();\n\n// Looks like this needs to be at the end of the buffer? Move it if so, this\n// should be pretty cheap if it\u0027s just 1-2KiB.\nlet aligned_handover_start \u003d ...;\noutput_buffer.copy_within(..handover_size, aligned_handover_start);\n\nOk(output_buffer.split(aligned_handover_start))\n```",
+      "parentUuid": "d2b17e4e_15883c2d",
+      "revId": "81a9590dfe8f2683597c00d970cc61d123170531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc11635f_52cdd0a1",
         "filename": "gbl/libgbl/src/android_boot/avf.rs",
         "patchSetId": 1
