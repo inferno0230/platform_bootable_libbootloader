@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8823b41_279e1449",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-10-26T04:35:58Z",
+      "side": 1,
+      "message": "Do you think this is something we can add to `is_protected_command()` function.\nThis should make sure it is not overridden.\n\nhttps://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libfastboot/src/lib.rs;drc\u003ded1a22c818c9fb230a5323156f3ca70732dd9eec;l\u003d123",
+      "range": {
+        "startLine": 309,
+        "startChar": 5,
+        "endLine": 310,
+        "endChar": 47
+      },
+      "revId": "8641bb38096b780587a963a6dae6b951e0a55d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
