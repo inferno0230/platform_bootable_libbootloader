@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "358dd9f9_2f8b7b88",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1891721
+      },
+      "writtenOn": "2025-10-27T22:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea5c1fa8_c77e87ed",
+      "range": {
+        "startLine": 990,
+        "startChar": 0,
+        "endLine": 996,
+        "endChar": 5
+      },
+      "revId": "81f844b9feeaa93bf469972fc9987ac3da60b3cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8804bfbb_eafa5227",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69039f32_f5f05543",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1891721
+      },
+      "writtenOn": "2025-10-27T22:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8804bfbb_eafa5227",
+      "range": {
+        "startLine": 1220,
+        "startChar": 8,
+        "endLine": 1220,
+        "endChar": 17
+      },
+      "revId": "81f844b9feeaa93bf469972fc9987ac3da60b3cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e6fcaac_769b21c8",
@@ -77,6 +125,24 @@
       "writtenOn": "2025-10-24T00:08:55Z",
       "side": 1,
       "message": "One interesting question is how we might extend this to allow devices to include their own custom oem commands in this list as well - but that\u0027s probably not super important since we\u0027re really concerned with standardization here i.e. oem commands that might apply across a variety of devices.\n\nSomewhat related: we actually have another couple oem commands in https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d912 (or rather, they will be oem commands after https://r.android.com/3817623 lands). The reason they are there instead of here is that they are specific to EFI (checking whether certain protocols exist) so they need to be in the `efi` build target, whereas `libgbl` is intended to be platform-agnostic. But it is quite awkward to have this split. I\u0027m not sure of a good way to unify them or be able to report them both cleanly at the moment unfortunately :(",
+      "revId": "81f844b9feeaa93bf469972fc9987ac3da60b3cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd6c463_32676f53",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1891721
+      },
+      "writtenOn": "2025-10-27T22:04:33Z",
+      "side": 1,
+      "message": "Everything can be fixed with a trait 😂\n\nThe obvious idea is to have GblFastboot to include a slice or an ArrayVec (or some equivalent) of `impl OemCommand` and have that trait handle things like \"command_name\" etc.\n\nI\u0027ll experiment on that in a few and see if I can get it to work nicely.",
+      "parentUuid": "6e6fcaac_769b21c8",
       "revId": "81f844b9feeaa93bf469972fc9987ac3da60b3cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -118,6 +184,30 @@
           ]
         }
       ],
+      "revId": "81f844b9feeaa93bf469972fc9987ac3da60b3cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "095199ed_a55946f3",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1891721
+      },
+      "writtenOn": "2025-10-27T22:04:33Z",
+      "side": 1,
+      "message": "Fun fact, I tried having it as a static array/slice at one point and hit SOME lifetime issue (dont remember what) and then got distracted by the shiny ArrayVec type and decided to try that.",
+      "parentUuid": "e3b60a41_cbdaf739",
+      "range": {
+        "startLine": 920,
+        "startChar": 36,
+        "endLine": 933,
+        "endChar": 13
+      },
       "revId": "81f844b9feeaa93bf469972fc9987ac3da60b3cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
