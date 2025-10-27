@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "344c8919_5cdea583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-27T17:11:03Z",
+      "side": 1,
+      "message": "Code looks good to me. Letting other reviewer to look at MTE specific stuff.",
+      "revId": "709773650062f320dd6aec04ba15750fa26dfe61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0514e4b_2e7abb3f",
@@ -102,6 +119,47 @@
       "side": 1,
       "message": "I think we should keep them separated, or at least keep MTE state in its own method, because MTE is optional and ARM64-specific feature.",
       "parentUuid": "2c20c1e4_87225963",
+      "revId": "709773650062f320dd6aec04ba15750fa26dfe61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3674cff5_3f44813a",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-27T17:11:03Z",
+      "side": 1,
+      "message": "Optional: If you want to test the misc read error handling, you can use`storage[2].get_blk_io().unwrap().error \u003d Some(Error::Unsupported);` to inject custom IO error. It\u0027s only an one-time immediate error though. If you want to cover both read/write error, you can change [this](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libstorage/src/ram_block.rs;drc\u003dac55db56ffe7caf7e78904e0e83a2e8059c796aa;l\u003d37)  to be a vec/deque to make it an error trace if you think it\u0027s worthwhile.",
+      "range": {
+        "startLine": 2158,
+        "startChar": 7,
+        "endLine": 2158,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ac95076c_811cd96b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/mod.rs",
+              "range": {
+                "startLine": 2187,
+                "startChar": 0,
+                "endLine": 2187,
+                "endChar": 0
+              },
+              "replacement": "\n    #[test]\n    fn test_android_load_verify_fixup_mte_misc_read_error() {\n        let mut storage \u003d FakeGblOpsStorage::default();\n        storage.add_raw_device(c\"boot_a\", read_test_data(\"boot_v2_a.img\"));\n        storage.add_raw_device(c\"vbmeta_a\", read_test_data(\"vbmeta_v2_a.img\"));\n        storage.add_raw_device(c\"misc\", vec![0u8; 4 * 1024 * 1024]);\n        // Inject a read error for the misc partition.\n        storage.get_blk_io(c\"misc\").unwrap().borrow_mut().error \u003d Some(Error::Io(\"test error\"));\n\n        let mut ops \u003d default_test_gbl_ops(\u0026storage);\n        ops.memtag_info \u003d Some(Ok(Default::default()));\n        let mut mmm \u003d MiscMemtagMessage::default();\n        mmm.set_memtag_mode(MiscMemtagMode::Memtag);\n        // write_misc_memtag_message will fail due to the injected error.\n        assert!(write_misc_memtag_message(\u0026mut ops, mmm).is_err());\n\n        let mut load \u003d AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);\n        let (ramdisk, _, _, _) \u003d\n            android_load_verify_fixup(\u0026mut ops, slot(\u0027a\u0027), false, load.as_mut().into()).unwrap();\n        let bootconfig: Vec\u003c\u0026str\u003e \u003d extract_bootconfig(ramdisk).unwrap().split(\u0027\\n\u0027).collect();\n\n        // Since reading misc failed, the default \"arm64.nomte\" should be used.\n        assert!(\n            bootconfig.contains(\u0026\"arm64.nomte\"),\n            \"expected kernel cmdline to include: arm64.nomte\"\n        );\n    }\n"
+            }
+          ]
+        }
+      ],
       "revId": "709773650062f320dd6aec04ba15750fa26dfe61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
