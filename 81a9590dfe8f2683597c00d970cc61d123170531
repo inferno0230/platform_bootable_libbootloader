@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93de1f66_829123a5",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-10-27T14:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1207f383_ee17e4d9",
+      "revId": "81a9590dfe8f2683597c00d970cc61d123170531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2b17e4e_15883c2d",
@@ -71,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd56195_aa86f65f",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-10-27T14:34:06Z",
+      "side": 1,
+      "message": "IMO that\u0027s a good option, as the binary size will always be large enough to hold the handover temporarily.",
+      "parentUuid": "d00ff8ca_d8140bd5",
+      "revId": "81a9590dfe8f2683597c00d970cc61d123170531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc11635f_52cdd0a1",
@@ -88,6 +124,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb876114_15a5de37",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-10-27T14:34:06Z",
+      "side": 1,
+      "message": "As discussed, we will use the binary portion of the pvmfw buffer as temporary work buffer, before writing the binary into it.",
+      "parentUuid": "dc11635f_52cdd0a1",
+      "revId": "81a9590dfe8f2683597c00d970cc61d123170531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d2c0ee9_8a62f1d3",
@@ -101,6 +155,24 @@
       "writtenOn": "2025-10-24T15:31:08Z",
       "side": 1,
       "message": "Does OpenDice have any requirements on wrapped handover alignment? If so, we need to ensure it here. Right now it\u0027s random alignment.",
+      "revId": "81a9590dfe8f2683597c00d970cc61d123170531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f28a0f7_dcbc9f92",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-10-27T14:34:06Z",
+      "side": 1,
+      "message": "The opendice repo does not mention any special alignment requirements for the handover buffer.",
+      "parentUuid": "1d2c0ee9_8a62f1d3",
       "revId": "81a9590dfe8f2683597c00d970cc61d123170531",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
