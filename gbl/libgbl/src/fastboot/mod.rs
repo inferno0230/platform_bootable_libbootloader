@@ -13,6 +13,7 @@
 // limitations under the License.
 
 //! Fastboot backend for libgbl.
+extern crate alloc;
 
 #[cfg(feature = "fuchsia")]
 use crate::{
@@ -269,7 +270,7 @@ fn ptr_range_len(range: &Range<*const u8>) -> usize {
 /// * `P`: Type of `Self::buffer_pool` which implements [BufferPool].
 /// * `C`: Type of `Self::tasks` which implements [PinFutContainerTyped].
 /// * `F`: Type of [Future] stored by `Self::Tasks`.
-struct GblFastboot<'a, 'b, 'c, 'd, 'e, G, B, S, T, P, C, F>
+struct GblFastboot<'a, 'b, 'c, 'd, 'e, 'f, G, B, S, T, P, C, F>
 where
     G: GblOps<'a, 'e>,
     B: BlockIo,
@@ -294,6 +295,7 @@ where
     default_block: Option<usize>,
     boot_buffer: BootBuffer<'b>,
     result: GblFastbootResult,
+    vendor_oem_commands: ArrayVec<OemCommand<'f>, MAX_VENDOR_OEM_COMMANDS>,
     // Introduces marker type so that we can enforce constraint 'd <= min('b, 'c).
     // The constraint is expressed in the implementation block for the `FastbootImplementation`
     // trait.
@@ -301,9 +303,11 @@ where
     _get_image_buffer_lifetime: PhantomData<&'e ()>,
 }
 
+const MAX_VENDOR_OEM_COMMANDS: usize = 256;
+
 // See definition of [GblFastboot] for docs on lifetimes and generics parameters.
-impl<'a: 'c, 'b: 'c, 'c, 'd, 'e, G, B, S, T, P, C, F>
-    GblFastboot<'a, 'b, 'c, 'd, 'e, G, B, S, T, P, C, F>
+impl<'a: 'c, 'b: 'c, 'c, 'd, 'e, 'f, G, B, S, T, P, C, F>
+    GblFastboot<'a, 'b, 'c, 'd, 'e, 'f, G, B, S, T, P, C, F>
 where
     G: GblOps<'a, 'e>,
     B: BlockIo,
@@ -339,6 +343,7 @@ where
         tasks: &'d Shared<C>,
         buffer_pool: &'b Shared<P>,
         boot_buffer: BootBuffer<'b>,
+        vendor_oem_commands: ArrayVec<OemCommand<'f>, MAX_VENDOR_OEM_COMMANDS>,
     ) -> Self {
         Self {
             gbl_ops,
@@ -352,6 +357,8 @@ where
             default_block: None,
             boot_buffer,
             result: Default::default(),
+            // TODO!(put this as a parameter to new)
+            vendor_oem_commands: vendor_oem_commands,
             _tasks_context_lifetime: PhantomData,
             _get_image_buffer_lifetime: PhantomData,
         }
@@ -839,6 +846,41 @@ where
     }
 }
 
+/// Client response with a single packet no greater than 64 bytes. The first four bytes of the
+/// response are “OKAY”, “FAIL”, “DATA”, or “INFO”. Additional bytes may contain an (ascii)
+/// informative message.
+#[derive(PartialEq, Clone)]
+pub enum Reply<'a> {
+    /// INFO -> the remaining 60 bytes are an informative message (providing progress or diagnostic
+    /// messages).
+    Info(&'a str),
+    /// FAIL -> the requested command failed. The remaining 60 bytes of the response (if present)
+    /// provide a textual failure message to present to the user.
+    Fail(&'a str),
+    /// OKAY -> the requested command completed successfully.
+    Okay(&'a str),
+}
+
+const MAX_OEM_REPLIES: usize = 256;
+
+/// Represents a vendor-supplied OEM command
+pub struct OemCommand<'a> {
+    /// Name of the command
+    command_name: &'a str,
+    /// The function that is run by the command (can be a closure)
+    run: alloc::boxed::Box<dyn Fn() -> ArrayVec<Reply<'a>, MAX_OEM_REPLIES>>,
+}
+
+impl<'a> OemCommand<'a> {
+    /// Creates a new OemCommand
+    pub fn new(
+        command_name: &'a str,
+        run: alloc::boxed::Box<dyn Fn() -> ArrayVec<Reply<'a>, MAX_OEM_REPLIES>>,
+    ) -> Self {
+        Self { command_name, run }
+    }
+}
+
 #[derive(Copy, Clone)]
 enum OemCommands {
     GblSyncTasks,
@@ -933,17 +975,23 @@ impl OemCommands {
     }
 }
 
-async fn oem_list(mut responder: impl InfoSender) -> CommandResult<()> {
+async fn oem_list(
+    vendor_oem_commands: &[OemCommand<'_>],
+    mut responder: impl InfoSender,
+) -> CommandResult<()> {
     let variants = OemCommands::all_variants();
     for var in variants {
         responder.send_info(var.command_str()).await?;
+    }
+    for command in vendor_oem_commands {
+        responder.send_info(command.command_name).await?;
     }
     Ok(())
 }
 
 // See definition of [GblFastboot] for docs on lifetimes and generics parameters.
-impl<'a: 'c, 'b: 'c, 'c, 'e, G, B, S, T, P, C, F> FastbootImplementation
-    for GblFastboot<'a, 'b, 'c, '_, 'e, G, B, S, T, P, C, F>
+impl<'a: 'c, 'b: 'c, 'c, 'e, 'f, G, B, S, T, P, C, F> FastbootImplementation
+    for GblFastboot<'a, 'b, 'c, '_, 'e, 'f, G, B, S, T, P, C, F>
 where
     G: GblOps<'a, 'e>,
     B: BlockIo,
@@ -1132,55 +1180,81 @@ where
     ) -> CommandResult<()> {
         let mut args = cmd_str.split(' ');
         let cmd = args.next().ok_or("Missing command")?;
-        let oem_cmd: OemCommands =
-            cmd.parse().map_err(|_| Error::Other(Some("Command not found")))?;
-        match oem_cmd {
-            OemCommands::GblSyncTasks => self.oem_sync_tasks(responder).await,
-            OemCommands::GblEnableAsyncTask => {
-                self.enable_async_task = true;
-                Ok(())
+        if let Ok(oem_cmd) = cmd.parse() {
+            match oem_cmd {
+                OemCommands::GblSyncTasks => self.oem_sync_tasks(responder).await,
+                OemCommands::GblEnableAsyncTask => {
+                    self.enable_async_task = true;
+                    Ok(())
+                }
+                OemCommands::GblDisableAsyncTask => {
+                    self.enable_async_task = false;
+                    Ok(())
+                }
+                OemCommands::GblUnsetDefaultBlock => {
+                    self.default_block = None;
+                    Ok(())
+                }
+                OemCommands::GblSetDefaultBlock => {
+                    let id = next_arg_u64(&mut args)?.ok_or("Missing block device ID")?;
+                    let id = usize::try_from(id)?;
+                    self.disks.get(id).ok_or("Out of range")?;
+                    self.default_block = Some(id.try_into()?);
+                    responder
+                        .send_formatted_info(|f| {
+                            write!(f, "Default block device: {id:#x}").unwrap()
+                        })
+                        .await?;
+                    Ok(())
+                }
+                #[cfg(feature = "fuchsia")]
+                OemCommands::AddStagedBootloaderFile => {
+                    let file_name = next_arg(&mut args).ok_or("Missing file name")?;
+                    self.add_staged_bootloader_file(file_name).await?;
+                    Ok(())
+                }
+                OemCommands::GblPartitionInfo => self.oem_dump_partition_info(responder).await,
+                OemCommands::GblAddCmdline => {
+                    self.check_unlocked()?;
+                    let arg = next_arg(&mut args).ok_or("Missing cmdline arg")?;
+                    Ok(self
+                        .boot_item_container()?
+                        .append_item(BootItem::Cmdline, arg.as_bytes())?)
+                }
+                OemCommands::GblAddBootconfig => {
+                    self.check_unlocked()?;
+                    let arg = next_arg(&mut args).ok_or("Missing bootconfig arg")?;
+                    Ok(self
+                        .boot_item_container()?
+                        .append_item(BootItem::Bootconfig, arg.as_bytes())?)
+                }
+                #[cfg(feature = "gbl_dev")]
+                OemCommands::StackSmashDemo => {
+                    smash::stack_smash_demo(self.gbl_ops);
+                    Err("Stack smash demo failed to restart system".into())
+                }
+                OemCommands::ListCommands => oem_list(&self.vendor_oem_commands, responder).await,
             }
-            OemCommands::GblDisableAsyncTask => {
-                self.enable_async_task = false;
-                Ok(())
+        } else {
+            for command in &self.vendor_oem_commands {
+                if command.command_name == cmd {
+                    let replies = (command.run)();
+                    for reply in replies {
+                        match reply {
+                            Reply::Okay(okay) => {
+                                responder.send_okay(okay).await?;
+                                return Ok(());
+                            }
+                            Reply::Info(info) => responder.send_info(info).await?,
+                            Reply::Fail(fail) => {
+                                return Err(fail.into());
+                            }
+                        }
+                    }
+                    return Ok(());
+                }
             }
-            OemCommands::GblUnsetDefaultBlock => {
-                self.default_block = None;
-                Ok(())
-            }
-            OemCommands::GblSetDefaultBlock => {
-                let id = next_arg_u64(&mut args)?.ok_or("Missing block device ID")?;
-                let id = usize::try_from(id)?;
-                self.disks.get(id).ok_or("Out of range")?;
-                self.default_block = Some(id.try_into()?);
-                responder
-                    .send_formatted_info(|f| write!(f, "Default block device: {id:#x}").unwrap())
-                    .await?;
-                Ok(())
-            }
-            #[cfg(feature = "fuchsia")]
-            OemCommands::AddStagedBootloaderFile => {
-                let file_name = next_arg(&mut args).ok_or("Missing file name")?;
-                self.add_staged_bootloader_file(file_name).await?;
-                Ok(())
-            }
-            OemCommands::GblPartitionInfo => self.oem_dump_partition_info(responder).await,
-            OemCommands::GblAddCmdline => {
-                self.check_unlocked()?;
-                let arg = next_arg(&mut args).ok_or("Missing cmdline arg")?;
-                Ok(self.boot_item_container()?.append_item(BootItem::Cmdline, arg.as_bytes())?)
-            }
-            OemCommands::GblAddBootconfig => {
-                self.check_unlocked()?;
-                let arg = next_arg(&mut args).ok_or("Missing bootconfig arg")?;
-                Ok(self.boot_item_container()?.append_item(BootItem::Bootconfig, arg.as_bytes())?)
-            }
-            #[cfg(feature = "gbl_dev")]
-            OemCommands::StackSmashDemo => {
-                smash::stack_smash_demo(self.gbl_ops);
-                Err("Stack smash demo failed to restart system".into())
-            }
-            OemCommands::ListCommands => oem_list(responder).await,
+            Err("Command not found".into())
         }
     }
 
@@ -1296,7 +1370,8 @@ pub trait GblTcpStream: TcpStream {
 /// * `'a`: Lifetime of [GblOps].
 /// * `'b`: Lifetime of `download_buffers`.
 /// * `'c`: Lifetime of `tasks`.
-pub async fn run_gbl_fastboot<'a: 'c, 'b: 'c, 'c, 'd>(
+/// * `'e`: Lifetime of `vendor_oem_commands`.
+pub async fn run_gbl_fastboot<'a: 'c, 'b: 'c, 'c, 'd, 'e>(
     gbl_ops: &mut impl GblOps<'a, 'd>,
     buffer_pool: &'b Shared<impl BufferPool>,
     tasks: impl PinFutContainer<'c> + 'c,
@@ -1304,10 +1379,19 @@ pub async fn run_gbl_fastboot<'a: 'c, 'b: 'c, 'c, 'd>(
     usb: Option<impl GblUsbTransport>,
     tcp: Option<impl GblTcpStream>,
     boot_buffer: BootBuffer<'b>,
+    vendor_oem_commands: ArrayVec<OemCommand<'e>, MAX_VENDOR_OEM_COMMANDS>,
 ) -> GblFastbootResult {
     let tasks = tasks.into();
     let disks = gbl_ops.disks();
-    let mut fb = GblFastboot::new(gbl_ops, disks, Task::run, &tasks, buffer_pool, boot_buffer);
+    let mut fb = GblFastboot::new(
+        gbl_ops,
+        disks,
+        Task::run,
+        &tasks,
+        buffer_pool,
+        boot_buffer,
+        vendor_oem_commands,
+    );
     fb.run(local, usb, tcp).await;
     fb.result
 }
@@ -1328,13 +1412,14 @@ pub async fn run_gbl_fastboot<'a: 'c, 'b: 'c, 'c, 'd>(
 /// * `buffer_pool`: An implementation of [BufferPool].
 /// * `usb`: An optional implementation of [GblUsbTransport].
 /// * `tcp`: An optional implementation of [GblTcpStream].
-pub async fn run_gbl_fastboot_stack<'a, 'b, const N: usize>(
+pub async fn run_gbl_fastboot_stack<'a, 'b, 'c, const N: usize>(
     gbl_ops: &mut impl GblOps<'a, 'b>,
     buffer_pool: impl BufferPool,
     local: Option<impl LocalSession>,
     usb: Option<impl GblUsbTransport>,
     tcp: Option<impl GblTcpStream>,
     boot_buffer: BootBuffer<'_>,
+    vendor_oem_commands: ArrayVec<OemCommand<'c>, MAX_VENDOR_OEM_COMMANDS>,
 ) -> GblFastbootResult {
     let buffer_pool = buffer_pool.into();
     // Creates N worker tasks.
@@ -1356,7 +1441,15 @@ pub async fn run_gbl_fastboot_stack<'a, 'b, const N: usize>(
     let mut tasks: [_; N] = tasks.each_mut().map(|v| unsafe { Pin::new_unchecked(v) });
     let tasks = PinFutSlice::new(&mut tasks[..]).into();
     let disks = gbl_ops.disks();
-    let mut fb = GblFastboot::new(gbl_ops, disks, Task::run, &tasks, &buffer_pool, boot_buffer);
+    let mut fb = GblFastboot::new(
+        gbl_ops,
+        disks,
+        Task::run,
+        &tasks,
+        &buffer_pool,
+        boot_buffer,
+        vendor_oem_commands,
+    );
     fb.run(local, usb, tcp).await;
     fb.result
 }
@@ -1528,8 +1621,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
         check_var(
             &mut gbl_fb,
             FakeGblOps::GBL_TEST_VAR,
@@ -1550,8 +1650,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
 
         // Check different semantics
         check_var(&mut gbl_fb, "partition-size", "boot_a", "0x2000");
@@ -1613,8 +1720,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
 
         let mut logger = TestVarSender(vec![]);
         block_on(gbl_fb.get_var_all(&mut logger)).unwrap();
@@ -1685,8 +1799,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
 
         let mut logger = TestVarSender(vec![]);
         block_on(gbl_fb.get_var_all(&mut logger)).unwrap();
@@ -1737,8 +1858,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
 
         // Missing mandatory block device ID for raw block partition.
         assert!(fetch(&mut gbl_fb, "//0/0".into(), 0, 0).is_err());
@@ -1788,8 +1916,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
 
         let off = 512;
         let size = 512;
@@ -1831,8 +1966,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
 
         let expect_boot_a = include_bytes!("../../../libstorage/test/boot_a.bin");
         let expect_boot_b = include_bytes!("../../../libstorage/test/boot_b.bin");
@@ -1912,8 +2054,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
 
         let expect_boot_a = include_bytes!("../../../libstorage/test/boot_a.bin");
         let expect_boot_b = include_bytes!("../../../libstorage/test/boot_b.bin");
@@ -1963,8 +2112,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
 
         let download = sparse.to_vec();
         let resp: TestResponder = Default::default();
@@ -1994,8 +2150,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
 
         // It should not attempt to write boot_a or boot_b partitions since there is a partition
         // of exact match.
@@ -2031,8 +2194,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
         let tasks = gbl_fb.tasks();
         let resp: TestResponder = Default::default();
 
@@ -2084,8 +2254,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
         let tasks = gbl_fb.tasks();
         let resp: TestResponder = Default::default();
 
@@ -2142,8 +2319,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
         let tasks = gbl_fb.tasks();
         let resp: TestResponder = Default::default();
 
@@ -2167,8 +2351,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
         let tasks = gbl_fb.tasks();
         let resp: TestResponder = Default::default();
 
@@ -2215,8 +2406,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
         let resp: TestResponder = Default::default();
         // Erases "raw_0".
         block_on(gbl_fb.erase("raw_0", &resp)).unwrap();
@@ -2237,8 +2435,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
         let tasks = gbl_fb.tasks();
         let resp: TestResponder = Default::default();
 
@@ -2262,8 +2467,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
         let resp: TestResponder = Default::default();
 
         // Erases "raw_0_a/b"
@@ -2309,8 +2521,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
         let resp: TestResponder = Default::default();
 
         let boot_a = include_bytes!("../../../libstorage/test/boot_a.bin");
@@ -2367,8 +2586,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
         let resp: TestResponder = Default::default();
         // Missing block device ID.
         assert!(block_on(oem(&mut gbl_fb, "gbl-set-default-block ", &resp)).is_err());
@@ -2387,8 +2613,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
         let tasks = gbl_fb.tasks();
         let resp: TestResponder = Default::default();
 
@@ -2423,8 +2656,15 @@ pub(crate) mod test {
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
-        let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let mut gbl_fb = GblFastboot::new(
+            &mut gbl_ops,
+            parts,
+            Task::run,
+            &tasks,
+            &dl_buffers,
+            boot_buffer,
+            ArrayVec::new(),
+        );
         let tasks = gbl_fb.tasks();
         let resp: TestResponder = Default::default();
 
@@ -2629,6 +2869,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -2659,6 +2900,7 @@ pub(crate) mod test {
             None::<&SharedTestListener>,
             None::<&SharedTestListener>,
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert!(gbl_ops.rebooted);
@@ -2684,6 +2926,7 @@ pub(crate) mod test {
                 Some(usb),
                 Some(tcp),
                 Default::default(),
+                ArrayVec::new(),
             ));
 
             listener.add_usb_input(b"oem gbl-enable-async-task");
@@ -2759,6 +3002,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         let buffer = gbl_ops.get_zbi_bootloader_files_buffer_aligned().unwrap();
@@ -2790,6 +3034,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -2825,6 +3070,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -2855,6 +3101,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -2949,6 +3196,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3061,6 +3309,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3102,6 +3351,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3136,6 +3386,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3181,6 +3432,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3221,6 +3473,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3266,6 +3519,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3302,6 +3556,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3347,6 +3602,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
         assert_eq!(res.last_set_active_slot, Some(slot_ch));
 
@@ -3406,6 +3662,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3438,6 +3695,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3465,6 +3723,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3501,6 +3760,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             load_buffer.as_mut().into(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3573,6 +3833,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3613,6 +3874,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3657,6 +3919,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3700,6 +3963,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         // The out-of-range errors should be caught before async task is launched.
@@ -3748,6 +4012,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             (&mut load_buffer[..]).into(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3831,6 +4096,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             (&mut load_buffer[..]).into(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3874,6 +4140,7 @@ pub(crate) mod test {
             None::<&SharedTestListener>,
             None::<&SharedTestListener>,
             Default::default(),
+            ArrayVec::new(),
         ));
     }
 
@@ -3894,6 +4161,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3931,6 +4199,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -3979,6 +4248,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -4020,6 +4290,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -4050,6 +4321,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -4085,6 +4357,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -4121,6 +4394,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -4180,6 +4454,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
         assert_eq!(
             listener.usb_out_queue(),
@@ -4235,6 +4510,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
         assert_eq!(
             listener.usb_out_queue(),
@@ -4281,6 +4557,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
         assert_eq!(
             listener.usb_out_queue(),
@@ -4324,6 +4601,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
         assert_eq!(
             listener.usb_out_queue(),
@@ -4367,6 +4645,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -4411,6 +4690,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             Default::default(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -4450,6 +4730,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             (&mut general[..]).into(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(
@@ -4499,6 +4780,7 @@ pub(crate) mod test {
             Some(usb),
             Some(tcp),
             (&mut general[..]).into(),
+            ArrayVec::new(),
         ));
 
         assert_eq!(

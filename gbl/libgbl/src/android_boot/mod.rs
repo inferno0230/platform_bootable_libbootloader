@@ -13,6 +13,7 @@
 // limitations under the License.
 
 //! Android boot support.
+extern crate alloc;
 
 use crate::{
     constants::{Partition, FDT_ALIGNMENT},
@@ -21,7 +22,8 @@ use crate::{
     },
     fastboot::{
         boot_items::BootItemContainer, run_gbl_fastboot, run_gbl_fastboot_stack, BufferPool,
-        GblFastbootResult, GblTcpStream, GblUsbTransport, LoadedImageInfo, PinFutContainer, Shared,
+        GblFastbootResult, GblTcpStream, GblUsbTransport, LoadedImageInfo, OemCommand,
+        PinFutContainer, Reply, Shared,
     },
     gbl_avb::{ArrayMaxParts, ArrayMaxRequestedParts},
     gbl_println,
@@ -30,6 +32,7 @@ use crate::{
     slots::Slot,
     GblOps, Result,
 };
+use arrayvec::ArrayVec;
 use avb::IoError;
 use bootparams::{
     bootconfig::{extract_bootconfig, BootConfigBuilder},
@@ -489,8 +492,17 @@ where
         'a: 'c,
         'd: 'c,
     {
-        *self.result =
-            run_gbl_fastboot(self.ops, buffer_pool, tasks, local, usb, tcp, self.boot_buffer).await;
+        *self.result = run_gbl_fastboot(
+            self.ops,
+            buffer_pool,
+            tasks,
+            local,
+            usb,
+            tcp,
+            self.boot_buffer,
+            ArrayVec::new(),
+        )
+        .await;
     }
 
     /// Runs fastboot with N pre-allocated async worker tasks.
@@ -524,6 +536,17 @@ where
             arr[i] = v;
         }
         let bufs = &mut arr[..];
+        let cmd = OemCommand::new(
+            "foobar",
+            alloc::boxed::Box::new(|| {
+                let mut res = ArrayVec::new();
+                res.push(Reply::Info("barbaz"));
+                res.push(Reply::Info("bazfiz"));
+                res
+            }),
+        );
+        let mut cmds = ArrayVec::new();
+        cmds.push(cmd);
         *self.result = block_on(run_gbl_fastboot_stack::<N>(
             self.ops,
             bufs,
@@ -531,6 +554,7 @@ where
             usb,
             tcp,
             self.boot_buffer,
+            cmds,
         ));
     }
 }

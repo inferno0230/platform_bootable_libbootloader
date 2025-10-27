@@ -55,8 +55,8 @@ pub(crate) const GETVAR_ALL_FILTER: &'static [&'static str] = &[
 ];
 
 // See definition of [GblFastboot] for docs on lifetimes and generics parameters.
-impl<'a: 'c, 'b: 'c, 'c, 'd, 'e, G, B, S, T, P, C, F>
-    GblFastboot<'a, 'b, 'c, 'd, 'e, G, B, S, T, P, C, F>
+impl<'a: 'c, 'b: 'c, 'c, 'd, 'e, 'f, G, B, S, T, P, C, F>
+    GblFastboot<'a, 'b, 'c, 'd, 'e, 'f, G, B, S, T, P, C, F>
 where
     G: GblOps<'a, 'e>,
     B: BlockIo,
