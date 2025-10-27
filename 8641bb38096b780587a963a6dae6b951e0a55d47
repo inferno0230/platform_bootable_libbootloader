@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa1c138_81139d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-27T15:56:37Z",
+      "side": 1,
+      "message": "Looks great thank you!",
+      "revId": "8641bb38096b780587a963a6dae6b951e0a55d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8823b41_279e1449",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-10-26T04:35:58Z",
       "side": 1,
       "message": "Do you think this is something we can add to `is_protected_command()` function.\nThis should make sure it is not overridden.\n\nhttps://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libfastboot/src/lib.rs;drc\u003ded1a22c818c9fb230a5323156f3ca70732dd9eec;l\u003d123",
+      "range": {
+        "startLine": 309,
+        "startChar": 5,
+        "endLine": 310,
+        "endChar": 47
+      },
+      "revId": "8641bb38096b780587a963a6dae6b951e0a55d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf34854_eef27127",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-27T15:56:37Z",
+      "side": 1,
+      "message": "Currently we\u0027re only protecting commands that would break GBL fastboot if they were overridden. We can extend this list if more commands of this critical nature come up, but these test commands are utilities for vendor purposes so if they want to override them we should allow them to.",
+      "parentUuid": "f8823b41_279e1449",
       "range": {
         "startLine": 309,
         "startChar": 5,
