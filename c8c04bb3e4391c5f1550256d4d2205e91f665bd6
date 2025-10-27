@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b5740b0_60cac9d7",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-27T22:22:09Z",
+      "side": 1,
+      "message": "`verify_data` should have all the loaded partitions data (including k-partitions) loaded by fake avb flow. So worth adding some prints here to understand which partitions got loaded.",
+      "revId": "c8c04bb3e4391c5f1550256d4d2205e91f665bd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d621fe5d_a595580d",
         "filename": "gbl/libgbl/src/android_boot/vboot.rs",
         "patchSetId": 1
