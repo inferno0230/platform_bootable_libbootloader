@@ -269,7 +269,7 @@ fn ptr_range_len(range: &Range<*const u8>) -> usize {
 /// * `P`: Type of `Self::buffer_pool` which implements [BufferPool].
 /// * `C`: Type of `Self::tasks` which implements [PinFutContainerTyped].
 /// * `F`: Type of [Future] stored by `Self::Tasks`.
-struct GblFastboot<'a, 'b, 'c, 'd, 'e, G, B, S, T, P, C, F>
+struct GblFastboot<'a, 'b, 'c, 'd, 'e, 'f, G, B, S, T, P, C, F>
 where
     G: GblOps<'a, 'e>,
     B: BlockIo,
@@ -294,6 +294,7 @@ where
     default_block: Option<usize>,
     boot_buffer: BootBuffer<'b>,
     result: GblFastbootResult,
+    vendor_oem_commands: &'f [&'f dyn OemCommand],
     // Introduces marker type so that we can enforce constraint 'd <= min('b, 'c).
     // The constraint is expressed in the implementation block for the `FastbootImplementation`
     // trait.
@@ -302,8 +303,8 @@ where
 }
 
 // See definition of [GblFastboot] for docs on lifetimes and generics parameters.
-impl<'a: 'c, 'b: 'c, 'c, 'd, 'e, G, B, S, T, P, C, F>
-    GblFastboot<'a, 'b, 'c, 'd, 'e, G, B, S, T, P, C, F>
+impl<'a: 'c, 'b: 'c, 'c, 'd, 'e, 'f, G, B, S, T, P, C, F>
+    GblFastboot<'a, 'b, 'c, 'd, 'e, 'f, G, B, S, T, P, C, F>
 where
     G: GblOps<'a, 'e>,
     B: BlockIo,
@@ -352,6 +353,8 @@ where
             default_block: None,
             boot_buffer,
             result: Default::default(),
+            // TODO!(put this as a parameter to new)
+            vendor_oem_commands: &[&EchoCommand {}],
             _tasks_context_lifetime: PhantomData,
             _get_image_buffer_lifetime: PhantomData,
         }
@@ -839,6 +842,43 @@ where
     }
 }
 
+/// Client response with a single packet no greater than 64 bytes. The first four bytes of the
+/// response are “OKAY”, “FAIL”, “DATA”, or “INFO”. Additional bytes may contain an (ascii)
+/// informative message.
+#[derive(PartialEq, Clone)]
+pub enum Reply<'a> {
+    /// INFO -> the remaining 60 bytes are an informative message (providing progress or diagnostic
+    /// messages).
+    Info(&'a str),
+    /// FAIL -> the requested command failed. The remaining 60 bytes of the response (if present)
+    /// provide a textual failure message to present to the user.
+    Fail(&'a str),
+    /// OKAY -> the requested command completed successfully.
+    Okay(&'a str),
+}
+
+/// Generic trait for OEM commands
+pub trait OemCommand {
+    /// Command name
+    fn command_name(&self) -> &'static str;
+    /// Execute the command
+    fn execute(&self) -> &[Reply];
+}
+
+//TODO!(remove this example command)
+/// Example command
+pub struct EchoCommand {}
+
+impl OemCommand for EchoCommand {
+    fn command_name(&self) -> &'static str {
+        "echocommand"
+    }
+
+    fn execute(&self) -> &[Reply] {
+        &[Reply::Info("foo"), Reply::Info("bar"), Reply::Info("baz")]
+    }
+}
+
 #[derive(Copy, Clone)]
 enum OemCommands {
     GblSyncTasks,
@@ -933,17 +973,23 @@ impl OemCommands {
     }
 }
 
-async fn oem_list(mut responder: impl InfoSender) -> CommandResult<()> {
+async fn oem_list(
+    vendor_oem_commands: &[&dyn OemCommand],
+    mut responder: impl InfoSender,
+) -> CommandResult<()> {
     let variants = OemCommands::all_variants();
     for var in variants {
         responder.send_info(var.command_str()).await?;
+    }
+    for command in vendor_oem_commands {
+        responder.send_info((*command).command_name()).await?;
     }
     Ok(())
 }
 
 // See definition of [GblFastboot] for docs on lifetimes and generics parameters.
-impl<'a: 'c, 'b: 'c, 'c, 'e, G, B, S, T, P, C, F> FastbootImplementation
-    for GblFastboot<'a, 'b, 'c, '_, 'e, G, B, S, T, P, C, F>
+impl<'a: 'c, 'b: 'c, 'c, 'e, 'f, G, B, S, T, P, C, F> FastbootImplementation
+    for GblFastboot<'a, 'b, 'c, '_, 'e, 'f, G, B, S, T, P, C, F>
 where
     G: GblOps<'a, 'e>,
     B: BlockIo,
@@ -1132,55 +1178,81 @@ where
     ) -> CommandResult<()> {
         let mut args = cmd_str.split(' ');
         let cmd = args.next().ok_or("Missing command")?;
-        let oem_cmd: OemCommands =
-            cmd.parse().map_err(|_| Error::Other(Some("Command not found")))?;
-        match oem_cmd {
-            OemCommands::GblSyncTasks => self.oem_sync_tasks(responder).await,
-            OemCommands::GblEnableAsyncTask => {
-                self.enable_async_task = true;
-                Ok(())
+        if let Ok(oem_cmd) = cmd.parse() {
+            match oem_cmd {
+                OemCommands::GblSyncTasks => self.oem_sync_tasks(responder).await,
+                OemCommands::GblEnableAsyncTask => {
+                    self.enable_async_task = true;
+                    Ok(())
+                }
+                OemCommands::GblDisableAsyncTask => {
+                    self.enable_async_task = false;
+                    Ok(())
+                }
+                OemCommands::GblUnsetDefaultBlock => {
+                    self.default_block = None;
+                    Ok(())
+                }
+                OemCommands::GblSetDefaultBlock => {
+                    let id = next_arg_u64(&mut args)?.ok_or("Missing block device ID")?;
+                    let id = usize::try_from(id)?;
+                    self.disks.get(id).ok_or("Out of range")?;
+                    self.default_block = Some(id.try_into()?);
+                    responder
+                        .send_formatted_info(|f| {
+                            write!(f, "Default block device: {id:#x}").unwrap()
+                        })
+                        .await?;
+                    Ok(())
+                }
+                #[cfg(feature = "fuchsia")]
+                OemCommands::AddStagedBootloaderFile => {
+                    let file_name = next_arg(&mut args).ok_or("Missing file name")?;
+                    self.add_staged_bootloader_file(file_name).await?;
+                    Ok(())
+                }
+                OemCommands::GblPartitionInfo => self.oem_dump_partition_info(responder).await,
+                OemCommands::GblAddCmdline => {
+                    self.check_unlocked()?;
+                    let arg = next_arg(&mut args).ok_or("Missing cmdline arg")?;
+                    Ok(self
+                        .boot_item_container()?
+                        .append_item(BootItem::Cmdline, arg.as_bytes())?)
+                }
+                OemCommands::GblAddBootconfig => {
+                    self.check_unlocked()?;
+                    let arg = next_arg(&mut args).ok_or("Missing bootconfig arg")?;
+                    Ok(self
+                        .boot_item_container()?
+                        .append_item(BootItem::Bootconfig, arg.as_bytes())?)
+                }
+                #[cfg(feature = "gbl_dev")]
+                OemCommands::StackSmashDemo => {
+                    smash::stack_smash_demo(self.gbl_ops);
+                    Err("Stack smash demo failed to restart system".into())
+                }
+                OemCommands::ListCommands => oem_list(&self.vendor_oem_commands, responder).await,
             }
-            OemCommands::GblDisableAsyncTask => {
-                self.enable_async_task = false;
-                Ok(())
+        } else {
+            for command in self.vendor_oem_commands {
+                if (*command).command_name() == cmd {
+                    let replies = command.execute();
+                    for reply in replies {
+                        match reply {
+                            Reply::Okay(okay) => {
+                                responder.send_okay(okay).await?;
+                                return Ok(());
+                            }
+                            Reply::Info(info) => responder.send_info(info).await?,
+                            Reply::Fail(fail) => {
+                                return Err(fail.into());
+                            }
+                        }
+                    }
+                    return Ok(());
+                }
             }
-            OemCommands::GblUnsetDefaultBlock => {
-                self.default_block = None;
-                Ok(())
-            }
-            OemCommands::GblSetDefaultBlock => {
-                let id = next_arg_u64(&mut args)?.ok_or("Missing block device ID")?;
-                let id = usize::try_from(id)?;
-                self.disks.get(id).ok_or("Out of range")?;
-                self.default_block = Some(id.try_into()?);
-                responder
-                    .send_formatted_info(|f| write!(f, "Default block device: {id:#x}").unwrap())
-                    .await?;
-                Ok(())
-            }
-            #[cfg(feature = "fuchsia")]
-            OemCommands::AddStagedBootloaderFile => {
-                let file_name = next_arg(&mut args).ok_or("Missing file name")?;
-                self.add_staged_bootloader_file(file_name).await?;
-                Ok(())
-            }
-            OemCommands::GblPartitionInfo => self.oem_dump_partition_info(responder).await,
-            OemCommands::GblAddCmdline => {
-                self.check_unlocked()?;
-                let arg = next_arg(&mut args).ok_or("Missing cmdline arg")?;
-                Ok(self.boot_item_container()?.append_item(BootItem::Cmdline, arg.as_bytes())?)
-            }
-            OemCommands::GblAddBootconfig => {
-                self.check_unlocked()?;
-                let arg = next_arg(&mut args).ok_or("Missing bootconfig arg")?;
-                Ok(self.boot_item_container()?.append_item(BootItem::Bootconfig, arg.as_bytes())?)
-            }
-            #[cfg(feature = "gbl_dev")]
-            OemCommands::StackSmashDemo => {
-                smash::stack_smash_demo(self.gbl_ops);
-                Err("Stack smash demo failed to restart system".into())
-            }
-            OemCommands::ListCommands => oem_list(responder).await,
+            Err("Command not found".into())
         }
     }
 
