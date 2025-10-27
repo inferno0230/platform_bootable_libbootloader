@@ -16,6 +16,24 @@
       "message": "nit: we\u0027re not updating host DT here, so a bit outdated comment",
       "revId": "89890f95109796187d16b6b052ffc55116460453",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6bb1f2_591c2070",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-10-27T15:11:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6329f6db_116964af",
+      "revId": "89890f95109796187d16b6b052ffc55116460453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
