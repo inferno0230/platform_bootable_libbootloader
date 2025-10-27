@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8593795a_e3c66429",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-27T22:17:07Z",
+      "side": 1,
+      "message": "Here we check for partition existence before adding it to the list for `libavb` to load / verify (not applicable to fake AVB flow). Could you add some prints around here to ensure kpartitions are successfully discovered detected by GBL.\n\nNote: partition name is including slot here, so GBL tries to discover `kboot_a`, not just `kboot`.",
+      "revId": "c8c04bb3e4391c5f1550256d4d2205e91f665bd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
