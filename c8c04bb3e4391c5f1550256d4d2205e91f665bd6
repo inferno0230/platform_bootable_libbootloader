@@ -16,6 +16,41 @@
       "message": "Here we check for partition existence before adding it to the list for `libavb` to load / verify (not applicable to fake AVB flow). Could you add some prints around here to ensure kpartitions are successfully discovered detected by GBL.\n\nNote: partition name is including slot here, so GBL tries to discover `kboot_a`, not just `kboot`.",
       "revId": "c8c04bb3e4391c5f1550256d4d2205e91f665bd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d621fe5d_a595580d",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-27T22:19:30Z",
+      "side": 1,
+      "message": "Here we\u0027re step away to do the fake AVB verification which will load all the partitions from the `names` array or fail. I recommend you to add some prints here as well to understand the problem.",
+      "fixSuggestions": [
+        {
+          "fixId": "3e1b90b2_907142fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/vboot.rs",
+              "range": {
+                "startLine": 236,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": "    let mut avb_ops \u003d GblAvbOps::new(ops, Some(slot_index), \u0026ArrayMaxParts::new(), false);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c8c04bb3e4391c5f1550256d4d2205e91f665bd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
