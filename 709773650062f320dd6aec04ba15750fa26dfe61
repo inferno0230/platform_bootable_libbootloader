@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0514e4b_2e7abb3f",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-27T11:55:05Z",
+      "side": 1,
+      "message": "Do you think it\u0027s possible to avoid FW providing one shot MTE statuses to GBL and keep only `memtag_enabled` and `memtag_kernel_enabled` flags? MTE must be enabled at XBL, so vendors still need to rely on `misc` structures to understand the MTE status before GBL started so they can:\n\n1. Clear one shot status inside `misc` in their XBL implementation, so GBL has nothing to do with that.\n2. Just consider the flags and keep `misc` untouched, so rely on GBL clearing one shots.\n\nAs long as I see for both these cases they can combine their internal state into single flag since from GBL perspective there isn\u0027t any difference between `memtag_enabled` and `memtag_enabled_once` situations.\n\nWhat do you think?",
+      "revId": "709773650062f320dd6aec04ba15750fa26dfe61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3244bb8_51419efb",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_control_protocol.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-27T11:55:05Z",
+      "side": 1,
+      "message": "Do you think we can avoid having a structure with number of boolean fields and use set of flags instead? For example like [here](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libefi_types/defs/protocols/gbl_efi_avb_protocol.h;l\u003d37-43).\n\nThis will be a bit easier to maintain backwards compatibility and better inlined with the rest of GBL protocols.",
+      "revId": "709773650062f320dd6aec04ba15750fa26dfe61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c20c1e4_87225963",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_control_protocol.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-27T11:55:05Z",
+      "side": 1,
+      "message": "Do you think we can merge this with `get_slot_count` into something a bit more generic like:\n\n```\nEfiStatus (*get_device_configuration)(struct GblEfiBootControlProtocol* self,\n                                      /* out */ uint8_t* slot_count,\n                                      /* out */ GblEfiControlConfigurationFlags* flags);\n```\n\nI\u0027m thinking of reusing this for other purposes such as obtaining `kaslr` and `rng-seed` status to be provided by GBL in the near future.",
+      "revId": "709773650062f320dd6aec04ba15750fa26dfe61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
