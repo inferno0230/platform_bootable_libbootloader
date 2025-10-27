@@ -63,6 +63,30 @@
       },
       "revId": "8641bb38096b780587a963a6dae6b951e0a55d47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "750657d9_d4349369",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-10-27T18:20:21Z",
+      "side": 1,
+      "message": "Leaving unprotected for now.",
+      "parentUuid": "2bf34854_eef27127",
+      "range": {
+        "startLine": 309,
+        "startChar": 5,
+        "endLine": 310,
+        "endChar": 47
+      },
+      "revId": "8641bb38096b780587a963a6dae6b951e0a55d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
