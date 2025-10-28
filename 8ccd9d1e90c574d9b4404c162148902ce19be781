@@ -40,6 +40,30 @@
       ],
       "revId": "8ccd9d1e90c574d9b4404c162148902ce19be781",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43c4d37_338bf7a1",
+        "filename": "gbl/MODULE.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-28T01:49:27Z",
+      "side": 1,
+      "message": "Done. I see. Good to know.",
+      "parentUuid": "68532735_f34270e9",
+      "range": {
+        "startLine": 59,
+        "startChar": 22,
+        "endLine": 59,
+        "endChar": 33
+      },
+      "revId": "8ccd9d1e90c574d9b4404c162148902ce19be781",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
