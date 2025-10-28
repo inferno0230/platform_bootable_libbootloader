@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f6124b8_bde767cf",
+        "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_control_protocol.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-28T02:44:35Z",
+      "side": 1,
+      "message": "I was talking about bit fields like:\n```c\nstruct {\n   int flag1 : 1;\n   int flag2 : 1;\n};\n```\n\nbut I get your point that big flag constants (`1 \u003c\u003c \u003coffset\u003e`) are more maintainable in terms of keeping the data size fixed.",
+      "parentUuid": "0bad6e9e_16eb2936",
+      "revId": "709773650062f320dd6aec04ba15750fa26dfe61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c20c1e4_87225963",
         "filename": "gbl/libefi_types/defs/protocols/gbl_efi_boot_control_protocol.h",
         "patchSetId": 10
