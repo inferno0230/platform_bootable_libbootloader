@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68532735_f34270e9",
+        "filename": "gbl/MODULE.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2025-10-28T00:55:05Z",
+      "side": 1,
+      "message": "nit: \n\nPerhaps use https://cs.android.com/android/kernel/superproject/+/common-android-mainline:prebuilts/kernel-build-tools/sysroots/x86_64-unknown-linux-musl/ instead?\n\nThe one in build-tools is controlled by the Android platform build team, while the one in kernel-build-tools is controlled by us (the Systems team).",
+      "range": {
+        "startLine": 59,
+        "startChar": 22,
+        "endLine": 59,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d753886_1dac39d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/MODULE.bazel",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "    path \u003d \"prebuilts/kernel-build-tools/sysroots/x86_64-unknown-linux-musl\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8ccd9d1e90c574d9b4404c162148902ce19be781",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
