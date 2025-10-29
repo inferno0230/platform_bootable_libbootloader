@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64231852_ec30e814",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-29T17:10:32Z",
+      "side": 1,
+      "message": "New files fixed after rebase. Need code review vote again.",
+      "revId": "92407660fa7f94316d9dac0fce7804aa7485f22c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
