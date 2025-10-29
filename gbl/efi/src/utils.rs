@@ -60,7 +60,7 @@ pub fn get_device_path<'a>(
 }
 
 /// Helper function to get the loaded image path.
-pub fn loaded_image_path(entry: &EfiEntry) -> Result<DevicePathText> {
+pub fn loaded_image_path(entry: &EfiEntry) -> Result<DevicePathText<'_>> {
     get_device_path(
         entry,
         entry
