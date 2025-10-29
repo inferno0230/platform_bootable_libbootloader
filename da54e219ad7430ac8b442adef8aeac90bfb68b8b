@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc068eb1_d8d70d47",
+        "filename": "gbl/libbootimg/mkbootimg/include/bootimg/bootimg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-10-29T23:30:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9a72c4ce_da92351f",
+      "revId": "da54e219ad7430ac8b442adef8aeac90bfb68b8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f162949_b07ebb0b",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-10-29T01:20:19Z",
       "side": 1,
       "message": "If we actually need to use BSD here, we should update the [LICENSE note](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/README.md;l\u003d256) in the GBL README and include the full text, similar to `LICENSES/Apache-2.0` and `LICENSES/BSD-2-Clause`, to stay consistent with other licenses. After that, we can remove the inline license text link from this file.",
+      "revId": "da54e219ad7430ac8b442adef8aeac90bfb68b8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2cd6cf_6b5d4c84",
+        "filename": "gbl/libbootimg/mkbootimg/include/bootimg/bootimg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-10-29T23:30:19Z",
+      "side": 1,
+      "message": "I\u0027ve switched the license to Apache which should solve the issue. No need to distribute as BSD as you\u0027ve noted.",
+      "parentUuid": "2f162949_b07ebb0b",
       "revId": "da54e219ad7430ac8b442adef8aeac90bfb68b8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
