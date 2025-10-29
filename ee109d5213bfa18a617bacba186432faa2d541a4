@@ -1,0 +1,160 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462f2f07_60c7d9b9",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-29T19:38:00Z",
+      "side": 1,
+      "message": "nit: update docs",
+      "range": {
+        "startLine": 75,
+        "startChar": 31,
+        "endLine": 75,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "046a0eca_8bbd79b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "        /// Reads up to `out.len()` number bytes from the TCP connection.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ee109d5213bfa18a617bacba186432faa2d541a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7adfd040_44453621",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-29T19:38:00Z",
+      "side": 1,
+      "message": "Do we still need to maintain a running count of `curr` and `recv_size`? It looks like we always return as soon as we get the first packet now rather than advancing the buffer",
+      "range": {
+        "startLine": 398,
+        "startChar": 12,
+        "endLine": 398,
+        "endChar": 34
+      },
+      "revId": "ee109d5213bfa18a617bacba186432faa2d541a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a4b2fb_f0c87d90",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-29T19:38:00Z",
+      "side": 1,
+      "message": "Do we want to check the timeout here? Even if it\u0027s expired at this point we have the packet already, we might as well return it",
+      "range": {
+        "startLine": 414,
+        "startChar": 20,
+        "endLine": 414,
+        "endChar": 42
+      },
+      "revId": "ee109d5213bfa18a617bacba186432faa2d541a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31b7041_b00ccfb6",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-29T19:38:00Z",
+      "side": 1,
+      "message": "Is it possible to get here?",
+      "range": {
+        "startLine": 420,
+        "startChar": 8,
+        "endLine": 420,
+        "endChar": 21
+      },
+      "revId": "ee109d5213bfa18a617bacba186432faa2d541a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5c37e74_8a26a0b2",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-29T19:38:00Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 107,
+        "startChar": 54,
+        "endLine": 107,
+        "endChar": 63
+      },
+      "revId": "ee109d5213bfa18a617bacba186432faa2d541a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d832968_ac8b37b1",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-29T19:38:00Z",
+      "side": 1,
+      "message": "Do we need to clear `self.remaining_packet` if this call fails? I\u0027m wondering if the TCP connection gets re-established it will cause problems to have this data leftover.",
+      "range": {
+        "startLine": 211,
+        "startChar": 57,
+        "endLine": 211,
+        "endChar": 58
+      },
+      "revId": "ee109d5213bfa18a617bacba186432faa2d541a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
