@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a72c4ce_da92351f",
+        "filename": "gbl/libbootimg/mkbootimg/include/bootimg/bootimg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-29T01:27:24Z",
+      "side": 1,
+      "message": "Sorry, missed this [change](https://googleplex-android-review.git.corp.google.com/c/platform/system/tools/mkbootimg/+/36540142). It\u0027s actually used to be BSD-3, and now dual-licensed. Which actually means we can re-destribute it here under Apache 2.0 to avoid additional license notes? What do you think?",
+      "parentUuid": "dd50dac6_ba92ff8f",
+      "revId": "da54e219ad7430ac8b442adef8aeac90bfb68b8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f162949_b07ebb0b",
         "filename": "gbl/libbootimg/mkbootimg/include/bootimg/bootimg.h",
         "patchSetId": 3
