@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd50dac6_ba92ff8f",
+        "filename": "gbl/libbootimg/mkbootimg/include/bootimg/bootimg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-29T01:20:19Z",
+      "side": 1,
+      "message": "We publish GBL protocols (and some related code) under both Apache/BSD-2 since they are expected to be copied by vendors to their FWs (related note in GBL [README](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/README.md;l\u003d256)). But I assume this isn\u0027t the case for this file. The original [header](https://cs.android.com/android/platform/superproject/main/+/main:system/tools/mkbootimg/include/bootimg/bootimg.h) is under the AOSP license, so I guess we should follow the same here, so use Apache 2.0 as the vast majority of GBL code base.\n\nCould you please share why do we need it to be published under BSD3?",
+      "revId": "da54e219ad7430ac8b442adef8aeac90bfb68b8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f162949_b07ebb0b",
+        "filename": "gbl/libbootimg/mkbootimg/include/bootimg/bootimg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-10-29T01:20:19Z",
+      "side": 1,
+      "message": "If we actually need to use BSD here, we should update the [LICENSE note](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/README.md;l\u003d256) in the GBL README and include the full text, similar to `LICENSES/Apache-2.0` and `LICENSES/BSD-2-Clause`, to stay consistent with other licenses. After that, we can remove the inline license text link from this file.",
+      "revId": "da54e219ad7430ac8b442adef8aeac90bfb68b8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
