@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d046c421_38f23c76",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-29T21:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "462f2f07_60c7d9b9",
+      "range": {
+        "startLine": 75,
+        "startChar": 31,
+        "endLine": 75,
+        "endChar": 63
+      },
+      "revId": "ee109d5213bfa18a617bacba186432faa2d541a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7adfd040_44453621",
@@ -55,6 +79,30 @@
       "writtenOn": "2025-10-29T19:38:00Z",
       "side": 1,
       "message": "Do we still need to maintain a running count of `curr` and `recv_size`? It looks like we always return as soon as we get the first packet now rather than advancing the buffer",
+      "range": {
+        "startLine": 398,
+        "startChar": 12,
+        "endLine": 398,
+        "endChar": 34
+      },
+      "revId": "ee109d5213bfa18a617bacba186432faa2d541a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a77f728_9648e7d2",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-29T21:15:53Z",
+      "side": 1,
+      "message": "We need to make sure to receive non-zero amount of data for return. This is so that we can keep the timeout check effective.",
+      "parentUuid": "7adfd040_44453621",
       "range": {
         "startLine": 398,
         "startChar": 12,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "627a2968_d00106cd",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-29T21:15:53Z",
+      "side": 1,
+      "message": "Done. Removed",
+      "parentUuid": "11a4b2fb_f0c87d90",
+      "range": {
+        "startLine": 414,
+        "startChar": 20,
+        "endLine": 414,
+        "endChar": 42
+      },
+      "revId": "ee109d5213bfa18a617bacba186432faa2d541a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d31b7041_b00ccfb6",
@@ -101,6 +173,30 @@
       "writtenOn": "2025-10-29T19:38:00Z",
       "side": 1,
       "message": "Is it possible to get here?",
+      "range": {
+        "startLine": 420,
+        "startChar": 8,
+        "endLine": 420,
+        "endChar": 21
+      },
+      "revId": "ee109d5213bfa18a617bacba186432faa2d541a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e005efc_bbe9b6a6",
+        "filename": "gbl/efi/src/net.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-29T21:15:53Z",
+      "side": 1,
+      "message": "Done. If user passes an empty slice, we return trivial success Ok(0). Updated doc.",
+      "parentUuid": "d31b7041_b00ccfb6",
       "range": {
         "startLine": 420,
         "startChar": 8,
@@ -134,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37334c4_9bd88fe8",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-29T21:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5c37e74_8a26a0b2",
+      "range": {
+        "startLine": 107,
+        "startChar": 54,
+        "endLine": 107,
+        "endChar": 63
+      },
+      "revId": "ee109d5213bfa18a617bacba186432faa2d541a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d832968_ac8b37b1",
@@ -147,6 +267,30 @@
       "writtenOn": "2025-10-29T19:38:00Z",
       "side": 1,
       "message": "Do we need to clear `self.remaining_packet` if this call fails? I\u0027m wondering if the TCP connection gets re-established it will cause problems to have this data leftover.",
+      "range": {
+        "startLine": 211,
+        "startChar": 57,
+        "endLine": 211,
+        "endChar": 58
+      },
+      "revId": "ee109d5213bfa18a617bacba186432faa2d541a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe0f299_0f02b2a6",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-29T21:15:53Z",
+      "side": 1,
+      "message": "The TcpStream is intended for one connection only. If transport errors, the intended usage is to abort the connection, re-listen a new TCP session and make a new TcpStream",
+      "parentUuid": "0d832968_ac8b37b1",
       "range": {
         "startLine": 211,
         "startChar": 57,
