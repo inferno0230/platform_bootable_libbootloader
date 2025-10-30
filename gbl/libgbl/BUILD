@@ -73,6 +73,7 @@ rust_library(
         "@gbl//liberror",
         "@gbl//libfastboot",
         "@gbl//libfdt",
+        "@gbl//libfit",
         "@gbl//libmisc",
         "@gbl//libopendice",
         "@gbl//libprofile",
