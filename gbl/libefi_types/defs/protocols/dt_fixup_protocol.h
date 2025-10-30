@@ -30,8 +30,7 @@
 #ifndef __EFI_DT_FIXUP_PROTOCOL_H__
 #define __EFI_DT_FIXUP_PROTOCOL_H__
 
-#include "gbl_protocol_utils.h"
-#include "types.h"
+#include "../types.h"
 
 static const uint64_t EFI_DT_FIXUP_PROTOCOL_REVISION =
     GBL_PROTOCOL_REVISION(1, 0);

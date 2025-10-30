@@ -26,7 +26,7 @@
 #ifndef __RANDOM_NUMBER_GENERATOR_PROTOCOL__
 #define __RANDOM_NUMBER_GENERATOR_PROTOCOL__
 
-#include "types.h"
+#include "../types.h"
 
 typedef EfiGuid EfiRngAlgorithm;
 typedef struct EfiRngProtocol EfiRngProtocol;

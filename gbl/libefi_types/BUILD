@@ -32,10 +32,21 @@ genrule(
     cmd = "touch $(OUTS)",
 )
 
+# In order to let downstream firmware reuse these headers easily, don't assume any include path.
+# This allows people to incorporate these headers into their codebase more flexibly, as they can
+# import these headers into their codebase under a subdirectory.
+# Running these headers without include path through bindgen also ensures that the relative path
+# between each files are resolved correctly.
 cc_library(
-    name = "efi_c_headers",
+    name = "efi_c_headers_for_export",
     srcs = [":bindgen_noop_cc"],
     hdrs = glob(["defs/**/*.h"]),
+    visibility = ["//visibility:private"],
+)
+
+cc_library(
+    name = "efi_c_headers",
+    deps = ["efi_c_headers_for_export"],
     includes = ["defs"],
 )
 
@@ -78,7 +89,7 @@ rust_bindgen(
 
 use zerocopy::{Immutable, IntoBytes, FromBytes, KnownLayout, Unaligned};""",
     ],
-    cc_lib = ":efi_c_headers",
+    cc_lib = ":efi_c_headers_for_export",
     clang_flags = [
         "-I{}".format(LLVM_PREBUILTS_C_INCLUDE),
         "-nostdinc",

@@ -26,8 +26,7 @@
 #ifndef __GBL_EFI_DEBUG_PROTOCOL_H__
 #define __GBL_EFI_DEBUG_PROTOCOL_H__
 
-#include <gbl_protocol_utils.h>
-#include <types.h>
+#include "../types.h"
 
 static const uint64_t GBL_EFI_DEBUG_PROTOCOL_REVISION =
     GBL_PROTOCOL_REVISION(0, 2);
