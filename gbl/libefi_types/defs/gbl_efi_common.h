@@ -26,7 +26,7 @@
 #ifndef __GBL_EFI_COMMON_H__
 #define __GBL_EFI_COMMON_H__
 
-#include <types.h>
+#include "types.h"
 
 #define GBL_EFI_VENDOR_GUID                                     \
   EfiGuid {                                                     \
