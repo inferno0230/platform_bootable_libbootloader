@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce1915b_ce82e558",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-30T19:44:36Z",
+      "side": 1,
+      "message": "Looks great thank you!",
+      "revId": "16e1f5a20834802a489aef7d273e34cb6d698059",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d71ce2_4b7005c7",
+        "filename": "gbl/libefi_types/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-30T19:44:36Z",
+      "side": 1,
+      "message": "optional: `uefi` might also be a fairly common directory name in projects that are incorporating GBL which may also lead to name collisions. Something more specific such as `gbl_uefi` would be much less likely to cause problems, but if you think `uefi` works better I won\u0027t block on it either way",
+      "range": {
+        "startLine": 89,
+        "startChar": 22,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4155e2e6_2affa761",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/BUILD",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "    header \u003d \"include/gbl_uefi/efi.h\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "16e1f5a20834802a489aef7d273e34cb6d698059",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
