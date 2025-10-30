@@ -288,7 +288,7 @@ impl super::private::SlotGet for SlotBlock<BootloaderControl> {
 }
 
 impl Manager for SlotBlock<BootloaderControl> {
-    fn slots_iter(&self) -> SlotIterator<'_> {
+    fn slots_iter(&self) -> SlotIterator {
         SlotIterator::new(self)
     }
 
