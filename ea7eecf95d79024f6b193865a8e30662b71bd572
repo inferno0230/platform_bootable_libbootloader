@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59b958f7_833035c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-30T17:39:04Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure I follow sorry - wouldn\u0027t the proposed approach still allow arbitrary location without global pollution of namespace? To clarify I\u0027m thinking of this:\n\n1. GBL moves all C headers to a subdir, e.g. `gbl_uefi/`\n2. This subdir becomes the GBL source root - all #includes are relative to it\n\nTo import GBL headers, an external project would:\n\n1. Copy `gbl_uefi/` wherever they want - let\u0027s say `lib/uefi/gbl_uefi/`\n2. Add `-I lib/uefi/` to the compiler commandline",
+      "parentUuid": "957a7d6b_a1d27b57",
+      "revId": "ea7eecf95d79024f6b193865a8e30662b71bd572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7aadd2ad_1503ac44",
         "filename": "gbl/libefi_types/defs/protocols/block_io_protocol.h",
         "patchSetId": 2
