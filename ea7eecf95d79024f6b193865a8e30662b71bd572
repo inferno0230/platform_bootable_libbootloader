@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "782999cb_0ace2a97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-30T17:24:37Z",
+      "side": 1,
+      "message": "Yeah. When working on littlekernel, my concern with adding ipath `-I path/to/gbl/defs/` is that this risk clobbering the include namespace. `#include \u003ctypes.h\u003e` could find files under other include path with the same name.\n\n@zhangkelvin@google.com what do you think?\n\nI think adding an additional directory level to avoid cluttering the include namespace sounds good. When we import these headers to littlekernel, we also put it under a sub-dir like `include/uefi/types.h` and firmware include these with `#include \u003cuefi/types.h\u003e`.\nThe reason we do this is to organize the imported headers in one place, and to avoid cluttering the include namespace.\nShould we go this path, I hope we just call the directory `uefi` so the LK side migration would be mostly painless.",
+      "parentUuid": "bf518dea_d646f137",
+      "revId": "ea7eecf95d79024f6b193865a8e30662b71bd572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7aadd2ad_1503ac44",
         "filename": "gbl/libefi_types/defs/protocols/block_io_protocol.h",
         "patchSetId": 2
