@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf518dea_d646f137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-30T16:08:56Z",
+      "side": 1,
+      "message": "I appreciate and agree with the idea that we should make porting these files as easy as possible, but in my experience it\u0027s much more common \u0026 standard to add an include path to the compiler flags when bringing in a chunk of code like this. e.g. projects don\u0027t need to manually adjust all these include paths in the .h files, they would just add `-I path/to/gbl/defs/` to their compiler commandline.\n\nAdditionally, pretty much everything I find online recommends against using `../` in include paths - I think this can have unexpected effects since if the file is not found locally this path will be applied to *all* the other search paths, so if a file is moved it might unexpectedly match against a totally other directory and cause confusion.\n\nHowever, I do think that something like `#include \"types.h\"` as we have now is too generic and also likely to cause collisions with existing code when imported to another codebase. What would you think about keeping paths relative to a root dir, but adding some additional directories to reduce the risk of collision? e.g. maybe something like:\n\n```\n`gbl/`\n  `libefi_types/`\n    `gbl_uefi_defs/`\n      `types.h`\n      `protocols/`\n        ... protocol files ...\n```\n\nInclude directives then are relative to `libefi_types` but now `gbl_uefi_defs/` provides an additional \"namespace\" dir and looks like:\n\n```\n#include \"gbl_uefi_defs/protocols/gbl_efi_fastboot_transport.h\"\n#include \"gbl_uefi_defs/types.h\"\n```",
+      "revId": "ea7eecf95d79024f6b193865a8e30662b71bd572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aadd2ad_1503ac44",
+        "filename": "gbl/libefi_types/defs/protocols/block_io_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-30T16:08:56Z",
+      "side": 1,
+      "message": "We should continue to include `gbl_protocol_utils.h` in these files when we use definitions from that header (i.e. don\u0027t rely on transitive include from `types.h`: https://google.github.io/styleguide/cppguide.html#Include_What_You_Use)",
+      "revId": "ea7eecf95d79024f6b193865a8e30662b71bd572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
