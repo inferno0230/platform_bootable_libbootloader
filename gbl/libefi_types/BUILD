@@ -35,8 +35,8 @@ genrule(
 cc_library(
     name = "efi_c_headers",
     srcs = [":bindgen_noop_cc"],
-    hdrs = glob(["defs/**/*.h"]),
-    includes = ["defs"],
+    hdrs = glob(["include/**/*.h"]),
+    includes = ["include"],
 )
 
 # TODO(b/443135241): Use --new-type-alias for bitmask typedef consts, e.g GblEfiAvbBootColor
@@ -86,7 +86,7 @@ use zerocopy::{Immutable, IntoBytes, FromBytes, KnownLayout, Unaligned};""",
         "-x",
         "c++",
     ],
-    header = "defs/efi.h",
+    header = "include/uefi/efi.h",
 )
 
 # Copy the generated source to "src/defs.rs" in the output assembly, so that libefi can include it
