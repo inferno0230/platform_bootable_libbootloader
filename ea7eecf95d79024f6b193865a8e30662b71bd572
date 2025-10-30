@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "957a7d6b_a1d27b57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-10-30T17:28:29Z",
+      "side": 1,
+      "message": "I prefer go with this patch, where all include path are relative. Then downstream vendors can organize include directories in any arbitrary ways.\n\n\u003e to add an include path to the compiler flags when bringing in a chunk of code like this\n\nIt\u0027s common to organize include files in a library-named subdir though. E.g. `#include \u003cuefi/types.h\u003e` . Current structure of upstream GBL source make this difficult. And exposing types.h to global namespace(`#include \u003ctypes.h\u003e`) is an instant pollution.",
+      "parentUuid": "782999cb_0ace2a97",
+      "revId": "ea7eecf95d79024f6b193865a8e30662b71bd572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7aadd2ad_1503ac44",
         "filename": "gbl/libefi_types/defs/protocols/block_io_protocol.h",
         "patchSetId": 2
