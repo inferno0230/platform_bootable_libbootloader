@@ -20,13 +20,14 @@ extern crate alloc;
 extern crate libc;
 
 use arrayvec::ArrayVec;
-use core::ffi::{c_int, CStr};
+use core::ffi::{c_int, c_void, CStr};
 use core::mem::size_of;
 use core::slice::{from_raw_parts, from_raw_parts_mut};
 use liberror::{Error, Result};
 use libfdt_bindgen::{
-    fdt_add_subnode_namelen, fdt_create_empty_tree, fdt_del_node, fdt_get_property, fdt_header,
-    fdt_move, fdt_setprop, fdt_setprop_placeholder, fdt_strerror, fdt_subnode_offset_namelen,
+    fdt_add_subnode_namelen, fdt_create_empty_tree, fdt_del_node, fdt_first_subnode,
+    fdt_get_property, fdt_header, fdt_move, fdt_setprop, fdt_setprop_placeholder, fdt_strerror,
+    fdt_subnode_offset_namelen,
 };
 use libufdt_bindgen::ufdt_apply_multioverlay;
 use safemath::SafeNum;
@@ -34,7 +35,8 @@ use zerocopy::{FromBytes, Immutable, IntoBytes, KnownLayout, Ref};
 
 /// Fdt header structure size.
 pub const FDT_HEADER_SIZE: usize = size_of::<FdtHeader>();
-const MAXIMUM_OVERLAYS_TO_APPLY: usize = 16;
+/// Number of maxium devicetree overlays
+pub const MAXIMUM_OVERLAYS_TO_APPLY: usize = 16;
 const MAXIMUM_OVERLAYS_ERROR_MSG: &str = "At most 16 overlays are supported to apply at a time";
 
 /// Standard FDT property names
@@ -293,14 +295,101 @@ impl<'a, T: AsRef<[u8]> + 'a> Fdt<T> {
         }
     }
 
+    /// Wrapper for fdt_stringlist_count
+    fn fdt_stringlist_count(&self, node_offset: usize, name: &CStr) -> Result<c_int> {
+        // SAFETY:
+        // * `self.0` is guaranteed to be a proper fdt header reference
+        // * `node_offset` must be a valid offset to the node for which the property is to be
+        // *  read from `self.0` fdt buffer
+        let count: c_int = unsafe {
+            libfdt_bindgen::fdt_stringlist_count(
+                self.0.as_ref().as_ptr() as *const c_void,
+                node_offset.try_into()?,
+                name.to_bytes_with_nul().as_ptr() as *const _,
+            )
+        };
+
+        if count < 0 {
+            Err(map_result(count).unwrap_err())
+        } else {
+            Ok(count)
+        }
+    }
+
+    /// Iterator based implementation of fdt_stringlist_get()
+    pub fn get_property_stringlist(
+        &self,
+        node_offset: usize,
+        name: &CStr,
+    ) -> Result<impl Iterator<Item = &CStr>> {
+        match self.fdt_stringlist_count(node_offset, name) {
+            Ok(_count) => {
+                let prop = self.get_property_by_offset(node_offset, name)?;
+                Ok(prop
+                    .split_inclusive(|v| *v == 0)
+                    .map(|v| CStr::from_bytes_until_nul(v).unwrap()))
+            }
+
+            Err(e) => Err(e),
+        }
+    }
+
     /// Treat the property value as a u32 and return it.
     pub fn get_property_u32(&self, path: &str, name: &CStr) -> Result<u32> {
         let bytes = self.get_property(path, name)?;
         Ok(u32::from_be_bytes(bytes.try_into().map_err(|_| Error::Other(Some("not a u32 value")))?))
     }
 
+    /// Get a property from an existing node with the given node offset.
+    pub fn get_property_by_offset(&self, node_offset: usize, name: &CStr) -> Result<&'a [u8]> {
+        let mut len: c_int = 0;
+        // SAFETY:
+        // * `self.0` is guaranteed to be a proper fdt header reference
+        // * `node_offset` must be a valid offset to the node for which the property is to be
+        // *  read from `self.0` fdt buffer
+        let ptr = unsafe {
+            fdt_get_property(
+                self.0.as_ref().as_ptr() as *const c_void,
+                node_offset.try_into()?,
+                name.to_bytes_with_nul().as_ptr() as *const _,
+                &mut len,
+            )
+        };
+        // SAFETY: On error, `fdt_get_property` returns NULL and sets `len` to an error
+        // value. On success, it returns a pointer to a `const struct fdt_property`
+        // containing a byte array pointed to by `v.data`, with its length in `v.len`.
+        // The length is in big-endian byte order, so we convert it before using it.
+        match unsafe { ptr.as_ref() } {
+            // SAFETY: Buffer returned by API from libfdt_c.
+            Some(v) => Ok(unsafe {
+                from_raw_parts(
+                    v.data.as_ptr() as *const u8,
+                    u32::from_be(v.len).try_into().or(Err(Error::Other(None)))?,
+                )
+            }),
+            _ => Err(map_result(len).unwrap_err()),
+        }
+    }
+
+    /// Get first subnode from an existing node.
+    pub fn get_first_subnode(&self, node_offset: usize) -> Result<c_int> {
+        // SAFETY:
+        // * `self.0` is guaranteed to be a proper fdt header reference
+        // * `node_offset` must be a valid offset to the node for which the property is to be
+        // *  read from `self.0` fdt buffer
+        let node_offset = unsafe {
+            fdt_first_subnode(self.0.as_ref().as_ptr() as *const c_void, node_offset.try_into()?)
+        };
+
+        if node_offset < 0 {
+            Err(map_result(node_offset).unwrap_err())
+        } else {
+            Ok(node_offset)
+        }
+    }
+
     /// Find the offset of a node by a given node path.
-    fn find_node(&self, path: &str) -> Result<c_int> {
+    pub fn find_node(&self, path: &str) -> Result<c_int> {
         let mut curr: c_int = 0;
         for name in path.split('/') {
             if name.len() == 0 {
@@ -599,6 +688,30 @@ mod test {
 
         // Non eixsts
         assert!(fdt.get_property("/", c"non-existent").is_err());
+    }
+
+    #[test]
+    fn test_get_property_by_offset() {
+        let init = include_bytes!("../test/data/base.dtb").to_vec();
+        let mut fdt_buf = vec![0u8; init.len()];
+        let fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
+
+        let node_offset = fdt.find_node("/dev-2/dev-2.2/dev-2.2.1").unwrap();
+
+        assert_eq!(
+            CStr::from_bytes_with_nul(
+                fdt.get_property_by_offset(node_offset.try_into().unwrap(), c"property-1").unwrap()
+            )
+            .unwrap()
+            .to_str()
+            .unwrap(),
+            "dev-2.2.1-property-1"
+        );
+
+        // Non eixsts
+        assert!(fdt
+            .get_property_by_offset(node_offset.try_into().unwrap(), c"non-existent")
+            .is_err());
     }
 
     #[test]
@@ -924,5 +1037,65 @@ mod test {
 
         dt.shrink_to_fit().unwrap();
         dt.header_ref().unwrap();
+    }
+
+    #[test]
+    fn test_get_property_stringlist() {
+        let init = include_bytes!("../test/data/base.dtb").to_vec();
+        let mut fdt_buf = vec![0u8; init.len()];
+        let fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
+        let string_list = vec!["Str1", "Str2", "Str3"];
+        let mut fdt_string_list: Vec<&str> = vec![];
+
+        let valid_prop_node_offset = fdt.find_node("/dev-4").unwrap();
+        let invalid_prop_node_offset = fdt.find_node("/dev-2/dev-2.2/dev-2.2.1").unwrap();
+        let non_exist_prop_node_offset = fdt.find_node("/").unwrap();
+        let invalid_node_offset = usize::MAX;
+
+        let string_iter = fdt
+            .get_property_stringlist(valid_prop_node_offset.try_into().unwrap(), c"property-1")
+            .unwrap();
+
+        for str in string_iter {
+            fdt_string_list.push(str.to_str().unwrap());
+        }
+        assert_eq!(string_list, fdt_string_list);
+        // Not a valid stringlist
+        assert!(fdt
+            .get_property_stringlist(invalid_prop_node_offset.try_into().unwrap(), c"property-2")
+            .is_err());
+        // Non exists
+        assert!(fdt
+            .get_property_stringlist(
+                non_exist_prop_node_offset.try_into().unwrap(),
+                c"non-existent"
+            )
+            .is_err());
+        // Invalid node
+        assert!(fdt.get_property_stringlist(invalid_node_offset, c"invalid-property").is_err());
+    }
+
+    #[test]
+    fn test_find_node() {
+        let init = include_bytes!("../test/data/base.dtb").to_vec();
+        let mut fdt_buf = vec![0u8; init.len()];
+        let fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
+
+        assert!(fdt.find_node("/dev-4").is_ok());
+        assert!(fdt.find_node("/non-existent").is_err());
+    }
+
+    #[test]
+    fn test_get_first_subnode() {
+        let init = include_bytes!("../test/data/base.dtb").to_vec();
+        let mut fdt_buf = vec![0u8; init.len()];
+        let mut fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
+
+        let mut node_offset = fdt.find_node("/dev-2/dev-2.2").unwrap();
+        assert!(fdt.get_first_subnode(node_offset.try_into().unwrap()).is_ok());
+
+        fdt.delete_node("/dev-2/dev-2.2/dev-2.2.1").unwrap();
+        node_offset = fdt.find_node("/dev-2/dev-2.2").unwrap();
+        assert!(fdt.get_first_subnode(node_offset.try_into().unwrap()).is_err());
     }
 }
