@@ -1,0 +1,201 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fdee5e8_98451acb",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-31T21:53:08Z",
+      "side": 1,
+      "message": "nit: I\u0027m not sure it makes any difference with `u8` but IIUC if a type support both `Copy` and `Clone` it\u0027s usually better to use `Copy` (here, `copy_from_slice()`) as it may potentially be more efficient.",
+      "range": {
+        "startLine": 580,
+        "startChar": 23,
+        "endLine": 580,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "56c63bb1_42664d70",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfastboot/src/lib.rs",
+              "range": {
+                "startLine": 580,
+                "startChar": 0,
+                "endLine": 581,
+                "endChar": 0
+              },
+              "replacement": "        out[..to_read].copy_from_slice(this);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acec6f2f_d3e39ab5",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-31T21:53:08Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 722,
+        "startChar": 20,
+        "endLine": 722,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a3141db1_096c596d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfastboot/src/lib.rs",
+              "range": {
+                "startLine": 722,
+                "startChar": 0,
+                "endLine": 723,
+                "endChar": 0
+              },
+              "replacement": "    /// Returns the remaining size of the downloaded data\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810c0b64_5df6c5e2",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-31T21:53:08Z",
+      "side": 1,
+      "message": "Do we need both `total_download` and `remaining_download`? `RamDownloader` above looks like it uses the same data (`self.0.len()`) for both",
+      "range": {
+        "startLine": 862,
+        "startChar": 8,
+        "endLine": 862,
+        "endChar": 27
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a03eec7e_03a7816f",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-31T21:53:08Z",
+      "side": 1,
+      "message": "What does this do, convert the error to `Error::Other` with no message? Could we give it a more descriptive error here (or if this should be impossible just `unwrap()`)?",
+      "range": {
+        "startLine": 877,
+        "startChar": 54,
+        "endLine": 877,
+        "endChar": 60
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17ad281a_35e89be7",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-31T21:53:08Z",
+      "side": 1,
+      "message": "optional: I find this slightly confusing, it took me a few minutes to understand it. WDYT about explicitly returning above instead so it looks something like this?\n\n```\nif self.remaining_download \u003d\u003d 0 \u0026\u0026 rem \u003e 0 {\n    self.transport_error \u003d Err(...);\n    self.transport_error\n} else {\n    Ok(v)\n}\n```",
+      "range": {
+        "startLine": 883,
+        "startChar": 16,
+        "endLine": 883,
+        "endChar": 47
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e056ab5d_c1faed9e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-31T21:53:08Z",
+      "side": 1,
+      "message": "This might get pretty spammy for smaller files, WDYT about only logging progress over a certain image size, say maybe 100MiB?",
+      "range": {
+        "startLine": 952,
+        "startChar": 12,
+        "endLine": 952,
+        "endChar": 36
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b4ea95_ce6bd855",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-31T21:53:08Z",
+      "side": 1,
+      "message": "If I\u0027m reading correctly, this doesn\u0027t print at fixed points but just reports the current % correct? Is there an easy way to just snap this to the closest interval, e.g. so that it only reports 25%, 50%, 75%, 100%?\n\nI\u0027m thinking that it might cause more confusion for users otherwise - if someone sees fixed intervals it\u0027s reasonably obvious what\u0027s happening, but if someone just sees \"0%\" or something small like \"2%\" as the first log and then nothing for a long time, they might reasonably assume that the download is stuck.",
+      "range": {
+        "startLine": 955,
+        "startChar": 79,
+        "endLine": 955,
+        "endChar": 97
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
