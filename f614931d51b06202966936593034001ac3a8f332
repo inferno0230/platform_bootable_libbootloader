@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b397ff_d05e80bc",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-31T22:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fdee5e8_98451acb",
+      "range": {
+        "startLine": 580,
+        "startChar": 23,
+        "endLine": 580,
+        "endChar": 39
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acec6f2f_d3e39ab5",
@@ -83,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97891d6a_8efc2e97",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-31T22:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acec6f2f_d3e39ab5",
+      "range": {
+        "startLine": 722,
+        "startChar": 20,
+        "endLine": 722,
+        "endChar": 29
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "810c0b64_5df6c5e2",
@@ -96,6 +144,30 @@
       "writtenOn": "2025-10-31T21:53:08Z",
       "side": 1,
       "message": "Do we need both `total_download` and `remaining_download`? `RamDownloader` above looks like it uses the same data (`self.0.len()`) for both",
+      "range": {
+        "startLine": 862,
+        "startChar": 8,
+        "endLine": 862,
+        "endChar": 27
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3015ee_72ca14a2",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-31T22:45:34Z",
+      "side": 1,
+      "message": "Added and changed to ` enum DownloadState`.\n\nIn `RamDownloader`, self.0 is updated to remaining slice each time data is read",
+      "parentUuid": "810c0b64_5df6c5e2",
       "range": {
         "startLine": 862,
         "startChar": 8,
@@ -129,6 +201,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32021e1a_ea3e9814",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-31T22:45:34Z",
+      "side": 1,
+      "message": "Done. They all map to `Error::Other(Some(\"Invalid receive size\"))`",
+      "parentUuid": "a03eec7e_03a7816f",
+      "range": {
+        "startLine": 877,
+        "startChar": 54,
+        "endLine": 877,
+        "endChar": 60
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17ad281a_35e89be7",
@@ -142,6 +238,30 @@
       "writtenOn": "2025-10-31T21:53:08Z",
       "side": 1,
       "message": "optional: I find this slightly confusing, it took me a few minutes to understand it. WDYT about explicitly returning above instead so it looks something like this?\n\n```\nif self.remaining_download \u003d\u003d 0 \u0026\u0026 rem \u003e 0 {\n    self.transport_error \u003d Err(...);\n    self.transport_error\n} else {\n    Ok(v)\n}\n```",
+      "range": {
+        "startLine": 883,
+        "startChar": 16,
+        "endLine": 883,
+        "endChar": 47
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d9f6cc_5e1a6e6b",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-31T22:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17ad281a_35e89be7",
       "range": {
         "startLine": 883,
         "startChar": 16,
@@ -175,6 +295,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb60fbcc_75aaef6f",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-31T22:45:34Z",
+      "side": 1,
+      "message": "Done. Set threshold to 128MB",
+      "parentUuid": "e056ab5d_c1faed9e",
+      "range": {
+        "startLine": 952,
+        "startChar": 12,
+        "endLine": 952,
+        "endChar": 36
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88b4ea95_ce6bd855",
@@ -188,6 +332,30 @@
       "writtenOn": "2025-10-31T21:53:08Z",
       "side": 1,
       "message": "If I\u0027m reading correctly, this doesn\u0027t print at fixed points but just reports the current % correct? Is there an easy way to just snap this to the closest interval, e.g. so that it only reports 25%, 50%, 75%, 100%?\n\nI\u0027m thinking that it might cause more confusion for users otherwise - if someone sees fixed intervals it\u0027s reasonably obvious what\u0027s happening, but if someone just sees \"0%\" or something small like \"2%\" as the first log and then nothing for a long time, they might reasonably assume that the download is stuck.",
+      "range": {
+        "startLine": 955,
+        "startChar": 79,
+        "endLine": 955,
+        "endChar": 97
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "476ab245_5bfba05b",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-10-31T22:45:34Z",
+      "side": 1,
+      "message": "This only prints when `curr \u003d recv * 4 / total;` is greater than previous value, meaning when progress goes pass 25/50/75/100% for the first time. It\u0027s also possible that download is so fast that it goes pass several in one loop, in which case it will prints less than that. But the 100% case will always be printed. Thus if caller see 2% but not 100% eventually, it does indicate download is stuck.",
+      "parentUuid": "88b4ea95_ce6bd855",
       "range": {
         "startLine": 955,
         "startChar": 79,
