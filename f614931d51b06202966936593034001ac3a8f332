@@ -178,6 +178,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd52640_e1c22b5c",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-31T23:22:59Z",
+      "side": 1,
+      "message": "Ack this works, I was thinking that we could just use `remaining_download` for both which is updated in the same way as `RamDownloader.0.len()` - i.e. when `Responder` is in `DownloadBuilder`-mode `remaining_download` is just the total bytes, and in `Downloader` mode it\u0027s decremented as we go.\n\nBut being more explicit with enums is good too",
+      "parentUuid": "7f3015ee_72ca14a2",
+      "range": {
+        "startLine": 862,
+        "startChar": 8,
+        "endLine": 862,
+        "endChar": 27
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a03eec7e_03a7816f",
@@ -356,6 +380,30 @@
       "side": 1,
       "message": "This only prints when `curr \u003d recv * 4 / total;` is greater than previous value, meaning when progress goes pass 25/50/75/100% for the first time. It\u0027s also possible that download is so fast that it goes pass several in one loop, in which case it will prints less than that. But the 100% case will always be printed. Thus if caller see 2% but not 100% eventually, it does indicate download is stuck.",
       "parentUuid": "88b4ea95_ce6bd855",
+      "range": {
+        "startLine": 955,
+        "startChar": 79,
+        "endLine": 955,
+        "endChar": 97
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0c1d2a_d206decc",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-31T23:22:59Z",
+      "side": 1,
+      "message": "Right, but if it\u0027s a very large file there might be a reasonably long time between the initial print of some small percentage and the next one after 25%, right? If as a user I see some small percentage printed, I assume that it will be updated quickly, so it might be confusing to print some small percentage then nothing for a while.\n\ne.g. this feels like an error:\n\n```\n$ fastboot flash foo bar\n\u003e Downloaded 2%, xxx/yyyyy\n// time passes\n// user assumes something froze since they would expect to see ~4% quickly\n```\n\nwhereas something like this feels more expected:\n\n```\n$ fastboot flash foo bar\n// optional: we could log some \"starting download yyyy bytes\" here\n\u003e Downloaded 25%, xxx/yyyy\n// time passes, but it\u0027s obvious we\u0027re printing at 25% marks, so not as scary\n```",
+      "parentUuid": "476ab245_5bfba05b",
       "range": {
         "startLine": 955,
         "startChar": 79,
