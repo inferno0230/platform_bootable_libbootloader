@@ -57,6 +57,30 @@
       ],
       "revId": "16e1f5a20834802a489aef7d273e34cb6d698059",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2bf836c_612c78fe",
+        "filename": "gbl/libefi_types/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-10-31T06:21:47Z",
+      "side": 1,
+      "message": "I mean aosp/3826946 (all headers are referenced with relative path) would allow downstream to rename the enclosing dir to arbitrary name should they choose...\n\nhaving \"gbl\" as part of the directory name is also kind of strange as many of the headers (types.h / protocol/block_io_protocol.h ...) are not specific to GBL. Thus I opted to just `uefi/` as there is at least one existing downstream project (littlekernel) that is already using this name.",
+      "parentUuid": "58d71ce2_4b7005c7",
+      "range": {
+        "startLine": 89,
+        "startChar": 22,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "revId": "16e1f5a20834802a489aef7d273e34cb6d698059",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
