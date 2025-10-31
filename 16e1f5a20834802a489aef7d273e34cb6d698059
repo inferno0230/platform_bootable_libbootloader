@@ -81,6 +81,30 @@
       },
       "revId": "16e1f5a20834802a489aef7d273e34cb6d698059",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d4b2a9_5c227b7e",
+        "filename": "gbl/libefi_types/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-10-31T14:51:35Z",
+      "side": 1,
+      "message": "\u003e I mean aosp/3826946 (all headers are referenced with relative path) would allow downstream to rename the enclosing dir to arbitrary name should they choose...\n\nEverything I\u0027ve found online recommends against using `../` in include paths, most relevant for us is probably https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes: `All of a project\u0027s header files should be listed as descendants of the project\u0027s source directory without use of UNIX directory aliases . (the current directory) or .. (the parent directory)`.\n\nI don\u0027t think it\u0027s worth violating the guidelines for this, it seems like it would cause more problems for downstream users.\n\n\u003e having \"gbl\" as part of the directory name is also kind of strange as many of the headers (types.h / protocol/block_io_protocol.h ...) are not specific to GBL. Thus I opted to just uefi/ as there is at least one existing downstream project (littlekernel) that is already using this name.\n\nI suspect LK is an exception rather than the rule - most projects will already have upstream UEFI types and definitions somewhere in the search path, so in reality they are probably going to have to do *some* modification of headers to remove duplicate definitions that we\u0027re providing here.\n\nBut we can\u0027t really prepare for every project that might want this, so I think we probably don\u0027t have to overly-specialize one way or another.",
+      "parentUuid": "b2bf836c_612c78fe",
+      "range": {
+        "startLine": 89,
+        "startChar": 22,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "revId": "16e1f5a20834802a489aef7d273e34cb6d698059",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
