@@ -412,6 +412,30 @@
       },
       "revId": "f614931d51b06202966936593034001ac3a8f332",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766d4e00_76698dc1",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-03T18:12:31Z",
+      "side": 1,
+      "message": "In most cases, I believe users/infra have prior references for similar download sizes (i.e. success log versus failed log). Thus if user haven\u0027t seen 25% for unusual amount of time comparing to before, this can suggest problems. Even without it, this can still gives useful information for beyond the 25% mark. Specifically, if user sees 0%, 25%, but the next mark takes much longer, this also suggests a problem.\n\nBut this can be improved with the `get_profiling_backend` API if available, so that we print either after a progress checkpoint or certain idle time. But the API needs some change to relax lifetime constraint (`get_profiling_backend()` requires mutable borrow of self). This can be visited in the future.",
+      "parentUuid": "ea0c1d2a_d206decc",
+      "range": {
+        "startLine": 955,
+        "startChar": 79,
+        "endLine": 955,
+        "endChar": 97
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
