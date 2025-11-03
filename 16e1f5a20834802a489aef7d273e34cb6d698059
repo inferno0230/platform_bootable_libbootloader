@@ -105,6 +105,30 @@
       },
       "revId": "16e1f5a20834802a489aef7d273e34cb6d698059",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a18a4b1_699586da",
+        "filename": "gbl/libefi_types/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-03T06:02:11Z",
+      "side": 1,
+      "message": "yeah I think for EDK2 they would not use these headers directly. They probably want to copy only the GBL specific protocols headers, and then rewrite them with EDK2-defined UEFI types.",
+      "parentUuid": "d9d4b2a9_5c227b7e",
+      "range": {
+        "startLine": 89,
+        "startChar": 22,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "revId": "16e1f5a20834802a489aef7d273e34cb6d698059",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
