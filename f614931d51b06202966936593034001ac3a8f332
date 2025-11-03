@@ -436,6 +436,30 @@
       },
       "revId": "f614931d51b06202966936593034001ac3a8f332",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a57904_5d100dc1",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-03T18:57:14Z",
+      "side": 1,
+      "message": "\u003e In most cases, I believe users/infra have prior references for similar download sizes (i.e. success log versus failed log). Thus if user haven\u0027t seen 25% for unusual amount of time comparing to before, this can suggest problems. Even without it, this can still gives useful information for beyond the 25% mark. Specifically, if user sees 0%, 25%, but the next mark takes much longer, this also suggests a problem.\n\nYeah I\u0027m not suggesting we delete this progress printing, I think it can be useful. My point is just that printing the initial small % value quickly but then nothing else for a long time is misleading, I don\u0027t think we should rely on users being very familiar with expected flashing times for a good flashing experience.\n\nEven if we just start `checkpoint` at 1 rather than 0 I think that would help, so that it\u0027s obvious we\u0027re only printing large chunks of progress rather than fine-grained.",
+      "parentUuid": "766d4e00_76698dc1",
+      "range": {
+        "startLine": 955,
+        "startChar": 79,
+        "endLine": 955,
+        "endChar": 97
+      },
+      "revId": "f614931d51b06202966936593034001ac3a8f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
