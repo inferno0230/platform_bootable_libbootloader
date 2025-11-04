@@ -34,6 +34,24 @@
       "parentUuid": "9865d561_64868adf",
       "revId": "eb6737b383ab68e1b1dd70914f9be1aecc68d5de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33660c0d_9c08fb30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-04T17:02:09Z",
+      "side": 1,
+      "message": "\u003e EFI APIs returns liberror::Error instead of EfiError which is oftenly convinient, but have some unrelated errors we may try to handle by mistake. But I\u0027m not sure how feasible is to migrate to EfiError and map the error on the caller side (should be doable).\n\nAh interesting, yeah it might not be a bad idea for us to take another pass over error handling in general to see if we can simplify or standardize a bit more, but this is a good change for now. Thanks!",
+      "parentUuid": "bc464006_c97b77af",
+      "revId": "eb6737b383ab68e1b1dd70914f9be1aecc68d5de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
