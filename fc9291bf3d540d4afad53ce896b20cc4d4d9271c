@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fdacfc5_8098ddbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-05T17:46:25Z",
+      "side": 1,
+      "message": "Fixing the problem which was very-well catched by @yochiang@google.com in already merged aosp/3836335",
+      "revId": "fc9291bf3d540d4afad53ce896b20cc4d4d9271c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
