@@ -96,9 +96,8 @@ pub const MAX_RESPONSE_SIZE: usize = 256;
 /// Trait to provide the transport layer for a fastboot implementation.
 ///
 /// Fastboot supports these transports:
-/// * USB
 /// * TCP
-/// * UDP
+/// * Any GblFastbootTransport implementation
 pub trait Transport {
     /// Reads the next data packet. Reads up to the next packet or provided buffer.
     ///

@@ -45,10 +45,9 @@ use core::{
     str::from_utf8,
 };
 use fastboot::{
-    local_session::LocalSession, next_arg, next_arg_u64, process_next_command, run_tcp_session,
-    CommandError, CommandResult, DownloadBuilder, Downloader, FailSender, FastbootImplementation,
-    InfoSender, LockState, LockType, OkaySender, RebootMode, UploadBuilder, Uploader,
-    VarInfoSender, MAX_COMMAND_SIZE,
+    next_arg, next_arg_u64, process_next_command, run_tcp_session, CommandError, CommandResult,
+    DownloadBuilder, Downloader, FailSender, FastbootImplementation, InfoSender, LockState,
+    LockType, OkaySender, RebootMode, UploadBuilder, Uploader, VarInfoSender, MAX_COMMAND_SIZE,
 };
 use gbl_async::{join, yield_now};
 use gbl_storage::{BlockIo, Disk, Gpt};
@@ -363,15 +362,14 @@ where
         self.tasks
     }
 
-    /// Listens on the given USB, TCP, and local session channels and runs fastboot.
+    /// Listens on the given transports and TCP channels and runs fastboot.
     async fn run(
         &mut self,
-        mut local: Option<impl LocalSession>,
-        mut usb: Option<impl GblUsbTransport>,
+        transports: &mut [impl GblPrefetchTransport],
         mut tcp: Option<impl GblTcpStream>,
     ) {
-        if usb.is_none() && tcp.is_none() && local.is_none() {
-            gbl_println!(self.gbl_ops, "No USB, TCP, or local session found for GBL Fastboot");
+        if transports.is_empty() && tcp.is_none() {
+            gbl_println!(self.gbl_ops, "No TCP or other transports found for GBL Fastboot");
             return;
         }
         let tasks = self.tasks();
@@ -379,33 +377,21 @@ where
         let cmd_loop_end = Shared::from(false);
 
         let cmd_loop_task = async {
-            loop {
-                if let Some(ref mut l) = local {
-                    let res = match process_next_command(l, self).await {
-                        Ok(true) => break,
-                        l => l,
+            'outer: loop {
+                for t in transports.iter_mut() {
+                    let res = match process_next_command(t, self).await {
+                        Ok(true) => break 'outer,
+                        t => t,
                     };
                     if res.is_err() {
-                        gbl_println!(self.gbl_ops, "GBL Fastboot local session error: {:?}", res);
-                    }
-                }
-
-                if let Some(v) = usb.as_mut() {
-                    if v.has_packet() {
-                        let res = match process_next_command(v, self).await {
-                            Ok(true) => break,
-                            v => v,
-                        };
-                        if res.is_err() {
-                            gbl_println!(self.gbl_ops, "GBL Fastboot USB session error: {:?}", res);
-                        }
+                        gbl_println!(self.gbl_ops, "GBL Fastboot transport error: {:?}", res);
                     }
                 }
 
                 if let Some(v) = tcp.as_mut() {
                     if v.accept_new() {
                         let res = match run_tcp_session(v, self).await {
-                            Ok(()) => break,
+                            Ok(()) => break 'outer,
                             v => v,
                         };
 
@@ -1195,9 +1181,10 @@ mod smash {
     }
 }
 
-/// `GblUsbTransport` defines transport interfaces for running GBL fastboot over USB.
-pub trait GblUsbTransport: Transport {
-    /// Checks whether there is a new USB packet.
+/// `GblPrefetchTransport` defines transport interfaces for running GBL fastboot over
+/// PrefetchTransport.
+pub trait GblPrefetchTransport: Transport {
+    /// Checks whether there is a new packet.
     fn has_packet(&mut self) -> bool;
 }
 
@@ -1211,14 +1198,14 @@ pub trait GblTcpStream: TcpStream {
     fn accept_new(&mut self) -> bool;
 }
 
-/// Runs GBL fastboot on the given USB/TCP channels.
+/// Runs GBL fastboot on the given transports' channels.
 ///
 /// # Args:
 ///
 /// * `gbl_ops`: An instance of [GblOps].
 /// * `buffer_pool`: An implementation of [BufferPool].
 /// * `tasks`: An implementation of [PinFutContainer]
-/// * `usb`: An optional implementation of [GblUsbTransport].
+/// * `transports`: Implementations of [GblPrefetchTransport].
 /// * `tcp`: An optional implementation of [GblTcpStream].
 ///
 /// # Lifetimes
@@ -1229,19 +1216,18 @@ pub async fn run_gbl_fastboot<'a: 'c, 'b: 'c, 'c, 'd>(
     gbl_ops: &mut impl GblOps<'a, 'd>,
     buffer_pool: &'b Shared<impl BufferPool>,
     tasks: impl PinFutContainer<'c> + 'c,
-    local: Option<impl LocalSession>,
-    usb: Option<impl GblUsbTransport>,
+    transports: &mut [impl GblPrefetchTransport],
     tcp: Option<impl GblTcpStream>,
     boot_buffer: BootBuffer<'b>,
 ) -> GblFastbootResult {
     let tasks = tasks.into();
     let disks = gbl_ops.disks();
     let mut fb = GblFastboot::new(gbl_ops, disks, Task::run, &tasks, buffer_pool, boot_buffer);
-    fb.run(local, usb, tcp).await;
+    fb.run(transports, tcp).await;
     fb.result
 }
 
-/// Runs GBL fastboot on the given USB/TCP channels with N stack allocated worker tasks.
+/// Runs GBL fastboot on the given transports' channels with N stack allocated worker tasks.
 ///
 /// The choice of N depends on the level of parallelism the platform can support. For platform with
 /// `n` storage devices that can independently perform non-blocking IO, it will required `N = n`
@@ -1255,13 +1241,12 @@ pub async fn run_gbl_fastboot<'a: 'c, 'b: 'c, 'c, 'd>(
 ///
 /// * `gbl_ops`: An instance of [GblOps].
 /// * `buffer_pool`: An implementation of [BufferPool].
-/// * `usb`: An optional implementation of [GblUsbTransport].
+/// * `transports`: Implementations of [GblPrefetchTransport].
 /// * `tcp`: An optional implementation of [GblTcpStream].
 pub async fn run_gbl_fastboot_stack<'a, 'b, const N: usize>(
     gbl_ops: &mut impl GblOps<'a, 'b>,
     buffer_pool: impl BufferPool,
-    local: Option<impl LocalSession>,
-    usb: Option<impl GblUsbTransport>,
+    transports: &mut [impl GblPrefetchTransport],
     tcp: Option<impl GblTcpStream>,
     boot_buffer: BootBuffer<'_>,
 ) -> GblFastbootResult {
@@ -1286,7 +1271,7 @@ pub async fn run_gbl_fastboot_stack<'a, 'b, const N: usize>(
     let tasks = PinFutSlice::new(&mut tasks[..]).into();
     let disks = gbl_ops.disks();
     let mut fb = GblFastboot::new(gbl_ops, disks, Task::run, &tasks, &buffer_pool, boot_buffer);
-    fb.run(local, usb, tcp).await;
+    fb.run(transports, tcp).await;
     fb.result
 }
 
@@ -2381,7 +2366,7 @@ pub(crate) mod test {
         [&data.len().to_be_bytes()[..], data].concat()
     }
 
-    /// Used for a test implementation of [GblUsbTransport] and [GblTcpStream].
+    /// Used for a test implementation of [GblPrefetchTransport] and [GblTcpStream].
     #[derive(Default)]
     struct TestListener<'a> {
         usb_in_queue: VecDeque<Result<VecDeque<u8>, Error>>,
@@ -2479,7 +2464,7 @@ pub(crate) mod test {
         }
     }
 
-    impl GblUsbTransport for &SharedTestListener<'_> {
+    impl GblPrefetchTransport for &SharedTestListener<'_> {
         fn has_packet(&mut self) -> bool {
             !self.lock().usb_in_queue.is_empty()
         }
