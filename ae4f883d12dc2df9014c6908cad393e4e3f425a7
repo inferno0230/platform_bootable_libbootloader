@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80c80fbf_e889a73d",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-05T20:12:14Z",
+      "side": 1,
+      "message": "I don\u0027t think so, as long as we can still function without a protocol it should be optional in the dev build to allow GBL to run on as wide a variety of boards as possible",
+      "parentUuid": "041fbc96_60580e9d",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 23
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "316ee1b7_ab9acb63",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 4
@@ -82,6 +106,52 @@
         "startChar": 65,
         "endLine": 58,
         "endChar": 74
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5fdeac_2067aaf6",
+        "filename": "gbl/libefi/src/protocol/random_number_generator.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-05T20:12:14Z",
+      "side": 1,
+      "message": "Can we simplify here? It seems like `MaybeUninit` and `unsafe` might be overkill.\n\nIdea 1: also require `T: IntoBytes` and use `as_mut_bytes()` to get the byte slice without needing `unsafe`\n\nIdea 2: use `let mut buffer \u003d [0u8; mem::size_of::\u003cT\u003e()]` then `read_from_bytes()` to return (requires 2x memory but `T` should be small here so it probably doesn\u0027t matter)",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 92
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81437374_4b2cc609",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-05T20:12:14Z",
+      "side": 1,
+      "message": "Is it important that we only key on these error conditions? If possible it would simplify to just re-try with `Default` on any error",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 49
       },
       "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -140,6 +210,53 @@
         "startChar": 8,
         "endLine": 2705,
         "endChar": 9
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b431d79b_a3de2e63",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 2705,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-05T20:12:14Z",
+      "side": 1,
+      "message": "I think we do run both variants: https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/tests/BUILD;l\u003d58\n\n```\n    tests \u003d [\n        ...\n        \"@gbl//libgbl:libgbl_test\",\n        \"@gbl//libgbl:libgbl_test_dev\",\n        ...\n    ]\n```",
+      "parentUuid": "d65d8188_d6295f4f",
+      "range": {
+        "startLine": 2699,
+        "startChar": 8,
+        "endLine": 2705,
+        "endChar": 9
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22438b5e_c80fbd9e",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-05T20:12:14Z",
+      "side": 1,
+      "message": "nit: allowing only a specific set of errors makes the implementation a bit more awkward - and in fact we aren\u0027t compliant here in our EFI implementation, because the protocol is also allowed to return `EFI_DEVICE_ERROR` which we don\u0027t properly translate into one of these items.\n\nIt\u0027s fine to list a few specific errors if we need to take specific action on those conditions, but it\u0027s more flexible to allow any other error the Ops implementation might want to return as well so they don\u0027t have to worry about filtering their return values",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 72
       },
       "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
