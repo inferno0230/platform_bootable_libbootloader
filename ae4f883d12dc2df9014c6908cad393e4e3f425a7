@@ -1,6 +1,92 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c0d9cc_93c014a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-05T17:51:08Z",
+      "side": 1,
+      "message": "First pass, looks pretty good.",
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041fbc96_60580e9d",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-05T17:51:08Z",
+      "side": 1,
+      "message": "Do we want to change this and crack down on making RNG required in dev builds?",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 23
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316ee1b7_ab9acb63",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-05T17:51:08Z",
+      "side": 1,
+      "message": "Can this be moved into `libefi/src/protocol/random_number_generator.rs` as a `From` impl?",
+      "range": {
+        "startLine": 1129,
+        "startChar": 0,
+        "endLine": 1135,
+        "endChar": 0
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d28811b_5dff8855",
+        "filename": "gbl/libefi/src/protocol/random_number_generator.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-05T17:51:08Z",
+      "side": 1,
+      "message": "Not strictly necessary yet, but it might be good to make this `impl AsMut\u003c[u8]\u003e` for flexibility.",
+      "range": {
+        "startLine": 58,
+        "startChar": 65,
+        "endLine": 58,
+        "endChar": 74
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe6cad43_11751e01",
@@ -32,6 +118,52 @@
       "side": 1,
       "message": "`kexec` [link](https://github.com/torvalds/linux/blob/1c353dc8d962de652bc7ad2ba2e63f553331391c/drivers/of/kexec.c#L23)",
       "parentUuid": "fe6cad43_11751e01",
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d65d8188_d6295f4f",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 2705,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-05T17:51:08Z",
+      "side": 1,
+      "message": "This highlights something that I\u0027d been hoping we could avoid: there\u0027s an increasing amount of feature-dependent conditional compilation, and we only run unit tests against `dev`. It may be worthwhile adding a `prod` unit test target.",
+      "range": {
+        "startLine": 2699,
+        "startChar": 8,
+        "endLine": 2705,
+        "endChar": 9
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3cbb54_6602c63f",
+        "filename": "gbl/protocol_integration/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-05T17:51:08Z",
+      "side": 1,
+      "message": "Nit: has failed",
+      "range": {
+        "startLine": 186,
+        "startChar": 73,
+        "endLine": 186,
+        "endChar": 82
+      },
       "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
