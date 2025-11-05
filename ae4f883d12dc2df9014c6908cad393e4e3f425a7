@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe6cad43_11751e01",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-05T16:55:45Z",
+      "side": 1,
+      "message": "Additional context:\n\nI originally planned to start with a 512-byte `rng-seed` to align with some partner implementations. However, after reviewing the discussion in this [CL](https://chromium-review.googlesource.com/c/chromiumos/platform/depthcharge/+/1592496), I think starting with 64 bytes is a more reasonable and generic choice. For example, even `kexec` provides only 128 bytes of entropy despite running at a point where entropy shortage is less of a concern. This reinforces the view that 512 bytes is more of an extreme case.",
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
