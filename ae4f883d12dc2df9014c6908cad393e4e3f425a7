@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6e2f58e_7730d93e",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-05T23:47:09Z",
+      "side": 1,
+      "message": "We can do so and I\u0027m agree it\u0027s better looking approach, but the annoying part is we will have to duplicate this `From` impl in mock protocol. Having this mapping logic here allows us to use the same code path for both prod logic and unit tests. So I prefer this option. What do you think?",
+      "parentUuid": "316ee1b7_ab9acb63",
+      "range": {
+        "startLine": 1129,
+        "startChar": 0,
+        "endLine": 1135,
+        "endChar": 0
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d28811b_5dff8855",
         "filename": "gbl/libefi/src/protocol/random_number_generator.rs",
         "patchSetId": 4
@@ -125,6 +149,30 @@
       "writtenOn": "2025-11-05T17:51:08Z",
       "side": 1,
       "message": "Not strictly necessary yet, but it might be good to make this `impl AsMut\u003c[u8]\u003e` for flexibility.",
+      "range": {
+        "startLine": 58,
+        "startChar": 65,
+        "endLine": 58,
+        "endChar": 74
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4774de16_f52b8860",
+        "filename": "gbl/libefi/src/protocol/random_number_generator.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-05T23:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d28811b_5dff8855",
       "range": {
         "startLine": 58,
         "startChar": 65,
@@ -158,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6259521_593f5a4c",
+        "filename": "gbl/libefi/src/protocol/random_number_generator.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-05T23:47:09Z",
+      "side": 1,
+      "message": "Thanks, option 1 also requires `T: Default` to create the initial value, but I think this is reasonable.",
+      "parentUuid": "de5fdeac_2067aaf6",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 92
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81437374_4b2cc609",
@@ -171,6 +243,30 @@
       "writtenOn": "2025-11-05T20:12:14Z",
       "side": 1,
       "message": "Is it important that we only key on these error conditions? If possible it would simplify to just re-try with `Default` on any error",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5280ad_77cb8122",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-05T23:47:09Z",
+      "side": 1,
+      "message": "The RNG protocol spec explicitly defines `EFI_UNSUPPORTED` to indicate that the requested protocol is not supported. `EFI_NOT_READY` (not enough entropy) is also a valid reason to fall back to the default RNG. However, all other errors such as `EFI_DEVICE_ERROR` or protocol open failures like `EFI_NOT_FOUND` are unrecoverable, and we should not retry in those cases to avoid masking RNG issues.\n\nWhat I was missing is that we should apply the same logic in the protocol tests so they validate the exact expected behavior. I\u0027ve extracted this fallback logic for reuse into the newly added `libgbl/random.rs`.\n\nWhat do you think?",
+      "parentUuid": "81437374_4b2cc609",
       "range": {
         "startLine": 27,
         "startChar": 8,
@@ -212,6 +308,24 @@
       "side": 1,
       "message": "`kexec` [link](https://github.com/torvalds/linux/blob/1c353dc8d962de652bc7ad2ba2e63f553331391c/drivers/of/kexec.c#L23)",
       "parentUuid": "fe6cad43_11751e01",
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf7c559_d4fe80d1",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-05T23:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d85d202c_15f037a2",
       "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -312,6 +426,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "545f2d94_4b568b8d",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-05T23:47:09Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m agree. I wanted to mention only the errors that matter from GBL boot logic perspective. Added `Err(_)` to make it clear. Does that work?",
+      "parentUuid": "22438b5e_c80fbd9e",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 72
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc3cbb54_6602c63f",
         "filename": "gbl/protocol_integration/src/lib.rs",
         "patchSetId": 4
@@ -323,6 +461,30 @@
       "writtenOn": "2025-11-05T17:51:08Z",
       "side": 1,
       "message": "Nit: has failed",
+      "range": {
+        "startLine": 186,
+        "startChar": 73,
+        "endLine": 186,
+        "endChar": 82
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "912c4698_1a6856a6",
+        "filename": "gbl/protocol_integration/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-05T23:47:09Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "dc3cbb54_6602c63f",
       "range": {
         "startLine": 186,
         "startChar": 73,
