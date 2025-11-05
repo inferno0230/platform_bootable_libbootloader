@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a62fca5_3c688138",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-05T15:41:08Z",
+      "side": 1,
+      "message": "shouldn\u0027t we avoid `unwrap` here, as it crashes the entire program?\n\n`ok_or(\"Not found\")?` or `unwrap_or` instead?",
+      "range": {
+        "startLine": 83,
+        "startChar": 56,
+        "endLine": 83,
+        "endChar": 62
+      },
+      "revId": "550c770a911b83559f1a876b3dfe0be4ef8f9622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
