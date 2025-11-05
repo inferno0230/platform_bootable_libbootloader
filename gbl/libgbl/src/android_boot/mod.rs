@@ -21,8 +21,8 @@ use crate::{
     },
     fastboot::{
         boot_items::{BootItem, BootItemContainer},
-        run_gbl_fastboot, run_gbl_fastboot_stack, BufferPool, GblFastbootResult, GblTcpStream,
-        GblUsbTransport, LoadedImageInfo, PinFutContainer, Shared,
+        run_gbl_fastboot, run_gbl_fastboot_stack, BufferPool, GblFastbootResult,
+        GblPrefetchTransport, GblTcpStream, LoadedImageInfo, PinFutContainer, Shared,
     },
     gbl_avb::{ArrayMaxParts, ArrayMaxRequestedParts},
     gbl_println,
@@ -39,7 +39,6 @@ use bootparams::{
 };
 use core::{array::from_fn, ffi::CStr, fmt::Write, mem::take, ops::Range};
 use dttable::DtTableImage;
-use fastboot::local_session::LocalSession;
 use fdt::{Fdt, FdtHeader};
 use gbl_async::block_on;
 use libbuild_number::BUILD_NUMBER;
@@ -509,9 +508,8 @@ where
     ///    download buffers.
     /// * `tasks`: An implementation of `PinFutContainer` used as task container for GBL fastboot to
     ///   schedule dynamically spawned async tasks.
-    /// * `local`: An implementation of `LocalSession` which exchanges fastboot packet from platform
+    /// * `transports`: Implementation of `GblPrefetchTransport` which exchanges fastboot packet from platform
     ///   specific channels i.e. UX.
-    /// * `usb`: An implementation of `GblUsbTransport` that represents USB channel.
     /// * `tcp`: An implementation of `GblTcpStream` that represents TCP channel.
     ///
     /// Returns the user-defined GblOps on completion.
@@ -519,8 +517,7 @@ where
         self,
         buffer_pool: &'b Shared<impl BufferPool>,
         tasks: impl PinFutContainer<'c> + 'c,
-        local: Option<impl LocalSession>,
-        usb: Option<impl GblUsbTransport>,
+        transports: &mut [impl GblPrefetchTransport],
         tcp: Option<impl GblTcpStream>,
     ) -> &'d mut G
     where
@@ -528,7 +525,7 @@ where
         'd: 'c,
     {
         *self.result =
-            run_gbl_fastboot(self.ops, buffer_pool, tasks, local, usb, tcp, self.boot_buffer).await;
+            run_gbl_fastboot(self.ops, buffer_pool, tasks, transports, tcp, self.boot_buffer).await;
         self.ops
     }
 
@@ -552,12 +549,11 @@ where
     pub fn run_n<const N: usize>(
         self,
         download: &mut [u8],
-        local: Option<impl LocalSession>,
-        usb: Option<impl GblUsbTransport>,
+        transports: &mut [impl GblPrefetchTransport],
         tcp: Option<impl GblTcpStream>,
     ) -> &'d mut G {
         if N < 1 {
-            return self.run_n::<1>(download, local, usb, tcp);
+            return self.run_n::<1>(download, transports, tcp);
         }
         // Splits into N download buffers.
         let mut arr: [_; N] = from_fn(|_| Default::default());
@@ -568,8 +564,7 @@ where
         *self.result = block_on(run_gbl_fastboot_stack::<N>(
             self.ops,
             bufs,
-            local,
-            usb,
+            transports,
             tcp,
             self.boot_buffer,
         ));
