@@ -24,10 +24,10 @@
  */
 
 // This is a custom protocol introduced by GBL.
-// See gbl/docs/GBL_EFI_FASTBOOT_USB_PROTOCOL.md for details.
+// See gbl/docs/GBL_EFI_FASTBOOT_TRANSPORT_PROTOCOL.md for details.
 
-#ifndef __GBL_EFI_FASTBOOT_USB_H__
-#define __GBL_EFI_FASTBOOT_USB_H__
+#ifndef __GBL_EFI_FASTBOOT_TRANSPORT_PROTOCOL_H__
+#define __GBL_EFI_FASTBOOT_TRANSPORT_PROTOCOL_H__
 
 #include <uefi/types.h>
 
@@ -35,11 +35,12 @@ EFI_ENUM(GblEfiFastbootRxMode, uint32_t, GBL_EFI_FASTBOOT_RX_MODE_SINGLE_PACKET,
          GBL_EFI_FASTBOOT_RX_MODE_FIXED_LENGTH);
 
 static const uint64_t GBL_EFI_FASTBOOT_TRANSPORT_PROTOCOL_REVISION =
-    GBL_PROTOCOL_REVISION(0, 1);
+    GBL_PROTOCOL_REVISION(0, 2);
 
 typedef struct GblEfiFastbootTransportProtocol {
   uint64_t revision;
   const char* description;
+
   EfiStatus (*start)(struct GblEfiFastbootTransportProtocol* self);
   EfiStatus (*stop)(struct GblEfiFastbootTransportProtocol* self);
   EfiStatus (*receive)(struct GblEfiFastbootTransportProtocol* self,
@@ -50,4 +51,4 @@ typedef struct GblEfiFastbootTransportProtocol {
   EfiStatus (*flush)(struct GblEfiFastbootTransportProtocol* self);
 } GblEfiFastbootTransportProtocol;
 
-#endif  //__GBL_EFI_FASTBOOT_USB_H__
+#endif  //__GBL_EFI_FASTBOOT_TRANSPORT_PROTOCOL_H__

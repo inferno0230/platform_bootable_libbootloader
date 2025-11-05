@@ -177,7 +177,7 @@ pub fn zircon_main<'a, 'b, 'c, G: GblOps<'a, 'b>>(
 mod test {
     use super::*;
     use crate::{
-        fastboot::test::{make_expected_usb_out, SharedTestListener, TestLocalSession},
+        fastboot::test::{make_expected_usb_out, SharedTestListener},
         fuchsia_boot::test::{
             append_cmd_line, append_zbi_file, create_gbl_ops, create_storage, normalize_zbi,
             read_test_data, TEST_CERT_PIK_VERSION, TEST_CERT_PSK_VERSION,
@@ -510,12 +510,7 @@ mod test {
             listener.add_usb_input(&bootimg);
             listener.add_usb_input(b"boot");
             listener.add_usb_input(b"continue");
-            fb.run_n::<2>(
-                &mut vec![0u8; 256 * 1024],
-                Some(&mut TestLocalSession::default()),
-                Some(listener),
-                Some(listener),
-            );
+            fb.run_n::<2>(&mut vec![0u8; 256 * 1024], Some(listener), Some(listener));
         })
     }
 
