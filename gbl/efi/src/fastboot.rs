@@ -22,7 +22,6 @@ use alloc::{boxed::Box, vec::Vec};
 use core::{future::Future, mem::take, pin::Pin, time::Duration};
 use efi::{
     efi_println,
-    local_session::LocalFastbootSession,
     protocol::{
         gbl_efi_fastboot_transport::{GblFastbootTransportProtocol, ReceiveMode},
         Protocol,
@@ -168,6 +167,7 @@ mod network_fastboot {
 
 use network_fastboot::*;
 
+// TODO _USB_PROTO is no longer. Fix comment
 /// `UsbTransport` implements the `fastboot::Transport` trait using USB interfaces from
 /// GBL_EFI_FASTBOOT_USB_PROTOCOL.
 struct UsbTransport<'a> {
@@ -261,21 +261,6 @@ impl Drop for UsbTransport<'_> {
     }
 }
 
-/// Initializes the Fastboot USB interface and returns a `UsbTransport`.
-fn init_usb(efi_entry: &EfiEntry) -> Result<UsbTransport<'_>> {
-    let protocol = efi_entry
-        .system_table()
-        .boot_services()
-        .find_first_and_open::<GblFastbootTransportProtocol>()?;
-    match protocol.stop() {
-        Err(e) if e != Error::NotStarted => Err(e),
-        _ => {
-            protocol.start()?;
-            Ok(UsbTransport::new(protocol))
-        }
-    }
-}
-
 // Wrapper of vector of pinned futures.
 #[derive(Default)]
 struct VecPinFut<'a>(Vec<Pin<Box<dyn Future<Output = ()> + 'a>>>);
@@ -304,15 +289,30 @@ pub(crate) fn efi_gbl_fastboot_entry<'a, 'b, G: GblOps<'a, 'b>>(
     let mut buffer = FastbootBuffer::new(entry).unwrap();
     let buffer = buffer.get();
 
-    let local = LocalFastbootSession::start(entry, Duration::from_millis(1))
-        .inspect(|_| efi_println!(entry, "Starting local bootmenu."))
-        .inspect_err(|e| efi_println!(entry, "Failed to start local bootmenu: {:?}", e))
-        .ok();
+    let boot_services = entry.system_table().boot_services();
+    let handle_buffer =
+        boot_services.locate_handle_buffer_by_protocol::<GblFastbootTransportProtocol>().unwrap(); // TODO(sergii) handle error nicely, try iter over empty array
+    let transport_protocols = handle_buffer.handles().iter().filter_map(|handle| {
+        let protocol = boot_services.open_protocol::<GblFastbootTransportProtocol>(*handle).ok()?;
 
-    let usb = init_usb(entry)
-        .inspect(|v| efi_println!(entry, "Started Fastboot Channel: {}.", v.protocol.description()))
-        .inspect_err(|e| efi_println!(entry, "Failed to start Fastboot over USB. {:?}.", e))
-        .ok();
+        efi_println!(
+            entry,
+            "TODO(sergiip) iter over Fastboot Channel: {}.",
+            protocol.description()
+        );
+
+        match protocol.stop() {
+            Err(e) if e != Error::NotStarted => Err(e),
+            _ => (|| {
+                protocol.start()?;
+                // TODO need some generic transport
+                Ok(UsbTransport::new(protocol))
+            })(),
+        }
+        .inspect(|p| efi_println!(entry, "Started Fastboot Channel: {}.", p.protocol.description()))
+        .inspect_err(|e| efi_println!(entry, "Failed to start Fastboot Channel. {:?}.", e))
+        .ok()
+    });
 
     #[cfg(not(feature = "gbl_dev"))]
     let tcp: Option<NoOpTcp> = None;
@@ -339,7 +339,8 @@ pub(crate) fn efi_gbl_fastboot_entry<'a, 'b, G: GblOps<'a, 'b>>(
     #[cfg(feature = "gbl_dev")]
     let tcp = tcp.as_mut().map(|v| EfiFastbootTcpTransport::new(v));
 
-    if local.is_some() || usb.is_some() || tcp.is_some() {
+    // TODO sergiip => continue here: get iter length, then pass it to run
+    if transport_protocols.clone().peekable().peek().is_none() || tcp.is_some() {
         let _ = entry
             .system_table()
             .boot_services()
@@ -353,6 +354,6 @@ pub(crate) fn efi_gbl_fastboot_entry<'a, 'b, G: GblOps<'a, 'b>>(
     const GBL_FB_N: usize = 2;
     let mut bufs = Vec::from_iter(buffer.chunks_exact_mut(buffer.len() / GBL_FB_N));
     let bufs = &(&mut bufs[..]).into();
-    let mut fut = Box::pin(fb.run(bufs, VecPinFut::default(), local, usb, tcp));
+    let mut fut = Box::pin(fb.run(bufs, VecPinFut::default(), transport_protocols, tcp));
     while poll(&mut fut).is_none() {}
 }
