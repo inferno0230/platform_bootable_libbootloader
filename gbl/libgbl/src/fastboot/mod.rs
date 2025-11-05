@@ -45,10 +45,9 @@ use core::{
     str::from_utf8,
 };
 use fastboot::{
-    local_session::LocalSession, next_arg, next_arg_u64, process_next_command, run_tcp_session,
-    CommandError, CommandResult, DownloadBuilder, Downloader, FailSender, FastbootImplementation,
-    InfoSender, LockState, LockType, OkaySender, RebootMode, UploadBuilder, Uploader,
-    VarInfoSender, MAX_COMMAND_SIZE,
+    next_arg, next_arg_u64, process_next_command, run_tcp_session, CommandError, CommandResult,
+    DownloadBuilder, Downloader, FailSender, FastbootImplementation, InfoSender, LockState,
+    LockType, OkaySender, RebootMode, UploadBuilder, Uploader, VarInfoSender, MAX_COMMAND_SIZE,
 };
 use gbl_async::{join, yield_now};
 use gbl_storage::{BlockIo, Disk, Gpt};
@@ -363,15 +362,14 @@ where
         self.tasks
     }
 
-    /// Listens on the given USB, TCP, and local session channels and runs fastboot.
+    /// Listens on the given transports and TCP channels and runs fastboot.
     async fn run(
         &mut self,
-        mut local: Option<impl LocalSession>,
-        mut usb: Option<impl GblUsbTransport>,
+        transports: &mut [impl GblPrefetchTransport],
         mut tcp: Option<impl GblTcpStream>,
     ) {
-        if usb.is_none() && tcp.is_none() && local.is_none() {
-            gbl_println!(self.gbl_ops, "No USB, TCP, or local session found for GBL Fastboot");
+        if transports.is_empty() && tcp.is_none() {
+            gbl_println!(self.gbl_ops, "No TCP or other transports found for GBL Fastboot");
             return;
         }
         let tasks = self.tasks();
@@ -379,33 +377,21 @@ where
         let cmd_loop_end = Shared::from(false);
 
         let cmd_loop_task = async {
-            loop {
-                if let Some(ref mut l) = local {
-                    let res = match process_next_command(l, self).await {
-                        Ok(true) => break,
-                        l => l,
+            'outer: loop {
+                for t in transports.iter_mut() {
+                    let res = match process_next_command(t, self).await {
+                        Ok(true) => break 'outer,
+                        t => t,
                     };
                     if res.is_err() {
-                        gbl_println!(self.gbl_ops, "GBL Fastboot local session error: {:?}", res);
-                    }
-                }
-
-                if let Some(v) = usb.as_mut() {
-                    if v.has_packet() {
-                        let res = match process_next_command(v, self).await {
-                            Ok(true) => break,
-                            v => v,
-                        };
-                        if res.is_err() {
-                            gbl_println!(self.gbl_ops, "GBL Fastboot USB session error: {:?}", res);
-                        }
+                        gbl_println!(self.gbl_ops, "GBL Fastboot transport error: {:?}", res);
                     }
                 }
 
                 if let Some(v) = tcp.as_mut() {
                     if v.accept_new() {
                         let res = match run_tcp_session(v, self).await {
-                            Ok(()) => break,
+                            Ok(()) => break 'outer,
                             v => v,
                         };
 
@@ -1195,9 +1181,10 @@ mod smash {
     }
 }
 
-/// `GblUsbTransport` defines transport interfaces for running GBL fastboot over USB.
-pub trait GblUsbTransport: Transport {
-    /// Checks whether there is a new USB packet.
+/// `GblPrefetchTransport` defines transport interfaces for running GBL fastboot over
+/// PrefetchTransport.
+pub trait GblPrefetchTransport: Transport {
+    /// Checks whether there is a new packet.
     fn has_packet(&mut self) -> bool;
 }
 
@@ -1211,14 +1198,14 @@ pub trait GblTcpStream: TcpStream {
     fn accept_new(&mut self) -> bool;
 }
 
-/// Runs GBL fastboot on the given USB/TCP channels.
+/// Runs GBL fastboot on the given transports' channels.
 ///
 /// # Args:
 ///
 /// * `gbl_ops`: An instance of [GblOps].
 /// * `buffer_pool`: An implementation of [BufferPool].
 /// * `tasks`: An implementation of [PinFutContainer]
-/// * `usb`: An optional implementation of [GblUsbTransport].
+/// * `transports`: Implementations of [GblPrefetchTransport].
 /// * `tcp`: An optional implementation of [GblTcpStream].
 ///
 /// # Lifetimes
@@ -1229,19 +1216,18 @@ pub async fn run_gbl_fastboot<'a: 'c, 'b: 'c, 'c, 'd>(
     gbl_ops: &mut impl GblOps<'a, 'd>,
     buffer_pool: &'b Shared<impl BufferPool>,
     tasks: impl PinFutContainer<'c> + 'c,
-    local: Option<impl LocalSession>,
-    usb: Option<impl GblUsbTransport>,
+    transports: &mut [impl GblPrefetchTransport],
     tcp: Option<impl GblTcpStream>,
     boot_buffer: BootBuffer<'b>,
 ) -> GblFastbootResult {
     let tasks = tasks.into();
     let disks = gbl_ops.disks();
     let mut fb = GblFastboot::new(gbl_ops, disks, Task::run, &tasks, buffer_pool, boot_buffer);
-    fb.run(local, usb, tcp).await;
+    fb.run(transports, tcp).await;
     fb.result
 }
 
-/// Runs GBL fastboot on the given USB/TCP channels with N stack allocated worker tasks.
+/// Runs GBL fastboot on the given transports' channels with N stack allocated worker tasks.
 ///
 /// The choice of N depends on the level of parallelism the platform can support. For platform with
 /// `n` storage devices that can independently perform non-blocking IO, it will required `N = n`
@@ -1255,13 +1241,12 @@ pub async fn run_gbl_fastboot<'a: 'c, 'b: 'c, 'c, 'd>(
 ///
 /// * `gbl_ops`: An instance of [GblOps].
 /// * `buffer_pool`: An implementation of [BufferPool].
-/// * `usb`: An optional implementation of [GblUsbTransport].
+/// * `transports`: Implementations of [GblPrefetchTransport].
 /// * `tcp`: An optional implementation of [GblTcpStream].
 pub async fn run_gbl_fastboot_stack<'a, 'b, const N: usize>(
     gbl_ops: &mut impl GblOps<'a, 'b>,
     buffer_pool: impl BufferPool,
-    local: Option<impl LocalSession>,
-    usb: Option<impl GblUsbTransport>,
+    transports: &mut [impl GblPrefetchTransport],
     tcp: Option<impl GblTcpStream>,
     boot_buffer: BootBuffer<'_>,
 ) -> GblFastbootResult {
@@ -1286,13 +1271,13 @@ pub async fn run_gbl_fastboot_stack<'a, 'b, const N: usize>(
     let tasks = PinFutSlice::new(&mut tasks[..]).into();
     let disks = gbl_ops.disks();
     let mut fb = GblFastboot::new(gbl_ops, disks, Task::run, &tasks, &buffer_pool, boot_buffer);
-    fb.run(local, usb, tcp).await;
+    fb.run(transports, tcp).await;
     fb.result
 }
 
 /// Pre-generates a Fuchsia Fastboot MDNS service broadcast packet.
 ///
-/// Fuchsia ffx development flow can detect fastboot devices that broadcast a "_fastboot·_tcp·local"
+/// Fuchsia ffx development flow can detect fastboot devices that broadcast a "_fastboot·_tcp"
 /// MDNS service. This API generates the broadcast MDNS packet for Ipv6. Caller is reponsible for
 /// sending this packet via UDP at the following address and port (defined by MDNS):
 ///
@@ -2381,7 +2366,7 @@ pub(crate) mod test {
         [&data.len().to_be_bytes()[..], data].concat()
     }
 
-    /// Used for a test implementation of [GblUsbTransport] and [GblTcpStream].
+    /// Used for a test implementation of [GblPrefetchTransport] and [GblTcpStream].
     #[derive(Default)]
     struct TestListener<'a> {
         usb_in_queue: VecDeque<Result<VecDeque<u8>, Error>>,
@@ -2479,7 +2464,7 @@ pub(crate) mod test {
         }
     }
 
-    impl GblUsbTransport for &SharedTestListener<'_> {
+    impl GblPrefetchTransport for &SharedTestListener<'_> {
         fn has_packet(&mut self) -> bool {
             !self.lock().usb_in_queue.is_empty()
         }
@@ -2516,43 +2501,6 @@ pub(crate) mod test {
         res
     }
 
-    #[derive(Default)]
-    pub(crate) struct TestLocalSession {
-        requests: VecDeque<&'static str>,
-        outgoing_packets: VecDeque<Vec<u8>>,
-    }
-
-    impl LocalSession for &mut TestLocalSession {
-        async fn update(&mut self, buf: &mut [u8]) -> Result<usize, Error> {
-            let Some(front) = self.requests.pop_front() else {
-                return Ok(0);
-            };
-            let front_len = front.len();
-            if front_len >= buf.len() {
-                self.requests.push_front(front);
-                return Err(Error::BufferTooSmall(Some(front_len)));
-            }
-            buf[..front_len].copy_from_slice(front.as_bytes());
-            buf[front_len] = b'\0';
-            Ok(front_len)
-        }
-
-        async fn process_outgoing_packet(&mut self, buf: &[u8]) {
-            self.outgoing_packets.push_back(buf.into());
-        }
-    }
-
-    impl From<&[&'static str]> for TestLocalSession {
-        fn from(elts: &[&'static str]) -> Self {
-            let elts = elts.into_iter();
-            let mut requests = VecDeque::with_capacity(elts.len());
-            for e in elts {
-                requests.push_back(*e);
-            }
-            Self { requests, outgoing_packets: VecDeque::new() }
-        }
-    }
-
     #[test]
     fn test_run_gbl_fastboot() {
         let storage = FakeGblOpsStorage::default();
@@ -2568,7 +2516,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -2590,24 +2537,6 @@ pub(crate) mod test {
     }
 
     #[test]
-    fn test_run_gbl_fastboot_local_session() {
-        let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
-        let mut gbl_ops = FakeGblOps::new(&storage);
-        let mut local = TestLocalSession::from(["reboot", "continue"].as_slice());
-        block_on(run_gbl_fastboot_stack::<3>(
-            &mut gbl_ops,
-            buffers,
-            Some(&mut local),
-            None::<&SharedTestListener>,
-            None::<&SharedTestListener>,
-            Default::default(),
-        ));
-
-        assert!(gbl_ops.rebooted);
-    }
-
-    #[test]
     fn test_run_gbl_fastboot_parallel_task() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw_0", [0u8; KiB!(4)]);
@@ -2616,14 +2545,12 @@ pub(crate) mod test {
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (usb, tcp) = (&listener, &listener);
-        let mut local = TestLocalSession::from(["getvar:max-fetch-size"].as_slice());
 
         // New scope to release reference on local
         {
             let mut fb_fut = pin!(run_gbl_fastboot_stack::<3>(
                 &mut gbl_ops,
                 buffers,
-                Some(&mut local),
                 Some(usb),
                 Some(tcp),
                 Default::default(),
@@ -2667,8 +2594,6 @@ pub(crate) mod test {
             listener.dump_tcp_out_queue()
         );
 
-        assert_eq!(local.outgoing_packets, VecDeque::from(vec![Vec::from(b"OKAY0x7fffffff"),]));
-
         // Verifies flashed image on raw_0.
         assert_eq!(storage[0].partition_io(None).unwrap().dev().io().storage, [0x55u8; KiB!(4)]);
 
@@ -2689,7 +2614,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -2729,7 +2653,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -2760,7 +2683,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -2795,7 +2717,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -2825,7 +2746,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -2919,7 +2839,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3031,7 +2950,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3072,7 +2990,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3106,7 +3023,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3151,7 +3067,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3191,7 +3106,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3236,7 +3150,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3272,7 +3185,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3317,7 +3229,6 @@ pub(crate) mod test {
         let res = block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3376,7 +3287,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3408,7 +3318,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3435,7 +3344,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3471,7 +3379,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             load_buffer.as_mut().into(),
@@ -3543,7 +3450,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3583,7 +3489,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3627,7 +3532,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3670,7 +3574,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3718,7 +3621,6 @@ pub(crate) mod test {
         let res = block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             (&mut load_buffer[..]).into(),
@@ -3801,7 +3703,6 @@ pub(crate) mod test {
         let res = block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             (&mut load_buffer[..]).into(),
@@ -3844,7 +3745,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
             buffers,
-            None::<&mut TestLocalSession>,
             None::<&SharedTestListener>,
             None::<&SharedTestListener>,
             Default::default(),
@@ -3864,7 +3764,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3901,7 +3800,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3949,7 +3847,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -3990,7 +3887,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -4020,7 +3916,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -4055,7 +3950,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -4091,7 +3985,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -4150,7 +4043,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -4205,7 +4097,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -4251,7 +4142,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -4294,7 +4184,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -4337,7 +4226,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -4381,7 +4269,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             Default::default(),
@@ -4425,7 +4312,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             (&mut general[..]).into(),
@@ -4486,7 +4372,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             (&mut general[..]).into(),
@@ -4545,7 +4430,6 @@ pub(crate) mod test {
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
             buffers,
-            Some(&mut TestLocalSession::default()),
             Some(usb),
             Some(tcp),
             (&mut general[..]).into(),
