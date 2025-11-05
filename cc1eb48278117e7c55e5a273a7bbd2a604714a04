@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d01a690_677048c9",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-05T00:18:06Z",
+      "side": 1,
+      "message": "We\u0027re trying to avoid dynamic allocation whenever possible, at least for small runtime data. In practice we *probably* won\u0027t run into issues, these devices have way more RAM than the bootloader should be using, but we want bootloaders to be as deterministic and repeatable as possible which can be difficult with heap allocation.\n\nCould the caller pass a slice of oem commands into the fastboot routines instead somehow? Then for things like the [oem integration tests](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/efi/src/ops.rs;l\u003d325;drc\u003d532b0f3e26bba7d350251900721caa4f95e34d2a) it could just be a stack-allocated slice of two OEM functions.\n\nAlternatively it could potentially also be a `GblOps` function rather than an additional parameter - that\u0027s our \"mega-trait\" that provides APIs for any platform-specific behavior that we need.",
+      "range": {
+        "startLine": 541,
+        "startChar": 12,
+        "endLine": 541,
+        "endChar": 29
+      },
+      "revId": "cc1eb48278117e7c55e5a273a7bbd2a604714a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50d7611_1eb0c8e3",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-05T00:18:06Z",
+      "side": 1,
+      "message": "I think if possible we should prefer the `Sender` trait as an input arg rather than returning a set of messages to respond with, for a few reasons:\n\n1. No need to predetermine a max number of replies and take up the whole `ArrayVec` stack space\n2. Allows dynamically-generated messages via `Write` trait rather than only predetermined static string messages, e.g. you can do something like this without any allocation:\n\n   ```\n   sender.send_formatted_info(|s| {\n       write!(s, \"Number of widgets: {}\", widgets.len())\n   })\n   ```",
+      "range": {
+        "startLine": 871,
+        "startChar": 39,
+        "endLine": 871,
+        "endChar": 76
+      },
+      "revId": "cc1eb48278117e7c55e5a273a7bbd2a604714a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
