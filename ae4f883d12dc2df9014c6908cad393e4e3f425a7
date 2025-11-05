@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0ebf99_cdea0fa3",
+        "filename": "gbl/docs/efi_protocols.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-05T20:20:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "80c80fbf_e889a73d",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 23
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "316ee1b7_ab9acb63",
@@ -229,6 +253,30 @@
       "side": 1,
       "message": "I think we do run both variants: https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/tests/BUILD;l\u003d58\n\n```\n    tests \u003d [\n        ...\n        \"@gbl//libgbl:libgbl_test\",\n        \"@gbl//libgbl:libgbl_test_dev\",\n        ...\n    ]\n```",
       "parentUuid": "d65d8188_d6295f4f",
+      "range": {
+        "startLine": 2699,
+        "startChar": 8,
+        "endLine": 2705,
+        "endChar": 9
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c481efd3_ec64fb49",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 2705,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-05T20:20:00Z",
+      "side": 1,
+      "message": "Ah, my bad.",
+      "parentUuid": "b431d79b_a3de2e63",
       "range": {
         "startLine": 2699,
         "startChar": 8,
