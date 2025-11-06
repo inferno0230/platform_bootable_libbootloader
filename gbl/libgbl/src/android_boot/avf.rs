@@ -326,7 +326,7 @@ fn write_pvmfw_config<'a, 'b>(
 ) -> Result<usize> {
     let (header, entries) = PvmfwConfHeader::init_padded_prefix_mut(config_out)?;
 
-    // Write pvmfw config entries
+    // Write pvmfw config entries (must create them in correct order)
     let (bcc_len, bcc_padded_len, rest) = pvmfw_build_dice_handover(
         ops,
         entries,
@@ -335,9 +335,15 @@ fn write_pvmfw_config<'a, 'b>(
         is_recovery,
         scratch_buffer,
     )?;
+    let (vmdtbo_len, vmdtbo_padded_len, rest) = pvmfw_build_vmdtbo(ops, rest)?;
     let (ref_dt_len, ref_dt_padded_len, _) = pvmfw_build_reference_dt(ops, rest, verify_data)?;
-    let entry_sizes =
-        [(bcc_len, bcc_padded_len), (0, 0), (0, 0), (ref_dt_len, ref_dt_padded_len), (0, 0)];
+    let entry_sizes = [
+        (bcc_len, bcc_padded_len),
+        (0, 0), // leave out debug policy entry
+        (vmdtbo_len, vmdtbo_padded_len),
+        (ref_dt_len, ref_dt_padded_len),
+        (0, 0), // leave out reserved memory entry
+    ];
 
     // Finally, update header config entries
     header.set_config_entries(entry_sizes)?;
@@ -521,6 +527,23 @@ fn pvmfw_build_dice_handover<'a, 'b, 'c>(
         dice_android_handover_main_flow(&vendor_handover, &input_values, output_buffer)
             .map_err(Error::DiceError)?;
 
+    let (entry_padded_size, rest) = pad_entry_split_rest(output_buffer, entry_size)?;
+    Ok((entry_size, entry_padded_size, rest))
+}
+
+/// Find VMDTBO if it exists and load it into a pvmfw config entry
+fn pvmfw_build_vmdtbo<'a, 'b, 'c>(
+    _ops: &mut impl GblOps<'a, 'b>,
+    output_buffer: &'c mut [u8],
+) -> Result<(usize, usize, &'c mut [u8])> {
+    // find dtbo partition
+    // load dtbos
+    // filter by flag
+    // load and check its a valid DT
+    let mut vmdtbo = Fdt::new_empty(&mut output_buffer[..])?;
+    // copy vmdtbo
+    vmdtbo.shrink_to_fit()?;
+    let entry_size = vmdtbo.size()?;
     let (entry_padded_size, rest) = pad_entry_split_rest(output_buffer, entry_size)?;
     Ok((entry_size, entry_padded_size, rest))
 }
