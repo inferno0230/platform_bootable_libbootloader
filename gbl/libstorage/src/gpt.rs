@@ -192,7 +192,8 @@ fn check_header(io: &mut impl BlockIo, header: &GptHeader, is_primary: bool) -> 
     let min_first: u64 = (min_reserved_entries_blk + 2).try_into().unwrap();
     // Should leave a minimum space for secondary header + secondary entries space after.
     let max_last: u64 = (num_blks - 1 - min_reserved_entries_blk - 1).try_into().unwrap();
-    if header.first > header.last + 1 || header.first < min_first || header.last > max_last {
+
+    if header.first > header.last + 1 || header.last > max_last {
         return Err(Error::GptError(GptError::InvalidFirstLastUsableBlock {
             first: header.first,
             last: header.last,
@@ -202,6 +203,18 @@ fn check_header(io: &mut impl BlockIo, header: &GptHeader, is_primary: bool) -> 
 
     // Checks entries starting block.
     if is_primary {
+        // Some legacy devices intentionally uses backup only GPT and repurposes primary GPT area
+        // for partition data, where header.first may be set to 0. To accomodate this, validates it
+        // only for the primary header. This will not be allowed in the future and this check will
+        // be merged into the above.
+        if header.first < min_first {
+            return Err(Error::GptError(GptError::InvalidFirstLastUsableBlock {
+                first: header.first,
+                last: header.last,
+                range: (min_first, max_last),
+            }));
+        }
+
         // For primary header, entries must be before first usable block and can hold at least
         // `GPT_MIN_NUM_ENTRIES` entries
         let right: u64 =
@@ -1482,6 +1495,12 @@ pub(crate) mod test {
             };
             hdr.update_crc();
         }
+        // backup verification currently allows first usable block to underflow.
+        // Thus just triggers a magic error.
+        fn modify_backup(hdr: &mut GptHeader, _: Ref<&mut [u8], [GptEntry]>) {
+            hdr.magic = 0;
+            hdr.update_crc();
+        }
         for (entries_count, data) in get_gpt_test_1_data() {
             let err = match entries_count {
                 128 => Error::GptError(GptError::InvalidFirstLastUsableBlock {
@@ -1496,7 +1515,8 @@ pub(crate) mod test {
                 }),
                 _ => unimplemented!(),
             };
-            test_gpt_sync_restore(modify, modify, err, err, entries_count, data);
+            let secondary_err = Error::GptError(GptError::IncorrectMagic(0));
+            test_gpt_sync_restore(modify, modify_backup, err, secondary_err, entries_count, data);
         }
     }
 
