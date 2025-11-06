@@ -184,6 +184,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25786a61_adb58c0e",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-06T01:16:44Z",
+      "side": 1,
+      "message": "Darn, I thought I\u0027d found a clever solution. I agree with your assessment then: deduplicating the logic is better than being idiomatic.",
+      "parentUuid": "a22c6200_eb4f7c1e",
+      "range": {
+        "startLine": 1129,
+        "startChar": 0,
+        "endLine": 1135,
+        "endChar": 0
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d28811b_5dff8855",
