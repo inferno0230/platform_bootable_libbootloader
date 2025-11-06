@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef1ce35_a6e10671",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-06T00:32:06Z",
+      "side": 1,
+      "message": "Nit: can we make it clear in these constant names that the size is in bytes? It\u0027s more obvious for `KASLR_SEED_SIZE`, but `RNG_SEED_SIZE: usize \u003d 64` looks like it could be bits.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "6fe16d7578b1d74db89a32e7cb9d65ba7d71ceab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

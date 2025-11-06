@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "815a74a8_fba8da6a",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-06T00:32:06Z",
+      "side": 1,
+      "message": "I just checked to make sure, and the compiler lets you implement in libefi/src/lib.rs for a type that lives in a submodule. That lets us keep one implementation.\n\n```\n/// libefi/src/lib.rs\n\nimpl From\u003cGblRngAlgorithm\u003e for protocol::random_number_generator::EfiRngAlgorithm {\n\t...\n}\n```",
+      "parentUuid": "e6e2f58e_7730d93e",
+      "range": {
+        "startLine": 1129,
+        "startChar": 0,
+        "endLine": 1135,
+        "endChar": 0
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d28811b_5dff8855",
         "filename": "gbl/libefi/src/protocol/random_number_generator.rs",
         "patchSetId": 4
