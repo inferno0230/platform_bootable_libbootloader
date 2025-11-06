@@ -40,7 +40,8 @@ use safemath::SafeNum;
 use static_assertions::const_assert;
 use zerocopy::{FromBytes, Immutable, IntoBytes, KnownLayout};
 
-const NUM_PVMFW_CONFIG_ENTRIES: usize = 4;
+const PVMFW_CONFIG_VERSION: (u16, u16) = (1, 3); // (major, minor)
+const NUM_PVMFW_CONFIG_ENTRIES: usize = 5; // number of entries in this version
 
 fn align_up(size: usize, alignment: usize) -> Result<usize> {
     Ok(SafeNum::from(size).round_up(alignment).try_into().map_err(Error::ArithmeticOverflow)?)
@@ -342,7 +343,7 @@ impl PvmfwConfHeader {
         let (header, header_pad) =
             Self::mut_from_prefix(header_buf).map_err(|_| Error::BadBufferSize)?;
         header.magic = Self::MAGIC;
-        header.version = Self::encode_pvmfw_config_version(1, 2);
+        header.version = Self::encode_pvmfw_config_version(PVMFW_CONFIG_VERSION);
         header.flags = Self::DEFAULT_FLAGS;
         header.total_size = Self::PADDED_SIZE.try_into()?;
         header_pad.fill(0u8);
@@ -364,8 +365,8 @@ impl PvmfwConfHeader {
         Ok(())
     }
 
-    const fn encode_pvmfw_config_version(major: u16, minor: u16) -> u32 {
-        ((major as u32) << 16) | (minor as u32)
+    const fn encode_pvmfw_config_version(version: (u16, u16)) -> u32 {
+        ((version.0 as u32) << 16) | (version.1 as u32)
     }
 }
 
@@ -383,7 +384,8 @@ fn write_pvmfw_config<'a, T: AVFVerificationData>(
     let (bcc_len, bcc_padded_len, rest) =
         pvmfw_build_dice_handover(ops, entries, boot_info, scratch_buffer)?;
     let (ref_dt_len, ref_dt_padded_len, _) = pvmfw_build_reference_dt(ops, rest, boot_info)?;
-    let entry_sizes = [(bcc_len, bcc_padded_len), (0, 0), (0, 0), (ref_dt_len, ref_dt_padded_len)];
+    let entry_sizes =
+        [(bcc_len, bcc_padded_len), (0, 0), (0, 0), (ref_dt_len, ref_dt_padded_len), (0, 0)];
 
     // Finally, update header config entries
     header.set_config_entries(entry_sizes)?;
@@ -759,15 +761,18 @@ pub(crate) mod test {
         let exp_refdt_offset = (PvmfwConfHeader::PADDED_SIZE
             + align_up(exp_handover_size as usize, PvmfwConfEntry::ALIGNMENT).unwrap())
             as u32;
+        let exp_resvmem_offset = exp_refdt_offset
+            + align_up(exp_refdt_size as usize, PvmfwConfEntry::ALIGNMENT).unwrap() as u32;
         let expected_entries = [
             PvmfwConfEntry { offset: PvmfwConfHeader::PADDED_SIZE as u32, size: exp_handover_size },
             PvmfwConfEntry { offset: exp_refdt_offset, size: 0 },
             PvmfwConfEntry { offset: exp_refdt_offset, size: 0 },
             PvmfwConfEntry { offset: exp_refdt_offset, size: exp_refdt_size },
+            PvmfwConfEntry { offset: exp_resvmem_offset, size: 0 },
         ];
         let expected_header = PvmfwConfHeader {
             magic: PvmfwConfHeader::MAGIC,
-            version: PvmfwConfHeader::encode_pvmfw_config_version(1, 2),
+            version: PvmfwConfHeader::encode_pvmfw_config_version(PVMFW_CONFIG_VERSION),
             total_size: sz as u32,
             flags: PvmfwConfHeader::DEFAULT_FLAGS,
             entries: expected_entries,
