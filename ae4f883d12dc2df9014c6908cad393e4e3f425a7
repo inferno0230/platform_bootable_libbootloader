@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a22c6200_eb4f7c1e",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-06T01:14:35Z",
+      "side": 1,
+      "message": "Sorry if my previous message was unclear. By \"mock protocol\" I meant the `libefi/mocks` setup, which replaces the entire `libefi` in unit tests (e.g. in `efi/src/ops.rs`). Because of that, adding this `From` implementation to `libefi/src/lib.rs` wouldn\u0027t help, as that code is replaced during testing.\n\nYou can see `gbl/libefi/mocks/protocol.rs` in this CL. I had to duplicate the enum there, but I\u0027d prefer avoid mapping duplication/replacement if possible.",
+      "parentUuid": "815a74a8_fba8da6a",
+      "range": {
+        "startLine": 1129,
+        "startChar": 0,
+        "endLine": 1135,
+        "endChar": 0
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d28811b_5dff8855",
         "filename": "gbl/libefi/src/protocol/random_number_generator.rs",
         "patchSetId": 4
