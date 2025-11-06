@@ -277,6 +277,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a32a762_38e7b8dd",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-06T00:20:52Z",
+      "side": 1,
+      "message": "Ack that makes sense thanks.",
+      "parentUuid": "fd5280ad_77cb8122",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe6cad43_11751e01",
@@ -438,6 +462,30 @@
       "side": 1,
       "message": "Yeah, I\u0027m agree. I wanted to mention only the errors that matter from GBL boot logic perspective. Added `Err(_)` to make it clear. Does that work?",
       "parentUuid": "22438b5e_c80fbd9e",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 72
+      },
+      "revId": "ae4f883d12dc2df9014c6908cad393e4e3f425a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6170452_45c31cd0",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-06T00:20:52Z",
+      "side": 1,
+      "message": "Perfect thanks",
+      "parentUuid": "545f2d94_4b568b8d",
       "range": {
         "startLine": 191,
         "startChar": 0,
