@@ -105,6 +105,24 @@
       "parentUuid": "2de64489_53cb7d3c",
       "revId": "b38948198287d6188dbb65e029969c3fe3f68379",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9de3d1_a7a00386",
+        "filename": "gbl/libgbl/testdata/android/dtbo_a.img",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-07T20:35:51Z",
+      "side": 1,
+      "message": "Aha thanks, that makes sense.",
+      "parentUuid": "b00b4d3b_222b14bb",
+      "revId": "b38948198287d6188dbb65e029969c3fe3f68379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
