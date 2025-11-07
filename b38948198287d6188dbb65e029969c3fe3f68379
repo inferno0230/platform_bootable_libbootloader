@@ -87,6 +87,24 @@
       "message": "Why did we re-generate all these test data files without modifying `gen_test_data.py` - did something actually change here?",
       "revId": "b38948198287d6188dbb65e029969c3fe3f68379",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00b4d3b_222b14bb",
+        "filename": "gbl/libgbl/testdata/android/dtbo_a.img",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-07T19:34:45Z",
+      "side": 1,
+      "message": "I should have mentioned this. Please see the changes in `gbl/libgbl/testdata/android/overlay_first_a.dts`/`gbl/libgbl/testdata/android/overlay_first_b.dts`. I\u0027m adding `chosen/bootargs_ext` with test data into first overlay to ensure it\u0027s appended into final DT.",
+      "parentUuid": "2de64489_53cb7d3c",
+      "revId": "b38948198287d6188dbb65e029969c3fe3f68379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
