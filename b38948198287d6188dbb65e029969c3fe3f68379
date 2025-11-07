@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0654b1_66518f6f",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-07T18:12:04Z",
+      "side": 1,
+      "message": "Seems unlikely, but is there any possibility this might overflow usize? Might want to use `SafeNum` here just to be 100% sure",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 53
+      },
+      "revId": "b38948198287d6188dbb65e029969c3fe3f68379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de64489_53cb7d3c",
+        "filename": "gbl/libgbl/testdata/android/dtbo_a.img",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-07T18:12:04Z",
+      "side": 1,
+      "message": "Why did we re-generate all these test data files without modifying `gen_test_data.py` - did something actually change here?",
+      "revId": "b38948198287d6188dbb65e029969c3fe3f68379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
