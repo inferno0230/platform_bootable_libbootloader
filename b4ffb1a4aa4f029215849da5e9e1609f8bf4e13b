@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea1bca1c_5fc3e35c",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-10T21:18:47Z",
+      "side": 1,
+      "message": "It looks to me we need to try to fallback into default configuration in case of `Ok(None)` and propagate error using:\n\n```\nErr(e) \u003d\u003e return Err(e.into()),\n```\n\nfor `Err(e)` case, so current handling `Ok(None)` and `Err(e)` needs to be swapped.",
+      "revId": "b4ffb1a4aa4f029215849da5e9e1609f8bf4e13b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22081c29_5e8690cb",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-10T21:18:47Z",
+      "side": 1,
+      "message": "You can do `Err(e.into())` here which is a little shorter.",
+      "fixSuggestions": [
+        {
+          "fixId": "32f8d6ec_f4113b13",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/mod.rs",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "                    return Err(e.into());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b4ffb1a4aa4f029215849da5e9e1609f8bf4e13b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb983032_e63871a8",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-10T21:18:47Z",
+      "side": 1,
+      "message": "I think we can actually incapsulate this entire logic by introducing something like this into libfit:\n\n```\npub struct Fit\u003c\u0026[u8]\u003e;\nimpl Fit {\n    pub fn get_selected_configuration_or_default(\u0026self, selected_offset: Option\u003cusize\u003e) -\u003e Result\u003c(\u0026\u0027a [u8], ArrayVec\u003c\u0026\u0027a [u8], MAXIMUM_OVERLAYS_TO_APPLY\u003e)\u003e;\n}\n```\n\nwhich would allow to avoid FIT/FDT specific details (like stringlist) here.",
+      "revId": "b4ffb1a4aa4f029215849da5e9e1609f8bf4e13b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27875f6_d0ba57da",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-10T21:18:47Z",
+      "side": 1,
+      "message": "`[...].concat()` causes UEFI allocation which we try to avoid in GBL. Could you please utilize `ArrayString\u003cN\u003e` with some reasonable limit (I guess 32 bytes should be enough), so stack space is used instead?",
+      "revId": "b4ffb1a4aa4f029215849da5e9e1609f8bf4e13b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4493f690_fdc6b64e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-10T21:18:47Z",
+      "side": 1,
+      "message": "Once this logic moved into `libfit`, could you please also add a quick comment (potentially with the spec link) describing that first `fdt` image is always base device tree?",
+      "revId": "b4ffb1a4aa4f029215849da5e9e1609f8bf4e13b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
