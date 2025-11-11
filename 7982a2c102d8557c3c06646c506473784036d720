@@ -1,0 +1,363 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bb647f_258a36a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "Hey @quic_nainmeht@quicinc.com. It\u0027s huge amount of work, so very appreciate your help with GBL FIT support. Especially FIT unittest are already been useful for my local experiments with your change. I already added first pass comments and will continue tomorrow.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d63a60_448e2c41",
+        "filename": "gbl/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "Please use 6 spaces instead of `tab` here",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64efcf7c_523dfaf2",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "We can reuse `get_property_by_offset` and remove the rest of the code after `find_node`. Also it sounds reasonable to group `get_property` and `get_property_by_offset` together in this impl for easier navigation.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db2213c_e5ac74b0",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "`c_int` isn\u0027t the best type to represent amount of items due to negative options. Could we use `usize` + conversion `Ok(count.try_into().unwrap())`?",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be33cfc4_8b1e1995",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "nit: redundant `c_int` definition here.",
+      "fixSuggestions": [
+        {
+          "fixId": "9903de12_f0093cb9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfdt/src/lib.rs",
+              "range": {
+                "startLine": 304,
+                "startChar": 0,
+                "endLine": 305,
+                "endChar": 0
+              },
+              "replacement": "        let count \u003d unsafe {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2058cc2_15678922",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "nit: using match for such small conditions is a bit shorter and easier to read to my taste. Here is example:\n\n```\nmatch count \u003c 0 {\n    false \u003d\u003e Ok(count.try_into().unwrap()),\n    true \u003d\u003e Err(map_result(count).unwrap_err()),\n}\n```\n\nUp to you to decide though.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42704f8_06113503",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "Similarly to the other methods, let\u0027s rename it to `get_property_stringlist_by_offset` so we can add a \"by name\" variant without a suffix in the future if needed.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e10dd62_eafb255e",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "Let\u0027s rename it to be more specific about return type. What do you think about `get_first_subnode_offset`? Also since it\u0027s `pub` API, let\u0027s change the return type into `usize`.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e252a602_d04c44ab",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "`find_node` was expected to be used internally within `libfdt`, that\u0027s why we used `c_int` return type for easier C-compatibility. Since we now need it to be `pub` we should avoid FFI types and use `usize` here and in other APIs instead. Also we should adjust the name a bit into something like: `get_node_offset` to be more specific and inlined with other `pub` `libfdt` APIs.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ae836b_02feb6ec",
+        "filename": "gbl/libfit/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "2025 in this and other new-added files",
+      "fixSuggestions": [
+        {
+          "fixId": "7d0d6872_79209123",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfit/BUILD",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "# Copyright (C) 2025 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1265c638_9769b602",
+        "filename": "gbl/libfit/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "Deps need to be sorted into:\n\n```\n\"@arrayvec\",\n\"@gbl//liberror\",\n\"@gbl//libfdt\",\n\"@gbl//libsafemath\",\n\"@zerocopy\",\n```\n\nPlease try to use BAZEL IDE integration or [Buildifier](https://github.com/bazelbuild/buildtools/blob/main/buildifier/README.md) manually to ensure build files formatting.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f814df63_4137445a",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "Since `Fit` is just a wrapper on top of raw bytes we don\u0027t need to make it `repr(C)` and derive zerocopy traits. `Copy`, `Clone`, `Debug` are also seems not to be used, so we can drop them as well.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e3346ab_8210cb54",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "We can reuse `\u0027a` lifetime in definition by using something like this:\n\n```\npub fn from_bytes(buffer: \u0026\u0027a [u8]) -\u003e Result\u003cSelf\u003e\n```",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e76546_d460e9ee",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "Could be simplified into:\n\n```\nlet _ \u003d FdtHeader::from_bytes_ref(buffer)?;\nOk(Fit(buffer))\n```\n\nto avoid masking the error",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9a2098a_7ce18199",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "One of the ideas behind the `Fit` structure was to hide FDT details from the caller and provide a high-level API. To stay aligned with that, we should avoid exposing internal details such as the FDT header, FIT FDT, or raw bytes.\n\nFortunately, this can be addressed easily by converting `get_metadata_buffer`, `get_default_configuration_offset`, `get_image_by_node_path`, etc. from static methods into instance methods (see the comment on `get_metadata_buffer`). This way, `self` can be used to access the underlying bytes, FDT, and other internals without leaking them to the caller.\n\nSo following the comment on top of `get_fit_fdt` we should be able to remove `get_slice`, `fit_header_ref`, `get_fit_fdt` entirely. What do you think?",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae13a47_c6f2f05d",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "`libfdt` works well with FDT placed in prefix, so you can just do:\n\n```\n/// Return a FDT wrapper for the FIT FDT\npub fn get_fit_fdt(\u0026self) -\u003e Result\u003cFdt\u003c\u0026\u0027a [u8]\u003e\u003e {\n    Fdt::new(self.0)\n}\n```\n\n---\n\nSince we don\u0027t need to keep it `pub` we can completely get rid of this method and expand `Fit` struct into:\n\n```\npub struct Fit\u003c\u0027a\u003e {\n    fdt: Fdt\u003c\u0026\u0027a [u8]\u003e;\n    buffer: \u0026\u0027a [u8];\n}\n```\n\nand initialize `self.fdt` in `Fit::from_bytes` to avoid header check duplication for almost every method here. What do you think?",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee05ef5_5d915a11",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "Any specific reason you decided to make it (and others below) static (not instance methods)?\n\nI think you can pass `\u0026self` here to avoid FIT FDT details getting exposed and redundant `\u0027c` lifetime. Something like this:\n\n```\n/// Return metadata buffer if reference to metadata payload is present in the FIT FDT\npub fn get_metadata_buffer(self) -\u003e Result\u003cOption\u003c\u0026\u0027a [u8]\u003e\u003e {\n    let fit_fdt \u003d self.fdt;\n    let fit_first_node \u003d\n        fit_fdt.get_first_subnode(fit_fdt.find_node(\"/images\")?.try_into()?)?;\n    ...\n}\n```\n\nWhat do you think?",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de62dd95_86b877dc",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "A lot of `.unwrap()` calls in this CL could be replaced with `?`. Nothing wrong with panicing in GBL if something unexpected happens, but using `?` provides much better readability and localize the failure for easier testing.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9dc10e_5d9f89ef",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-11T00:44:20Z",
+      "side": 1,
+      "message": "`[...].concat()` causes UEFI allocation which we try to avoid in GBL. Could you please utilize `ArrayString\u003cN\u003e` with some reasonable limit (I guess 32 bytes should be enough), so stack space is used instead?",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
