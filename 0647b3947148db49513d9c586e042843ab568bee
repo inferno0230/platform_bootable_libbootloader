@@ -38,6 +38,176 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea09c009_7b622247",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-12T18:25:30Z",
+      "side": 1,
+      "message": "optional nit: \"prefetch\" feels like just one specific aspect of this class, I would name it something a bit more general maybe something like `EfiFastbootTransport` to indicate the overall functionality. Up to you though.",
+      "range": {
+        "startLine": 172,
+        "startChar": 7,
+        "endLine": 172,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "83ee020f_b8898696",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "/// `EfiFastbootTransport` implements the `fastboot::Transport` trait using\n"
+            },
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "struct EfiFastbootTransport\u003c\u0027a\u003e {\n"
+            },
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "impl\u003c\u0027a\u003e EfiFastbootTransport\u003c\u0027a\u003e {\n"
+            },
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 211,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "impl Transport for EfiFastbootTransport\u003c\u0027_\u003e {\n"
+            },
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 244,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "impl GblPrefetchTransport for EfiFastbootTransport\u003c\u0027_\u003e {\n"
+            },
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "impl Drop for EfiFastbootTransport\u003c\u0027_\u003e {\n"
+            },
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 321,
+                "startChar": 0,
+                "endLine": 322,
+                "endChar": 0
+              },
+              "replacement": "                    Ok(EfiFastbootTransport::new(protocol))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf3726a_8509aca0",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-12T18:25:30Z",
+      "side": 1,
+      "message": "It looks like this allocates heap memory, let\u0027s do the hardcoded limit Dmitrii suggests below and use [LocateHandle()](https://uefi.org/specs/UEFI/2.10/07_Services_Boot_Services.html#efi-boot-services-locatehandle) instead to reduce the number of allocations we need.\n\nEdit: actually it looks like we use `locate_handle_buffer_by_protocol()` way more heavily than I expected, filed http://b/460115028 instead to take a look at this in GBL as a whole, so it\u0027s fine to keep here.",
+      "range": {
+        "startLine": 293,
+        "startChar": 9,
+        "endLine": 293,
+        "endChar": 41
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed3cf40_41f150ff",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-12T18:25:30Z",
+      "side": 1,
+      "message": "optional nit: if we\u0027re going to take action in both these cases I think a `match` statement would be a little more readable:\n\n```\nlet handle_buffer \u003d ...;\nmatch handle_buffer {\n  Ok(h) \u003d\u003e ...,\n  Err(e) \u003d\u003e ...,\n};\n```\n\n(Same for other double-inspect instances below)",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 9
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db2e1924_ecfcb9a3",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-12T18:25:30Z",
+      "side": 1,
+      "message": "IMO `into_iter()` on a `Result` or `Option` is always confusing, it\u0027s difficult to tell reading this code that this doesn\u0027t actually iterate over the list but just disables all the following code if the `Result` is an error. I would suggest making this more explicit in the code structure e.g. something like:\n\n```\nlet mut transport_protocols \u003d ArrayVec\u003c...\u003e;\nif let Ok(located_handles) \u003d handle_buffer {\n  ... create transports and push them into the arrayvec ...\n}\n```",
+      "range": {
+        "startLine": 305,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 20
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "275e10e0_01fbba1b",
         "filename": "gbl/efi/src/fastboot.rs",
         "patchSetId": 5
@@ -90,6 +260,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c65554ca_25819927",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-12T18:25:30Z",
+      "side": 1,
+      "message": "+1, IMO 8 should be more than sufficient, if someone is trying to spin up more than 8 fastboot transports something has gone horribly wrong :)",
+      "parentUuid": "e0e6b94e_4050fd04",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb7bbed1_77199e49",
         "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot_transport.rs",
         "patchSetId": 5
@@ -104,6 +292,29 @@
       "range": {
         "startLine": 134,
         "startChar": 1,
+        "endLine": 134,
+        "endChar": 73
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7f30a8_9cc830f4",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot_transport.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-12T18:25:30Z",
+      "side": 1,
+      "message": "nit: remove these lines (unless we go back to the `char*`)",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
         "endLine": 134,
         "endChar": 73
       },
@@ -177,6 +388,82 @@
       "side": 1,
       "message": "What necessitates this change? This was not intended to be the serial number string. It was meant to only be an info message to distinguish between different medias. The backend is free to point to any static strings.",
       "parentUuid": "2ba96622_a418f60c",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f41d2090_b3a91ed2",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_transport.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-12T18:25:30Z",
+      "side": 1,
+      "message": "Yeah I think we can just leave this as a protocol-provided `const char*` - the purpose here is just to provide some user-readable name to distinguish the transports in serial logs for developers, it\u0027s not load-bearing for functionality. Implementations could probably just leave this null if they don\u0027t care.\n\nThe serial number should not differ for the various transports, it\u0027s provided by the (single) `GBL_EFI_FASTBOOT_PROTOCOL`",
+      "parentUuid": "2ba96622_a418f60c",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a0e3cc_74146fae",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-12T18:25:30Z",
+      "side": 1,
+      "message": "nit: might be better to just print \"No transports\" here, logging \"TCP\" might be confusing on prod builds where TCP should never be supported.",
+      "range": {
+        "startLine": 372,
+        "startChar": 40,
+        "endLine": 372,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7ebacfaa_de0862a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 372,
+                "startChar": 0,
+                "endLine": 373,
+                "endChar": 0
+              },
+              "replacement": "            gbl_println!(self.gbl_ops, \"No transports found for GBL Fastboot\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca07d79_cb9e1878",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-12T18:25:30Z",
+      "side": 1,
+      "message": "optional: it may be helpful to document here or in the function docs how the different transports interact - in particular, if I\u0027m reading this correctly, when one transport initiates a fastboot command this code will run only that transport until it completes the command, correct? so e.g. while a `fastboot flash` is happening over USB any UX transport would be frozen?",
       "revId": "0647b3947148db49513d9c586e042843ab568bee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
