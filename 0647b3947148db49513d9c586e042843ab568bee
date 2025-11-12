@@ -165,6 +165,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67218c84_67a65736",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_transport.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-12T18:24:59Z",
+      "side": 1,
+      "message": "What necessitates this change? This was not intended to be the serial number string. It was meant to only be an info message to distinguish between different medias. The backend is free to point to any static strings.",
+      "parentUuid": "2ba96622_a418f60c",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f14c0460_4360f5bb",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 5
@@ -182,6 +200,97 @@
         "endLine": 388,
         "endChar": 21
       },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498f87e1_8c9a0871",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-12T18:24:59Z",
+      "side": 1,
+      "message": "I think `GblGenericTransport` might be more suitable. Prefetch is more of a implementation strategy. The trait itself doesn\u0027t seem to have anything to do with prefetch.",
+      "range": {
+        "startLine": 1186,
+        "startChar": 10,
+        "endLine": 1186,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "51bf6dfc_ab3bd0cb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 368,
+                "startChar": 0,
+                "endLine": 369,
+                "endChar": 0
+              },
+              "replacement": "        transports: \u0026mut [impl GblGenericTransport],\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1184,
+                "startChar": 0,
+                "endLine": 1187,
+                "endChar": 0
+              },
+              "replacement": "/// `GblGenericTransport` defines transport interfaces for running GBL fastboot over\n/// a generic transport.\npub trait GblGenericTransport: Transport {\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1208,
+                "startChar": 0,
+                "endLine": 1209,
+                "endChar": 0
+              },
+              "replacement": "/// * `transports`: Implementations of [GblGenericTransport].\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1219,
+                "startChar": 0,
+                "endLine": 1220,
+                "endChar": 0
+              },
+              "replacement": "    transports: \u0026mut [impl GblGenericTransport],\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1244,
+                "startChar": 0,
+                "endLine": 1245,
+                "endChar": 0
+              },
+              "replacement": "/// * `transports`: Implementations of [GblGenericTransport].\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1249,
+                "startChar": 0,
+                "endLine": 1250,
+                "endChar": 0
+              },
+              "replacement": "    transports: \u0026mut [impl GblGenericTransport],\n"
+            }
+          ]
+        }
+      ],
       "revId": "0647b3947148db49513d9c586e042843ab568bee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

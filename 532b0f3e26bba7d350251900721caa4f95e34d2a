@@ -16,6 +16,24 @@
       "message": "The proposed multi-transport flow for handling the fastboot UI is quite complex and may be tricky to implement. I think we should include an explanation of how a separate instance of the fastboot transport protocol can be used for this purpose.  \n\nCould you please add a new document `gbl_fastboot_ui.md` describing this in detail (including some of the content removed here)? That would help us avoid having to re-explain this design to different ODMs and OEMs in the immediate future.",
       "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f8d3c9_8763d892",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-12T18:24:59Z",
+      "side": 0,
+      "message": "Since we are here, one thing to note is that when one channel is busy (i.e. during download), other channels will not be polled and the UI handling will be stalled (we may change this, but we don\u0027t want too much interference for download speed). Thus this approach should be limited only to UI commands that must interact with GBL fastboot. For other simple stuffs such as poweroff/reboot, graphical refresh that actually don\u0027t need to go through with GBL fastboot, vendor should use their own timer-interrupts for polling and better responsiveness.",
+      "parentUuid": "c7272b33_ad65864b",
+      "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
