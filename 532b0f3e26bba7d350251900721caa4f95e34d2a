@@ -52,6 +52,24 @@
       "parentUuid": "26f8d3c9_8763d892",
       "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e2b227_4ee45d10",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-12T20:53:20Z",
+      "side": 0,
+      "message": "local session has the same limitation. If another channel is in the middle of a fastboot session, it won\u0027t be polled.\n\n\u003e And such command must be handled even in mid download/flash as a high priority.\n\nYes. This is likely why ABL uses a separate timer interrupt routine for handling UI input instead of mixing it with fastboot processing, which I think is the right approach. But of course, their reboot reason is stored in pmic register and therefore don\u0027t need to block on storage or `fastboot flash`.",
+      "parentUuid": "a57306a5_0620648b",
+      "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
