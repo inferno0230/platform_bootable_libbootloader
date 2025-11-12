@@ -88,6 +88,24 @@
       "parentUuid": "d1e2b227_4ee45d10",
       "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5431f448_19dda8c9",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-12T22:33:35Z",
+      "side": 0,
+      "message": "\u003e But of course, their reboot reason is stored in pmic register and therefore don\u0027t need to block on storage or fastboot flash.\n\nGBL writes to BCB in case of `fastboot reboot X` which is convenient since GBL will read it to figure out desired boot mode after reset. If FW resets with FW-specific `pmic`, then they will need to update BCB before launching GBL which is leaking the abstraction and introduces FW complexity. But I\u0027m agree it\u0027s doable for them. Thanks for clarification.\n\n\u003e I don\u0027t think we necessarily need to solve that in this CL since it was a pre-existing issue.\n\nAgree.\n\n\u003e GBL can\u0027t really guarantee any stable frequency when we perform arbitrary callbacks into the protocol backends, since those backends could block as long as they want.\n\nYes, but if we set-up in-GBL timer and handle such results as a first-priority requests we should handle it in a reliable way. But this would get us back to local session as a special kind of transport, which increases the complexity.\n\n\u003e Devices can still do this if they prefer right? The transport loop just keeps returning \"not ready\" until the UX state machine has registered a command to send from its own timer loop.\n\nYes, but such big delays (flash/update/erase) may take plenty of time (10 seconds+), which is unacceptable from UI experience perspective unless FW can show some progress bar with message that other fastboot command is in-progress, so user need to wait, but I don\u0027t think this is what they want to do.",
+      "parentUuid": "dd3d69b1_028160b3",
+      "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
