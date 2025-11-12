@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7272b33_ad65864b",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-12T14:19:27Z",
+      "side": 0,
+      "message": "The proposed multi-transport flow for handling the fastboot UI is quite complex and may be tricky to implement. I think we should include an explanation of how a separate instance of the fastboot transport protocol can be used for this purpose.  \n\nCould you please add a new document `gbl_fastboot_ui.md` describing this in detail (including some of the content removed here)? That would help us avoid having to re-explain this design to different ODMs and OEMs in the immediate future.",
+      "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

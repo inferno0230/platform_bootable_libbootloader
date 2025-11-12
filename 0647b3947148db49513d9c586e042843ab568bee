@@ -1,0 +1,143 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd78d28_4d2f6fa6",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-12T14:19:27Z",
+      "side": 1,
+      "message": "Please bump revision here as well",
+      "fixSuggestions": [
+        {
+          "fixId": "718b1e7a_23e4a338",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_protocol.md",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "#define GBL_EFI_FASTBOOT_PROTOCOL_REVISION GBL_PROTOCOL_REVISION(0, 4)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275e10e0_01fbba1b",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-12T14:19:27Z",
+      "side": 1,
+      "message": "nit: Would `flat_map` work instead of `map`/`flatten` here?",
+      "fixSuggestions": [
+        {
+          "fixId": "1cb54fab_a1a815a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/fastboot.rs",
+              "range": {
+                "startLine": 306,
+                "startChar": 0,
+                "endLine": 308,
+                "endChar": 0
+              },
+              "replacement": "        .flat_map(|i| i.handles().iter())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e6b94e_4050fd04",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-12T14:19:27Z",
+      "side": 1,
+      "message": "We could actually avoid UEFI allocation by using `ArrayVec` with some reasonable limit (16 or 32 looks reasonable to me). What do you think?",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe65f3ca_d73c32cd",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_transport.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-12T14:19:27Z",
+      "side": 1,
+      "message": "Description field change is a breaking change, so we need to bump version here and in the protocol docs.",
+      "fixSuggestions": [
+        {
+          "fixId": "e39a6e5c_d79497ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_transport.h",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "    GBL_PROTOCOL_REVISION(0, 2);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba96622_a418f60c",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_transport.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-12T14:19:27Z",
+      "side": 1,
+      "message": "Is it description or serial number? Currently it isn\u0027t very clear from variable/len constant names. Could we have a separate constant for description len?",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
