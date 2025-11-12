@@ -70,6 +70,24 @@
       "parentUuid": "a57306a5_0620648b",
       "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3d69b1_028160b3",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-12T21:05:54Z",
+      "side": 0,
+      "message": "Yeah ideally we actually do run all these sessions in parallel so that a locked-up `flash` on USB doesn\u0027t prevent the UX from triggering a reboot. I don\u0027t think we necessarily need to solve that in this CL since it was a pre-existing issue.\n\n\u003e If UI channel isn\u0027t getting pulled with some stable frequency it\u0027s really hard for vendors to rely on it\n\nGBL can\u0027t really guarantee any stable frequency when we perform arbitrary callbacks into the protocol backends, since those backends could block as long as they want.\n\n\u003e This is likely why ABL uses a separate timer interrupt routine for handling UI input instead of mixing it with fastboot processing, which I think is the right approach\n\nDevices can still do this if they prefer right? The transport loop just keeps returning \"not ready\" until the UX state machine has registered a command to send from its own timer loop.",
+      "parentUuid": "d1e2b227_4ee45d10",
+      "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
