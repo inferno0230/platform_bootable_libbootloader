@@ -1,0 +1,38 @@
+#[cfg(test)]
+mod tests {
+    use std::ffi::CStr;
+    use std::ffi::FromBytesUntilNulError;
+    use std::fs;
+
+    fn to_cstr(name: &[i8]) -> Result<&CStr, FromBytesUntilNulError> {
+        let u8slice = unsafe { &*(name as *const [i8] as *const [u8]) };
+
+        std::ffi::CStr::from_bytes_until_nul(u8slice)
+    }
+
+    #[test]
+    fn buffer_too_small_for_version() {
+        let buffer = [0; liblp::LP_PARTITION_RESERVED_BYTES as usize - 1];
+        assert_eq!(liblp::parse(&buffer[..]), Err(liblp::LiblpError::BufferTooSmall));
+    }
+
+    const TEST_DATA_PATH: &str = "../gbl/liblp/testdata";
+
+    #[test]
+    fn parse_super_bin() {
+        let buffer = fs::read(format!("{}/super.bin", TEST_DATA_PATH))
+            .expect("Failed to read testdata/super.bin");
+
+        // You can now use the file content for your test.
+        let metadata = liblp::parse(&buffer)
+            .expect(format!("Failed to parse super.bin with size {}", buffer.len()).as_str());
+
+        // Add assertions to verify the parsed data.
+        let magic = metadata.geometry.magic;
+        assert_eq!(magic, liblp::LP_METADATA_GEOMETRY_MAGIC);
+        assert_ne!(metadata.partitions.len(), 0);
+        let partition = metadata.partitions[0];
+        let partition_name = to_cstr(&partition.name).unwrap().to_str().unwrap();
+        assert_eq!(partition_name, "system_a");
+    }
+}
