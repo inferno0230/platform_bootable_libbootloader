@@ -61,6 +61,7 @@ rust_library(
         "@gbl//libasync",
         "@gbl//libboot",
         "@gbl//libbootimg",
+        "@gbl//liblp",
         "@gbl//libbootparams",
         "@gbl//libbuild_number",
         "@gbl//libdttable",
