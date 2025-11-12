@@ -34,6 +34,24 @@
       "parentUuid": "c7272b33_ad65864b",
       "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57306a5_0620648b",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-12T20:11:19Z",
+      "side": 0,
+      "message": "Thanks for the context. I missed that detail, but it looks very important.\n\nIf UI channel isn\u0027t getting pulled with some stable frequency it\u0027s really hard for vendors to rely on it. Handling some user action may require GBL participation. For example, if user chose `reboot recovery` menu option, convenient way for vendors to handle it was returning `reboot recovery` command back to GBL fastboot session since GBL is the one who knows how to properly reboot into recovery (update BCB, etc). And such command must be handled even in mid download/flash as a high priority.\n\nCC: @dpursell@google.com, since you raised similar point in the separate comment.\n\nAccording to the deleted part of the doc there wasn\u0027t such limitation with local session approach, but it\u0027s not clear to me how it used to be handled. Was the doc wrong as well?",
+      "parentUuid": "26f8d3c9_8763d892",
+      "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

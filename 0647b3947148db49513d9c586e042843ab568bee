@@ -412,6 +412,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca3843fe_67f3dfd9",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_transport.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-12T20:11:19Z",
+      "side": 1,
+      "message": "Sorry, probably wasn\u0027t clear in my comment. My concern is `GBL_EFI_FASTBOOT_SERIAL_NUMBER_MAX_LEN_UTF8` len constant is used for `description` field.\n\n\u003e Yeah I think we can just leave this as a protocol-provided const char*\n\nShouldn\u0027t we be consistent with `FastbootProtocol` which defines `serial` as an array instead of pointer here as well? Or maybe use pointer for `serial`?",
+      "parentUuid": "f41d2090_b3a91ed2",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87a0e3cc_74146fae",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 5
