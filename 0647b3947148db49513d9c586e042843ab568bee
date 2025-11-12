@@ -90,6 +90,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb7bbed1_77199e49",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot_transport.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-12T18:22:03Z",
+      "side": 1,
+      "message": "Leftover?",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 73
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe65f3ca_d73c32cd",
         "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_transport.h",
         "patchSetId": 5
@@ -136,6 +159,29 @@
       "writtenOn": "2025-11-12T14:19:27Z",
       "side": 1,
       "message": "Is it description or serial number? Currently it isn\u0027t very clear from variable/len constant names. Could we have a separate constant for description len?",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14c0460_4360f5bb",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-12T18:22:03Z",
+      "side": 1,
+      "message": "IIUC, this logic can be simplified a little.\n\n```\nmatch process_next_command(t, self).await {\n\tOk(true) \u003d\u003e break \u0027outer;\n\tErr(e) \u003d\u003e gbl_println!(self.gbl_ops, \"GBL Fastboot transport error: {:?}\", e),\n\t_ \u003d\u003e (),\n}\n```",
+      "range": {
+        "startLine": 382,
+        "startChar": 20,
+        "endLine": 388,
+        "endChar": 21
+      },
       "revId": "0647b3947148db49513d9c586e042843ab568bee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
