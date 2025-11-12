@@ -106,6 +106,24 @@
       "parentUuid": "dd3d69b1_028160b3",
       "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ca6f95_f7337f43",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-12T22:43:55Z",
+      "side": 0,
+      "message": "\u003e Devices can still do this if they prefer right? The transport loop just keeps returning \"not ready\" until the UX state machine has registered a command to send from its own timer loop.\n\nYes that\u0027s my point. We should clarify that it is recommended to use receive() only for sending already received commands, not for polling. All other actions such as polling, listening for screen touch, key press, graphical update and ideally all reboot actions, should be done in their own thread/interrupts and not rely on GBL polling the special transport receive().",
+      "parentUuid": "dd3d69b1_028160b3",
+      "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
