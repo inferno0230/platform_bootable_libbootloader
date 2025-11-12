@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e513c7f4_91f8faf6",
+        "filename": "gbl/liblp/liblp_test.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-11-12T20:29:16Z",
+      "side": 1,
+      "message": "You already use `zerocopy`, just use `zerocopy` to transmute your `\u0026[i8]` to `\u0026[u8]` without unsafe.",
+      "revId": "832c1e61e748dc3b2cee2d55cf02c54c8a157aeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
