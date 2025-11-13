@@ -50,6 +50,30 @@
       ],
       "revId": "257c69088143c07ef0b68079fb3e8340688333cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "888b7164_7ab2cdea",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-13T23:43:31Z",
+      "side": 1,
+      "message": "Considered using `Uuid::from_bytes_le`, but decided to end up with zero cost wrapper at `libstorage` instead to avoid extra 16 bytes of stack size every time we need to print. Also formatting GUID looks easy enough to avoid 3d party code.",
+      "parentUuid": "44d02a53_4cb354a2",
+      "range": {
+        "startLine": 250,
+        "startChar": 20,
+        "endLine": 250,
+        "endChar": 62
+      },
+      "revId": "257c69088143c07ef0b68079fb3e8340688333cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
