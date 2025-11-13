@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb4f058_cf196bfa",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-13T11:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dd78d28_4d2f6fa6",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea09c009_7b622247",
@@ -139,6 +157,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2b68dfa3_c436659d",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-13T11:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea09c009_7b622247",
+      "range": {
+        "startLine": 172,
+        "startChar": 7,
+        "endLine": 172,
+        "endChar": 24
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3bf3726a_8509aca0",
         "filename": "gbl/efi/src/fastboot.rs",
         "patchSetId": 5
@@ -185,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d23cd953_8f1944b7",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-13T11:19:01Z",
+      "side": 1,
+      "message": "Changed this case. But following block makes it really tidy:\n```\n        .filter_map(|handle| {\n            let protocol \u003d boot_services\n                .open_protocol::\u003cGblFastbootTransportProtocol\u003e(*handle)\n                .inspect_err(|e| efi_println!(entry, \"Failed to open Fastboot Transport. {e}.\"))\n                .inspect(|p| {\n                    efi_println!(entry, \"Opened Fastboot Transport. {:?}.\", p.description())\n                })\n                .ok()?;\n\n            match protocol.stop() {\n                Err(e) if e !\u003d Error::NotStarted \u003d\u003e Err(e),\n                _ \u003d\u003e (|| {\n                    protocol.start()?;\n                    Ok(EfiFastbootTransport::new(protocol))\n                })(),\n            }\n            .inspect(|p| {\n                efi_println!(entry, \"Started Fastboot Channel: {:?}.\", p.protocol.description())\n            })\n            .inspect_err(|e| efi_println!(entry, \"Failed to start Fastboot Channel. {e}.\"))\n            .ok()\n        })\n\n```\n\nas opposed to\n\n```\n        .filter_map(|handle| {\n            let protocol \u003d boot_services.open_protocol::\u003cGblFastbootTransportProtocol\u003e(*handle);\n            match protocol {\n                Err(e) \u003d\u003e efi_println!(entry, \"Failed to open Fastboot Transport. {e}.\"),\n                Ok(ref p) \u003d\u003e {\n                    efi_println!(entry, \"Opened Fastboot Transport. {:?}.\", p.description())\n                }\n            };\n            let protocol \u003d protocol.ok()?;\n\n            let res \u003d match protocol.stop() {\n                Err(e) if e !\u003d Error::NotStarted \u003d\u003e Err(e),\n                _ \u003d\u003e (|| {\n                    protocol.start()?;\n                    Ok(EfiFastbootTransport::new(protocol))\n                })(),\n            };\n            match res {\n                Ok(ref p) \u003d\u003e {\n                    efi_println!(entry, \"Started Fastboot Channel: {:?}.\", p.protocol.description())\n                }\n                Err(e) \u003d\u003e efi_println!(entry, \"Failed to start Fastboot Channel. {e}.\"),\n            };\n            res.ok()\n        })\n```",
+      "parentUuid": "7ed3cf40_41f150ff",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 9
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db2e1924_ecfcb9a3",
         "filename": "gbl/efi/src/fastboot.rs",
         "patchSetId": 5
@@ -196,6 +262,30 @@
       "writtenOn": "2025-11-12T18:25:30Z",
       "side": 1,
       "message": "IMO `into_iter()` on a `Result` or `Option` is always confusing, it\u0027s difficult to tell reading this code that this doesn\u0027t actually iterate over the list but just disables all the following code if the `Result` is an error. I would suggest making this more explicit in the code structure e.g. something like:\n\n```\nlet mut transport_protocols \u003d ArrayVec\u003c...\u003e;\nif let Ok(located_handles) \u003d handle_buffer {\n  ... create transports and push them into the arrayvec ...\n}\n```",
+      "range": {
+        "startLine": 305,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 20
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eca806c_1bcb9d9c",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-13T11:19:01Z",
+      "side": 1,
+      "message": "In this case it is convenient to get empty iterator. And have empty `Vec` of necessary type as a result.\n\nAnd there would be no need for special case for error.",
+      "parentUuid": "db2e1924_ecfcb9a3",
       "range": {
         "startLine": 305,
         "startChar": 8,
@@ -241,6 +331,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "820c67e1_909387b5",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-13T11:19:01Z",
+      "side": 1,
+      "message": "That\u0027s really nice, didn\u0027t know it exists.",
+      "parentUuid": "275e10e0_01fbba1b",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0e6b94e_4050fd04",
@@ -272,6 +380,24 @@
       "side": 1,
       "message": "+1, IMO 8 should be more than sufficient, if someone is trying to spin up more than 8 fastboot transports something has gone horribly wrong :)",
       "parentUuid": "e0e6b94e_4050fd04",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "309ca9fd_581b5a2e",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-13T11:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c65554ca_25819927",
       "revId": "0647b3947148db49513d9c586e042843ab568bee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -322,6 +448,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20629b6_a75a6fad",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot_transport.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-13T11:19:01Z",
+      "side": 1,
+      "message": "went back to `char*`",
+      "parentUuid": "ea7f30a8_9cc830f4",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 73
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "983aba47_4e774f32",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot_transport.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-13T11:19:01Z",
+      "side": 1,
+      "message": "yes. but I\u0027ve rolled back to us `char*` so we actually need it.",
+      "parentUuid": "eb7bbed1_77199e49",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 73
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe65f3ca_d73c32cd",
@@ -353,6 +527,24 @@
           ]
         }
       ],
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9743a21_2f1226cf",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_transport.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-13T11:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe65f3ca_d73c32cd",
       "revId": "0647b3947148db49513d9c586e042843ab568bee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -446,6 +638,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81baae8_0cf9d251",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_transport.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-13T11:19:01Z",
+      "side": 1,
+      "message": "Returned `const char*`",
+      "parentUuid": "4a4c99a3_c8df98c7",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87a0e3cc_74146fae",
@@ -487,6 +697,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1034d2b3_389d8b5f",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-13T11:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87a0e3cc_74146fae",
+      "range": {
+        "startLine": 372,
+        "startChar": 40,
+        "endLine": 372,
+        "endChar": 67
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dca07d79_cb9e1878",
@@ -517,6 +751,30 @@
       "writtenOn": "2025-11-12T18:22:03Z",
       "side": 1,
       "message": "IIUC, this logic can be simplified a little.\n\n```\nmatch process_next_command(t, self).await {\n\tOk(true) \u003d\u003e break \u0027outer;\n\tErr(e) \u003d\u003e gbl_println!(self.gbl_ops, \"GBL Fastboot transport error: {:?}\", e),\n\t_ \u003d\u003e (),\n}\n```",
+      "range": {
+        "startLine": 382,
+        "startChar": 20,
+        "endLine": 388,
+        "endChar": 21
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c153a76_254de714",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-13T11:19:01Z",
+      "side": 1,
+      "message": "Also did the same for tcp block bellow.",
+      "parentUuid": "f14c0460_4360f5bb",
       "range": {
         "startLine": 382,
         "startChar": 20,
@@ -614,6 +872,30 @@
           ]
         }
       ],
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8199b3e2_3caca400",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-13T11:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "498f87e1_8c9a0871",
+      "range": {
+        "startLine": 1186,
+        "startChar": 10,
+        "endLine": 1186,
+        "endChar": 30
+      },
       "revId": "0647b3947148db49513d9c586e042843ab568bee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
