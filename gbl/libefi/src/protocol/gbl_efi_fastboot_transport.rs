@@ -135,13 +135,15 @@ impl Protocol<'_, GblFastbootTransportProtocol> {
 
     /// Receives the next packet from the USB.
     pub async fn receive_packet(&self, out: &mut [u8], mode: ReceiveMode) -> Result<usize> {
-        loop {
+        for _ in 0..100 {
             match self.receive(out, mode) {
                 Ok(out_size) => return Ok(out_size),
                 Err(Error::NotReady) => yield_now().await,
                 Err(e) => return Err(e),
             }
         }
+
+        Err(Error::NotReady)
     }
 
     /// Sends `data` over the USB
