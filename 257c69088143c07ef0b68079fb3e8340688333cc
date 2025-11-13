@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d02a53_4cb354a2",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-13T23:37:09Z",
+      "side": 1,
+      "message": "Optional: It seems we also have a `uuid` crate that comes with Display impl. This might also be achieved with `let guid \u003d uuid::Uuid::from_bytes(gpt_partition.gpt_entry().guid)` if you want to avoid the wrapper type. But it\u0027s not too complicated, either is fine.",
+      "range": {
+        "startLine": 250,
+        "startChar": 20,
+        "endLine": 250,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bc24ddd6_c72a8bd7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "use uuid::Uuid;\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "                    let guid \u003d Uuid::from_bytes(gpt_partition.gpt_entry().guid);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "257c69088143c07ef0b68079fb3e8340688333cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
