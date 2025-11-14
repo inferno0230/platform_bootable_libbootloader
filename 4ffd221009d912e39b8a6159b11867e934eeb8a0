@@ -1,0 +1,116 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e4baac_611113d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-14T17:04:11Z",
+      "side": 1,
+      "message": "Thank you! This has been a tricky clean-up but I think it\u0027s looking really nice.\n\n+1 for now to give others a chance to weigh in again, will promote to +2 next week if no other concerns.",
+      "revId": "4ffd221009d912e39b8a6159b11867e934eeb8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a90278a_508fab36",
+        "filename": "gbl/docs/gbl_fastboot_ui.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-14T17:04:11Z",
+      "side": 1,
+      "message": "optional: this feels like maybe it should just be a sub-section in the existing fastboot documentation: https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/docs/gbl_fastboot.md\n\nUp to you though, if you think it\u0027s different enough it can be its own file.",
+      "revId": "4ffd221009d912e39b8a6159b11867e934eeb8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2df225_1fe2e704",
+        "filename": "gbl/docs/gbl_fastboot_ui.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-14T17:04:11Z",
+      "side": 1,
+      "message": "nit: handful of typos in this file",
+      "fixSuggestions": [
+        {
+          "fixId": "a26fd08a_4401b967",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_fastboot_ui.md",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "The `[GBL Custom Protocol Revisions](gbl_efi_fastboot_transport_protocol.md) is defined as follows:\n"
+            },
+            {
+              "path": "gbl/docs/gbl_fastboot_ui.md",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "  GBL_EFI_FASTBOOT_TRANSPORT_SEND              Send;\n"
+            },
+            {
+              "path": "gbl/docs/gbl_fastboot_ui.md",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "**Important** Returning `EFI_NOT_READY` would make GBL to continuously call\nreceive until other result is returned. This would block other protocols from\nbeing called. This return code is reserved for for long commands that can not\nbe interrupted like `flash`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ffd221009d912e39b8a6159b11867e934eeb8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b57ed655_1ef69266",
+        "filename": "gbl/docs/gbl_fastboot_ui.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-14T17:04:11Z",
+      "side": 1,
+      "message": "This might be tricky - by design the transport shouldn\u0027t have to know what phase of the fastboot protocol we\u0027re in, how many more bytes are expected, etc; GBL should take care of all of that.\n\nHow can an implementation easily decide when to return one error code vs another without having to know this information?",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 27
+      },
+      "revId": "4ffd221009d912e39b8a6159b11867e934eeb8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

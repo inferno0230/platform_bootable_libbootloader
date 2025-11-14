@@ -249,6 +249,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2267de0_1e568121",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-14T17:04:11Z",
+      "side": 1,
+      "message": "Ack that makes sense thanks.",
+      "parentUuid": "d23cd953_8f1944b7",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 9
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db2e1924_ecfcb9a3",
@@ -286,6 +310,30 @@
       "side": 1,
       "message": "In this case it is convenient to get empty iterator. And have empty `Vec` of necessary type as a result.\n\nAnd there would be no need for special case for error.",
       "parentUuid": "db2e1924_ecfcb9a3",
+      "range": {
+        "startLine": 305,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 20
+      },
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e521a4_b546dc06",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-14T17:04:11Z",
+      "side": 1,
+      "message": "Ack. Part of the thing I don\u0027t love about `collect()` on an `ArrayVec` here is that it will panic if you exceed the capacity - during development this is great, we definitely would want to let the dev know that they tried to do something unsupported, but I\u0027m slightly worried that if somehow this happened on a real device it would disable fastboot entirely when a much better behavior would be to just use the first 8 transports provided and give \"best-effort\" fastboot.\n\nIt\u0027s probably not really a case we have to worry about though, it seems unlikely that a production device will produce \u003e8 transports without a dev ever having noticed it in testing. Leaving it as-is seems fine for now.",
+      "parentUuid": "9eca806c_1bcb9d9c",
       "range": {
         "startLine": 305,
         "startChar": 8,
