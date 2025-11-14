@@ -124,6 +124,24 @@
       "parentUuid": "dd3d69b1_028160b3",
       "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2d67de_71b65b51",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-14T05:22:42Z",
+      "side": 0,
+      "message": "I\u0027ve added new file [gbl_fastboot_ui.md](https://r.android.com/c/platform/bootable/libbootloader/+/3838135/8/gbl/docs/gbl_fastboot_ui.md) with description of how we expect UI to work. Let me know if it works.",
+      "parentUuid": "59ca6f95_f7337f43",
+      "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
