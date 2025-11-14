@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff3eb63_25ec902a",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot_transport.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-14T02:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f273388_0abdbce5",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "5a72d151a91cb777f41758896feb8b150cc5daf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46aafa1c_d825ce49",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bbc672_186471d9",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_transport_protocol.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-14T02:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46aafa1c_d825ce49",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "5a72d151a91cb777f41758896feb8b150cc5daf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8da4aa7_7b73c9ef",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-11-13T18:27:59Z",
       "side": 1,
       "message": "This comment doesn\u0027t make very much sense anymore. We should make it clear that the TCP implementation is provided by GBL (in dev mode) and that USB/local/other are the responsibility of UEFI drivers.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "5a72d151a91cb777f41758896feb8b150cc5daf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f566fb54_d0340b5c",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-14T02:23:19Z",
+      "side": 1,
+      "message": "Let me know if new comment is better.",
+      "parentUuid": "d8da4aa7_7b73c9ef",
       "range": {
         "startLine": 95,
         "startChar": 0,
