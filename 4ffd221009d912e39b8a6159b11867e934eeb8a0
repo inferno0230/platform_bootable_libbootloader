@@ -92,6 +92,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54735c92_1b59df23",
+        "filename": "gbl/docs/gbl_fastboot_ui.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-14T17:49:05Z",
+      "side": 1,
+      "message": "What scenarios are we thinking about? GBL fastboot has multiple asyncs running together. While transport will definitely block on EFI_NOT_READY as it should in the middle of a command session (not `poll_next_packet`), other asyncs such as disk IO will continue to make progress since GBL insert yield point whenever EFI_NOT_READY is returned. It should be safe for vendor to return EFI_NOT_READY when they don\u0027t see packet available.",
+      "range": {
+        "startLine": 58,
+        "startChar": 41,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "4ffd221009d912e39b8a6159b11867e934eeb8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b57ed655_1ef69266",
         "filename": "gbl/docs/gbl_fastboot_ui.md",
         "patchSetId": 9
