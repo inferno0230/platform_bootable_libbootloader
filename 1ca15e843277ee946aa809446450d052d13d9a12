@@ -1,0 +1,177 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e248cb65_88a34dad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-15T01:09:42Z",
+      "side": 1,
+      "message": "Apologies for the delay, a few fires on the Fuchsia side I\u0027m trying to put out this week. I\u0027ll get back to this Monday, just wanted to leave some initial comments",
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83383558_20942958",
+        "filename": "gbl/liblp/BUILD",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-15T01:09:42Z",
+      "side": 1,
+      "message": "nit: by convention, Rust source should go under `src/` subdir and the main entry point for a library should be `lib.rs` (Bazel seems to allow some [exceptions](https://bazelbuild.github.io/rules_rust/rust.html#rust_library-srcs) if there\u0027s only a single file, but we generally try to stick to the convention when possible)",
+      "range": {
+        "startLine": 79,
+        "startChar": 13,
+        "endLine": 79,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "adf5d87e_4635d1a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/liblp/BUILD",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "    srcs \u003d [\"src/lib.rs\"],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ec549d1_d7c2df79",
+        "filename": "gbl/liblp/BUILD",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-15T01:09:42Z",
+      "side": 1,
+      "message": "Add our standard set of lint checks to all targets:\n\n```\nload(\"@gbl//toolchain:gbl_workspace_util.bzl\", \"ANDROID_RUST_LINTS\")\n\nrust_library(\n   ...\n   rustc_flags \u003d ANDROID_RUST_LINTS\n)\n```",
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4901b348_8e7f7d53",
+        "filename": "gbl/liblp/BUILD",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-15T01:09:42Z",
+      "side": 1,
+      "message": "same re: lints",
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd901a1_d0ba5e85",
+        "filename": "gbl/liblp/liblp.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-15T01:09:42Z",
+      "side": 1,
+      "message": "nit: prefer to group imports when possible",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "448eb84c_28dce406",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/liblp/liblp.rs",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "use zerocopy::{ByteSlice, Immutable, Ref};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611a85ec_f4b00480",
+        "filename": "gbl/liblp/liblp.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-15T01:09:42Z",
+      "side": 1,
+      "message": "Are we guaranteed that this calculation will never overflow? If not we should probably use checked math here e.g. the GBL `SafeNum` type\n\n(We set the `overflow-checks` compiler flag though so if it does overflow the program should panic rather than allow the overflow value to be used. If you prefer to panic in this case that\u0027s fine as well, but maybe add some documentation that indicates this behavior.",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 97
+      },
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d815b414_82e284ac",
+        "filename": "gbl/liblp/liblp_test.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-15T01:09:42Z",
+      "side": 1,
+      "message": "Is it possible to put this in the main Rust file? These look more like unittests, which typically in Rust go in the same file whereas separate files indicate larger integration tests between different parts of the system (https://doc.rust-lang.org/book/ch11-03-test-organization.html)",
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
