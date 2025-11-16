@@ -44,6 +44,24 @@
       ],
       "revId": "3d4a1e54ec796037ee374ddc42bc60adf6f94344",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6ec037_e85f325f",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-11-16T22:57:01Z",
+      "side": 1,
+      "message": "Agreed to implement in subsequent CL if required.",
+      "parentUuid": "f0cb5551_b0e10d59",
+      "revId": "3d4a1e54ec796037ee374ddc42bc60adf6f94344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
