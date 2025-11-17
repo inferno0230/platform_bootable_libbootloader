@@ -120,6 +120,24 @@
       "message": "Could you please also describe how the `reboot normal/recovery/fastboot` actions are expected to be handled? These are good examples of commands that must be executed immediately and should not involve communication with GBL via `receive`. I expect this to be one of the first questions from FW, so it would be helpful to cover it here.",
       "revId": "335a675438ccf403f9993be719fb5b05b6b4f3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0aaa34_65316476",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-17T16:12:00Z",
+      "side": 1,
+      "message": "Wouldn\u0027t `reboot` require interaction with the rest of GBL so that we can set the correct entry in the BCB?",
+      "parentUuid": "c4954a54_5982fd84",
+      "revId": "335a675438ccf403f9993be719fb5b05b6b4f3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
