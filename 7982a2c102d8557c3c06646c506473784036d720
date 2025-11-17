@@ -294,6 +294,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea31d9eb_dd921b50",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-17T11:30:52Z",
+      "side": 1,
+      "message": "Since we want to pass only FIT FDT buffer (not including the external payloads), we would need the FIT FDT while making GBL_EFI_SELECT_FIT_CONFIGURATION call into UEFI. So, we might not be able to drop get_fit_fdt completely.\n\nI was observing certain ownership issues while using instance methods with just keeping the buffer under FIT structure and passing FIT FDT separately. Let me check if those can be resolved with below structure.\npub struct Fit\u003c\u0027a\u003e {\n    fdt: Fdt\u003c\u0026\u0027a [u8]\u003e;\n    buffer: \u0026\u0027a [u8];\n}",
+      "parentUuid": "a9a2098a_7ce18199",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ae13a47_c6f2f05d",
         "filename": "gbl/libfit/src/lib.rs",
         "patchSetId": 2
