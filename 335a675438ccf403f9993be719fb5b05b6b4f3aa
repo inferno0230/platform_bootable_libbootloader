@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3388c62_daba603a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-17T22:26:38Z",
+      "side": 1,
+      "message": "nit: Could you please also add `Bug: 441373536` here to notify vendors about this change?",
+      "revId": "335a675438ccf403f9993be719fb5b05b6b4f3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cfea39de_e2c900cf",
