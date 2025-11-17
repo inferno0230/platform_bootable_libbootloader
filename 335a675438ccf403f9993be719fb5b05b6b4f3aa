@@ -138,6 +138,24 @@
       "parentUuid": "c4954a54_5982fd84",
       "revId": "335a675438ccf403f9993be719fb5b05b6b4f3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27771de3_34a06db3",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-17T17:15:43Z",
+      "side": 1,
+      "message": "As been discussed in another [thread](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3838135/comment/c7272b33_ad65864b/) in this CL, `recv` delays due to another transport is being busy will not be acceptable for vendors for actions like reboot, so the proposed way is for FW side to take care of BCB and reset without requiring GBL doing so, which is acceptable.\n\nThe only alternative approach I see to avoid that is to get back into local session as a kind of special transport and make UI commands a critical priority, so interrupt / pause USB commands in order to handle UI request.",
+      "parentUuid": "4b0aaa34_65316476",
+      "revId": "335a675438ccf403f9993be719fb5b05b6b4f3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
