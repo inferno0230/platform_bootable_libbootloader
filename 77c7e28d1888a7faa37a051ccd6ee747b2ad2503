@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de213c6_6e50cab8",
+        "filename": "gbl/liblp/metadata_format.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T23:39:35Z",
+      "side": 1,
+      "message": "This is from https://cs.android.com/android/platform/superproject/main/+/main:system/core/fs_mgr/liblp/include/liblp/metadata_format.h;l\u003d1?q\u003dsystem%2Fcore%2Ffs_mgr%2Fliblp%2Finclude%2Fliblp%2Fmetadata_format.h\u0026sq\u003d",
+      "parentUuid": "23fd0137_b7f711b4",
+      "revId": "77c7e28d1888a7faa37a051ccd6ee747b2ad2503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0905a807_9ca0c6a7",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-11-17T22:27:57Z",
       "side": 1,
       "message": "One more overflow question - it looks like this similar calculation in liblp does convert to u64: https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:system/core/fs_mgr/liblp/writer.cpp;l\u003d111;drc\u003d29033a8193edade4c922da9de494f05e049bb5f8. Should we do the same here or is that code doing an unnecessary cast and this will never exceed 4GiB?",
+      "revId": "77c7e28d1888a7faa37a051ccd6ee747b2ad2503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c508b6_8e607eb8",
+        "filename": "gbl/liblp/src/liblp.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T23:39:35Z",
+      "side": 1,
+      "message": "The practical values (3 max slots, 65536 metadata max) should not exceed 4GB. I\u0027ve also added a check in `parse` to ensure the values are in reasonable range. The default values can support 500-800 partitions within super, more than enough for any known android use cases. 4GB of metadata can support ~5 million partitions, an unimaginably large number for today\u0027s android.",
+      "parentUuid": "0905a807_9ca0c6a7",
       "revId": "77c7e28d1888a7faa37a051ccd6ee747b2ad2503",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -116,6 +152,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8b2b3a_c46ab6bc",
+        "filename": "gbl/liblp/src/liblp.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T23:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "810db37e_751e542e",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "77c7e28d1888a7faa37a051ccd6ee747b2ad2503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f073db_dd2897a1",
+        "filename": "gbl/liblp/src/liblp.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T23:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69bc2a34_7409d1f1",
+      "range": {
+        "startLine": 47,
+        "startChar": 29,
+        "endLine": 47,
+        "endChar": 48
+      },
+      "revId": "77c7e28d1888a7faa37a051ccd6ee747b2ad2503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7631c9c4_8c0534db",
@@ -129,6 +213,30 @@
       "writtenOn": "2025-11-17T22:27:57Z",
       "side": 1,
       "message": "optional nit: I generally try to avoid `as` conversions as much as possible in Rust, it will silently wrap or truncate if the types aren\u0027t compatible which we almost never want in the bootloader. `try_into().unwrap()` is a bit annoying, but in this case maybe worth it just as a failsafe in case something unexpected happens.\n\nUp to you though, if you want to leave it as-is maybe just add a quick comment \"We only build GBL on 64-bit so this conversion is always lossless\" or use the static_assertions crate to do a compile-time check:\n\n```\nstatic_assertions::const_assert!(\n    core::mem::size_of_val(\u0026LP_PARTITION_RESERVED_BYTES) \u003c\u003d\n        core::mem::size_of::\u003cusize\u003e()\n);\n```",
+      "range": {
+        "startLine": 75,
+        "startChar": 32,
+        "endLine": 75,
+        "endChar": 40
+      },
+      "revId": "77c7e28d1888a7faa37a051ccd6ee747b2ad2503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea88f20_d0ad8b69",
+        "filename": "gbl/liblp/src/liblp.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T23:39:35Z",
+      "side": 1,
+      "message": "`LP_PARTITION_RESERVED_BYTES` is u32, so even on 32bit platforms, converting to usize is lossless. Do we still want to make sure our code works on 16bit platforms?",
+      "parentUuid": "7631c9c4_8c0534db",
       "range": {
         "startLine": 75,
         "startChar": 32,
@@ -200,6 +308,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba311414_01c630a0",
+        "filename": "gbl/liblp/src/liblp.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T23:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "264d6adf_f662d2e9",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 51
+      },
+      "revId": "77c7e28d1888a7faa37a051ccd6ee747b2ad2503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db0f16f9_78e74574",
@@ -213,6 +345,24 @@
       "writtenOn": "2025-11-17T22:27:57Z",
       "side": 1,
       "message": "optional: since this code is repeated and not totally trivial, WDYT about extracting to a small helper function or closure?\n\n```\nlet verify_func \u003d |offset| {\n  let metadata \u003d ...;\n  verify_metadata(...) {\n     verify_table_checksum(...)\n  }\n};\n\nverify_func(get_primary_metadata_offset)\n    .or_else(|_| verify_func(get_backup_metadata_offset(...))\n```",
+      "revId": "77c7e28d1888a7faa37a051ccd6ee747b2ad2503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f78f7a5_4523abb9",
+        "filename": "gbl/liblp/src/liblp.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T23:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db0f16f9_78e74574",
       "revId": "77c7e28d1888a7faa37a051ccd6ee747b2ad2503",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -268,6 +418,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "320034d1_ad3fd82a",
+        "filename": "gbl/liblp/src/liblp.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T23:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73b12db1_47562595",
+      "range": {
+        "startLine": 239,
+        "startChar": 7,
+        "endLine": 239,
+        "endChar": 17
+      },
+      "revId": "77c7e28d1888a7faa37a051ccd6ee747b2ad2503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dbb695e_c7e723ad",
@@ -281,6 +455,24 @@
       "writtenOn": "2025-11-17T22:27:57Z",
       "side": 1,
       "message": "It would be helpful to have a quick comment here (or optionally a separate small README) indicating the contents of the testdata so there\u0027s some indication of what data our tests should expect to find.",
+      "revId": "77c7e28d1888a7faa37a051ccd6ee747b2ad2503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b90216e_0f40d287",
+        "filename": "gbl/liblp/testdata/BUILD",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T23:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dbb695e_c7e723ad",
       "revId": "77c7e28d1888a7faa37a051ccd6ee747b2ad2503",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
