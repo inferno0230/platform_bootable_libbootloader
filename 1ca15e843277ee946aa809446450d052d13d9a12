@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67d15fe_5f64ad51",
+        "filename": "gbl/liblp/BUILD",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T18:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83383558_20942958",
+      "range": {
+        "startLine": 79,
+        "startChar": 13,
+        "endLine": 79,
+        "endChar": 22
+      },
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ec549d1_d7c2df79",
@@ -76,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9122c745_85da69e1",
+        "filename": "gbl/liblp/BUILD",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T18:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ec549d1_d7c2df79",
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4901b348_8e7f7d53",
@@ -89,6 +131,24 @@
       "writtenOn": "2025-11-15T01:09:42Z",
       "side": 1,
       "message": "same re: lints",
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da15c13_70f4c9c0",
+        "filename": "gbl/liblp/BUILD",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T18:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4901b348_8e7f7d53",
       "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -134,6 +194,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc4ac9a_c3dd6b84",
+        "filename": "gbl/liblp/liblp.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T18:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fd901a1_d0ba5e85",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "611a85ec_f4b00480",
@@ -157,6 +241,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3720b8_7951e759",
+        "filename": "gbl/liblp/liblp.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T18:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "611a85ec_f4b00480",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 97
+      },
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d815b414_82e284ac",
@@ -170,6 +278,24 @@
       "writtenOn": "2025-11-15T01:09:42Z",
       "side": 1,
       "message": "Is it possible to put this in the main Rust file? These look more like unittests, which typically in Rust go in the same file whereas separate files indicate larger integration tests between different parts of the system (https://doc.rust-lang.org/book/ch11-03-test-organization.html)",
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1afd135_f415cf2c",
+        "filename": "gbl/liblp/liblp_test.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-11-17T18:19:55Z",
+      "side": 1,
+      "message": "The test module has more dependencies, uses std, so I keep it in a different file. Another reason I don\u0027t want to merge liblp.rs/liblp_test.rs is when doing code searches, references from test module and liblp would be mixed under a single file, making code search results less usable. I also try to avoid oversized single source file for tidy. WDYT?",
+      "parentUuid": "d815b414_82e284ac",
       "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
