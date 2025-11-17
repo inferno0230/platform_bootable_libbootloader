@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13a37b8_1a413d5e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-17T23:29:28Z",
+      "side": 0,
+      "message": "Add this check back in loop.",
+      "range": {
+        "startLine": 394,
+        "startChar": 19,
+        "endLine": 394,
+        "endChar": 39
+      },
+      "revId": "aeb123eb85e93071e735dd155c7295a8864837ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

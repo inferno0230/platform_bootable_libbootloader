@@ -175,6 +175,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e602bf5a_0fc8b452",
+        "filename": "gbl/docs/gbl_fastboot_ui.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-17T23:29:28Z",
+      "side": 1,
+      "message": "That is not suppose to happen. On vim3, the usb transport returns EFI_NOT_READY all the time if there is no packet but fastboot-tcp can continue to respond.\n\nI checked again. Looks like it might be because you removed the `if v.has_packet()` check in `cmd_loop`. [has_packet()](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/efi/src/fastboot.rs;drc\u003d0947317e03d6151dc2de9bab79b5136069b4898d;l\u003d246) returns false if transport returns EFI_NOT_READY, which will lead cmd_loop to check the next transport.",
+      "parentUuid": "0f3b8316_1da090f6",
+      "range": {
+        "startLine": 58,
+        "startChar": 41,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "4ffd221009d912e39b8a6159b11867e934eeb8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b57ed655_1ef69266",
         "filename": "gbl/docs/gbl_fastboot_ui.md",
         "patchSetId": 9
