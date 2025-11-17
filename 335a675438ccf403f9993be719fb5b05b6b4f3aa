@@ -196,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05174248_32687d66",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-17T23:37:22Z",
+      "side": 1,
+      "message": "Yes, looks good, though I think it would also be useful to briefly cover (like 1-3 sentences) how multiple transports are handled concurrently and how GBL\u0027s async model enables this, since I remember QCOM asking about it and it\u0027s likely worth documenting for other vendors as well.",
+      "parentUuid": "75789167_6c49afd0",
+      "revId": "335a675438ccf403f9993be719fb5b05b6b4f3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4954a54_5982fd84",
         "filename": "gbl/docs/gbl_fastboot.md",
         "patchSetId": 12
