@@ -142,6 +142,24 @@
       "parentUuid": "59ca6f95_f7337f43",
       "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659b347a_eef6388e",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-17T00:05:42Z",
+      "side": 0,
+      "message": "moved to separate section in [gbl_fastboot.md](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3838135/10/gbl/docs/gbl_fastboot.md)",
+      "parentUuid": "ae2d67de_71b65b51",
+      "revId": "532b0f3e26bba7d350251900721caa4f95e34d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

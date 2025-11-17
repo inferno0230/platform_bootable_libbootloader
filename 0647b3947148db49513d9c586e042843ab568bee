@@ -788,6 +788,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3628ce44_ec8fa71c",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-17T00:05:42Z",
+      "side": 1,
+      "message": "yes. Let me know if wording in OK",
+      "parentUuid": "dca07d79_cb9e1878",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f14c0460_4360f5bb",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 5

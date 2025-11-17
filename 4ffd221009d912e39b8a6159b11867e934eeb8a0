@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb0b18d_a468dc7b",
+        "filename": "gbl/docs/gbl_fastboot_ui.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-17T00:05:42Z",
+      "side": 1,
+      "message": "yeah, moved it.",
+      "parentUuid": "0a90278a_508fab36",
+      "revId": "4ffd221009d912e39b8a6159b11867e934eeb8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f2df225_1fe2e704",
@@ -90,6 +108,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "208844d5_0f75f043",
+        "filename": "gbl/docs/gbl_fastboot_ui.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-17T00:05:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f2df225_1fe2e704",
+      "revId": "4ffd221009d912e39b8a6159b11867e934eeb8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54735c92_1b59df23",
@@ -115,6 +151,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f3b8316_1da090f6",
+        "filename": "gbl/docs/gbl_fastboot_ui.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-17T00:05:42Z",
+      "side": 1,
+      "message": "I should be more specific. Other Transport protocols. Due to the way we process them one by one in a loop. If one would be looping in `EFI_NOT_READY` others will not be called. This is what I\u0027ve run into when testing and implementing Dummy protocol. Which always returned `EFI_NOT_READY`. I thought GBL would move one to next protocols.\n\nNew wording in `gbl_fastboot.md`:\n```\nThis would block other transport protocols from being called.\nThis return code is reserved for for long commands that\ncan not be interrupted like `flash`.\n```",
+      "parentUuid": "54735c92_1b59df23",
+      "range": {
+        "startLine": 58,
+        "startChar": 41,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "4ffd221009d912e39b8a6159b11867e934eeb8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b57ed655_1ef69266",
         "filename": "gbl/docs/gbl_fastboot_ui.md",
         "patchSetId": 9
@@ -126,6 +186,30 @@
       "writtenOn": "2025-11-14T17:04:11Z",
       "side": 1,
       "message": "This might be tricky - by design the transport shouldn\u0027t have to know what phase of the fastboot protocol we\u0027re in, how many more bytes are expected, etc; GBL should take care of all of that.\n\nHow can an implementation easily decide when to return one error code vs another without having to know this information?",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 27
+      },
+      "revId": "4ffd221009d912e39b8a6159b11867e934eeb8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca941a0_cb649e26",
+        "filename": "gbl/docs/gbl_fastboot_ui.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-17T00:05:42Z",
+      "side": 1,
+      "message": "I\u0027ve added this line to highlight that this error code is treated differently from others. And may impact other Transport protocols. Might be too much.\nI\u0027m happy to remove this if you think it is not necessary.\n\nMaybe something more general:\n```\nThis return code means the command hasn\u0027t finished processing yet\nand needs more time to finish.\n```",
+      "parentUuid": "b57ed655_1ef69266",
       "range": {
         "startLine": 59,
         "startChar": 15,
