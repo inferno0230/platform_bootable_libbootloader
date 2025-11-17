@@ -298,6 +298,24 @@
       "parentUuid": "d815b414_82e284ac",
       "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5ecb0d_328dd9b6",
+        "filename": "gbl/liblp/liblp_test.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-17T22:27:57Z",
+      "side": 1,
+      "message": "\u003e The test module has more dependencies, uses std, so I keep it in a different file\n\nstd in tests can be handled by only setting no-std in non-test builds:\n\n```\n#![cfg_attr(not(test), no_std)]\n```\n\nand the test dependencies are added only in the `test` submodule e.g.\n\n```\nmod test {\n  use test_only::foo;\n\n  ... tests ...\n}\n```\n\n\u003e when doing code searches, references from test module and liblp would be mixed under a single file\n\nI do agree that this is annoying, I often want to find real uses of a function not tests uses and it\u0027s difficult to tell the difference in cs/.\n\nIMO the advantages of having the tests live in the same file as the code is worth sub-optimal search and larger files, but it is definitely a judgment call rather than a hard-and-fast rule.\n\nPersonally I would still opt to put these in the same file, but I won\u0027t block on it if you prefer to leave them separate. We can always refactor one way or another later on if we want.",
+      "parentUuid": "c1afd135_f415cf2c",
+      "revId": "1ca15e843277ee946aa809446450d052d13d9a12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
