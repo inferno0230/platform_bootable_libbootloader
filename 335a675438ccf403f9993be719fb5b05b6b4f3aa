@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e53425f3_85b33759",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-17T23:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3388c62_daba603a",
+      "revId": "335a675438ccf403f9993be719fb5b05b6b4f3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cfea39de_e2c900cf",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 12
@@ -70,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5edaba7_d04d3213",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-17T23:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50a63f15_c9d563ff",
+      "revId": "335a675438ccf403f9993be719fb5b05b6b4f3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "484a7db9_4bc14bba",
@@ -105,6 +141,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf5357a3_8e986a73",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-17T23:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484a7db9_4bc14bba",
+      "revId": "335a675438ccf403f9993be719fb5b05b6b4f3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98b6c78b_1494cf7f",
@@ -118,6 +172,24 @@
       "writtenOn": "2025-11-17T12:28:29Z",
       "side": 1,
       "message": "Could you please also clarify that fastboot UI could be handled in the separate instance of `GblFastbootTransportProtocol` to make it clear FW doesn\u0027t need to handle that together with the actual transport.",
+      "revId": "335a675438ccf403f9993be719fb5b05b6b4f3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75789167_6c49afd0",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-17T23:16:20Z",
+      "side": 1,
+      "message": "Is it enough?\n```suggestion\nA fastboot UI can be implemented as a separate `GblFastbootTransportProtocol`. This allows\n```\nOr you think about something more verbose?",
+      "parentUuid": "98b6c78b_1494cf7f",
       "revId": "335a675438ccf403f9993be719fb5b05b6b4f3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
