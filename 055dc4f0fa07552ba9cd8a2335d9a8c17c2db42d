@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc47b2a_eec78adf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-18T21:16:54Z",
+      "side": 1,
+      "message": "Thanks Yi-Yo!\n\nConfirmed it works well with canoe boot control implementation. Could you please add `Bug: 458105789`, `Bug: 422872619` to notify partners?",
+      "revId": "055dc4f0fa07552ba9cd8a2335d9a8c17c2db42d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
