@@ -4099,7 +4099,7 @@ pub(crate) mod test {
                 b"\0\0\0\0\0\0\0\0\0\0",
                 b"FAILStaged data size changed when uploading",
                 b"INFOSyncing storage...",
-                b"OKAY",
+                b"OKAY"
             ]),
             "\nActual USB output:\n{}",
             listener.dump_usb_out_queue()
