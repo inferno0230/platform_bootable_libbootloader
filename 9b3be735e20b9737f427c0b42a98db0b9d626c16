@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac2231c_b1957c4f",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-18T23:59:25Z",
+      "side": 1,
+      "message": "This is a bit tricky to figure out for a reader, a comment might be helpful - it sounds like in Rust 2024 a return `impl` will capture all lifetimes by default but I\u0027m guessing we want to only capture `\u0027c` here?",
+      "range": {
+        "startLine": 365,
+        "startChar": 69,
+        "endLine": 365,
+        "endChar": 97
+      },
+      "revId": "9b3be735e20b9737f427c0b42a98db0b9d626c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c68cdc6_2116cbcb",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-18T23:59:25Z",
+      "side": 1,
+      "message": "optional: this is a bit strange, I would lean towards the structure of the `crc` task where we just check the condition first instead if possible:\n\n```\nasync {\n  if total \u003e ... {\n    return Ok(());\n  }\n  \n  for i in 0..5 {\n    ...\n  }\n}\n```",
+      "range": {
+        "startLine": 979,
+        "startChar": 24,
+        "endLine": 979,
+        "endChar": 78
+      },
+      "revId": "9b3be735e20b9737f427c0b42a98db0b9d626c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6658d91_27d7c177",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-18T23:59:25Z",
+      "side": 1,
+      "message": "Could we push this final check into the CRC async closure so that all the CRC code is nicely contained in one place? Or are we not able to format/return the error message in that scope?",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 994,
+        "endChar": 9
+      },
+      "revId": "9b3be735e20b9737f427c0b42a98db0b9d626c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d2cf76_1a63b800",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-18T23:59:25Z",
+      "side": 1,
+      "message": "optional: nested options/results tends to be confusing and error-prone, even just for internal code here I would suggest an enum to more clearly identify these conditions.",
+      "range": {
+        "startLine": 1269,
+        "startChar": 13,
+        "endLine": 1269,
+        "endChar": 27
+      },
+      "revId": "9b3be735e20b9737f427c0b42a98db0b9d626c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16db6422_a5901e6c",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-18T23:59:25Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 1314,
+        "startChar": 41,
+        "endLine": 1314,
+        "endChar": 51
+      },
+      "revId": "9b3be735e20b9737f427c0b42a98db0b9d626c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
