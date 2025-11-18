@@ -247,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd90c11_b2814a30",
+        "filename": "gbl/liblp/src/liblp.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-18T00:03:31Z",
+      "side": 1,
+      "message": "No we don\u0027t care about 16-bit platforms, I just like to have in-code guarantees when possible that value conversion always stays valid to prevent unexpected bugs in the future.\n\nIMO `as` conversion of numeric values is just generally too reliant on assumptions of how the code is now - it depends on the original definition, the type bindgen declares it as, etc. If those other parts of the code change, `as` conversions elsewhere could silently break as well and it\u0027s unlikely the person modifying the constant will double-check all the usage sites.\n\nIt is almost certainly not going to be a problem for this particular constant, or even most constants - just as a general rule I prefer to avoid `as` conversion of numerics unless there\u0027s a very good reason we need it.\n\nBut it\u0027s not a huge deal here, I\u0027m thinking about doing a whole-GBL sweep of `as` conversions at some point so I can just take another look later if it seems important. Thanks!",
+      "parentUuid": "9ea88f20_d0ad8b69",
+      "range": {
+        "startLine": 75,
+        "startChar": 32,
+        "endLine": 75,
+        "endChar": 40
+      },
+      "revId": "77c7e28d1888a7faa37a051ccd6ee747b2ad2503",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "264d6adf_f662d2e9",
