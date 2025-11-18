@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad25fb46_80f176cc",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 14
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-18T23:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996ce193_e4f65257",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 50
+      },
+      "revId": "592cd4bef71dab416b53931d9e95df84f0ac53c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfbfcdad_421c91c2",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-11-18T16:14:42Z",
       "side": 1,
       "message": "Update to match latest behavior",
+      "range": {
+        "startLine": 381,
+        "startChar": 11,
+        "endLine": 381,
+        "endChar": 56
+      },
+      "revId": "592cd4bef71dab416b53931d9e95df84f0ac53c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d27185f8_fddcb07b",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-11-18T23:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfbfcdad_421c91c2",
       "range": {
         "startLine": 381,
         "startChar": 11,
