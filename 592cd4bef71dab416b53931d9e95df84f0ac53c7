@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996ce193_e4f65257",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 14
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-18T16:14:42Z",
+      "side": 1,
+      "message": "IIUC based on Yecheng\u0027s comments this is no longer the case",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 50
+      },
+      "revId": "592cd4bef71dab416b53931d9e95df84f0ac53c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfbfcdad_421c91c2",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-18T16:14:42Z",
+      "side": 1,
+      "message": "Update to match latest behavior",
+      "range": {
+        "startLine": 381,
+        "startChar": 11,
+        "endLine": 381,
+        "endChar": 56
+      },
+      "revId": "592cd4bef71dab416b53931d9e95df84f0ac53c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

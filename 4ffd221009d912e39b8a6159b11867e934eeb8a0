@@ -242,6 +242,30 @@
       },
       "revId": "4ffd221009d912e39b8a6159b11867e934eeb8a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "021f2363_d9d39cde",
+        "filename": "gbl/docs/gbl_fastboot_ui.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-18T16:14:42Z",
+      "side": 1,
+      "message": "Should be resolved in latest patch",
+      "parentUuid": "dca941a0_cb649e26",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 27
+      },
+      "revId": "4ffd221009d912e39b8a6159b11867e934eeb8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

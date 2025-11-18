@@ -804,6 +804,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a2bf66_d7eedc14",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-11-18T16:14:42Z",
+      "side": 1,
+      "message": "LG just one small note above thanks",
+      "parentUuid": "3628ce44_ec8fa71c",
+      "revId": "0647b3947148db49513d9c586e042843ab568bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f14c0460_4360f5bb",
