@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b748cbb1_e858ba3c",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-18T19:07:20Z",
+      "side": 1,
+      "message": "NOTE: According to gbl_efi_boot_control_protocol.md\n\n* `set_active_slot` should clear unbootable reason and set slot metadata to default.\n* It also says any changes made by `set_active_slot` should be visible by subsequent `get_slot_info` calls.\n* It further says `get_current_slot` is identical to calling `get_slot_info` with the current slot index.\n\nTherefore the above mock implementation is the only \"correct\" implementation adhering to spec.",
+      "range": {
+        "startLine": 1699,
+        "startChar": 0,
+        "endLine": 1714,
+        "endChar": 9
+      },
+      "revId": "3f2476755a01e435fb68c4347fd81f657959383a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
