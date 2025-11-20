@@ -312,6 +312,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e979dfc_97ba7e61",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-20T17:47:19Z",
+      "side": 1,
+      "message": "Yeah, ownership in rust could be complicated, but I don\u0027t expect such issues here since we only operate r/o references that have shared ownership.\n\nI played with it on my local tree and was able to make it work. Here is how the structure and FIT API could look like:\n\n```\npub struct Fit\u003c\u0027a\u003e {\n    fdt: Fdt\u003c\u0026\u0027a [u8]\u003e,\n    images: \u0026\u0027a [u8],\n}\n\nimpl\u003c\u0027a\u003e Fit\u003c\u0027a\u003e {\n    pub fn from_bytes(buffer: \u0026\u0027a [u8]) -\u003e Result\u003cSelf\u003e {\n        let header \u003d FdtHeader::from_bytes_ref(buffer)?;\n        let (fdt, images) \u003d buffer.split_at(header.totalsize());\n        Ok(Self { fdt: Fdt::new(fdt)?, images })\n    }\n    pub fn get_selection_metadata(\u0026self) -\u003e Result\u003c(\u0026[u8], Option\u003c\u0026[u8]\u003e)\u003e;\n    pub fn get_selected_configuration(\n        \u0026self,\n        selected_offset: Option\u003cusize\u003e,\n    ) -\u003e Result\u003c(\u0026\u0027a [u8], ArrayVec\u003c\u0026\u0027a [u8], MAXIMUM_OVERLAYS_TO_APPLY\u003e)\u003e;\n\n    fn get_default_configuration_offset(\u0026self) -\u003e Result\u003cusize\u003e;\n    fn get_image_by_node_path(\u0026self, path: \u0026str) -\u003e Result\u003c\u0026\u0027a [u8]\u003e;\n    fn get_image_at_offset(\u0026self, node_offset: i32) -\u003e Result\u003c\u0026\u0027a [u8]\u003e;\n}\n```\n\nIn this case `android_boot/mod.rs` logic looks pretty minimal and without FIT internal specifics:\n\n```\nfn get_fit_selected_devicetree\u003c\u0027a, \u0027b, \u0027c\u003e(\n    ops: \u0026mut impl GblOps\u003c\u0027b, \u0027c\u003e,\n    image: \u0026\u0027a [u8],\n) -\u003e Result\u003c(\u0026\u0027a [u8], ArrayVec\u003c\u0026\u0027a [u8], MAXIMUM_OVERLAYS_TO_APPLY\u003e)\u003e {\n    let fit \u003d Fit::from_bytes(image)?;\n    let (fit_fdt_buffer, metadata_buffer) \u003d fit.get_selection_metadata()?;\n    let selected_config \u003d ops.select_fit_configuration(fit_fdt_buffer, metadata_buffer)?;\n    fit.get_selected_configuration(selected_config).map_err(|e| e.into())\n}\n```\n\nUploaded my local snapshot for more details [here](https://android-review.googlesource.com/c/platform/bootable/libbootloader/+/3861089). What do you think?",
+      "parentUuid": "ea31d9eb_dd921b50",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ae13a47_c6f2f05d",
         "filename": "gbl/libfit/src/lib.rs",
         "patchSetId": 2
@@ -357,6 +375,23 @@
       "writtenOn": "2025-11-11T00:44:20Z",
       "side": 1,
       "message": "A lot of `.unwrap()` calls in this CL could be replaced with `?`. Nothing wrong with panicing in GBL if something unexpected happens, but using `?` provides much better readability and localize the failure for easier testing.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36ac941_0d7a77b6",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-20T17:47:19Z",
+      "side": 1,
+      "message": "You can do `SafeNum + raw_num` to get updated `SafeNum` value, so can reduce amount of `SafeNum::from(...)` here. Please refer to [uploaded snapshot](https://android-review.googlesource.com/c/platform/bootable/libbootloader/+/3861089/1/gbl/libfit/src/lib.rs), I simplified it a bit there.",
       "revId": "7982a2c102d8557c3c06646c506473784036d720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
