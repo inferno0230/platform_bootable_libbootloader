@@ -31,6 +31,8 @@ use crate::{
     slots::Slot,
     GblOps, Result,
 };
+
+use arrayvec::ArrayVec;
 use avb::IoError;
 use bootparams::{
     bootconfig::{extract_bootconfig, BootConfigBuilder},
@@ -38,7 +40,8 @@ use bootparams::{
 };
 use core::{array::from_fn, ffi::CStr, fmt::Write, mem::take, ops::Range};
 use dttable::DtTableImage;
-use fdt::{Fdt, FdtHeader};
+use fdt::{Fdt, FdtHeader, MAXIMUM_OVERLAYS_TO_APPLY};
+use fit::Fit;
 use gbl_async::block_on;
 use libbuild_number::BUILD_NUMBER;
 use liberror::Error;
@@ -77,6 +80,16 @@ pub const STANDARD_PARTITIONS: &[Partition] = &[
     Partition::Dtbo,
     Partition::Pvmfw,
 ];
+
+fn get_fit_selected_devicetree<'a, 'b, 'c>(
+    ops: &mut impl GblOps<'b, 'c>,
+    image: &'a [u8],
+) -> Result<(&'a [u8], ArrayVec<&'a [u8], MAXIMUM_OVERLAYS_TO_APPLY>)> {
+    let fit = Fit::from_bytes(image)?;
+    let (fit_fdt_buffer, metadata_buffer) = fit.get_selection_metadata()?;
+    let selected_config = ops.select_fit_configuration(fit_fdt_buffer, metadata_buffer)?;
+    fit.get_selected_configuration(selected_config).map_err(|e| e.into())
+}
 
 /// Loads Android images from the given slot on disk and fixes up bootconfig, commandline, and FDT.
 ///
@@ -237,69 +250,132 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
 
     let (designated_fdt, remains) = loader.get_fdt_and_general_unused_buffer()?;
     let mut components = DeviceTreeComponentsRegistry::new();
+    #[derive(Debug, PartialEq)]
+    enum FitStatus {
+        PresentDtbo,
+        PresentDtb,
+        NotPresent,
+    }
+
+    let mut fit_present: FitStatus = FitStatus::NotPresent;
+    let mut overlays_res: ArrayVec<&[u8], MAXIMUM_OVERLAYS_TO_APPLY> = ArrayVec::new();
+
     // TODO(b/353272981): Remove get_custom_device_tree
     let (remains, base, overlays) = match ops.get_custom_device_tree() {
         Some(v) => (remains, v, &[][..]),
         _ => {
-            let mut remains = match images.dtbo.len() > 0 {
-                // TODO(b/384964561, b/374336105): Investigate if we can avoid additional copy.
-                true => {
-                    gbl_println!(ops, "Handling overlays from dtbo");
-                    components.append_from_dttable(
+            let mut remains = remains;
+            let base: &[u8];
+
+            if images.dtbo.len() > 0 {
+                match DtTableImage::from_bytes(images.dtbo) {
+                    Ok(_table) => {
+                        fit_present = FitStatus::NotPresent;
+                    }
+                    _ => {
+                        if Fit::from_bytes(images.dtbo).is_ok() {
+                            fit_present = FitStatus::PresentDtbo;
+                        } else {
+                            fit_present = FitStatus::NotPresent;
+                            gbl_println!(ops, "Invalid image found in DTBO partition!");
+                        }
+                    }
+                }
+            };
+
+            if images.dtb_part.len() > 0 {
+                match DtTableImage::from_bytes(images.dtb_part) {
+                    Ok(_dttable) => {
+                        gbl_println!(ops, "Dttable found in DTB");
+                    }
+                    _ => {
+                        if fit_present == FitStatus::PresentDtbo {
+                            return Err(Error::Other(Some("Multiple FIT images found!")).into());
+                        } else {
+                            if Fit::from_bytes(images.dtb_part).is_ok() {
+                                fit_present = FitStatus::PresentDtb;
+                            } else {
+                                fit_present = FitStatus::NotPresent;
+                                gbl_println!(ops, "Invalid image found in DTB partition!");
+                            }
+                        }
+                    }
+                }
+            }
+
+            if fit_present == FitStatus::PresentDtbo {
+                gbl_println!(ops, "Found FIT in DTBO");
+                (base, overlays_res) = get_fit_selected_devicetree(ops, images.dtbo)?;
+
+                (remains, base, &overlays_res[..])
+            } else if fit_present == FitStatus::PresentDtb {
+                gbl_println!(ops, "Found FIT in DTB");
+
+                (base, overlays_res) = get_fit_selected_devicetree(ops, images.dtb_part)?;
+
+                (remains, base, &overlays_res[..])
+            } else {
+                gbl_println!(ops, "No FIT found in DTB/DTBO ptn");
+
+                if images.dtbo.len() > 0 {
+                    // TODO(b/384964561, b/374336105): Investigate if we can avoid
+                    // additional copy.
+                    gbl_println!(ops, "Handling device trees from dtbo");
+                    remains = components.append_from_dttable(
                         DeviceTreeComponentSource::Dtbo,
                         DeviceTreeComponentType::Overlay,
                         &DtTableImage::from_bytes(images.dtbo)?,
                         remains,
-                    )?
+                    )?;
                 }
-                _ => remains,
-            };
-            if images.dtb.len() > 0 {
-                gbl_println!(ops, "Handling device tree from boot/vendor_boot");
-                remains = if FdtHeader::from_bytes_ref(images.dtb).is_ok() {
-                    gbl_println!(ops, "Device tree found in boot/vendor_boot");
-                    components.append(
-                        ops,
-                        DeviceTreeComponentSource::Boot,
+
+                if images.dtb_part.len() > 0 {
+                    gbl_println!(ops, "Handling device trees from dtb");
+                    let dttable = DtTableImage::from_bytes(images.dtb_part)?;
+                    remains = components.append_from_dttable(
+                        DeviceTreeComponentSource::Dtb,
                         DeviceTreeComponentType::DeviceTree,
-                        images.dtb,
+                        &dttable,
                         remains,
-                    )?
-                } else if let Ok(table) = DtTableImage::from_bytes(images.dtb) {
-                    gbl_println!(
-                        ops,
-                        "Dttable with {} entries found in boot/vendor_boot",
-                        table.entries_count()
-                    );
-                    components.append_from_dttable(
-                        DeviceTreeComponentSource::Boot,
-                        DeviceTreeComponentType::DeviceTree,
-                        &table,
-                        remains,
-                    )?
-                } else {
-                    return Err(Error::Other(Some(
-                        "Invalid or unrecognized device tree format in boot/vendor_boot",
-                    ))
-                    .into());
+                    )?;
                 }
-            }
 
-            if images.dtb_part.len() > 0 {
-                gbl_println!(ops, "Handling device trees from dtb");
-                let dttable = DtTableImage::from_bytes(images.dtb_part)?;
-                remains = components.append_from_dttable(
-                    DeviceTreeComponentSource::Dtb,
-                    DeviceTreeComponentType::DeviceTree,
-                    &dttable,
-                    remains,
-                )?;
-            }
+                if images.dtb.len() > 0 {
+                    gbl_println!(ops, "Handling device tree from boot/vendor_boot");
+                    remains = if FdtHeader::from_bytes_ref(images.dtb).is_ok() {
+                        gbl_println!(ops, "Device tree found in boot/vendor_boot");
+                        components.append(
+                            ops,
+                            DeviceTreeComponentSource::Boot,
+                            DeviceTreeComponentType::DeviceTree,
+                            images.dtb,
+                            remains,
+                        )?
+                    } else if let Ok(table) = DtTableImage::from_bytes(images.dtb) {
+                        gbl_println!(
+                            ops,
+                            "Dttable with {} entries found in boot/vendor_boot",
+                            table.entries_count()
+                        );
+                        components.append_from_dttable(
+                            DeviceTreeComponentSource::Boot,
+                            DeviceTreeComponentType::DeviceTree,
+                            &table,
+                            remains,
+                        )?
+                    } else {
+                        return Err(Error::Other(Some(
+                            "Invalid or unrecognized device tree format in boot/vendor_boot",
+                        ))
+                        .into());
+                    }
+                }
 
-            gbl_println!(ops, "Selecting device tree components");
-            ops.select_device_trees(&mut components)?;
-            let (base, overlays) = components.selected()?;
-            (remains, base, overlays)
+                gbl_println!(ops, "Selecting device tree components");
+                ops.select_device_trees(&mut components)?;
+                let (base, overlays) = components.selected()?;
+                (remains, base, overlays)
+            }
         }
     };
     // Assembles DT in designated buffer if provided, otherwise allocates from `general` buffer.
@@ -316,6 +392,7 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     // `DeviceTreeComponentsRegistry` internally uses ArrayVec which causes it to have a default
     // life time equal to the scope it lives in. This is unnecessarily strict and prevents us from
     // accessing `load` buffer.
+    drop(overlays_res);
     drop(components);
 
     match pvmfw {
@@ -335,7 +412,6 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
     drop(partitions_to_verify);
     drop(partitions);
     ops.sync_partition_buffer(false)?;
-
     // Backend FDT fixup.
 
     // Make sure we provide an actual device tree size, so FW can calculate amount of space
