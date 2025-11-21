@@ -22,8 +22,9 @@ use crate::{
 use core::ffi::CStr;
 use core::ptr::null;
 use efi_types::{
-    EfiGuid, GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus, GblEfiAvbPartition,
-    GblEfiAvbProtocol, GblEfiAvbVerificationResult, GBL_EFI_AVB_PROTOCOL_REVISION,
+    EfiGuid, GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus, GblEfiAvbLockState,
+    GblEfiAvbLockType, GblEfiAvbPartition, GblEfiAvbProtocol, GblEfiAvbVerificationResult,
+    GBL_EFI_AVB_PROTOCOL_REVISION,
 };
 use liberror::Result;
 
@@ -227,6 +228,17 @@ impl Protocol<'_, GblAvbProtocol> {
                 verification_result as *const _
             )
         }
+    }
+
+    /// Wraps `GBL_EFI_AVB_PROTOCOL.set_lock_state()`.
+    pub fn set_lock_state(
+        &self,
+        r#type: GblEfiAvbLockType,
+        state: GblEfiAvbLockState,
+    ) -> Result<()> {
+        // Safety:
+        // * `self.interface_ptr()` points to a valid object established by `Protocol::new()`.
+        unsafe { efi_call!(self.interface().set_lock_state, self.interface_ptr(), r#type, state) }
     }
 }
 
