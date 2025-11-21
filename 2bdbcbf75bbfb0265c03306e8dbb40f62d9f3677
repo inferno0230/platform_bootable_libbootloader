@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "889cf934_a4bc0c68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-21T16:00:04Z",
+      "side": 1,
+      "message": "Well done, glad to see we avoided blowing up the stack! Have you done any tests on a physical device or in QEMU?",
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1016795b_07d4f716",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-21T16:00:04Z",
+      "side": 1,
+      "message": "Nit picking, but I feel like `Result` isn\u0027t a helpful return type unless we really want to identify the case where we are not certain due to an error lower down. Returning `bool` is more intuitive.",
+      "range": {
+        "startLine": 501,
+        "startChar": 46,
+        "endLine": 501,
+        "endChar": 63
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c854d2_1d13181a",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-21T16:00:04Z",
+      "side": 1,
+      "message": "What do you think about taking a slice of `\u0026mut [T]` in the constructor and pushing the capacity and alignment checks upwards?",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 15
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "161242c1_71ff7715",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-21T16:00:04Z",
+      "side": 1,
+      "message": "I don\u0027t think all these conditions are checked in the unit tests. How difficult would it be to add some that verify this logic?\n\nAlternatively, and this is absolutely a bikeshedding suggestion, what if we used a regex instead?",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 90
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "965ab33d_0442b97b",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-21T16:00:04Z",
+      "side": 1,
+      "message": "Even though it\u0027s safe now as far as I can tell, we should really add some comments/documentation indicating what we\u0027re doing here with `boot_buffer` and why.",
+      "range": {
+        "startLine": 507,
+        "startChar": 43,
+        "endLine": 507,
+        "endChar": 69
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4e34f21_7b30263c",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-21T16:00:04Z",
+      "side": 1,
+      "message": "Nit: can this be lifted into the previous line?",
+      "range": {
+        "startLine": 511,
+        "startChar": 16,
+        "endLine": 511,
+        "endChar": 40
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d37fd2_e0a2f9a3",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-21T16:00:04Z",
+      "side": 1,
+      "message": "Is this necessary? If we haven\u0027t seen the partition name before, then we need to add it with a value of \"NO\", but if it doesn\u0027t have a suffix and we have seen it before do we need to modify its entry?",
+      "range": {
+        "startLine": 518,
+        "startChar": 24,
+        "endLine": 518,
+        "endChar": 76
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d99e72_91ad07b6",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-21T16:00:04Z",
+      "side": 1,
+      "message": "Unbelievable bikeshed moment: do we need to guarantee that the partitions are returned in a sorted or otherwise deterministic ordering? I.e., should we sort the `part_has_slot` array?",
+      "range": {
+        "startLine": 533,
+        "startChar": 8,
+        "endLine": 533,
+        "endChar": 64
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
