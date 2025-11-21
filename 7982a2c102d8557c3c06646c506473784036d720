@@ -414,6 +414,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "232a2e53_a57e40bb",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-21T12:02:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d36ac941_0d7a77b6",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee9dc10e_5d9f89ef",
