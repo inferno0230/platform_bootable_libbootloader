@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e1a06a_5f3bb468",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-21T17:10:26Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "f0c854d2_1d13181a",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 15
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "635e98c6_a2b63241",
@@ -94,6 +118,30 @@
       "writtenOn": "2025-11-21T16:00:04Z",
       "side": 1,
       "message": "I don\u0027t think all these conditions are checked in the unit tests. How difficult would it be to add some that verify this logic?\n\nAlternatively, and this is absolutely a bikeshedding suggestion, what if we used a regex instead?",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 90
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acdf1d71_465a272b",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-21T17:10:26Z",
+      "side": 1,
+      "message": "Not difficult if we just want to test this particular helper function. Added.\n\nBut I think you are asking about testing via the fastboot interface tests, that would be more steps as I\u0027ll need to generate mock gpt devices with weird partition names. I haven\u0027t done that before so don\u0027t know how difficult.\n\n\u003e regex\n\nno. Importing regex module is too expensive with no real gain, when a builtin `is_ascii_lowercase()` can do all the check we want.\n\nMy intuition (guess) is that just importing a regex module / engine (even without using much of its feature) would significantly increase the codegen size. so I don\u0027t think its good idea to import regex, unless we need to compare really complex patterns.",
+      "parentUuid": "161242c1_71ff7715",
       "range": {
         "startLine": 156,
         "startChar": 7,
@@ -167,6 +215,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c20dbbe_88c128fb",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-21T17:10:26Z",
+      "side": 1,
+      "message": "Nope. I hope I can, but cannot. I don\u0027t know the exact rule, but rust doesn\u0027t extend the lifetime of borrow object here.\n\n\u003e let part \u003d blk.get_partition_by_idx(part_idx)?.name()?;\n\nSince `blk.get_partition_by_idx(part_idx)?` is *not* a borrowed value, it would be a temporary object.\n\nThis means `blk.get_partition_by_idx(part_idx)?.name()?` (a \u0026str) would be borrowing from a temporary object. And somehow rust doesn\u0027t extend the lifetime of the temporary (even if it is still in scope) unless it is bound to some symbol with `let` or `match`.",
+      "parentUuid": "d4e34f21_7b30263c",
+      "range": {
+        "startLine": 511,
+        "startChar": 16,
+        "endLine": 511,
+        "endChar": 40
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29d37fd2_e0a2f9a3",
@@ -203,6 +275,30 @@
       "writtenOn": "2025-11-21T16:00:04Z",
       "side": 1,
       "message": "Unbelievable bikeshed moment: do we need to guarantee that the partitions are returned in a sorted or otherwise deterministic ordering? I.e., should we sort the `part_has_slot` array?",
+      "range": {
+        "startLine": 533,
+        "startChar": 8,
+        "endLine": 533,
+        "endChar": 64
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc9c224_96f26c15",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-21T17:10:26Z",
+      "side": 1,
+      "message": "don\u0027t know. spec doesn\u0027t say. existing fastboot implementation probably just print it in some arbitrary order enumerated by the firmware. I don\u0027t have a preference here. I\u0027m good as long as the returned result is stable (running getvar:all twice return same output) and consistent (don\u0027t print same partition twice).",
+      "parentUuid": "70d99e72_91ad07b6",
       "range": {
         "startLine": 533,
         "startChar": 8,
