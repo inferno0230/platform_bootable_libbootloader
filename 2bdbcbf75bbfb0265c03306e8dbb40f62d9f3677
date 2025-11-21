@@ -152,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d110ed_2193fec0",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-21T17:16:55Z",
+      "side": 1,
+      "message": "Good point about codegen.",
+      "parentUuid": "acdf1d71_465a272b",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 90
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bcb8542_cd956ba6",
@@ -299,6 +323,30 @@
       "side": 1,
       "message": "don\u0027t know. spec doesn\u0027t say. existing fastboot implementation probably just print it in some arbitrary order enumerated by the firmware. I don\u0027t have a preference here. I\u0027m good as long as the returned result is stable (running getvar:all twice return same output) and consistent (don\u0027t print same partition twice).",
       "parentUuid": "70d99e72_91ad07b6",
+      "range": {
+        "startLine": 533,
+        "startChar": 8,
+        "endLine": 533,
+        "endChar": 64
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d4a9f05_dc746938",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-21T17:16:55Z",
+      "side": 1,
+      "message": "Iterating over partitions on a disk should be stable since it\u0027s just in GPT entry order. I\u0027m less certain if disks are enumerated in consistent order, especially if block devices are hot-pluggable. On the other hand, I don\u0027t think many real world hardware targets that we care about have more than a few disks (ignoring virtual block devs that are raw partitions). Just wanted to make sure there wasn\u0027t a rule we needed to follow.",
+      "parentUuid": "9fc9c224_96f26c15",
       "range": {
         "startLine": 533,
         "startChar": 8,
