@@ -328,6 +328,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "548febc3_18b50f18",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-21T11:59:59Z",
+      "side": 1,
+      "message": "Thanks Dmitrii for testing the changes. Things are simpler and cleaner with this struct definition.",
+      "parentUuid": "6e979dfc_97ba7e61",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ae13a47_c6f2f05d",
