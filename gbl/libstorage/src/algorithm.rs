@@ -365,17 +365,26 @@ pub(crate) async fn erase_async(
 
     // read-modify-write leading partial block
     if left > offset {
-        let start = off.round_down(blk_sz).try_into()?;
-        let data_sz = (off - start).try_into()?;
+        // Case 1: Partial data only on the left size.
+        //        |~~data~~|~~~erase~~~|
+        //        |--------------------|
+        // Case 2: Partial data on both side.
+        //        |~~data~~|~~~erase~~~|~~data~~|
+        //        |-----------------------------|
+        let start_l = off.round_down(blk_sz).try_into()?;
+        let size_l = usize::try_from(offset % blk_sz_u64)?;
+        let start_r = min(left, u64::try_from(end)?);
+        let off_r = usize::try_from(start_r - start_l)?;
         // Reads the data.
-        read_async(io, start, &mut scratch[..data_sz], &mut alignment_scratch[..]).await?;
+        read_async(io, start_l, &mut scratch[..size_l], &mut alignment_scratch[..]).await?;
+        read_async(io, start_r, &mut scratch[off_r..], &mut alignment_scratch[..]).await?;
         // Erases the block.
-        io.erase_blocks(start / blk_sz_u64, 1).await?;
+        io.erase_blocks(start_l / blk_sz_u64, 1).await?;
         // Read back the erased part of the block. This is necessary because the erased state
         // can be implementation specific and not necessarily, for example, 0.
-        read_async(io, offset, &mut scratch[data_sz..], &mut alignment_scratch[..]).await?;
+        read_async(io, offset, &mut scratch[size_l..off_r], &mut alignment_scratch[..]).await?;
         // Writes back the part of data that should not be erased.
-        write_async(io, start, &mut scratch[..], &mut alignment_scratch[..]).await?;
+        write_async(io, start_l, &mut scratch[..], &mut alignment_scratch[..]).await?;
     }
 
     // read-modify-write trailing partial block.
