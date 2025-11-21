@@ -15,16 +15,23 @@
 use crate::{
     fastboot::{BufferPool, GblFastboot, PinFutContainerTyped},
     gbl_println,
-    partition::Partition,
+    partition::{Partition, RawName},
     slots::{Bootability, Slot},
     GblOps,
 };
-use core::{ffi::CStr, future::Future, ops::DerefMut, str::from_utf8};
+use core::{
+    ffi::CStr,
+    future::Future,
+    mem::size_of,
+    ops::{Deref, DerefMut},
+    str::from_utf8,
+};
 use fastboot::{next_arg, next_arg_u64, CommandResult, VarInfoSender};
 use gbl_async::{block_on, select, yield_now};
 use gbl_storage::BlockIo;
 use liberror::Error;
 use libutils::snprintf;
+use zerocopy::{error::CastError, FromBytes, IntoBytes};
 
 const MAX_DOWNLOAD_SIZE: &'static str = "max-download-size";
 
@@ -36,6 +43,7 @@ const CURRENT_SLOT: &'static str = "current-slot";
 const SLOT_SUCCESSFUL: &'static str = "slot-successful";
 const SLOT_UNBOOTABLE: &'static str = "slot-unbootable";
 const SLOT_RETRY_COUNT: &'static str = "slot-retry-count";
+const HAS_SLOT: &'static str = "has-slot";
 
 const MAX_FETCH_SIZE: &'static str = "max-fetch-size";
 // Limited by DATA message which only allows 8 hex digits.
@@ -60,6 +68,7 @@ pub(crate) const GETVAR_ALL_FILTER: &'static [&'static str] = &[
     SLOT_SUCCESSFUL,
     SLOT_UNBOOTABLE,
     SLOT_RETRY_COUNT,
+    HAS_SLOT,
     MAX_FETCH_SIZE,
     PARTITION_SIZE,
     PARTITION_TYPE,
@@ -68,6 +77,52 @@ pub(crate) const GETVAR_ALL_FILTER: &'static [&'static str] = &[
     DEFAULT_BLOCK,
     MAX_DOWNLOAD_SIZE,
 ];
+
+#[derive(FromBytes, IntoBytes)]
+struct PartSlot(RawName, u8);
+
+/// A vector backed by a scratch buffer.
+struct ScratchVec<'a, T> {
+    buf: &'a mut [T],
+    cap: usize,
+    len: usize,
+}
+
+impl<'a, T: FromBytes + IntoBytes> ScratchVec<'a, T> {
+    fn new(scratch: &'a mut [u8], cap: usize) -> Result<Self, Error> {
+        let buf = <[T]>::mut_from_prefix_with_elems(scratch, cap)
+            .map_err(|e| match e {
+                CastError::Alignment(_) => Error::InvalidAlignment,
+                CastError::Size(_) => Error::BufferTooSmall(Some(cap * size_of::<T>())),
+            })?
+            .0;
+        Ok(Self { buf, cap, len: 0 })
+    }
+}
+
+impl<'a, T> ScratchVec<'a, T> {
+    fn push(&mut self, v: T) {
+        if self.len >= self.cap {
+            panic!("Vec capacity exceeded");
+        }
+        self.buf[self.len] = v;
+        self.len += 1;
+    }
+}
+
+impl<T> Deref for ScratchVec<'_, T> {
+    type Target = [T];
+
+    fn deref(&self) -> &Self::Target {
+        &self.buf[..self.len]
+    }
+}
+
+impl<T> DerefMut for ScratchVec<'_, T> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.buf[..self.len]
+    }
+}
 
 struct FastbootSlotInfo {
     successful: &'static str,
@@ -88,6 +143,15 @@ impl From<Slot> for FastbootSlotInfo {
                 FastbootSlotInfo { successful: "no", unbootable: "no", retry_count: t.0 }
             }
         }
+    }
+}
+
+fn split_part_suffix(name: &str) -> Option<(&str, char)> {
+    let (part, suffix) = name.rsplit_once('_')?;
+    if part.len() > 0 && suffix.len() == 1 && suffix.chars().next()?.is_ascii_lowercase() {
+        Some((part, suffix.chars().next()?))
+    } else {
+        None
     }
 }
 
@@ -128,6 +192,7 @@ where
             SLOT_RETRY_COUNT => {
                 snprintf!(out, "{}", self.get_fastboot_slot_info(args_str)?.retry_count)
             }
+            HAS_SLOT => self.get_var_has_slot(args_str, out)?,
             MAX_FETCH_SIZE => snprintf!(out, "{}", MAX_FETCH_SIZE_VAL),
             PARTITION_SIZE => self.get_var_partition_size(args_str, out)?,
             PARTITION_TYPE => self.get_var_partition_type(args_str, out)?,
@@ -167,6 +232,7 @@ where
                     send.send_var_info(SLOT_RETRY_COUNT, [suffix], snprintf!(buf, "{retry_count}"))
                         .await?;
                 }
+                self.get_all_partition_has_slot(send).await?;
             }
             Err(Error::Unsupported | Error::NotFound) => {
                 // TODO(b/442975038): Make this an error in production, allow fallback only for
@@ -399,5 +465,67 @@ where
             .find(|slot| slot.is_ok() && slot.unwrap().suffix.as_char() == suffix)
             .ok_or("Invalid slot")??;
         Ok(slot.into())
+    }
+
+    /// "fastboot getvar has-slot:<partition-name-without-slot-suffix>"
+    /// TODO: Implement with get_all_partition_has_slot
+    fn get_var_has_slot<'t, 's>(
+        &mut self,
+        mut args: impl Iterator<Item = &'t str> + Clone,
+        out: &'s mut [u8],
+    ) -> CommandResult<&'s str> {
+        let part = args.next().ok_or("Missing partition")?;
+        let res = match self.check_part_exist(part) {
+            Ok(_) => Ok("no"),
+            Err(Error::NotFound) => {
+                let default_slot =
+                    self.slots_iter()?.next().ok_or("Missing slot info")??.suffix.as_char();
+                let part_slot = RawName::new_formatted(format_args!("{part}_{default_slot}"))?;
+                match self.check_part_exist(part_slot.to_str()) {
+                    Ok(_) => Ok("yes"),
+                    Err(e) => Err(e),
+                }
+            }
+            Err(e) => Err(e),
+        };
+        Ok(snprintf!(out, "{}", res?))
+    }
+
+    /// Gets all "has-slot"
+    async fn get_all_partition_has_slot(
+        &mut self,
+        responder: &mut impl VarInfoSender,
+    ) -> CommandResult<()> {
+        let default_slot = self.slots_iter()?.next().ok_or("Missing slot info")??.suffix.as_char();
+        let partition_count = self.disks.iter().map(|b| b.num_partitions().unwrap_or_default()).sum();
+        let mut partitions =
+            ScratchVec::<PartSlot>::new(self.boot_buffer.scratch(), partition_count)?;
+        for blk in self.disks.iter() {
+            for part_idx in 0..blk.num_partitions().unwrap_or_default() {
+                let part = blk.get_partition_by_idx(part_idx)?;
+                let part = part.name()?;
+                match split_part_suffix(part) {
+                    None => match partitions.iter().position(|p| p.0.to_str() == part) {
+                        None => partitions
+                            .push(PartSlot(RawName::new_formatted(format_args!("{part}"))?, 0)),
+                        Some(pos) => partitions[pos].1 = 0,
+                    },
+                    Some((base, suffix)) if suffix == default_slot => {
+                        match partitions.iter().position(|p| p.0.to_str() == base) {
+                            None => partitions
+                                .push(PartSlot(RawName::new_formatted(format_args!("{base}"))?, 1)),
+                            _ => {}
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        }
+        for &PartSlot(part, has_slot) in partitions.deref() {
+            responder
+                .send_var_info(HAS_SLOT, [part.to_str()], if has_slot == 1 { "yes" } else { "no" })
+                .await?;
+        }
+        Ok(())
     }
 }

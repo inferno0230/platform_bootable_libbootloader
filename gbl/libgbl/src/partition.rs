@@ -31,12 +31,13 @@ use gbl_storage::{
 use liberror::Error;
 use libutils::FormattedBytes;
 use safemath::SafeNum;
+use zerocopy::{FromBytes, IntoBytes};
 
 /// Maximum name length for raw partition.
 pub const RAW_PARTITION_NAME_LEN: usize = 72;
 
 /// Wraps a bytes buffer containing a null-terminated C string
-#[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Hash, FromBytes, IntoBytes)]
 pub struct RawName([u8; RAW_PARTITION_NAME_LEN]);
 
 impl RawName {
