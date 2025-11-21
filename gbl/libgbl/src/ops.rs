@@ -1653,15 +1653,15 @@ pub(crate) mod test {
         }
 
         fn fastboot_get_lock_state(&mut self, lock_type: LockType) -> Result<LockState, Error> {
-            match lock_type {
-                LockType::Device => {
-                    Ok(match self.avb_read_device_status().map(|s| s.is_unlocked).unwrap() {
-                        true => LockState::Unlocked,
-                        _ => LockState::Locked,
-                    })
-                }
-                _ => unimplemented!(),
-            }
+            let status = self.avb_read_device_status()?;
+
+            let unlocked = match lock_type {
+                LockType::Device => status.is_unlocked,
+                LockType::Critical => status.is_unlocked_critical,
+            };
+
+            let lock_state = if unlocked { LockState::Unlocked } else { LockState::Locked };
+            Ok(lock_state)
         }
 
         fn fastboot_get_unlock_ability(&mut self) -> Result<Unlockability, Error> {
