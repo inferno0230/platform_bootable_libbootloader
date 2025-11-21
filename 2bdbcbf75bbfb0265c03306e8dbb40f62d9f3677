@@ -66,6 +66,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "635e98c6_a2b63241",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-21T16:04:34Z",
+      "side": 1,
+      "message": "nit: `libgbl/src/gbl_avb/ops.rs` [has](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/gbl_avb/ops.rs;l\u003d279) very similar internal function: `split_slotted`.\n\nDo you think we can consolidate them in some common place to be re-used? Maybe make it `pub` in `libgbl/src/partition.rs`?",
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "161242c1_71ff7715",
         "filename": "gbl/libgbl/src/fastboot/vars.rs",
         "patchSetId": 2
@@ -83,6 +100,23 @@
         "endLine": 156,
         "endChar": 90
       },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bcb8542_cd956ba6",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-21T16:04:34Z",
+      "side": 1,
+      "message": "nit: could you please add a quick high-level comment how exactly `ScratchVec` allows us to achieve de-duplication here?",
       "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
