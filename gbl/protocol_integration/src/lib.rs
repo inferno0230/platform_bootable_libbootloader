@@ -403,9 +403,14 @@ fn test_gbl_fastboot(entry: &EfiEntry) -> Result<()> {
     };
 
     // Anything that modifies persistent state is not something we really want to run.
-    if let Err(e) =
-        field_check!(protocol, get_staged, set_lock, get_lock, vendor_erase, command_exec,)
-    {
+    if let Err(e) = field_check!(
+        protocol,
+        get_staged,
+        set_lock_state,
+        get_lock_state,
+        vendor_erase,
+        command_exec,
+    ) {
         res = Err(e);
     }
 

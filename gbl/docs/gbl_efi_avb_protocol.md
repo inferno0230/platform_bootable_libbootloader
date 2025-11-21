@@ -249,6 +249,7 @@ typedef UINT64 GBL_EFI_AVB_DEVICE_STATUS;
 
 STATIC CONST GBL_EFI_AVB_DEVICE_STATUS GBL_EFI_AVB_DEVICE_STATUS_UNLOCKED = 0x1 << 0;
 STATIC CONST GBL_EFI_AVB_DEVICE_STATUS GBL_EFI_AVB_DEVICE_STATUS_DM_VERITY_FAILED = 0x1 << 1;
+STATIC CONST GBL_EFI_AVB_DEVICE_STATUS GBL_EFI_AVB_DEVICE_STATUS_UNLOCKABLE = 0x1 << 2;
 ```
 
 ##### GBL_EFI_AVB_DEVICE_STATUS_UNLOCKED
@@ -258,6 +259,11 @@ Flag indicating that the device is unlocked.
 ##### GBL_EFI_AVB_DEVICE_STATUS_DM_VERITY_FAILED
 
 Flag indicating that the device rebooted due to a dm-verity error.
+
+##### GBL_EFI_AVB_DEVICE_STATUS_UNLOCKABLE
+
+Flag indicating that the device bootloader can be unlocked.
+Corresponds to the "OEM unlocking" option in the booted OS.
 
 ### Parameters
 

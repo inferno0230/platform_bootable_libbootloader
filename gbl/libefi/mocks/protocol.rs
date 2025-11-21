@@ -426,13 +426,13 @@ pub mod gbl_efi_fastboot {
             unimplemented!()
         }
 
-        /// Protocol<'_, GblFastbootProtocol>::set_lock()`
-        pub fn set_lock(&self, _: bool, _: bool) -> Result<()> {
+        /// Protocol<'_, GblFastbootProtocol>::set_lock_state()`
+        pub fn set_lock_state(&self, _: bool, _: bool) -> Result<()> {
             unimplemented!()
         }
 
-        /// Protocol<'_, GblFastbootProtocol>::get_lock()`
-        pub fn get_lock(&self, _: bool) -> Result<bool> {
+        /// Protocol<'_, GblFastbootProtocol>::get_lock_state()`
+        pub fn get_lock_state(&self, _: bool) -> Result<bool> {
             unimplemented!()
         }
 
