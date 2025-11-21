@@ -31,7 +31,7 @@ requires cooperation with vendor firmware, OEM commands,
 ### Revision Number
 
 ```c
-#define GBL_EFI_FASTBOOT_PROTOCOL_REVISION GBL_PROTOCOL_REVISION(0, 4)
+#define GBL_EFI_FASTBOOT_PROTOCOL_REVISION GBL_PROTOCOL_REVISION(0, 5)
 ```
 
 See [GBL Custom Protocol Revisions](efi_protocols.md#gbl-custom-protocol-revisions) for details about protocol revisions.
@@ -47,8 +47,8 @@ typedef struct _GBL_EFI_FASTBOOT_PROTOCOL {
   GBL_EFI_FASTBOOT_GET_VAR                      GetVar;
   GBL_EFI_FASTBOOT_GET_VAR_ALL                  GetVarAll;
   GBL_EFI_FASTBOOT_GET_STAGED                   GetStaged;
-  GBL_EFI_FASTBOOT_SET_LOCK                     SetLock;
-  GBL_EFI_FASTBOOT_GET_LOCK                     GetLock;
+  GBL_EFI_FASTBOOT_SET_LOCK_STATE               SetLockState;
+  GBL_EFI_FASTBOOT_GET_LOCK_STATE               GetLockState;
   GBL_EFI_FASTBOOT_VENDOR_ERASE                 VendorErase;
   GBL_EFI_FASTBOOT_COMMAND_EXEC                 CommandExec;
 } GBL_EFI_FASTBOOT_PROTOCOL;
@@ -84,15 +84,15 @@ Read OEM provided payload for uploading to fastboot host by command
 `fastboot get_staged`. See
 [`GBL_EFI_FASTBOOT_PROTOCOL.GetStaged()`](#gbl_efi_fastboot_protocolgetstaged).
 
-**SetLock**
+**SetLockState**
 
 Locks or unlocks device or critical partitions.
-See [`GBL_EFI_FASTBOOT_PROTOCOL.SetLock()`](#gbl_efi_fastboot_protocolsetlock).
+See [`GBL_EFI_FASTBOOT_PROTOCOL.SetLockState()`](#gbl_efi_fastboot_protocolsetlockstate).
 
-**GetLock**
+**GetLockState**
 
 Queries lock status of device or critical partitions.
-See [`GBL_EFI_FASTBOOT_PROTOCOL.GetLock()`](#gbl_efi_fastboot_protocolGetLock).
+See [`GBL_EFI_FASTBOOT_PROTOCOL.GetLockState()`](#gbl_efi_fastboot_protocolGetLockState).
 
 **VendorErase**
 
@@ -327,7 +327,7 @@ payload and then retrieve the payload via `fastboot get_staged` from the host.
 | `EFI_INVALID_PARAMETER` | Any of *Out*, *OutLen*, *RemainingSize* is `NULL`.       |
 | `EFI_ACCESS_DENIED`     | The operation is not permitted in the current lock state.|
 
-## `GBL_EFI_FASTBOOT_PROTOCOL.SetLock()`
+## `GBL_EFI_FASTBOOT_PROTOCOL.SetLockState()`
 
 ### Summary
 
@@ -338,7 +338,7 @@ Sets device partition locks.
 ```c
 typedef
 EFI_STATUS
-(EFIAPI * GBL_EFI_FASTBOOT_SET_LOCK)(
+(EFIAPI * GBL_EFI_FASTBOOT_SET_LOCK_STATE)(
     IN GBL_EFI_FASTBOOT_PROTOCOL* Self,
     IN BOOL                       Critical,
     IN BOOL                       Lock,
@@ -363,7 +363,7 @@ Set to true to lock. Set to false to unlock.
 ### Description
 
 Device lock state determines what operations can be performed on device partitions.
-`SetLock()` locks or unlocks device or critical partitions.
+`SetLockState()` locks or unlocks device or critical partitions.
 
 ### Status Codes Returned
 
@@ -373,7 +373,7 @@ Device lock state determines what operations can be performed on device partitio
 | `EFI_INVALID_PARAMETER` | *Self* is invalid or improperly aligned.           |
 | `EFI_ACCESS_DENIED`     | Caller intends to lock/unlock device or critical partition but device prohibits the operation. |
 
-## `GBL_EFI_FASTBOOT_PROTOCOL.GetLock()`
+## `GBL_EFI_FASTBOOT_PROTOCOL.GetLockState()`
 
 ### Summary
 
@@ -384,7 +384,7 @@ Qeury lock status.
 ```c
 typedef
 EFI_STATUS
-(EFIAPI * GBL_EFI_FASTBOOT_GET_LOCK)(
+(EFIAPI * GBL_EFI_FASTBOOT_GET_LOCK_STATE)(
     IN GBL_EFI_FASTBOOT_PROTOCOL* Self,
     IN BOOL                       Critical,
     OUT BOOL                      *Lock,
@@ -409,7 +409,7 @@ otherwise.
 
 ### Description
 
-`GetLock()` queries the lock status of device or critical partitions.
+`GetLockState()` queries the lock status of device or critical partitions.
 
 ### Status Codes Returned
 

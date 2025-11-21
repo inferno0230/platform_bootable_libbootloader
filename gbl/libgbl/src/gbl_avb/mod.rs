@@ -44,6 +44,8 @@ pub struct AvbDeviceStatus {
     pub is_unlocked: bool,
     /// Indicates if a dm-verity error has been detected.
     pub is_dm_verity_error: bool,
+    /// Indicates if the device is unlockable.
+    pub is_unlockable: bool,
 }
 
 /// Represents AVB vbmeta property.

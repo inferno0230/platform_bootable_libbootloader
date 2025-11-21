@@ -53,6 +53,7 @@ use efi_types::{
     GBL_EFI_ONE_SHOT_BOOT_MODE_NONE, GBL_EFI_ONE_SHOT_BOOT_MODE_RECOVERY, PARTITION_NAME_LEN_U16,
 };
 use fastboot::CommandExecType;
+use fastboot::Unlockability;
 use fdt::Fdt;
 use gbl_async::block_on;
 use gbl_storage::{BlockIo, Disk, Gpt};
@@ -947,24 +948,43 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
         }
     }
 
-    fn fastboot_set_lock(&mut self, lock_type: LockType, lock_state: LockState) -> Result<()> {
+    fn fastboot_set_lock_state(
+        &mut self,
+        lock_type: LockType,
+        lock_state: LockState,
+    ) -> Result<()> {
         self.efi_entry
             .system_table()
             .boot_services()
             .find_first_and_open::<GblFastbootProtocol>()?
-            .set_lock(
+            .set_lock_state(
                 matches!(lock_type, LockType::Critical),
                 matches!(lock_state, LockState::Locked),
             )
     }
 
-    fn fastboot_get_lock(&mut self, lock_type: LockType) -> Result<LockState> {
+    fn fastboot_get_unlock_ability(&mut self) -> Result<Unlockability> {
+        let unlockability = match self
+            .efi_entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<GblAvbProtocol>()?
+            .read_device_status()
+            .map(|s| s & efi_types::GBL_EFI_AVB_DEVICE_STATUS_UNLOCKABLE)?
+        {
+            efi_types::GBL_EFI_AVB_DEVICE_STATUS_UNLOCKABLE => Unlockability::Unlockable,
+            _ => Unlockability::Secured,
+        };
+        Ok(unlockability)
+    }
+
+    fn fastboot_get_lock_state(&mut self, lock_type: LockType) -> Result<LockState> {
         Ok(self
             .efi_entry
             .system_table()
             .boot_services()
             .find_first_and_open::<GblFastbootProtocol>()?
-            .get_lock(matches!(lock_type, LockType::Critical))?
+            .get_lock_state(matches!(lock_type, LockType::Critical))?
             .then_some(LockState::Locked)
             .unwrap_or(LockState::Unlocked))
     }
@@ -1135,6 +1155,7 @@ fn efi_to_gbl_avb_device_status(mask: GblEfiAvbDeviceStatus) -> AvbDeviceStatus 
     AvbDeviceStatus {
         is_unlocked: mask & efi_types::GBL_EFI_AVB_DEVICE_STATUS_UNLOCKED != 0,
         is_dm_verity_error: mask & efi_types::GBL_EFI_AVB_DEVICE_STATUS_DM_VERITY_FAILED != 0,
+        is_unlockable: mask & efi_types::GBL_EFI_AVB_DEVICE_STATUS_UNLOCKABLE != 0,
     }
 }
 
@@ -1330,10 +1351,15 @@ mod test {
 
     #[test]
     fn ops_avb_read_device_status_unlocked() {
-        let mask = efi_types::GBL_EFI_AVB_DEVICE_STATUS_UNLOCKED;
+        let mask = efi_types::GBL_EFI_AVB_DEVICE_STATUS_UNLOCKED
+            | (efi_types::GBL_EFI_AVB_DEVICE_STATUS_UNLOCKABLE);
         assert_eq!(
             test_avb_read_device_status(ProtocolCallStatus::Success(mask)),
-            Ok(AvbDeviceStatus { is_unlocked: true, is_dm_verity_error: false })
+            Ok(AvbDeviceStatus {
+                is_unlocked: true,
+                is_dm_verity_error: false,
+                is_unlockable: true
+            })
         );
     }
 
@@ -1342,17 +1368,26 @@ mod test {
         let mask = efi_types::GBL_EFI_AVB_DEVICE_STATUS_DM_VERITY_FAILED;
         assert_eq!(
             test_avb_read_device_status(ProtocolCallStatus::Success(mask)),
-            Ok(AvbDeviceStatus { is_unlocked: false, is_dm_verity_error: true })
+            Ok(AvbDeviceStatus {
+                is_unlocked: false,
+                is_dm_verity_error: true,
+                is_unlockable: false
+            })
         );
     }
 
     #[test]
     fn ops_avb_read_device_status_unlocked_and_dm_verity_error() {
         let mask = (efi_types::GBL_EFI_AVB_DEVICE_STATUS_UNLOCKED)
-            | (efi_types::GBL_EFI_AVB_DEVICE_STATUS_DM_VERITY_FAILED);
+            | (efi_types::GBL_EFI_AVB_DEVICE_STATUS_DM_VERITY_FAILED)
+            | (efi_types::GBL_EFI_AVB_DEVICE_STATUS_UNLOCKABLE);
         assert_eq!(
             test_avb_read_device_status(ProtocolCallStatus::Success(mask)),
-            Ok(AvbDeviceStatus { is_unlocked: true, is_dm_verity_error: true })
+            Ok(AvbDeviceStatus {
+                is_unlocked: true,
+                is_dm_verity_error: true,
+                is_unlockable: true
+            })
         );
     }
 
@@ -1360,7 +1395,11 @@ mod test {
     fn ops_avb_read_device_status_empty() {
         assert_eq!(
             test_avb_read_device_status(ProtocolCallStatus::Success(0)),
-            Ok(AvbDeviceStatus { is_unlocked: false, is_dm_verity_error: false })
+            Ok(AvbDeviceStatus {
+                is_unlocked: false,
+                is_dm_verity_error: false,
+                is_unlockable: false
+            })
         );
     }
 
