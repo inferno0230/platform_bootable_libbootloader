@@ -16,6 +16,24 @@
       "message": "nit: it might be worth detecting when the user passes an already-slotted partition name (e.g., `boot_a`) and returning a meaningful error instead of `no` response which could be misleading.",
       "revId": "595bc14732a8ccd980c7ff029a246529cb19ab64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec84600_03347dde",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-24T13:58:21Z",
+      "side": 1,
+      "message": "how about just call `get_all_partition_has_slot` to calculate and query the look-up table? It would be more expensive, but it would make the the output of `fastboot getvar all | grep has-slot` \u0026\u0026 `fastboot getvar has-slot:boot_a` consistent, and eliminate your concern.\n\nRight now, suppose `boot` partition is slotted, then\n\n`getvar all | grep boot` \u003d\u003e `has-slot:boot: yes`\n\n`getvar has-slot:boot` \u003d\u003e `yes`\n`getvar has-slot:boot_a` \u003d\u003e `no` (inconsistent with getvar all)\n`getvar has-slot:boot_b` \u003d\u003e `no` (inconsistent with getvar all)",
+      "parentUuid": "069cbbb4_bc83ab5a",
+      "revId": "595bc14732a8ccd980c7ff029a246529cb19ab64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
