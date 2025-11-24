@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "069cbbb4_bc83ab5a",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-24T13:16:39Z",
+      "side": 1,
+      "message": "nit: it might be worth detecting when the user passes an already-slotted partition name (e.g., `boot_a`) and returning a meaningful error instead of `no` response which could be misleading.",
+      "revId": "595bc14732a8ccd980c7ff029a246529cb19ab64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
