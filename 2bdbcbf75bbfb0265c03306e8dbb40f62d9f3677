@@ -147,6 +147,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7e0a24_1216d526",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-24T08:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "635e98c6_a2b63241",
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "161242c1_71ff7715",
@@ -235,6 +253,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42b2520_5a1955d4",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-24T08:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bcb8542_cd956ba6",
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "965ab33d_0442b97b",
@@ -248,6 +284,30 @@
       "writtenOn": "2025-11-21T16:00:04Z",
       "side": 1,
       "message": "Even though it\u0027s safe now as far as I can tell, we should really add some comments/documentation indicating what we\u0027re doing here with `boot_buffer` and why.",
+      "range": {
+        "startLine": 507,
+        "startChar": 43,
+        "endLine": 507,
+        "endChar": 69
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7baf8cd5_54b22f99",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-24T08:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "965ab33d_0442b97b",
       "range": {
         "startLine": 507,
         "startChar": 43,
@@ -342,6 +402,30 @@
       "side": 1,
       "message": "your observation is right, this is not necessary, it\u0027s just me adding redundant operations to optimize a branch away.\n\nThe original code was\n\n```\nlet PartHasSlot(p, has_slot) \u003d part_has_slot[pos];\nif has_slot {\n  part_has_slot[pos].1 \u003d PartHasSlot::NO\n}\n```\n\nI just noticed that even without the if-branch, if we execute `part_has_slot[pos].1 \u003d PartHasSlot::NO` unconditionally, the result is exactly the same, plus we get rid of a branch. It\u0027s just me writing too much C-code to the point and I always find excuses to replace if statements with branchless code.",
       "parentUuid": "29d37fd2_e0a2f9a3",
+      "range": {
+        "startLine": 518,
+        "startChar": 24,
+        "endLine": 518,
+        "endChar": 76
+      },
+      "revId": "2bdbcbf75bbfb0265c03306e8dbb40f62d9f3677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7a628b_729312c7",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-24T08:02:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "60ce8cf8_96188ed8",
       "range": {
         "startLine": 518,
         "startChar": 24,
