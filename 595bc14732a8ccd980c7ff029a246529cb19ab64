@@ -34,6 +34,24 @@
       "parentUuid": "069cbbb4_bc83ab5a",
       "revId": "595bc14732a8ccd980c7ff029a246529cb19ab64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c39e50e7_bd49489a",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-24T14:08:42Z",
+      "side": 1,
+      "message": "Yes, I think this is a good proposal. Minor performance impact during `fastboot getvar has-slot:*` is acceptable.",
+      "parentUuid": "9ec84600_03347dde",
+      "revId": "595bc14732a8ccd980c7ff029a246529cb19ab64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
