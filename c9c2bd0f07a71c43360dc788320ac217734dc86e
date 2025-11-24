@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c63679e_535b0427",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-24T17:05:14Z",
+      "side": 1,
+      "message": "Does this struct need `#[repr(packed)]` to meet the preconditions from From/Into Bytes? Or were you running into other problems?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 1
+      },
+      "revId": "c9c2bd0f07a71c43360dc788320ac217734dc86e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
