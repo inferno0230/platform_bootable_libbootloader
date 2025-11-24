@@ -46,6 +46,30 @@
       },
       "revId": "c9c2bd0f07a71c43360dc788320ac217734dc86e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41550a7c_d7687b8f",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-11-24T18:24:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "beab91a5_9524cf83",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 1
+      },
+      "revId": "c9c2bd0f07a71c43360dc788320ac217734dc86e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
