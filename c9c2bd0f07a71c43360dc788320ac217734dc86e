@@ -22,6 +22,30 @@
       },
       "revId": "c9c2bd0f07a71c43360dc788320ac217734dc86e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beab91a5_9524cf83",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-24T17:53:47Z",
+      "side": 1,
+      "message": "I wanted to make `mut_from_prefix_with_elems` never return AlignmentError,\ntherefore I need to make the type `derive(Unaligned)`, therefore need this to be `repr(packed)`.",
+      "parentUuid": "8c63679e_535b0427",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 1
+      },
+      "revId": "c9c2bd0f07a71c43360dc788320ac217734dc86e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
