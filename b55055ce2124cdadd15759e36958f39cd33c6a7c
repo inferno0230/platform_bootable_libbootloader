@@ -16,6 +16,24 @@
       "message": "I\u0027m considering using the AVB protocol here to obtain the lock status via `efi_types::GBL_EFI_AVB_DEVICE_STATUS_UNLOCKED`, similar to how `fastboot_get_unlock_ability` works.\n\nWhat’s currently missing is that the AVB protocol has no concept of the critical lock state. However, as far as I understand, GBL doesn’t actually need to know about the critical lock: we have no notion of which partitions are considered critical, so we wouldn’t be able to handle that state correctly anyway. Do we plan to extend fastboot protocol with something like `is_partition_critical` or it should be up to vendors to manage critical-lock handling in their pre-flash / pre-erase hook implementations?",
       "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "753f4efd_d9e47793",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-25T21:33:14Z",
+      "side": 1,
+      "message": "\u003e we have no notion of which partitions are considered critical, so we wouldn’t be able to handle that state correctly anyway. \n\nRaw storage flashing (i.e. `fastboot flash /0`) and gpt flashing should be considered critical as they affect the ability of booting into bootloader. But these are GBL specific fastboot features and vendors may not be aware. Thus I think it might be safer for GBL always check for them. For other regular partitions, vendor can check themselves via command_exec.",
+      "parentUuid": "207e0390_2e0086df",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
