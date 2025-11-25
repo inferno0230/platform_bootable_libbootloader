@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "207e0390_2e0086df",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-25T20:41:25Z",
+      "side": 1,
+      "message": "I\u0027m considering using the AVB protocol here to obtain the lock status via `efi_types::GBL_EFI_AVB_DEVICE_STATUS_UNLOCKED`, similar to how `fastboot_get_unlock_ability` works.\n\nWhat’s currently missing is that the AVB protocol has no concept of the critical lock state. However, as far as I understand, GBL doesn’t actually need to know about the critical lock: we have no notion of which partitions are considered critical, so we wouldn’t be able to handle that state correctly anyway. Do we plan to extend fastboot protocol with something like `is_partition_critical` or it should be up to vendors to manage critical-lock handling in their pre-flash / pre-erase hook implementations?",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
