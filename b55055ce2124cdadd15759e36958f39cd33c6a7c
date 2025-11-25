@@ -34,6 +34,24 @@
       "parentUuid": "207e0390_2e0086df",
       "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3271c8c_d6897816",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-25T23:30:19Z",
+      "side": 1,
+      "message": "Thanks for the clarification. So we actually do need to retrieve the critical lock state.\n\nOne more thought: after this change, our `GblFastbootProtocol` becomes incomplete, since it can no longer provide full locking functionality without `GblAvbProtocol` implemented. I thought this was something we were trying to avoid, which is why we currently have some overlapping locking logic between `GblAvbProtocol` and `GblFastbootProtocol`. If that’s no longer a concern (which I’m fine with), what do you think about also introducing `efi_types::GBL_EFI_AVB_DEVICE_STATUS_UNLOCKED` and `set_locked_state` into `GblAvbProtocol` to further de-duplicate things?\n\nIt feels a bit odd that we fetch the full AVB device state but ignore the lock flag, only to request it again via the Fastboot protocol. What do you think?",
+      "parentUuid": "753f4efd_d9e47793",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
