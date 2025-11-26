@@ -52,6 +52,24 @@
       "parentUuid": "753f4efd_d9e47793",
       "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556e4cc5_4884f28c",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-26T00:52:41Z",
+      "side": 1,
+      "message": "Thanks for the thought\n\n\u003e  also introducing `efi_types::GBL_EFI_AVB_DEVICE_STATUS_UNLOCKED` and `set_locked_state`\n\nJust to double check, do you mean adding the critical lock version i.e. `efi_types::GBL_EFI_AVB_DEVICE_STATUS_CRITICAL_UNLOCKED`? \n\n\u003e after this change, our GblFastbootProtocol becomes incomplete, since it can no longer provide full locking functionality without GblAvbProtocol implemented.\n\nYes I initially wanted to make GblFastbootProtocol self-contained for everything fastboot related. But it\u0027s less of a concern now since avb is becoming fundamental to GBL. So I do think it\u0027s better to unify to AVB protocol for device lock status at least.\n\nputting `set_locked_state()` either place is fine to me. It does follows naturally to `read_device_status()` in AVB. But it has mostly been a fastboot-only operation, and thus quite self-documenting in the fastboot protocol. No strong preference.",
+      "parentUuid": "d3271c8c_d6897816",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778a31a2_b925e29e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-26T00:52:41Z",
+      "side": 0,
+      "message": "I actually regret doing this. This should have used `sel.gbl_ops.read_device_status()` as the source of truth for security status. I think we should demote `get_lock_state()` to `get_critical_lock_state()` for critical lock status only. But on the other hand, per @dimorinny@google.com\u0027s comment, if we decide to also move critical lock status to AVB protocol, then we should remove `fastboot_get_lock()` and use `read_device_status` for everything.",
+      "range": {
+        "startLine": 849,
+        "startChar": 8,
+        "endLine": 849,
+        "endChar": 64
+      },
+      "revId": "2e09f2803420217e10f06f50cfd90b99bce04caa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
