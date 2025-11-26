@@ -70,6 +70,24 @@
       "parentUuid": "d3271c8c_d6897816",
       "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e5ecfb_a0067671",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-26T01:32:09Z",
+      "side": 1,
+      "message": "\u003e Just to double check, do you mean adding the critical lock version i.e. efi_types::GBL_EFI_AVB_DEVICE_STATUS_CRITICAL_UNLOCKED?\n\nYes, you\u0027re correct. Thanks for double checking.\n\n\u003e putting set_locked_state() either place is fine to me. It does follows naturally to read_device_status() in AVB. But it has mostly been a fastboot-only operation, and thus quite self-documenting in the fastboot protocol. No strong preference.\n\nI\u0027m agree. I\u0027m also less concerned about `set_locked_state()` being fragmented from AVB protocol.",
+      "parentUuid": "556e4cc5_4884f28c",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
