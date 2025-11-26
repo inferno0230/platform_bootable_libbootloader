@@ -106,6 +106,24 @@
       "parentUuid": "41e5ecfb_a0067671",
       "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e40400c9_a8355a89",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-26T05:13:34Z",
+      "side": 1,
+      "message": "@zyecheng@google.com @dimorinny@google.com\n\nabout flashing critical partitions,\nI think we do want a `is_partition_critical` in FASTBOOT_PROTOCOL, because it could be difficult for firmware to figure out what the block_id suffix means in `command_exec`. The block_id is the order enumerated by GBL, right? The firmware might not know what a block_id suffix in GBL actually corresponds to.\n\nHaving `command_exec` decide if a flashing command is critical or not also implies that the firmware would need to recognize and parse the new `\u003cpart/block/off\u003e` format. This duplicates logic between firmware and GBL, and could be error prone as this creates strong coupling between GBL and Firmware logic. The firmware would need to implement `command_exec` according to the behavior of GBL. If GBL changes any logic related to block device enumeration, partition enumeration (such as deciding the default block device if block_id is missing, appending slot suffix etc) then `command_exec` could potentially break.",
+      "parentUuid": "17d83153_bbc78f70",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
