@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e526c56_30419c43",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:43:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ea1bca1c_5fc3e35c",
+      "revId": "b4ffb1a4aa4f029215849da5e9e1609f8bf4e13b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22081c29_5e8690cb",
@@ -53,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a966c7_964821f1",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:43:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "22081c29_5e8690cb",
+      "revId": "b4ffb1a4aa4f029215849da5e9e1609f8bf4e13b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb983032_e63871a8",
@@ -66,6 +102,24 @@
       "writtenOn": "2025-11-10T21:18:47Z",
       "side": 1,
       "message": "I think we can actually incapsulate this entire logic by introducing something like this into libfit:\n\n```\npub struct Fit\u003c\u0026[u8]\u003e;\nimpl Fit {\n    pub fn get_selected_configuration_or_default(\u0026self, selected_offset: Option\u003cusize\u003e) -\u003e Result\u003c(\u0026\u0027a [u8], ArrayVec\u003c\u0026\u0027a [u8], MAXIMUM_OVERLAYS_TO_APPLY\u003e)\u003e;\n}\n```\n\nwhich would allow to avoid FIT/FDT specific details (like stringlist) here.",
+      "revId": "b4ffb1a4aa4f029215849da5e9e1609f8bf4e13b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b618a5bd_bda81963",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb983032_e63871a8",
       "revId": "b4ffb1a4aa4f029215849da5e9e1609f8bf4e13b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -87,6 +141,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cff5e5c_bfcc95ba",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c27875f6_d0ba57da",
+      "revId": "b4ffb1a4aa4f029215849da5e9e1609f8bf4e13b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4493f690_fdc6b64e",
@@ -100,6 +172,24 @@
       "writtenOn": "2025-11-10T21:18:47Z",
       "side": 1,
       "message": "Once this logic moved into `libfit`, could you please also add a quick comment (potentially with the spec link) describing that first `fdt` image is always base device tree?",
+      "revId": "b4ffb1a4aa4f029215849da5e9e1609f8bf4e13b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "809ac4ef_bcdac962",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4493f690_fdc6b64e",
       "revId": "b4ffb1a4aa4f029215849da5e9e1609f8bf4e13b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

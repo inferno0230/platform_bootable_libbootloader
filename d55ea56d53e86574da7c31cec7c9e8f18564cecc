@@ -52,6 +52,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9e5dc1_19a93eb0",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45f9781b_b16d1ded",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5662eec_b2f82eee",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4733faa_cea93045",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cd43a60_aab23ca2",
@@ -579,6 +615,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24556449_d914d75c",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:43:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "25c5fd89_12443643",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a07e4d1_493c79aa",
@@ -592,6 +646,24 @@
       "writtenOn": "2025-09-23T15:34:36Z",
       "side": 1,
       "message": "This branch and the next one duplicate logic. We could reduce it by first selecting the expected flow and partitions, then invoking the FIT flow with either `dtb` or `dtbo` as proposed above.",
+      "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de9c76e_6dbb5e18",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a07e4d1_493c79aa",
       "revId": "d55ea56d53e86574da7c31cec7c9e8f18564cecc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
