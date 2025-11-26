@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca63ad1_b20b0ca9",
+        "filename": "gbl/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46d63a60_448e2c41",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64efcf7c_523dfaf2",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30962fad_c8a5a2d6",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64efcf7c_523dfaf2",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8db2213c_e5ac74b0",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-11-11T00:44:20Z",
       "side": 1,
       "message": "`c_int` isn\u0027t the best type to represent amount of items due to negative options. Could we use `usize` + conversion `Ok(count.try_into().unwrap())`?",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47f4bc6_3548fca3",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8db2213c_e5ac74b0",
       "revId": "7982a2c102d8557c3c06646c506473784036d720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -104,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14483cc0_0b0f0d03",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be33cfc4_8b1e1995",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2058cc2_15678922",
@@ -117,6 +189,24 @@
       "writtenOn": "2025-11-11T00:44:20Z",
       "side": 1,
       "message": "nit: using match for such small conditions is a bit shorter and easier to read to my taste. Here is example:\n\n```\nmatch count \u003c 0 {\n    false \u003d\u003e Ok(count.try_into().unwrap()),\n    true \u003d\u003e Err(map_result(count).unwrap_err()),\n}\n```\n\nUp to you to decide though.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0a9f6d_43a3df28",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2058cc2_15678922",
       "revId": "7982a2c102d8557c3c06646c506473784036d720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -138,6 +228,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd1522a_2854db36",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d42704f8_06113503",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e10dd62_eafb255e",
@@ -155,6 +263,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8addc9a4_90bd96c6",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e10dd62_eafb255e",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e252a602_d04c44ab",
@@ -168,6 +294,24 @@
       "writtenOn": "2025-11-11T00:44:20Z",
       "side": 1,
       "message": "`find_node` was expected to be used internally within `libfdt`, that\u0027s why we used `c_int` return type for easier C-compatibility. Since we now need it to be `pub` we should avoid FFI types and use `usize` here and in other APIs instead. Also we should adjust the name a bit into something like: `get_node_offset` to be more specific and inlined with other `pub` `libfdt` APIs.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe37de18_4950fb99",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e252a602_d04c44ab",
       "revId": "7982a2c102d8557c3c06646c506473784036d720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -207,6 +351,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5a1fe8_7d6ee34c",
+        "filename": "gbl/libfit/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6ae836b_02feb6ec",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1265c638_9769b602",
@@ -220,6 +382,24 @@
       "writtenOn": "2025-11-11T00:44:20Z",
       "side": 1,
       "message": "Deps need to be sorted into:\n\n```\n\"@arrayvec\",\n\"@gbl//liberror\",\n\"@gbl//libfdt\",\n\"@gbl//libsafemath\",\n\"@zerocopy\",\n```\n\nPlease try to use BAZEL IDE integration or [Buildifier](https://github.com/bazelbuild/buildtools/blob/main/buildifier/README.md) manually to ensure build files formatting.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd28006a_4d62fb82",
+        "filename": "gbl/libfit/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1265c638_9769b602",
       "revId": "7982a2c102d8557c3c06646c506473784036d720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -241,6 +421,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f51a372_4678c839",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f814df63_4137445a",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e3346ab_8210cb54",
@@ -258,6 +456,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b872ca_e21ff535",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e3346ab_8210cb54",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5e76546_d460e9ee",
@@ -271,6 +487,24 @@
       "writtenOn": "2025-11-11T00:44:20Z",
       "side": 1,
       "message": "Could be simplified into:\n\n```\nlet _ \u003d FdtHeader::from_bytes_ref(buffer)?;\nOk(Fit(buffer))\n```\n\nto avoid masking the error",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc22f362_54388389",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d5e76546_d460e9ee",
       "revId": "7982a2c102d8557c3c06646c506473784036d720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -363,6 +597,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68e307e_ae326df9",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ae13a47_c6f2f05d",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ee05ef5_5d915a11",
@@ -380,6 +632,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "859004fa_b884bd6f",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ee05ef5_5d915a11",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de62dd95_86b877dc",
@@ -393,6 +663,24 @@
       "writtenOn": "2025-11-11T00:44:20Z",
       "side": 1,
       "message": "A lot of `.unwrap()` calls in this CL could be replaced with `?`. Nothing wrong with panicing in GBL if something unexpected happens, but using `?` provides much better readability and localize the failure for easier testing.",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7ce092_63c1e701",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de62dd95_86b877dc",
       "revId": "7982a2c102d8557c3c06646c506473784036d720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -445,6 +733,24 @@
       "writtenOn": "2025-11-11T00:44:20Z",
       "side": 1,
       "message": "`[...].concat()` causes UEFI allocation which we try to avoid in GBL. Could you please utilize `ArrayString\u003cN\u003e` with some reasonable limit (I guess 32 bytes should be enough), so stack space is used instead?",
+      "revId": "7982a2c102d8557c3c06646c506473784036d720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b84f51_8b2b9da1",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-11-26T14:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee9dc10e_5d9f89ef",
       "revId": "7982a2c102d8557c3c06646c506473784036d720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
