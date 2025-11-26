@@ -124,6 +124,24 @@
       "parentUuid": "17d83153_bbc78f70",
       "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17fe5f9_8fb5fb02",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-11-26T19:02:44Z",
+      "side": 1,
+      "message": "\u003e consolidate all to FASTBOOT_PROTOCOL\n\nGood point about workload boundary. My main concern is that having two places to return security critical info can be error prone for vendors and the consequence can be severe. If we want to take this approach, we should add integration test and also run time checks in GBL to make sure they return the same result if both are implemented. Then I\u0027m ok with it.\n\n\u003e firmware would need to recognize and parse the new \u003cpart/block/off\u003e format\n\nGood point. I forgot about the sub partition case. Filed a separate bug b/464012103 for this.",
+      "parentUuid": "e40400c9_a8355a89",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
