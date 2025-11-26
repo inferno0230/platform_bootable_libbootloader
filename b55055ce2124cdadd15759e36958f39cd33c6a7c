@@ -88,6 +88,24 @@
       "parentUuid": "556e4cc5_4884f28c",
       "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d83153_bbc78f70",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-11-26T04:57:06Z",
+      "side": 1,
+      "message": "I hope we can keep fastboot protocol complete and self-contained, and keep fastboot-related operations all in FASTBOOT_PROTOCOL. It feels counter-intuitive to me that a core function of fastboot is not inside FASTBOOT_PROTOCOL, but in AVB_PROTOCOL. ref: https://source.android.com/docs/core/architecture/bootloader/locking_unlocking#protecting-critical-sections\n\nMaking FASTBOOT_PROTOCOL and AVB_PROTOCOL self-contained also ease vendors to adopt GBL \u0026 GBL protocols. As the protocol boundaries naturally divide the workload for vendors to work on.\n\nInstead of fragmenting the lock-related methods to FASTBOOT_PROTOCOL and AVB_PROTOCOL. Can we just consolidate all to FASTBOOT_PROTOCOL?\nWhy not make `get_lock_state` to return bit flag\n\n```\nenum LOCK_STATE {\n  LOCK_STATE_LOCKED \u003d 1,\n  LOCK_STATE_LOCKED_CRITICAL \u003d 1 \u003c\u003c 1;\n  LOCK_STATE_UNLOCKABLE \u003d 1 \u003c\u003c 2;\n  LOCK_STATE_UNLOCKABLE_CRITICAL \u003d 1 \u003c\u003c 3;\n};\n\nget_lock_state(enum LOCK_STATE *out); // returns combination of LOCK_STATE\n```",
+      "parentUuid": "41e5ecfb_a0067671",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
