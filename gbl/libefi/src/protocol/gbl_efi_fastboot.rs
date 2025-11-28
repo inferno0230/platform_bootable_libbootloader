@@ -27,7 +27,7 @@ use core::{
 };
 use efi_types::{
     EfiGuid, EfiStatus, GblEfiFastbootCommandExecResult, GblEfiFastbootEraseAction,
-    GblEfiFastbootMessageType, GblEfiFastbootProtocol,
+    GblEfiFastbootMessageType, GblEfiFastbootPartitionInfo, GblEfiFastbootProtocol,
     GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
     GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION, GBL_EFI_FASTBOOT_PROTOCOL_REVISION,
 };
@@ -267,6 +267,25 @@ impl Protocol<'_, GblFastbootProtocol> {
             )?
         };
         Ok(out_action)
+    }
+
+    /// Wrapper of `GBL_EFI_FASTBOOT_PROTOCOL.get_partition_info()`.
+    pub fn get_partition_info(&self, part_name: &CStr) -> Result<GblEfiFastbootPartitionInfo> {
+        let mut info = GblEfiFastbootPartitionInfo::default();
+        // SAFETY:
+        // `self.interface_ptr()` points to a valid object established by `Protocol::new()`.
+        // `self.interface_ptr()` is an input parameter and will not be retained. It outlives the call.
+        // `part_name` is an input parameter and will not be retained. It outlives the call.
+        // `info` is an output parameter and will not be retained. It outlives the call.
+        unsafe {
+            efi_call!(
+                self.interface().get_partition_info,
+                self.interface_ptr(),
+                part_name.as_ptr(),
+                &mut info,
+            )?
+        };
+        Ok(info)
     }
 
     /// Wrapper of `GBL_EFI_FASTBOOT_PROTOCOL.serial_number`

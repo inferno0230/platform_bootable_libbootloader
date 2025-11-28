@@ -64,6 +64,11 @@ EFI_ENUM(GblEfiFastbootCommandExecResult, uint32_t,
          GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
          GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL);
 
+typedef struct GblEfiFastbootPartitionInfo {
+  const char *part_type;
+  bool boot_critical;
+} GblEfiFastbootPartitionInfo;
+
 typedef struct GblEfiFastbootProtocol {
   uint64_t revision;
   // Null-terminated UTF-8 encoded string
@@ -97,6 +102,9 @@ typedef struct GblEfiFastbootProtocol {
                             size_t download_data_full_size,
                             GblEfiFastbootCommandExecResult* implementation,
                             FastbootMessageSender sender, void* ctx);
+  EfiStatus (*get_partition_info)(struct GblEfiFastbootProtocol* self,
+                                  const char* part_name,
+                                  GblEfiFastbootPartitionInfo* info);
 } GblEfiFastbootProtocol;
 
 #endif  // __GBL_EFI_FASTBOOT_PROTOCOL_H__
