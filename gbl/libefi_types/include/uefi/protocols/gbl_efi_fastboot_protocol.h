@@ -97,6 +97,8 @@ typedef struct GblEfiFastbootProtocol {
                             size_t download_data_full_size,
                             GblEfiFastbootCommandExecResult* implementation,
                             FastbootMessageSender sender, void* ctx);
+  EfiStatus (*get_partition_type)(struct GblEfiFastbootProtocol* self,
+                                  const char* part_name, const char** out);
 } GblEfiFastbootProtocol;
 
 #endif  // __GBL_EFI_FASTBOOT_PROTOCOL_H__

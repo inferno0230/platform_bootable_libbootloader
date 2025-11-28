@@ -451,6 +451,11 @@ pub mod gbl_efi_fastboot {
         ) -> Result<GblEfiFastbootCommandExecResult> {
             unimplemented!()
         }
+
+        /// Protocol<'_, GblFastbootProtocol>::get_partition_type()`
+        pub fn get_partition_type(&self, _: &CStr) -> Result<&CStr> {
+            unimplemented!()
+        }
     }
 
     /// Map to the libefi name so code under test can just use one name.

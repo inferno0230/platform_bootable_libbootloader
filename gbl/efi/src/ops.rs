@@ -71,10 +71,11 @@ use libgbl::{
     gbl_println,
     ops::{
         AvbIoError, AvbIoResult, CertPermanentAttributes, FailSender, FastbootEraseAction,
-        ImageBuffer, InfoSender, LockState, LockType, OkaySender, OneShotBootMode, Partition,
-        PartitionBuffer, RngAlgorithm as GblRngAlgorithm, Slot, SHA256_DIGEST_SIZE,
+        FastbootPartitionType, ImageBuffer, InfoSender, LockState, LockType, OkaySender,
+        OneShotBootMode, Partition, PartitionBuffer, RngAlgorithm as GblRngAlgorithm, Slot,
+        SHA256_DIGEST_SIZE,
     },
-    partition::GblDisk,
+    partition::{GblDisk, RawName},
     slots::{BootToken, Cursor},
     GblOps, Os, Result as GblResult,
 };
@@ -999,6 +1000,20 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
             Err(Error::NotFound) => Ok(FastbootEraseAction::EraseAsPhysicalPartition),
             Err(e) => Err(e),
         }
+    }
+
+    fn fastboot_get_partition_type(&mut self, part: &str) -> Result<FastbootPartitionType> {
+        let fastboot = self
+            .efi_entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<GblFastbootProtocol>()?;
+        let part_type =
+            fastboot.get_partition_type(RawName::try_from(part)?.to_cstr())?.to_str()?;
+        Ok(part_type.parse().map_err(|_| {
+            gbl_println!(self, "Partition type exceeds buffer len: part={part} type={part_type}");
+            Error::InvalidInput
+        })?)
     }
 
     fn fastboot_command_exec<'arg, Sender: InfoSender + OkaySender + FailSender>(

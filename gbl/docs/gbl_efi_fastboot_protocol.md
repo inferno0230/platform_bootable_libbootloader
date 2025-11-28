@@ -51,6 +51,7 @@ typedef struct _GBL_EFI_FASTBOOT_PROTOCOL {
   GBL_EFI_FASTBOOT_GET_LOCK                     GetLock;
   GBL_EFI_FASTBOOT_VENDOR_ERASE                 VendorErase;
   GBL_EFI_FASTBOOT_COMMAND_EXEC                 CommandExec;
+  GBL_EFI_FASTBOOT_GET_PARTITION_TYPE           GetPartitionType;
 } GBL_EFI_FASTBOOT_PROTOCOL;
 ```
 
@@ -105,6 +106,10 @@ See [`GBL_EFI_FASTBOOT_PROTOCOL.VendorErase()`](#gbl_efi_fastboot_protocolvendor
 Allows custom overriding of fastboot commands.
 See [`GBL_EFI_FASTBOOT_PROTOCOL.CommandExec()`](#gbl_efi_fastboot_protocolcommandexec).
 
+**GetPartitionType**
+
+Gets the type of partition.
+See [`GBL_EFI_FASTBOOT_PROTOCOL.GetPartitionType()`](#gbl_efi_fastboot_protocol_getpartitiontype).
 
 ## `GBL_EFI_FASTBOOT_PROTOCOL.GetVar()`
 
@@ -681,3 +686,54 @@ example, for Fastboot over USB, it is the native packet size. Implementation
 should consider the transport setup it provides when passing the string.
 Oversized message may be truncated by the caller when sent to the host.
 
+## `GBL_EFI_FASTBOOT_PROTOCOL.GetPartitionType()`
+
+### Summary
+
+Gets the type of partition.
+
+### Prototype
+
+```c
+typedef
+EFI_STATUS
+(EFIAPI * GBL_EFI_FASTBOOT_GET_PARTITION_TYPE)(
+    IN GBL_EFI_FASTBOOT_PROTOCOL*         Self,
+    IN CONST CHAR8*                       PartName,
+    OUT CONST CHAR8**                     Out
+);
+```
+
+### Parameters
+
+*Self*
+
+A pointer to the [`GBL_EFI_FASTBOOT_PROTOCOL`](#protocol-interface-structure)
+instance.
+
+*PartName*
+
+The name of the partition to query. This should be NULL-terminated.
+
+*Out*
+
+On exit, the address pointing to a NULL-terminated string. This could be
+pointing to a constant string in readonly data section, so the caller mustn't
+modify the pointed data.
+
+### Description
+
+This API is for supporting `fastboot format`. The partition type returned here
+would be reported to the fastboot client in `getvar partition-type:<partname>`.
+
+If a partition or all partitions shouldn't support `fastboot fotmat`, then this
+API can be left unimplemented or return `EFI_UNSUPPORTED`.
+In that case GBL should report the partition type as `raw`.
+
+### Status Codes Returned
+
+| Return Code             | Semantics                                                             |
+|:------------------------|:----------------------------------------------------------------------|
+| `EFI_SUCCESS`           | The call completed successfully.                                      |
+| `EFI_INVALID_PARAMETER` | One of *Self*, *PartName*, or *Out* is `NULL`.                        |
+| `EFI_UNSUPPORTED`       | *PartName* is a raw partition that doesn't support `fastboot format`. |

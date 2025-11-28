@@ -269,6 +269,26 @@ impl Protocol<'_, GblFastbootProtocol> {
         Ok(out_action)
     }
 
+    /// Wrapper of `GBL_EFI_FASTBOOT_PROTOCOL.get_partition_type()`.
+    pub fn get_partition_type(&self, part_name: &CStr) -> Result<&CStr> {
+        let mut out = null();
+        // SAFETY:
+        // `self.interface_ptr()` points to a valid object established by `Protocol::new()`.
+        // `self.interface_ptr()` is an input parameter and will not be retained. It outlives the call.
+        // `part_name` is an input parameter and will not be retained. It outlives the call.
+        // `out` is an output parameter and will not be retained. It outlives the call.
+        unsafe {
+            efi_call!(
+                self.interface().get_partition_type,
+                self.interface_ptr(),
+                part_name.as_ptr(),
+                &mut out,
+            )?
+        };
+        // SAFETY: By UEFI interface requirement, `out` must point to a NULL-terminating C-string.
+        Ok(unsafe { CStr::from_ptr(out) })
+    }
+
     /// Wrapper of `GBL_EFI_FASTBOOT_PROTOCOL.serial_number`
     pub fn serial_number(&self) -> Result<&str> {
         let serial_number = &self.interface().serial_number;
