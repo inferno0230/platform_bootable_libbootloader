@@ -16,6 +16,7 @@
 
 pub use crate::{constants::Partition, slots::BootToken};
 use crate::{
+    constants::FASTBOOT_PARTITION_TYPE_LEN,
     error::Result as GblResult,
     gbl_avb::{
         state::{KeyValidationStatus, VerificationStatus},
@@ -29,7 +30,12 @@ use crate::{
 };
 pub use abr::{set_one_shot_bootloader, set_one_shot_recovery, Ops as AbrOps, SlotIndex};
 use bytes::buf::UninitSlice;
-use core::{ffi::CStr, fmt::Write, ops::DerefMut, result::Result};
+use core::{
+    ffi::CStr,
+    fmt::{Display, Write},
+    ops::DerefMut,
+    result::Result,
+};
 use gbl_async::block_on;
 use libprofile::ProfileBackend;
 #[cfg(feature = "fuchsia")]
@@ -92,6 +98,45 @@ pub enum RngAlgorithm {
     /// Entropy directly from the source, without it going through some deterministic
     /// random bit generator.
     Raw,
+}
+
+/// Partition type to be returned for `fastboot getvar partition-type:`.
+#[derive(Copy, Clone)]
+pub struct FastbootPartitionType([u8; FASTBOOT_PARTITION_TYPE_LEN]);
+
+impl From<[u8; FASTBOOT_PARTITION_TYPE_LEN]> for FastbootPartitionType {
+    fn from(b: [u8; FASTBOOT_PARTITION_TYPE_LEN]) -> Self {
+        Self(b)
+    }
+}
+
+impl<const N: usize> From<&'static [u8; N]> for FastbootPartitionType {
+    fn from(b: &'static [u8; N]) -> Self {
+        let mut p = [0u8; _];
+        p[..b.len()].copy_from_slice(b);
+        Self(p)
+    }
+}
+
+impl Default for FastbootPartitionType {
+    fn default() -> Self {
+        b"raw".into()
+    }
+}
+
+impl FastbootPartitionType {
+    fn as_str(&self) -> &str {
+        match CStr::from_bytes_until_nul(&self.0) {
+            Ok(cstr) => cstr.to_str().unwrap_or("raw"),
+            _ => "raw",
+        }
+    }
+}
+
+impl Display for FastbootPartitionType {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        write!(f, "{}", self.as_str())
+    }
 }
 
 // https://stackoverflow.com/questions/41081240/idiomatic-callbacks-in-rust
@@ -513,6 +558,9 @@ pub trait GblOps<'a> {
         download_used: usize,
         sender: Sender,
     ) -> Result<CommandExecType, Error>;
+
+    /// Gets the partition type.
+    fn fastboot_get_partition_type(&mut self, part: &str) -> Result<FastbootPartitionType, Error>;
 
     /// Returns the slot count.
     fn get_slot_count(&mut self) -> Result<u8, Error>;
@@ -955,6 +1003,10 @@ impl<'a, T: GblOps<'a>> GblOps<'a> for RambootOps<'_, T> {
         unreachable!();
     }
 
+    fn fastboot_get_partition_type(&mut self, _part: &str) -> Result<FastbootPartitionType, Error> {
+        unreachable!();
+    }
+
     fn get_profiling_backend(&self) -> impl ProfileBackend {
         self.ops.get_profiling_backend()
     }
@@ -984,7 +1036,10 @@ pub(crate) mod test {
     use gbl_storage::{new_gpt_max, Disk, GptMax, RamBlockIo};
     use libprofile::{ProfileTimer, Reporter};
     use libutils::snprintf;
-    use std::{collections::VecDeque, ffi::CString};
+    use std::{
+        collections::{HashMap, VecDeque},
+        ffi::CString,
+    };
     #[cfg(feature = "fuchsia")]
     use zbi::{ZbiFlags, ZbiType};
 
@@ -1183,6 +1238,9 @@ pub(crate) mod test {
 
         /// Stack to store messages that needs to be send.
         pub command_exec_send_messages: VecDeque<Vec<SenderMessage>>,
+
+        /// For return by `fastboot_get_partition_type`.
+        pub partition_type: HashMap<String, FastbootPartitionType>,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -1678,6 +1736,13 @@ pub(crate) mod test {
             }
         }
 
+        fn fastboot_get_partition_type(
+            &mut self,
+            part: &str,
+        ) -> Result<FastbootPartitionType, Error> {
+            Ok(self.partition_type.get(part).copied().unwrap_or_default())
+        }
+
         fn get_slot_count(&mut self) -> Result<u8, Error> {
             self.slot_count.unwrap()
         }
@@ -2005,6 +2070,13 @@ pub(crate) mod test {
             _: usize,
             _: Sender,
         ) -> Result<CommandExecType, Error> {
+            Err(Error::Unsupported)
+        }
+
+        fn fastboot_get_partition_type(
+            &mut self,
+            _part: &str,
+        ) -> Result<FastbootPartitionType, Error> {
             Err(Error::Unsupported)
         }
 
