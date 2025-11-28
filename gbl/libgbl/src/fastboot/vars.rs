@@ -15,7 +15,7 @@
 use crate::{
     fastboot::{BufferPool, GblFastboot, PinFutContainerTyped},
     gbl_println,
-    partition::{split_partition_suffix, Partition, RawName},
+    partition::{check_part_unique, split_partition_suffix, Partition, RawName},
     slots::{Bootability, Slot},
     GblOps,
 };
@@ -318,8 +318,15 @@ where
         mut args: impl Iterator<Item = &'t str> + Clone,
         out: &'s mut [u8],
     ) -> CommandResult<&'s str> {
-        self.partition_size(args.next().ok_or("Missing partition")?)?;
-        Ok(snprintf!(out, "raw"))
+        let part = args.next().ok_or("Missing partition")?;
+        let part = self.parse_partition_arg(part)?.0.ok_or("Missing partition")?;
+        match check_part_unique(self.disks, part) {
+            Ok(_) | Err(Error::NotUnique) => match self.gbl_ops.fastboot_get_partition_info(part) {
+                Ok(info) => Ok(snprintf!(out, "{}", info.part_type)),
+                _ => Ok(snprintf!(out, "raw")),
+            },
+            Err(e) => Err(e.into()),
+        }
     }
 
     /// "fastboot getvar partition-guid"
@@ -355,6 +362,9 @@ where
                 let ptn = blk.get_partition_by_idx(ptn_idx)?;
                 let sz: u64 = ptn.size()?;
                 let part = ptn.name()?;
+                let info = self.gbl_ops.fastboot_get_partition_info(part);
+                let part_type = info.as_ref().map(|v| v.part_type).unwrap_or("raw");
+
                 // Assumes max partition name length of 72 plus max u64 hex string length 18.
                 let mut part_id_buf = [0u8; 128];
                 // If partition is not unique, append block ID suffix.
@@ -365,8 +375,9 @@ where
                 responder
                     .send_var_info(PARTITION_SIZE, [part], snprintf!(size_str, "{:#x}", sz))
                     .await?;
-                // Image type is not supported yet.
-                responder.send_var_info(PARTITION_TYPE, [part], snprintf!(size_str, "raw")).await?;
+                responder
+                    .send_var_info(PARTITION_TYPE, [part], snprintf!(size_str, "{part_type}"))
+                    .await?;
                 if let Partition::Gpt(gpt_partition) = ptn {
                     let guid = gpt_partition.gpt_entry().guid;
                     responder

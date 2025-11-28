@@ -25,7 +25,7 @@ use efi_types::{
     EfiInputKey, EfiTimestampProperties, GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus,
     GblEfiAvbPartition, GblEfiAvbPartitionFlags, GblEfiAvbVerificationResult,
     GblEfiFastbootCommandExecResult, GblEfiFastbootEraseAction, GblEfiFastbootMessageType,
-    GblEfiImageInfo, GblEfiVerifiedDeviceTree,
+    GblEfiFastbootPartitionInfo, GblEfiImageInfo, GblEfiVerifiedDeviceTree,
 };
 use liberror::{Error, Result};
 use mockall::mock;
@@ -449,6 +449,11 @@ pub mod gbl_efi_fastboot {
             _: usize,
             _: impl FnMut(GblEfiFastbootMessageType, &str) -> Result<()>,
         ) -> Result<GblEfiFastbootCommandExecResult> {
+            unimplemented!()
+        }
+
+        /// Protocol<'_, GblFastbootProtocol>::get_partition_info()`
+        pub fn get_partition_info(&self, _: &CStr) -> Result<GblEfiFastbootPartitionInfo> {
             unimplemented!()
         }
     }

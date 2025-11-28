@@ -93,6 +93,15 @@ pub enum RngAlgorithm {
     Raw,
 }
 
+/// Partition info for fastboot ops.
+#[derive(Copy, Clone, Default)]
+pub struct FastbootPartitionInfo<'a> {
+    /// Filesystem type of the partition.
+    pub part_type: &'a str,
+    /// Partition is boot critical.
+    pub boot_critical: bool,
+}
+
 // https://stackoverflow.com/questions/41081240/idiomatic-callbacks-in-rust
 // should we use traits for this? or optional/box FnMut?
 //
@@ -511,6 +520,12 @@ pub trait GblOps<'a, 'd> {
         download_used: usize,
         sender: Sender,
     ) -> Result<CommandExecType, Error>;
+
+    /// Gets the partition info.
+    fn fastboot_get_partition_info(
+        &mut self,
+        part: &str,
+    ) -> Result<FastbootPartitionInfo<'_>, Error>;
 
     /// Returns the slot count.
     fn get_slot_count(&mut self) -> Result<u8, Error>;
@@ -949,6 +964,13 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         unreachable!();
     }
 
+    fn fastboot_get_partition_info(
+        &mut self,
+        _part: &str,
+    ) -> Result<FastbootPartitionInfo<'_>, Error> {
+        unreachable!();
+    }
+
     fn get_profiling_backend(&self) -> impl ProfileBackend {
         self.ops.get_profiling_backend()
     }
@@ -1179,6 +1201,9 @@ pub(crate) mod test {
 
         /// Stack to store messages that needs to be send.
         pub command_exec_send_messages: VecDeque<Vec<SenderMessage>>,
+
+        /// For return by `fastboot_get_partition_info`.
+        pub partition_info: HashMap<String, FastbootPartitionInfo<'a>>,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -1690,6 +1715,13 @@ pub(crate) mod test {
 
                 res
             }
+        }
+
+        fn fastboot_get_partition_info(
+            &mut self,
+            part: &str,
+        ) -> Result<FastbootPartitionInfo<'_>, Error> {
+            self.partition_info.get(part).copied().ok_or(Error::Unsupported)
         }
 
         fn get_slot_count(&mut self) -> Result<u8, Error> {

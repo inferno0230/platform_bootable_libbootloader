@@ -71,10 +71,11 @@ use libgbl::{
     gbl_println,
     ops::{
         AvbIoError, AvbIoResult, CertPermanentAttributes, FailSender, FastbootEraseAction,
-        ImageBuffer, InfoSender, LockState, LockType, OkaySender, OneShotBootMode, Partition,
-        PartitionBuffer, RngAlgorithm as GblRngAlgorithm, Slot, SHA256_DIGEST_SIZE,
+        FastbootPartitionInfo, ImageBuffer, InfoSender, LockState, LockType, OkaySender,
+        OneShotBootMode, Partition, PartitionBuffer, RngAlgorithm as GblRngAlgorithm, Slot,
+        SHA256_DIGEST_SIZE,
     },
-    partition::GblDisk,
+    partition::{GblDisk, RawName},
     slots::{BootToken, Cursor},
     GblOps, Os, Result as GblResult,
 };
@@ -999,6 +1000,25 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
             Err(Error::NotFound) => Ok(FastbootEraseAction::EraseAsPhysicalPartition),
             Err(e) => Err(e),
         }
+    }
+
+    fn fastboot_get_partition_info(&mut self, part: &str) -> Result<FastbootPartitionInfo<'_>> {
+        let fastboot = self
+            .efi_entry
+            .system_table()
+            .boot_services()
+            .find_first_and_open::<GblFastbootProtocol>()?;
+        let info = fastboot.get_partition_info(RawName::try_from(part)?.to_cstr())?;
+        let part_type = if info.part_type.is_null() {
+            "raw"
+        } else {
+            // SAFETY: By UEFI interface spec, `part_type` must be NULL or pointing at a C-string.
+            match unsafe { CStr::from_ptr(info.part_type) }.to_str()? {
+                "" => "raw",
+                t => t,
+            }
+        };
+        Ok(FastbootPartitionInfo { part_type, boot_critical: info.boot_critical })
     }
 
     fn fastboot_command_exec<'arg, Sender: InfoSender + OkaySender + FailSender>(

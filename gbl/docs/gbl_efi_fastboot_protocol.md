@@ -51,6 +51,7 @@ typedef struct _GBL_EFI_FASTBOOT_PROTOCOL {
   GBL_EFI_FASTBOOT_GET_LOCK                     GetLock;
   GBL_EFI_FASTBOOT_VENDOR_ERASE                 VendorErase;
   GBL_EFI_FASTBOOT_COMMAND_EXEC                 CommandExec;
+  GBL_EFI_FASTBOOT_GET_PARTITION_INFO           GetPartitionInfo;
 } GBL_EFI_FASTBOOT_PROTOCOL;
 ```
 
@@ -105,6 +106,10 @@ See [`GBL_EFI_FASTBOOT_PROTOCOL.VendorErase()`](#gbl_efi_fastboot_protocolvendor
 Allows custom overriding of fastboot commands.
 See [`GBL_EFI_FASTBOOT_PROTOCOL.CommandExec()`](#gbl_efi_fastboot_protocolcommandexec).
 
+**GetPartitionInfo**
+
+Gets info about the partition.
+See [`GBL_EFI_FASTBOOT_PROTOCOL.GetPartitionInfo()`](#gbl_efi_fastboot_protocol_getpartitioninfo).
 
 ## `GBL_EFI_FASTBOOT_PROTOCOL.GetVar()`
 
@@ -681,3 +686,69 @@ example, for Fastboot over USB, it is the native packet size. Implementation
 should consider the transport setup it provides when passing the string.
 Oversized message may be truncated by the caller when sent to the host.
 
+## GBL_EFI_FASTBOOT_PROTOCOL.GetPartitionType()
+
+### Summary
+
+Gets info about the partition.
+
+### Prototype
+
+```c
+typedef
+EFI_STATUS
+(EFIAPI * GBL_EFI_FASTBOOT_GET_PARTITION_INFO)(
+    IN GBL_EFI_FASTBOOT_PROTOCOL*        Self,
+    IN CONST CHAR8*                      PartName,
+    OUT GBL_EFI_FASTBOOT_PARTITION_INFO* Info
+);
+```
+
+### Parameters
+
+*Self*
+
+A pointer to the [`GBL_EFI_FASTBOOT_PROTOCOL`](#protocol-interface-structure)
+instance.
+
+*PartName*
+
+The NULL-terminated name of the partition to query.
+
+*Info*
+
+On exit, contains a valid partition info object.
+
+### Related Definitions
+
+```c
+typedef struct _GBL_EFI_FASTBOOT_PARTITION_INFO {
+    CONST CHAR8* PartType;
+    BOOL         BootCritical;
+} GBL_EFI_FASTBOOT_PARTITION_INFO;
+```
+
+*PartType*
+
+NULL or pointer to a static NULL-terminated ASCII string.
+
+*BootCritical*
+
+True if partition is boot critical.
+
+### Description
+
+The partition type returned here would be reported to the fastboot client in
+`getvar partition-type:<partname>`.
+
+If the partition should support formatting with `fastboot format`, then
+*PartType* should be the name of the filesystem type.
+Otherwise *PartType* shoule be NULL or empty string, and GBL should report the
+partition type as `raw`.
+
+### Status Codes Returned
+
+| Return Code             | Semantics                                                             |
+|:------------------------|:----------------------------------------------------------------------|
+| `EFI_SUCCESS`           | The call completed successfully.                                      |
+| `EFI_INVALID_PARAMETER` | One of *Self*, *PartName*, or *Out* is `NULL`.                        |
