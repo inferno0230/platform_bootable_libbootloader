@@ -30,11 +30,18 @@ use crate::{
 pub use crate::{constants::Partition, image_buffer::ImageBuffer, slots::BootToken};
 pub use abr::{set_one_shot_bootloader, set_one_shot_recovery, Ops as AbrOps, SlotIndex};
 use bytes::buf::UninitSlice;
-use core::{ffi::CStr, fmt::Write, num::NonZeroUsize, ops::DerefMut, result::Result};
+use core::{
+    ffi::CStr,
+    fmt::{Display, Write},
+    num::NonZeroUsize,
+    ops::DerefMut,
+    result::Result,
+};
 use gbl_async::block_on;
 use libprofile::ProfileBackend;
 #[cfg(feature = "fuchsia")]
 use libutils::aligned_subslice;
+use static_assertions::const_assert;
 
 // Re-exports of types from other dependencies that appear in the APIs of this library.
 pub use avb::{
@@ -91,6 +98,56 @@ pub enum RngAlgorithm {
     /// Entropy directly from the source, without it going through some deterministic
     /// random bit generator.
     Raw,
+}
+
+/// This should be more than enough, as linux kernel MODULE_NAME_LEN is 56.
+const FASTBOOT_PARTITION_TYPE_MAX_LEN: usize = 64;
+
+const_assert!(FASTBOOT_PARTITION_TYPE_MAX_LEN >= 56);
+
+/// Partition type to be returned for `fastboot getvar partition-type:`.
+#[derive(Copy, Clone)]
+pub struct FastbootPartitionType([u8; FASTBOOT_PARTITION_TYPE_MAX_LEN]);
+
+impl From<[u8; FASTBOOT_PARTITION_TYPE_MAX_LEN]> for FastbootPartitionType {
+    fn from(b: [u8; FASTBOOT_PARTITION_TYPE_MAX_LEN]) -> Self {
+        Self(b)
+    }
+}
+
+impl From<&[u8]> for FastbootPartitionType {
+    fn from(b: &[u8]) -> Self {
+        let mut p = [0u8; _];
+        p[..b.len()].copy_from_slice(b);
+        Self(p)
+    }
+}
+
+impl From<&str> for FastbootPartitionType {
+    fn from(s: &str) -> Self {
+        s.as_bytes().into()
+    }
+}
+
+impl Default for FastbootPartitionType {
+    fn default() -> Self {
+        "raw".into()
+    }
+}
+
+impl FastbootPartitionType {
+    fn as_str(&self) -> &str {
+        match CStr::from_bytes_until_nul(&self.0) {
+            Ok(cstr) => cstr.to_str().unwrap_or("raw"),
+            _ => "raw",
+        }
+    }
+}
+
+impl Display for FastbootPartitionType {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        write!(f, "{}", self.as_str())
+    }
 }
 
 // https://stackoverflow.com/questions/41081240/idiomatic-callbacks-in-rust
@@ -511,6 +568,9 @@ pub trait GblOps<'a, 'd> {
         download_used: usize,
         sender: Sender,
     ) -> Result<CommandExecType, Error>;
+
+    /// Gets the partition type.
+    fn fastboot_get_partition_type(&mut self, part: &str) -> Result<FastbootPartitionType, Error>;
 
     /// Returns the slot count.
     fn get_slot_count(&mut self) -> Result<u8, Error>;
@@ -949,6 +1009,10 @@ impl<'a, 'd, T: GblOps<'a, 'd>> GblOps<'a, 'd> for RambootOps<'_, T> {
         unreachable!();
     }
 
+    fn fastboot_get_partition_type(&mut self, _part: &str) -> Result<FastbootPartitionType, Error> {
+        unreachable!();
+    }
+
     fn get_profiling_backend(&self) -> impl ProfileBackend {
         self.ops.get_profiling_backend()
     }
@@ -1179,6 +1243,9 @@ pub(crate) mod test {
 
         /// Stack to store messages that needs to be send.
         pub command_exec_send_messages: VecDeque<Vec<SenderMessage>>,
+
+        /// For return by `fastboot_get_partition_type`.
+        pub partition_type: HashMap<String, FastbootPartitionType>,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -1690,6 +1757,13 @@ pub(crate) mod test {
 
                 res
             }
+        }
+
+        fn fastboot_get_partition_type(
+            &mut self,
+            part: &str,
+        ) -> Result<FastbootPartitionType, Error> {
+            Ok(self.partition_type.get(part).copied().unwrap_or_default())
         }
 
         fn get_slot_count(&mut self) -> Result<u8, Error> {
