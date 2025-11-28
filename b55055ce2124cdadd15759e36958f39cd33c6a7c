@@ -159,6 +159,24 @@
       "parentUuid": "e40400c9_a8355a89",
       "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a1d333_c9e06b58",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-28T19:56:58Z",
+      "side": 1,
+      "message": "Thanks Yi-Yo. Good points.\n\n\u003e Instead of fragmenting the lock-related methods to FASTBOOT_PROTOCOL and AVB_PROTOCOL. Can we just consolidate all to FASTBOOT_PROTOCOL?\n\nWe cannot rely on FASTBOOT_PROTOCOL for AVB flow, so if we want to keep FASTBOOT_PROTOCOL self-contained we will have to overlap with AVB_PROTOCOL because GBL fastboot is optional to be used, so FASTBOOT_PROTOCOL may not be implemented at all.\n\n\u003e I hope we can keep fastboot protocol complete and self-contained, and keep fastboot-related operations all in FASTBOOT_PROTOCOL.\n\nYes. Ultimately we have 2 options right now:\n\n1. Both AVB and FASTBOOT protocols are self-contained, so `get_lock` functionality is duplicated (we need to verify the same values are returned by both protocols in integration tests).\n2. AVB covers the entire locking functionality, so no duplication, but FASTBOOT_PROTOCOL isn\u0027t self-contained.\n\nTaken we need to support `is_partition_critical` in FASTBOOT_PROTOCOL side anyways (doing it in AVB is a bit odd), I think p.1 is preferable then.",
+      "parentUuid": "e17fe5f9_8fb5fb02",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
