@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42938fb4_0f1d188c",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-28T19:00:23Z",
+      "side": 1,
+      "message": "Do you think we can do something a bit more generic here (e.g `get_partition_info`) so we can also obtain the critical partition flag to address b/464012103 as well?",
+      "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e7de70_92cb4a0f",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-28T19:00:23Z",
+      "side": 1,
+      "message": "Passing `out` as a double-pointer makes the returned type buffer owned by the firmware, which means we need to be very explicit in the docs and safety comments about lifetime guarantees, since GBL has no control over how long the firmware keeps that pointer. Do you think we could instead provide a GBL-owned buffer with some reasonable upper bound and have the firmware copy the type into it, rather than returning a pointer? Essentially, pass `size_t partition_type_size, char *partition_type` instead?",
+      "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
