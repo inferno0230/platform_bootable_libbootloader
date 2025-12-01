@@ -22,6 +22,30 @@
       },
       "revId": "2e09f2803420217e10f06f50cfd90b99bce04caa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea4087f_a2250ba9",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-01T18:54:03Z",
+      "side": 0,
+      "message": "I\u0027m in favor of moving critical lock status to AVB protocol. It seems likely that additional fastboot features, commands, or variables are going to require access to AVB, either for reading or manipulation.",
+      "parentUuid": "778a31a2_b925e29e",
+      "range": {
+        "startLine": 849,
+        "startChar": 8,
+        "endLine": 849,
+        "endChar": 64
+      },
+      "revId": "2e09f2803420217e10f06f50cfd90b99bce04caa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

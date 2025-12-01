@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb614963_b0529b3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-01T18:54:03Z",
+      "side": 1,
+      "message": "To summarize the comment threads, it seems that moving all locking related APIs into AVB protocol is looking more and more like the reasonable path forward. I\u0027ll wait for some more comments before making those modifications.",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "207e0390_2e0086df",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 2
@@ -175,6 +192,24 @@
       "side": 1,
       "message": "Thanks Yi-Yo. Good points.\n\n\u003e Instead of fragmenting the lock-related methods to FASTBOOT_PROTOCOL and AVB_PROTOCOL. Can we just consolidate all to FASTBOOT_PROTOCOL?\n\nWe cannot rely on FASTBOOT_PROTOCOL for AVB flow, so if we want to keep FASTBOOT_PROTOCOL self-contained we will have to overlap with AVB_PROTOCOL because GBL fastboot is optional to be used, so FASTBOOT_PROTOCOL may not be implemented at all.\n\n\u003e I hope we can keep fastboot protocol complete and self-contained, and keep fastboot-related operations all in FASTBOOT_PROTOCOL.\n\nYes. Ultimately we have 2 options right now:\n\n1. Both AVB and FASTBOOT protocols are self-contained, so `get_lock` functionality is duplicated (we need to verify the same values are returned by both protocols in integration tests).\n2. AVB covers the entire locking functionality, so no duplication, but FASTBOOT_PROTOCOL isn\u0027t self-contained.\n\nTaken we need to support `is_partition_critical` in FASTBOOT_PROTOCOL side anyways (doing it in AVB is a bit odd), I think p.1 is preferable then.",
       "parentUuid": "e17fe5f9_8fb5fb02",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20db91ac_4bb7d768",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-01T18:54:03Z",
+      "side": 1,
+      "message": "I\u0027m more in favor of option 2. Making Fastboot protocol self contained seems to be a losing battle, and if in the future it is going to depend on AVB it may as well depend on AVB now and make the implementation less error prone and require less testing.",
+      "parentUuid": "d5a1d333_c9e06b58",
       "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
