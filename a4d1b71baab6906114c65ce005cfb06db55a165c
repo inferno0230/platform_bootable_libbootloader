@@ -51,6 +51,24 @@
       "parentUuid": "99e7de70_92cb4a0f",
       "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6428c5f0_1ef0ccea",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-01T09:45:10Z",
+      "side": 1,
+      "message": "Or just\n```\nstruct PartitionInfo{\n  const char *part_type;  // Require this to be constant static string\n  bool critical;\n};\n```\n\nI think this is simpler to implement both for firmware and GBL.\n\nIf we use a fixed size buffer, then the size of the buffer would also become an API surface. We would be leaking `libefi`-defined constants to `libgbl`.",
+      "parentUuid": "cc7a1209_b1eaa87e",
+      "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
