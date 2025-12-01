@@ -33,6 +33,24 @@
       "message": "Passing `out` as a double-pointer makes the returned type buffer owned by the firmware, which means we need to be very explicit in the docs and safety comments about lifetime guarantees, since GBL has no control over how long the firmware keeps that pointer. Do you think we could instead provide a GBL-owned buffer with some reasonable upper bound and have the firmware copy the type into it, rather than returning a pointer? Essentially, pass `size_t partition_type_size, char *partition_type` instead?",
       "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7a1209_b1eaa87e",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-01T06:52:35Z",
+      "side": 1,
+      "message": "we can. I just thought that passing a NULL-terminated string is simpler (1 arg vs. 2 args), and chances are the output string is a string constant that points to some `.rodata` section, so I think the lifetime should be mostly static-ish.\n\nTo avoid lifetime issues in rust, I still copied the returned string to GBL stack anyway.\n\nAnyway, if we want to combine this with querying critical flag, then it probaby simpler to just use a fixed sized buffer as return type:\n\n```\nstruct PartitionInfo{\n  char part_type[32];\n  bool critical;\n};\n\nEfiStatus\nget_partition_info(self, const char* part_name, struct PartitionInfo *out);\n```",
+      "parentUuid": "99e7de70_92cb4a0f",
+      "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
