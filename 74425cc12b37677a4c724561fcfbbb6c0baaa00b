@@ -1,0 +1,432 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "165f4836_bc1a7c73",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "Could you please also mention that `name` is guaranteed to point to a null-terminated string, and `len` is guaranteed to point to a writable integer buffer in the safety comment?",
+      "fixSuggestions": [
+        {
+          "fixId": "443cbfeb_923131f5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfdt/src/lib.rs",
+              "range": {
+                "startLine": 279,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "        // * `name` is guaranteed to point to a null-terminated string.\n        // * `len` is guaranteed to point to a writable integer buffer.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d59b789_023e292d",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "nit: `*` is used to describe individual arguments, so we should remove it here (and below) to make it clear both lines describe `node_offset`",
+      "fixSuggestions": [
+        {
+          "fixId": "b582b483_40c67c2e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfdt/src/lib.rs",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "        //   read from `self.0` fdt buffer\n"
+            },
+            {
+              "path": "gbl/libfdt/src/lib.rs",
+              "range": {
+                "startLine": 332,
+                "startChar": 0,
+                "endLine": 333,
+                "endChar": 0
+              },
+              "replacement": "        //   read from `self.0` fdt buffer\n"
+            }
+          ]
+        }
+      ],
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a35bb8_e394e0c5",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "Safety comments in Rust should precisely describe why a function’s safety requirements are satisfied. For [`ptr.as_ref()`](https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref), we should focus on stating that `ptr` is guaranteed to be either null or properly aligned and pointing to a valid `fdt_property` object. The details about `len` should instead be covered in the safety comment for the subsequent `from_raw_parts` call, and—if you prefer—also as a regular comment above the `_ \u003d\u003e` branch.",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132deac1_62db6115",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "nit: The same thing as below. We can rely on `map_result` to detect error case like this:\n\n```\n/// Safety: ...\nmap_result(unsafe {\n    fdt_first_subnode(self.0.as_ref().as_ptr() as *const c_void, node_offset.try_into()?)\n})\n.map(|o| o.try_into().unwrap())\n```",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8443ff35_24889421",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "nit: since error branch is noop we can flatten into something like this:\n\n```\n/// Iterator based implementation of fdt_stringlist_get()\npub fn get_property_stringlist_by_offset(\n    \u0026self,\n    node_offset: usize,\n    name: \u0026CStr,\n) -\u003e Result\u003cimpl Iterator\u003cItem \u003d \u0026CStr\u003e\u003e {\n    let _ \u003d self.fdt_stringlist_count(node_offset, name)?;\n    let prop \u003d self.get_property_by_offset(node_offset, name)?;\n    Ok(prop.split_inclusive(|v| *v \u003d\u003d 0).map(|v| CStr::from_bytes_until_nul(v).unwrap()))\n}\n```\n\n---\n\n\nActually, since we re-implement stringlist in Rust (which I\u0027m supportive about), do you think we can fully drop `fdt_stringlist_count` and just check that property value is null terminated, which is exactly what C `fdt_stringlist_count` currently is used here for:\n\n```\n/// Iterator based implementation of fdt_stringlist_get()\npub fn get_property_stringlist_by_offset(\n    \u0026self,\n    node_offset: usize,\n    name: \u0026CStr,\n) -\u003e Result\u003cimpl Iterator\u003cItem \u003d \u0026CStr\u003e\u003e {\n    let prop \u003d self.get_property_by_offset(node_offset, name)?;\n\n    // Stringlist is required to be null terminated.\n    if prop.last() !\u003d Some(\u00260) {\n        return Err(Error::InvalidInput);\n    }\n\n    Ok(prop.split_inclusive(|v| *v \u003d\u003d 0).map(|v| CStr::from_bytes_until_nul(v).unwrap()))\n}\n```\n\nWhat do you think?",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b58fc204_c4dd7d3b",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "Let\u0027s cover `name` is null terminated string as well.",
+      "fixSuggestions": [
+        {
+          "fixId": "9313d578_6ef35bce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfdt/src/lib.rs",
+              "range": {
+                "startLine": 367,
+                "startChar": 0,
+                "endLine": 367,
+                "endChar": 0
+              },
+              "replacement": "        // * `name` is guaranteed to be a valid null-terminated string.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d53f86_684743a0",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "nit: Actually we can avoid leaking this `\u003c 0` logic and rely on `map_result` for that. What do you think about:\n\n```\n/// SAFETY: ...\nmap_result(unsafe {\n    libfdt_bindgen::fdt_stringlist_count(\n        self.0.as_ref().as_ptr() as *const c_void,\n        node_offset.try_into()?,\n        name.to_bytes_with_nul().as_ptr() as *const _,\n    )\n})\n.map(|c| c.try_into().unwrap())\n```",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8438bc1e_b4cc5a32",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "nit: We can avoid this cycle and related definitions by using `collect`. What do you thing about:\n\n```\nlet actual_strings: Vec\u003c\u0026str\u003e \u003d fdt\n    .get_property_stringlist_by_offset(\n        valid_prop_node_offset.try_into().unwrap(),\n        c\"property-1\",\n    )\n    .unwrap()\n    .map(|cs| cs.to_str().unwrap())\n    .collect();\nassert_eq!(actual_strings, vec![\"Str1\", \"Str2\", \"Str3\"]);\n```",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0fa08b_4771eb7d",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "nit: can squash imports",
+      "fixSuggestions": [
+        {
+          "fixId": "bfa59e25_29f1a46b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "use core::{ffi::CStr, fmt::Write};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f702ca_548d07bb",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "I really hope that we can keep these properties private to `libfit` which is the case so far, so probably don\u0027t need to expose them. In this case, do you think we can avoid creating a module and just have them as local consts?\n\nAlso I think creating a consts for default node names (such as \"images\", \"configurations\") could be also useful to avoid duplication.",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a7bc1d_75f8d4b4",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "We can significantly simplify this method by re-using `get_image_at_offset` to something like this:\n\n```\n/// Returns FIT FDT buffer and metadata buffer when reference to metadata\n/// payload is present in the FIT FDT\npub fn get_fit_selection_metadata(\u0026self) -\u003e Result\u003c(\u0026[u8], Option\u003c\u0026[u8]\u003e)\u003e {\n    let first_images_subnode \u003d\n        self.fdt.get_first_subnode_offset(self.fdt.find_node_offset(\"/images\")?)?;\n    let type_property \u003d CStr::from_bytes_with_nul(\n        self.fdt.get_property_by_offset(first_images_subnode, std_fit_props::TYPE)?,\n    )?\n    .to_str()?;\n\n    let metadata_image \u003d match type_property {\n        \"metadata\" \u003d\u003e Some(self.get_image_at_offset(first_images_subnode.try_into()?)?),\n        _ \u003d\u003e None,\n    };\n\n    Ok((self.fdt.as_ref(), metadata_image))\n}\n```",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f700991_a35a656d",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "Let\u0027s use `let mut base: Option\u003c\u0026[u8]\u003e \u003d None;` here, so we can return `Ok((base.unwrap(), overlays))` to ensure this empty slice is never actually returned. Failing is safer.",
+      "fixSuggestions": [
+        {
+          "fixId": "1f291c7e_f5f98871",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "        let mut base: Option\u003c\u0026[u8]\u003e \u003d None;\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "                base \u003d Some(fdt_image);\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "        Ok((base.unwrap(), overlays))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd40ccc_34c253bd",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "nit: We can use `{configurations_path}/{default_string}` as format string, so `/configuration` constant can be re-used.",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc30692_0c21d0bb",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "Do not need to use static method syntax here.",
+      "fixSuggestions": [
+        {
+          "fixId": "b0958a26_3c9e8aca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": "        self.get_image_at_offset(self.fdt.find_node_offset(path)?.try_into()?)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d9a97c6_b0a68cb3",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "We do not use negative tail offsets here, so I guess we should use `usize` for `node_offset` argument to avoid the conversions?",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f353fd_e4997350",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-01T23:55:03Z",
+      "side": 1,
+      "message": "nit: redundant brackets around `image_offset`.",
+      "fixSuggestions": [
+        {
+          "fixId": "56cc87b7_a8f7eab5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "                    .get(image_offset.try_into()?..(image_offset + image_size).try_into()?)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
