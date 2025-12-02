@@ -230,6 +230,24 @@
       "parentUuid": "20db91ac_4bb7d768",
       "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617c27c7_a133de26",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-02T19:00:22Z",
+      "side": 1,
+      "message": "Delegating that functionality to the oem fastboot backend feels unnecessarily coarse grained and makes it more difficult to implement new firmware. Even though it is conceptually gross and hacky, I\u0027m still inclined to just make AVB protocol the central authority on locking, both normal and critical and also unlockability. This is the simplest option for vendor firmware and for our own testing and implementation.\n\nSometimes there are no good choices, just unfortunate tradeoffs :P",
+      "parentUuid": "1e191c31_c7e77992",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
