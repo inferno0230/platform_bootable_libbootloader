@@ -514,9 +514,11 @@ fn prepare_dice_inputs(
     };
     let code = verify_data.vbmeta_digest_sha512();
     let hidden = [0u8; HIDDEN_SIZE]; // Leave hidden input empty.
-    let rollback_idx = verify_data
-        .vbmeta_rollback_index()
-        .map_err(|_| Error::Other(Some("vbmeta verify error")))?;
+    let rollback_idx = match verify_data.vbmeta_rollback_index() {
+        Ok(idx) => idx,
+        _ if unlocked => None,
+        _ => return Err(Error::Other(Some("vbmeta verify error"))),
+    };
     if !unlocked && rollback_idx.is_none() {
         return Err(Error::Other(Some("cannot determine rollback index")));
     }
