@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4904ce8_8841619c",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-12-02T21:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dee0071_0fd43fff",
+      "range": {
+        "startLine": 217,
+        "startChar": 20,
+        "endLine": 217,
+        "endChar": 33
+      },
+      "revId": "f6b8eb98a7841e6e7bd736267de8e64795fa5960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "930e277c_54582f94",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-12-02T17:46:17Z",
       "side": 1,
       "message": "Let\u0027s clean up the comment and the construction of `min_disk_blocks`. Don\u0027t need the `try_into().unwrap()`, as David pointed out lower down.",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 220,
+        "endChar": 67
+      },
+      "revId": "f6b8eb98a7841e6e7bd736267de8e64795fa5960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb3fcf9_6a50105e",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-12-02T21:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "930e277c_54582f94",
       "range": {
         "startLine": 219,
         "startChar": 4,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18016a3_57902898",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-12-02T21:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce45c43a_81837479",
+      "range": {
+        "startLine": 233,
+        "startChar": 25,
+        "endLine": 233,
+        "endChar": 52
+      },
+      "revId": "f6b8eb98a7841e6e7bd736267de8e64795fa5960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0096a59_1819978e",
@@ -129,6 +201,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "babe24b2_160eae42",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-12-02T21:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0096a59_1819978e",
+      "range": {
+        "startLine": 248,
+        "startChar": 25,
+        "endLine": 248,
+        "endChar": 38
+      },
+      "revId": "f6b8eb98a7841e6e7bd736267de8e64795fa5960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5a94ce0_addc5cd2",
@@ -152,6 +248,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d011906_6d75a9b5",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-12-02T21:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5a94ce0_addc5cd2",
+      "range": {
+        "startLine": 1543,
+        "startChar": 28,
+        "endLine": 1547,
+        "endChar": 18
+      },
+      "revId": "f6b8eb98a7841e6e7bd736267de8e64795fa5960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa9fe341_7f5313ca",
@@ -165,6 +285,30 @@
       "writtenOn": "2025-12-02T16:20:58Z",
       "side": 1,
       "message": "Could we rearrange the terms here (or in the equation below) so they show up in the same order to help readability?",
+      "range": {
+        "startLine": 1739,
+        "startChar": 15,
+        "endLine": 1739,
+        "endChar": 51
+      },
+      "revId": "f6b8eb98a7841e6e7bd736267de8e64795fa5960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b61088_9d6eec3a",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-12-02T21:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa9fe341_7f5313ca",
       "range": {
         "startLine": 1739,
         "startChar": 15,
