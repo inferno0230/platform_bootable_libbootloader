@@ -87,6 +87,24 @@
       "parentUuid": "cc7a1209_b1eaa87e",
       "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd2b858e_d9b48418",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-02T05:37:53Z",
+      "side": 1,
+      "message": "\u003e `const char *part_type;  // Require this to be constant static string`\n\nI\u0027m a bit concerned about having GBL operate on FW-owned data and requiring it to be static (even if we immediately copy it into a GBL-owned buffer). I can think of a cases where the partition type might come from GPT metadata or other FW-specific structures, so enforcing that it must be static is problematic. That’s why I prefer providing a GBL-owned buffer for the FW to copy into instead.\n\n\u003e If we use a fixed size buffer, then the size of the buffer would also become an API surface. We would be leaking libefi-defined constants to libgbl.\n\nWe had a similar [discussion](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3643383/comment/958cab23_a8c1aaec/) previously and agreed to pass the in-out buffer size as a separate struct field, so the FW can update the size after writing the data. It’s slightly more work on the FW side, but it provides good flexibility and avoids forcing static storage. Here’s an [example](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libefi_types/include/uefi/protocols/gbl_efi_avb_protocol.h;l\u003d66) of how the AVB protocol currently handles a similar out-buffer design.\n\n\u003e `bool critical`\n\nDo you think we could use flags instead of a boolean here? That way, if we ever need to introduce additional flags, we won’t need to extend the struct again. We already have a very similar out-struct in the AVB protocol ([link](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libefi_types/include/uefi/protocols/gbl_efi_avb_protocol.h;l\u003d72)), so following the same pattern here would keep things consistent. What do you think?",
+      "parentUuid": "6428c5f0_1ef0ccea",
+      "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
