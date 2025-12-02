@@ -212,6 +212,24 @@
       "parentUuid": "d5a1d333_c9e06b58",
       "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e191c31_c7e77992",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-02T08:22:15Z",
+      "side": 1,
+      "message": "I agree that duplicating `get_lock` between AVB and FASTBOOT protocol is not a good idea. \n\nAfter reading https://source.android.com/docs/core/architecture/bootloader/locking_unlocking\nagain, I agree we should use AVB protocol as the source of truth for lock state.\n\nIt feels weird that AVB also reports _critical lock_ status and handles unlock/unlock_critical, as these are purely fastboot-flash related operations. Could I propose a third option:\n\n3.\n* AVB protocol covers `get_lock_state`\n* FASTBOOT protocol covers `get_critical_lock_state`\n* Remove `set_lock_state` from AVB and FASTBOOT protocol\n* Delegate `flashing get_unlock_ability` to fastboot-oem command.\n* Delegate `flashing [unlock|unlock_critical|lock|lock_critical]` to fastboot-oem command (firmware). The firmware should perform \"factory reset wipe, set lock/unlock, reboot if lock state changed\" in a single transaction.\n\nIMO the only time GBL needs to modify lock state is the fastboot-flashing command. If we delegate set_lock to the firmware, then GBL only ever needs to _query_ the lock state to decide its runtime behavior, like disallowing a fastboot command, deciding value of getvar:unlocked",
+      "parentUuid": "20db91ac_4bb7d768",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
