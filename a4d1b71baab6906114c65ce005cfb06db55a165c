@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60ad363f_7bc68eed",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-02T10:21:15Z",
+      "side": 1,
+      "message": "While I was making the `get_partition_info` change, I feel like we didn\u0027t gain much from combining partition-type and is-critical.\n\nThe use cases of partition-type and is-critical is mostly disjoint. `partition-type` is used for determining if a partition exist and facilitating `fastboot-format`. `is-critical` is to gatekeep `fastboot-flash`. We don\u0027t gain much from combining the two, as we usually only need one of the results and not both.\n\nLet\u0027s just keep them separated as two methods:\n* `get_partition_type` \u003d\u003e returns string indicating the filesystem, or return error if fastboot-format is unsupported\n* `get_partition_info` \u003d\u003e returns flags including is_critical",
+      "parentUuid": "41ac1d40_78d4ab19",
+      "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99e7de70_92cb4a0f",
         "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
         "patchSetId": 1
@@ -121,6 +139,24 @@
       "side": 1,
       "message": "Another related [discussion](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3643383/comment/499f46ea_d2e9d026/).",
       "parentUuid": "fd2b858e_d9b48418",
+      "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5aa5bb_d9524644",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-02T10:21:15Z",
+      "side": 1,
+      "message": "yeah passing pointer \u0026 size sounds better, but it would still be an implicit API surface. libgbl had to somehow just _know_ the suitable buffer size to allocate so that libefi had enough space to fill in the result. \nThat said, realistically 64-byte buffer should be more than enough, as a Linux kernel module name can only be as large as 56 (https://cs.android.com/android/kernel/superproject/+/common-android-mainline:common/include/linux/moduleparam.h;l\u003d14?q\u003d__MODULE_NAME_LEN)\n\nHaving a \"pointer + size\" style API makes the API surface more flexible, but we would still be leaking EFI API constants to `libgbl`.",
+      "parentUuid": "0fc0b5b1_904bab70",
       "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
