@@ -1,0 +1,155 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dee0071_0fd43fff",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-02T16:20:58Z",
+      "side": 1,
+      "message": "nit: this term can be non-inclusive, https://www.egalresources.com/inclusive-terms-glossary has some possible alternatives.",
+      "range": {
+        "startLine": 217,
+        "startChar": 20,
+        "endLine": 217,
+        "endChar": 33
+      },
+      "revId": "f6b8eb98a7841e6e7bd736267de8e64795fa5960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce45c43a_81837479",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-02T16:20:58Z",
+      "side": 1,
+      "message": "nit: now that we\u0027re not putting any variable into this equation it feels a bit silly to `try_into().unwrap()`, I think we can just hardcode 2 here the comments do a good job explaining the details.",
+      "range": {
+        "startLine": 233,
+        "startChar": 25,
+        "endLine": 233,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d4b2d0f8_d31d5408",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libstorage/src/gpt.rs",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "    let min_first: u64 \u003d 2;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6b8eb98a7841e6e7bd736267de8e64795fa5960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0096a59_1819978e",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-02T16:20:58Z",
+      "side": 1,
+      "message": "nit: without any math here `SafeNum` is kind of pointless, just `header.first.try_into().unwrap()` should do the trick (or maybe we don\u0027t even need `try_into()` if `header.first` is already a u64?).",
+      "range": {
+        "startLine": 248,
+        "startChar": 25,
+        "endLine": 248,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8f8b1d7a_07998ae3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libstorage/src/gpt.rs",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "        let right: u64 \u003d header.first;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6b8eb98a7841e6e7bd736267de8e64795fa5960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a94ce0_addc5cd2",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-02T16:20:58Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused by this logic, I guess these hardcoded numbers depend on the contents of the source GPT?\n\nIt might be clearer to just assign the invalid `.last` directly rather than trying to hardcode the right offset, would something like this work?\n\n```\nhdr.last \u003d entries_count - 1;\n```",
+      "range": {
+        "startLine": 1543,
+        "startChar": 28,
+        "endLine": 1547,
+        "endChar": 18
+      },
+      "revId": "f6b8eb98a7841e6e7bd736267de8e64795fa5960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9fe341_7f5313ca",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-02T16:20:58Z",
+      "side": 1,
+      "message": "Could we rearrange the terms here (or in the equation below) so they show up in the same order to help readability?",
+      "range": {
+        "startLine": 1739,
+        "startChar": 15,
+        "endLine": 1739,
+        "endChar": 51
+      },
+      "revId": "f6b8eb98a7841e6e7bd736267de8e64795fa5960",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
