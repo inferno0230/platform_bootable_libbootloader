@@ -34,6 +34,24 @@
       "parentUuid": "2315bb32_b8ebb3ea",
       "revId": "db530e0696f9bfab0bc672dd0e2fd678a5946af4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ae1d2c_d0faa863",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-03T14:09:04Z",
+      "side": 1,
+      "message": "Oh. I see. I just realized that the `testdata/gbl_aarch64_prod.efi` were first added by me, thus the file in my tree is the __master copy__, and the file permission was set to 0555 on my local filesystem. but the `gbl_aarch64_prod.efi` on your disk is populated by git, and git always treat regular files as RW or RWX, that\u0027s why only I ever get the failure.lol\n\nit\u0027s still a mystery why presubmit would fail though.",
+      "parentUuid": "7f40460b_5267736b",
+      "revId": "db530e0696f9bfab0bc672dd0e2fd678a5946af4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
