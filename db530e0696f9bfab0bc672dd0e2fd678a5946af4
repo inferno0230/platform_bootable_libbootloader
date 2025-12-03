@@ -16,6 +16,24 @@
       "message": "Tricky one, thank you!\n\nJust to confirm, do you have `./tools/bazel test @gbl//tests` failed without this change locally? I cannot reproduce that.",
       "revId": "db530e0696f9bfab0bc672dd0e2fd678a5946af4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f40460b_5267736b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-03T13:47:36Z",
+      "side": 1,
+      "message": "yes I do! I always failed running gblsigntool_test through bazel. I used to think something might be wrong with my local environment. But today I decided enough is enough and actually spent time to diagnose the error. \n\nStrange that you never seen this. Something fishy is going on. Maybe something really is broken in my local env.\n\nBTW the test result `gbl_efi_dist_and_test` also failed (without useful error message). I sorta hoped this change would fix presubmit, but it didn\u0027t \u003d(",
+      "parentUuid": "2315bb32_b8ebb3ea",
+      "revId": "db530e0696f9bfab0bc672dd0e2fd678a5946af4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
