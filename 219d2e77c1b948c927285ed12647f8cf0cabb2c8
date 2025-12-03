@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e4f163_293b1cbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2057296
+      },
+      "writtenOn": "2025-12-03T00:30:38Z",
+      "side": 1,
+      "message": "unsafe rust still lgtm",
+      "revId": "219d2e77c1b948c927285ed12647f8cf0cabb2c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
