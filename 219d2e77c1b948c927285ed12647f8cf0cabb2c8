@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a24f9c56_0f24a81d",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-03T20:00:54Z",
+      "side": 1,
+      "message": "This is premature generalization, but I\u0027m concerned that will be limiting if we ever need to add more locks. If the lock type is a parameter, it\u0027s easier to add another variant.",
+      "parentUuid": "e6966c3c_31a66d03",
+      "range": {
+        "startLine": 972,
+        "startChar": 0,
+        "endLine": 976,
+        "endChar": 10
+      },
+      "revId": "219d2e77c1b948c927285ed12647f8cf0cabb2c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e74acd9_57ec6157",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 3
@@ -54,6 +78,24 @@
       "writtenOn": "2025-12-03T19:52:22Z",
       "side": 1,
       "message": "nit: I think this `From\u003cbool\u003e` and L986 is actually making it less readable.\nI had to read this multiple times, and double check libfastboot to figure out how this was converted.\nIt\u0027s confusing because it\u0027s actually converting from int to bool to Unlockability, and one is converting with `\u003d\u003d 0` while another is `!\u003d 0`.\nIMO I would have been clearer to just convert from int to LockState/Unlockability directly with an explicit if-block / match-block.",
+      "revId": "219d2e77c1b948c927285ed12647f8cf0cabb2c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c29117_3af6c9aa",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-03T20:00:54Z",
+      "side": 1,
+      "message": "I agree; I actually got the implementation backwards until I wrote the tests :P Avoiding explicit control flow seemed desirable, but the end result isn\u0027t great.",
+      "parentUuid": "1e74acd9_57ec6157",
       "revId": "219d2e77c1b948c927285ed12647f8cf0cabb2c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
