@@ -50,6 +50,30 @@
       ],
       "revId": "b4202ec4a6b3c225f1de67bd1d478523c5ea94c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0907101a_befedd0e",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-03T23:10:13Z",
+      "side": 1,
+      "message": "Ack good call thanks, done here for now, I\u0027ll do a full pass of GBL in a follow-up.",
+      "parentUuid": "ef9bd33a_f9f65224",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 53
+      },
+      "revId": "b4202ec4a6b3c225f1de67bd1d478523c5ea94c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
