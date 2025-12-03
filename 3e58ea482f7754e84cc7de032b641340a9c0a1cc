@@ -51,6 +51,24 @@
       "message": "`\u0026mut info` is an output parameter of the correct type (you note it outlives the call, but I don\u0027t think safety requires that).",
       "revId": "3e58ea482f7754e84cc7de032b641340a9c0a1cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d422a50_ef23ca34",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-03T06:52:59Z",
+      "side": 1,
+      "message": "The \"not retained and outlive\" statement is used a lot in this repo. I think the \"outlive\" part just means the pointer is pointing to valid memory within the lifetime of the function call.\nI think this statement is always true as this library is designed to be run single threaded, and parallelism is implemented with async runtime.",
+      "parentUuid": "9df0b469_6b5abfa2",
+      "revId": "3e58ea482f7754e84cc7de032b641340a9c0a1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
