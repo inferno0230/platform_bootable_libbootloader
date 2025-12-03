@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9bd33a_f9f65224",
+        "filename": "gbl/efi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-12-03T22:48:02Z",
+      "side": 1,
+      "message": "nit: maybe put variable in the format itself. I don\u0027t think we have any guidelines for this. Just personal preference. If yes there are few other changes that can be formatted the same.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4e41b208_6f56ddb3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/lib.rs",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "    efi_println!(entry, \"Version: {BUILD_NUMBER}\");\n    efi_println!(entry, \"Board type: {BOARD_TYPE_STR}\");\n"
+            },
+            {
+              "path": "gbl/efi/src/lib.rs",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "        efi_println!(entry, \"Image path: {v}\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b4202ec4a6b3c225f1de67bd1d478523c5ea94c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
