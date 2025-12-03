@@ -288,8 +288,8 @@ impl LoadedImages<'_> {
 }
 
 /// Helper for getting a successfully verified partition from `SlotVerifyData`
-fn get_verified_partition<'a, 'b, 'c>(
-    ops: &mut impl GblOps<'a, 'b>,
+fn get_verified_partition<'a, 'c>(
+    ops: &mut impl GblOps<'a>,
     part: Partition,
     slot: Slot,
     unlocked: bool,
@@ -324,8 +324,8 @@ fn get_verified_partition<'a, 'b, 'c>(
 }
 
 /// Helper for parsing and logging boot image version.
-fn log_and_parse_bootimg<'a, 'b, 'c>(
-    ops: &mut impl GblOps<'a, 'b>,
+fn log_and_parse_bootimg<'a, 'c>(
+    ops: &mut impl GblOps<'a>,
     data: &'c [u8],
 ) -> Result<BootImage<&'c [u8]>, Error> {
     let bootimg = BootImage::parse(&data[..]).map_err(Error::from)?;
@@ -350,8 +350,8 @@ fn log_and_parse_bootimg<'a, 'b, 'c>(
 /// * `is_recovery`: Whether we are booting to recovery.
 /// * `verify_data`: `SlotVerifyData` returns from `avb_slot_verify`.
 /// * `load`: The destination image assembly load buffer.
-pub(super) fn android_load_verified<'a, 'b, 'c>(
-    ops: &mut impl GblOps<'a, 'b>,
+pub(super) fn android_load_verified<'a, 'c>(
+    ops: &mut impl GblOps<'a>,
     slot: Slot,
     unlocked: bool,
     is_recovery: bool,
@@ -477,8 +477,8 @@ fn parse_vendor_ramdisks<'a, const CAP: usize>(
 /// https://source.android.com/docs/core/architecture/bootloader/boot-image-header
 /// https://source.android.com/docs/core/architecture/partitions/vendor-boot-partitions
 /// https://source.android.com/docs/core/architecture/partitions/generic-boot
-fn load_v3_and_v4_verified<'a, 'b, 'c>(
-    ops: &mut impl GblOps<'a, 'b>,
+fn load_v3_and_v4_verified<'a, 'c>(
+    ops: &mut impl GblOps<'a>,
     boot: &'c [u8],
     slot: Slot,
     unlocked: bool,
@@ -614,9 +614,9 @@ impl<'a> BootBufferLoader<'a> {
     }
 
     /// Loads pvmfw image.
-    pub(super) fn pvmfw_load<'b, 'c>(
+    pub(super) fn pvmfw_load<'b>(
         &mut self,
-        ops: &mut impl GblOps<'b, 'c>,
+        ops: &mut impl GblOps<'b>,
         img: &[u8],
         verify_data: &SlotVerifyData,
         unlocked: bool,
@@ -649,9 +649,9 @@ impl<'a> BootBufferLoader<'a> {
     }
 
     /// Decompresses and loads kernel into the kernel buffer.
-    pub(super) fn kernel_load<'b, 'c>(
+    pub(super) fn kernel_load<'b>(
         &mut self,
-        ops: &mut impl GblOps<'b, 'c>,
+        ops: &mut impl GblOps<'b>,
         kernel: &[u8],
     ) -> Result<(), Error> {
         self.general_kernel = self.general.len()..self.general.len();
