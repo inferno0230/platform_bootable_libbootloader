@@ -16,6 +16,46 @@
       "message": "unsafe rust still lgtm",
       "revId": "219d2e77c1b948c927285ed12647f8cf0cabb2c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6966c3c_31a66d03",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-03T19:52:22Z",
+      "side": 1,
+      "message": "could we drop the lock_type parameter and just always return both locks? \n```\nfn fastboot_get_lock_state(\u0026mut self) -\u003e\nResult\u003cstruct {\ndevice_lock: LockState,\ncritical_lock: LockState,\n}\u003e;\n```",
+      "range": {
+        "startLine": 972,
+        "startChar": 0,
+        "endLine": 976,
+        "endChar": 10
+      },
+      "revId": "219d2e77c1b948c927285ed12647f8cf0cabb2c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e74acd9_57ec6157",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-03T19:52:22Z",
+      "side": 1,
+      "message": "nit: I think this `From\u003cbool\u003e` and L986 is actually making it less readable.\nI had to read this multiple times, and double check libfastboot to figure out how this was converted.\nIt\u0027s confusing because it\u0027s actually converting from int to bool to Unlockability, and one is converting with `\u003d\u003d 0` while another is `!\u003d 0`.\nIMO I would have been clearer to just convert from int to LockState/Unlockability directly with an explicit if-block / match-block.",
+      "revId": "219d2e77c1b948c927285ed12647f8cf0cabb2c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
