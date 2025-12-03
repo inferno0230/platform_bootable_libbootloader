@@ -61,6 +61,8 @@ use {
     utils::loaded_image_path,
 };
 
+use libbuild_number::BUILD_NUMBER;
+
 #[cfg(not(test))]
 enum TargetOs {
     Android,
@@ -102,7 +104,8 @@ fn get_target_os(_entry: &EfiEntry, _disks: &[EfiGblDisk]) -> TargetOs {
 #[cfg(not(test))]
 pub fn app_main(entry: EfiEntry) -> Result<()> {
     use libutils::get_sp;
-    efi_println!(entry, "****Generic Bootloader Application****");
+    efi_println!(entry, "**** Generic Bootloader (GBL) ****");
+    efi_println!(entry, "Version: {}", BUILD_NUMBER);
     efi_println!(entry, "Board type: {}", BOARD_TYPE_STR);
     if let Ok(v) = loaded_image_path(&entry) {
         efi_println!(entry, "Image path: {}", v);
