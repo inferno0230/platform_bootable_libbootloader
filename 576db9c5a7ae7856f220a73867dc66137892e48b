@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3af41f_ebf503ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1873222
+      },
+      "writtenOn": "2025-12-03T21:03:41Z",
+      "side": 1,
+      "message": "Megan is already doing rust unsafe LGTM, so excusing myself from review (GWSQ is being silly)",
+      "revId": "576db9c5a7ae7856f220a73867dc66137892e48b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
