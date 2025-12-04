@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf60cc95_76f408cd",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-04T10:47:46Z",
+      "side": 1,
+      "message": "As been discussed in the Dov\u0027s [CL](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3867254), let\u0027s split them and move `read_partition_security_policy` (or some other name if you prefer) into AVB protocol.",
+      "parentUuid": "e8a7881f_cd0124cb",
+      "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99e7de70_92cb4a0f",
         "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
         "patchSetId": 1
