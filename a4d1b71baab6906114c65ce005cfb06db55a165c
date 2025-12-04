@@ -108,6 +108,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ec1075_135fc0ae",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-04T15:23:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a189baa6_143762b0",
+      "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99e7de70_92cb4a0f",
@@ -211,6 +229,24 @@
       "side": 1,
       "message": "yeah passing pointer \u0026 size sounds better, but it would still be an implicit API surface. libgbl had to somehow just _know_ the suitable buffer size to allocate so that libefi had enough space to fill in the result. \nThat said, realistically 64-byte buffer should be more than enough, as a Linux kernel module name can only be as large as 56 (https://cs.android.com/android/kernel/superproject/+/common-android-mainline:common/include/linux/moduleparam.h;l\u003d14?q\u003d__MODULE_NAME_LEN)\n\nHaving a \"pointer + size\" style API makes the API surface more flexible, but we would still be leaking EFI API constants to `libgbl`.",
       "parentUuid": "0fc0b5b1_904bab70",
+      "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12ea2dc7_827608ea",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-04T15:23:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce5aa5bb_d9524644",
       "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
