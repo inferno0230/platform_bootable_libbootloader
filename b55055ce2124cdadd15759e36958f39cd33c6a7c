@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83603e3e_23626e6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-04T21:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb614963_b0529b3b",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "207e0390_2e0086df",
@@ -264,6 +282,24 @@
       "side": 1,
       "message": "\u003e Taken we need to support is_partition_critical in FASTBOOT_PROTOCOL side anyways (doing it in AVB is a bit odd)\n\nSpent some extra time thinking about it. It\u0027s actually not that bad. If we ever need to know about partition critical status during boot, having it in AVB protocol would be beneficial.\n\n\u003e It feels weird that AVB also reports critical lock status and handles unlock/unlock_critical, as these are purely fastboot-flash related operations\n\nWe can look at it as AVB concept which only affects fastboot functionality ATM. Overall I\u0027m agree with Dov, both solutions are kind of tricky and if we want to avoid duplication, the only way to achieve that is to use AVB protocol for everything.\n\n\u003e Delegating that functionality to the oem fastboot backend feels unnecessarily coarse grained and makes it more difficult to implement new firmware\n\n+1. `get_lock`, `set_lock` and flashing checks (both critical and normal lock) are very important security concepts required by Android, so I think we need to provide this logic as a core GBL functionality / explicit protocols APIs. Also vendors must show bootloader UI dialog when device is unlocked (very similar to the one they currently show during `AvbProtocol.HandleVerificationResult`), so keeping both methods in `AvbProtocol` allows them to keep these 2 cases together.",
       "parentUuid": "617c27c7_a133de26",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec0655d_478cea81",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-04T21:23:17Z",
+      "side": 1,
+      "message": "I\u0027m going to mark this thread as resolved. AVB is now the central authority on device locking and lockability.",
+      "parentUuid": "905c3c73_9f26bb39",
       "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

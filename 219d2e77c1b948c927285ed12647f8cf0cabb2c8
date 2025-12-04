@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "713c8726_cb81391c",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-04T21:23:17Z",
+      "side": 1,
+      "message": "I like making `AvbDeviceStatus` the structure and augmenting it with methods. Going for that.",
+      "parentUuid": "0193bb89_55879f93",
+      "range": {
+        "startLine": 972,
+        "startChar": 0,
+        "endLine": 976,
+        "endChar": 10
+      },
+      "revId": "219d2e77c1b948c927285ed12647f8cf0cabb2c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e74acd9_57ec6157",
