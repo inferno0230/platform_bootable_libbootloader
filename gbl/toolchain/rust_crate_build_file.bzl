@@ -22,7 +22,8 @@ def rust_crate_build_file(
         proc_macro_deps = [],
         features = [],
         edition = "2021",
-        rustc_flags = []):
+        rustc_flags = [],
+        applicable_licenses = []):
     """Generate BUILD file content for a rust crate
 
     This helper is suitable for crates that have straightforward build rules. Specifically, the
@@ -38,6 +39,7 @@ def rust_crate_build_file(
         features (List of strings): The `features` field.
         edition (String): Rust edition.
         rustc_flags (List of strings): The `rustc_flags` field.
+        applicable_licenses (List of strings): The `applicable_licenses` field.
 
     Returns:
         A string for the BUILD file content.
@@ -47,6 +49,7 @@ def rust_crate_build_file(
     proc_macro_deps = "[{}]".format(",".join(["\"{}\"".format(ele) for ele in proc_macro_deps]))
     features = "[{}]".format(",".join(["\"{}\"".format(ele) for ele in features]))
     rustc_flags = "[{}]".format(",".join(["\"{}\"".format(ele) for ele in rustc_flags]))
+    applicable_licenses = "[{}]".format(",".join(["\"{}\"".format(ele) for ele in applicable_licenses]))
     return """
 load("@rules_rust//rust:defs.bzl", \"{rule}\")
 
@@ -59,6 +62,7 @@ load("@rules_rust//rust:defs.bzl", \"{rule}\")
     rustc_flags = {},
     visibility = ["//visibility:public"],
     deps = {},
-    proc_macro_deps = {}
+    proc_macro_deps = {},
+    applicable_licenses = {},
 )
-""".format(name, crate_name, features, rustc_flags, deps, proc_macro_deps, edition = edition, rule = rule)
+""".format(name, crate_name, features, rustc_flags, deps, proc_macro_deps, applicable_licenses, edition = edition, rule = rule)

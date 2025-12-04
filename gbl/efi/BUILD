@@ -16,7 +16,9 @@ load("@gbl//toolchain:gbl_toolchain.bzl", "build_with_platform", "dev_test", "ex
 load("@gbl//toolchain:gbl_workspace_util.bzl", "ANDROID_RUST_LINTS")
 load("@gbl_config//:variables.bzl", "BUILD_NUMBER")
 load("@gbl_llvm_prebuilts//:info.bzl", "gbl_llvm_tool_path")
+load("@rules_license//sample_reports:licenses_used.bzl", "licenses_used")
 load("@rules_pkg//pkg:install.bzl", "pkg_install")
+load("@rules_license//rules:license.bzl", "license")
 load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
 load("@rules_pkg//pkg:zip.bzl", "pkg_zip")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
@@ -386,4 +388,24 @@ pkg_install(
         "//signtool:gblsigntool_dist_files",
     ],
     destdir = "out/gbl_efi/",
+)
+
+license(
+    name = "gbl_efi_license",
+    license_kinds = ["@rules_license//licenses/spdx:Apache-2.0"],
+    license_text = "BUILD",
+    visibility = ["//visibility:private"],
+)
+
+filegroup(
+    name = "gbl_efi_dist_files_licensed",
+    srcs = [":gbl_efi_dist_files"],
+    applicable_licenses = [":gbl_efi_license"],
+    visibility = ["//visibility:private"],
+)
+
+licenses_used(
+    name = "gbl_efi_licenses",
+    deps = [":gbl_efi_dist_files_licensed"],
+    out = "gbl_efi_licenses.json",
 )

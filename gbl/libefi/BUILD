@@ -19,14 +19,23 @@ load(
     "cc_library",
     "cc_test",
 )
+load("@rules_license//rules:license.bzl", "license")
 load("@rules_rust//rust:defs.bzl", "rust_library", "rust_static_library", "rust_test")
 
 package(
     default_visibility = ["//visibility:public"],
 )
 
+license(
+    name = "license",
+    license_kinds = ["@rules_license//licenses/spdx:Apache-2.0"],
+    license_text = "BUILD",
+    visibility = ["//visibility:public"],
+)
+
 rust_library(
     name = "libefi",
+    applicable_licenses = [":license"],
     srcs = glob(["src/**/*.rs"]),
     crate_name = "efi",
     rustc_flags = ANDROID_RUST_LINTS,

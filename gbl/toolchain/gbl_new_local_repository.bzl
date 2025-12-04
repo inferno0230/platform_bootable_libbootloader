@@ -18,7 +18,7 @@ This file contains the `gbl_new_local_repository` rule
 
 load(":rust_crate_build_file.bzl", "rust_crate_build_file")
 
-def _gbl_new_local_repository_common_impl(repo_ctx, build_file, build_file_content):
+def _gbl_new_local_repository_common_impl(repo_ctx, build_file, build_file_content, applicable_licenses = []):
     path = repo_ctx.workspace_root.get_child(repo_ctx.attr.path)
     if path.exists:
         # Symlink everything into the assembled repo.
@@ -28,11 +28,23 @@ def _gbl_new_local_repository_common_impl(repo_ctx, build_file, build_file_conte
                 continue
             repo_ctx.symlink(entry, repo_ctx.path(entry.basename))
 
+    # Prepare package license declaration if applicable
+    content_prefix = ""
+    if applicable_licenses:
+        # Format the list as a Starlark string list
+        licenses_str = "[{}]".format(", ".join(['"{}"'.format(l) for l in applicable_licenses]))
+        content_prefix = "package(default_applicable_licenses = {})\n\n".format(licenses_str)
+
     # Symlink the provided build file or use the given build file content
     if build_file != None and not build_file_content:
-        repo_ctx.symlink(build_file, "BUILD")
+        if applicable_licenses:
+            # If we need to inject licenses, we must read the file and prepend the package declaration
+            content = repo_ctx.read(build_file)
+            repo_ctx.file("BUILD", content_prefix + content)
+        else:
+            repo_ctx.symlink(build_file, "BUILD")
     elif build_file == None:
-        repo_ctx.file("BUILD", build_file_content)
+        repo_ctx.file("BUILD", content_prefix + build_file_content)
     else:
         fail("Exactly one of build_file or build_file_content must be provided")
 
@@ -41,6 +53,7 @@ def _gbl_new_local_repository_impl(repo_ctx):
         repo_ctx,
         repo_ctx.attr.build_file,
         repo_ctx.attr.build_file_content,
+        repo_ctx.attr.applicable_licenses,
     )
 
 gbl_new_local_repository = repository_rule(
@@ -57,6 +70,7 @@ gbl_new_local_repository = repository_rule(
         ),
         "build_file": attr.label(doc = "Label of the build file to use"),
         "build_file_content": attr.string(doc = "Content of the build file to use"),
+        "applicable_licenses": attr.string_list(doc = "List of license labels to apply to the package."),
     },
 )
 
@@ -81,7 +95,10 @@ def _gbl_rust_crate_repository_impl(repo_ctx):
             features = repo_ctx.attr.features,
             edition = repo_ctx.attr.edition,
             rustc_flags = repo_ctx.attr.rustc_flags,
+            applicable_licenses = repo_ctx.attr.applicable_licenses,
         ),
+        # rust_crate_build_file applies the licenses directly to the rule, so we don't need a package-level default
+        applicable_licenses = [],
     )
 
 gbl_rust_crate_repository = repository_rule(
@@ -101,5 +118,6 @@ gbl_rust_crate_repository = repository_rule(
         "proc_macro_deps": attr.string_list(doc = "The `proc_macro_deps` field."),
         "edition": attr.string(doc = "Rust edition.", default = "2021"),
         "rustc_flags": attr.string_list(doc = "The `rustc_flags` field."),
+        "applicable_licenses": attr.string_list(doc = "The `applicable_licenses` field."),
     },
 )
