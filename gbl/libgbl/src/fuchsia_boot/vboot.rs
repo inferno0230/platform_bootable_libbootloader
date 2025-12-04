@@ -18,54 +18,13 @@ use crate::{
     gbl_println, GblOps, Result as GblResult,
 };
 use avb::{slot_verify, Descriptor, HashtreeErrorMode, Ops as _, SlotVerifyError, SlotVerifyFlags};
-use libprofile_macros::profile_expr;
 use zbi::{merge_within, ZbiContainer};
 use zerocopy::SplitByteSliceMut;
 
-/// Verifies a loaded ZBI kernel.
-///
-/// # Arguments
-///
-/// * glb_ops - GblOps implementation
-/// * slot - slot to verify
-/// * slot_booted_successfully - if true, roll back indexes will be increased
-/// * zbi_kernel - preloaded kernel to verify
-/// * zbi_items - vbmeta items will be appended to this ZbiContainer
-pub(crate) fn zircon_verify_kernel<'a, 'b, 'c, B: SplitByteSliceMut + PartialEq>(
-    gbl_ops: &mut impl GblOps<'b, 'c>,
-    slot: Option<SlotIndex>,
-    slot_booted_successfully: bool,
-    zbi_kernel: &'a mut [u8],
-    zbi_items: &mut ZbiContainer<B>,
-) -> GblResult<()> {
-    // Copy ZBI items after kernel first. Because ordering matters, and new items should override
-    // older ones.
-    // TODO(b/379778252) It is not as efficient as moving kernel since ZBI items would contain file
-    // system and be bigger than kernel.
-    profile_expr!(
-        backend = gbl_ops.get_profiling_backend(),
-        copy_items_after_kernel(zbi_kernel, zbi_items)?
-    );
-    let (kernel, _) = zbi_split_unused_buffer_mut(&mut zbi_kernel[..])?;
-    zircon_verify_kernel_internal(gbl_ops, slot, slot_booted_successfully, kernel, zbi_items)
-}
-
-/// Copy ZBI items following kernel to separate container.
-pub fn copy_items_after_kernel<'a, B: SplitByteSliceMut + PartialEq>(
-    zbi_kernel: &'a mut [u8],
-    zbi_items: &mut ZbiContainer<B>,
-) -> GblResult<()> {
-    let zbi_container = ZbiContainer::parse(&mut zbi_kernel[..])?;
-    let mut items_iter = zbi_container.iter();
-    items_iter.next(); // Skip first kernel item
-    zbi_items.extend_items(items_iter)?;
-    Ok(())
-}
-
 /// Performs AVB verification of a ZBI kernel from the given buffer and fixes up AVB ZBI items into
 /// the same ZBI container. `load_buffer` should reserve extra space for in-coming AVB items.
-pub(crate) fn zircon_verify_kernel_in_place<'a, 'b>(
-    gbl_ops: &mut impl GblOps<'a, 'b>,
+pub(crate) fn zircon_verify_kernel_in_place<'a>(
+    gbl_ops: &mut impl GblOps<'a>,
     slot: Option<SlotIndex>,
     slot_booted_successfully: bool,
     load_buffer: &mut [u8],
@@ -81,8 +40,8 @@ pub(crate) fn zircon_verify_kernel_in_place<'a, 'b>(
 }
 
 /// Internal helper for AVB verification for zircon.
-fn zircon_verify_kernel_internal<'a, 'b, 'c, B: SplitByteSliceMut + PartialEq>(
-    gbl_ops: &mut impl GblOps<'b, 'c>,
+fn zircon_verify_kernel_internal<'a, 'b, B: SplitByteSliceMut + PartialEq>(
+    gbl_ops: &mut impl GblOps<'b>,
     slot: Option<SlotIndex>,
     slot_booted_successfully: bool,
     zbi_kernel: &'a mut [u8],
@@ -184,8 +143,49 @@ mod test {
         ops::test::FakeGblOps,
     };
     use avb::{IoError, CERT_PIK_VERSION_LOCATION, CERT_PSK_VERSION_LOCATION};
+    use libprofile_macros::profile_expr;
     use libtestutils::AlignedBuffer;
     use zbi::ZBI_ALIGNMENT_USIZE;
+
+    /// Verifies a loaded ZBI kernel.
+    ///
+    /// # Arguments
+    ///
+    /// * glb_ops - GblOps implementation
+    /// * slot - slot to verify
+    /// * slot_booted_successfully - if true, roll back indexes will be increased
+    /// * zbi_kernel - preloaded kernel to verify
+    /// * zbi_items - vbmeta items will be appended to this ZbiContainer
+    fn zircon_verify_kernel<'a, 'b, B: SplitByteSliceMut + PartialEq>(
+        gbl_ops: &mut impl GblOps<'b>,
+        slot: Option<SlotIndex>,
+        slot_booted_successfully: bool,
+        zbi_kernel: &'a mut [u8],
+        zbi_items: &mut ZbiContainer<B>,
+    ) -> GblResult<()> {
+        // Copy ZBI items after kernel first. Because ordering matters, and new items should override
+        // older ones.
+        // TODO(b/379778252) It is not as efficient as moving kernel since ZBI items would contain file
+        // system and be bigger than kernel.
+        profile_expr!(
+            backend = gbl_ops.get_profiling_backend(),
+            copy_items_after_kernel(zbi_kernel, zbi_items)?
+        );
+        let (kernel, _) = zbi_split_unused_buffer_mut(&mut zbi_kernel[..])?;
+        zircon_verify_kernel_internal(gbl_ops, slot, slot_booted_successfully, kernel, zbi_items)
+    }
+
+    /// Copy ZBI items following kernel to separate container.
+    fn copy_items_after_kernel<'a, B: SplitByteSliceMut + PartialEq>(
+        zbi_kernel: &'a mut [u8],
+        zbi_items: &mut ZbiContainer<B>,
+    ) -> GblResult<()> {
+        let zbi_container = ZbiContainer::parse(&mut zbi_kernel[..])?;
+        let mut items_iter = zbi_container.iter();
+        items_iter.next(); // Skip first kernel item
+        zbi_items.extend_items(items_iter)?;
+        Ok(())
+    }
 
     // Unittest for `copy_items_after_kernel()` helper function.
     #[test]
