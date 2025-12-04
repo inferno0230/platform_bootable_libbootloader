@@ -88,7 +88,7 @@ typedef struct GblEfiFastbootProtocol {
 
   // Misc methods
   EfiStatus (*vendor_erase)(struct GblEfiFastbootProtocol* self,
-                            const uint8_t* part_name, size_t part_name_len,
+                            const uint8_t* part_name,
                             GblEfiFastbootEraseAction* action);
   EfiStatus (*command_exec)(struct GblEfiFastbootProtocol* self,
                             size_t num_args, const char* const* args,

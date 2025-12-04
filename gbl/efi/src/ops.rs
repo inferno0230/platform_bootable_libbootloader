@@ -15,7 +15,7 @@
 //! Implements [Gbl::Ops] for the EFI environment.
 
 use crate::{efi, efi_blocks::EfiGblDisk, utils::get_efi_fdt};
-use alloc::alloc::{alloc, handle_alloc_error, Layout};
+use alloc::alloc::{Layout, alloc, handle_alloc_error};
 #[cfg(feature = "fuchsia")]
 use alloc::vec::Vec;
 use arrayvec::ArrayVec;
@@ -24,9 +24,10 @@ use core::{
     ptr::null, slice::from_raw_parts_mut,
 };
 use efi::{
-    efi_print, efi_println,
+    EfiEntry, efi_print, efi_println,
     profiling::EfiProfileBackend,
     protocol::{
+        Protocol, Versioned,
         dt_fixup::DtFixupProtocol,
         gbl_efi_avb::GblAvbProtocol,
         gbl_efi_avf::GblAvfProtocol,
@@ -36,21 +37,19 @@ use efi::{
         gbl_efi_image_loading::{EfiImageBufferInfo, GblImageLoadingProtocol},
         gbl_efi_os_configuration::GblOsConfigurationProtocol,
         random_number_generator::{RandomNumberGeneratorProtocol, RngAlgorithm as EfiRngAlgorithm},
-        Protocol, Versioned,
     },
-    EfiEntry,
 };
 use efi_types::{
-    GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus, GblEfiAvbLoadedPartition,
-    GblEfiAvbPartition, GblEfiAvbProperty, GblEfiAvbVerificationResult, GblEfiDeviceTreeMetadata,
-    GblEfiFastbootMessageType, GblEfiImageInfo, GblEfiVerifiedDeviceTree,
     GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_CUSTOM_IMPL,
     GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
     GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_PROHIBITED,
     GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION, GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP,
     GBL_EFI_FASTBOOT_MESSAGE_TYPE_FAIL, GBL_EFI_FASTBOOT_MESSAGE_TYPE_INFO,
     GBL_EFI_FASTBOOT_MESSAGE_TYPE_OKAY, GBL_EFI_ONE_SHOT_BOOT_MODE_BOOTLOADER,
-    GBL_EFI_ONE_SHOT_BOOT_MODE_NONE, GBL_EFI_ONE_SHOT_BOOT_MODE_RECOVERY, PARTITION_NAME_LEN_U16,
+    GBL_EFI_ONE_SHOT_BOOT_MODE_NONE, GBL_EFI_ONE_SHOT_BOOT_MODE_RECOVERY, GblEfiAvbDeviceStatus,
+    GblEfiAvbKeyValidationStatus, GblEfiAvbLoadedPartition, GblEfiAvbPartition, GblEfiAvbProperty,
+    GblEfiAvbVerificationResult, GblEfiDeviceTreeMetadata, GblEfiFastbootMessageType,
+    GblEfiImageInfo, GblEfiVerifiedDeviceTree, PARTITION_NAME_LEN_U16,
 };
 use fastboot::CommandExecType;
 use fdt::Fdt;
@@ -58,25 +57,25 @@ use gbl_async::block_on;
 use gbl_storage::{BlockIo, Disk, Gpt};
 use liberror::{Error, Result};
 use libgbl::{
-    constants::{ImageType, BOOTCMD_SIZE, IMAGE_NAME_MAX_LEN},
+    GblOps, Os, Result as GblResult,
+    constants::{BOOTCMD_SIZE, IMAGE_NAME_MAX_LEN, ImageType},
     device_tree::{
         DeviceTreeComponent, DeviceTreeComponentSource, DeviceTreeComponentType,
         DeviceTreeComponentsRegistry, MAXIMUM_DEVICE_TREE_COMPONENTS,
     },
     gbl_avb::{
-        state::{BootStateColor, KeyValidationStatus, VerificationStatus},
         ArrayMaxParts, ArrayMaxRequestedParts, AvbDeviceStatus, AvbPartition, AvbProperty,
         RequestedPartition,
+        state::{BootStateColor, KeyValidationStatus, VerificationStatus},
     },
     gbl_println,
     ops::{
         AvbIoError, AvbIoResult, CertPermanentAttributes, FailSender, FastbootEraseAction,
         ImageBuffer, InfoSender, LockState, LockType, OkaySender, OneShotBootMode, Partition,
-        PartitionBuffer, RngAlgorithm as GblRngAlgorithm, Slot, SHA256_DIGEST_SIZE,
+        PartitionBuffer, RngAlgorithm as GblRngAlgorithm, SHA256_DIGEST_SIZE, Slot,
     },
-    partition::GblDisk,
+    partition::{GblDisk, RawName},
     slots::{BootToken, Cursor},
-    GblOps, Os, Result as GblResult,
 };
 use libprofile::ProfileBackend;
 use safemath::SafeNum;
@@ -989,7 +988,7 @@ impl<'a, 'b, 'd> GblOps<'b, 'd> for Ops<'a, 'b> {
             .boot_services()
             .find_first_and_open::<GblFastbootProtocol>()
         {
-            Ok(v) => match v.vendor_erase(part) {
+            Ok(v) => match v.vendor_erase(RawName::try_from(part)?.to_cstr()) {
                 Ok(GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION)
                 | Err(Error::NotFound) => Ok(FastbootEraseAction::EraseAsPhysicalPartition),
                 Ok(GBL_EFI_FASTBOOT_ERASE_ACTION_NOOP) => Ok(FastbootEraseAction::Noop),
@@ -1196,8 +1195,8 @@ fn efi_error_to_avb_error(error: Error) -> AvbIoError {
 #[cfg(test)]
 mod test {
     use super::*;
-    use efi_mocks::{protocol::gbl_efi_avb::GblAvbProtocol, MockEfi};
-    use efi_types::{defs::EFI_DT_FIXUP_PROTOCOL_REVISION, GBL_EFI_AVB_PARTITION_OPTIONAL};
+    use efi_mocks::{MockEfi, protocol::gbl_efi_avb::GblAvbProtocol};
+    use efi_types::{GBL_EFI_AVB_PARTITION_OPTIONAL, defs::EFI_DT_FIXUP_PROTOCOL_REVISION};
     use mockall::predicate::eq;
     use std::{cell::RefCell, rc::Rc, slice};
 

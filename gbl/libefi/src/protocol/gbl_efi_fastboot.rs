@@ -20,18 +20,18 @@ use crate::{
     versioned_protocol,
 };
 use core::{
-    ffi::{c_char, c_void, CStr},
+    ffi::{CStr, c_char, c_void},
     ptr::null,
     slice::from_raw_parts,
     str::from_utf8,
 };
 use efi_types::{
-    EfiGuid, EfiStatus, GblEfiFastbootCommandExecResult, GblEfiFastbootEraseAction,
-    GblEfiFastbootMessageType, GblEfiFastbootProtocol,
-    GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
+    EfiGuid, EfiStatus, GBL_EFI_FASTBOOT_COMMAND_EXEC_RESULT_DEFAULT_IMPL,
     GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION, GBL_EFI_FASTBOOT_PROTOCOL_REVISION,
+    GblEfiFastbootCommandExecResult, GblEfiFastbootEraseAction, GblEfiFastbootMessageType,
+    GblEfiFastbootProtocol,
 };
-use liberror::{result_to_efi_status, Error, Result};
+use liberror::{Error, Result, result_to_efi_status};
 
 /// GBL_EFI_FASTBOOT_PROTOCOL
 pub struct GblFastbootProtocol;
@@ -250,7 +250,7 @@ impl Protocol<'_, GblFastbootProtocol> {
     }
 
     /// Wrapper of `GBL_EFI_FASTBOOT_PROTOCOL.vendor_erase()`.
-    pub fn vendor_erase(&self, part_name: &str) -> Result<GblEfiFastbootEraseAction> {
+    pub fn vendor_erase(&self, part_name: &CStr) -> Result<GblEfiFastbootEraseAction> {
         let mut out_action: GblEfiFastbootEraseAction =
             GBL_EFI_FASTBOOT_ERASE_ACTION_ERASE_AS_PHYSICAL_PARTITION;
         // SAFETY:
@@ -261,8 +261,7 @@ impl Protocol<'_, GblFastbootProtocol> {
             efi_call!(
                 self.interface().vendor_erase,
                 self.interface_ptr(),
-                part_name.as_ptr(),
-                part_name.len(),
+                part_name.as_ptr() as _,
                 &mut out_action
             )?
         };
@@ -281,14 +280,14 @@ impl Protocol<'_, GblFastbootProtocol> {
 mod test {
     use super::*;
     use crate::{
-        test::{generate_protocol, run_test},
         EfiEntry,
+        test::{generate_protocol, run_test},
     };
     use core::{
-        ffi::{c_void, CStr},
+        ffi::{CStr, c_void},
         slice::from_raw_parts_mut,
     };
-    use efi_types::defs::{EfiStatus, GetVarAllCallback, EFI_STATUS_SUCCESS};
+    use efi_types::defs::{EFI_STATUS_SUCCESS, EfiStatus, GetVarAllCallback};
 
     #[test]
     fn test_serial_number() {
