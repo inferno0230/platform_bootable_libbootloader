@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0193bb89_55879f93",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-04T07:22:55Z",
+      "side": 1,
+      "message": "these are internal APIs between GBL modules, so I think the API surface isn\u0027t that rigid. If we need to add a new lock property in the future, we would need to modify the APIs of libgbl regardless of the design. For example if we add a new enum variant to LockType, we would have to modify all the `match` expressions anyway.\n\nIn fact reading the whole thing again, can we \n\n1. rename `fastboot_set_lock_state` to `avb_set_lock_state`\n2. remove `fastboot_get_lock_state` and `fastboot_get_unlock_ability`. Just call `avb_read_device_status` directly to get device lock state, or make `fastboot_get_lock_state` and `fastboot_get_unlock_ability` into helpers that morphs results of `avb_read_device_status`\n\nlike:\n```\nfastboot_get_lock_state(\u0026mut self, lock_type: LockType) -\u003e Result\u003cLockState\u003e {\n  Ok(self.avb_read_device_status()?.get_lock_state(lock_type))\n}\n\nimpl AvbDeviceStatus {\n  fn get_lock_state(\u0026self, lock_type: LockType) -\u003e LockState {\n    let unlocked \u003d match lock_type {\n      LockType::Device \u003d\u003e s.is_unlocked,\n      LockType::Critical \u003d\u003e s.is_unlock_critical,\n    };\n    if unlocked {\n      Ok(Unlocked)\n    } else {\n      Ok(Locked)\n    }\n  }\n}\n```\n\nThis consolidates all device state related flags into the `GblEfiAvbDeviceStatus` struct. This means future modifications would only need to change this single place, and also less API surface to test.",
+      "parentUuid": "a24f9c56_0f24a81d",
+      "range": {
+        "startLine": 972,
+        "startChar": 0,
+        "endLine": 976,
+        "endChar": 10
+      },
+      "revId": "219d2e77c1b948c927285ed12647f8cf0cabb2c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e74acd9_57ec6157",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 3

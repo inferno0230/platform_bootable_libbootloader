@@ -16,6 +16,132 @@
       "message": "Megan is already doing rust unsafe LGTM, so excusing myself from review (GWSQ is being silly)",
       "revId": "576db9c5a7ae7856f220a73867dc66137892e48b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e988d7c_c0af1f78",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-04T07:22:55Z",
+      "side": 1,
+      "message": "this anchor point doesn\u0027t exist",
+      "range": {
+        "startLine": 113,
+        "startChar": 18,
+        "endLine": 113,
+        "endChar": 32
+      },
+      "revId": "576db9c5a7ae7856f220a73867dc66137892e48b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d86368_d4abad8b",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-04T07:22:55Z",
+      "side": 1,
+      "message": "also add a link to https://source.android.com/docs/security/features/verifiedboot/boot-flow#unlocked-devices",
+      "range": {
+        "startLine": 298,
+        "startChar": 3,
+        "endLine": 300,
+        "endChar": 44
+      },
+      "revId": "576db9c5a7ae7856f220a73867dc66137892e48b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c17786d7_a92d0b2f",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-04T07:22:55Z",
+      "side": 1,
+      "message": "add doc link to https://source.android.com/docs/core/architecture/bootloader/locking_unlocking",
+      "range": {
+        "startLine": 311,
+        "startChar": 43,
+        "endLine": 313,
+        "endChar": 66
+      },
+      "revId": "576db9c5a7ae7856f220a73867dc66137892e48b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e464c3_f1b17f9b",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-04T07:22:55Z",
+      "side": 1,
+      "message": "I like this style of declaration. Makes the width of the enum type clear.\n\nHowever I noticed that not all docs are following this style\n\n* gbl_efi_boot_memory_protocol.md\n* gbl_efi_debug_protocol.md\n* gbl_efi_fastboot_protocol.md\n* gbl_efi_fastboot_transport_protocol.md\n\ndefines enum type with unclear width, while also using the enums in function prototypes. This makes the ABI surfaces not well defined. We shall also fix those in next CL.",
+      "range": {
+        "startLine": 896,
+        "startChar": 0,
+        "endLine": 896,
+        "endChar": 38
+      },
+      "revId": "576db9c5a7ae7856f220a73867dc66137892e48b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c0ba27_d7547a22",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-04T07:22:55Z",
+      "side": 1,
+      "message": "this isn\u0027t used by libfastboot at all? How about moving this to libgbl/src/fastboot.rs instead to reduce API surface?",
+      "revId": "576db9c5a7ae7856f220a73867dc66137892e48b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "603918bb_ad034990",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-04T07:22:55Z",
+      "side": 1,
+      "message": "nit: keep the ordering consistent.\n\n* set_lock_state\n* get_lock_state\n* get_unlock_ability",
+      "revId": "576db9c5a7ae7856f220a73867dc66137892e48b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
