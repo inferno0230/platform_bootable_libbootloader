@@ -87,6 +87,24 @@
       "parentUuid": "9df0b469_6b5abfa2",
       "revId": "3e58ea482f7754e84cc7de032b641340a9c0a1cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee9d005_e5270965",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-12-04T17:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d422a50_ef23ca34",
+      "revId": "3e58ea482f7754e84cc7de032b641340a9c0a1cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

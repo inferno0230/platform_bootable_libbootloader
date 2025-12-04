@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6479543f_5a604514",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-12-04T17:03:23Z",
+      "side": 1,
+      "message": "Unsafe Rust LGTM.",
+      "revId": "975f459d4080b2008e10b506007b4c900329254f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfaa2788_1fab5db7",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3516803
+      },
+      "writtenOn": "2025-12-04T17:03:23Z",
+      "side": 1,
+      "message": "The logic that has `fastboot_get_partition_type` create a large-enough buffer for `get_partition_type` to write into, which we then copy the bytes out of and NUL-check in `as_str` is sound as far as I can tell.\n\nGiven the above, I\u0027m happy with what other reviewers decide on in terms of logic, and what I\u0027m about to write is just a suggestion. It seems a bit suboptimal to me that we create and zero a fixed-size buffer in `fastboot_get_partition_type`, then allocate a new fixed-size block here and copy the full buffer into it, and then scan the bytes for a NUL terminator in `as_str`.\n\nFor example, I think we can get rid of the `copy_from_slice` here by having `fastboot_get_partition_type` create the `FastbootPartitionType` directly and passing `.0.as_mut_ptr()` and `.0.len()` to `get_partition_type`.\n\nA completely different option to consider, if we\u0027re not comfortable with getting a pointer from the firmware, but we do want to accommodate whatever the actual string length is, is to provide a buffer and a size and have `get_partition_type` tell us how many bytes it actually wrote, or would have written had the buffer been large enough (similar to `snprintf` in C). We can then make a large-enough buffer if the initial one was too small, and we also don\u0027t have to look for the terminator in `as_str`, because we already know how long the string is.\n\nAnyway, as I said, as far as safety is concerned this is fine; I just wanted to put the suggestions out there.",
+      "revId": "975f459d4080b2008e10b506007b4c900329254f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
