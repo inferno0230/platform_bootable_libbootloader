@@ -20,7 +20,7 @@
 use crate::{DeviceHandle, MOCK_EFI};
 use alloc::vec::Vec;
 use core::{ffi::CStr, fmt::Write};
-pub use efi::protocol::{gbl_efi_image_loading::EfiImageBufferInfo, Revision, Versioned};
+pub use efi::protocol::{Revision, Versioned, gbl_efi_image_loading::EfiImageBufferInfo};
 use efi_types::{
     EfiInputKey, EfiTimestampProperties, GblEfiAvbDeviceStatus, GblEfiAvbKeyValidationStatus,
     GblEfiAvbPartition, GblEfiAvbPartitionFlags, GblEfiAvbVerificationResult,
@@ -437,7 +437,7 @@ pub mod gbl_efi_fastboot {
         }
 
         /// Protocol<'_, GblFastbootProtocol>::vendor_erase()`
-        pub fn vendor_erase(&self, _: &str) -> Result<GblEfiFastbootEraseAction> {
+        pub fn vendor_erase(&self, _: &CStr) -> Result<GblEfiFastbootEraseAction> {
             unimplemented!()
         }
 
