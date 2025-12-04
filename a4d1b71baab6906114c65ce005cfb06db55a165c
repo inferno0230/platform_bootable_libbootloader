@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a189baa6_143762b0",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-04T10:56:06Z",
+      "side": 1,
+      "message": "I\u0027m trying to figure out the error handling procedure if we combine get-part-size and get-part-critical. If they are combined, then their error case would be intertwined:\n\nIf the `part_type` buffer is too small for the firmware to return the result. Then the firmware could\n1. return Buffer_too_small error, but this would mean that we would not be able to get the part-critical flag.\n2. return empty string as `part_type`, and ignore error. We would not be able to distinguish the error \u0026 success case, but we are guaranteed to query the part-critical flag.\n\nBoth cases are not ideal.\n\nI think we either, separate the two methods, so that both methods can have different error conditions.\nOr define `part_type` to some fixed size buffer, and require the firmware to somehow always fit their result within the buffer len. In other words, require the method to never fail with buffer_too_small",
+      "parentUuid": "e8a7881f_cd0124cb",
+      "revId": "a4d1b71baab6906114c65ce005cfb06db55a165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99e7de70_92cb4a0f",
         "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
         "patchSetId": 1
