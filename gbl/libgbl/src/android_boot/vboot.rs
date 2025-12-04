@@ -101,8 +101,8 @@ pub(crate) fn into_verify_data<'a>(
 ///
 /// * On success, returns a tuple of (verification result, BootStateColor, is_unlocked).
 /// * Returns an error if verification process failed and boot cannot continue.
-pub fn avb_verify_slot<'a, 'b, 'c: 'd, 'd>(
-    ops: &mut impl GblOps<'a, 'b>,
+pub fn avb_verify_slot<'a, 'c: 'd, 'd>(
+    ops: &mut impl GblOps<'a>,
     slot: Slot,
     partitions: &'d mut PartitionsToVerify<'c>,
 ) -> Result<(SlotVerifyData<'d>, VerificationStatus, bool)> {
@@ -255,8 +255,8 @@ pub fn avb_verify_slot<'a, 'b, 'c: 'd, 'd>(
 /// Used only by the DEV GBL to boot the device even if a critical AVB error is encountered,
 /// by using a custom precompiled vbmeta image to work around on-device issues.
 #[cfg(feature = "gbl_dev")]
-pub fn avb_fake_verify_slot<'a, 'b, 'c: 'd, 'd>(
-    ops: &mut impl GblOps<'a, 'b>,
+pub fn avb_fake_verify_slot<'a, 'c: 'd, 'd>(
+    ops: &mut impl GblOps<'a>,
     slot: Slot,
     partitions: &'d mut PartitionsToVerify<'c>,
 ) -> Result<(SlotVerifyData<'d>, VerificationStatus, bool)> {
