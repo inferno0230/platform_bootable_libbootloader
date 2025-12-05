@@ -18,6 +18,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd9afbe_7b147a1d",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T17:59:59Z",
+      "side": 1,
+      "message": "It\u0027s better to add to this CL and avoid incrementing the revision more than once. I\u0027ll change it to `WriteLockState`.",
+      "parentUuid": "860aee38_d4701ad4",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "356f030e_90e5e5d0",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T17:59:59Z",
+      "side": 1,
+      "message": "It\u0027s better to make that change in this CL and avoid incrementing the revision more than once. I\u0027ll change to `WriteLockState`.",
+      "parentUuid": "860aee38_d4701ad4",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3346a90a_f567cf55",
@@ -31,6 +67,24 @@
       "writtenOn": "2025-12-05T04:16:23Z",
       "side": 1,
       "message": "In the footer of this file, we have reference-style link definitions to make cross-linking methods easier. This also helps us stay within the 80-character line limit, which the file currently follows (except in more complex cases like tables or code blocks). Do you think we can continue using the same approach?\n\n---\n\nI think we should agree on markdown formatting rules and start using a commonly-configured formatter such as [`mdformat`](https://github.com/hukkin/mdformat) or something similar. If 80 characters per line feels too restrictive, I think 100 would be also reasonable. I checked `edk2` and it doesn\u0027t look they strictly follow 80, so we should be able as well.\n\nCC: @dpursell@google.com",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1f9cdf_83bb58a6",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T17:59:59Z",
+      "side": 1,
+      "message": "Interesting. When I had pandoc compile the documentation to html, the links were not working for me until I made these changes. I\u0027m not sure what\u0027s happening with that.",
+      "parentUuid": "3346a90a_f567cf55",
       "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -106,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef2a14a2_654b2115",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T17:59:59Z",
+      "side": 1,
+      "message": "Markdown mode in Emacs does this automatically. I\u0027m not familiar enough with markdown to write it out correctly by hand, so I have markdown mode handle formatting, hyperlinks, and tables.",
+      "parentUuid": "c77f75eb_386a2a9c",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cd7775f_f55a65a1",
         "filename": "gbl/efi/src/ops.rs",
         "patchSetId": 5
@@ -134,6 +206,24 @@
       "writtenOn": "2025-12-05T04:16:23Z",
       "side": 1,
       "message": "nit: `r#type` is a bit ugly. Could we use `lock_type` to avoid that?",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4c6df3_bdc02e09",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T17:59:59Z",
+      "side": 1,
+      "message": "Will change",
+      "parentUuid": "58404314_fa4981e4",
       "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
