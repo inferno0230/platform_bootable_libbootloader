@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82fc1290_c0554c91",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-05T17:52:14Z",
+      "side": 1,
+      "message": "From reading the doc, they seem to guard different things:\n\ndevice lock: allow booting unverified OS\ncritical lock: allow modifying bootloader related partitions/persistent storage.\n\nThe following statement seems to imply that android allow boot regardless of what critical lock status is:\n\n```\nOTAs should fail to update critical sections if the device is in lock critical state.\n```",
+      "parentUuid": "c821f9d0_7a51696b",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c77f75eb_386a2a9c",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 5
