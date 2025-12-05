@@ -130,6 +130,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf6fae1_c6a19d17",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T18:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3a5698a_89b27726",
+      "range": {
+        "startLine": 286,
+        "startChar": 19,
+        "endLine": 286,
+        "endChar": 34
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8453a874_9775dd60",
@@ -276,6 +300,30 @@
       "writtenOn": "2025-12-05T18:09:24Z",
       "side": 1,
       "message": "Oops I meant to delete this comment, ignore it I was misreading the API",
+      "parentUuid": "683b8051_fd83657e",
+      "range": {
+        "startLine": 322,
+        "startChar": 22,
+        "endLine": 322,
+        "endChar": 55
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a426ae_61ba7dcc",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T18:36:51Z",
+      "side": 1,
+      "message": "The visual similarity between \u0027state\u0027 and \u0027status\u0027 makes it an easy mistake to make. My trip through the thesaurus didn\u0027t provide any better synonyms, however.",
       "parentUuid": "683b8051_fd83657e",
       "range": {
         "startLine": 322,
