@@ -91,6 +91,64 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35cc642d_5de50a12",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T18:08:06Z",
+      "side": 1,
+      "message": "Good idea, added a note to http://b/445982328 to also look into markdown formatting style \u0026 tools",
+      "parentUuid": "3346a90a_f567cf55",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a5698a_89b27726",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T18:08:06Z",
+      "side": 1,
+      "message": "Might be worth linking to https://source.android.com/docs/core/architecture/bootloader/locking_unlocking here since it\u0027s not immediately clear what \"OEM unlocking\" means",
+      "range": {
+        "startLine": 286,
+        "startChar": 19,
+        "endLine": 286,
+        "endChar": 34
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8453a874_9775dd60",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T18:08:06Z",
+      "side": 1,
+      "message": "optional: it also may be worth noting that \"unlockable\" applies to both normal and critical unlock",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29837144_9fd72ef9",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 5
@@ -137,6 +195,110 @@
       "side": 1,
       "message": "From reading the doc, they seem to guard different things:\n\ndevice lock: allow booting unverified OS\ncritical lock: allow modifying bootloader related partitions/persistent storage.\n\nThe following statement seems to imply that android allow boot regardless of what critical lock status is:\n\n```\nOTAs should fail to update critical sections if the device is in lock critical state.\n```",
       "parentUuid": "c821f9d0_7a51696b",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca56a7a_89483894",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T18:08:06Z",
+      "side": 1,
+      "message": "\u003e We can treat unlocked_critical as superset of unlocked, so once unlocked_critical is reported, GBL ignores what unlocked flag is reported.\n\nLogically this makes more sense, but in practice I\u0027m worried this may introduce some subtle bugs.\n\nIn particular, modifying the `locked` state is what must trigger a wipe of all userdata, if we allow `unlocked_critical` to supersede `locked` I\u0027m wondering if something like this might potentially result:\n\n1. `locked \u003d false` -\u003e wipe userdata\n2. `locked_critical \u003d false`\n3. `locked \u003d true` -\u003e [possible bug] set the flag but don\u0027t wipe since `locked_critical` still says we\u0027re unlocked\n4. `locked_critical \u003d true` -\u003e oops, now we\u0027re locked but userdata never got wiped\n\nI don\u0027t know how likely this is, but we should be very careful about inconsistent lock states.",
+      "parentUuid": "c821f9d0_7a51696b",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e1c724_49088a6e",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T18:08:06Z",
+      "side": 1,
+      "message": "We should also address what devices should do here if they don\u0027t care about critical unlocking and just want a single unlock state (e.g. Fuchsia, or the comment thread in http://b/454270888#comment6)",
+      "range": {
+        "startLine": 316,
+        "startChar": 75,
+        "endLine": 317,
+        "endChar": 26
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683b8051_fd83657e",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T18:08:06Z",
+      "side": 1,
+      "message": "`GBL_EFI_AVB_DEVICE_STATUS_UNLOCKED_CRITICAL` should also fail in this case correct?",
+      "range": {
+        "startLine": 322,
+        "startChar": 22,
+        "endLine": 322,
+        "endChar": 55
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35073eef_71f93b97",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T18:08:06Z",
+      "side": 1,
+      "message": "One reason this is nice to put in the AVB protocol instead - the security implication of this lock should be documented as well. Any time the device lock is modified (in either direction) all userdata *must* be wiped, which usually requires a device-specific call into some secure-world firmware to rotate encryption keys i.e. something that GBL can\u0027t do generically itself.\n\nI don\u0027t remember what the latest is here, @dimorinny@google.com do you recall if we have or plan to have a specific protocol for userdata wipes, or should we just add language here that this protocol backend must wipe when the lock state changes?",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 78
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab47e80a_413c2177",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T18:08:06Z",
+      "side": 1,
+      "message": "optional: one way to explain this that helps me conceptually is that flashing when the critical lock is engaged should never brick a device - you can always get back into fastboot and re-flash no matter what you write to disk.\n\nWith the critical lock however, you can permanently brick a device by removing the ability to get back into fastboot. So it\u0027s just a safeguard for users, whereas the device lock is security load-bearing due to the userdata wipe properties.",
       "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -224,6 +386,75 @@
       "side": 1,
       "message": "Will change",
       "parentUuid": "58404314_fa4981e4",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e98bc4_15f1ed54",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T18:08:06Z",
+      "side": 1,
+      "message": "optional: the \"1\"/\"0\" return strings are more of an internal implementation of the fastboot protocol that the device-specific fastboot backend shouldn\u0027t have to know or care about. I would suggest using a bool or enum here instead and then internally we can convert to \"1\"/\"0\"",
+      "range": {
+        "startLine": 538,
+        "startChar": 8,
+        "endLine": 538,
+        "endChar": 77
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0899ce14_2e896067",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T18:08:06Z",
+      "side": 1,
+      "message": "This seems like an impossible state (unlocked \u003d true, unlockable \u003d false), maybe it doesn\u0027t matter for our test purposes since image verification doesn\u0027t actually care whether fastboot can unlock a device or not, but if it\u0027s feasible to mark it unlockable it seems like that would be a bit more consistent.",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 40
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e495e129_3ccc394e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T18:08:06Z",
+      "side": 1,
+      "message": "nit: \"secured\" is a bit of a loaded term, just because a device disables unlock doesn\u0027t mean it\u0027s secured (e.g. it might have dev keys or not implement the avb protocol at all for a dev build). I would lean towards something more specific to lockability e.g. Yes/No, Enabled/Disabled, Capable/Incapable, etc.",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 11
+      },
       "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
