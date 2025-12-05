@@ -23,6 +23,7 @@ use crate::{
     ops::GblOps,
     partition::RAW_PARTITION_NAME_LEN,
     slots::Slot,
+    device_tree::DeviceTreeComponentSource,
 };
 use arrayvec::ArrayString;
 use avb::SlotVerifyData;
@@ -280,6 +281,13 @@ impl LoadedImages<'_> {
                 _ => true,
             },
             BootImage::V4(_) => return true,
+        }
+    }
+
+    pub(crate) fn get_dtb_source(&self) -> DeviceTreeComponentSource {
+        match BootImage::parse(&self.boot_hdr[..]).unwrap() {
+            BootImage::V0(_) | BootImage::V1(_) | BootImage::V2(_) => return DeviceTreeComponentSource::Boot,
+            BootImage::V3(_) | BootImage::V4(_) => return DeviceTreeComponentSource::VendorBoot,
         }
     }
 }

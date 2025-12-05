@@ -255,12 +255,25 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
                 _ => remains,
             };
             if images.dtb.len() > 0 {
-                gbl_println!(ops, "Handling device tree from boot/vendor_boot");
+                let dtb_source = images.get_dtb_source();
+                match dtb_source {
+                    DeviceTreeComponentSource::Boot => {
+                        gbl_println!(ops, "Handling device tree from Boot");
+                    }
+                    DeviceTreeComponentSource::VendorBoot => {
+                        gbl_println!(ops, "Handling device tree from VendorBoot");
+                    }
+                    _ => {
+                        return Err(Error::Other(Some(
+                            "Invalid device tree source: expected Boot or VendorBoot",
+                            ))
+                            .into());
+                        }
+                }
                 remains = if FdtHeader::from_bytes_ref(images.dtb).is_ok() {
-                    gbl_println!(ops, "Device tree found in boot/vendor_boot");
                     components.append(
                         ops,
-                        DeviceTreeComponentSource::Boot,
+                        dtb_source,
                         DeviceTreeComponentType::DeviceTree,
                         images.dtb,
                         remains,
@@ -268,11 +281,11 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
                 } else if let Ok(table) = DtTableImage::from_bytes(images.dtb) {
                     gbl_println!(
                         ops,
-                        "Dttable with {} entries found in boot/vendor_boot",
+                        "Dttable with {} entries found",
                         table.entries_count()
                     );
                     components.append_from_dttable(
-                        DeviceTreeComponentSource::Boot,
+                        dtb_source,
                         DeviceTreeComponentType::DeviceTree,
                         &table,
                         remains,
