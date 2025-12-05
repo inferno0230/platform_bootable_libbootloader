@@ -171,6 +171,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d793273b_3a77306f",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T20:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8453a874_9775dd60",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29837144_9fd72ef9",
@@ -243,6 +261,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edf48551_07888c7d",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T20:13:12Z",
+      "side": 1,
+      "message": "I agree with David. The potential for bugs increases if there\u0027s any overlapping responsibility or implied toggling. We should make it very clear that the critical lock ONLY permits flashing raw block devices and modifying partition tables. Flashing existing partitions requires the device lock, and toggling the device lock wipes userdata.",
+      "parentUuid": "6ca56a7a_89483894",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72e1c724_49088a6e",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 5
@@ -254,6 +290,30 @@
       "writtenOn": "2025-12-05T18:08:06Z",
       "side": 1,
       "message": "We should also address what devices should do here if they don\u0027t care about critical unlocking and just want a single unlock state (e.g. Fuchsia, or the comment thread in http://b/454270888#comment6)",
+      "range": {
+        "startLine": 316,
+        "startChar": 75,
+        "endLine": 317,
+        "endChar": 26
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725b205b_a5532219",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T20:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72e1c724_49088a6e",
       "range": {
         "startLine": 316,
         "startChar": 75,
@@ -348,6 +408,30 @@
       "writtenOn": "2025-12-05T18:08:06Z",
       "side": 1,
       "message": "One reason this is nice to put in the AVB protocol instead - the security implication of this lock should be documented as well. Any time the device lock is modified (in either direction) all userdata *must* be wiped, which usually requires a device-specific call into some secure-world firmware to rotate encryption keys i.e. something that GBL can\u0027t do generically itself.\n\nI don\u0027t remember what the latest is here, @dimorinny@google.com do you recall if we have or plan to have a specific protocol for userdata wipes, or should we just add language here that this protocol backend must wipe when the lock state changes?",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 78
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2499e7_ab8865f6",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T20:13:12Z",
+      "side": 1,
+      "message": "I\u0027m torn. On the one hand, toggling the lock and wiping user data should be as close to an atomic operation as possible, and documenting that it\u0027s a required semantics of the API method achieves that. On the other hand, having a standalone `WipeUserdata` method that GBL calls when toggling the lock makes it **more** clear that wiping userdata is a thing firmware should do and centralizes the logic. It\u0027s easy to skip documentation for a method describing side effects, but harder to not implement a method at all.\n\nTentatively, the balance of correctness/complexity seems to tip towards adding a standalone data and making it GBL\u0027s responsibility to call when modifying the device lock. Will wait for Dmitrii to respond before making any changes.",
+      "parentUuid": "35073eef_71f93b97",
       "range": {
         "startLine": 911,
         "startChar": 0,
@@ -503,6 +587,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac807d4_db5fd549",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T20:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1e98bc4_15f1ed54",
+      "range": {
+        "startLine": 538,
+        "startChar": 8,
+        "endLine": 538,
+        "endChar": 77
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0899ce14_2e896067",
@@ -526,6 +634,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7062793c_58d8a043",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T20:13:12Z",
+      "side": 1,
+      "message": "Will fix.",
+      "parentUuid": "0899ce14_2e896067",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 40
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e495e129_3ccc394e",
@@ -539,6 +671,30 @@
       "writtenOn": "2025-12-05T18:08:06Z",
       "side": 1,
       "message": "nit: \"secured\" is a bit of a loaded term, just because a device disables unlock doesn\u0027t mean it\u0027s secured (e.g. it might have dev keys or not implement the avb protocol at all for a dev build). I would lean towards something more specific to lockability e.g. Yes/No, Enabled/Disabled, Capable/Incapable, etc.",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 11
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "379ddd85_eb641bce",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T20:13:12Z",
+      "side": 1,
+      "message": "Going with `Allowed` and `Prohibited`.",
+      "parentUuid": "e495e129_3ccc394e",
       "range": {
         "startLine": 169,
         "startChar": 4,
