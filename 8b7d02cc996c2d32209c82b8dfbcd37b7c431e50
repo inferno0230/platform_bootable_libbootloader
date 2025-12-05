@@ -480,6 +480,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04a39a25_c5d893bd",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T22:45:33Z",
+      "side": 1,
+      "message": "Good point, I think I agree that separating it out is better as it\u0027s more enforceable and harder to forget to do as you mentioned.\n\nI think as long as GBL is careful to always wipe first, then lock/unlock, we should be good (maybe we can even enforce this in the type system somehow). That way worst-case if something fails it just results in a spurious FDR but does not change the lock state, which is much better than the inverse.",
+      "parentUuid": "0e2499e7_ab8865f6",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 78
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab47e80a_413c2177",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 5
@@ -509,6 +533,24 @@
       "side": 1,
       "message": "Let me know what you think of the updated text.",
       "parentUuid": "ab47e80a_413c2177",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4309821e_d0cf004c",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T22:45:33Z",
+      "side": 1,
+      "message": "Nice I like that thanks, added just one last minor suggestion",
+      "parentUuid": "33ed801c_4d8f0500",
       "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f017d6_106b0c40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T22:45:33Z",
+      "side": 1,
+      "message": "This looks pretty good to me, thanks! +1 for now so others have a chance to check it over again and respond on open threads, but I think this is a really nice improvement",
+      "revId": "b7a9a0e30ad3c939dac78b65b01108285e94d407",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf4cd39_814e62fa",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T22:45:33Z",
+      "side": 1,
+      "message": "nit: I would say something like \"such that it could not be recovered via fastboot\" - the critical lock doesn\u0027t prevent flashing a bad kernel (which would prevent boot), just prevents destroying fastboot\u0027s ability to recover from a bad kernel.",
+      "range": {
+        "startLine": 915,
+        "startChar": 33,
+        "endLine": 915,
+        "endChar": 48
+      },
+      "revId": "b7a9a0e30ad3c939dac78b65b01108285e94d407",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84a9add_654479df",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-05T22:45:33Z",
+      "side": 1,
+      "message": "Same: re unlocked/unlockability consistency for the rest of the tests as well",
+      "range": {
+        "startLine": 690,
+        "startChar": 20,
+        "endLine": 690,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1cb5b12f_3fc8bf79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/vboot.rs",
+              "range": {
+                "startLine": 690,
+                "startChar": 0,
+                "endLine": 691,
+                "endChar": 0
+              },
+              "replacement": "                    is_unlockable: true\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b7a9a0e30ad3c939dac78b65b01108285e94d407",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
