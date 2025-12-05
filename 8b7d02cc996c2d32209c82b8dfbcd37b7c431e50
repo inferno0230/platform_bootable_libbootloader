@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "860aee38_d4701ad4",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-05T04:16:23Z",
+      "side": 1,
+      "message": "In AVB protocol we historically use `read/write` terminology (not `get/set`) following `libavb` AvbOps APIs. If you don\u0027t like this we can reconsider this as a separate change, but it\u0027s better to be consistent with existing conventions so use `WriteLockState`.",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3346a90a_f567cf55",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-05T04:16:23Z",
+      "side": 1,
+      "message": "In the footer of this file, we have reference-style link definitions to make cross-linking methods easier. This also helps us stay within the 80-character line limit, which the file currently follows (except in more complex cases like tables or code blocks). Do you think we can continue using the same approach?\n\n---\n\nI think we should agree on markdown formatting rules and start using a commonly-configured formatter such as [`mdformat`](https://github.com/hukkin/mdformat) or something similar. If 80 characters per line feels too restrictive, I think 100 would be also reasonable. I checked `edk2` and it doesn\u0027t look they strictly follow 80, so we should be able as well.\n\nCC: @dpursell@google.com",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29837144_9fd72ef9",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-05T04:16:23Z",
+      "side": 1,
+      "message": "We already have a reference link:\n\n```\n[boot_flow_orange]: https://source.android.com/docs/security/features/verifiedboot/boot-flow#unlocked-devices\n```\n\nDo you think we can re-name it into `[unlocked_devices]` and re-use it here improve raw md readability?",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c821f9d0_7a51696b",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-05T04:16:23Z",
+      "side": 1,
+      "message": "Could you please also put couple of sentences about how `unlocked` and `unlocked_critical` states relate to each other?\n\nI see couple of options on how GBL can handle them.\n\n1. We can treat them as separate states. In this case GBL should fail to boot if FW reported device is `locked` but `unlocked_critical`, since this state doesn\u0027t sound right and we better avoid booting something like this.\n2. We can treat `unlocked_critical` as superset of `unlocked`, so once `unlocked_critical` is reported, GBL ignores what `unlocked` flag is reported.\n\nThe second makes more sense to me. What do you think?",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c77f75eb_386a2a9c",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-05T04:16:23Z",
+      "side": 1,
+      "message": "Proposed `md` tables formatting makes it really hard to read/modify raw `md`. Did you use some tool to format it this way?",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd7775f_f55a65a1",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-05T04:16:23Z",
+      "side": 1,
+      "message": "Locking functionality is concentrated in the AVB protocol now, so I believe we should follow the same structure in `GblOps` and directly use `GblOps.avb_read_device_status` whenever we need to obtain the locked state / unlock capability in `libgbl`. This would let us keep as much logic as possible in UEFI-agnostic (`libgbl`) code, reducing integration effort for future `GblOps` implementations.\n\nTo make this possible, we’d need to migrate `GblOps.avb_read_device_status` away from the AVB-specific `AvbIoResult` return type. It might be a bit annoying change, but it\u0027s definitely useful and I believe it\u0027s a proper step forward.\n\nWhat do you think?\n\n---\n\nNote: I\u0027m ok to start with the current approach with TODO to reduce the scope of this CL.",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58404314_fa4981e4",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-05T04:16:23Z",
+      "side": 1,
+      "message": "nit: `r#type` is a bit ugly. Could we use `lock_type` to avoid that?",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

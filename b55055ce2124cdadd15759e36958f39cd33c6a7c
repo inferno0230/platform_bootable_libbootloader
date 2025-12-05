@@ -302,6 +302,24 @@
       "parentUuid": "905c3c73_9f26bb39",
       "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b76f8f0_9afab644",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-05T04:16:23Z",
+      "side": 1,
+      "message": "\u003e I\u0027m going to mark this thread as resolved. AVB is now the central authority on device locking and lockability.\n\nThanks Dov. We also had a related discussion with @yochiang@google.com offline. Agreed with this approach.",
+      "parentUuid": "cec0655d_478cea81",
+      "revId": "b55055ce2124cdadd15759e36958f39cd33c6a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
