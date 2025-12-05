@@ -107,6 +107,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4db97c_d329e39d",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T20:47:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35cc642d_5de50a12",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3a5698a_89b27726",
@@ -202,6 +220,24 @@
       "writtenOn": "2025-12-05T04:16:23Z",
       "side": 1,
       "message": "We already have a reference link:\n\n```\n[boot_flow_orange]: https://source.android.com/docs/security/features/verifiedboot/boot-flow#unlocked-devices\n```\n\nDo you think we can re-name it into `[unlocked_devices]` and re-use it here improve raw md readability?",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e37f23_d6286fb4",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T20:47:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29837144_9fd72ef9",
       "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -490,6 +526,24 @@
       "side": 1,
       "message": "Markdown mode in Emacs does this automatically. I\u0027m not familiar enough with markdown to write it out correctly by hand, so I have markdown mode handle formatting, hyperlinks, and tables.",
       "parentUuid": "c77f75eb_386a2a9c",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7efec69_a48498cf",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T20:47:38Z",
+      "side": 1,
+      "message": "Doing a first pass on the reference links, but I don\u0027t think I\u0027ve caught all the broken links, and the tables are difficult to undo.",
+      "parentUuid": "ef2a14a2_654b2115",
       "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
