@@ -357,6 +357,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb3f1c0c_ddb2882d",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-05T18:08:12Z",
+      "side": 1,
+      "message": "This seems like it would be good for a followup CL. Will postpone if you think that\u0027s reasonable.",
+      "parentUuid": "3cd7775f_f55a65a1",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58404314_fa4981e4",
         "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
         "patchSetId": 5
