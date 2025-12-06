@@ -313,6 +313,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "468a5dad_76512618",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-06T00:26:09Z",
+      "side": 1,
+      "message": "I hope the additional documentation clarifies that the locks are independent.",
+      "parentUuid": "edf48551_07888c7d",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72e1c724_49088a6e",
