@@ -16,6 +16,24 @@
       "message": "Could you please keep the log message:\n\n```\ngbl_println!(ops, \"Raw device tree found\");\n```\n\nWant to ensure we can track that from the serial logs.",
       "revId": "3120171610609380628e5582dcc16b3252384f53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d57e86_e1763218",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2025-12-06T05:12:37Z",
+      "side": 1,
+      "message": "Done. And I don\u0027t have permission to submit the commit, could you please help submit if it\u0027s OK for you?",
+      "parentUuid": "652461d8_e5ea8c9b",
+      "revId": "3120171610609380628e5582dcc16b3252384f53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
