@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b75e17b_b13c7a13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2025-12-06T03:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09d56283_aef12b8c",
+      "revId": "a107b6393f57e957d933e58a03527bb9d3da51fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dee184f_1e7071c3",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-12-05T15:20:12Z",
       "side": 1,
       "message": "I\u0027m a bit concerned about parsing boot headers again to identify the source. What do you think about extending `LoadedImages` with:\n\n```\n/// DTB source.\npub dtb_source: Option\u003cDeviceTreeComponentSource\u003e,\n```\n\nSo we can set it along with `images.dtb` when loading (we can treat the `vendor_kernel_boot` case as a `vendor_boot` source). In that case we could do something as simple as:\n\n```\nlet source \u003d images.dtb_source.unwrap();\ngbl_println!(ops, \"Handling device tree from {source}\");\n```\n\nin `load.rs` and pass the returned `source` into `components.append` or `components.append_from_dttable`. What do you think?",
+      "revId": "a107b6393f57e957d933e58a03527bb9d3da51fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b6d4fa_e35786ba",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2025-12-06T03:12:27Z",
+      "side": 1,
+      "message": "It\u0027s really good idea! The patchset has been updated.",
+      "parentUuid": "5dee184f_1e7071c3",
       "revId": "a107b6393f57e957d933e58a03527bb9d3da51fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
