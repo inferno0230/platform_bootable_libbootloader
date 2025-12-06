@@ -504,6 +504,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "beacd518_4742dd91",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-06T00:22:19Z",
+      "side": 1,
+      "message": "There\u0027s always my go-to solution for enforcing ordering between functions, where function A returns a ZST token with a restricted constructor and function B consumes it. It\u0027s probably good practice for GBL to check the unlockability before attempting to unlock and possibly saving a spurious wipe.\n\nTentative signature for `GBL_EFI_AVB_PROTOCOL.WipeUserdata()`:\n\n```\nEfiStatus WipeUserData(GblEfiAvbProtocol* Self);\n```\n\nIs there anything that should prevent a user data wipe? Does the device need to be unlockable, or do any other conditions need to be met?",
+      "parentUuid": "04a39a25_c5d893bd",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 78
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab47e80a_413c2177",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 5
