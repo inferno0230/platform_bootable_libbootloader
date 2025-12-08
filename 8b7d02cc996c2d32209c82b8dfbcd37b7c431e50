@@ -260,6 +260,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32691cf5_f6a96720",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-08T19:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a38aca1_2291020c",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c821f9d0_7a51696b",
@@ -381,6 +399,24 @@
       "side": 1,
       "message": "\u003e Please correct me if I\u0027m wrong, but wouldn\u0027t that imply that any OS we attempt to boot on such a device should be considered untrusted by definition, since bootloader partitions / GPT can be re-flashed?\n\nbootloader/firmware typically uses vendor specific verification. \"critical unlock\" simply let you flash bootloader partitions but doesn\u0027t necessarily disable the verification. Vendor can still mandate that verification regardless of critical lock status. IIUC this is the case for Q* ABL (at least for production pixel watch). I can critical unlock the device and modify any abl/xbl partition. But if my bootloader image is not signed it\u0027ll still brick, which suggests that critical lock only guards permission to flash, but doesn\u0027t mean no vendor verification.\n\n\u003e I agree this is the correct approach — we cannot treat a device as trustworthy if critical partitions / GPT can be modified.\n\nI would double check that. The Official doc specifically mentions:\n```\nOTAs should fail to update critical sections if the device is in lock critical state.\n```\nwhich suggests that if critical unlocked, android still expect the device to be able to boot normally to OTA and take a more thorough update including critical partitions. I think this would include the case of \"green\" booting because verification status can affect how OTA is performed. In other words, I think the following should be a valid scenario:\n\n* device locked -- AVB enforced.\n* critical unlocked -- OS OTA/fastboot can update bootloader, but image still subject to vendor verification",
       "parentUuid": "8fbe3cb9_7ac28288",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0c8b7a_1b60b96c",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-08T19:12:34Z",
+      "side": 1,
+      "message": "Given Yecheng\u0027s comment above, I\u0027m going to close this thread. The device and critical locks are independent.",
+      "parentUuid": "6e1374ee_d373e6db",
       "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -636,6 +672,30 @@
       "side": 1,
       "message": "\u003e do you recall if we have or plan to have a specific protocol for userdata wipes\n\nI don\u0027t think we discussed this before and I don\u0027t have any related plans, so it\u0027s good time to agree on the approach, thank you!\n\n\u003e Is there anything that should prevent a user data wipe? Does the device need to be unlockable, or do any other conditions need to be met?\n\nAndroid has a Factory Reset Protection (FRP) anti-theft security feature that requires the user to sign in with their Google account after a factory reset. However, this feature is not related to the bootloader, so I don’t think anything prevents us from performing a factory reset. As far as I understand, a user can always trigger it from Android settings or recovery without any restrictions.\n\n\u003e think as long as GBL is careful to always wipe first, then lock/unlock\n\nIf we successfully unlock the device Keymaster ROT is changed, so Android isn\u0027t bootable until factory reset is performed, so user data isn\u0027t compromised at least. But I agree that factory reset is better to be executed first and this is what some vendors already do.\n\nNote: Performing a factory reset in the bootloader is not the only option. Some vendors (including what we currently do in U-Boot for Cuttlefish) rely on recovery to handle the reset instead, by setting the BCB recovery field to `recovery\\n--wipe_data` and rebooting. I don\u0027t want GBL to encourage this approach for simplicity reasons, but if we ever decide to support it, having a dedicated `WipeUserData` would be useful. This way we could fall back to a recovery-based wipe when `EFI_UNSUPPORTED` is returned.",
       "parentUuid": "98becdd1_3a9e0e78",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 78
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b198bc13_4439fb48",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-08T19:12:34Z",
+      "side": 1,
+      "message": "It seems there\u0027s a reasonable consensus to add a `WipeUserData` method to AVB protocol. I can add the method to this CL without any problems, but unless other think it\u0027s unsafe I\u0027m going to push the idiomatic wrapper to a followup CL.",
+      "parentUuid": "737c8c98_3527e305",
       "range": {
         "startLine": 911,
         "startChar": 0,
