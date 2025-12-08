@@ -104,6 +104,24 @@
       "parentUuid": "de718232_16d446e2",
       "revId": "3b5bbfeabbee2977d215d48dc9bcc4bcbe8970c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2dcff9_4e1aefb9",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-08T22:27:21Z",
+      "side": 1,
+      "message": "OK I wrote up some thoughts in go/gbl-erase, TL;DR I am supportive of removing `vendor_erase`, but only if we also add a specific API for userdata wipe / FDR since right now that\u0027s the main use case for `vendor_erase`.\n\nI think it\u0027s reasonable to leave it in for now and we can come back separately to remove it if we decide to do so.",
+      "parentUuid": "8bb9b434_f665e8bc",
+      "revId": "3b5bbfeabbee2977d215d48dc9bcc4bcbe8970c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
