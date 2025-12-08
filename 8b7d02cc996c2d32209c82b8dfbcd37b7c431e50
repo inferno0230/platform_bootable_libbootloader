@@ -369,6 +369,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e1374ee_d373e6db",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-08T18:15:30Z",
+      "side": 1,
+      "message": "\u003e Please correct me if I\u0027m wrong, but wouldn\u0027t that imply that any OS we attempt to boot on such a device should be considered untrusted by definition, since bootloader partitions / GPT can be re-flashed?\n\nbootloader/firmware typically uses vendor specific verification. \"critical unlock\" simply let you flash bootloader partitions but doesn\u0027t necessarily disable the verification. Vendor can still mandate that verification regardless of critical lock status. IIUC this is the case for Q* ABL (at least for production pixel watch). I can critical unlock the device and modify any abl/xbl partition. But if my bootloader image is not signed it\u0027ll still brick, which suggests that critical lock only guards permission to flash, but doesn\u0027t mean no vendor verification.\n\n\u003e I agree this is the correct approach — we cannot treat a device as trustworthy if critical partitions / GPT can be modified.\n\nI would double check that. The Official doc specifically mentions:\n```\nOTAs should fail to update critical sections if the device is in lock critical state.\n```\nwhich suggests that if critical unlocked, android still expect the device to be able to boot normally to OTA and take a more thorough update including critical partitions. I think this would include the case of \"green\" booting because verification status can affect how OTA is performed. In other words, I think the following should be a valid scenario:\n\n* device locked -- AVB enforced.\n* critical unlocked -- OS OTA/fastboot can update bootloader, but image still subject to vendor verification",
+      "parentUuid": "8fbe3cb9_7ac28288",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72e1c724_49088a6e",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 5
