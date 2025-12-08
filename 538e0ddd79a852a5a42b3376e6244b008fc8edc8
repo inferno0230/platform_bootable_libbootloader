@@ -33,6 +33,24 @@
       "message": "Is there a relatively easy way to add a unittest for this behavior? Seems like something that would be easy to break in a future refactor otherwise.\n\nIf this test would require a ton of refactoring though maybe just a comment here to explicitly call out why we\u0027re doing this.",
       "revId": "538e0ddd79a852a5a42b3376e6244b008fc8edc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54456548_816c2e57",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-08T19:25:46Z",
+      "side": 1,
+      "message": "Done. Added a unittests and also comment.",
+      "parentUuid": "3422423b_b1650731",
+      "revId": "538e0ddd79a852a5a42b3376e6244b008fc8edc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
