@@ -68,6 +68,24 @@
       "parentUuid": "fc2329d2_55641825",
       "revId": "3b5bbfeabbee2977d215d48dc9bcc4bcbe8970c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de718232_16d446e2",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-08T15:16:02Z",
+      "side": 1,
+      "message": "Would we be using `vendor_erase` outside of `fastboot-erase`? Could other GBL tasks also call `vendor_erase` to erase partitions?",
+      "parentUuid": "7e459f4f_dd7543a2",
+      "revId": "3b5bbfeabbee2977d215d48dc9bcc4bcbe8970c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
