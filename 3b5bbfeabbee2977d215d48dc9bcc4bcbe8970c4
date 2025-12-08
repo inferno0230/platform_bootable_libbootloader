@@ -86,6 +86,24 @@
       "parentUuid": "7e459f4f_dd7543a2",
       "revId": "3b5bbfeabbee2977d215d48dc9bcc4bcbe8970c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb9b434_f665e8bc",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-08T18:21:08Z",
+      "side": 1,
+      "message": "Good questions, I think this actually ties into some other open questions on https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3867254/comment/35073eef_71f93b97/, I think I\u0027ll write up a quick doc to discuss options",
+      "parentUuid": "de718232_16d446e2",
+      "revId": "3b5bbfeabbee2977d215d48dc9bcc4bcbe8970c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
