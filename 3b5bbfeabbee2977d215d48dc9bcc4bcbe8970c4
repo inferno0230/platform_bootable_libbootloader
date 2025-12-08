@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efffa92a_edddfa69",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-08T07:45:38Z",
+      "side": 1,
+      "message": "nit: The UEFI spec typically right-aligns `*` in argument definitions (see [example](https://uefi.org/specs/UEFI/2.10/13_Protocols_Media_Access.html#efi-load-file-protocol-loadfile)). Fastboot protocol doc currently doesn\u0027t follow this convention, so if we want consistency, we should update the whole document in a separate patch rather than mixing it into this change.",
+      "revId": "3b5bbfeabbee2977d215d48dc9bcc4bcbe8970c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd3f57d_73fc64f6",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-08T07:45:38Z",
+      "side": 1,
+      "message": "Should we also update unsafe doc to reflect the pointed string is guaranteed to be null terminated?",
+      "revId": "3b5bbfeabbee2977d215d48dc9bcc4bcbe8970c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2329d2_55641825",
+        "filename": "gbl/libefi_types/include/uefi/protocols/gbl_efi_fastboot_protocol.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-08T07:45:38Z",
+      "side": 1,
+      "message": "I\u0027m sorry if this has already been discussed, but do we still need `vendor_erase` given the current flexibility of `command_exec`? It provides a more specific API — only called when the entire partition is being erased — and passing the partition name is convenient, but `GblEfiFastbootEraseAction` seems like a subset of `GblEfiFastbootCommandExecResult` to me, so we should be able to drop it entirely?\n\nCC: @sergiip@google.com @dpursell@google.com",
+      "revId": "3b5bbfeabbee2977d215d48dc9bcc4bcbe8970c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
