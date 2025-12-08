@@ -244,6 +244,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a38aca1_2291020c",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-08T17:54:20Z",
+      "side": 1,
+      "message": "Updated code still has a duplicated link, so unresolving this comment to ensure the fix isn\u0027t getting stuck in your local tree",
+      "parentUuid": "11e37f23_d6286fb4",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c821f9d0_7a51696b",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 5
@@ -327,6 +345,24 @@
       "side": 1,
       "message": "I hope the additional documentation clarifies that the locks are independent.",
       "parentUuid": "edf48551_07888c7d",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fbe3cb9_7ac28288",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-08T17:54:20Z",
+      "side": 1,
+      "message": "\u003e critical lock: allow modifying bootloader related partitions/persistent storage\n\nPlease correct me if I\u0027m wrong, but wouldn\u0027t that imply that any OS we attempt to boot on such a device should be considered untrusted by definition, since bootloader partitions / GPT can be re-flashed?\n\n---\n\nBased on the proposed documentation change, transitioning `critical_locked` causes a boot state change (`green` \u003c-\u003e `orange`), meaning a factory reset must take place. Otherwise, the device becomes unbootable since RoT is affected. I agree this is the correct approach — we cannot treat a device as trustworthy if critical partitions / GPT can be modified.\n\nGiven that, `critical_locked \u003d false` should always imply `device_locked \u003d false`, otherwise we could end up with a state like `device_locked \u003d true, critical_locked \u003d false`, which doesn\u0027t seem meaningful?",
+      "parentUuid": "468a5dad_76512618",
       "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -558,6 +594,30 @@
       "side": 1,
       "message": "That seems reasonable to me, thanks!\n\n\u003e  Is there anything that should prevent a user data wipe? Does the device need to be unlockable, or do any other conditions need to be met?\n\nGood question, no the user should always be able to wipe and perform an FDR if they want, there are no restrictions on this action.",
       "parentUuid": "beacd518_4742dd91",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 911,
+        "endChar": 78
+      },
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737c8c98_3527e305",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-08T17:54:20Z",
+      "side": 1,
+      "message": "\u003e do you recall if we have or plan to have a specific protocol for userdata wipes\n\nI don\u0027t think we discussed this before and I don\u0027t have any related plans, so it\u0027s good time to agree on the approach, thank you!\n\n\u003e Is there anything that should prevent a user data wipe? Does the device need to be unlockable, or do any other conditions need to be met?\n\nAndroid has a Factory Reset Protection (FRP) anti-theft security feature that requires the user to sign in with their Google account after a factory reset. However, this feature is not related to the bootloader, so I don’t think anything prevents us from performing a factory reset. As far as I understand, a user can always trigger it from Android settings or recovery without any restrictions.\n\n\u003e think as long as GBL is careful to always wipe first, then lock/unlock\n\nIf we successfully unlock the device Keymaster ROT is changed, so Android isn\u0027t bootable until factory reset is performed, so user data isn\u0027t compromised at least. But I agree that factory reset is better to be executed first and this is what some vendors already do.\n\nNote: Performing a factory reset in the bootloader is not the only option. Some vendors (including what we currently do in U-Boot for Cuttlefish) rely on recovery to handle the reset instead, by setting the BCB recovery field to `recovery\\n--wipe_data` and rebooting. I don\u0027t want GBL to encourage this approach for simplicity reasons, but if we ever decide to support it, having a dedicated `WipeUserData` would be useful. This way we could fall back to a recovery-based wipe when `EFI_UNSUPPORTED` is returned.",
+      "parentUuid": "98becdd1_3a9e0e78",
       "range": {
         "startLine": 911,
         "startChar": 0,

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72534652_31d7babb",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-08T17:54:20Z",
+      "side": 1,
+      "message": "`GBL_EFI_AVB_SET_LOCK_STATE` -\u003e `GBL_EFI_AVB_WRITE_LOCK_STATE`",
+      "revId": "a048baffde10b59a3c60dde4f99bda9cc28b7923",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4632fbdd_ac0ad6eb",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-08T17:54:20Z",
+      "side": 1,
+      "message": "nit: redundant empty line? If you want to separate the p",
+      "fixSuggestions": [
+        {
+          "fixId": "b7113bfb_74e7b06c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 316,
+                "startChar": 0,
+                "endLine": 317,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a048baffde10b59a3c60dde4f99bda9cc28b7923",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b444e6bc_8d460fe9",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-08T17:54:20Z",
+      "side": 1,
+      "message": "`GBL_EFI_AVB_SET_LOCK_STATE` -\u003e `GBL_EFI_AVB_WRITE_LOCK_STATE`",
+      "revId": "a048baffde10b59a3c60dde4f99bda9cc28b7923",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
