@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2acb4697_1789f999",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T21:25:24Z",
+      "side": 1,
+      "message": "This is helpful thanks. I really wish we could do `locked` and `locked-critical` instead, it feels so much more intuitive, but I think that ship has sailed unfortunately :(",
+      "range": {
+        "startLine": 297,
+        "startChar": 17,
+        "endLine": 297,
+        "endChar": 32
+      },
+      "revId": "82a1e73855a07a48e20492d63ac234b86191b37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
