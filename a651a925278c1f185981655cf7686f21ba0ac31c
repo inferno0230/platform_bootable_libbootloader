@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d386938b_cbf64b66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-12-09T11:08:18Z",
+      "side": 1,
+      "message": "Note: `GblOps` was touched, so a lot of changes is removing second lifetime that is not needed anymore.",
+      "revId": "a651a925278c1f185981655cf7686f21ba0ac31c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

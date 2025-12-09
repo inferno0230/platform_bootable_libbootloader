@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad37c38_176755f0",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-12-09T11:08:18Z",
+      "side": 1,
+      "message": "I think current version of this function doesn\u0027t make sense to keep.\nMight be worth just calling inner function and dealing with result.\n\nI\u0027m not sure about usefulness of returning Ok(None). It used cases below it seems to panic since it is just unwrapped. I\u0027m considering to removing this function and handling `Error::NotFound` same as other errors instead of panicking.",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 1
+      },
+      "revId": "1afbfe779a296ad02bc1dae7254ec881ff17afeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
