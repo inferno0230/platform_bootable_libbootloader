@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5590dd9d_368748ac",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T00:14:52Z",
+      "side": 1,
+      "message": "If I understand Yecheng\u0027s comment correctly, we now believe this not to be the case correct? i.e. critical unlock is completely independent of boot color and verified boot behavior",
+      "range": {
+        "startLine": 313,
+        "startChar": 28,
+        "endLine": 315,
+        "endChar": 36
+      },
+      "revId": "570baf419f00d719183047eebfe74c858a06581e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce565453_f4522e4a",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T00:14:52Z",
+      "side": 1,
+      "message": "nit: it looks like we\u0027re right-justifying the pointer in the UEFI docs for consistency with upstream",
+      "range": {
+        "startLine": 887,
+        "startChar": 27,
+        "endLine": 887,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "86a5ea66_272df094",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 887,
+                "startChar": 0,
+                "endLine": 888,
+                "endChar": 0
+              },
+              "replacement": "    IN GBL_EFI_AVB_PROTOCOL *Self,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "570baf419f00d719183047eebfe74c858a06581e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7abe96_735582d3",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T00:14:52Z",
+      "side": 1,
+      "message": "The more important thing here is that unlocked allows boot unverified OS images, system modifications are more of a device choice and can probably be omitted here (more detail below)",
+      "range": {
+        "startLine": 932,
+        "startChar": 29,
+        "endLine": 932,
+        "endChar": 63
+      },
+      "revId": "570baf419f00d719183047eebfe74c858a06581e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7994de71_5ad5a9c7",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T00:14:52Z",
+      "side": 1,
+      "message": "IIUC this is actually a device-specific choice - we could probably stand to think about this a little more closely as well, but I think plenty of devices allow flashing the system partitions (boot, vbmeta, etc) even when locked.\n\nThis is not considered a security risk because verified boot will refuse to boot any non-prod-signed images when locked, so even if someone flashes a malicious image to the device it will just refuse to boot rather than putting any userdata at risk.\n\nAllowing flash while locked can also be useful for dev-keyed devices, e.g. for smart displays on Fuchsia we run all our devices locked, even at developer desks, because certain functionality is intentionally disabled in unlocked mode for security purposes. This isn\u0027t generally how Android operates I don\u0027t think, but for us it\u0027s critical to be able to flash without unlocking first.\n\nThat said, some devices do choose to prohibit flashing anything in locked mode, which is totally fine as well. But it should be a device decision which partitions are protected by lock state, if any, rather than mandated by GBL.",
+      "range": {
+        "startLine": 940,
+        "startChar": 73,
+        "endLine": 941,
+        "endChar": 59
+      },
+      "revId": "570baf419f00d719183047eebfe74c858a06581e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f4d0e01_f5decbf0",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T00:14:52Z",
+      "side": 1,
+      "message": "nit: this is a bit strange, typically in Rust I would expect `Result\u003c()\u003e` for a function that doesn\u0027t actually care about the string.\n\nI do see how this makes our `match` statement in `flashing()` a bit cleaner, but IMO that\u0027s internal implementation detail of this module, and it\u0027s better to provide a cleaner public API if possible.",
+      "range": {
+        "startLine": 536,
+        "startChar": 8,
+        "endLine": 536,
+        "endChar": 32
+      },
+      "revId": "570baf419f00d719183047eebfe74c858a06581e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
