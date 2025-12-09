@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d86bbf3_3e3073ff",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-09T16:18:34Z",
+      "side": 1,
+      "message": "`GBL_EFI_AVB_LOCK_STATE_UNLOCKED` -\u003e `GBL_EFI_AVB_LOCK_STATE_LOCKED`",
+      "fixSuggestions": [
+        {
+          "fixId": "c5b77c4d_f015d38f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 932,
+                "startChar": 0,
+                "endLine": 933,
+                "endChar": 0
+              },
+              "replacement": "##### GBL_EFI_AVB_LOCK_STATE_LOCKED\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03512d511c5883e118c3f0d978abea0b76310cac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a85c1577_313b3edf",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-09T16:18:34Z",
+      "side": 1,
+      "message": "We should also mention that it is the responsibility of the FW implementation to display the appropriate UI dialog and obtain user confirmation before unlocking the device, similar to how it is described in the [`AvbProtocol.handle_verification_result`](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/docs/gbl_efi_avb_protocol.md;l\u003d829) documentation.",
+      "revId": "03512d511c5883e118c3f0d978abea0b76310cac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

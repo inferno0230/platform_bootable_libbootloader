@@ -421,6 +421,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed6e96d_a0ebec0f",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-09T16:18:34Z",
+      "side": 1,
+      "message": "\u003e IIUC this is the case for Q* ABL (at least for production pixel watch)\n\nYes, as far as I can see, the critical lock status isn’t used as an input for RoT in Q ABL, so it doesn’t cause an orange boot mode shift or a factory reset when changed.\n\n\u003e which suggests that critical lock only guards permission to flash, but doesn\u0027t mean no vendor verification\n\nOne important detail is that current Q ABL checks the device lock status before the critical lock. So if the device is locked, critical partitions are also cannot be flashed regardless of the critical lock state.\n\n\u003e Given Yecheng\u0027s comment above, I\u0027m going to close this thread\n\nSorry for a bit of a mess, and thanks for your patience.",
+      "parentUuid": "8f0c8b7a_1b60b96c",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72e1c724_49088a6e",
@@ -836,6 +854,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83d2df4_cc7a1611",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-09T16:18:34Z",
+      "side": 1,
+      "message": "Thanks, this works for me.",
+      "parentUuid": "f7efec69_a48498cf",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cd7775f_f55a65a1",
@@ -867,6 +903,24 @@
       "side": 1,
       "message": "This seems like it would be good for a followup CL. Will postpone if you think that\u0027s reasonable.",
       "parentUuid": "3cd7775f_f55a65a1",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c3588f_cd65f9c2",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-09T16:18:34Z",
+      "side": 1,
+      "message": "I\u0027m agree. Could you please add a quick TODO to make sure we do not miss this?",
+      "parentUuid": "cb3f1c0c_ddb2882d",
       "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
