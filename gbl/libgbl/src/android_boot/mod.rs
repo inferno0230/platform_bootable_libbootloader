@@ -255,21 +255,24 @@ pub fn android_load_verify_fixup<'a, 'b, 'c>(
                 _ => remains,
             };
             if images.dtb.len() > 0 {
-                let source = images.dtb_source.unwrap();
-                gbl_println!(ops, "Handling device tree from {source}");
+                gbl_println!(ops, "Handling device tree from boot/vendor_boot");
                 remains = if FdtHeader::from_bytes_ref(images.dtb).is_ok() {
-                    gbl_println!(ops, "Raw device tree found");
+                    gbl_println!(ops, "Device tree found in boot/vendor_boot");
                     components.append(
                         ops,
-                        source,
+                        DeviceTreeComponentSource::Boot,
                         DeviceTreeComponentType::DeviceTree,
                         images.dtb,
                         remains,
                     )?
                 } else if let Ok(table) = DtTableImage::from_bytes(images.dtb) {
-                    gbl_println!(ops, "Dttable with {} entries found", table.entries_count());
+                    gbl_println!(
+                        ops,
+                        "Dttable with {} entries found in boot/vendor_boot",
+                        table.entries_count()
+                    );
                     components.append_from_dttable(
-                        source,
+                        DeviceTreeComponentSource::Boot,
                         DeviceTreeComponentType::DeviceTree,
                         &table,
                         remains,
