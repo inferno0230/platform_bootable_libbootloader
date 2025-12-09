@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37cc76c9_9e0bb32b",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T18:42:00Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 945,
+        "startChar": 12,
+        "endLine": 945,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e9fc19d8_ee562a5c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 945,
+                "startChar": 0,
+                "endLine": 946,
+                "endChar": 0
+              },
+              "replacement": "obtain user consent before unlocking the device.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8b8333994f5eb0a575456b432b98af9fea1d93e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63505a85_71793c67",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T18:42:00Z",
+      "side": 1,
+      "message": "nit: update docs to match new return type",
+      "range": {
+        "startLine": 536,
+        "startChar": 7,
+        "endLine": 536,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b67a43d5_4576e203",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfastboot/src/lib.rs",
+              "range": {
+                "startLine": 536,
+                "startChar": 0,
+                "endLine": 537,
+                "endChar": 0
+              },
+              "replacement": "    /// Ok(()) if call succeeded, Err on error.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8b8333994f5eb0a575456b432b98af9fea1d93e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
