@@ -1,0 +1,325 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0d52e4_b4bf3298",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T17:48:02Z",
+      "side": 1,
+      "message": "nit: finish comment",
+      "fixSuggestions": [
+        {
+          "fixId": "d243add1_1bbfa9de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 185,
+                "startChar": 0,
+                "endLine": 186,
+                "endChar": 0
+              },
+              "replacement": "    /// Placeholder for Fuchsia when the \"fuchsia\" feature is not enabled.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c2cc1b705ac5fd121af163138e6fd5c6c19e3993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8705ebdb_0e756e6f",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T17:48:02Z",
+      "side": 1,
+      "message": "optional: it may be worth creating a small struct for this now to name the pieces, since some of the usage sites are in different parts of the file it seems like it would be easy to mistake this order",
+      "range": {
+        "startLine": 191,
+        "startChar": 38,
+        "endLine": 191,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ced27ef6_102253af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "\n/// Contains the split components of a loaded Android image.\n#[derive(Debug, PartialEq)]\npub struct AndroidLoadedImages\u003c\u0027a\u003e {\n    /// The ramdisk image.\n    pub ramdisk: \u0026\u0027a [u8],\n    /// The fdt (Flattened Device Tree) image.\n    pub fdt: \u0026\u0027a [u8],\n    /// The kernel image.\n    pub kernel: \u0026\u0027a [u8],\n    /// The remaining unused portion of the buffer.\n    pub unused: \u0026\u0027a mut [u8],\n}\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "    /// Splits the given buffer into `AndroidLoadedImages` according to layout if self\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": "    ) -\u003e Option\u003cAndroidLoadedImages\u003c\u0027a\u003e\u003e {\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 220,
+                "startChar": 0,
+                "endLine": 221,
+                "endChar": 0
+              },
+              "replacement": "        Some(AndroidLoadedImages { ramdisk, fdt, kernel, unused })\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 234,
+                "startChar": 0,
+                "endLine": 235,
+                "endChar": 0
+              },
+              "replacement": "    /// Splits the given buffer into `AndroidLoadedImages` according to layout info in\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "    ) -\u003e Option\u003cAndroidLoadedImages\u003c\u0027a\u003e\u003e {\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 791,
+                "startChar": 0,
+                "endLine": 792,
+                "endChar": 0
+              },
+              "replacement": "        let AndroidLoadedImages { ramdisk, fdt, kernel, .. } \u003d\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1087,
+                "startChar": 0,
+                "endLine": 1087,
+                "endChar": 0
+              },
+              "replacement": "        let dry_run_loaded \u003d dry_run_loaded?;\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1088,
+                "startChar": 0,
+                "endLine": 1091,
+                "endChar": 0
+              },
+              "replacement": "            StageDataType::LoadedRamdisk \u003d\u003e dry_run_loaded.ramdisk,\n            StageDataType::LoadedFdt \u003d\u003e dry_run_loaded.fdt,\n            StageDataType::LoadedKernel \u003d\u003e dry_run_loaded.kernel,\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1218,
+                "startChar": 0,
+                "endLine": 1219,
+                "endChar": 0
+              },
+              "replacement": "                let AndroidLoadedImages { ramdisk, fdt, kernel, .. } \u003d\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c2cc1b705ac5fd121af163138e6fd5c6c19e3993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77eb7124_cbac21b2",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T17:48:02Z",
+      "side": 1,
+      "message": "nit: slightly cleaner might be\n\n```\nif self.take_download().is_some() {\n```",
+      "range": {
+        "startLine": 894,
+        "startChar": 8,
+        "endLine": 894,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7332963b_6ec95b43",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 894,
+                "startChar": 0,
+                "endLine": 895,
+                "endChar": 0
+              },
+              "replacement": "        if self.take_download().is_some() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c2cc1b705ac5fd121af163138e6fd5c6c19e3993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee120cd_8dadf1dc",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T17:48:02Z",
+      "side": 1,
+      "message": "optional nit: can we move the `?` here rather than repeating it in each case below?",
+      "range": {
+        "startLine": 1086,
+        "startChar": 70,
+        "endLine": 1086,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7b995f45_95db9b63",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1086,
+                "startChar": 0,
+                "endLine": 1087,
+                "endChar": 0
+              },
+              "replacement": "            .ok_or(\"No images loaded, Please run \\\"oem gbl-dry-run\\\"\")?;\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1088,
+                "startChar": 0,
+                "endLine": 1091,
+                "endChar": 0
+              },
+              "replacement": "            StageDataType::LoadedRamdisk \u003d\u003e dry_run_loaded.0,\n            StageDataType::LoadedFdt \u003d\u003e dry_run_loaded.1,\n            StageDataType::LoadedKernel \u003d\u003e dry_run_loaded.2,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c2cc1b705ac5fd121af163138e6fd5c6c19e3993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c4345c_f9ff7bef",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T17:48:02Z",
+      "side": 1,
+      "message": "Let\u0027s document this feature in https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/docs/gbl_fastboot.md, it\u0027s very cool but if we just leave it in the code with no docs nobody will ever find it and use it",
+      "revId": "c2cc1b705ac5fd121af163138e6fd5c6c19e3993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4631c11c_552f4a30",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T17:48:02Z",
+      "side": 1,
+      "message": "What happens with boot items in this case? e.g. if I do something like:\n\n```\n$ fastboot oem gbl-add-cmdline foo\u003dbar\n$ fastboot oem gbl-dry-run\n$ fastboot continue\n```\n\nDoes `foo\u003dbar` make it into the `fastboot continue` or are the boot items consumed by the dry-run?\n\nI\u0027m not sure I have a preference either way what the behavior is, whatever you think makes more sense is fine, but it should be documented somewhere since this might cause confusion.",
+      "range": {
+        "startLine": 1217,
+        "startChar": 0,
+        "endLine": 1219,
+        "endChar": 87
+      },
+      "revId": "c2cc1b705ac5fd121af163138e6fd5c6c19e3993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801e1672_0036b644",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T17:48:02Z",
+      "side": 1,
+      "message": "optional: WDYT about making this a subcommand of `gbl-dry-run` instead to make it clear that these must work together? e.g.\n\n```\n$ fastboot oem gbl-dry-run\n$ fastboot oem gbl-dry-run stage kernel\n$ fastboot get_staged kernel.bin\n$ fastboot oem gbl-dry-run stage ramdisk\n... etc ...\n```\n\nIf that is too complicated then maybe modify the names here to indicate it\u0027s tied to dry-run, otherwise I think a command like `fastboot oem gbl-stage kernel` is a bit too generic and not clear what it\u0027s actually doing.",
+      "range": {
+        "startLine": 1228,
+        "startChar": 13,
+        "endLine": 1228,
+        "endChar": 22
+      },
+      "revId": "c2cc1b705ac5fd121af163138e6fd5c6c19e3993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
