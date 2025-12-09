@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e00adca_132e4a4c",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-09T18:25:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d86bbf3_3e3073ff",
+      "revId": "03512d511c5883e118c3f0d978abea0b76310cac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a85c1577_313b3edf",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-12-09T16:18:34Z",
       "side": 1,
       "message": "We should also mention that it is the responsibility of the FW implementation to display the appropriate UI dialog and obtain user confirmation before unlocking the device, similar to how it is described in the [`AvbProtocol.handle_verification_result`](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/docs/gbl_efi_avb_protocol.md;l\u003d829) documentation.",
+      "revId": "03512d511c5883e118c3f0d978abea0b76310cac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e80d642_a9e92f5b",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-09T18:25:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a85c1577_313b3edf",
       "revId": "03512d511c5883e118c3f0d978abea0b76310cac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
