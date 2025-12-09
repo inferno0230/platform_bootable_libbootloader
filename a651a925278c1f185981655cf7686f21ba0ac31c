@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc265e1b_f1fb6cc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T18:39:16Z",
+      "side": 1,
+      "message": "This is great, getting rid of the additional lifetime alone makes this well worth it. Thank you!",
+      "revId": "a651a925278c1f185981655cf7686f21ba0ac31c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f4bcc2b_beaae5d6",
@@ -81,6 +98,175 @@
                 "endChar": 0
               },
               "replacement": "    Ok(GblEfiBootBuffer {\n        general, kernel: kernel?, ramdisk: ramdisk?, fdt: fdt?, pvmfw_data: pvmfw_data?,\n    })\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a651a925278c1f185981655cf7686f21ba0ac31c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8625947_a88c409f",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T18:39:16Z",
+      "side": 1,
+      "message": "optional: I think it might also be worth bumping the other lifetime names down to `\u0027a`, `\u0027b`, etc (unless `\u0027c` actually stood for something meaningful, but that doesn\u0027t seem to be the case here)\n\n(same for the other files in this CL)",
+      "range": {
+        "startLine": 403,
+        "startChar": 28,
+        "endLine": 403,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f6501eda_ad1830f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 403,
+                "startChar": 0,
+                "endLine": 404,
+                "endChar": 0
+              },
+              "replacement": "fn pvmfw_build_reference_dt\u003c\u0027a, \u0027b, T: AVFVerificationData\u003e(\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 405,
+                "startChar": 0,
+                "endLine": 406,
+                "endChar": 0
+              },
+              "replacement": "    output_buffer: \u0026\u0027b mut [u8],\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 407,
+                "startChar": 0,
+                "endLine": 408,
+                "endChar": 0
+              },
+              "replacement": ") -\u003e Result\u003c(usize, usize, \u0026\u0027b mut [u8])\u003e {\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 417,
+                "startChar": 0,
+                "endLine": 418,
+                "endChar": 0
+              },
+              "replacement": "fn write_ref_dt_properties\u003c\u0027a, T\u003e(\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 453,
+                "startChar": 0,
+                "endLine": 454,
+                "endChar": 0
+              },
+              "replacement": "pub fn avf_fixup_host_dt\u003c\u0027a, T\u003e(\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 527,
+                "startChar": 0,
+                "endLine": 528,
+                "endChar": 0
+              },
+              "replacement": "fn pvmfw_build_dice_handover\u003c\u0027a, \u0027b, T: AVFVerificationData\u003e(\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 529,
+                "startChar": 0,
+                "endLine": 530,
+                "endChar": 0
+              },
+              "replacement": "    output_buffer: \u0026\u0027b mut [u8],\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/avf.rs",
+              "range": {
+                "startLine": 532,
+                "startChar": 0,
+                "endLine": 533,
+                "endChar": 0
+              },
+              "replacement": ") -\u003e Result\u003c(usize, usize, \u0026\u0027b mut [u8])\u003e {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a651a925278c1f185981655cf7686f21ba0ac31c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b3b3c6_dd0b8a2b",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T18:39:16Z",
+      "side": 1,
+      "message": "Can we just delete the tests that exercise these functions? Potentially reducing them to smaller tests instead if we still need some inner functionality to be tested.",
+      "revId": "a651a925278c1f185981655cf7686f21ba0ac31c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e39de3a_966c8f27",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T18:39:16Z",
+      "side": 1,
+      "message": "I don\u0027t think we care about profiling for test-only functions, we can remove this.",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a781b022_3e2d64df",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "        copy_items_after_kernel(zbi_kernel, zbi_items)?;\n"
             }
           ]
         }

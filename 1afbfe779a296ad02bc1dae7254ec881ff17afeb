@@ -46,6 +46,30 @@
       },
       "revId": "1afbfe779a296ad02bc1dae7254ec881ff17afeb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2602a4_c1c3ce33",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-09T18:39:16Z",
+      "side": 1,
+      "message": "I think that makes sense, `gbl_get_boot_buffer()` is already doing all the heavy lifting, we might as well make that the one-stop function instead of adding a wrapper here.",
+      "parentUuid": "3ad37c38_176755f0",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 1
+      },
+      "revId": "1afbfe779a296ad02bc1dae7254ec881ff17afeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
