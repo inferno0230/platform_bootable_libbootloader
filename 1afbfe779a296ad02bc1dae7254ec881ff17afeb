@@ -22,6 +22,30 @@
       },
       "revId": "1afbfe779a296ad02bc1dae7254ec881ff17afeb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40304ba3_3fe7bdbe",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-09T18:29:57Z",
+      "side": 1,
+      "message": "Sounds reasonable. We can remove it.",
+      "parentUuid": "3ad37c38_176755f0",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 1
+      },
+      "revId": "1afbfe779a296ad02bc1dae7254ec881ff17afeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

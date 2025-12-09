@@ -16,6 +16,77 @@
       "message": "Note: `GblOps` was touched, so a lot of changes is removing second lifetime that is not needed anymore.",
       "revId": "a651a925278c1f185981655cf7686f21ba0ac31c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4bcc2b_beaae5d6",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-09T18:29:57Z",
+      "side": 1,
+      "message": "Can this be merged in to the above loop?",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 247,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ed6907b_ac3da17a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/utils.rs",
+              "range": {
+                "startLine": 235,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "    let [kernel, ramdisk, fdt, pvmfw_data] \u003d [\n"
+            },
+            {
+              "path": "gbl/efi/src/utils.rs",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": "        GBL_EFI_BOOT_BUFFER_TYPE_PVMFW_DATA,\n"
+            },
+            {
+              "path": "gbl/efi/src/utils.rs",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": "    .map(|v| get_boot_buffer_check(entry, v, 0));\n"
+            },
+            {
+              "path": "gbl/efi/src/utils.rs",
+              "range": {
+                "startLine": 247,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "    Ok(GblEfiBootBuffer {\n        general, kernel: kernel?, ramdisk: ramdisk?, fdt: fdt?, pvmfw_data: pvmfw_data?,\n    })\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a651a925278c1f185981655cf7686f21ba0ac31c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
