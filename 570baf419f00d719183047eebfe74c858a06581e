@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1912b9fb_e69b2364",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-09T00:57:10Z",
+      "side": 1,
+      "message": "Will remove this text.",
+      "parentUuid": "5590dd9d_368748ac",
+      "range": {
+        "startLine": 313,
+        "startChar": 28,
+        "endLine": 315,
+        "endChar": 36
+      },
+      "revId": "570baf419f00d719183047eebfe74c858a06581e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce565453_f4522e4a",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67dac6ce_6cf01667",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-09T00:57:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce565453_f4522e4a",
+      "range": {
+        "startLine": 887,
+        "startChar": 27,
+        "endLine": 887,
+        "endChar": 29
+      },
+      "revId": "570baf419f00d719183047eebfe74c858a06581e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e7abe96_735582d3",
@@ -78,6 +126,30 @@
       "writtenOn": "2025-12-09T00:14:52Z",
       "side": 1,
       "message": "The more important thing here is that unlocked allows boot unverified OS images, system modifications are more of a device choice and can probably be omitted here (more detail below)",
+      "range": {
+        "startLine": 932,
+        "startChar": 29,
+        "endLine": 932,
+        "endChar": 63
+      },
+      "revId": "570baf419f00d719183047eebfe74c858a06581e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0435bc5_5e1fe5b4",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-09T00:57:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e7abe96_735582d3",
       "range": {
         "startLine": 932,
         "startChar": 29,
@@ -111,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "574821ef_9b4bf204",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-09T00:57:10Z",
+      "side": 1,
+      "message": "Changing the text to indicate that it is booting unverified OS images that is gated by the device lock.",
+      "parentUuid": "7994de71_5ad5a9c7",
+      "range": {
+        "startLine": 940,
+        "startChar": 73,
+        "endLine": 941,
+        "endChar": 59
+      },
+      "revId": "570baf419f00d719183047eebfe74c858a06581e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f4d0e01_f5decbf0",
@@ -124,6 +220,30 @@
       "writtenOn": "2025-12-09T00:14:52Z",
       "side": 1,
       "message": "nit: this is a bit strange, typically in Rust I would expect `Result\u003c()\u003e` for a function that doesn\u0027t actually care about the string.\n\nI do see how this makes our `match` statement in `flashing()` a bit cleaner, but IMO that\u0027s internal implementation detail of this module, and it\u0027s better to provide a cleaner public API if possible.",
+      "range": {
+        "startLine": 536,
+        "startChar": 8,
+        "endLine": 536,
+        "endChar": 32
+      },
+      "revId": "570baf419f00d719183047eebfe74c858a06581e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c78c96_2acb4d7e",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-09T00:57:10Z",
+      "side": 1,
+      "message": "Adding a helper for `flashing_write_lock_state` is also going to be helpful for when we add `wipe_user_data()`.",
+      "parentUuid": "9f4d0e01_f5decbf0",
       "range": {
         "startLine": 536,
         "startChar": 8,
