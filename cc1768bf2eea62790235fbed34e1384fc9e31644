@@ -22,6 +22,30 @@
       },
       "revId": "cc1768bf2eea62790235fbed34e1384fc9e31644",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891c3d02_f27272b8",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-09T17:35:33Z",
+      "side": 1,
+      "message": "Yes rust async is very helpful in thees cases. Thanks for pointing me to it.",
+      "parentUuid": "15194ca4_e28591d3",
+      "range": {
+        "startLine": 1073,
+        "startChar": 12,
+        "endLine": 1073,
+        "endChar": 62
+      },
+      "revId": "cc1768bf2eea62790235fbed34e1384fc9e31644",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
