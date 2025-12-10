@@ -70,6 +70,30 @@
       },
       "revId": "1afbfe779a296ad02bc1dae7254ec881ff17afeb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e31058_8dea3c2f",
+        "filename": "gbl/efi/src/utils.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-12-10T10:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d2602a4_c1c3ce33",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 1
+      },
+      "revId": "1afbfe779a296ad02bc1dae7254ec881ff17afeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
