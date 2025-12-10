@@ -302,6 +302,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbc54623_31e72166",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-10T16:16:13Z",
+      "side": 1,
+      "message": "I was thinking that `zircon_verify_kernel_internal()` seems to be the load-bearing function here, so we should limit tests to that function instead of creating artificial test-only wrappers and testing those. I think we can keep the existing tests (most of them at least - tests that only check `copy_items_after_kernel()` behavior aren\u0027t useful anymore since that function never gets called) but they should call `zircon_verify_kernel_internal()` directly.",
+      "parentUuid": "3bcf1bc6_b88688b1",
+      "revId": "a651a925278c1f185981655cf7686f21ba0ac31c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e39de3a_966c8f27",
         "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
         "patchSetId": 6
