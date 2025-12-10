@@ -945,6 +945,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4eb48171_54012c22",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-10T08:24:54Z",
+      "side": 1,
+      "message": "Was on vacation, so sorry for the delayed comment right after you submitted this.\n\nI agree with Dmitrii, and I\u0027d also strongly suggest we make the naming here consistent:\n\n* rename `fastboot_get_lock_state` to `avb_read_lock_state` to match the naming of `avb_write_lock_state`\n* rename `fastboot_get_unlock_ability` to `avb_get_unlock_ability`",
+      "parentUuid": "f35353e2_f255cb48",
+      "revId": "8b7d02cc996c2d32209c82b8dfbcd37b7c431e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58404314_fa4981e4",
         "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
         "patchSetId": 5
