@@ -125,6 +125,7 @@ pub struct Ops<'a, 'b> {
     /// Expected to be optionally provided during `handle_loaded_os`.
     pub os_entry_point: Option<GblEfiOsEntryPoint>,
     pub base_sp: usize,
+    pause_fastboot: bool,
 }
 
 impl<'a, 'b> Ops<'a, 'b> {
@@ -143,6 +144,7 @@ impl<'a, 'b> Ops<'a, 'b> {
             os,
             os_entry_point: None,
             base_sp,
+            pause_fastboot: false,
         }
     }
 
@@ -951,14 +953,23 @@ impl<'a, 'b> GblOps<'b> for Ops<'a, 'b> {
             Err(Error::NotFound | Error::Unsupported) => {
                 use crate::utils::wait_key_stroke;
                 use core::time::Duration;
-                efi_println!(self.efi_entry, "Press 'f' to enter fastboot");
-                let pred = |key: efi_types::EfiInputKey| key.unicode_char == b'f' as _;
+                efi_println!(
+                    self.efi_entry,
+                    "Press 'f' to enter fastboot now, 'p' to enter fastboot after load."
+                );
+                let pred =
+                    |key: efi_types::EfiInputKey| b"pf".iter().any(|v| key.unicode_char == *v as _);
                 match wait_key_stroke(self.efi_entry, pred, Duration::from_secs(2)) {
-                    Ok(true) => {
-                        efi_println!(self.efi_entry, "'f' pressed");
-                        Ok(Some(OneShotBootMode::Bootloader))
+                    Ok(Some(v)) => {
+                        efi_println!(
+                            self.efi_entry,
+                            "{:?} pressed",
+                            char::from_u32(v.unicode_char.into()).unwrap_or('?')
+                        );
+                        self.pause_fastboot = v.unicode_char == b'p' as _;
+                        Ok((v.unicode_char == b'f' as _).then_some(OneShotBootMode::Bootloader))
                     }
-                    Ok(false) => Ok(None),
+                    Ok(_) => Ok(None),
                     Err(e) => {
                         efi_println!(self.efi_entry, "wait_key_stroke failed: {e}");
                         Err(e)
@@ -967,6 +978,12 @@ impl<'a, 'b> GblOps<'b> for Ops<'a, 'b> {
             }
             Err(e) => Err(e),
         }
+    }
+
+    fn pause_fastboot_after_load(&mut self) -> bool {
+        // We don't expect `pause_fastboot_after_load` to be called multiple times. But resets just
+        // in case.
+        core::mem::take(&mut self.pause_fastboot)
     }
 
     fn get_slot_count(&mut self) -> Result<u8> {
