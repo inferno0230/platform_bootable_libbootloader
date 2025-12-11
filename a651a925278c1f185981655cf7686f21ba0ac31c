@@ -265,6 +265,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7307cb72_e3203d75",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-12-11T03:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea7dead9_b16ec245",
+      "range": {
+        "startLine": 403,
+        "startChar": 28,
+        "endLine": 403,
+        "endChar": 34
+      },
+      "revId": "a651a925278c1f185981655cf7686f21ba0ac31c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58b3b3c6_dd0b8a2b",
@@ -314,6 +338,24 @@
       "side": 1,
       "message": "I was thinking that `zircon_verify_kernel_internal()` seems to be the load-bearing function here, so we should limit tests to that function instead of creating artificial test-only wrappers and testing those. I think we can keep the existing tests (most of them at least - tests that only check `copy_items_after_kernel()` behavior aren\u0027t useful anymore since that function never gets called) but they should call `zircon_verify_kernel_internal()` directly.",
       "parentUuid": "3bcf1bc6_b88688b1",
+      "revId": "a651a925278c1f185981655cf7686f21ba0ac31c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f0c3a5_ffc94f28",
+        "filename": "gbl/libgbl/src/fuchsia_boot/vboot.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-12-11T03:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbc54623_31e72166",
       "revId": "a651a925278c1f185981655cf7686f21ba0ac31c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
