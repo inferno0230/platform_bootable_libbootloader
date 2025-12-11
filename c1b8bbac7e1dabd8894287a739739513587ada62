@@ -63,6 +63,30 @@
       },
       "revId": "c1b8bbac7e1dabd8894287a739739513587ada62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13464774_c9863cb4",
+        "filename": "gbl/libefi_types/include/uefi/gbl_efi_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-11T21:36:17Z",
+      "side": 1,
+      "message": "Hmm no now that I look at the guide, I think this actually is the correct style based on https://google.github.io/styleguide/cppguide.html#Braced_Initializer_List_Format - it says to pack multiple parameters onto a single line when possible.\n\nNot my personal preference, but IMO not worth breaking style over. If you want to keep the `// clang-format off` for readability here feel free, but I\u0027m also fine just sticking with upstream style.",
+      "parentUuid": "fb754545_a011f026",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "c1b8bbac7e1dabd8894287a739739513587ada62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
