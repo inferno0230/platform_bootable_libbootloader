@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d45bc5d9_59d37365",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-11T18:03:39Z",
+      "side": 1,
+      "message": "I\u0027ll take a look at b/468009593 first which might be cleaner and more useful for other purposes.",
+      "revId": "c2cc1b705ac5fd121af163138e6fd5c6c19e3993",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea0d52e4_b4bf3298",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 2
