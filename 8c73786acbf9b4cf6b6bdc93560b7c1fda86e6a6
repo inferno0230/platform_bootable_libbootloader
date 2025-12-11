@@ -22,6 +22,48 @@
       },
       "revId": "8c73786acbf9b4cf6b6bdc93560b7c1fda86e6a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1864f986_80a75cf8",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2025-12-11T09:16:22Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "23a04156_30f46017",
+      "range": {
+        "startLine": 34,
+        "startChar": 68,
+        "endLine": 34,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c1d034e4_2cecbdfb",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_protocol.md",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "#define GBL_EFI_FASTBOOT_PROTOCOL_REVISION GBL_PROTOCOL_REVISION(0, 6)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c73786acbf9b4cf6b6bdc93560b7c1fda86e6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
