@@ -39,6 +39,30 @@
       },
       "revId": "c1b8bbac7e1dabd8894287a739739513587ada62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb754545_a011f026",
+        "filename": "gbl/libefi_types/include/uefi/gbl_efi_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2025-12-11T21:20:47Z",
+      "side": 1,
+      "message": "This is what I get from clang. But yes, it is less readable. I\u0027ve added comment to disable formatting to keep it readable.\nI think there are other files with the same issue. I had to manually disable formatting to edit them.\nCould it be my setup that is incorrect?",
+      "parentUuid": "5dd92b58_6474965e",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "c1b8bbac7e1dabd8894287a739739513587ada62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
