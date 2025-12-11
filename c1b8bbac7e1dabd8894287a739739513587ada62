@@ -16,6 +16,29 @@
       "message": "Removing actual protocol definitions and wrappers.",
       "revId": "c1b8bbac7e1dabd8894287a739739513587ada62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd92b58_6474965e",
+        "filename": "gbl/libefi_types/include/uefi/gbl_efi_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-11T16:20:58Z",
+      "side": 1,
+      "message": "nit: is this formatting what clang-format gives? Looks a little less readable to me but if that\u0027s what the tool gives then we\u0027ll keep it.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "c1b8bbac7e1dabd8894287a739739513587ada62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
