@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8be466_aded56db",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-15T19:00:45Z",
+      "side": 1,
+      "message": "Can we make this an IN/OUT parameter that on return includes the actual length?",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 0
+      },
+      "revId": "951ee6589da8174eea1a1cb3d580753b39b6ad62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d046d87_6f1d2bb2",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-15T19:00:45Z",
+      "side": 1,
+      "message": "We should also add `BUFFER_TOO_SMALL`.",
+      "range": {
+        "startLine": 647,
+        "startChar": 2,
+        "endLine": 647,
+        "endChar": 21
+      },
+      "revId": "951ee6589da8174eea1a1cb3d580753b39b6ad62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670e6d18_46786656",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-15T19:00:45Z",
+      "side": 1,
+      "message": "Can\u0027t this fail if `b` is longer than `FastbootPartitionType`?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "951ee6589da8174eea1a1cb3d580753b39b6ad62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
