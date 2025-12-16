@@ -16,6 +16,24 @@
       "message": "It seems a bit odd that `vbmeta_rollback_index` returns `Result\u003cOption\u003cu64\u003e\u003e`. The absence of `vbmeta` partition looks like an error condition rather than a valid state. Returning `Ok(None)` feels especially strange given that both cases are currently handled the same way.\n\nDo you think we can drop the `Option` entirely and treat this as an error-only case?\n\n\nAs for `vbmeta_rollback_index` return type, we should be able to map `VbmetaVerifyError` into `libgbl`-specific error type or just use `VbmetaVerifyError::InvalidVbmetaHeader` in case partition isn\u0027t found. What do you think?",
       "revId": "f54da30051bd2ca9fc71d70a4e12fe88c0396a95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e7650a_4ea93561",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2025-12-16T16:58:35Z",
+      "side": 1,
+      "message": "Agreed, I have simplified the signature of `vbmeta_rollback_index` to return `Result\u003cu64\u003e`. This should not have any effect on the intended behavior.",
+      "parentUuid": "e5900230_0e55dd30",
+      "revId": "f54da30051bd2ca9fc71d70a4e12fe88c0396a95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
