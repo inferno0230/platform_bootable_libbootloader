@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7403354a_e9f875a1",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-17T18:33:12Z",
+      "side": 1,
+      "message": "Done. Thanks.",
+      "parentUuid": "32f737f1_93dcb8dc",
+      "range": {
+        "startLine": 1910,
+        "startChar": 37,
+        "endLine": 1910,
+        "endChar": 64
+      },
+      "revId": "4e22b325ef66942685de7571014a8a079209653f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9813705_267b3475",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-12-17T00:45:43Z",
       "side": 1,
       "message": "optional: could we do this above to the result of `block_on()` so that we can print each variable name that failed? (if that seems too spammy or doesn\u0027t work then this is fine too)",
+      "range": {
+        "startLine": 305,
+        "startChar": 13,
+        "endLine": 305,
+        "endChar": 91
+      },
+      "revId": "4e22b325ef66942685de7571014a8a079209653f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17878abf_b629ff0c",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-17T18:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9813705_267b3475",
       "range": {
         "startLine": 305,
         "startChar": 13,
