@@ -16,6 +16,24 @@
       "message": "Yikes, good catch but this is a bit scary, having to manually unlock things definitely seems error-prone. Is there anything we could do in the type system or unittests to enforce this? (Not necessarily in this CL, we can fix the issue now and deal with regression-protection later)",
       "revId": "fdc8adff953c01ca4c01ed60adc978bde963f269",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c00335_c5186a45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-17T00:23:28Z",
+      "side": 1,
+      "message": "Most of the global boot buffer management logic is in EFI and not easy to test in unittest. We probably should start expanding the qemu based integration test in CI/CQ to cover these EFI specific behaviors.",
+      "parentUuid": "3e3ac9dd_8b5190e3",
+      "revId": "fdc8adff953c01ca4c01ed60adc978bde963f269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
