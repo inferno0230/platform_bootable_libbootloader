@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae1b9d8_cf7c72fc",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-18T00:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "435b8099_bda6551a",
+      "range": {
+        "startLine": 961,
+        "startChar": 50,
+        "endLine": 961,
+        "endChar": 99
+      },
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a20d410_86810399",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18443ae1_26e73e9a",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-18T00:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a20d410_86810399",
+      "range": {
+        "startLine": 963,
+        "startChar": 0,
+        "endLine": 970,
+        "endChar": 96
+      },
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c8400cf_d5a9e7dc",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-12-18T00:03:33Z",
       "side": 1,
       "message": "nit: if this function is expected to modify the internal state it might be clearer to also name it accordingly, something like `take_pause_fastboot_after_load()` or `one_shot_pause_fastboot_after_load()`.",
+      "range": {
+        "startLine": 983,
+        "startChar": 7,
+        "endLine": 983,
+        "endChar": 32
+      },
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6256bd5_3f2f477e",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-18T00:52:14Z",
+      "side": 1,
+      "message": "Done. Changed to one_shot_*",
+      "parentUuid": "2c8400cf_d5a9e7dc",
       "range": {
         "startLine": 983,
         "startChar": 7,
@@ -111,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc92181f_5bf98639",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-18T00:52:14Z",
+      "side": 1,
+      "message": "Done. Removed",
+      "parentUuid": "411a4e39_257f47d5",
+      "range": {
+        "startLine": 462,
+        "startChar": 22,
+        "endLine": 462,
+        "endChar": 27
+      },
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00358096_143cefda",
@@ -134,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "568674b3_98f430c4",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-18T00:52:14Z",
+      "side": 1,
+      "message": "Done. Changed to load_res.",
+      "parentUuid": "00358096_143cefda",
+      "range": {
+        "startLine": 701,
+        "startChar": 8,
+        "endLine": 701,
+        "endChar": 11
+      },
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2598d8df_81291fff",
@@ -147,6 +267,30 @@
       "writtenOn": "2025-12-18T00:03:33Z",
       "side": 1,
       "message": "optional nit: might help readability slightly to have `load_result` just be a `Result` and then wrap it in `Option` here at the usage site. I\u0027m thinking this will make the `(load_result, boot_buffer)` assignment lines slightly simpler, as well as making it clear that in this code path we always pass `Some(...)` as load result",
+      "range": {
+        "startLine": 724,
+        "startChar": 66,
+        "endLine": 724,
+        "endChar": 77
+      },
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bdefae_8694ad80",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-18T00:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2598d8df_81291fff",
       "range": {
         "startLine": 724,
         "startChar": 66,
@@ -194,6 +338,30 @@
           ]
         }
       ],
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "112aa523_5e7338e8",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-18T00:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2139957d_44f3bccd",
+      "range": {
+        "startLine": 213,
+        "startChar": 7,
+        "endLine": 213,
+        "endChar": 15
+      },
       "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

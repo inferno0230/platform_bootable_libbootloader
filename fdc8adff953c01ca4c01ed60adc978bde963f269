@@ -22,6 +22,30 @@
       },
       "revId": "fdc8adff953c01ca4c01ed60adc978bde963f269",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8cec0b_8a133e86",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-18T00:52:14Z",
+      "side": 0,
+      "message": "Compiler gives irrefutable error  for `let LoadedImageInfo::Android { ramdisk, fdt, kernel } \u003d \u0026info else {` if the enum only has one variant. Restored and added a `None` variant now.",
+      "parentUuid": "6431a18f_284a984e",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 31
+      },
+      "revId": "fdc8adff953c01ca4c01ed60adc978bde963f269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
