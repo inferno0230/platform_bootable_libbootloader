@@ -1,0 +1,201 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "435b8099_bda6551a",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-18T00:03:33Z",
+      "side": 1,
+      "message": "optional: maybe slightly simpler if this works?\n\n```\nb\"fp\".contains(\u0026key.unicode_char)\n```",
+      "range": {
+        "startLine": 961,
+        "startChar": 50,
+        "endLine": 961,
+        "endChar": 99
+      },
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a20d410_86810399",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-18T00:03:33Z",
+      "side": 1,
+      "message": "optional: I\u0027m finding this logic a bit complex, is there an easy way we could break it into a more readable match statement for each letter? e.g. something like\n\n```\nif let Some(key) \u003d key_stroke_result {\n  efi_println!(\"{:?} pressed\", ...);\n  match key {\n    b\u0027f\u0027 \u003d\u003e ...,\n    b\u0027p\u0027 \u003d\u003e ...,\n  }\n}\n```",
+      "range": {
+        "startLine": 963,
+        "startChar": 0,
+        "endLine": 970,
+        "endChar": 96
+      },
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8400cf_d5a9e7dc",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-18T00:03:33Z",
+      "side": 1,
+      "message": "nit: if this function is expected to modify the internal state it might be clearer to also name it accordingly, something like `take_pause_fastboot_after_load()` or `one_shot_pause_fastboot_after_load()`.",
+      "range": {
+        "startLine": 983,
+        "startChar": 7,
+        "endLine": 983,
+        "endChar": 32
+      },
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "411a4e39_257f47d5",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-18T00:03:33Z",
+      "side": 1,
+      "message": "optional: `Debug` might not be super useful here since it will spit out megabytes of raw byte data, but if you think it could be helpful (or it\u0027s necessary to compile) then it\u0027s fine.",
+      "range": {
+        "startLine": 462,
+        "startChar": 22,
+        "endLine": 462,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9af76c21_1fa92223",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/mod.rs",
+              "range": {
+                "startLine": 462,
+                "startChar": 0,
+                "endLine": 463,
+                "endChar": 0
+              },
+              "replacement": "#[derive(Copy, Clone)]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00358096_143cefda",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-18T00:03:33Z",
+      "side": 1,
+      "message": "Having separate variables named `res` and `result` can make reading the code a bit harder, can we name these more explicitly?",
+      "range": {
+        "startLine": 701,
+        "startChar": 8,
+        "endLine": 701,
+        "endChar": 11
+      },
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2598d8df_81291fff",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-18T00:03:33Z",
+      "side": 1,
+      "message": "optional nit: might help readability slightly to have `load_result` just be a `Result` and then wrap it in `Option` here at the usage site. I\u0027m thinking this will make the `(load_result, boot_buffer)` assignment lines slightly simpler, as well as making it clear that in this code path we always pass `Some(...)` as load result",
+      "range": {
+        "startLine": 724,
+        "startChar": 66,
+        "endLine": 724,
+        "endChar": 77
+      },
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2139957d_44f3bccd",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-18T00:03:33Z",
+      "side": 1,
+      "message": "nit: typo (leftover from before but we might as well fix while we\u0027re here)",
+      "range": {
+        "startLine": 213,
+        "startChar": 7,
+        "endLine": 213,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4293fd18_9856e302",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 214,
+                "endChar": 0
+              },
+              "replacement": "    // Chooses between designated or partitioned general buffer.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bf96b8a26bb131865dd8392118f1540bc24e45c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

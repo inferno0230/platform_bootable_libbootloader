@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6431a18f_284a984e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-18T00:03:33Z",
+      "side": 0,
+      "message": "Why are we deleting this? It probably doesn\u0027t matter functionally, but just to properly modularize Fuchsia support it would be best if we could gate all Fuchsia code behind this feature.",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 31
+      },
+      "revId": "fdc8adff953c01ca4c01ed60adc978bde963f269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
