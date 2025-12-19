@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49c6f56_d527c330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-19T22:02:09Z",
+      "side": 1,
+      "message": "Very nice, thanks for taking a look at this!",
+      "revId": "79dd58a5a1e1ce782565d20150d97e7aa0b2dcf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028d4575_eb029fb6",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-19T22:02:09Z",
+      "side": 1,
+      "message": "optional: IMO we could probably get away with 16 here (or maybe even 8), most of the time we use this I expect we\u0027ll only see 1 or maybe 2 instances of each protocol.\n\nBlock I/O protocol is the main exception where we could potentially see a lot if a device exposes raw partitions as individual block devices, but that\u0027s a bit of a niche usage that I don\u0027t think anyone is actually doing yet.",
+      "range": {
+        "startLine": 373,
+        "startChar": 45,
+        "endLine": 373,
+        "endChar": 47
+      },
+      "revId": "79dd58a5a1e1ce782565d20150d97e7aa0b2dcf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec39ac2_2afad6e2",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-19T22:02:09Z",
+      "side": 1,
+      "message": "optional: since we want to do this 3 times here, it might be worth either extracting to a small helper function or declaring a closure e.g.:\n\n```\nlet handle \u003d || {\n  // find the handle or return error\n}();\n\nhandle.inspect_err(...).and_then(open_protocol())\n```",
+      "range": {
+        "startLine": 536,
+        "startChar": 12,
+        "endLine": 536,
+        "endChar": 71
+      },
+      "revId": "79dd58a5a1e1ce782565d20150d97e7aa0b2dcf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd09bb1_1b002dd3",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-19T22:02:09Z",
+      "side": 1,
+      "message": "optional: obviously this was a pre-existing issue, but looking at this now I don\u0027t think it\u0027s a valid safety argument since it depends on usage outside of this function itself i.e. it\u0027s very easy to trigger undefined behavior in calling this just by passing garbage in `handles`.\n\nIf you want to keep this CL focused it\u0027s fine to ignore for now and we can fix in a follow-up, but if you want to do a little more cleanup while we\u0027re here I think this function needs to be `unsafe` and require that the caller only pass in valid `handles`.\n\n(Alternatively, this function could just take in a slice directly instead of a raw pointer, and force callers to do any necessary pointer -\u003e slice conversion themselves)",
+      "range": {
+        "startLine": 1135,
+        "startChar": 0,
+        "endLine": 1136,
+        "endChar": 50
+      },
+      "revId": "79dd58a5a1e1ce782565d20150d97e7aa0b2dcf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
