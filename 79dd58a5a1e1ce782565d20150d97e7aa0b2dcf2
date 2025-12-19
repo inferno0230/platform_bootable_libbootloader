@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d2f6a0_f6f4b836",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-19T22:47:06Z",
+      "side": 1,
+      "message": "Empirically, 8 seems to be enough for common protocols that already exist in EDK2 or the VIM3 firmware. I\u0027ll drop it to 8, and if we really want to crack down on dynamic allocation we can revisit the issue.",
+      "parentUuid": "028d4575_eb029fb6",
+      "range": {
+        "startLine": 373,
+        "startChar": 45,
+        "endLine": 373,
+        "endChar": 47
+      },
+      "revId": "79dd58a5a1e1ce782565d20150d97e7aa0b2dcf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec39ac2_2afad6e2",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f93bf03_fb7b4089",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-19T22:47:06Z",
+      "side": 1,
+      "message": "Good idea.",
+      "parentUuid": "9ec39ac2_2afad6e2",
+      "range": {
+        "startLine": 536,
+        "startChar": 12,
+        "endLine": 536,
+        "endChar": 71
+      },
+      "revId": "79dd58a5a1e1ce782565d20150d97e7aa0b2dcf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecd09bb1_1b002dd3",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-12-19T22:02:09Z",
       "side": 1,
       "message": "optional: obviously this was a pre-existing issue, but looking at this now I don\u0027t think it\u0027s a valid safety argument since it depends on usage outside of this function itself i.e. it\u0027s very easy to trigger undefined behavior in calling this just by passing garbage in `handles`.\n\nIf you want to keep this CL focused it\u0027s fine to ignore for now and we can fix in a follow-up, but if you want to do a little more cleanup while we\u0027re here I think this function needs to be `unsafe` and require that the caller only pass in valid `handles`.\n\n(Alternatively, this function could just take in a slice directly instead of a raw pointer, and force callers to do any necessary pointer -\u003e slice conversion themselves)",
+      "range": {
+        "startLine": 1135,
+        "startChar": 0,
+        "endLine": 1136,
+        "endChar": 50
+      },
+      "revId": "79dd58a5a1e1ce782565d20150d97e7aa0b2dcf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4349ccf_9f4adc19",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-19T22:47:06Z",
+      "side": 1,
+      "message": "I think the real solution is that `new_allocated` needs to be unsafe. If we take a slice directly, it is still the responsibility of the caller to maintain that it\u0027s an owned slice, and it becomes less clear what the requirements are without reading the method documentation.\n\nThe alternative would be if we can somehow take in `Box\u003c[DeviceHandle]\u003e` and use the global allocator implicitly. That\u0027s passing the buck, though, since there does not seem to be a good, straightforward, idiomatic way to get `Box\u003c[T]\u003e` given an allocated `T` pointer and a size. Probably for good reason.",
+      "parentUuid": "ecd09bb1_1b002dd3",
       "range": {
         "startLine": 1135,
         "startChar": 0,
