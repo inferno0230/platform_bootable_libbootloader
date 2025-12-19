@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59f25e0_3d557502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-19T23:09:02Z",
+      "side": 1,
+      "message": "Overriding open-source-licensing lint as per http://g3doc/company/thirdparty/android_revised#what-to-do-if-you-receive-a-message-that-the-open-source-licensing-presubmit-triggered, we\u0027re only adding Apache2 licensing information to existing code",
+      "revId": "6cbe327c3121f8acb1cf9ad4ab8eb319befc03fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
