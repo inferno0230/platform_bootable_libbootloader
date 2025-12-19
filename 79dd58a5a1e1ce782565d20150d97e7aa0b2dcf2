@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b29b429_c841e270",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2025-12-19T22:58:27Z",
+      "side": 1,
+      "message": "Upstream EDK2/u-boot creates logical BlockIo for each individual GPT partitions, which can be way more than 32. But as long as we can fallback to allocate, it seems fine.",
+      "parentUuid": "05d2f6a0_f6f4b836",
+      "range": {
+        "startLine": 373,
+        "startChar": 45,
+        "endLine": 373,
+        "endChar": 47
+      },
+      "revId": "79dd58a5a1e1ce782565d20150d97e7aa0b2dcf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec39ac2_2afad6e2",
