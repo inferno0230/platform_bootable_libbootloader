@@ -157,6 +157,30 @@
       },
       "revId": "79dd58a5a1e1ce782565d20150d97e7aa0b2dcf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e02d7d7_6daab8e8",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2025-12-19T22:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4349ccf_9f4adc19",
+      "range": {
+        "startLine": 1135,
+        "startChar": 0,
+        "endLine": 1136,
+        "endChar": 50
+      },
+      "revId": "79dd58a5a1e1ce782565d20150d97e7aa0b2dcf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
