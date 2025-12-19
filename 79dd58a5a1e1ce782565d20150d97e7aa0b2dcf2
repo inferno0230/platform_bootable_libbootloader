@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d76d709_a234e093",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2025-12-19T23:05:35Z",
+      "side": 1,
+      "message": "Ah good to know, I didn\u0027t realize that was standard behavior. Yeah I think in that case we might be looking at a hundred or more BlockIO so it makes sense to optimize for the other case here by keeping our constant low",
+      "parentUuid": "6b29b429_c841e270",
+      "range": {
+        "startLine": 373,
+        "startChar": 45,
+        "endLine": 373,
+        "endChar": 47
+      },
+      "revId": "79dd58a5a1e1ce782565d20150d97e7aa0b2dcf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec39ac2_2afad6e2",
