@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc743dd2_3493b876",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "165f4836_bc1a7c73",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d59b789_023e292d",
@@ -81,6 +99,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab840c2d_b2c243f6",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d59b789_023e292d",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41a35bb8_e394e0c5",
@@ -94,6 +130,24 @@
       "writtenOn": "2025-12-01T23:55:03Z",
       "side": 1,
       "message": "Safety comments in Rust should precisely describe why a function’s safety requirements are satisfied. For [`ptr.as_ref()`](https://doc.rust-lang.org/std/primitive.pointer.html#method.as_ref), we should focus on stating that `ptr` is guaranteed to be either null or properly aligned and pointing to a valid `fdt_property` object. The details about `len` should instead be covered in the safety comment for the subsequent `from_raw_parts` call, and—if you prefer—also as a regular comment above the `_ \u003d\u003e` branch.",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5743d66_fb707961",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41a35bb8_e394e0c5",
       "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -115,6 +169,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57b6a30_55cc7f0f",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "132deac1_62db6115",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8443ff35_24889421",
@@ -128,6 +200,24 @@
       "writtenOn": "2025-12-01T23:55:03Z",
       "side": 1,
       "message": "nit: since error branch is noop we can flatten into something like this:\n\n```\n/// Iterator based implementation of fdt_stringlist_get()\npub fn get_property_stringlist_by_offset(\n    \u0026self,\n    node_offset: usize,\n    name: \u0026CStr,\n) -\u003e Result\u003cimpl Iterator\u003cItem \u003d \u0026CStr\u003e\u003e {\n    let _ \u003d self.fdt_stringlist_count(node_offset, name)?;\n    let prop \u003d self.get_property_by_offset(node_offset, name)?;\n    Ok(prop.split_inclusive(|v| *v \u003d\u003d 0).map(|v| CStr::from_bytes_until_nul(v).unwrap()))\n}\n```\n\n---\n\n\nActually, since we re-implement stringlist in Rust (which I\u0027m supportive about), do you think we can fully drop `fdt_stringlist_count` and just check that property value is null terminated, which is exactly what C `fdt_stringlist_count` currently is used here for:\n\n```\n/// Iterator based implementation of fdt_stringlist_get()\npub fn get_property_stringlist_by_offset(\n    \u0026self,\n    node_offset: usize,\n    name: \u0026CStr,\n) -\u003e Result\u003cimpl Iterator\u003cItem \u003d \u0026CStr\u003e\u003e {\n    let prop \u003d self.get_property_by_offset(node_offset, name)?;\n\n    // Stringlist is required to be null terminated.\n    if prop.last() !\u003d Some(\u00260) {\n        return Err(Error::InvalidInput);\n    }\n\n    Ok(prop.split_inclusive(|v| *v \u003d\u003d 0).map(|v| CStr::from_bytes_until_nul(v).unwrap()))\n}\n```\n\nWhat do you think?",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26957dd5_ad0cc68a",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Yes, given that the C library function is checking if the last string is NULL terminated for sanity, checking the last character for NULL should be sufficient.",
+      "parentUuid": "8443ff35_24889421",
       "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -167,6 +257,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ad53eb_31bf2347",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Removed the function.",
+      "parentUuid": "b58fc204_c4dd7d3b",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2d53f86_684743a0",
@@ -184,6 +292,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "811b70ca_262aa4aa",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Removed the function.",
+      "parentUuid": "b2d53f86_684743a0",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8438bc1e_b4cc5a32",
@@ -197,6 +323,24 @@
       "writtenOn": "2025-12-01T23:55:03Z",
       "side": 1,
       "message": "nit: We can avoid this cycle and related definitions by using `collect`. What do you thing about:\n\n```\nlet actual_strings: Vec\u003c\u0026str\u003e \u003d fdt\n    .get_property_stringlist_by_offset(\n        valid_prop_node_offset.try_into().unwrap(),\n        c\"property-1\",\n    )\n    .unwrap()\n    .map(|cs| cs.to_str().unwrap())\n    .collect();\nassert_eq!(actual_strings, vec![\"Str1\", \"Str2\", \"Str3\"]);\n```",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c352d9_f7d715cf",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8438bc1e_b4cc5a32",
       "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -236,6 +380,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c90b5f_93041f85",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab0fa08b_4771eb7d",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2f702ca_548d07bb",
@@ -253,6 +415,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd0c7c0_1aa24600",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d2f702ca_548d07bb",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7a7bc1d_75f8d4b4",
@@ -266,6 +446,24 @@
       "writtenOn": "2025-12-01T23:55:03Z",
       "side": 1,
       "message": "We can significantly simplify this method by re-using `get_image_at_offset` to something like this:\n\n```\n/// Returns FIT FDT buffer and metadata buffer when reference to metadata\n/// payload is present in the FIT FDT\npub fn get_fit_selection_metadata(\u0026self) -\u003e Result\u003c(\u0026[u8], Option\u003c\u0026[u8]\u003e)\u003e {\n    let first_images_subnode \u003d\n        self.fdt.get_first_subnode_offset(self.fdt.find_node_offset(\"/images\")?)?;\n    let type_property \u003d CStr::from_bytes_with_nul(\n        self.fdt.get_property_by_offset(first_images_subnode, std_fit_props::TYPE)?,\n    )?\n    .to_str()?;\n\n    let metadata_image \u003d match type_property {\n        \"metadata\" \u003d\u003e Some(self.get_image_at_offset(first_images_subnode.try_into()?)?),\n        _ \u003d\u003e None,\n    };\n\n    Ok((self.fdt.as_ref(), metadata_image))\n}\n```",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "113d5d25_c0c3a751",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a7a7bc1d_75f8d4b4",
       "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -325,6 +523,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8fc1bb2_46f7f252",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2f700991_a35a656d",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fd40ccc_34c253bd",
@@ -338,6 +554,24 @@
       "writtenOn": "2025-12-01T23:55:03Z",
       "side": 1,
       "message": "nit: We can use `{configurations_path}/{default_string}` as format string, so `/configuration` constant can be re-used.",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d0a138_3675c411",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8fd40ccc_34c253bd",
       "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -377,6 +611,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb862d69_d0c6bc24",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7cc30692_0c21d0bb",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d9a97c6_b0a68cb3",
@@ -390,6 +642,24 @@
       "writtenOn": "2025-12-01T23:55:03Z",
       "side": 1,
       "message": "We do not use negative tail offsets here, so I guess we should use `usize` for `node_offset` argument to avoid the conversions?",
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5a0766_7cc3e93f",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d9a97c6_b0a68cb3",
       "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -425,6 +695,24 @@
           ]
         }
       ],
+      "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba0bf4d_20909a87",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1868510
+      },
+      "writtenOn": "2025-12-30T11:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64f353fd_e4997350",
       "revId": "74425cc12b37677a4c724561fcfbbb6c0baaa00b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
