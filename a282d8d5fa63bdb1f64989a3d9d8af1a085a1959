@@ -1,0 +1,521 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46bc766c_7eb094fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-30T17:21:40Z",
+      "side": 1,
+      "message": "@mmaurer@google.com, I think this CL is ready for Rust unsafe review. Thank you!",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3385b9_a4d31f26",
+        "filename": "gbl/libfit/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-30T17:21:40Z",
+      "side": 1,
+      "message": "Do we still need `@zerocopy` for `libfit`?",
+      "fixSuggestions": [
+        {
+          "fixId": "94bf7219_5594afce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfit/BUILD",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86469d1d_b3c5140d",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-30T17:21:40Z",
+      "side": 1,
+      "message": "nit: The property names and node paths used here are not part of the public API, so we can drop the comments for individual fields. They mostly just repeat the code and don’t add much value.",
+      "fixSuggestions": [
+        {
+          "fixId": "e0e8624f_60a9b35b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8502a7c_7334b836",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-30T17:21:40Z",
+      "side": 1,
+      "message": "nit: missed space",
+      "fixSuggestions": [
+        {
+          "fixId": "2e396edf_91b01c31",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "                // Get image offset wrt the position from FIT FDT\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be30b08_b515b4c8",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-30T17:21:40Z",
+      "side": 1,
+      "message": "Do you think we can do `include_bytes!(\"...\").to_vec();` here and below instead of manually copying data into aligned vec to reduce the boilerplate code?",
+      "fixSuggestions": [
+        {
+          "fixId": "876d88ea_e714988e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "        let fit_buf \u003d include_bytes!(\"../test/data/fit.img\").to_vec();\n        let fit_buf \u003d fit_buf.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "        let fit_buf \u003d include_bytes!(\"../test/data/zeros.img\").to_vec();\n        let fit_buf \u003d fit_buf.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": "        let fit_buf \u003d include_bytes!(\"../test/data/fit.img\").to_vec();\n        let fit_buf \u003d fit_buf.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 221,
+                "endChar": 0
+              },
+              "replacement": "        let fit_buf \u003d include_bytes!(\"../test/data/fit_with_no_metadata.img\").to_vec();\n        let fit_buf \u003d fit_buf.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": "        let fit_buf \u003d include_bytes!(\"../test/data/fit_with_invalid_metadata_type.img\").to_vec();\n        let fit_buf \u003d fit_buf.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 249,
+                "startChar": 0,
+                "endLine": 253,
+                "endChar": 0
+              },
+              "replacement": "        let fit_buf \u003d include_bytes!(\"../test/data/fit_with_invalid_metadata_position.img\").to_vec();\n        let fit_buf \u003d fit_buf.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 270,
+                "endChar": 0
+              },
+              "replacement": "        let fit_buf \u003d include_bytes!(\"../test/data/fit_with_default_option.img\").to_vec();\n        let fit_buf \u003d fit_buf.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 294,
+                "startChar": 0,
+                "endLine": 300,
+                "endChar": 0
+              },
+              "replacement": "        let fit_buf \u003d include_bytes!(\"../test/data/fit.img\").to_vec();\n        let fit_buf \u003d fit_buf.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 307,
+                "startChar": 0,
+                "endLine": 313,
+                "endChar": 0
+              },
+              "replacement": "        let fit_buf \u003d include_bytes!(\"../test/data/fit.img\").to_vec();\n        let fit_buf \u003d fit_buf.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 321,
+                "startChar": 0,
+                "endLine": 325,
+                "endChar": 0
+              },
+              "replacement": "        let base_fdt_buffer \u003d include_bytes!(\"../test/data/platform-1.dtb\").to_vec();\n        let base_fdt_buffer \u003d base_fdt_buffer.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 332,
+                "startChar": 0,
+                "endLine": 338,
+                "endChar": 0
+              },
+              "replacement": "        let fit_buf \u003d include_bytes!(\"../test/data/fit.img\").to_vec();\n        let fit_buf \u003d fit_buf.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 346,
+                "startChar": 0,
+                "endLine": 350,
+                "endChar": 0
+              },
+              "replacement": "        let base_fdt_buffer \u003d include_bytes!(\"../test/data/platform-1.dtb\").to_vec();\n        let base_fdt_buffer \u003d base_fdt_buffer.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 351,
+                "startChar": 0,
+                "endLine": 355,
+                "endChar": 0
+              },
+              "replacement": "        let overlay1_fdt_buffer \u003d include_bytes!(\"../test/data/overlay-1.dtb\").to_vec();\n        let overlay1_fdt_buffer \u003d overlay1_fdt_buffer.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 356,
+                "startChar": 0,
+                "endLine": 360,
+                "endChar": 0
+              },
+              "replacement": "        let overlay2_fdt_buffer \u003d include_bytes!(\"../test/data/overlay-2.dtb\").to_vec();\n        let overlay2_fdt_buffer \u003d overlay2_fdt_buffer.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 372,
+                "startChar": 0,
+                "endLine": 378,
+                "endChar": 0
+              },
+              "replacement": "        let fit_buf \u003d include_bytes!(\"../test/data/fit.img\").to_vec();\n        let fit_buf \u003d fit_buf.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 389,
+                "startChar": 0,
+                "endLine": 393,
+                "endChar": 0
+              },
+              "replacement": "        let fit_buffer \u003d include_bytes!(\"../test/data/fit_embedded_payload.img\").to_vec();\n        let fit_buffer \u003d fit_buffer.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 397,
+                "startChar": 0,
+                "endLine": 401,
+                "endChar": 0
+              },
+              "replacement": "        let fdt2_image_buffer \u003d include_bytes!(\"../test/data/platform-2.dtb\").to_vec();\n        let fdt2_image_buffer \u003d fdt2_image_buffer.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 407,
+                "startChar": 0,
+                "endLine": 411,
+                "endChar": 0
+              },
+              "replacement": "        let fit_buffer \u003d include_bytes!(\"../test/data/fit.img\").to_vec();\n        let fit_buffer \u003d fit_buffer.as_slice();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 414,
+                "startChar": 0,
+                "endLine": 418,
+                "endChar": 0
+              },
+              "replacement": "        let fdt2_image_buffer \u003d include_bytes!(\"../test/data/platform-2.dtb\").to_vec();\n        let fdt2_image_buffer \u003d fdt2_image_buffer.as_slice();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa3b1bd1_0364eac2",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-30T17:21:40Z",
+      "side": 1,
+      "message": "nit: we can just check `assert!(metadata.is_some()/is_none())` instead of mapping to empty buffer here and below.",
+      "fixSuggestions": [
+        {
+          "fixId": "6c527a04_79926481",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "        assert!(metadata.is_some());\n        assert!(!metadata.unwrap().is_empty());\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "        assert!(metadata.is_none());\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "        assert!(metadata.is_none());\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 256,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "        assert!(metadata.is_none());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06aad331_f31566a6",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-12-30T17:21:40Z",
+      "side": 1,
+      "message": "Let\u0027s avoid using static method calling convention for `get_default_configuration_offset` here and below.",
+      "fixSuggestions": [
+        {
+          "fixId": "ea129511_f93f4956",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 273,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "            fit_image.get_default_configuration_offset().unwrap();\n"
+            },
+            {
+              "path": "gbl/libfit/src/lib.rs",
+              "range": {
+                "startLine": 302,
+                "startChar": 0,
+                "endLine": 303,
+                "endChar": 0
+              },
+              "replacement": "        assert!(fit_image.get_default_configuration_offset().is_err());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
