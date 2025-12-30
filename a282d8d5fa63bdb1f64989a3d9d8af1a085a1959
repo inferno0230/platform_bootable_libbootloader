@@ -20,6 +20,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e642534_6a777923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-12-30T17:40:10Z",
+      "side": 1,
+      "message": "Thanks for adding more detail to the safety comments. My only quibble is that in some functions, you make the claim that you know that an offset you received from a public API as just a number is known-good - I don\u0027t think you need that property, but you don\u0027t have it.",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "535e3268_a1ef73e0",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-12-30T17:40:10Z",
+      "side": 1,
+      "message": "You have no properties on `node_offset`, as it\u0027s just an argument passed into a safe function.\n\nThe good news is that as far as I can tell, `get_property_by_offset` is supposed to tolerate bad offsets and return an error, so you can probably just drop this line.\n\nHowever, I\u0027ll point out that those checks are based on having a legitimate FDT header, as it uses that metadata to figure out whether the offset is inbounds. As far as I can tell (again, haven\u0027t audited libfdt, just read the docs), `fdt_check_buffer` already handled that for you.\n\nIf you think it *is* necessary for safety that `node_offset` be a valid offset, you\u0027ll need to guarantee it another way.",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f107437_f1d803b6",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-12-30T17:40:10Z",
+      "side": 1,
+      "message": "Not an unsafe issue, but since I was reading through anyways - every time this is currently called other than in test code, the use site immediately must convert *back* to a `c_int` to pass it to native code.\n\nWould it maybe make sense to keep this private and returning a `c_int`, possibly adding a wrapper function that returns whatever type you\u0027d like if you need a public variant?",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ac945e_dcefda63",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-12-30T17:40:10Z",
+      "side": 1,
+      "message": "Again, we don\u0027t know anything about node_offset, but I think there\u0027s error checking on it in `libfdt` itself, assuming that the fdt header contents are trusted.",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d3385b9_a4d31f26",
         "filename": "gbl/libfit/BUILD",
         "patchSetId": 4
