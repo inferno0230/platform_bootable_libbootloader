@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6267da_2ca992e6",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-05T20:43:18Z",
+      "side": 1,
+      "message": "nit: incomplete sentence",
+      "range": {
+        "startLine": 621,
+        "startChar": 81,
+        "endLine": 621,
+        "endChar": 87
+      },
+      "revId": "67ed982fc6a02d5419e3b84500873ccb325cbaaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2960523a_4e2a1628",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-05T20:43:18Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 625,
+        "startChar": 39,
+        "endLine": 625,
+        "endChar": 43
+      },
+      "revId": "67ed982fc6a02d5419e3b84500873ccb325cbaaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
