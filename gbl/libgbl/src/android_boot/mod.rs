@@ -704,27 +704,28 @@ pub fn android_main<'a, 'b, G: GblOps<'a>>(
             LoadedImageInfo::Android { ramdisk, fdt, kernel }
         });
 
-    match result.pause_in_fastboot || ops.one_shot_pause_fastboot_after_load() {
-        true => {
-            let result = &mut Default::default();
-            // Some fastboot functions require a general load buffer as scratch. Use `unused` when
-            // load is successful to prevent clobbering of images, otherwise use `boot_buffer`.
-            let (load_res, boot_buffer) = match load_res.as_ref() {
-                Ok(v) => {
-                    let (ramdisk, fdt, kernel, unused) =
-                        split_loaded_android(v.clone(), boot_buffer.as_borrowed()).unwrap();
-                    (Ok(LoadedImages { ramdisk, fdt, kernel }), unused.into())
-                }
-                Err(e) => (Err(e), boot_buffer.as_borrowed()),
-            };
-            let load_result = Some(load_res.inspect_err(|e| gbl_println!(ops, "Load failed: {e}")));
-            gbl_println!(ops, "Pausing in fastboot...");
-            run_fastboot(GblFastbootEntry { ops, boot_buffer, result, load_result });
-            gbl_println!(ops, "Device stage may have changed. Rebooting...");
+    if result.pause_in_fastboot || ops.one_shot_pause_fastboot_after_load() {
+        let result = &mut Default::default();
+        // Some fastboot functions require a general load buffer as scratch. Use `unused` when
+        // load is successful to prevent clobbering of images, otherwise use `boot_buffer`.
+        let (load_res, boot_buffer) = match load_res.as_ref() {
+            Ok(v) => {
+                let (ramdisk, fdt, kernel, unused) =
+                    split_loaded_android(v.clone(), boot_buffer.as_borrowed()).unwrap();
+                (Ok(LoadedImages { ramdisk, fdt, kernel }), unused.into())
+            }
+            Err(e) => (Err(e), boot_buffer.as_borrowed()),
+        };
+        let load_result = Some(load_res.inspect_err(|e| gbl_println!(ops, "Load failed: {e}")));
+        gbl_println!(ops, "Pausing in fastboot...");
+        run_fastboot(GblFastbootEntry { ops, boot_buffer, result, load_result });
+        // In prod, don't proceed since device security setting may have been changed.
+        if cfg!(not(feature = "gbl_dev")) {
+            gbl_println!(ops, "Device state may have changed. Rebooting...");
             ops.reboot()?;
         }
-        _ => Ok(split_loaded_android(load_res?, boot_buffer).unwrap()),
     }
+    Ok(split_loaded_android(load_res?, boot_buffer).unwrap())
 }
 
 #[cfg(test)]
@@ -2686,7 +2687,10 @@ androidboot.veritymode.managed=yes
             listener.add_transport_input(b"continue");
             fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [&listener], Some(&listener));
         });
+        #[cfg(not(feature = "gbl_dev"))]
         assert_eq!(res.unwrap_err(), Error::Aborted.into());
+        #[cfg(feature = "gbl_dev")]
+        res.unwrap();
 
         assert_eq!(
             listener.transport_out_queue(),
@@ -2746,7 +2750,10 @@ androidboot.veritymode.managed=yes
             listener.add_transport_input(b"continue");
             fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [&listener], Some(&listener));
         });
+        #[cfg(not(feature = "gbl_dev"))]
         assert_eq!(res.unwrap_err(), Error::Aborted.into());
+        #[cfg(feature = "gbl_dev")]
+        assert!(res.is_err());
 
         assert_eq!(
             listener.transport_out_queue(),
