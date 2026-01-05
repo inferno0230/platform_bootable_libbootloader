@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a324f96e_95126c94",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-01-05T19:36:55Z",
+      "side": 1,
+      "message": "This should generalize over all lifetimes, not just `static`.\nAlso, I know that this impl is just used for tests, but it just feels safer to make this a `TryFrom` since it can fail when N is too large.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 42
+      },
+      "revId": "480c188919c7f5c1d3992c41d7696bd7e6ccaf77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
