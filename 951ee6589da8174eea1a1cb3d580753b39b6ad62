@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebee59e4_0c79eb64",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-01-05T09:46:32Z",
+      "side": 1,
+      "message": "I did considered this at some point, but I prefer we just keep the API simple here and support only a static buffer size and _don\u0027t_ support BUFFER_TOO_SMALL. The reasons being\n\n* 64 should be plenty space to store the name of a filesystem. Currently we are using `raw` `ext4` and `f2fs`, so I think 64 should be future proof for at least a few more years.\n* This is also similar to how we handle other partition related properties. For example partition names have a fixed length limit of 72. Just like we simply don\u0027t support partition names longer than 72, we would just not support partition-type len of over 64.\n* Even if GBL received `BUFFER_TOO_SMALL`, we don\u0027t have any good way of recovering from the error since we are avoiding dynamic allocation.",
+      "parentUuid": "0d046d87_6f1d2bb2",
+      "range": {
+        "startLine": 647,
+        "startChar": 2,
+        "endLine": 647,
+        "endChar": 21
+      },
+      "revId": "951ee6589da8174eea1a1cb3d580753b39b6ad62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "670e6d18_46786656",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 7
@@ -60,6 +84,30 @@
       "writtenOn": "2025-12-15T19:00:45Z",
       "side": 1,
       "message": "Can\u0027t this fail if `b` is longer than `FastbootPartitionType`?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "951ee6589da8174eea1a1cb3d580753b39b6ad62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b1de150_f91d282b",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-01-05T09:46:32Z",
+      "side": 1,
+      "message": "It can fail, but realistically speaking the buffer size (64) should be more than enough to hold any filesystem name, so this shouldn\u0027t panic under normal circumstances.\n\nIt\u0027s also only used by a handful of places, unittests and the `Default` impl block, so I think should be fine as long as we don\u0027t abuse this. \n\nIdeally this should be `const fn` so that we can ensure no runtime panic could happen here, but rust does not allow `const fn` as trait methods.",
+      "parentUuid": "670e6d18_46786656",
       "range": {
         "startLine": 113,
         "startChar": 0,
