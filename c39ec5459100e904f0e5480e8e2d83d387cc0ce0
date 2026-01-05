@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6528b24_30f9197b",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-05T20:31:53Z",
+      "side": 1,
+      "message": "Done. Added explanation for dev mode.\n\nFor prod build, since we always reboot, that should be fine. For dev build, we assume user/tester knows what they are doing.",
+      "parentUuid": "1ef19d65_db1e7055",
+      "range": {
+        "startLine": 722,
+        "startChar": 11,
+        "endLine": 722,
+        "endChar": 86
+      },
+      "revId": "c39ec5459100e904f0e5480e8e2d83d387cc0ce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6d540a7_2480963f",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1df9cc_eabae5b2",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-05T20:31:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6d540a7_2480963f",
+      "range": {
+        "startLine": 723,
+        "startChar": 11,
+        "endLine": 723,
+        "endChar": 41
+      },
+      "revId": "c39ec5459100e904f0e5480e8e2d83d387cc0ce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e924e600_145e8585",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-01-05T18:47:50Z",
       "side": 1,
       "message": "Can you add a quick note to the top-level README file how to enable this? I assume it\u0027s an additional commandline arg passed to bazel?",
+      "range": {
+        "startLine": 257,
+        "startChar": 12,
+        "endLine": 257,
+        "endChar": 39
+      },
+      "revId": "c39ec5459100e904f0e5480e8e2d83d387cc0ce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c8af15_ec41a240",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-05T20:31:53Z",
+      "side": 1,
+      "message": "Done. Added doc.",
+      "parentUuid": "e924e600_145e8585",
       "range": {
         "startLine": 257,
         "startChar": 12,
