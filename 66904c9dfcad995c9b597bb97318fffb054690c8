@@ -1,0 +1,219 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "184b029e_9cbaf914",
+        "filename": "gbl/efi/arch/aarch64/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-06T21:55:45Z",
+      "side": 1,
+      "message": "Can we make it so these files only get compiled if `tracing_enabled` is set? Just to make sure that none of this stuff accidentally leaks into other builds we don\u0027t expect.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "66904c9dfcad995c9b597bb97318fffb054690c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74b827d_9fe3f0f9",
+        "filename": "gbl/efi/arch/aarch64/mcount.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-06T21:55:45Z",
+      "side": 1,
+      "message": "nit: be consistent with `{}` above vs `;` here (I find `{}` slightly more intuitive myself but don\u0027t have a strong opinion either way)",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "09df5d1c_aef31301",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/arch/aarch64/mcount.c",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  while (true) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "66904c9dfcad995c9b597bb97318fffb054690c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ddaf55_20300075",
+        "filename": "gbl/efi/arch/aarch64/mcount.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-06T21:55:45Z",
+      "side": 1,
+      "message": "optional: is there an easy link we can provide here to indicate where we got this structure from? (Or generally documentation for the mcount feature in general? I can\u0027t seem to find anything definitive in a quick search)",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "66904c9dfcad995c9b597bb97318fffb054690c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140bdeab_48629b88",
+        "filename": "gbl/efi/arch/aarch64/mcount.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-06T21:55:45Z",
+      "side": 1,
+      "message": "nit: just to double-check, `fr` and `fr-\u003eparent` are 100% guaranteed to be non-NULL here right? Otherwise we\u0027d need to check them before attempting to get their parent",
+      "range": {
+        "startLine": 97,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7966ddb1_0e5d4c94",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/arch/aarch64/mcount.c",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "  if (!fr || !fr-\u003eparent || !fr-\u003eparent-\u003eparent) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "66904c9dfcad995c9b597bb97318fffb054690c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e80e01_295fe818",
+        "filename": "gbl/efi/arch/aarch64/mcount.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-06T21:55:45Z",
+      "side": 1,
+      "message": "optional: maybe worth also checking `gbl_stack_end !\u003d 0` just to double-check that we\u0027ve properly initialized this data before trying to use it (or maybe we check in `IsOnGblStack()` since it needs that data as well)",
+      "range": {
+        "startLine": 105,
+        "startChar": 17,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "66904c9dfcad995c9b597bb97318fffb054690c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2db9d66_099a1565",
+        "filename": "gbl/efi/arch/aarch64/mcount.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-06T21:55:45Z",
+      "side": 1,
+      "message": "optional nit: an `if` statement might be slightly more readable here (and potentially slightly more efficient since it avoids an assignment in the common case, though the compiler probably optimizes that out anyway if necessary)",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "40922452_ba60221e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/arch/aarch64/mcount.c",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "  if (stack \u003e peak_stack) {\n    peak_stack \u003d stack;\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "66904c9dfcad995c9b597bb97318fffb054690c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "071d0c9d_8888312a",
+        "filename": "gbl/efi/arch/aarch64/mcount.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-06T21:55:45Z",
+      "side": 1,
+      "message": "optional: can we take this as an argument rather than using the global? Just to minimize the use of globals and reduce the chance of e.g. using before initialization.",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 129,
+        "endChar": 9
+      },
+      "revId": "66904c9dfcad995c9b597bb97318fffb054690c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
