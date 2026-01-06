@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67a4dfa_53f01548",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-01-06T09:54:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "568e6905_f8fbd5ad",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 0
+      },
+      "revId": "951ee6589da8174eea1a1cb3d580753b39b6ad62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d046d87_6f1d2bb2",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "It can fail, but realistically speaking the buffer size (64) should be more than enough to hold any filesystem name, so this shouldn\u0027t panic under normal circumstances.\n\nIt\u0027s also only used by a handful of places, unittests and the `Default` impl block, so I think should be fine as long as we don\u0027t abuse this. \n\nIdeally this should be `const fn` so that we can ensure no runtime panic could happen here, but rust does not allow `const fn` as trait methods.",
       "parentUuid": "670e6d18_46786656",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "951ee6589da8174eea1a1cb3d580753b39b6ad62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d6deb3_bab39ea6",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-01-06T09:54:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b1de150_f91d282b",
       "range": {
         "startLine": 113,
         "startChar": 0,

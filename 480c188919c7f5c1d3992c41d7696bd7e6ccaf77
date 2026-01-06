@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fede78dd_2c0cd4db",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-01-06T09:54:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b4964e3_314e64d7",
+      "range": {
+        "startLine": 637,
+        "startChar": 61,
+        "endLine": 637,
+        "endChar": 67
+      },
+      "revId": "480c188919c7f5c1d3992c41d7696bd7e6ccaf77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7feae90c_43e54458",
@@ -77,6 +101,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8430ffa4_348fde68",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-01-06T09:54:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7feae90c_43e54458",
+      "revId": "480c188919c7f5c1d3992c41d7696bd7e6ccaf77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a324f96e_95126c94",
@@ -90,6 +132,30 @@
       "writtenOn": "2026-01-05T19:36:55Z",
       "side": 1,
       "message": "This should generalize over all lifetimes, not just `static`.\nAlso, I know that this impl is just used for tests, but it just feels safer to make this a `TryFrom` since it can fail when N is too large.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 42
+      },
+      "revId": "480c188919c7f5c1d3992c41d7696bd7e6ccaf77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52877a71_a8ad14ec",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-01-06T09:54:12Z",
+      "side": 1,
+      "message": "Done\n\nInstead of impl TryFrom, I wrote our own `const fn` constructor, whose result can be unwrapped at build time.\n\nThe constructor returns Option\u003c\u003e instead of Result\u003c\u003e because Result\u003c\u003e does not support `const fn` unwrap.",
+      "parentUuid": "a324f96e_95126c94",
       "range": {
         "startLine": 113,
         "startChar": 0,
