@@ -3,6 +3,82 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b4964e3_314e64d7",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-06T07:31:45Z",
+      "side": 1,
+      "message": "Typo: `fotmat` -\u003e `format`.",
+      "range": {
+        "startLine": 637,
+        "startChar": 61,
+        "endLine": 637,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "69ad51bb_0fd4db95",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_protocol.md",
+              "range": {
+                "startLine": 637,
+                "startChar": 0,
+                "endLine": 638,
+                "endChar": 0
+              },
+              "replacement": "If a partition or all partitions shouldn\u0027t support `fastboot format`, then this\n"
+            }
+          ]
+        }
+      ],
+      "revId": "480c188919c7f5c1d3992c41d7696bd7e6ccaf77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7feae90c_43e54458",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-06T07:31:45Z",
+      "side": 1,
+      "message": "nit: `GBL should report` -\u003e `GBL reports`?",
+      "fixSuggestions": [
+        {
+          "fixId": "3fd2bfc9_2c5da863",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_fastboot_protocol.md",
+              "range": {
+                "startLine": 639,
+                "startChar": 0,
+                "endLine": 640,
+                "endChar": 0
+              },
+              "replacement": "In that case GBL reports the partition type as `raw`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "480c188919c7f5c1d3992c41d7696bd7e6ccaf77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a324f96e_95126c94",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 9

@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "568e6905_f8fbd5ad",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-06T07:31:45Z",
+      "side": 1,
+      "message": "+1. We had a similar discussion before and agreed that relying on a null terminator for OUT strings is too error-prone. I therefore agree that the implementation side should explicitly report the number of bytes copied via an IN/OUT `PartTypeLen`, so GBL can handle null termination itself.\n\nWe have a similar pattern in the AVB protocol: [`GblEfiAvbPartition.BaseNameLen`](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/docs/gbl_efi_avb_protocol.md;l\u003d163).",
+      "parentUuid": "9d8be466_aded56db",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 0
+      },
+      "revId": "951ee6589da8174eea1a1cb3d580753b39b6ad62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d046d87_6f1d2bb2",
         "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
         "patchSetId": 7
