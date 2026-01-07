@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7fdeaf2_73a58808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-07T17:01:33Z",
+      "side": 1,
+      "message": "Good catch! This is super tricky, I would have thought that holding a borrow over the underlying buffer \u0027a is enough",
+      "revId": "7e3f9170466a586e49a4943e68aa8f69426159b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c307f3a6_df47e080",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-07T17:01:33Z",
+      "side": 1,
+      "message": "optional: when dealing with tricky lifetime stuff, it can sometimes be worthwhile to add a dont-compile test to the docs to ensure we don\u0027t accidentally regress behavior later, e.g. https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libefi_types/src/tpl.rs;l\u003d238.\n\nIt\u0027s not super precise unfortunately, *any* compilation failure will pass the test so e.g. a typo would create a \"false-positive\". I think it\u0027s probably not worth adding here, but wanted to mention it in case you think it is.",
+      "range": {
+        "startLine": 272,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 45
+      },
+      "revId": "7e3f9170466a586e49a4943e68aa8f69426159b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc61762b_67e859ff",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-07T17:01:33Z",
+      "side": 1,
+      "message": "Why can\u0027t we still create the `Fdt` here one at a time? We\u0027re only copying bytes inside this loop so shouldn\u0027t need to hold a borrow right?",
+      "revId": "7e3f9170466a586e49a4943e68aa8f69426159b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
