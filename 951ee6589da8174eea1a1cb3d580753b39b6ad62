@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5655d61_2c12e4f9",
+        "filename": "gbl/docs/gbl_efi_fastboot_protocol.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-01-07T17:35:45Z",
+      "side": 1,
+      "message": "The back end implementation is still going to need to check if the input value of `PartTypeLen` is too small and return early if it is.\n\nThis problem would go away if C had real arrays and didn\u0027t decay down to pointers, but oh well.",
+      "parentUuid": "ebee59e4_0c79eb64",
+      "range": {
+        "startLine": 647,
+        "startChar": 2,
+        "endLine": 647,
+        "endChar": 21
+      },
+      "revId": "951ee6589da8174eea1a1cb3d580753b39b6ad62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "670e6d18_46786656",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 7
