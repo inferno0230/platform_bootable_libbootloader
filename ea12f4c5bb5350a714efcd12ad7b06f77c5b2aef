@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4624ec_04475357",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-07T23:31:19Z",
+      "side": 1,
+      "message": "Why are we disabling tracing here? A quick comment might help.",
+      "range": {
+        "startLine": 961,
+        "startChar": 16,
+        "endLine": 961,
+        "endChar": 59
+      },
+      "revId": "ea12f4c5bb5350a714efcd12ad7b06f77c5b2aef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8922fc2_fea40cdb",
+        "filename": "gbl/libtrace/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-07T23:31:19Z",
+      "side": 1,
+      "message": "nit: 2026",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c5682060_4c7202c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libtrace/BUILD",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "# Copyright (C) 2026 The Android Open Source Projec5\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea12f4c5bb5350a714efcd12ad7b06f77c5b2aef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
