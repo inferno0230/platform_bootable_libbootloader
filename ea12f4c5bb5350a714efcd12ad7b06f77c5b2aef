@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9cee110_86b2e6ba",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-07T23:53:17Z",
+      "side": 1,
+      "message": "Done. Added explanation.",
+      "parentUuid": "9e4624ec_04475357",
+      "range": {
+        "startLine": 961,
+        "startChar": 16,
+        "endLine": 961,
+        "endChar": 59
+      },
+      "revId": "ea12f4c5bb5350a714efcd12ad7b06f77c5b2aef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8922fc2_fea40cdb",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "ea12f4c5bb5350a714efcd12ad7b06f77c5b2aef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124e9980_6710923e",
+        "filename": "gbl/libtrace/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-07T23:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8922fc2_fea40cdb",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
       "revId": "ea12f4c5bb5350a714efcd12ad7b06f77c5b2aef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
