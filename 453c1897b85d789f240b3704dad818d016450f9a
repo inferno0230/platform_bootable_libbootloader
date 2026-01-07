@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529a30cd_904dcb19",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-01-07T10:57:12Z",
+      "side": 1,
+      "message": "If this doesn\u0027t have any safety requirements, then you can make it a safe function, i.e. `safe fn get_peak_stack() -\u003e usize;`.",
+      "revId": "453c1897b85d789f240b3704dad818d016450f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
