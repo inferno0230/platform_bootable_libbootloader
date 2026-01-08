@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <gbl_trace.h>
 #include <stdarg.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -42,6 +43,31 @@ __attribute__((no_instrument_function)) static void Reset(const uint16_t* msg) {
   }
 }
 
+// Get CPU tick via aarch64 PMU (Performance Monitor Unit) counter.
+// See ARMv8-A architecture reference for more detail.
+__attribute__((no_instrument_function)) static uint64_t PmcTick() {
+  uint64_t start = 0;
+  asm volatile(
+      "isb \n\t"
+      "mrs %0, pmccntr_el0"
+      : "=r"(start));
+  return start;
+}
+
+// Enables PMU counter and resets its value.
+// See ARMv8-A architecture reference for more detail.
+__attribute__((no_instrument_function)) static void EnablePmc() {
+  asm volatile(
+      "isb \n\t"
+      "mrs x0, pmcr_el0 \n\t"
+      "orr x0, x0, #(1 << 2) \n\t"
+      "orr x0, x0, #1 \n\t"
+      "msr pmcr_el0, x0 \n\t"
+      "mov x0, #(1 << 31) \n\t"
+      "msr pmcntenset_el0, x0 \n\t" ::
+          : "x0");
+}
+
 // The dedicated stack memory range for GBL.
 static size_t gbl_stack_start = 0;
 static size_t gbl_stack_end = 0;
@@ -66,13 +92,101 @@ struct FrameRecord {
 // Stack data structure for tracking real return address and other infos.
 #define MCOUNT_STACK_SIZE 128
 static struct McountStackEntry {
+  // Function address (represented as mcount callsite)
+  size_t func_addr;
   // Actual function return address.
   size_t return_addr;
+  // Ticks due to mcount operations
+  uint64_t mcount_overhead;
+  // Number of mcount calls.
+  uint64_t mcount_calls;
 } mcount_stack[MCOUNT_STACK_SIZE];
 static size_t mcount_stack_top = 0;
 
 // Flags to prevent re-entrant.
 static bool in_mcount = false;
+// Base address of the loaded image.
+static size_t image_base = 0;
+
+// Global buffer for storing trace data.
+static struct TraceBuffer {
+  uint8_t* buffer;
+  size_t size;
+} trace_buffer = {NULL, 0};
+
+// Helper function for getting the metadata header.
+__attribute__((no_instrument_function)) static GblTraceMetadata* TraceMeta() {
+  return (GblTraceMetadata*)trace_buffer.buffer;
+}
+
+// Helper for getting the current total trace size.
+__attribute__((no_instrument_function)) static size_t CurrentTraceSize() {
+  return TraceMeta()->size + sizeof(GblTraceMetadata);
+}
+
+// Reserves and allocates buffer for a new trace entry.
+__attribute__((no_instrument_function)) static void* AllocateEntry(
+    size_t size) {
+  size_t new_total = CurrentTraceSize() + size;
+  if (new_total < size || new_total > trace_buffer.size) {
+    return NULL;
+  }
+  void* end = trace_buffer.buffer + CurrentTraceSize();
+  TraceMeta()->size += size;
+  return end;
+}
+
+// Flag to temporarily enable/disable mcount by user;
+static bool enable_mcount = true;
+
+// Enables or disables tracing
+__attribute__((no_instrument_function)) void gbl_trace_set_enable(bool enable) {
+  if (!IsOnGblStack()) {
+    Reset(L"Trace: gbl_trace_set_enable() is not called on GBL stack");
+  }
+  enable_mcount = enable;
+}
+
+// Enables or disables tracing
+__attribute__((no_instrument_function)) bool gbl_trace_get_enable() {
+  return enable_mcount;
+}
+
+// Adds a heap snapshot event
+__attribute__((no_instrument_function)) void gbl_trace_add_heap_snapshot(
+    size_t total) {
+  if (!IsOnGblStack() || !enable_mcount) {
+    return;
+  }
+
+  GBlTraceHeapSnapshot* entry = AllocateEntry(sizeof(GBlTraceHeapSnapshot));
+  TraceMeta()->heap_snapshot_events++;
+  if (entry) {
+    *entry = (GBlTraceHeapSnapshot){{GBL_TRACE_TYPE_HEAP_SNAPSHOT, PmcTick()},
+                                    total};
+  }
+}
+
+// Leaks and returns trace buffer to caller.
+__attribute__((no_instrument_function)) void _gbl_trace_take_buffer(
+    void** out, size_t* out_size, size_t* out_data_size) {
+  static GblTraceMetadata null_meta = {0, 0, 0, 0, 0, 0};
+  if (!IsOnGblStack()) {
+    Reset(L"Trace: take_trace_data() is not called on GBL stack");
+  } else if (trace_buffer.buffer == (uint8_t*)&null_meta) {
+    // Already taken.
+    *out = NULL;
+    *out_size = 0;
+    *out_data_size = 0;
+    return;
+  }
+
+  *out = trace_buffer.buffer;
+  *out_size = trace_buffer.size;
+  *out_data_size = CurrentTraceSize();
+  trace_buffer.buffer = (uint8_t*)&null_meta;
+  trace_buffer.size = sizeof(null_meta);
+}
 
 // TODO(b/473552136): Maximum system stack usage. Temporary for test.
 static size_t peak_stack = 0;
@@ -83,10 +197,12 @@ __attribute__((no_instrument_function)) size_t get_peak_stack() {
 // mcount function entry.
 __attribute__((no_instrument_function)) __attribute__((noinline)) void
 mcount_func_entry(size_t entry_stack_addr) {
-  // Don't proceed if re-entrant.
-  if (in_mcount) {
+  // Don't proceed if re-entrant or disabled
+  if (in_mcount || !enable_mcount) {
     return;
   }
+
+  uint64_t start = PmcTick();
 
   // Don't proceed if we are not on GBL stack. This could mean we are running
   // from different thread.
@@ -115,12 +231,25 @@ mcount_func_entry(size_t entry_stack_addr) {
     peak_stack = stack;
   }
 
-  // <function> -> mcount() -> mcount_func_entry()
-  size_t func_return_addr = fr->parent->parent->return_address;
-  // Override function return address to capture function exit.
-  fr->parent->parent->return_address = (size_t)mcount_return_override;
-  mcount_stack[mcount_stack_top++] =
-      (struct McountStackEntry){func_return_addr};
+  GblTraceFunctionEntry* entry = AllocateEntry(sizeof(GblTraceFunctionEntry));
+  TraceMeta()->function_entry_events++;
+  if (entry) {
+    // <function> -> mcount() -> mcount_func_entry()
+    size_t func_return_addr = fr->parent->parent->return_address;
+    // Override function return address to capture function exit.
+    size_t func_addr = fr->parent->return_address - 4 - image_base;
+    *entry = (GblTraceFunctionEntry){
+        {GBL_TRACE_TYPE_FUNCTION_ENTRY, start},
+        func_addr, // function address,
+        func_return_addr - image_base - 4, // callsite
+        gbl_stack_end - entry_stack_addr, // sys stack snapshot
+        (size_t)fr->parent->parent - (size_t)fr->parent, // local stack used
+    };
+    fr->parent->parent->return_address = (size_t)mcount_return_override;
+    mcount_stack[mcount_stack_top++] =
+        (struct McountStackEntry){func_addr, func_return_addr, PmcTick() - start, 1};
+  }
+  TraceMeta()->tracing_overhead += PmcTick() - start;
   in_mcount = false;
   return;
 }
@@ -128,9 +257,29 @@ mcount_func_entry(size_t entry_stack_addr) {
 // Function exit hook.
 __attribute__((no_instrument_function)) size_t
 mcount_func_exit(size_t exit_stack_addr) {
-  // TODO(b/473552136): collect trace information such as timestamp, stack
-  // snapshot.
-  return mcount_stack[--mcount_stack_top].return_addr;
+  // Prevents further entry/exit event.
+  in_mcount = true;
+  uint64_t start = PmcTick();
+  struct McountStackEntry entry = mcount_stack[--mcount_stack_top];
+  GblTraceFunctionExit* exit = AllocateEntry(sizeof(GblTraceFunctionExit));
+  if (exit) {
+    *exit = (GblTraceFunctionExit){
+        {GBL_TRACE_TYPE_FUNCTION_EXIT, start},
+        entry.func_addr,
+        gbl_stack_end - exit_stack_addr,
+        entry.mcount_overhead,
+        entry.mcount_calls,
+    };
+  }
+  // Accumulate mcount overhead to its caller if exists.
+  if (mcount_stack_top) {
+    mcount_stack[mcount_stack_top - 1].mcount_overhead +=
+        entry.mcount_overhead + PmcTick() - start;
+    mcount_stack[mcount_stack_top - 1].mcount_calls += entry.mcount_calls;
+  }
+  TraceMeta()->tracing_overhead += PmcTick() - start;
+  in_mcount = false;
+  return entry.return_addr;
 }
 
 // Helper for allocating pages.
@@ -150,9 +299,33 @@ __attribute__((no_instrument_function)) EfiStatus
 efi_main_tracing(void* image_handle, EfiSystemTable* systab) {
   gST = systab;
 
+  EnablePmc();
+
+  // PMC tick frequency is not a fixed value and varies as CPU frequency.
+  // Measures the frequency at runtime and assume it doesn't change throughout
+  // GBL.
+  size_t tick = PmcTick();
+  // This can also use aarch64 generic timer in case stall() is not implemented.
+  gST->boot_services->stall(1000 * 1000);  // 1 sec
+  uint64_t pmc_freq = PmcTick() - tick;
+
   // OEM firmware, i.e. u-boot, may not have unwind table enabled. Thus set this
   // frame as the end node.
   ((struct FrameRecord*)__builtin_frame_address(0U))->parent = NULL;
+
+  // Get image base address for computing relative address of functions.
+  EfiGuid loaded_image_protocol_guid = {
+      0x5B1B31A1,
+      0x9562,
+      0x11d2,
+      {0x8E, 0x3F, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3B}};
+  EfiLoadedImageProtocol* loaded_image = NULL;
+  EfiStatus status = systab->boot_services->handle_protocol(
+      image_handle, &loaded_image_protocol_guid, (void**)&loaded_image);
+  if (status != EFI_STATUS_SUCCESS) {
+    return status;
+  }
+  image_base = (size_t)loaded_image->image_base;
 
   // Allocate dedicated stack for GBL. The main purposes are:
   //
@@ -164,6 +337,16 @@ efi_main_tracing(void* image_handle, EfiSystemTable* systab) {
   const size_t stack_size = 4 * 1024 * 1024;
   gbl_stack_start = (size_t)AllocPage(systab, stack_size / EFI_PAGE_SIZE);
   gbl_stack_end = gbl_stack_start + stack_size;
+
+  // Allocate trace storage buffer.
+  // TODO(b/473552136): Make trace buffer size configurable
+  const size_t trace_buffer_size = 64 * 1024 * 1024;  // 64MB
+  trace_buffer.buffer = AllocPage(systab, trace_buffer_size / EFI_PAGE_SIZE);
+  trace_buffer.size = trace_buffer_size;
+  memset(TraceMeta(), 0, sizeof(GblTraceMetadata));
+  TraceMeta()->magic = GBL_TRACE_MAGIC;
+  TraceMeta()->timestamp_frequency = pmc_freq;
+
   // Start GBL on the new stack.
   return efi_main_switch_stack(image_handle, systab, (void*)gbl_stack_end);
 }
