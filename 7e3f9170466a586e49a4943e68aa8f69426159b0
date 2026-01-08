@@ -98,6 +98,24 @@
       "parentUuid": "fc61762b_67e859ff",
       "revId": "7e3f9170466a586e49a4943e68aa8f69426159b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2d6883_67bce805",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-08T16:43:11Z",
+      "side": 1,
+      "message": "Oh right thanks for the explanation, I was misreading the code and thought we were copying bytes instead of just slices here. That makes sense re: multiple lookups for size and property, how we have it here seems better thanks.",
+      "parentUuid": "7c7328ce_f3b74ee4",
+      "revId": "7e3f9170466a586e49a4943e68aa8f69426159b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
