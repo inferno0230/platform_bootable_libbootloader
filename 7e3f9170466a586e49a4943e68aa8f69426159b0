@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "938b94be_eebff2d8",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-08T13:52:38Z",
+      "side": 1,
+      "message": "Very useful. I didn’t know about compile tests in Rust, thanks for mentioning it.\n\nI spent a couple of hours trying to set it up here out of curiosity, but I couldn’t resolve the linking issues against the C `libfdt` functions, so I eventually gave up. Overall, I agree this isn’t the perfect use case for `compile_fail` due to high support cost as you mentioned, so I just added a comment to make sure we don’t change this back by mistake.",
+      "parentUuid": "c307f3a6_df47e080",
+      "range": {
+        "startLine": 272,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 45
+      },
+      "revId": "7e3f9170466a586e49a4943e68aa8f69426159b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc61762b_67e859ff",
@@ -54,6 +78,24 @@
       "writtenOn": "2026-01-07T17:01:33Z",
       "side": 1,
       "message": "Why can\u0027t we still create the `Fdt` here one at a time? We\u0027re only copying bytes inside this loop so shouldn\u0027t need to hold a borrow right?",
+      "revId": "7e3f9170466a586e49a4943e68aa8f69426159b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c7328ce_f3b74ee4",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-08T13:52:38Z",
+      "side": 1,
+      "message": "We use `fdt_append_bootargs`, which takes a copyable iterator over strings, so that we can first calculate the required storage to extend the destination property and only then copy the data.\n\nEven without `fdt_append_bootargs`, the only alternative to storing `bootargs_ext` property buffers would be to look them up multiple times (once to get the size and once to copy the actual data), which is less efficient. Please let me know if you see a better option.",
+      "parentUuid": "fc61762b_67e859ff",
       "revId": "7e3f9170466a586e49a4943e68aa8f69426159b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
