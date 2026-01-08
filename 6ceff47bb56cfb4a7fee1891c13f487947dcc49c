@@ -179,6 +179,24 @@
       "parentUuid": "5008d98d_030cc979",
       "revId": "6ceff47bb56cfb4a7fee1891c13f487947dcc49c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f1a0e6_7eb98f1a",
+        "filename": "gbl/efi/arch/aarch64/mcount.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-08T21:18:41Z",
+      "side": 1,
+      "message": "Ack I think that should work for us.\n\nTechnically I think this may still be unsafe from a Rust perspective, in particular I don\u0027t think it\u0027s thread-safe (i.e. updates to `buffer` and `size` may not be atomic, trying to take the buffer from 2 threads would cause problems) so if this was used in unittests where tests are run in parallel we might see data races?\n\nIf this was implemented in Rust I suspect we would be forced to properly handle this kind of thing to meet safety requirements (I assume this has to be C for `no_instrument_function`?)\n\nI\u0027m not sure it\u0027s really possible to unittest this code though since it\u0027s specific to ARM64 so we probably don\u0027t have to worry about it in practice.",
+      "parentUuid": "a1013a2b_37a30512",
+      "revId": "6ceff47bb56cfb4a7fee1891c13f487947dcc49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
