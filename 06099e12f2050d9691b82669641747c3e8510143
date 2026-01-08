@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bebffd6_a2b179c8",
+        "filename": "gbl/docs/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-08T15:30:33Z",
+      "side": 1,
+      "message": "I tried running `hukkin/mdformat` against the AVB protocol documentation, and it doesn’t work well—it completely breaks the formatting. After double-checking, it also turns out that our internal `mdformat` is a completely different tool (and not a fork, as I initially thought). Given that, I think we should avoid recommending this tool to prevent confusion.\n\nThis leaves us with two options:\n\n1. Make this document Google-developers-only and recommend our `mdformat`. In this case, third-party contributors wouldn’t be able to automatically format the Markdown. That doesn’t seem critical since we don’t enforce Markdown formatting in presubmit checks, but it’s still somewhat unfortunate.\n\n2. Use [prettier](https://prettier.io/blog/2017/11/07/1.8.0.html), which is publicly available: `npx prettier --write --print-width 80 --prose-wrap always\n./bootable/libbootloader/gbl/docs/gbl_efi_avb_protocol.md`.\n\nI tried both approaches, and `prettier` works a bit better in practice (for example, it properly handles tables without titles) and available to third-party contributors.\n\nGiven that, I’m leaning toward using `prettier`. That said, the internal `mdformat` also works reasonably well, so I’m fine with either option. Please let me know what is your opinion.",
+      "revId": "06099e12f2050d9691b82669641747c3e8510143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5e8e46_33208a86",
+        "filename": "gbl/docs/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-08T15:30:33Z",
+      "side": 1,
+      "message": "I think providing an example with `--in_place` would be a bit better, since it’s the more commonly used option.",
+      "fixSuggestions": [
+        {
+          "fixId": "7843b266_90c6b8b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/README.md",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "mdformat --compatibility --in_place \u003cfile.md\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "06099e12f2050d9691b82669641747c3e8510143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
