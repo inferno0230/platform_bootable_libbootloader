@@ -197,6 +197,24 @@
       "parentUuid": "a1013a2b_37a30512",
       "revId": "6ceff47bb56cfb4a7fee1891c13f487947dcc49c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89a19ab_d548f362",
+        "filename": "gbl/efi/arch/aarch64/mcount.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-08T22:50:03Z",
+      "side": 1,
+      "message": "The unittest version for libtrace will definitely use thread_local variables for these states. This is for aarch64 efi backend. The multithread issue is mitigated by `IsOnGblStack()`, as different threads that can preempt each other at arbitrary point in general requires different stack. The only exception is that some low-end MCU may let interrupt handler reuse stack from main thread, but the config should be quite rare aarch64. But if we run into this, we can turn to `atomic_bool` and `atomic_compare_exchange_strong` to handle this race condition safer.",
+      "parentUuid": "08f1a0e6_7eb98f1a",
+      "revId": "6ceff47bb56cfb4a7fee1891c13f487947dcc49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
