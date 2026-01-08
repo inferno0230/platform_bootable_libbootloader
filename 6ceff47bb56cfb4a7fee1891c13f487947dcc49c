@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05644256_5d93dc88",
+        "filename": "gbl/efi/arch/aarch64/mcount.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-08T19:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "693e1986_22521780",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "6ceff47bb56cfb4a7fee1891c13f487947dcc49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c515f7c_564176c5",
@@ -65,6 +89,24 @@
       "writtenOn": "2026-01-08T18:56:39Z",
       "side": 1,
       "message": "optional: may be useful to document that this can only be called after `trace_buffer` is initialized and before it is taken (or else IIUC we will deref a null `TraceMeta()` here)",
+      "revId": "6ceff47bb56cfb4a7fee1891c13f487947dcc49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b98f7ff_c0ef1c8a",
+        "filename": "gbl/efi/arch/aarch64/mcount.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-08T19:28:44Z",
+      "side": 1,
+      "message": "Done. I\u0027ve made the initial state `null_meta` as well thus this should be safe to call before initialization by `efi_main_tracing`",
+      "parentUuid": "0c515f7c_564176c5",
       "revId": "6ceff47bb56cfb4a7fee1891c13f487947dcc49c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +128,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b3d725_5f8f64e1",
+        "filename": "gbl/efi/arch/aarch64/mcount.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-08T19:28:44Z",
+      "side": 1,
+      "message": "Done. Added.",
+      "parentUuid": "e874b350_89590ec4",
+      "revId": "6ceff47bb56cfb4a7fee1891c13f487947dcc49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5008d98d_030cc979",
@@ -99,6 +159,24 @@
       "writtenOn": "2026-01-08T18:56:39Z",
       "side": 1,
       "message": "Safety docs here as well I think, since this one is actually a public API so could cause UB if called after taking the trace buffer\n\nActually it looks like we explicitly declare this as a `safe` function in https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libtrace/src/lib.rs;l\u003d34 which I think is not true given this implementation, we might need to make that declaration unsafe instead.",
+      "revId": "6ceff47bb56cfb4a7fee1891c13f487947dcc49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1013a2b_37a30512",
+        "filename": "gbl/efi/arch/aarch64/mcount.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-08T19:28:44Z",
+      "side": 1,
+      "message": "After taken, `trace_buffer` is set to `null_meta` which is a 0 capacity placeholder buffer with only a metadata. TraceMeta() is still valid to call but AllocateEntry() will always return NULL. It should be safe.",
+      "parentUuid": "5008d98d_030cc979",
       "revId": "6ceff47bb56cfb4a7fee1891c13f487947dcc49c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
