@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd0b4468_d9cccc6a",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-09T16:37:00Z",
+      "side": 1,
+      "message": "optional: without the context of this particular CL it may be difficult for readers to understand what this bool parameter is doing, it might help to make it an enum instead. But if that seems like too must boilerplate then it\u0027s OK to leave as-is.",
+      "range": {
+        "startLine": 267,
+        "startChar": 66,
+        "endLine": 267,
+        "endChar": 70
+      },
+      "revId": "90bcbe2982274a8dd703f243e66779af3366b2ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
