@@ -22,6 +22,30 @@
       },
       "revId": "90bcbe2982274a8dd703f243e66779af3366b2ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf9ca52_5250d06a",
+        "filename": "gbl/efi/src/fastboot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-09T17:35:37Z",
+      "side": 1,
+      "message": "Done. Changed to `FutContext` with a named field for the config and in case we need to add more local state.",
+      "parentUuid": "cd0b4468_d9cccc6a",
+      "range": {
+        "startLine": 267,
+        "startChar": 66,
+        "endLine": 267,
+        "endChar": 70
+      },
+      "revId": "90bcbe2982274a8dd703f243e66779af3366b2ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
