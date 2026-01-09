@@ -22,6 +22,30 @@
       },
       "revId": "d520ba95742da95479c9dce2b2d960f8f8bc30ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f882b6_8103c3b8",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-09T17:41:04Z",
+      "side": 1,
+      "message": "Done. Guarded behind gbl_tracing.",
+      "parentUuid": "dfb4d72f_2138a058",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 72
+      },
+      "revId": "d520ba95742da95479c9dce2b2d960f8f8bc30ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
