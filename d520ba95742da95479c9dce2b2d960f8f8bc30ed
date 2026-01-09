@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb4d72f_2138a058",
+        "filename": "gbl/libefi/src/allocation.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-09T17:34:27Z",
+      "side": 1,
+      "message": "optional: do you think it\u0027s worth gating this behind the trace feature? IIRC atomic operations incur some sort of memory barrier which can be relatively slow, but it\u0027s not like we do this in a hot loop so it\u0027s probably not a big deal to just leave it in unconditionally.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 72
+      },
+      "revId": "d520ba95742da95479c9dce2b2d960f8f8bc30ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
