@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba2fcef_20772bc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-09T23:52:02Z",
+      "side": 1,
+      "message": "I still struggle with Bazel so this CL was written with help from Gemini - I looked it over and fixed a few things, but if you see something weird let me know",
+      "revId": "2442e63541a946ded85902ea0dbfa8c6e3debae3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
