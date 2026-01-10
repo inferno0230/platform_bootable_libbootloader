@@ -16,6 +16,23 @@
       "message": "I still struggle with Bazel so this CL was written with help from Gemini - I looked it over and fixed a few things, but if you see something weird let me know",
       "revId": "2442e63541a946ded85902ea0dbfa8c6e3debae3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc54f1e4_0f82cf6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-10T00:17:30Z",
+      "side": 1,
+      "message": "Open-source license override: not adding or changing any licenses, just adding build system support",
+      "revId": "2442e63541a946ded85902ea0dbfa8c6e3debae3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
