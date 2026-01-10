@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12df8487_b10061c0",
+        "filename": "gbl/efi/arch/aarch64/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-10T00:20:26Z",
+      "side": 0,
+      "message": "nit: can we still keep this `select` or does it not work anymore?",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "b867f58738212cb988f36b34fbca30e06343e32a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
