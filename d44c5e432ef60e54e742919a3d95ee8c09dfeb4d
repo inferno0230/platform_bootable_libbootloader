@@ -22,6 +22,30 @@
       },
       "revId": "d44c5e432ef60e54e742919a3d95ee8c09dfeb4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "464126e6_30df3fc8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-12T22:18:02Z",
+      "side": 1,
+      "message": "Despite the high number of calls, they seem to account for relatively small amount of total time, about 3~5% for watch. We\u0027ll still have metrics for the rust wrapper that calls these functions. If it get significant, we can locally enable it for further investigation.",
+      "parentUuid": "f055622d_5d49d085",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "d44c5e432ef60e54e742919a3d95ee8c09dfeb4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
