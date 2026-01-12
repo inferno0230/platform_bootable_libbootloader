@@ -15,6 +15,7 @@
 load("@gbl//toolchain:gbl_toolchain.bzl", "link_static_cc_library")
 
 package(
+    default_applicable_licenses = ["@gbl//:gbl_license"],
     default_visibility = ["//visibility:public"],
 )
 

@@ -13,6 +13,7 @@
 # limitations under the License.
 
 package(
+    default_applicable_licenses = ["@gbl//:gbl_license"],
     default_visibility = ["//visibility:public"],
 )
 
