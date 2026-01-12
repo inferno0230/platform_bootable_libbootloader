@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f055622d_5d49d085",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-12T20:40:07Z",
+      "side": 1,
+      "message": "Whoa this is wild, I had no idea. These would be prime targets for optimization then right? Even saving 1us per execution would net us 1s faster boot if this is the case.\n\nIt\u0027s a shame to lose these metrics since this does seem to be a significant portion of boot effort, I wonder if there\u0027s a way we could mark a function as \"cumulative\" or something where instead of a separate trace for each call we just accumulate the # of calls and total time spent so we don\u0027t lose this data when profiling and optimizing?",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "d44c5e432ef60e54e742919a3d95ee8c09dfeb4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
