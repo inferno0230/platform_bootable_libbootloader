@@ -46,6 +46,30 @@
       },
       "revId": "d44c5e432ef60e54e742919a3d95ee8c09dfeb4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84bc033b_87d20644",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-12T23:00:22Z",
+      "side": 1,
+      "message": "Ack makes sense thanks",
+      "parentUuid": "464126e6_30df3fc8",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "d44c5e432ef60e54e742919a3d95ee8c09dfeb4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
