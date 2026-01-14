@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8036fe32_d014d223",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-14T18:05:47Z",
+      "side": 1,
+      "message": "Breaking change.\n\nFYI: @zhangkelvin@google.com @yochiang@google.com @unnathi.chalicheemala@oss.qualcomm.com",
+      "parentUuid": "f13d6bb6_c4384354",
+      "revId": "2fce6198b7ac9268a988a1593b300e1f83992c95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "393804f7_985a5bb1",
@@ -96,6 +114,54 @@
           ]
         }
       ],
+      "revId": "2fce6198b7ac9268a988a1593b300e1f83992c95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf38626e_28824844",
+        "filename": "gbl/docs/gbl_efi_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-14T18:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "393804f7_985a5bb1",
+      "range": {
+        "startLine": 43,
+        "startChar": 78,
+        "endLine": 43,
+        "endChar": 79
+      },
+      "revId": "2fce6198b7ac9268a988a1593b300e1f83992c95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11854435_72fb6707",
+        "filename": "gbl/docs/gbl_efi_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-14T18:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d6bba8_0b4e94ad",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 52
+      },
       "revId": "2fce6198b7ac9268a988a1593b300e1f83992c95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
