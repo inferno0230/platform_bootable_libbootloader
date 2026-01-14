@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393804f7_985a5bb1",
+        "filename": "gbl/docs/gbl_efi_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-14T17:45:53Z",
+      "side": 1,
+      "message": "2 now?",
+      "range": {
+        "startLine": 43,
+        "startChar": 78,
+        "endLine": 43,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7d5a43dc_4847237d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_os_configuration_protocol.md",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "#define GBL_EFI_FASTBOOT_TRANSPORT_PROTOCOL_REVISION GBL_PROTOCOL_REVISION(0, 2)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2fce6198b7ac9268a988a1593b300e1f83992c95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d6bba8_0b4e94ad",
+        "filename": "gbl/docs/gbl_efi_os_configuration_protocol.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-14T17:45:53Z",
+      "side": 1,
+      "message": "Oops looks like this is a typo? Let\u0027s update it while we\u0027re here",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "10eb065d_eca3b164",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_os_configuration_protocol.md",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "#define GBL_EFI_OS_CONFIGURATION_PROTOCOL_REVISION GBL_PROTOCOL_REVISION(0, 1)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2fce6198b7ac9268a988a1593b300e1f83992c95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
