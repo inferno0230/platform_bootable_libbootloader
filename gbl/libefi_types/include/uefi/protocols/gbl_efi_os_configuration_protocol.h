@@ -70,20 +70,21 @@ typedef struct {
 } GblEfiVerifiedDeviceTree;
 
 static const uint64_t GBL_EFI_OS_CONFIGURATION_PROTOCOL_REVISION =
-    GBL_PROTOCOL_REVISION(0, 1);
+    GBL_PROTOCOL_REVISION(0, 2);
 
 typedef struct GblEfiOsConfigurationProtocol {
   uint64_t revision;
 
   // Generates fixups for the bootconfig built by GBL.
   EfiStatus (*fixup_bootconfig)(struct GblEfiOsConfigurationProtocol* self,
-                                const uint8_t* bootconfig, size_t size,
-                                uint8_t* fixup, size_t* fixup_buffer_size);
+                                size_t bootconfig_size,
+                                const uint8_t* bootconfig,
+                                size_t* fixup_buffer_size, uint8_t* fixup);
 
   // Selects which device trees and overlays to use from those loaded by GBL.
   EfiStatus (*select_device_trees)(struct GblEfiOsConfigurationProtocol* self,
-                                   GblEfiVerifiedDeviceTree* device_trees,
-                                   size_t num_device_trees);
+                                   size_t num_device_trees,
+                                   GblEfiVerifiedDeviceTree* device_trees);
 
   // Selects FIT configuration to be used.
   EfiStatus (*select_fit_configuration)(
