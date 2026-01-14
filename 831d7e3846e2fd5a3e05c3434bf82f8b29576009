@@ -16,6 +16,67 @@
       "message": "Open-source override: just adding existing licensing to the build, not adding or modifying any licensing",
       "revId": "831d7e3846e2fd5a3e05c3434bf82f8b29576009",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3b83e0_e921bc7b",
+        "filename": "gbl/toolchain/gbl_new_local_repository.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-14T21:45:10Z",
+      "side": 1,
+      "message": "We currently always create new top-level build file. We either need to always remove existing one or not make this a failure if both are none.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 80
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f0a2f1ad_47b4e745",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/toolchain/gbl_new_local_repository.bzl",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "    has_build_file \u003d build_file !\u003d None\n    has_build_file_content \u003d build_file_content !\u003d None and build_file_content !\u003d \"\"\n\n    if has_build_file and has_build_file_content:\n        fail(\"Exactly one of build_file or build_file_content must be provided\")\n    elif has_build_file:\n"
+            },
+            {
+              "path": "gbl/toolchain/gbl_new_local_repository.bzl",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "    elif has_build_file_content:\n"
+            },
+            {
+              "path": "gbl/toolchain/gbl_new_local_repository.bzl",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "    # else: Neither is provided, so no top-level BUILD file is created.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "831d7e3846e2fd5a3e05c3434bf82f8b29576009",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
