@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0d4b6f_c39c1d67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-14T22:48:34Z",
+      "side": 1,
+      "message": "Open-source override: integrating existing license info into the build, not adding or changing any licensing",
+      "revId": "3fa338e2801bf87949ecfbd4a32b1163268383dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
