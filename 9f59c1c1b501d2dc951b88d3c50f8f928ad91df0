@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3c5eec_ffa53fbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-14T18:22:32Z",
+      "side": 1,
+      "message": "The visualization is super cool! I think this will be really useful once we start looking to optimize boot times",
+      "revId": "9f59c1c1b501d2dc951b88d3c50f8f928ad91df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e488e91e_fbe458c7",
+        "filename": "gbl/tools/gbl-trace-to-perfetto.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-14T18:22:32Z",
+      "side": 1,
+      "message": "Let\u0027s add type annotations if it\u0027s not too painful, I find it super helpful to understand what\u0027s happening and help prevent type mismatch bugs",
+      "revId": "9f59c1c1b501d2dc951b88d3c50f8f928ad91df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e25771_ff8858fe",
+        "filename": "gbl/tools/gbl-trace-to-perfetto.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-14T18:22:32Z",
+      "side": 1,
+      "message": "The return type to this function is complicated enough that it\u0027s probably worth documenting.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 15
+      },
+      "revId": "9f59c1c1b501d2dc951b88d3c50f8f928ad91df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af2acb3_bc460117",
+        "filename": "gbl/tools/gbl-trace-to-perfetto.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-14T18:22:32Z",
+      "side": 1,
+      "message": "nit: `bin` is a builtin function in Python, better to use a different name if possible",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 7
+      },
+      "revId": "9f59c1c1b501d2dc951b88d3c50f8f928ad91df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "860baaaf_2298587a",
+        "filename": "gbl/tools/gbl-trace-to-perfetto.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-14T18:22:32Z",
+      "side": 1,
+      "message": "nit: `type` is also a preexisting name",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "481419e3_460b3d64",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/tools/gbl-trace-to-perfetto.py",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "  entry_type, tick \u003d struct.unpack_from(ENTRY_HEADER_FORMAT, bin, off)\n"
+            },
+            {
+              "path": "gbl/tools/gbl-trace-to-perfetto.py",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "  fmt \u003d FORMATS[entry_type]\n"
+            },
+            {
+              "path": "gbl/tools/gbl-trace-to-perfetto.py",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "  return (entry_type, tick, struct.unpack_from(fmt, bin, off), off + sz)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f59c1c1b501d2dc951b88d3c50f8f928ad91df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc1c2ddb_f0237348",
+        "filename": "gbl/tools/gbl-trace-to-perfetto.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-14T18:22:32Z",
+      "side": 1,
+      "message": "same re: builtin name",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 81,
+        "endChar": 30
+      },
+      "revId": "9f59c1c1b501d2dc951b88d3c50f8f928ad91df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6ca488_d6e410f4",
+        "filename": "gbl/tools/gbl-trace-to-perfetto.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-14T18:22:32Z",
+      "side": 1,
+      "message": "optional nit: I find it a bit difficult to read more complex expressions embedded inside f-strings (e.g. maybe anything more than a single operation). It might help readability slightly to extract to a temporary variable, but it\u0027s up to you.",
+      "range": {
+        "startLine": 154,
+        "startChar": 36,
+        "endLine": 154,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d0f1367_236bfc0c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/tools/gbl-trace-to-perfetto.py",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "    progress_percent \u003d off * 100 // len(bin)\n    print(f\"\\rCollecting raw traces {progress_percent}%    \", end\u003d\"\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f59c1c1b501d2dc951b88d3c50f8f928ad91df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
