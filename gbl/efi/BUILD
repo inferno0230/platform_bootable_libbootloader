@@ -12,11 +12,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+load("@bazel_skylib//rules:native_binary.bzl", "native_test")
 load("@gbl//toolchain:gbl_toolchain.bzl", "build_with_platform", "dev_test", "extract_pdb_file", "rename_output")
 load("@gbl//toolchain:gbl_workspace_util.bzl", "ANDROID_RUST_LINTS")
 load("@gbl//toolchain:licenses.bzl", "check_licenses")
 load("@gbl_config//:variables.bzl", "BUILD_NUMBER")
 load("@gbl_llvm_prebuilts//:info.bzl", "gbl_llvm_tool_path")
+load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@rules_license//sample_reports:licenses_used.bzl", "licenses_used")
 load("@rules_pkg//pkg:install.bzl", "pkg_install")
 load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
@@ -124,6 +126,15 @@ APP_NAME = select({
     "//conditions:default": "",
 })
 
+# rust_binary() wants to link against a malloc implementation, and will provide
+# a default of `@@bazel_tools//tools/cpp:malloc` if not explicitly specified. It
+# doesn't have any effect on our EFI application since we provide our own Rust
+# allocator and never call down into malloc(), but linking it in would mean we
+# have to figure out licensing so we instead just give a no-op library.
+cc_library(
+    name = "no_op_malloc",
+)
+
 # The UEFI application target.
 #
 # Almost all logic should be in the libgbl_efi target; this contains only the
@@ -139,6 +150,7 @@ rust_binary(
             "//conditions:default": None,
         },
     ),
+    malloc = ":no_op_malloc",
     rustc_flags = ANDROID_RUST_LINTS + [
         "-C",
         "panic=abort",
@@ -181,28 +193,72 @@ genrule(
             # For RISCV target, existing toolchain can only generate ELF format image.
             # The current solution is to manually add a PE/COFF header at image
             # start and use objcopy to remove the ELF header to make it a PE/COFF image.
-            # Also use `elf_static_relocation_checker` to check that our relocation library
-            # can handle all the generated relocation types. The following expands to two commands:
+            # The following expands to:
             #
-            # 1. `llvm-objcopy <elf image> -O binary <efi image>`
-            # 2. `elf_static_relocation_checker <elf image> <efi image>`
+            # `llvm-objcopy <elf image> -O binary <efi image>`
             "@gbl//toolchain:gbl_rust_elf_riscv64": """
-{} -O binary $(location @gbl//efi:app) $(OUTS) &&
-$(location @gbl//libelf:elf_static_relocation_checker) $(SRCS) $(OUTS)
+{} -O binary $(location @gbl//efi:app) $(OUTS)
         """.format(
                 gbl_llvm_tool_path("llvm-objcopy"),
             ),
             "//conditions:default": "cp $(SRCS) $(OUTS)",
         },
     ),
-    tools = select(
-        {
-            "@gbl//toolchain:gbl_rust_elf_riscv64": [
-                "@gbl//libelf:elf_static_relocation_checker",
-            ],
-            "//conditions:default": [],
-        },
-    ),
+)
+
+# Add host tests to verify that our relocation should work properly on RISC-V.
+#
+# This is done by exposing RISC-V build targets for the original ELF ":app"
+# image and the modified PE/COFF ":gbl_efi" image, and then defining host tests
+# to run `elf_static_relocation_checker` on them.
+build_with_platform(
+    name = "riscv64_app_dev",
+    platform = "@gbl//toolchain:gbl_elf_riscv64_dev",
+    deps = [":app"],
+)
+
+build_with_platform(
+    name = "riscv64_app_prod",
+    platform = "@gbl//toolchain:gbl_elf_riscv64_prod",
+    deps = [":app"],
+)
+
+build_with_platform(
+    name = "riscv64_gbl_efi_dev",
+    platform = "@gbl//toolchain:gbl_elf_riscv64_dev",
+    deps = [":gbl_efi"],
+)
+
+build_with_platform(
+    name = "riscv64_gbl_efi_prod",
+    platform = "@gbl//toolchain:gbl_elf_riscv64_prod",
+    deps = [":gbl_efi"],
+)
+
+native_test(
+    name = "riscv_elf_static_relocation_test",
+    src = "@gbl//libelf:elf_static_relocation_checker",
+    args = [
+        "$(location :riscv64_app_prod)",
+        "$(location :riscv64_gbl_efi_prod)",
+    ],
+    data = [
+        ":riscv64_app_prod",
+        ":riscv64_gbl_efi_prod",
+    ],
+)
+
+native_test(
+    name = "riscv_elf_static_relocation_test_dev",
+    src = "@gbl//libelf:elf_static_relocation_checker",
+    args = [
+        "$(location :riscv64_app_dev)",
+        "$(location :riscv64_gbl_efi_dev)",
+    ],
+    data = [
+        ":riscv64_app_dev",
+        ":riscv64_gbl_efi_dev",
+    ],
 )
 
 genrule(

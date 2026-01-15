@@ -18,6 +18,10 @@ test_suite(
     name = "tests",
     tests = [
         ":build_and_run_tests",
+        # These don't work with `build_and_run_tests`, there's some
+        # incompatibilty with the `native_test()` rule used.
+        "@gbl//efi:riscv_elf_static_relocation_test",
+        "@gbl//efi:riscv_elf_static_relocation_test_dev",
         # Doc tests does not work for `build_and_run_tests` because it accesses
         # `../rules_rust/util/process_wrapper` and its path can't be correctly provided as test
         # data.
