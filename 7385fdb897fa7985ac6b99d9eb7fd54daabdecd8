@@ -22,6 +22,30 @@
       },
       "revId": "7385fdb897fa7985ac6b99d9eb7fd54daabdecd8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9924247_a8bffb7e",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-15T23:52:19Z",
+      "side": 0,
+      "message": "\u003e This is intended to be image validation rather than test of relocation implementation. Because our relocation implementation only handles one type of relocation, this step is to make sure that the final production image does not contain other type of relocation that we are not expecting.\n\nThe idea was that this isn\u0027t changing, we should still be running the same `elf_static_relocation_checker` tool on the `:app` input and `:gbl_efi` output, it\u0027s just a distinct test target now instead of being integrated into the main application build pipeline.\n\nIt\u0027s definitely possible I made a mistake here somewhere though if that doesn\u0027t look like what\u0027s actually happening.\n\n\u003e Is this tool pulling in dependencies that can\u0027t be removed/replaced in EFI build?\n\nYeah a few, we could probably add some exceptions to the licensing checker if we have to, but it seemed incorrect anyway that our application build dependency chain needed a host-side test-only binary.",
+      "parentUuid": "37a80a03_1d468ee3",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 70
+      },
+      "revId": "7385fdb897fa7985ac6b99d9eb7fd54daabdecd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
