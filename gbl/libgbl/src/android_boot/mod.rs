@@ -47,7 +47,10 @@ use libutils::aligned_subslice;
 use misc::AndroidBootMode;
 
 mod avf;
-use avf::{avf_fixup_host_dt, avf_update_bootconfig, build_pvmfw_data_region};
+use avf::{
+    avf_fixup_host_dt, avf_update_bootconfig, build_pvmfw_data_region, find_vmdtbo_maxsize,
+    inject_vmdtbo,
+};
 
 mod hasher;
 
@@ -180,7 +183,7 @@ pub fn android_load_verify_fixup<'a, 'b>(
 
     let images = android_load_verified(ops, slot, unlocked, is_recovery, &verify_data)?;
 
-    let pvmfw = match images.pvmfw.is_empty() {
+    let mut pvmfw = match images.pvmfw.is_empty() {
         true => None,
         _ => Some(loader.pvmfw_load(
             ops,
@@ -189,6 +192,7 @@ pub fn android_load_verify_fixup<'a, 'b>(
             unlocked,
             is_recovery,
             status.color,
+            find_vmdtbo_maxsize(images.dtbo)?,
         )?),
     };
     loader.ramdisk_load(&images.ramdisks[..])?;
@@ -223,10 +227,6 @@ pub fn android_load_verify_fixup<'a, 'b>(
             .clone_from_slice(images.vendor_bootconfig);
         Ok(images.vendor_bootconfig.len())
     })?;
-    // Adds AVF-specific bootconfig.
-    if pvmfw.is_some() {
-        avf_update_bootconfig(ops, &mut bootconfig_builder)?;
-    }
     let bootconfig_sz = bootconfig_builder.config_bytes().len();
     loader.set_bootconfig_size(bootconfig_sz);
     // Notes: We keep bootconfig in the ramdisk regardless of whether it is supported for simplicity
@@ -239,8 +239,8 @@ pub fn android_load_verify_fixup<'a, 'b>(
     let (designated_fdt, remains) = loader.get_fdt_and_general_unused_buffer()?;
     let mut components = DeviceTreeComponentsRegistry::new();
     // TODO(b/353272981): Remove get_custom_device_tree
-    let (remains, base, overlays) = match ops.get_custom_device_tree() {
-        Some(v) => (remains, v, &[][..]),
+    let (remains, base, overlays, vmdtbo) = match ops.get_custom_device_tree() {
+        Some(v) => (remains, v, &[][..], None),
         _ => {
             let mut remains = match images.dtbo.len() > 0 {
                 // TODO(b/384964561, b/374336105): Investigate if we can avoid additional copy.
@@ -296,8 +296,8 @@ pub fn android_load_verify_fixup<'a, 'b>(
 
             gbl_println!(ops, "Selecting device tree components");
             ops.select_device_trees(&mut components)?;
-            let (base, overlays) = components.selected()?;
-            (remains, base, overlays)
+            let (base, overlays, vmdtbo) = components.selected()?;
+            (remains, base, overlays, vmdtbo)
         }
     };
     // Assembles DT in designated buffer if provided, otherwise allocates from `general` buffer.
@@ -311,15 +311,21 @@ pub fn android_load_verify_fixup<'a, 'b>(
     // Builds the FDT commandline. Reserves 1024 bytes for separators and fixup.
     fdt_build_bootargs(ops, &mut fdt, &images, overlays, boot_items.as_ref(), 1024)?;
 
+    let vmdtbo_idx = match pvmfw.as_mut() {
+        Some((reg, bin_sz)) => {
+            let (vmdtbo_idx, vmdtbo) = vmdtbo.unzip();
+            let total_size =
+                if let Some(v) = vmdtbo { inject_vmdtbo(reg, *bin_sz, v)? } else { reg.len() };
+            avf_fixup_host_dt(ops, &mut fdt, &reg[..total_size], *bin_sz, &verify_data)?;
+            vmdtbo_idx
+        }
+        _ => None,
+    };
+
     // `DeviceTreeComponentsRegistry` internally uses ArrayVec which causes it to have a default
     // life time equal to the scope it lives in. This is unnecessarily strict and prevents us from
     // accessing `load` buffer.
     drop(components);
-
-    match pvmfw {
-        Some((ref v, s)) => avf_fixup_host_dt(ops, &mut fdt, v, s, &verify_data)?,
-        _ => {}
-    }
 
     fdt_propagate_random(ops, &mut fdt)?;
 
@@ -348,6 +354,10 @@ pub fn android_load_verify_fixup<'a, 'b>(
 
     // Backend bootconfig fixup.
     let mut builder = fixup_bootconfig(ops, loader.expand_bootconfig_buffer()?, bootconfig_sz)?;
+    // Adds AVF-specific bootconfig.
+    if pvmfw.is_some() {
+        avf_update_bootconfig(ops, &mut builder, vmdtbo_idx)?;
+    }
     if let Some(ref v) = boot_items {
         for val in v.utf8_items(BootItem::Bootconfig) {
             write!(builder, "{}{}", val, val.ends_with("\n").then_some("").unwrap_or("\n"))
