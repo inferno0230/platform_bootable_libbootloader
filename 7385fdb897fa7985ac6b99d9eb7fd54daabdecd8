@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a80a03_1d468ee3",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-15T23:10:45Z",
+      "side": 0,
+      "message": "This is intended to be image validation rather than test of relocation implementation. Because our relocation implementation only handles one type of relocation, this step is to make sure that the final production image does not contain other type of relocation that we are not expecting. Thus it has to be applied on the final EFI image to be used by the user to serve the purpose. Is this tool pulling in dependencies that can\u0027t be removed/replaced in EFI build?",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 70
+      },
+      "revId": "7385fdb897fa7985ac6b99d9eb7fd54daabdecd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
