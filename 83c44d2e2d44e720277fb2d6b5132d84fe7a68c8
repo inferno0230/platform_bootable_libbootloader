@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ef8e7b_b0047901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-16T18:38:46Z",
+      "side": 1,
+      "message": "Simpler approach vs https://r.android.com/3917980 that should still work for us",
+      "revId": "83c44d2e2d44e720277fb2d6b5132d84fe7a68c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
