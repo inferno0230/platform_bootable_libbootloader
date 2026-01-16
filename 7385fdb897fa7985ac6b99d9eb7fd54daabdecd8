@@ -46,6 +46,30 @@
       },
       "revId": "7385fdb897fa7985ac6b99d9eb7fd54daabdecd8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af247eb_d784832a",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-16T00:33:38Z",
+      "side": 0,
+      "message": "\u003e  it\u0027s just a distinct test target now instead of being integrated into the main application build pipeline.\n\nThat\u0027s the concern. It\u0027s now different target and introduce out of sync risk. Also now building the `gbl_efi_dist` target no longer guarantees the check unless user also remember to run the test target, which is a bigger problem.\n\n\u003e but it seemed incorrect anyway that our application build dependency chain needed a host-side test-only binary.\n\nI wouldn\u0027t say this is \"test-only\", this is a \"tool\" specifically made to protect us from introduction of unexpected relocation type in the production image due to toolchain update. How serious is this issue? Because this technically counts as a tool that we use to build the artifact. What I heard that using GPL licensed tool (i.e GCC) to build the open source artifact is allowed?",
+      "parentUuid": "f9924247_a8bffb7e",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 70
+      },
+      "revId": "7385fdb897fa7985ac6b99d9eb7fd54daabdecd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
