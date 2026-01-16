@@ -94,6 +94,30 @@
       },
       "revId": "7385fdb897fa7985ac6b99d9eb7fd54daabdecd8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5183e60_e2a809c5",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-16T18:37:44Z",
+      "side": 0,
+      "message": "Thanks, you make a good point though that infra isn\u0027t actually running these tests currently. I looked into the licensing and it\u0027s all Apache 2 anyway so for now I posted https://r.android.com/3918905 instead which just skips these libs explicitly, and we can revisit later if our testing in infra gets more reliable.",
+      "parentUuid": "d68c1700_39a61e4e",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 70
+      },
+      "revId": "7385fdb897fa7985ac6b99d9eb7fd54daabdecd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
