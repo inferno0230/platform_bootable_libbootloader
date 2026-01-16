@@ -70,6 +70,30 @@
       },
       "revId": "7385fdb897fa7985ac6b99d9eb7fd54daabdecd8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d68c1700_39a61e4e",
+        "filename": "gbl/efi/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-16T05:09:55Z",
+      "side": 0,
+      "message": "Ok, took a look, `llvm-readelf -r` could be an alternative. If this is blocking we can leave to TODO to investigate later.",
+      "parentUuid": "4af247eb_d784832a",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 70
+      },
+      "revId": "7385fdb897fa7985ac6b99d9eb7fd54daabdecd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
