@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8e13fe_4ee04614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-16T15:46:57Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "87726db3d29f53b70a7013505bf95ed5147da98f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41682ad8_cd5b443d",
+        "filename": "gbl/libelf/include/libelf/elf.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-16T15:46:57Z",
+      "side": 1,
+      "message": "We dual-license the EFI definitions because we expect users may want to copy them directly into their bootloader code (e.g. to implement the GBL protocols) and this makes it a little easier for them to do so, but for code that we only expect GBL to use we should stick with the standard Apache 2 licensing:\n\n```\n# Copyright (C) 2026 The Android Open Source Project\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "87726db3d29f53b70a7013505bf95ed5147da98f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f1a517_a3b6e2d3",
+        "filename": "gbl/libelf/include/libelf/elf.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-16T15:46:57Z",
+      "side": 1,
+      "message": "nit: let\u0027s also add a file-level comment linking to the sources you mentioned in the bug for reference.",
+      "revId": "87726db3d29f53b70a7013505bf95ed5147da98f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
