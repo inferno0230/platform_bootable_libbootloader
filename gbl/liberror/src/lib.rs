@@ -34,8 +34,10 @@
 
 #![cfg_attr(not(any(test, android_dylib)), no_std)]
 
+use arrayvec::CapacityError;
 use core::{
     ffi::{FromBytesUntilNulError, FromBytesWithNulError},
+    num::ParseIntError,
     str::Utf8Error,
 };
 use efi_types::{
@@ -255,6 +257,18 @@ pub enum Error {
     VolumeFull,
     /// The device cannot be written to.
     WriteProtected,
+}
+
+impl<T> From<CapacityError<T>> for Error {
+    fn from(_value: CapacityError<T>) -> Self {
+        Self::BadBufferSize
+    }
+}
+
+impl From<ParseIntError> for Error {
+    fn from(_value: ParseIntError) -> Self {
+        Self::InvalidInput
+    }
 }
 
 impl From<Option<&'static str>> for Error {

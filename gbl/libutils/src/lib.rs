@@ -99,11 +99,6 @@ impl<T: AsMut<[u8]> + AsRef<[u8]>> FormattedBytes<T> {
         &mut self.buffer.as_mut()[..self.len]
     }
 
-    /// Converts to string.
-    pub fn to_str(&self) -> &str {
-        from_utf8(&self.buffer.as_ref()[..self.len]).unwrap_or("")
-    }
-
     /// Gets the buffer
     pub fn buffer(&mut self) -> &mut [u8] {
         self.buffer.as_mut()
@@ -126,6 +121,12 @@ impl<T: AsMut<[u8]> + AsRef<[u8]>> FormattedBytes<T> {
             Some(v) if v <= self.size() => Ok(()),
             v => Err(Error::BufferTooSmall(v)),
         }
+    }
+}
+
+impl<T: AsRef<[u8]>> AsRef<str> for FormattedBytes<T> {
+    fn as_ref(&self) -> &str {
+        from_utf8(&self.buffer.as_ref()[..self.len]).unwrap_or("")
     }
 }
 
