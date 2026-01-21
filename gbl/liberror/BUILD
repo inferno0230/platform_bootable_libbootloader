@@ -42,4 +42,3 @@ rust_test(
     rustc_flags = ANDROID_RUST_LINTS,
     visibility = ["//visibility:public"],
 )
-q

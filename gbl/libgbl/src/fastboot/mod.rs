@@ -51,8 +51,8 @@ use core::{
 use fastboot::{
     next_arg, next_arg_u64, process_next_command, run_tcp_session, CommandError, CommandResult,
     DownloadBuilder, Downloader, FailSender, FastbootImplementation, InfoSender, LockState,
-    LockType, OkaySender, RebootMode, Unlockability, UploadBuilder, Uploader, VarInfoSender,
-    MAX_COMMAND_SIZE,
+    LockType, OkaySender, RebootMode, StreamCommand, Unlockability, UploadBuilder, Uploader,
+    VarInfoSender, MAX_COMMAND_SIZE,
 };
 use gbl_async::{join, join_mut, yield_now};
 use gbl_storage::{BlockIo, Disk, Gpt};
@@ -165,7 +165,7 @@ impl<'a, 'b, B: BlockIo, P: BufferPool> Default for Task<'a, 'b, B, P> {
 }
 
 /// Contains the load buffer layout of images loaded by "fastboot boot".
-#[derive(Clone, Debug, PartialEq, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub enum LoadedImageInfo {
     /// None
     #[default]
@@ -1285,6 +1285,14 @@ where
         }
 
         self.boot_android(&img[..sz], resp).await
+    }
+
+    async fn stream(
+        &mut self,
+        _command: StreamCommand<{ fastboot::MAX_PARTITION_NAME_LENGTH }>,
+        mut _responder: impl InfoSender,
+    ) -> CommandResult<()> {
+        Ok(())
     }
 
     async fn flashing_write_lock_state(

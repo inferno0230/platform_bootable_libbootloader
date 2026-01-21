@@ -325,7 +325,7 @@ pub enum CommandExecType {
 }
 
 /// Vaguely remember seeing this somewhere
-const MAX_PARTITION_NAME_LENGTH: usize = 36;
+pub const MAX_PARTITION_NAME_LENGTH: usize = 36;
 
 /// Implementation for Fastboot command backends.
 pub trait FastbootImplementation {
@@ -1406,9 +1406,11 @@ impl<const N: usize> TryFrom<&str> for StreamCommand<N> {
     fn try_from(cmd_str: &str) -> Result<Self> {
         let args = &mut cmd_str.split(':');
         let command = next_arg(args);
-        let partition = ArrayString::from(next_arg(args).ok_or(Error::InvalidInput)?)?;
+        let partition = next_arg(args)
+            .ok_or(Error::InvalidInput)
+            .and_then(|s| ArrayString::from(s).map_err(|e| e.into()))?;
         let offset = FromHexStr::try_parse_next(args)?;
-        match next_arg(args) {
+        match command {
             Some("stream-flash") => Ok(Self {
                 partition,
                 offset,
@@ -1597,7 +1599,7 @@ mod test {
         // The partition arg from Fastboot erase command
         erase_partition: String,
         // The command from a Fastboot stream-flash or stream-fill
-        stream_command: Option<StreamCommand<'a>>,
+        stream_command: Option<StreamCommand<{ MAX_PARTITION_NAME_LENGTH }>>,
         // Upload size, batches of data to upload,
         upload_config: (u32, Vec<Vec<u8>>),
         // A map from partition name to (upload size override, partition data)
@@ -2561,12 +2563,12 @@ mod test {
     fn test_stream_fill() {
         let mut fastboot_impl: FastbootTest = Default::default();
         let mut transport = TestTransport::new();
-        transport.add_input(b"stream-flash:boot_a:0:0xefb5af2e");
+        transport.add_input(b"stream-flash:boot_a:0:0xEFB5AF2E");
         let _ = block_on(run(&mut transport, &mut fastboot_impl));
         assert_eq!(
             fastboot_impl.stream_command,
             Some(StreamCommand {
-                partition: "boot_a",
+                partition: ArrayString::from("boot_a").unwrap(),
                 offset: 0,
                 operation: StreamOperation::Flash { checksum: 0xefb5af2e }
             })

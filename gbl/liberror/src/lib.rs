@@ -259,8 +259,8 @@ pub enum Error {
     WriteProtected,
 }
 
-impl From<CapacityError> for Error {
-    fn from(_value: CapacityError) -> Self {
+impl<T> From<CapacityError<T>> for Error {
+    fn from(_value: CapacityError<T>) -> Self {
         Self::BadBufferSize
     }
 }
