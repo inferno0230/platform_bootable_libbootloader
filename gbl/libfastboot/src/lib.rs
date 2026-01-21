@@ -419,6 +419,18 @@ pub trait FastbootImplementation {
     async fn download(&mut self, responder: impl DownloadBuilder + InfoSender)
         -> CommandResult<()>;
 
+    /// Backend for `fastboot stream-flash ...`
+    ///
+    /// # Args
+    ///
+    /// * `command`: The write or stream command.
+    /// * `responder`: An instance of `InfoSender`.
+    async fn stream(
+        &mut self,
+        command: StreamCommand<'_>,
+        responder: impl InfoSender,
+    ) -> CommandResult<()>;
+
     /// Helper API for providing download from buffer
     async fn set_download(&mut self, data: &[u8]) -> CommandResult<()> {
         self.download(RamDownloader(data)).await
@@ -1117,6 +1129,27 @@ async fn flash(
     }
 }
 
+/// Thing in thing
+async fn handle_stream_command(
+    cmd: &str,
+    transport: &mut impl Transport,
+    fb_impl: &mut impl FastbootImplementation,
+) -> Result<()> {
+    let mut resp = Responder::new(transport);
+
+    let mut helper = async || -> CommandResult<()> {
+        let command =
+            StreamCommand::try_from(cmd).map_err(|_| CommandError::from("Bad stream command"))?;
+        fb_impl.stream(command, &mut resp).await
+    };
+
+    if let Err(e) = helper().await {
+        reply_fail!(resp, "{}", e.to_str())
+    } else {
+        reply_okay!(resp, "")
+    }
+}
+
 /// Helper for handling "fastboot erase ...".
 async fn erase(
     cmd: &str,
@@ -1331,6 +1364,62 @@ async fn flashing(
     }
 }
 
+/// Thing
+#[derive(Debug, PartialEq, Eq)]
+pub enum StreamOperation {
+    /// A flash operation
+    Flash {
+        /// Checksum for the downloaded data
+        checksum: u32,
+    },
+    /// A fill operation
+    Fill {
+        /// Size in bytes of the fill
+        size: u64,
+        /// The fill payload
+        payload: u32,
+    },
+}
+
+/// Thing
+#[derive(Debug, PartialEq, Eq)]
+pub struct StreamCommand<'a> {
+    partition: &'a str,
+    offset: u64,
+    operation: StreamOperation,
+}
+
+impl<'a> TryFrom<&'a str> for StreamCommand<'a> {
+    type Error = Error;
+
+    // Expects a string of the form
+    //
+    // "stream-flash:<partition name>:<partition offset>:<checksum>"
+    //
+    // or
+    //
+    // "stream-fill:<partition name>:<partition offset>:<size bytes>:<payload>"
+    fn try_from(cmd_str: &'a str) -> Result<Self> {
+        let args = &mut cmd_str.split(':');
+        match next_arg(args) {
+            Some("stream-flash") => Ok(StreamCommand {
+                partition: next_arg(args).ok_or(Error::InvalidInput)?,
+                offset: FromHexStr::try_parse_next(args)?,
+                operation: StreamOperation::Flash { checksum: FromHexStr::try_parse_next(args)? },
+            }),
+            Some("stream-fill") => Ok(StreamCommand {
+                partition: next_arg(args).ok_or(Error::InvalidInput)?,
+                offset: FromHexStr::try_parse_next(args)?,
+                operation: StreamOperation::Fill {
+                    size: FromHexStr::try_parse_next(args)?,
+                    payload: FromHexStr::try_parse_next(args)?,
+                },
+            }),
+            _ => Err(Error::InvalidInput),
+        }
+    }
+}
+
 /// Process the next Fastboot command from  the transport.
 ///
 /// # Returns
@@ -1378,6 +1467,7 @@ pub async fn process_next_command(
         "erase" => erase(cmd_str, transport, fb_impl).await,
         "fetch" => fetch(cmd_str, args, transport, fb_impl).await,
         "flash" => flash(cmd_str, transport, fb_impl).await,
+        "stream-flash" => handle_stream_command(cmd_str, transport, fb_impl).await,
         "getvar" => get_var(&mut packet[..], transport, fb_impl).await,
         "reboot" => reboot(RebootMode::Normal, transport, fb_impl).await?,
         "reboot-bootloader" => reboot(RebootMode::Bootloader, transport, fb_impl).await?,
@@ -1424,6 +1514,31 @@ pub async fn run_tcp_session(
 pub(crate) fn hex_to_u64(s: &str) -> CommandResult<u64> {
     Ok(u64::from_str_radix(s.strip_prefix("0x").unwrap_or(s), 16)?)
 }
+
+/// Thing in thing exception
+pub(crate) trait FromHexStr: Sized {
+    /// Try to parse self from a possibly '0x' prefixed hex string.
+    fn try_from_hex_str(s: &str) -> Result<Self>;
+
+    /// Helper wrapper
+    fn try_parse_next<'a, T: Iterator<Item = &'a str>>(args: &mut T) -> Result<Self> {
+        Self::try_from_hex_str(next_arg(args).ok_or(Error::InvalidInput)?)
+    }
+}
+
+macro_rules! parsable_int(
+    ($int_type:tt) => {
+        impl FromHexStr for $int_type {
+            fn try_from_hex_str(s: &str) -> Result<Self> {
+                $int_type::from_str_radix(s.strip_prefix("0x").unwrap_or(s), 16)
+                    .map_err(Error::from)
+            }
+        }
+    };
+);
+
+parsable_int!(u32);
+parsable_int!(u64);
 
 /// A helper to check and fetch the next non-empty argument.
 ///
@@ -1474,6 +1589,8 @@ mod test {
         flash_partition: String,
         // The partition arg from Fastboot erase command
         erase_partition: String,
+        // The command from a Fastboot stream-flash or stream-fill
+        stream_command: Option<StreamCommand<'a>>,
         // Upload size, batches of data to upload,
         upload_config: (u32, Vec<Vec<u8>>),
         // A map from partition name to (upload size override, partition data)
@@ -1629,6 +1746,15 @@ mod test {
                 _ => {}
             }
             res.take().unwrap_or(Ok(()))
+        }
+
+        async fn stream<'b: 'a>(
+            &mut self,
+            command: StreamCommand<'b>,
+            mut _responder: impl InfoSender,
+        ) -> CommandResult<()> {
+            self.stream_command = Some(command);
+            Ok(())
         }
 
         async fn flashing_write_lock_state(
@@ -2422,5 +2548,21 @@ mod test {
     #[test]
     fn test_get_unlock_ability_prohibited() {
         get_unlock_ability_helper(Unlockability::Prohibited, "OKAY0");
+    }
+
+    #[test]
+    fn test_stream_fill() {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        let mut transport = TestTransport::new();
+        transport.add_input(b"stream-flash:boot_a:0:0xefb5af2e");
+        let _ = block_on(run(&mut transport, &mut fastboot_impl));
+        assert_eq!(
+            fastboot_impl.stream_command,
+            Some(StreamCommand {
+                partition: "boot_a",
+                offset: 0,
+                operation: StreamOperation::Flash { checksum: 0xefb5af2e }
+            })
+        );
     }
 }
