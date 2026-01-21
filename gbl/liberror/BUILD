@@ -28,6 +28,7 @@ rust_library(
     rustc_flags = ANDROID_RUST_LINTS,
     visibility = ["//visibility:public"],
     deps = [
+        "@arrayvec",
         "@avb",
         "@gbl//libefi_types",
         "@gbl//libopendice",
@@ -41,3 +42,4 @@ rust_test(
     rustc_flags = ANDROID_RUST_LINTS,
     visibility = ["//visibility:public"],
 )
+q

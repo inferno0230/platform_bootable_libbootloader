@@ -27,6 +27,7 @@ rust_library(
     edition = "2021",
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
+        "@arrayvec",
         "@gbl//libasync",
         "@gbl//liberror",
         "@gbl//libutils",

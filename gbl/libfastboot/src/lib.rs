@@ -68,6 +68,7 @@
 #![cfg_attr(not(test), no_std)]
 #![allow(async_fn_in_trait)]
 
+use arrayvec::ArrayString;
 use core::{
     cmp::min,
     ffi::CStr,
@@ -323,6 +324,9 @@ pub enum CommandExecType {
     Prohibited,
 }
 
+/// Vaguely remember seeing this somewhere
+const MAX_PARTITION_NAME_LENGTH: usize = 36;
+
 /// Implementation for Fastboot command backends.
 pub trait FastbootImplementation {
     /// Backend for `fastboot getvar ...`
@@ -419,7 +423,7 @@ pub trait FastbootImplementation {
     async fn download(&mut self, responder: impl DownloadBuilder + InfoSender)
         -> CommandResult<()>;
 
-    /// Backend for `fastboot stream-flash ...`
+    /// Backend for `fastboot stream-flash ...` and `fastboot stream-fill ...`
     ///
     /// # Args
     ///
@@ -427,7 +431,7 @@ pub trait FastbootImplementation {
     /// * `responder`: An instance of `InfoSender`.
     async fn stream(
         &mut self,
-        command: StreamCommand<'_>,
+        command: StreamCommand<{ MAX_PARTITION_NAME_LENGTH }>,
         responder: impl InfoSender,
     ) -> CommandResult<()>;
 
@@ -1365,7 +1369,7 @@ async fn flashing(
 }
 
 /// Thing
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
 pub enum StreamOperation {
     /// A flash operation
     Flash {
@@ -1382,14 +1386,14 @@ pub enum StreamOperation {
 }
 
 /// Thing
-#[derive(Debug, PartialEq, Eq)]
-pub struct StreamCommand<'a> {
-    partition: &'a str,
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub struct StreamCommand<const N: usize> {
+    partition: ArrayString<N>,
     offset: u64,
     operation: StreamOperation,
 }
 
-impl<'a> TryFrom<&'a str> for StreamCommand<'a> {
+impl<const N: usize> TryFrom<&str> for StreamCommand<N> {
     type Error = Error;
 
     // Expects a string of the form
@@ -1399,17 +1403,20 @@ impl<'a> TryFrom<&'a str> for StreamCommand<'a> {
     // or
     //
     // "stream-fill:<partition name>:<partition offset>:<size bytes>:<payload>"
-    fn try_from(cmd_str: &'a str) -> Result<Self> {
+    fn try_from(cmd_str: &str) -> Result<Self> {
         let args = &mut cmd_str.split(':');
+        let command = next_arg(args);
+        let partition = ArrayString::from(next_arg(args).ok_or(Error::InvalidInput)?)?;
+        let offset = FromHexStr::try_parse_next(args)?;
         match next_arg(args) {
-            Some("stream-flash") => Ok(StreamCommand {
-                partition: next_arg(args).ok_or(Error::InvalidInput)?,
-                offset: FromHexStr::try_parse_next(args)?,
+            Some("stream-flash") => Ok(Self {
+                partition,
+                offset,
                 operation: StreamOperation::Flash { checksum: FromHexStr::try_parse_next(args)? },
             }),
-            Some("stream-fill") => Ok(StreamCommand {
-                partition: next_arg(args).ok_or(Error::InvalidInput)?,
-                offset: FromHexStr::try_parse_next(args)?,
+            Some("stream-fill") => Ok(Self {
+                partition,
+                offset,
                 operation: StreamOperation::Fill {
                     size: FromHexStr::try_parse_next(args)?,
                     payload: FromHexStr::try_parse_next(args)?,
@@ -1748,9 +1755,9 @@ mod test {
             res.take().unwrap_or(Ok(()))
         }
 
-        async fn stream<'b: 'a>(
+        async fn stream(
             &mut self,
-            command: StreamCommand<'b>,
+            command: StreamCommand<{ MAX_PARTITION_NAME_LENGTH }>,
             mut _responder: impl InfoSender,
         ) -> CommandResult<()> {
             self.stream_command = Some(command);
