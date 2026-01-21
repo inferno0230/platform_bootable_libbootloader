@@ -68,6 +68,7 @@
 #![cfg_attr(not(test), no_std)]
 #![allow(async_fn_in_trait)]
 
+use arrayvec::ArrayString;
 use core::{
     cmp::min,
     ffi::CStr,
@@ -226,27 +227,34 @@ const COMMAND_ERROR_LENGTH: usize = MAX_RESPONSE_SIZE - 4;
 pub struct CommandError(FormattedBytes<[u8; COMMAND_ERROR_LENGTH]>);
 
 impl CommandError {
-    /// Converts to string.
-    pub fn to_str(&self) -> &str {
-        self.0.to_str()
-    }
-
     /// Returns the `FormattedBytes` object.
     pub fn formatted_bytes(&mut self) -> &mut FormattedBytes<impl AsMut<[u8]> + AsRef<[u8]>> {
         &mut self.0
     }
 }
 
+impl AsRef<str> for CommandError {
+    fn as_ref(&self) -> &str {
+        self.0.as_ref()
+    }
+}
+
+impl PartialEq for CommandError {
+    fn eq(&self, other: &Self) -> bool {
+        self.as_ref() == other.as_ref()
+    }
+}
+
 impl Clone for CommandError {
     /// Clones the error.
     fn clone(&self) -> Self {
-        self.to_str().into()
+        self.as_ref().into()
     }
 }
 
 impl Debug for CommandError {
     fn fmt(&self, f: &mut Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{}", self.to_str())
+        write!(f, "{}", self.as_ref())
     }
 }
 
@@ -418,6 +426,18 @@ pub trait FastbootImplementation {
     ///   data.
     async fn download(&mut self, responder: impl DownloadBuilder + InfoSender)
         -> CommandResult<()>;
+
+    /// Backend for `fastboot stream-flash ...` and `fastboot stream-fill ...`
+    ///
+    /// # Args
+    ///
+    /// * `command`: The write or stream command.
+    /// * `responder`: An instance of `InfoSender`.
+    async fn stream(
+        &mut self,
+        command: StreamCommand<{ MAX_PARTITION_NAME_LENGTH }>,
+        responder: impl InfoSender,
+    ) -> CommandResult<()>;
 
     /// Helper API for providing download from buffer
     async fn set_download(&mut self, data: &[u8]) -> CommandResult<()> {
@@ -1040,7 +1060,7 @@ async fn get_var(
             let mut val = [0u8; MAX_RESPONSE_SIZE];
             match fb_impl.get_var_as_str(var, args, &mut resp, &mut val[..]).await {
                 Ok(s) => reply_okay!(resp, "{}", s),
-                Err(e) => reply_fail!(resp, "{}", e.to_str()),
+                Err(e) => reply_fail!(resp, "{}", e.as_ref()),
             }
         }
     }
@@ -1056,7 +1076,7 @@ async fn get_var_all(
     let get_res = fb_impl.get_var_all(&mut resp).await;
     match get_res {
         Ok(()) => reply_okay!(resp, ""),
-        Err(e) => reply_fail!(resp, "{}", e.to_str()),
+        Err(e) => reply_fail!(resp, "{}", e.as_ref()),
     }
 }
 
@@ -1074,7 +1094,7 @@ async fn download(
         )
         .map_err(|_| "Download size overflow usize".into())
     })() {
-        Err(e) => return reply_fail!(resp, "{}", e.to_str()),
+        Err(e) => return reply_fail!(resp, "{}", e.as_ref()),
         Ok(v) => v,
     };
     if total_download_size == 0 {
@@ -1094,7 +1114,7 @@ async fn download(
         return Err(Error::InvalidState);
     }
     match res {
-        Err(e) => reply_fail!(resp, "{}", e.to_str()),
+        Err(e) => reply_fail!(resp, "{}", e.as_ref()),
         _ => reply_okay!(resp, ""),
     }
 }
@@ -1112,8 +1132,28 @@ async fn flash(
             Err(e) => Err(e),
         };
     match flash_res {
-        Err(e) => reply_fail!(resp, "{}", e.to_str()),
+        Err(e) => reply_fail!(resp, "{}", e.as_ref()),
         _ => reply_okay!(resp, ""),
+    }
+}
+
+/// Helper for handling "fastboot:stream-flash:..." and "fastboot:stream-fill:...".
+async fn handle_stream_command(
+    cmd: &str,
+    transport: &mut impl Transport,
+    fb_impl: &mut impl FastbootImplementation,
+) -> Result<()> {
+    let mut resp = Responder::new(transport);
+    let mut helper = async || -> CommandResult<()> {
+        let command =
+            StreamCommand::try_from(cmd).map_err(|_| CommandError::from("Bad stream command"))?;
+        fb_impl.stream(command, &mut resp).await
+    };
+
+    if let Err(e) = helper().await {
+        reply_fail!(resp, "{}", e.as_ref())
+    } else {
+        reply_okay!(resp, "")
     }
 }
 
@@ -1130,7 +1170,7 @@ async fn erase(
             Err(e) => Err(e),
         };
     match flash_res {
-        Err(e) => reply_fail!(resp, "{}", e.to_str()),
+        Err(e) => reply_fail!(resp, "{}", e.as_ref()),
         _ => reply_okay!(resp, ""),
     }
 }
@@ -1145,7 +1185,7 @@ async fn upload(
     match resp.remaining_upload > 0 {
         true => return Err(Error::InvalidInput),
         _ => match upload_res {
-            Err(e) => reply_fail!(resp, "{}", e.to_str()),
+            Err(e) => reply_fail!(resp, "{}", e.as_ref()),
             _ => reply_okay!(resp, ""),
         },
     }
@@ -1177,7 +1217,7 @@ async fn fetch(
     match resp.remaining_upload > 0 {
         true => return Err(Error::InvalidInput),
         _ => match fetch_res {
-            Err(e) => reply_fail!(resp, "{}", e.to_str()),
+            Err(e) => reply_fail!(resp, "{}", e.as_ref()),
             _ => reply_okay!(resp, ""),
         },
     }
@@ -1191,7 +1231,7 @@ async fn reboot(
 ) -> Result<!> {
     let mut resp = Responder::new(transport);
     let Err(e) = fb_impl.reboot(mode, &mut resp).await;
-    reply_fail!(resp, "{}", e.to_str())?;
+    reply_fail!(resp, "{}", e.as_ref())?;
     Err(Error::Aborted)
 }
 
@@ -1203,7 +1243,7 @@ async fn boot(
     let mut resp = Responder::new(transport);
     let boot_res = async { fb_impl.boot(&mut resp).await }.await;
     match boot_res {
-        Err(ref e) => reply_fail!(resp, "{}", e.to_str()),
+        Err(ref e) => reply_fail!(resp, "{}", e.as_ref()),
         _ => reply_okay!(resp, ""),
     }?;
     Ok(boot_res.is_ok())
@@ -1217,7 +1257,7 @@ async fn r#continue(
     let mut resp = Responder::new(transport);
     match fb_impl.r#continue(&mut resp).await {
         Ok(_) => reply_okay!(resp, ""),
-        Err(e) => reply_fail!(resp, "{}", e.to_str()),
+        Err(e) => reply_fail!(resp, "{}", e.as_ref()),
     }
 }
 
@@ -1234,7 +1274,7 @@ async fn set_active(
     };
     match res.await {
         Ok(_) => reply_okay!(resp, ""),
-        Err(e) => reply_fail!(resp, "{}", e.to_str()),
+        Err(e) => reply_fail!(resp, "{}", e.as_ref()),
     }
 }
 
@@ -1249,7 +1289,7 @@ async fn oem(
     match oem_res {
         _ if resp.result_message_sent => Ok(()), // Assumes backend has handled the error.
         Ok(()) => reply_okay!(resp, ""),
-        Err(e) => reply_fail!(resp, "{}", e.to_str()),
+        Err(e) => reply_fail!(resp, "{}", e.as_ref()),
     }
 }
 
@@ -1291,7 +1331,7 @@ async fn command_exec(
                 reply_fail!(resp, "Command not allowed.")?;
             }
             Err(ref e) => {
-                reply_fail!(resp, "{}", e.to_str())?;
+                reply_fail!(resp, "{}", e.as_ref())?;
             }
         }
         cmd_res.map_err(|_| Error::Other(None))
@@ -1327,7 +1367,80 @@ async fn flashing(
     };
     match res {
         Ok(s) => reply_okay!(resp, "{}", s),
-        Err(e) => reply_fail!(resp, "{}", e.to_str()),
+        Err(e) => reply_fail!(resp, "{}", e.as_ref()),
+    }
+}
+
+/// The parsed representation of a stream flash or fill subcommand
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum StreamOperation {
+    /// A flash operation
+    Flash {
+        /// Checksum for the downloaded data
+        checksum: u32,
+    },
+    /// A fill operation
+    Fill {
+        /// Size in bytes of the fill
+        size: u64,
+        /// The fill payload
+        payload: u32,
+    },
+}
+
+/// The maximum partition name length supported by StreamCommand.
+pub const MAX_PARTITION_NAME_LENGTH: usize = 36;
+
+/// The total parsed representation of a streaming flash or fill.
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub struct StreamCommand<const N: usize> {
+    /// The name of the partition to write to
+    pub partition: ArrayString<N>,
+    /// The offset from the start of the partition
+    pub offset: u64,
+    /// The write operation, stream or flash
+    pub operation: StreamOperation,
+}
+
+impl<const N: usize> TryFrom<&str> for StreamCommand<N> {
+    type Error = Error;
+
+    // Expects a string of the form
+    //
+    // "stream-flash:<partition name>:<partition offset>:<checksum>"
+    //
+    // or
+    //
+    // "stream-fill:<partition name>:<partition offset>:<size bytes>:<payload>"
+    fn try_from(cmd_str: &str) -> Result<Self> {
+        let args = &mut cmd_str.split(':').peekable();
+        let command = next_arg(args).ok_or(Error::InvalidInput)?;
+        let partition = next_arg(args)
+            .ok_or(Error::InvalidInput)
+            .and_then(|s| ArrayString::from(s).map_err(Error::from))?;
+        let offset = FromHexStr::try_parse_next(args)?;
+        let command = match command {
+            "stream-flash" => Self {
+                partition,
+                offset,
+                operation: StreamOperation::Flash { checksum: FromHexStr::try_parse_next(args)? },
+            },
+            "stream-fill" => Self {
+                partition,
+                offset,
+                operation: StreamOperation::Fill {
+                    size: FromHexStr::try_parse_next(args)?,
+                    payload: FromHexStr::try_parse_next(args)?,
+                },
+            },
+            _ => Err(Error::InvalidInput)?,
+        };
+
+        if args.peek().is_none() {
+            Ok(command)
+        } else {
+            Err(Error::InvalidInput)
+        }
     }
 }
 
@@ -1378,6 +1491,8 @@ pub async fn process_next_command(
         "erase" => erase(cmd_str, transport, fb_impl).await,
         "fetch" => fetch(cmd_str, args, transport, fb_impl).await,
         "flash" => flash(cmd_str, transport, fb_impl).await,
+        "stream-flash" => handle_stream_command(cmd_str, transport, fb_impl).await,
+        "stream-fill" => handle_stream_command(cmd_str, transport, fb_impl).await,
         "getvar" => get_var(&mut packet[..], transport, fb_impl).await,
         "reboot" => reboot(RebootMode::Normal, transport, fb_impl).await?,
         "reboot-bootloader" => reboot(RebootMode::Bootloader, transport, fb_impl).await?,
@@ -1424,6 +1539,31 @@ pub async fn run_tcp_session(
 pub(crate) fn hex_to_u64(s: &str) -> CommandResult<u64> {
     Ok(u64::from_str_radix(s.strip_prefix("0x").unwrap_or(s), 16)?)
 }
+
+/// Helper trait for parsing integers from hex strings.
+pub(crate) trait FromHexStr: Sized {
+    /// Try to parse self from a possibly '0x' prefixed hex string.
+    fn try_from_hex_str(s: &str) -> Result<Self>;
+
+    /// Try to parse self from the next string element in an iterator.
+    fn try_parse_next<'a, T: Iterator<Item = &'a str>>(args: &mut T) -> Result<Self> {
+        Self::try_from_hex_str(next_arg(args).ok_or(Error::InvalidInput)?)
+    }
+}
+
+macro_rules! parsable_int(
+    ($int_type:tt) => {
+        impl FromHexStr for $int_type {
+            fn try_from_hex_str(s: &str) -> Result<Self> {
+                $int_type::from_str_radix(s.strip_prefix("0x").unwrap_or(s), 16)
+                    .map_err(Error::from)
+            }
+        }
+    };
+);
+
+parsable_int!(u32);
+parsable_int!(u64);
 
 /// A helper to check and fetch the next non-empty argument.
 ///
@@ -1474,6 +1614,8 @@ mod test {
         flash_partition: String,
         // The partition arg from Fastboot erase command
         erase_partition: String,
+        // The command from a Fastboot stream-flash or stream-fill
+        stream_command: Option<StreamCommand<{ MAX_PARTITION_NAME_LENGTH }>>,
         // Upload size, batches of data to upload,
         upload_config: (u32, Vec<Vec<u8>>),
         // A map from partition name to (upload size override, partition data)
@@ -1621,7 +1763,7 @@ mod test {
             let (resp, infos, res) = &mut self.oem_output;
             self.oem_command = cmd.into();
             for ele in infos {
-                responder.send_info(ele.as_str()).await?;
+                responder.send_info(ele.as_ref()).await?;
             }
             match resp {
                 Some(OemResponse::Okay(v)) => responder.send_okay(v as _).await.unwrap(),
@@ -1629,6 +1771,15 @@ mod test {
                 _ => {}
             }
             res.take().unwrap_or(Ok(()))
+        }
+
+        async fn stream(
+            &mut self,
+            command: StreamCommand<{ MAX_PARTITION_NAME_LENGTH }>,
+            _responder: impl InfoSender,
+        ) -> CommandResult<()> {
+            self.stream_command = Some(command);
+            Ok(())
         }
 
         async fn flashing_write_lock_state(
@@ -1835,7 +1986,7 @@ mod test {
         let mut res = "".into();
         for v in queue {
             let s = v.iter().map(|v| escape_default(*v).to_string()).collect::<Vec<_>>().concat();
-            res += format!("b{:?},\n", s).as_str();
+            res += format!("b{:?},\n", s).as_ref();
         }
         res
     }
@@ -2422,5 +2573,85 @@ mod test {
     #[test]
     fn test_get_unlock_ability_prohibited() {
         get_unlock_ability_helper(Unlockability::Prohibited, "OKAY0");
+    }
+
+    fn stream_test_helper(
+        input: &str,
+        expected: Option<StreamCommand<{ MAX_PARTITION_NAME_LENGTH }>>,
+    ) {
+        let mut fastboot_impl: FastbootTest = Default::default();
+        let mut transport = TestTransport::new();
+        transport.add_input(input.as_bytes());
+        let _ = block_on(run(&mut transport, &mut fastboot_impl));
+        assert_eq!(fastboot_impl.stream_command, expected);
+    }
+
+    #[test]
+    fn test_stream_flash() {
+        stream_test_helper(
+            "stream-flash:boot_a:0:0xefb5af2e",
+            Some(StreamCommand {
+                partition: ArrayString::from("boot_a").unwrap(),
+                offset: 0,
+                operation: StreamOperation::Flash { checksum: 0xefb5af2e },
+            }),
+        );
+    }
+
+    #[test]
+    fn test_stream_fill() {
+        stream_test_helper(
+            "stream-fill:boot_a:400:200:0xfafafafa",
+            Some(StreamCommand {
+                partition: ArrayString::from("boot_a").unwrap(),
+                offset: 0x400,
+                operation: StreamOperation::Fill { size: 0x200, payload: 0xfafafafa },
+            }),
+        );
+    }
+
+    #[test]
+    fn test_stream_flash_too_few_args() {
+        stream_test_helper("stream-flash", None);
+        stream_test_helper("stream-flash:boot_a", None);
+        stream_test_helper("stream-flash:boot_a:0", None);
+    }
+
+    #[test]
+    fn test_stream_flash_too_many_args() {
+        stream_test_helper("stream-flash:boot_a:400:200:0xfafafafa", None);
+    }
+
+    #[test]
+    fn test_stream_flash_unparseable() {
+        stream_test_helper("stream-flash:boot_a:0:squid", None);
+        stream_test_helper("stream-flash:boot_a:squid:0", None);
+        // 68 bit int
+        stream_test_helper("stream-flash:boot_a:0:0xFFFFFFFFFFFFFFFFF", None);
+        stream_test_helper("stream-flash:boot_a:0xFFFFFFFFFFFFFFFFF:0", None);
+    }
+
+    #[test]
+    fn test_stream_fill_too_few_args() {
+        stream_test_helper("stream-fill", None);
+        stream_test_helper("stream-fill:boot_a", None);
+        stream_test_helper("stream-fill:boot_a:0", None);
+        stream_test_helper("stream-fill:boot_a:0:200", None);
+    }
+
+    #[test]
+    fn test_stream_fill_too_many_args() {
+        stream_test_helper("stream-fill:boot_a:0x0:0x200:0x0:0x400", None);
+    }
+
+    #[test]
+    fn test_stream_fill_unparseable() {
+        stream_test_helper("stream-fill:boot_a:400:200:squid", None);
+        stream_test_helper("stream-fill:boot_a:400:squid:200", None);
+        stream_test_helper("stream-fill:boot_a:squid:400:200", None);
+        // 68 bit int
+        stream_test_helper("stream-fill:boot_a:0xFFFFFFFFFFFFFFFFF:400:200", None);
+        stream_test_helper("stream-fill:boot_a:0:0xFFFFFFFFFFFFFFFFF:200", None);
+        stream_test_helper("stream-fill:boot_a:0:200:0xFFFFFFFFFFFFFFFFF", None);
     }
 }
