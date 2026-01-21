@@ -55,7 +55,7 @@ where
 impl<T: BufferPool> Shared<T> {
     // Try allocate a [ScopedBuffer]
     pub(crate) fn allocate(&self) -> Option<ScopedBuffer<'_, T>> {
-        self.borrow_mut().allocate().map(|v| ScopedBuffer { buf: Some(v), pool: self })
+        self.borrow_mut().allocate().map(|v| ScopedBuffer::new(v, self))
     }
 
     // Allocates a [ScopedBuffer] and waits until succeed.
@@ -71,8 +71,37 @@ impl<T: BufferPool> Shared<T> {
 
 /// Represents a scoped buffer allocated by `BufferPool`.
 pub(crate) struct ScopedBuffer<'a, T: BufferPool> {
+    // Never None except during drop.
     buf: Option<T::Buffer>,
     pool: &'a Shared<T>,
+    start: usize,
+    // Not inclusive
+    end: usize,
+}
+
+impl<'a, T: BufferPool> ScopedBuffer<'a, T> {
+    fn new(buf: T::Buffer, pool: &'a Shared<T>) -> Self {
+        let end = buf.as_ref().len();
+        Self { buf: Some(buf), pool, start: 0, end }
+    }
+
+    /// Modify the bounds on the slice representation.
+    ///
+    /// # Args
+    ///
+    /// start: absolute start offset from the original start.
+    /// end: absolute end, non-inclusive, from the original start.
+    ///
+    /// If `start` or `end` are out of bounds, `deref()` and `deref_mut()` will panic.
+    ///
+    /// Note: we can't modify or replace the buffer itself because deallocation
+    ///       swaps the buffer into the backing store.
+    ///       If setting the bounds replaced the buffer with a subslice, this could
+    ///       gradually shrink the size of the download buffers.
+    pub(crate) fn set_bounds(&mut self, start: usize, end: usize) {
+        self.start = start;
+        self.end = end;
+    }
 }
 
 impl<T: BufferPool> Drop for ScopedBuffer<'_, T> {
@@ -85,12 +114,12 @@ impl<T: BufferPool> Deref for ScopedBuffer<'_, T> {
     type Target = [u8];
 
     fn deref(&self) -> &Self::Target {
-        self.buf.as_ref().unwrap()
+        &self.buf.as_ref().unwrap()[self.start..self.end]
     }
 }
 
 impl<T: BufferPool> DerefMut for ScopedBuffer<'_, T> {
     fn deref_mut(&mut self) -> &mut Self::Target {
-        self.buf.as_mut().unwrap()
+        &mut self.buf.as_mut().unwrap()[self.start..self.end]
     }
 }
