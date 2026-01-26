@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae36acd9_36b198f6",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 2123,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-26T12:32:20Z",
+      "side": 1,
+      "message": "nit: let\u0027s update test name to reflect it checks for vmdtbo as well?",
+      "fixSuggestions": [
+        {
+          "fixId": "5e86a0c8_3c4e39da",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/ops.rs",
+              "range": {
+                "startLine": 2123,
+                "startChar": 0,
+                "endLine": 2124,
+                "endChar": 0
+              },
+              "replacement": "    fn test_select_device_tree_components_select_base_overlay_and_vmdtbo() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aa0c8473a3fdf97c972bc7110d5e22035c48f5af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1804cb3f_0051564a",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-26T12:32:20Z",
+      "side": 1,
+      "message": "Do you think we can pass `dtbo_partition` bytes slice here instead of pre-calculated `additional_sz`? This way we should be able to keep `find_vmdtbo_maxsize` private to this module. What do you think?",
+      "revId": "aa0c8473a3fdf97c972bc7110d5e22035c48f5af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67ed19b_c49d1934",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-26T12:32:20Z",
+      "side": 1,
+      "message": "Since we align up to `PvmfwConfEntry::ALIGNMENT`, should we rename this function to better reflect what it actually returns? It’s not the maximum vmdtbo size, but the maximum vmdtbo entry size. Maybe `vmdtbo_entry_max_size`?",
+      "revId": "aa0c8473a3fdf97c972bc7110d5e22035c48f5af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec1f59df_2188622b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-26T12:32:20Z",
+      "side": 1,
+      "message": "Here you check the maximum DTBO entry size, but overlays can be much larger than VM overlays. I think it’s important to check the entry IDs to only consider VM overlays here.",
+      "revId": "aa0c8473a3fdf97c972bc7110d5e22035c48f5af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4532aa4f_0c6ae959",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-26T12:32:20Z",
+      "side": 1,
+      "message": "Since we now need to override the component type for VM DTBOs, what do you think about removing the `append_from_dttable`\u0027s `component_type` argument and instead using a match based on `component_source` / `entry.metadata` to always detect the correct type?",
+      "revId": "aa0c8473a3fdf97c972bc7110d5e22035c48f5af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

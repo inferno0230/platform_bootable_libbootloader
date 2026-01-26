@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92a0f68d_c9c9dfbd",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-26T12:32:20Z",
+      "side": 1,
+      "message": "nit: I think the `match` statement is a bit easier to read than an `if` in this case.",
+      "fixSuggestions": [
+        {
+          "fixId": "5aa9e508_e732a29e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/mod.rs",
+              "range": {
+                "startLine": 317,
+                "startChar": 0,
+                "endLine": 319,
+                "endChar": 0
+              },
+              "replacement": "            let total_size \u003d match vmdtbo {\n                Some(v) \u003d\u003e inject_vmdtbo(reg, *bin_sz, v)?,\n                None \u003d\u003e reg.len(),\n            };\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b280bffc_0ebe2225",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-26T12:32:20Z",
+      "side": 1,
+      "message": "Hmm. The idea of the bootconfig fixup is to allow the firmware to append the final bootconfig, but right now we do not really do that and instead append bootconfig items after the fixup is applied. This change also updates the bootconfig after the fixup, which I think we need to address.\n\nDo you think we could redesign `fixup_bootconfig` by renaming it to `finalize_bootconfig` and passing in the `boot_items` and `vbmdtbo_idx`, so that we can apply them first and only then perform the fixup?",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d20f48_e7c32e7b",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-26T12:32:20Z",
+      "side": 1,
+      "message": "Based on my understanding, the device assignment overlay is an optional PVMFW configuration entry. Is that correct?\n\nIf so, I think we should avoid auto-selecting a vmdtbo even when only a single entry is present. The reason is that the `dtbo` partition may be reused across multiple devices, and some of them may not want to provide device assignment overlays? With the current approach, this seems impossible to handle.\n\nAlso, once we agreed, could you please update OS_CONFIG protocol [documentation](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/docs/gbl_efi_os_configuration_protocol.md;l\u003d298-301) with DA overlay autoselection logic?",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ed5315_137d1ed6",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-26T12:32:20Z",
+      "side": 1,
+      "message": "nit: A bit unrelated to this CL, but since we are here, I think we should also introduce a `fn selected_dt()` helper which uses the same `try_fold` approach to avoid iterating over components twice to detect the selected base DT. What do you think?",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452009fd_266e052e",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-26T12:32:20Z",
+      "side": 1,
+      "message": "nit: Could you please update unittests to cover the case where vmdtbo is selected / returned?",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2300990_81116f43",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-26T12:32:20Z",
+      "side": 1,
+      "message": "We should be able to simplify it a bit into something like this:\n\n```\n/// Return the selected pvmfw VMDTBO, if any, and its index in the DTBO partition.\nfn selected_vmdtbo(\u0026self) -\u003e Result\u003cSelectedVmdtbo\u003c\u0027_\u003e\u003e {\n    self.components\n        .iter()\n        // Pre-filter by source to ensure indexes are properly represent the DTBO ordering.\n        .filter(|comp| comp.component_source \u003d\u003d DeviceTreeComponentSource::Dtbo)\n        .enumerate()\n        .filter(|(_, comp)| comp.selected \u0026\u0026 valid_vmdtbo(comp))\n        .try_fold(None, |res, (idx, comp)| match res {\n            None \u003d\u003e Ok(Some((idx, comp.dt))),\n            _ \u003d\u003e Err(Error::Other(Some(\"More than one VMDTBO is selected\"))),\n        })\n}\n```\n\nWhat do you think?",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
