@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019c7ec1_ac114369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-28T21:58:15Z",
+      "side": 1,
+      "message": "Open-source override: just re-formatting a README, no licensing changes",
+      "revId": "a42b209fbba6035838940e8e443bc24fcfffc9e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
