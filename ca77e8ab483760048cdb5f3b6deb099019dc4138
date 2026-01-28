@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e314b9_a3775a54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-28T00:24:53Z",
+      "side": 1,
+      "message": "Nice improvement!",
+      "revId": "ca77e8ab483760048cdb5f3b6deb099019dc4138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "976821ef_e8f3e417",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-28T00:24:53Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused here - doesn\u0027t `take(task)` empty out the reference so that `task.is_none()` would always be true?\n\nI\u0027m sure I\u0027m just misreading it (and this isn\u0027t a change from the previous implementation) but it\u0027s a bit confusing, maybe a quick comment here might help?",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 674,
+        "endChar": 39
+      },
+      "revId": "ca77e8ab483760048cdb5f3b6deb099019dc4138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
