@@ -299,6 +299,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b63c36_9858980b",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-01-28T14:59:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "452009fd_266e052e",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2300990_81116f43",
