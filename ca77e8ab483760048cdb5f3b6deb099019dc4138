@@ -39,6 +39,30 @@
       },
       "revId": "ca77e8ab483760048cdb5f3b6deb099019dc4138",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c16d88_adfd2175",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-28T00:31:37Z",
+      "side": 1,
+      "message": "Done. Added comment, this is simliar to rust API such as `or_else(|| ...)` where the closure is required to be lazily evaluated only when necessary. If task can not be added, it should not be called.",
+      "parentUuid": "976821ef_e8f3e417",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 674,
+        "endChar": 39
+      },
+      "revId": "ca77e8ab483760048cdb5f3b6deb099019dc4138",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
