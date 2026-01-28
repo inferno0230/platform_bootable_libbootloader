@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb176b9_23d3083f",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-01-28T14:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30dc2ae6_f57bcafa",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25768aa6_71e14700",
@@ -53,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a814620_fe42a16c",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-01-28T14:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25768aa6_71e14700",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d8cd4bb_f191b105",
@@ -66,6 +102,24 @@
       "writtenOn": "2026-01-26T18:32:36Z",
       "side": 1,
       "message": "The check above helps with that, but I am still a bit concerned about treating the `next_entries` buffer as a ring buffer, which could lead to data loss. Do you think we could use `slice::copy_within` instead of `rotate_right` to avoid this? Keeping the shifted data is not an issue, since we override it with `vmdtbo` and fill the padding.\n\nWhat do you think?",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb35a17_c983954f",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-01-28T14:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d8cd4bb_f191b105",
       "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -105,6 +159,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1429c1_e6ca78da",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-01-28T14:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92a0f68d_c9c9dfbd",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b280bffc_0ebe2225",
@@ -118,6 +190,24 @@
       "writtenOn": "2026-01-26T12:32:20Z",
       "side": 1,
       "message": "Hmm. The idea of the bootconfig fixup is to allow the firmware to append the final bootconfig, but right now we do not really do that and instead append bootconfig items after the fixup is applied. This change also updates the bootconfig after the fixup, which I think we need to address.\n\nDo you think we could redesign `fixup_bootconfig` by renaming it to `finalize_bootconfig` and passing in the `boot_items` and `vbmdtbo_idx`, so that we can apply them first and only then perform the fixup?",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69894b0f_e5b20926",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-01-28T14:31:14Z",
+      "side": 1,
+      "message": "I have refactored this into a helper function as suggested.",
+      "parentUuid": "b280bffc_0ebe2225",
       "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -139,6 +229,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8de1eb8_1eea3bc4",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-01-28T14:31:14Z",
+      "side": 1,
+      "message": "Yes, the VMDTBO is optional, and it is not necessary for autoselect to provide a selected component. I have updated autoselection code to reflect this.",
+      "parentUuid": "99d20f48_e7c32e7b",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15ed5315_137d1ed6",
@@ -152,6 +260,24 @@
       "writtenOn": "2026-01-26T12:32:20Z",
       "side": 1,
       "message": "nit: A bit unrelated to this CL, but since we are here, I think we should also introduce a `fn selected_dt()` helper which uses the same `try_fold` approach to avoid iterating over components twice to detect the selected base DT. What do you think?",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ecf9fa_d4157993",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-01-28T14:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15ed5315_137d1ed6",
       "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -186,6 +312,24 @@
       "writtenOn": "2026-01-26T12:32:20Z",
       "side": 1,
       "message": "We should be able to simplify it a bit into something like this:\n\n```\n/// Return the selected pvmfw VMDTBO, if any, and its index in the DTBO partition.\nfn selected_vmdtbo(\u0026self) -\u003e Result\u003cSelectedVmdtbo\u003c\u0027_\u003e\u003e {\n    self.components\n        .iter()\n        // Pre-filter by source to ensure indexes are properly represent the DTBO ordering.\n        .filter(|comp| comp.component_source \u003d\u003d DeviceTreeComponentSource::Dtbo)\n        .enumerate()\n        .filter(|(_, comp)| comp.selected \u0026\u0026 valid_vmdtbo(comp))\n        .try_fold(None, |res, (idx, comp)| match res {\n            None \u003d\u003e Ok(Some((idx, comp.dt))),\n            _ \u003d\u003e Err(Error::Other(Some(\"More than one VMDTBO is selected\"))),\n        })\n}\n```\n\nWhat do you think?",
+      "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b35ec2f6_8692671f",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-01-28T14:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2300990_81116f43",
       "revId": "4df8bc8ea3e5e504aa39b72b6aa39439404e4c4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
