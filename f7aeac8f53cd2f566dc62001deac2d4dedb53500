@@ -317,6 +317,47 @@
       },
       "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d625e31e_1633d50e",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-01-29T21:47:40Z",
+      "side": 1,
+      "message": "It might be straightforward, but could still be worth to clarify whether this \"erase\" done by GBL is physical partition erase or will factor in the potential override by `command_exec()` (since vendor_erase will be removed).",
+      "range": {
+        "startLine": 1102,
+        "startChar": 12,
+        "endLine": 1102,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "83cd435b_8890d0d9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/docs/gbl_efi_avb_protocol.md",
+              "range": {
+                "startLine": 1103,
+                "startChar": 0,
+                "endLine": 1104,
+                "endChar": 0
+              },
+              "replacement": "   state; see [`WriteLockState()`][writelockstate] for details. This erase is\n   performed via standard block I/O APIs and does not bypass any firmware-level\n   overrides or custom erase implementations (e.g., via `command_exec()`).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
