@@ -321,6 +321,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af6d35f0_ed3342ec",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-01-29T21:52:22Z",
+      "side": 1,
+      "message": "Oh, that\u0027s something I missed. If the method is reading the `Length` field of partition entries, then this is absolutely `IN OUT`.",
+      "parentUuid": "eeeeee31_5c55cb9c",
+      "range": {
+        "startLine": 1072,
+        "startChar": 4,
+        "endLine": 1072,
+        "endChar": 6
+      },
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d625e31e_1633d50e",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 2
