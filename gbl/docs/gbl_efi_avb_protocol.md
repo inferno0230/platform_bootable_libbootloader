@@ -33,7 +33,7 @@ boards. However, this protocol must be implemented on production devices.
 ### Revision Number
 
 ```c
-#define GBL_EFI_AVB_PROTOCOL_REVISION GBL_PROTOCOL_REVISION(0, 4)
+#define GBL_EFI_AVB_PROTOCOL_REVISION GBL_PROTOCOL_REVISION(0, 5)
 ```
 
 See
@@ -54,6 +54,8 @@ typedef struct _GBL_EFI_AVB_PROTOCOL {
   GBL_EFI_AVB_WRITE_PERSISTENT_VALUE WritePersistentValue;
   GBL_EFI_AVB_HANDLE_VERIFICATION_RESULT HandleVerificationResult;
   GBL_EFI_AVB_WRITE_LOCK_STATE WriteLockState;
+  GBL_EFI_AVB_FACTORY_DATA_RESET FactoryDataReset;
+  GBL_EFI_AVB_FACTORY_DATA_RESET_PARTITIONS ReadFactoryDataResetPartitions;
 } GBL_EFI_AVB_PROTOCOL;
 ```
 
@@ -113,6 +115,40 @@ device state, displaying UI warnings/errors, handling anti-tampering, etc.). See
 Locks or unlocks the device lock or device critical lock. See
 [`WriteLockState()`][writelockstate] for more information.
 
+#### FactoryDataReset
+
+Performs a factory data reset (FDR), securely erasing all user data. See
+[`FactoryDataReset()`][factorydatareset] for more information.
+
+#### ReadFactoryDataResetPartitions
+
+Provides the set of non-secure-storage partitions that should be erased during a
+factory data reset (FDR). See
+[`ReadFactoryDataResetPartitions()`][readfactorydataresetpartitions] for more
+information.
+
+## Common Definitions
+
+### GBL_EFI_AVB_PARTITION_NAME
+
+```
+typedef struct {
+  UINTN Length,
+  CHAR8 *Name
+} GBL_EFI_AVB_PARTITION_NAME;
+```
+
+#### Length
+
+On input, the length of the `Name` buffer. On output, the length of the data
+copied into `Name` without termination.
+
+#### Name
+
+Points to a buffer of size `Length`. On output, the buffer should be filled with
+the partition name as UTF-8. Termination after `Length` is allowed but not
+required, but no embedded terminators are allowed within the given `Length`.
+
 ## GBL_EFI_AVB_PROTOCOL.ReadPartitionsToVerify()
 
 ### Summary
@@ -153,24 +189,20 @@ GBL boot failure in locked mode.
 ```c
 typedef
 struct GblEfiAvbPartition {
-  UINTN BaseNameLen;
-  UINT8* BaseName;
+  GBL_EFI_AVB_PARTITION_NAME BaseName;
   GBL_EFI_AVB_PARTITION_FLAGS Flags;
 } GBL_EFI_AVB_PARTITION;
 ```
 
-##### BaseNameLen
-
-On input, specifies the size of the buffer pointed to by `BaseName`. The
-firmware is expected to fill this buffer with the UTF-8 slotless partition name
-(e.g., `boot` for `boot_a`). On output, this value must be updated to reflect
-the number of bytes copied into the buffer pointed by `BaseName`.
-
 ##### BaseName
 
-A pointer to a buffer of `BaseNameLen` bytes available for the implementation to
-copy the UTF-8 slotless partition name (e.g `boot` for `boot_a`). A null
-terminator is not required to be included.
+Slotless partition name (e.g. `boot` for `boot_a`). See Common Definitions for
+the `GBL_EFI_AVB_PARTITION_NAME` struct definition.
+
+#### Flags
+
+A bitmask of flags providing additional metadata for a partition request. See
+[`GBL_EFI_AVB_PARTITION_FLAGS`](#gbl_efi_avb_partition_flags) for details.
 
 ### Parameters
 
@@ -189,11 +221,6 @@ number of partitions returned. If there are no extra partitions to be verified,
 Pointer to an array of [`GBL_EFI_AVB_PARTITION`](#gbl_efi_avb_partition) with
 `NumPartitions` elements, to be filled by the FW with additional partitions that
 GBL will load and verify.
-
-#### Flags
-
-A bitmask of flags providing additional metadata for a partition request. See
-[`GBL_EFI_AVB_PARTITION_FLAGS`](#gbl_efi_avb_partition_flags) for details.
 
 ### Description
 
@@ -939,14 +966,28 @@ A lock state indicating that system modifications are prohibited.
 
 ### Description
 
-The _DEVICE_ and _CRITICAL_ locks mediate access to system modifcations. The
+The _DEVICE_ and _CRITICAL_ locks mediate access to system modifications. The
 _DEVICE_ lock must be unlocked in order to boot unverified operating systems.
 
-Changing the state of the _DEVICE_ lock MUST be preceded by wiping user data.
-GBL is responsible for guaranteeing this order of operations.
+Changing the state of the _DEVICE_ lock MUST be preceded by a factory data
+reset. GBL guarantees that `WriteLockState()` will always be immediately
+preceeded by erasing non-secure partitions and performing FDR in this order:
 
-It is the responsibility of the implementation to display a relevant UI dialog
-and obtain user consent before unlocking the device.
+1. Erase all partitions from
+   `GBL_EFI_AVB_PROTOCOL.ReadFactoryDataResetPartitions()`
+1. `GBL_EFI_AVB_PROTOCOL.FactoryDataReset()`
+1. `GBL_EFI_AVB_PROTOCOL.WriteLockState()`
+
+It is security-critical that no user data is allowed to leak across lock state
+modifications in either direction. GBL calls these APIs back-to-back, but they
+will be called from `TPL_APPLICATION` so are not guaranteed to be atomic if the
+device could be modifying user data concurrently (e.g. at a higher TPL). If
+there is any chance of user data modification in-between these calls, the
+implementation is reponsible for ensuring another FDR is performed atomically
+with the lock state update.
+
+Additionally, it is the responsibility of the implementation to display a
+relevant UI dialog and obtain user consent before unlocking the device.
 
 The _CRITICAL_ lock, if provided by the device firmware, is a user safeguard to
 prevent rendering a device unusable. When this lock is enabled, it prevents
@@ -968,6 +1009,130 @@ attempts to flash custom custom kernel images will fail.
 | `EFI_INVALID_PARAMETER` | One of _Type_ or _State_ had an invalid value.                                              |
 | `EFI_ACCESS_DENIED`     | The device is not unlockable.                                                               |
 | `EFI_UNSUPPORTED`       | _Type_ is `GBL_EF_AVB_LOCK_TYPE_CRITICAL` and the firmware does not define a critical lock. |
+
+## GBL_EFI_AVB_PROTOCOL.FactoryDataReset()
+
+### Summary
+
+Performs a factory data reset.
+
+### Prototype
+
+```c
+typedef
+EFI_STATUS
+(EFIAPI *GBL_EFI_AVB_FACTORY_DATA_RESET)(
+    IN GBL_EFI_AVB_PROTOCOL *Self
+);
+```
+
+### Parameters
+
+#### Self
+
+A pointer to the `GBL_EFI_AVB_PROTOCOL` instance.
+
+### Description
+
+Factory Data Reset (FDR) erases all user data from a device, restoring it to a
+fresh out-of-box state.
+
+The implementation is responsible for any secure-world interaction necessary to
+perform a secure FDR. This typically involves rotating keys in secure storage
+such as RPMB to cryptographically erase user data and protect against replay
+attacks.
+
+Implementations do not need to erase non-secure storage, GBL itself will erase
+the non-secure partitions indicated by
+[`ReadFactoryDataResetPartitions()`][readfactorydataresetpartitions].
+
+### Status Codes Returned
+
+| Return Code   | Semantics                                             |
+| :------------ | :---------------------------------------------------- |
+| `EFI_SUCCESS` | FDR completed and user data has been securely erased. |
+| Any error     | FDR failed.                                           |
+
+## GBL_EFI_AVB_PROTOCOL.ReadFactoryDataResetPartitions()
+
+### Summary
+
+Provides the set of non-secure-storage partitions that contain user data and
+should be tied to a factory data reset (FDR).
+
+### Prototype
+
+```c
+typedef
+EFI_STATUS
+(EFIAPI *GBL_EFI_AVB_READ_FACTORY_DATA_RESET_PARTITIONS)(
+    IN GBL_EFI_AVB_PROTOCOL *Self,
+    IN OUT UINTN *NumPartitions,
+    IN GBL_EFI_AVB_PARTITION_NAME *Partitions
+
+);
+```
+
+### Parameters
+
+#### Self
+
+A pointer to the `GBL_EFI_AVB_PROTOCOL` instance.
+
+#### NumPartitions
+
+On input, the number of `GBL_EFI_AVB_PARTITION_NAME` entries available in the
+`Partitions` array.
+
+On output, with a return code of
+
+- `EFI_SUCCESS`: the number of `Partitions` filled
+- `EFI_BUFFER_TOO_SMALL`: the number of `Partitions` that would be needed
+- other: `NumPartitions` will be ignored
+
+#### Partitions
+
+A `NumPartitions`-length array of `GBL_EFI_AVB_PARTITION_NAME` structs to fill.
+
+### Description
+
+The indicated partitions will be linked to factory data reset in two ways:
+
+1. GBL will erase all of these partitions prior to FDR while changing the lock
+   state; see [`WriteLockState()`][writelockstate] for details.
+2. Any fastboot command that modifies these partitions (e.g. `fastboot erase` or
+   `fastboot flash`) will trigger a subsequent call to
+   [`FactoryDataReset()`][factorydatareset].
+
+This functionality is provided mostly as a developer tool and must not be
+security load-bearing, i.e. FDR must not assume or rely on any particular state
+of non-secure storage. A common use case is to trigger FDR during `fastboot -w`
+so that developers can easily reset their device state.
+
+Implementations may return `EFI_UNSUPPORTED` to use the default partition names:
+
+- `userdata`
+- `metadata`
+
+Implementations may also set `NumPartitions` to 0 and return `EFI_SUCCESS` to
+disable this functionality.
+
+Note: as of this writing, `fastboot -w` attempts to erase and potentially write
+to partitions `userdata`, `metadata`, and `cache`, which means:
+
+- If none of these partitions are provided in this FDR partition list,
+  `fastboot -w` will not trigger `FactoryDataReset()`
+- If one or more of these partitions are provided in this FDR partition list,
+  `fastboot -w` may trigger multiple calls to `FactoryDataReset()`
+
+### Status Codes Returned
+
+| Return Code            | Semantics                                                     |
+| :--------------------- | :------------------------------------------------------------ |
+| `EFI_SUCCESS`          | `NumPartitions` and the `Partitions` structs have been filled |
+| `EFI_BUFFER_TOO_SMALL` | `NumPartitions` was not large enough for all the partitions   |
+| `EFI_BAD_BUFFER_SIZE`  | One of the provided `Partitions.NameLen` values was too small |
+| `EFI_UNSUPPORTED`      | Use the default [`userdata`, `metadata`] partition names      |
 
 ## Status codes returned to `libavb`
 
@@ -997,6 +1162,9 @@ following UEFI error codes are used to communicate results back to the library:
 [writepersistentvalue]: #gbl_efi_avb_protocolwritepersistentvalue
 [handleverificationresult]: #gbl_efi_avb_protocolhandleverificationresult
 [writelockstate]: #gbl_efi_avb_protocolwritelockstate
+[factorydatareset]: #gbl_efi_avb_protocolfactorydatareset
+[readfactorydataresetpartitions]:
+  #gbl_efi_avb_protocolreadfactorydataresetpartitions
 [avb]: https://source.android.com/docs/security/features/verifiedboot/avb
 [unlocked]:
   https://android.googlesource.com/platform/external/avb/+/refs/heads/main/README.md#locked-and-unlocked-mode

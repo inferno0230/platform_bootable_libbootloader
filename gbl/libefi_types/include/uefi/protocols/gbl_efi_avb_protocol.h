@@ -31,8 +31,9 @@
 
 #include <uefi/types.h>
 
+// DO NOT SUBMIT: update this file once the API in the readme seems OK.
 static const uint64_t GBL_EFI_AVB_PROTOCOL_REVISION =
-    GBL_PROTOCOL_REVISION(0, 4);
+    GBL_PROTOCOL_REVISION(0, 5);
 
 typedef uint64_t GblEfiAvbDeviceStatus;
 
