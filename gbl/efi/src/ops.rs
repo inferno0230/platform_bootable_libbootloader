@@ -408,23 +408,23 @@ impl<'a, 'b> GblOps<'b> for Ops<'a, 'b> {
                     |(partition, partition_ffi)| {
                         let buffer = partition.name_buffer_mut();
                         // -1 to ensure we can null-terminate after the FW call.
-                        partition_ffi.base_name_len = buffer.len() - 1;
-                        partition_ffi.base_name = buffer.as_mut_ptr();
+                        partition_ffi.base_name.length = buffer.len() - 1;
+                        partition_ffi.base_name.name = buffer.as_mut_ptr();
                         partition_ffi.flags = 0;
                     },
                 );
 
                 // SAFETY:
-                // * Each `partitions_ffi[N].base_name` points to a non-null, writable buffer of at
-                //   least `partitions_ffi[N].base_name_len` bytes guaranteed to be available during
-                //   `read_partitions_to_verify`.
+                // * Each `partitions_ffi[N].base_name.name` points to a non-null, writable buffer
+                //   of at least `partitions_ffi[N].base_name.length` bytes guaranteed to be
+                //   available during `read_partitions_to_verify`.
                 let num_provided =
                     unsafe { protocol.read_partitions_to_verify(&mut partitions_ffi) }
                         .map_err(efi_error_to_avb_error)?;
 
                 partitions_ffi.iter().take(num_provided).zip(partitions.iter_mut()).for_each(
                     |(partition_ffi, partition)| {
-                        let provided_len = partition_ffi.base_name_len;
+                        let provided_len = partition_ffi.base_name.length;
                         let buffer = partition.name_buffer_mut();
 
                         // FW-provided partition name is beyond the partition name buffer, which

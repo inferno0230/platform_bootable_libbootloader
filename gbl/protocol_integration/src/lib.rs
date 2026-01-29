@@ -55,7 +55,7 @@ use efi::{
     },
     EfiEntry,
 };
-use efi_types::GblEfiAvbPartition;
+use efi_types::{GblEfiAvbPartition, GblEfiAvbPartitionName};
 use liberror::{Error, Result};
 use libgbl::{
     android_boot::{device_tree::RNG_SEED_SIZE_BYTES, STANDARD_PARTITIONS},
@@ -216,12 +216,15 @@ fn test_gbl_avb(entry: &EfiEntry) -> Result<()> {
 
     let mut partitions: Vec<GblEfiAvbPartition> = partition_owner
         .iter_mut()
-        .map(|p| GblEfiAvbPartition { base_name_len: p.len(), base_name: p.as_mut_ptr(), flags: 0 })
+        .map(|p| GblEfiAvbPartition {
+            base_name: GblEfiAvbPartitionName { length: p.len(), name: p.as_mut_ptr() },
+            flags: 0,
+        })
         .collect();
 
     // SAFETY:
     //
-    // * Due to initialization above, each `partition.base_name` in `partitions`
+    // * Due to initialization above, each `partition.base_name.name` in `partitions`
     //   points to a non-null writable buffer of size `PARTITION_MAX_LEN`.
     let mut res = unsafe { protocol.read_partitions_to_verify(partitions.as_mut_slice()) }
         .map(|_| ())

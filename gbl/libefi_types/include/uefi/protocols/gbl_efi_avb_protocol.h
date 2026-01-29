@@ -32,7 +32,7 @@
 #include <uefi/types.h>
 
 static const uint64_t GBL_EFI_AVB_PROTOCOL_REVISION =
-    GBL_PROTOCOL_REVISION(0, 4);
+    GBL_PROTOCOL_REVISION(0, 5);
 
 typedef uint64_t GblEfiAvbDeviceStatus;
 
@@ -80,10 +80,12 @@ EFI_ENUM(GblEfiAvbLockState, uint8_t, GBL_EFI_AVB_LOCK_STATE_UNLOCKED,
          GBL_EFI_AVB_LOCK_STATE_LOCKED);
 
 typedef struct {
-  // On input - `base_name` buffer size
-  // On output - actual `base_name` length
-  size_t base_name_len;
-  uint8_t* base_name;
+  size_t length;
+  uint8_t* name;
+} GblEfiAvbPartitionName;
+
+typedef struct {
+  GblEfiAvbPartitionName base_name;
   GblEfiAvbPartitionFlags flags;
 } GblEfiAvbPartition;
 
@@ -161,6 +163,13 @@ typedef struct GblEfiAvbProtocol {
   EfiStatus (*write_lock_state)(struct GblEfiAvbProtocol* self,
                                 /* in */ GblEfiAvbLockType type,
                                 /* in */ GblEfiAvbLockState state);
+
+  EfiStatus (*factory_data_reset)(struct GblEfiAvbProtocol* self);
+
+  EfiStatus (*read_factory_data_reset_partitions)(
+      struct GblEfiAvbProtocol* self,
+      /* in-out */ size_t* num_partitions,
+      /* in-out */ GblEfiAvbPartitionName* partitions);
 } GblEfiAvbProtocol;
 
 #endif  //__GBL_AVB_PROTOCOL_H__

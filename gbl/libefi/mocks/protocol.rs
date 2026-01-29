@@ -288,8 +288,8 @@ pub mod gbl_efi_avb {
         /// Wraps `GBL_EFI_AVB_PROTOCOL.read_partitions_to_verify()`.
         ///
         /// SAFETY:
-        /// * Each `partitions[N].base_name` must point to non-null writable buffer of at least
-        /// `partitions[N].base_name_len` bytes.
+        /// * Each `partitions[N].base_name.name` must point to non-null writable buffer of at least
+        /// `partitions[N].base_name.length` bytes.
         pub unsafe fn read_partitions_to_verify(
             &self,
             partitions: &mut [GblEfiAvbPartition],
@@ -301,19 +301,19 @@ pub mod gbl_efi_avb {
                             let name_bytes = name.as_bytes();
                             let name_len = name_bytes.len();
 
-                            assert!(name_len <= partition.base_name_len);
+                            assert!(name_len <= partition.base_name.length);
                             // SAFETY:
                             // * `name_bytes.as_ptr()` points to `name_len` valid bytes.
-                            // * `partition.base_name` points to unique writable buffer of at least
-                            //   `name_len` bytes (per contract, assert, and `iter_mut()`).
+                            // * `partition.base_name.name` points to unique writable buffer of at
+                            //   least `name_len` bytes (per contract, assert, and `iter_mut()`).
                             unsafe {
                                 ptr::copy_nonoverlapping(
                                     name_bytes.as_ptr(),
-                                    partition.base_name,
+                                    partition.base_name.name,
                                     name_len,
                                 );
                             }
-                            partition.base_name_len = name_len;
+                            partition.base_name.length = name_len;
                             partition.flags = *flags;
                         },
                     );
