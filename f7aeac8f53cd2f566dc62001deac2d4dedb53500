@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f562ff_4b0e504d",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-29T21:01:55Z",
+      "side": 1,
+      "message": "I don\u0027t think we necessarily need to maintain consistency with libavb names - libavb should be an internal implementation detail - but we should be consistent within this protocol and everything right now uses `Read` rather than `Get` even something that probably doesn\u0027t involve I/O such as `ReadPartitionsToVerify()`.\n\nI wouldn\u0027t mind having a discussion about a larger overall naming guidelines for GBL and alignment across all our protocols, but for the time being I think staying consistent with this protocol is correct for this particular CL\u0027s scope.",
+      "parentUuid": "4749f5e2_8b6f8b46",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 29
+      },
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc01ec6a_82b00149",
@@ -82,6 +106,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79cc5d77_a5dbbdbb",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-29T21:01:55Z",
+      "side": 1,
+      "message": "This is valid markdown actually :) If you give everything `1.` the renderer automatically increments to provide the correct numbering.\n\nBut it can be a bit confusing and is mostly useful with longer lists, I\u0027ll switch to explicit numbering here for clarity.",
+      "parentUuid": "cc01ec6a_82b00149",
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1292fdf3_120cd705",
@@ -95,6 +137,30 @@
       "writtenOn": "2026-01-29T19:08:54Z",
       "side": 1,
       "message": "Is there a reason we can\u0027t increase priority to provide stronger atomicity guarantees?",
+      "range": {
+        "startLine": 983,
+        "startChar": 70,
+        "endLine": 984,
+        "endChar": 37
+      },
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0088eb74_ffeb23e4",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-29T21:01:55Z",
+      "side": 1,
+      "message": "It\u0027s a good idea, but I wasn\u0027t sure if there\u0027s any way we could know how to raise it high enough to stop whatever other weirdness they might be doing. I was also worried that we might raise it above the maximum supported level for some other protocol they want to use internally, limiting the amount of things they could do in the implementation.\n\nAdditionally, some devices may enable multi-core parallelism in which case code might be running on another core outside of the UEFI TPL framework altogether, so the device would still need to consider this case.\n\nMy best guess is that this is going to be rare, I can\u0027t really imagine why a device would be modifying user data asynchronously, so forcing the device to handle it in the corner cases seems better.",
+      "parentUuid": "1292fdf3_120cd705",
       "range": {
         "startLine": 983,
         "startChar": 70,
@@ -136,6 +202,24 @@
       "side": 1,
       "message": "Wouldn\u0027t that be handled if the vendor includes `misc` and `BCB` in `ReadFactoryDataResetPartitions`?",
       "parentUuid": "694d7641_4d24505a",
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a28342b_fb221568",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-29T21:01:55Z",
+      "side": 1,
+      "message": "Oh I see, you mean that some vendors might want to additionally clear some non-secure partitions during FDR, but not necessarily make clearing those partitions trigger FDR themselves? I will clarify the comment, let me know if this doesn\u0027t address the concern.",
+      "parentUuid": "3bfd08d2_37c15c1f",
       "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -201,6 +285,30 @@
       "side": 1,
       "message": "The length is in/out because the input value matters, but the initial values pointed to by `Partitions` don\u0027t matter.",
       "parentUuid": "bbf746dd_94815978",
+      "range": {
+        "startLine": 1072,
+        "startChar": 4,
+        "endLine": 1072,
+        "endChar": 6
+      },
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeeeee31_5c55cb9c",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-29T21:01:55Z",
+      "side": 1,
+      "message": "I was uncertain here as well, I thought it was `IN` because the pointer itself is just an input, but looking at some other examples I think `IN OUT` is correct  since `Partitions[i].Length` is set on input and both `.Length` and `.Name` are set on output.",
+      "parentUuid": "9d6da036_6fdc4051",
       "range": {
         "startLine": 1072,
         "startChar": 4,
