@@ -43,6 +43,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4749f5e2_8b6f8b46",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-29T19:57:34Z",
+      "side": 1,
+      "message": "My opinion:\n\nAVB protocol uses `Read`/`Write` to remain consistent with [libavb ops naming](https://cs.android.com/android/platform/superproject/main/+/main:external/avb/libavb/avb_ops.h). Given this, I believe it is useful to maintain consistency. I don\u0027t see any strong implication that `Read`/`Write` must strictly refer to I/O operations in this context.",
+      "parentUuid": "ff9e9f50_4cc2f8d5",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 29
+      },
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc01ec6a_82b00149",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-29T19:57:34Z",
+      "side": 1,
+      "message": "Some problem with formatter causing wrong items numbers?",
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1292fdf3_120cd705",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 2
@@ -66,6 +107,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "694d7641_4d24505a",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-29T19:57:34Z",
+      "side": 1,
+      "message": "Given our discussion regarding the `cache` partition (which may need to be erased during a Factory Data Reset (FDR)), we may not want to mention this explicitly. I have also seen some vendors clear `misc`/`BCB` as part of the FDR process which is non-secure storage.",
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3da8bf3d_c54fb8c5",
         "filename": "gbl/docs/gbl_efi_avb_protocol.md",
         "patchSetId": 2
@@ -77,6 +135,30 @@
       "writtenOn": "2026-01-29T19:08:54Z",
       "side": 1,
       "message": "Should this be `OUT`?",
+      "range": {
+        "startLine": 1072,
+        "startChar": 4,
+        "endLine": 1072,
+        "endChar": 6
+      },
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf746dd_94815978",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-01-29T19:57:34Z",
+      "side": 1,
+      "message": "I guess it should be `IN OUT` since we do provide a buffer / len to be filled by FW ? See `ReadPartitionsToVerify()` as an example.",
+      "parentUuid": "3da8bf3d_c54fb8c5",
       "range": {
         "startLine": 1072,
         "startChar": 4,
