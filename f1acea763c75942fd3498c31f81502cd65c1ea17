@@ -69,6 +69,24 @@
       "parentUuid": "51b59f2f_e748f578",
       "revId": "f1acea763c75942fd3498c31f81502cd65c1ea17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7c4860_b551e911",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-01-30T18:39:02Z",
+      "side": 1,
+      "message": "I\u0027ll remove the call to `aligned_subslice`, which then means that an assert won\u0027t necessarily pass. The smaller scope is nice too.",
+      "parentUuid": "1ccf1d79_6c3be639",
+      "revId": "f1acea763c75942fd3498c31f81502cd65c1ea17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
