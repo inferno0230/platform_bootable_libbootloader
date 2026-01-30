@@ -33,6 +33,24 @@
       "message": "Would it make sense to assert that the first element of the tuple returned by `align_to_mut` is empty?",
       "revId": "f1acea763c75942fd3498c31f81502cd65c1ea17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b59f2f_e748f578",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-01-30T18:26:15Z",
+      "side": 1,
+      "message": "On second thought, the call to `aligned_subslice` isn\u0027t necessary since `align_to_mut` handles both the leading and trailing bytes. Immediately after this scope ends `download_buffer` bounds are being set based entirely on `fill_buffer`.",
+      "parentUuid": "b9ff914b_780f7054",
+      "revId": "f1acea763c75942fd3498c31f81502cd65c1ea17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
