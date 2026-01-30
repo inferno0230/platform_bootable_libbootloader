@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5adb587_34675fdf",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-01-30T20:11:23Z",
+      "side": 1,
+      "message": "It separates the error paths between the communication channel and the command.\nRegardless of how the stream command parsing or stream command invocation succeed or fail, we want to explicitly capture the result and communicate it back to the workstation. I felt it was easier to reason about than the pattern that `flash` uses, but if you feel it\u0027s better to be consistent I\u0027ll change it to match.",
+      "parentUuid": "0cee019a_b0bf816e",
+      "range": {
+        "startLine": 1147,
+        "startChar": 12,
+        "endLine": 1147,
+        "endChar": 18
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5f43164_e9f7d1d3",
         "filename": "gbl/libfastboot/src/lib.rs",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2026-01-30T19:49:30Z",
       "side": 1,
       "message": "optional: I think it would probably be fine to just hardcode using `MAX_PARTITION_NAME_LENGTH` instead of using a generic here to simpify, unless we have a use case for different-length buffers here?",
+      "range": {
+        "startLine": 1396,
+        "startChar": 25,
+        "endLine": 1396,
+        "endChar": 39
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ccfa3d_a0558fa1",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-01-30T20:11:23Z",
+      "side": 1,
+      "message": "Yeah, the generic size doesn\u0027t add much. I\u0027ll remove for now, and if I can make `partition` a `\u0026str` then it\u0027s a non-issue.",
+      "parentUuid": "e5f43164_e9f7d1d3",
       "range": {
         "startLine": 1396,
         "startChar": 25,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35e706b2_b9af2d05",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-01-30T20:11:23Z",
+      "side": 1,
+      "message": "I was running into lifetime plumbing problems with the unit tests when `partition: \u0026str`. Storing the partition name by value is definitely suboptimal. I\u0027ll try again now that the other moving parts are in place.",
+      "parentUuid": "2e252774_d8150440",
+      "range": {
+        "startLine": 1398,
+        "startChar": 19,
+        "endLine": 1398,
+        "endChar": 33
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e6e7d19_7237edce",
         "filename": "gbl/libfastboot/src/lib.rs",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2026-01-30T19:49:30Z",
       "side": 1,
       "message": "optional: can we remove this one now to avoid duplication?",
+      "range": {
+        "startLine": 1538,
+        "startChar": 0,
+        "endLine": 1541,
+        "endChar": 1
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a828f5_0c4b6460",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-01-30T20:11:23Z",
+      "side": 1,
+      "message": "Definitely. My initial inclination was not to make too many ancillary changes, but I may as well deduplicate.",
+      "parentUuid": "2e6e7d19_7237edce",
       "range": {
         "startLine": 1538,
         "startChar": 0,
@@ -106,6 +202,30 @@
       "writtenOn": "2026-01-30T19:49:30Z",
       "side": 1,
       "message": "nit: do we need `pub(crate)` here?",
+      "range": {
+        "startLine": 1544,
+        "startChar": 0,
+        "endLine": 1544,
+        "endChar": 10
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d6e7f6_03424e96",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-01-30T20:11:23Z",
+      "side": 1,
+      "message": "Not anymore, it\u0027s just cruft now. A previous iteration used the trait elsewhere in the crate.",
+      "parentUuid": "8e163843_cebd1e20",
       "range": {
         "startLine": 1544,
         "startChar": 0,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "858ca5e6_652dd2ba",
+        "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-01-30T20:11:23Z",
+      "side": 1,
+      "message": "The problem there is that `ScopedBuffer` implements `Drop`, and in its drop implementation it swaps `buf` back into the shared pool. If `buf` is subsliced, then the subslice is swapped back into the pool on drop, and any prefix or suffix for the buffer are lost.\n\nI bet there\u0027s a way to do this by making a thin representation, but the internals are going to look similar: the original `ScopedBuffer` needs to hold onto the original `buf`, and the thin rep has a potentially narrower view.",
+      "parentUuid": "fbcc3775_7a409e22",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 15
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd912c68_1e14031e",
         "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
         "patchSetId": 3
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b6cb504_d0bd0065",
+        "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-01-30T20:11:23Z",
+      "side": 1,
+      "message": "Will do. I\u0027ll also try a different representation to see if the explicit bounding can be removed in favor of storing a subslice.",
+      "parentUuid": "dd912c68_1e14031e",
+      "range": {
+        "startLine": 94,
+        "startChar": 40,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15ab5009_66bcf7c2",
         "filename": "gbl/libutils/src/lib.rs",
         "patchSetId": 3
@@ -175,6 +343,30 @@
       "writtenOn": "2026-01-30T19:49:30Z",
       "side": 1,
       "message": "`AsRef()` [docs](https://doc.rust-lang.org/std/convert/trait.AsRef.html) indicate that it\u0027s generally expected this be a \"cheap\" conversion, which is a bit of a fuzzy definition but I think of it as \"should I cache this operation if I\u0027m using it multiple times?\".\n\nIn this case I think `from_utf8()` is expensive enough that it\u0027s more appropriate to keep the explicit `to_str()` or potentially `impl From\u003c\u0026FormattedBytes\u003e for \u0026str` as recommended in the docs, to make it clearer that the conversion isn\u0027t ~free",
+      "range": {
+        "startLine": 129,
+        "startChar": 8,
+        "endLine": 129,
+        "endChar": 66
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21601990_0e0b93b5",
+        "filename": "gbl/libutils/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-01-30T20:11:23Z",
+      "side": 1,
+      "message": "It\u0027s definitely a judgement call. The sentiment I\u0027ve seen elsewhere is that `to_*` takes the receiver by value and consumes it, whereas `as_*` provides a temporary representation. I\u0027ll try a few options and see how they feel.",
+      "parentUuid": "15ab5009_66bcf7c2",
       "range": {
         "startLine": 129,
         "startChar": 8,
