@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "528b7244_b4b90010",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1102554
+      },
+      "writtenOn": "2026-01-30T16:10:02Z",
+      "side": 1,
+      "message": "unsafe lgtm",
+      "revId": "f1acea763c75942fd3498c31f81502cd65c1ea17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9ff914b_780f7054",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1102554
+      },
+      "writtenOn": "2026-01-30T16:10:02Z",
+      "side": 1,
+      "message": "Would it make sense to assert that the first element of the tuple returned by `align_to_mut` is empty?",
+      "revId": "f1acea763c75942fd3498c31f81502cd65c1ea17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
