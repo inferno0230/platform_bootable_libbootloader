@@ -171,6 +171,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6794aa1a_ee71299f",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-30T17:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0088eb74_ffeb23e4",
+      "range": {
+        "startLine": 983,
+        "startChar": 70,
+        "endLine": 984,
+        "endChar": 37
+      },
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694d7641_4d24505a",
@@ -220,6 +244,24 @@
       "side": 1,
       "message": "Oh I see, you mean that some vendors might want to additionally clear some non-secure partitions during FDR, but not necessarily make clearing those partitions trigger FDR themselves? I will clarify the comment, let me know if this doesn\u0027t address the concern.",
       "parentUuid": "3bfd08d2_37c15c1f",
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e65b892_53c8ad2b",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-30T17:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a28342b_fb221568",
       "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -343,6 +385,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b316cd_905400ca",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-30T17:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af6d35f0_ed3342ec",
+      "range": {
+        "startLine": 1072,
+        "startChar": 4,
+        "endLine": 1072,
+        "endChar": 6
+      },
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d625e31e_1633d50e",
@@ -380,6 +446,30 @@
           ]
         }
       ],
+      "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f76b641c_70620f5f",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-30T17:30:36Z",
+      "side": 1,
+      "message": "Ack good idea thanks",
+      "parentUuid": "d625e31e_1633d50e",
+      "range": {
+        "startLine": 1102,
+        "startChar": 12,
+        "endLine": 1102,
+        "endChar": 17
+      },
       "revId": "f7aeac8f53cd2f566dc62001deac2d4dedb53500",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
