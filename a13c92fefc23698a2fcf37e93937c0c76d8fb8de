@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cee019a_b0bf816e",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-30T19:49:30Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of this helper? If we do need it, could we pull the `StreamCommand` initialization out to minimize the indirection?",
+      "range": {
+        "startLine": 1147,
+        "startChar": 12,
+        "endLine": 1147,
+        "endChar": 18
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f43164_e9f7d1d3",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-30T19:49:30Z",
+      "side": 1,
+      "message": "optional: I think it would probably be fine to just hardcode using `MAX_PARTITION_NAME_LENGTH` instead of using a generic here to simpify, unless we have a use case for different-length buffers here?",
+      "range": {
+        "startLine": 1396,
+        "startChar": 25,
+        "endLine": 1396,
+        "endChar": 39
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e252774_d8150440",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-30T19:49:30Z",
+      "side": 1,
+      "message": "Could this borrow the `\u0026str` partition name out of the command buffer instead of making a copy?",
+      "range": {
+        "startLine": 1398,
+        "startChar": 19,
+        "endLine": 1398,
+        "endChar": 33
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6e7d19_7237edce",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-30T19:49:30Z",
+      "side": 1,
+      "message": "optional: can we remove this one now to avoid duplication?",
+      "range": {
+        "startLine": 1538,
+        "startChar": 0,
+        "endLine": 1541,
+        "endChar": 1
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e163843_cebd1e20",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-30T19:49:30Z",
+      "side": 1,
+      "message": "nit: do we need `pub(crate)` here?",
+      "range": {
+        "startLine": 1544,
+        "startChar": 0,
+        "endLine": 1544,
+        "endChar": 10
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbcc3775_7a409e22",
+        "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-30T19:49:30Z",
+      "side": 1,
+      "message": "If it\u0027s possible to avoid adding this support and use built-in slicing mechanisms instead I think it would be much simpler. E.g. would it be feasible for the logic that needs a sub-buffer to just hold a borrow of a `ScopedBuffer` by dereffing to `[u8]` and slicing it themselves?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 15
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd912c68_1e14031e",
+        "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-30T19:49:30Z",
+      "side": 1,
+      "message": "We probably also want to document:\n\n1. Whether `start` and `end` are absolute or relative to the current bounds (looks like absolute?)\n2. That if the bounds are set incorrectly it may panic later on when the object is used, not immediately at the `set_bounds()` call (or we may want to change this behavior, this seems like it could cause confusion)",
+      "range": {
+        "startLine": 94,
+        "startChar": 40,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ab5009_66bcf7c2",
+        "filename": "gbl/libutils/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-01-30T19:49:30Z",
+      "side": 1,
+      "message": "`AsRef()` [docs](https://doc.rust-lang.org/std/convert/trait.AsRef.html) indicate that it\u0027s generally expected this be a \"cheap\" conversion, which is a bit of a fuzzy definition but I think of it as \"should I cache this operation if I\u0027m using it multiple times?\".\n\nIn this case I think `from_utf8()` is expensive enough that it\u0027s more appropriate to keep the explicit `to_str()` or potentially `impl From\u003c\u0026FormattedBytes\u003e for \u0026str` as recommended in the docs, to make it clearer that the conversion isn\u0027t ~free",
+      "range": {
+        "startLine": 129,
+        "startChar": 8,
+        "endLine": 129,
+        "endChar": 66
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
