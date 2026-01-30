@@ -51,6 +51,24 @@
       "parentUuid": "b9ff914b_780f7054",
       "revId": "f1acea763c75942fd3498c31f81502cd65c1ea17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ccf1d79_6c3be639",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1102554
+      },
+      "writtenOn": "2026-01-30T18:34:51Z",
+      "side": 1,
+      "message": "correct, if you\u0027re only using the output of `aligned_subslice` as input here, it is not necessary",
+      "parentUuid": "51b59f2f_e748f578",
+      "revId": "f1acea763c75942fd3498c31f81502cd65c1ea17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
