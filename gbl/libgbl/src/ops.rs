@@ -1078,8 +1078,21 @@ pub(crate) mod test {
         /// Adds a GPT disk.
         pub(crate) fn add_gpt_device(&mut self, data: impl AsRef<[u8]>) {
             // For test GPT images, all block sizes are 512.
+            self.add_gpt_device_custom(data, 512, 512);
+        }
+
+        /// Adds a GPT disk with custom block size and alignment.
+        pub(crate) fn add_gpt_device_custom(
+            &mut self,
+            data: impl AsRef<[u8]>,
+            block_size: u64,
+            alignment: u64,
+        ) {
+            // Make sure both block_size and alignment are powers of 2.
+            assert_eq!(block_size.count_ones(), 1);
+            assert_eq!(alignment.count_ones(), 1);
             self.0.push(TestGblDisk::new_gpt(
-                Disk::new_ram_alloc(512, 512, data.as_ref().to_vec()).unwrap(),
+                Disk::new_ram_alloc(block_size, alignment, data.as_ref().to_vec()).unwrap(),
                 new_gpt_max(),
             ));
             let _ = block_on(self.0.last().unwrap().sync_gpt());
