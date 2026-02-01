@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3b4489_a99b4a5c",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-01T00:08:37Z",
+      "side": 1,
+      "message": "We should avoid re-defining `VMDTBO_FLAG`. Can we re-use `entry_is_vmdtbo` from `avf.rs`?",
+      "revId": "00d4a6f4d83ea253007bb97496807a96f4e714ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b3be1a9_5a9c6a8f",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-01T00:08:37Z",
+      "side": 1,
+      "message": "nit: I think `match` would look a bit better here, but up to you to decide.",
+      "revId": "00d4a6f4d83ea253007bb97496807a96f4e714ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670eea87_1dcec22d",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-01T00:08:37Z",
+      "side": 1,
+      "message": "We previously agreed that this approach is temporary, so let\u0027s add a TODO to track it. I believe we need to separate the DT selection process from the DT build process. This would allow us to execute the PVMFW configuration build after the DT selection is finalized, ensuring the selected VMDTBO is available.\n\nI have created a related bug for you to link: https://b.corp.google.com/issues/480459718.",
+      "revId": "00d4a6f4d83ea253007bb97496807a96f4e714ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d7db54_f9777d19",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-01T00:08:37Z",
+      "side": 1,
+      "message": "The most complex part of the `test_inject_vmdtbo` logic is the shifting of the other entries. It\u0027s unfortunate that we aren\u0027t verifying this behavior here. Could we add a check to ensure it works as expected by checking updated offsets and actual contents of shifted entries?",
+      "revId": "00d4a6f4d83ea253007bb97496807a96f4e714ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c6b548_1cd52c20",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-01T00:08:37Z",
+      "side": 1,
+      "message": "nit: can get rid of `base` and just chain `ok_or`:\n\n```\nself.components\n    .iter()\n    .filter(|comp| {\n        comp.selected \u0026\u0026 comp.component_type \u003d\u003d DeviceTreeComponentType::DeviceTree\n    })\n    .try_fold(None, |res, comp| match res {\n        None \u003d\u003e Ok(Some(comp.dt)),\n        _ \u003d\u003e Err(Error::Other(Some(\"More than 1 base device tree is selected\"))),\n    })?\n    .ok_or(Error::Other(Some(\"0 base device trees are selected\")))\n```",
+      "revId": "00d4a6f4d83ea253007bb97496807a96f4e714ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
