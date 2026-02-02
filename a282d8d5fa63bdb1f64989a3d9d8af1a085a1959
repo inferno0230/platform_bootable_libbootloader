@@ -54,6 +54,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e11e1106_a1c1b257",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-02T17:27:04Z",
+      "side": 1,
+      "message": "Yes, fdt_check_buffer will be called before calling any libfdt API.\nfdt_get_property should check the node offset and return NULL and error code for any invalid node offset, give that we have verified the FDT header. So, I think it should be fine to drop node_offset line.\n\nJust for more clarity I think of renaming the function to get_property_by_node_offset as we passing the node_offset instead of property offset. get_property_by_offset might cause some confusion as get_property_by_offset is another API supported by libfdt which provides the property given the property offset. \n\n@dimorinny@google.com I hope this seems fine.",
+      "parentUuid": "535e3268_a1ef73e0",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b22522_f591b1fe",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-02T17:27:04Z",
+      "side": 1,
+      "message": "I was checking more on the pointer returned by fdt_get_property. It seems that there is a chance the returned struct might not be aligned if there is any property in the DT which not 8-byte aligned.\n\nI\u0027m thinking of adding logic as below. @dimorinny@google.com please let me know if this sounds fine.\n\n        // Handle error case safely.\n        if ptr.is_null() {\n            return Err(map_result(len).unwrap_err());\n        }\n\n        // Now prop_ptr points to a `struct fdt_property` in a *packed* FDT blob.\n        // We cannot create `\u0026fdt_property` safely — might be unaligned!\n        // Read fields via unaligned loads.\n\n        let base \u003d ptr as *const u8;\n\n        // Offsets from libfdt\u0027s layout:\n        //   struct fdt_property {\n        //       fdt32_t tag;      // offset 0\n        //       fdt32_t len;      // offset 4\n        //       fdt32_t nameoff;  // offset 8\n        //       u8 data[];        // offset 12\n        //   };\n\n        // SAFETY: performing unaligned read of u32 from byte pointer.\n        let len_be \u003d unsafe { ptr::read_unaligned(base.add(4) as *const u32) };\n        let value_len: usize \u003d u32::from_be(len_be).try_into().map_err(|_| Error::Other(None))?;\n\n        // SAFETY: FDT guarantees that `data` immediately follows header.\n        let data_ptr \u003d unsafe { base.add(12) as *const u8 };\n\n        // SAFETY:\n        // - slice is correct-length and points into valid FDT region\n        // - u8 has alignment 1, so no alignment UB can occur\n        let data_slice \u003d unsafe { slice::from_raw_parts(data_ptr, value_len) };\n\n        Ok(data_slice)",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f107437_f1d803b6",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 4
@@ -71,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d13947ce_83e1f72c",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-02T17:27:04Z",
+      "side": 1,
+      "message": "Some of the places where returned offset is being consumed also require a usize argument. We might have to use wrapper in such cases and c_int variant might be limited to cases where node_offset is being directly used for FFI.",
+      "parentUuid": "8f107437_f1d803b6",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63ac945e_dcefda63",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 4
@@ -82,6 +135,24 @@
       "writtenOn": "2025-12-30T17:40:10Z",
       "side": 1,
       "message": "Again, we don\u0027t know anything about node_offset, but I think there\u0027s error checking on it in `libfdt` itself, assuming that the fdt header contents are trusted.",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7eb189a_c329a67f",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-02T17:27:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "63ac945e_dcefda63",
       "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
