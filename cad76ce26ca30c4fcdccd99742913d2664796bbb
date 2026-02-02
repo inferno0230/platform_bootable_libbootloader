@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb23776_ebb55b65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-02T17:35:35Z",
+      "side": 1,
+      "message": "Hold off on this for a moment, we may want to combine all the \"partition metadata\" APIs (verification, FDR, and critical-lock) into a single API",
+      "revId": "cad76ce26ca30c4fcdccd99742913d2664796bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
