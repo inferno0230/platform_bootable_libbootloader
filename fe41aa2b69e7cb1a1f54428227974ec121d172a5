@@ -70,6 +70,30 @@
       ],
       "revId": "fe41aa2b69e7cb1a1f54428227974ec121d172a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab899a9_250c7f9f",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-03T22:07:10Z",
+      "side": 1,
+      "message": "That is great to know, the implicit serialization is definitely not what I want.\nWon\u0027t the same thing happen with consecutive stream flash/stream fill commands to the same partition?",
+      "parentUuid": "84e38460_7230c15d",
+      "range": {
+        "startLine": 1353,
+        "startChar": 20,
+        "endLine": 1353,
+        "endChar": 73
+      },
+      "revId": "fe41aa2b69e7cb1a1f54428227974ec121d172a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
