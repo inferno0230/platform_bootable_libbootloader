@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7621be96_80afd277",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-03T00:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35e706b2_b9af2d05",
+      "range": {
+        "startLine": 1398,
+        "startChar": 19,
+        "endLine": 1398,
+        "endChar": 33
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e6e7d19_7237edce",
@@ -320,6 +344,30 @@
       "side": 1,
       "message": "Will do. I\u0027ll also try a different representation to see if the explicit bounding can be removed in favor of storing a subslice.",
       "parentUuid": "dd912c68_1e14031e",
+      "range": {
+        "startLine": 94,
+        "startChar": 40,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52caf299_a7bf38e2",
+        "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-03T00:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b6cb504_d0bd0065",
       "range": {
         "startLine": 94,
         "startChar": 40,
