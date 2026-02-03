@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9233a019_ae974625",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-02-03T01:13:41Z",
+      "side": 1,
+      "message": "we might want to improve this in the future. Instead of just returning early, we should continue printing the rest of the variables, and only report error in the end.",
+      "range": {
+        "startLine": 256,
+        "startChar": 12,
+        "endLine": 256,
+        "endChar": 43
+      },
+      "revId": "7f346a8c457fe2a0f7fe96d426f75d7e90bbd1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
