@@ -381,6 +381,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff3bd9d4_95e544ca",
+        "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-02-03T20:41:39Z",
+      "side": 1,
+      "message": "IIUC, I think david means letting the caller keep track of `start` and `size`, i.e. as additional fields in `TaskWorkload::Flash`. From the buffer pool API perspective, I think it is cleaner. The download code may be a slightly more complicated. Could be worth comparing.",
+      "parentUuid": "72041506_26751ea9",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 15
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd912c68_1e14031e",
         "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
         "patchSetId": 3

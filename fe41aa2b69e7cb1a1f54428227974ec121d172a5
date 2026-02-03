@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e38460_7230c15d",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-02-03T20:41:39Z",
+      "side": 1,
+      "message": "This might not be giving you the parallelism you are expecting. When you create a task, the block_io is borrowed and busy. In the next loop, `parse_and_get_partition_io()` will just block until the previous one finishes. As a result this `stream-fill` command will not return until it launches the last chunk, which essentially becomes blocking. I think what you might want is making this entire loop an async task workload, i.e. TaskWorkload::Fill, and sehcule it as a whole. Then \"stream-fill\" can immediately returned and process next fastboot command.",
+      "range": {
+        "startLine": 1353,
+        "startChar": 20,
+        "endLine": 1353,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1f09b058_0bd47ab8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1312,
+                "startChar": 0,
+                "endLine": 1312,
+                "endChar": 0
+              },
+              "replacement": "                let mut part_io \u003d self.parse_and_get_partition_io(command.partition.as_ref()).await?;\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1316,
+                "startChar": 0,
+                "endLine": 1321,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1327,
+                "startChar": 0,
+                "endLine": 1336,
+                "endChar": 0
+              },
+              "replacement": "                    // SAFETY:\n                    //\n                    // * Fill buffer is dropped after scope ends.\n                    // * All bit values are valid for u32.\n                    let (_, fill_buffer, _) \u003d\n                        unsafe { download_buffer.as_mut().align_to_mut::\u003cu32\u003e() };\n                    fill_buffer.fill(payload);\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1337,
+                "startChar": 0,
+                "endLine": 1342,
+                "endChar": 0
+              },
+              "replacement": "                    // This cannot overflow because the start of fill_buffer\n                    // will always be at least as large the start of download_buffer.\n                    buf_start \u003d fill_buffer.as_ptr().addr() - download_buffer_start;\n                    buf_end \u003d fill_buffer.len() * size_of::\u003cu32\u003e();\n\n                    // Drop the fill_buffer slice to allow download_buffer to be used.\n                    core::mem::drop(fill_buffer);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fe41aa2b69e7cb1a1f54428227974ec121d172a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
