@@ -94,6 +94,30 @@
       },
       "revId": "fe41aa2b69e7cb1a1f54428227974ec121d172a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "370913d4_a137f002",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-03T22:49:13Z",
+      "side": 1,
+      "message": "Moving the iteration into TaskWorkload::Fill cleaned up multiple issues.",
+      "parentUuid": "6ab899a9_250c7f9f",
+      "range": {
+        "startLine": 1353,
+        "startChar": 20,
+        "endLine": 1353,
+        "endChar": 73
+      },
+      "revId": "fe41aa2b69e7cb1a1f54428227974ec121d172a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

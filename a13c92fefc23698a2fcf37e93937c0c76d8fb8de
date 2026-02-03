@@ -405,6 +405,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff4c54e7_28ce78da",
+        "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-03T22:49:13Z",
+      "side": 1,
+      "message": "After moving the iteration into TaskWorkload::Run, this seems less important because it is only being called once for each of Flash, StreamFlash, and Fill. I can tweak it if you think it\u0027s important to give the caller that flexibility, but the simple interface has appeal.",
+      "parentUuid": "ff3bd9d4_95e544ca",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 15
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd912c68_1e14031e",
         "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
         "patchSetId": 3
