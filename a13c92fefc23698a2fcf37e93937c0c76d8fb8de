@@ -447,6 +447,30 @@
       },
       "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd97800d_86f37147",
+        "filename": "gbl/libutils/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-03T18:51:10Z",
+      "side": 1,
+      "message": "Going with an `as_str` method. It doesn\u0027t have the same cheapness expectation as `as_ref`, but it also maintains the as vs. to naming convention.",
+      "parentUuid": "21601990_0e0b93b5",
+      "range": {
+        "startLine": 129,
+        "startChar": 8,
+        "endLine": 129,
+        "endChar": 66
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
