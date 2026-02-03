@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "705a70de_0e9eb6b8",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-03T19:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e63e0fd_50af7e49",
+      "range": {
+        "startLine": 1147,
+        "startChar": 12,
+        "endLine": 1147,
+        "endChar": 18
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5f43164_e9f7d1d3",
@@ -321,6 +345,30 @@
       "side": 1,
       "message": "The problem there is that `ScopedBuffer` implements `Drop`, and in its drop implementation it swaps `buf` back into the shared pool. If `buf` is subsliced, then the subslice is swapped back into the pool on drop, and any prefix or suffix for the buffer are lost.\n\nI bet there\u0027s a way to do this by making a thin representation, but the internals are going to look similar: the original `ScopedBuffer` needs to hold onto the original `buf`, and the thin rep has a potentially narrower view.",
       "parentUuid": "fbcc3775_7a409e22",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 15
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72041506_26751ea9",
+        "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-03T19:23:39Z",
+      "side": 1,
+      "message": "The alternatives that I could come up with involved self referential structs that contained the scoped buffer and a view of the scoped buffer\u0027s byte slice representation. Implementing that involves unsafe code, and I figured the complexity and additional unsafe didn\u0027t make sense for a use case this small.",
+      "parentUuid": "858ca5e6_652dd2ba",
       "range": {
         "startLine": 77,
         "startChar": 0,
