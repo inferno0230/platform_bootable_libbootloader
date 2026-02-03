@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e63e0fd_50af7e49",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-03T17:37:52Z",
+      "side": 1,
+      "message": "I guess either have pros and cons, I would lean towards being consistent and potentially in a future CL look at shifting all FB commands to a closure if that feels like a better approach. A closure here where other implementations don\u0027t have one makes me think there\u0027s something especially tricky going on that requires a closure, so caused some confusion during reading.",
+      "parentUuid": "f5adb587_34675fdf",
+      "range": {
+        "startLine": 1147,
+        "startChar": 12,
+        "endLine": 1147,
+        "endChar": 18
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5f43164_e9f7d1d3",
         "filename": "gbl/libfastboot/src/lib.rs",
         "patchSetId": 3
