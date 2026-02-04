@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ae4718_35f52e75",
+        "filename": "gbl/liberror/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-04T22:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89bb2478_84b1686e",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2676ba3b_775e362b",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "524a038e_ec58d8a4",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-04T22:06:59Z",
+      "side": 1,
+      "message": "Although this technically changes the semantics since usize::MAX is going to be bigger than u32::MAX on platforms we care about, the actual impact is likely to be nonexistent. I don\u0027t think there are going to be any targets with \u003e 4 GiB download buffers, and in any case it\u0027s a more permissive change.",
+      "parentUuid": "2676ba3b_775e362b",
+      "range": {
+        "startLine": 1097,
+        "startChar": 23,
+        "endLine": 1097,
+        "endChar": 38
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98075364_e1eb787c",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-02-04T18:50:14Z",
       "side": 1,
       "message": "nit: maybe slightly more consistent to either convert both `sz` and `off` here or both above",
+      "range": {
+        "startLine": 1219,
+        "startChar": 16,
+        "endLine": 1219,
+        "endChar": 80
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "603fc116_c81be975",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-04T22:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98075364_e1eb787c",
       "range": {
         "startLine": 1219,
         "startChar": 16,
@@ -128,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f6f7de_59ace578",
+        "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-04T22:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c64957_b3669694",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 66
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5057cc2a_75bdc4f5",
@@ -141,6 +237,30 @@
       "writtenOn": "2026-02-04T18:50:14Z",
       "side": 1,
       "message": "Will this fill unnecessary data if the buffer is larger than the fill size?",
+      "range": {
+        "startLine": 123,
+        "startChar": 20,
+        "endLine": 123,
+        "endChar": 47
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc22150a_8bd61be6",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-04T22:06:59Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "5057cc2a_75bdc4f5",
       "range": {
         "startLine": 123,
         "startChar": 20,
@@ -174,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9988ce6d_2509b594",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-04T22:06:59Z",
+      "side": 1,
+      "message": "It\u0027s more complicated and annoying than that: all `TaskWorkload` variants need to own the entire original slice via `ScopedBuffer` and not shave off prefixes or suffixes in ways that are irretrievable. This is because of `ScopedBuffer::drop` deallocating by swapping its slice into the pool.\n\nThe original mechanism is a better fit now that Fill has been split off. I\u0027ll revert to that, which should address the bound issue.",
+      "parentUuid": "2a104c6d_0107db2c",
+      "range": {
+        "startLine": 134,
+        "startChar": 16,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd5d2426_0f4c03e0",
@@ -197,6 +341,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "118b392b_7732a9e0",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-04T22:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd5d2426_0f4c03e0",
+      "range": {
+        "startLine": 140,
+        "startChar": 24,
+        "endLine": 140,
+        "endChar": 31
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f628cdd_d9041f4d",
@@ -210,6 +378,30 @@
       "writtenOn": "2026-02-04T18:50:14Z",
       "side": 1,
       "message": "optional: would it make sense to pull this helper out into libutils as well?",
+      "range": {
+        "startLine": 573,
+        "startChar": 11,
+        "endLine": 573,
+        "endChar": 20
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f6e58e_eb0c7b9f",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-04T22:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f628cdd_d9041f4d",
       "range": {
         "startLine": 573,
         "startChar": 11,
