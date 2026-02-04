@@ -1,0 +1,223 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "194e3764_e2bf79c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-04T18:50:14Z",
+      "side": 1,
+      "message": "I think this looks pretty good but I\u0027m not as familiar with the fastboot buffers and I/O as Yecheng so will give him a chance to review as well before +2",
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89bb2478_84b1686e",
+        "filename": "gbl/liberror/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-04T18:50:14Z",
+      "side": 1,
+      "message": "Do we still need this conversion in liberror?",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2676ba3b_775e362b",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-04T18:50:14Z",
+      "side": 1,
+      "message": "Can we call `usize::try_from_hex_str()` directly instead of going hex -\u003e u32 -\u003e usize?",
+      "range": {
+        "startLine": 1097,
+        "startChar": 23,
+        "endLine": 1097,
+        "endChar": 38
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98075364_e1eb787c",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-04T18:50:14Z",
+      "side": 1,
+      "message": "nit: maybe slightly more consistent to either convert both `sz` and `off` here or both above",
+      "range": {
+        "startLine": 1219,
+        "startChar": 16,
+        "endLine": 1219,
+        "endChar": 80
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c64957_b3669694",
+        "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-04T18:50:14Z",
+      "side": 1,
+      "message": "nit: I think these probably want `*` to make them bullets or else markdown renderers might remove whitespace and put them together.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fa1264f5_fb469f77",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/buffer_pool.rs",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "    /// * start: absolute start offset from the original start.\n    /// * end: absolute end, non-inclusive, from the original start.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5057cc2a_75bdc4f5",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-04T18:50:14Z",
+      "side": 1,
+      "message": "Will this fill unnecessary data if the buffer is larger than the fill size?",
+      "range": {
+        "startLine": 123,
+        "startChar": 20,
+        "endLine": 123,
+        "endChar": 47
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a104c6d_0107db2c",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-04T18:50:14Z",
+      "side": 1,
+      "message": "I guess this is one thing I still don\u0027t quite understand about `set_bounds()` - what\u0027s the necessity here to add a function to the buffer implementation vs just slicing it into a `\u0026[u8]` here e.g.\n\n```\nlet filled_buffer \u003d \u0026buffer[buf_start..buf_end];\n```\n\nIs it important that the buffer bounds stay set after this function returns?",
+      "range": {
+        "startLine": 134,
+        "startChar": 16,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5d2426_0f4c03e0",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-04T18:50:14Z",
+      "side": 1,
+      "message": "nit: it\u0027s confusing to have two different values `buffer.len()` and `buf_len`, maybe call this something like `write_len`?",
+      "range": {
+        "startLine": 140,
+        "startChar": 24,
+        "endLine": 140,
+        "endChar": 31
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f628cdd_d9041f4d",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-04T18:50:14Z",
+      "side": 1,
+      "message": "optional: would it make sense to pull this helper out into libutils as well?",
+      "range": {
+        "startLine": 573,
+        "startChar": 11,
+        "endLine": 573,
+        "endChar": 20
+      },
+      "revId": "367b71da15532f745e5ce5c5ad62825df407b4ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

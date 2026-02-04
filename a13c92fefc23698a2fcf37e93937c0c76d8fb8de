@@ -427,6 +427,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc726f36_9d551c87",
+        "filename": "gbl/libgbl/src/fastboot/buffer_pool.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-04T18:50:14Z",
+      "side": 1,
+      "message": "I am a bit worried about future misuse e.g. unexpected panics when bounds are set wrong, or difficulty resetting bounds back to their original values because there\u0027s no way to query the actual buffer end that I can tell.\n\nBut if this approach is cleanest and we\u0027re relatively confident we won\u0027t need to use this more widely, it seems OK to tailor it to our specific use case like this.",
+      "parentUuid": "ff4c54e7_28ce78da",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 15
+      },
+      "revId": "a13c92fefc23698a2fcf37e93937c0c76d8fb8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd912c68_1e14031e",
