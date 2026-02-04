@@ -1,5 +1,52 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967aecdc_029437e6",
+        "filename": "gbl/libfastboot/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-04T23:40:40Z",
+      "side": 1,
+      "message": "I think we also need to error out if size is not a multiple of 4 (unless we\u0027re doing it elsewhere)",
+      "range": {
+        "startLine": 1448,
+        "startChar": 26,
+        "endLine": 1448,
+        "endChar": 59
+      },
+      "revId": "6039a39a2e60c23e04d9a5678a3f9ac62de00738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63dcd713_be5afd81",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-04T23:40:40Z",
+      "side": 1,
+      "message": "nit: I think this works, but if `buffer` is not u32-aligned then the subsequent alignment code will chop off bytes turning what could have been a single write call into 2 write calls where the second one is just a single u32.\n\nIt\u0027s probably not a big deal in practice, but is there an easy way to avoid this? Maybe quick-and-dirty could just be to clamp to `io_size + align_of::\u003cu32\u003e - 1`, though that feels a little gross. I guess we could also clamp after `align_to_mut()` but before `.fill()`?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 79
+      },
+      "revId": "6039a39a2e60c23e04d9a5678a3f9ac62de00738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
