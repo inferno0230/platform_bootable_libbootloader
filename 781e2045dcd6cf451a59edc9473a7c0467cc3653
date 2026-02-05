@@ -16,6 +16,121 @@
       "message": "OK I think I like this better than the original attempt at https://r.android.com/3934634, seems like it keeps the API tighter, but LMK what you think.\n\nSorry it\u0027s kind of a beefy CL but most of it is documentation \u0026 renaming so hopefully not too painful",
       "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e59e6e8_df83f1b5",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-05T20:51:09Z",
+      "side": 1,
+      "message": "I\u0027m guessing this is the case, but this is so we can support extensions without issues, correct?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 30
+      },
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c557b4_e4c4ee4f",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-05T20:51:09Z",
+      "side": 1,
+      "message": "Wording nit: GBL will use Block I/O protocols to erase all of",
+      "range": {
+        "startLine": 244,
+        "startChar": 3,
+        "endLine": 244,
+        "endChar": 46
+      },
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f86e4b3_7ea1b23f",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-05T20:51:09Z",
+      "side": 1,
+      "message": "Nit: to N and fill the first N elements",
+      "range": {
+        "startLine": 297,
+        "startChar": 27,
+        "endLine": 297,
+        "endChar": 49
+      },
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5bb7e8_d2d83bb8",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-05T20:51:09Z",
+      "side": 1,
+      "message": "This comment makes more sense right above the flag set and null terminator set.",
+      "range": {
+        "startLine": 453,
+        "startChar": 18,
+        "endLine": 454,
+        "endChar": 68
+      },
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b7f5c1_52e51ae1",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-05T20:51:09Z",
+      "side": 1,
+      "message": "Just curious, but is this a problem we\u0027ve run into in other places?",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
