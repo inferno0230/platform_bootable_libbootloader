@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0457d9f0_a14d79d5",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-05T17:35:27Z",
+      "side": 1,
+      "message": "optional nit: it might be slightly more convenient for fastboot users if getvar all printed `partition-start` immediately before `partition-size` since they are so closely related",
+      "range": {
+        "startLine": 443,
+        "startChar": 24,
+        "endLine": 443,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8b290ef7_f9e7ef9e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 429,
+                "startChar": 0,
+                "endLine": 429,
+                "endChar": 0
+              },
+              "replacement": "                responder\n                    .send_var_info(\n                        PARTITION_START,\n                        [part],\n                        snprintf!(str_buf, \"{:#x}\", ptn.absolute_range()?.0),\n                    )\n                    .await?;\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 441,
+                "startChar": 0,
+                "endLine": 448,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "192191c8db2c2f48df82afb2d88cf6d1239e7d39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84b17e29_82988b64",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-05T17:35:27Z",
+      "side": 1,
+      "message": "nit: it doesn\u0027t look this this is used, was this leftover from an earlier version of the code or something for future use? Doesn\u0027t hurt to have it though, the flexibility seems useful.",
+      "range": {
+        "startLine": 1085,
+        "startChar": 22,
+        "endLine": 1085,
+        "endChar": 43
+      },
+      "revId": "192191c8db2c2f48df82afb2d88cf6d1239e7d39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
