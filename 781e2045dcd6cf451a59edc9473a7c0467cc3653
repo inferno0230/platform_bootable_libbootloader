@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8edc3cb_2d223938",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-05T22:41:56Z",
+      "side": 1,
+      "message": "Yeah exactly, it will make it possible to add more flags later and still be backwards-compatible.",
+      "parentUuid": "5e59e6e8_df83f1b5",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 30
+      },
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20c557b4_e4c4ee4f",
@@ -71,6 +95,30 @@
       "writtenOn": "2026-02-05T20:51:09Z",
       "side": 1,
       "message": "Wording nit: GBL will use Block I/O protocols to erase all of",
+      "range": {
+        "startLine": 244,
+        "startChar": 3,
+        "endLine": 244,
+        "endChar": 46
+      },
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48be54f_c66b31c5",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-05T22:41:56Z",
+      "side": 1,
+      "message": "Oops good catch thanks!",
+      "parentUuid": "20c557b4_e4c4ee4f",
       "range": {
         "startLine": 244,
         "startChar": 3,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f15a91_84a2010d",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-05T22:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f86e4b3_7ea1b23f",
+      "range": {
+        "startLine": 297,
+        "startChar": 27,
+        "endLine": 297,
+        "endChar": 49
+      },
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f5bb7e8_d2d83bb8",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c78871a_df07c81b",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-05T22:41:56Z",
+      "side": 1,
+      "message": "Good call done.",
+      "parentUuid": "7f5bb7e8_d2d83bb8",
+      "range": {
+        "startLine": 453,
+        "startChar": 18,
+        "endLine": 454,
+        "endChar": 68
+      },
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3b7f5c1_52e51ae1",
@@ -140,6 +236,30 @@
       "writtenOn": "2026-02-05T20:51:09Z",
       "side": 1,
       "message": "Just curious, but is this a problem we\u0027ve run into in other places?",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8df7ce0_01ecdb95",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-05T22:41:56Z",
+      "side": 1,
+      "message": "Good question, I don\u0027t really know how often this might happen, but we already had a check in `ops.rs` that `name_len` for each partition was within the buffer range, so it seemed odd not to also check that the partitions themselves didn\u0027t overflow the allocated space.\n\nIt seemed relatively cheap and easy to check this here but it probably should be an \"all or nothing\" where GBL either verifies output lengths on every protocol or doesn\u0027t bother on any of them. If you think this is unnecessary I\u0027m happy to remove it.",
+      "parentUuid": "f3b7f5c1_52e51ae1",
       "range": {
         "startLine": 86,
         "startChar": 8,
