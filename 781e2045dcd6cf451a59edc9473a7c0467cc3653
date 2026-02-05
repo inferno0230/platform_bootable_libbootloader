@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf1c73a_607cdcb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-05T19:15:49Z",
+      "side": 1,
+      "message": "OK I think I like this better than the original attempt at https://r.android.com/3934634, seems like it keeps the API tighter, but LMK what you think.\n\nSorry it\u0027s kind of a beefy CL but most of it is documentation \u0026 renaming so hopefully not too painful",
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
