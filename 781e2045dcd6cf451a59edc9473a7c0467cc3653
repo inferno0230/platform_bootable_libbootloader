@@ -268,6 +268,30 @@
       },
       "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be5d15e_f558844e",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-05T23:01:33Z",
+      "side": 1,
+      "message": "Hmm, good question. The data structures used in this method are among the more complicated we use in the protocols, which increases the likelyhood of memory errors in implementation code. If it\u0027s cheap then there doesn\u0027t seem like a good reason not to. I\u0027d even argue that checking should be a SAFETY postcondition for all methods that have an array size in/out parameter. I bet that it could be added to the `efi_call!` macro so we wouldn\u0027t have to do it by hand all the time.",
+      "parentUuid": "e8df7ce0_01ecdb95",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
