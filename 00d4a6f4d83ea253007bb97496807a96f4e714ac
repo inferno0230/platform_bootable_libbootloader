@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "373dd864_0a027ddc",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-02-05T11:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f3b4489_a99b4a5c",
+      "revId": "00d4a6f4d83ea253007bb97496807a96f4e714ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b3be1a9_5a9c6a8f",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-02-01T00:08:37Z",
       "side": 1,
       "message": "nit: I think `match` would look a bit better here, but up to you to decide.",
+      "revId": "00d4a6f4d83ea253007bb97496807a96f4e714ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0fa43d_2a1dc59e",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-02-05T11:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b3be1a9_5a9c6a8f",
       "revId": "00d4a6f4d83ea253007bb97496807a96f4e714ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9c72ce_9fe69286",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-02-05T11:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670eea87_1dcec22d",
+      "revId": "00d4a6f4d83ea253007bb97496807a96f4e714ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75d7db54_f9777d19",
@@ -69,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03625b9a_eaf2060b",
+        "filename": "gbl/libgbl/src/android_boot/avf.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-02-05T11:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d7db54_f9777d19",
+      "revId": "00d4a6f4d83ea253007bb97496807a96f4e714ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2c6b548_1cd52c20",
@@ -82,6 +154,24 @@
       "writtenOn": "2026-02-01T00:08:37Z",
       "side": 1,
       "message": "nit: can get rid of `base` and just chain `ok_or`:\n\n```\nself.components\n    .iter()\n    .filter(|comp| {\n        comp.selected \u0026\u0026 comp.component_type \u003d\u003d DeviceTreeComponentType::DeviceTree\n    })\n    .try_fold(None, |res, comp| match res {\n        None \u003d\u003e Ok(Some(comp.dt)),\n        _ \u003d\u003e Err(Error::Other(Some(\"More than 1 base device tree is selected\"))),\n    })?\n    .ok_or(Error::Other(Some(\"0 base device trees are selected\")))\n```",
+      "revId": "00d4a6f4d83ea253007bb97496807a96f4e714ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2104b374_1c82119e",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1986725
+      },
+      "writtenOn": "2026-02-05T11:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2c6b548_1cd52c20",
       "revId": "00d4a6f4d83ea253007bb97496807a96f4e714ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
