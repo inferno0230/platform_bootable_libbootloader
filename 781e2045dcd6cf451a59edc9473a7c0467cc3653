@@ -292,6 +292,30 @@
       },
       "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68445580_3b0743e6",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-05T23:05:21Z",
+      "side": 1,
+      "message": "Ooh that\u0027s a nice idea, I\u0027ll leave this here for now but file a bug to look into a global check via `efi_call!`, thanks!",
+      "parentUuid": "8be5d15e_f558844e",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
