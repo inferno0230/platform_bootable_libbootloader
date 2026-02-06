@@ -16,6 +16,24 @@
       "message": "I think the security case is stronger than the commit message indicates: it prevents the caller (GBL) from modifying memory in an invalid manner and violating aliasing rules.\n\nIf the callee is well behaved except for returning too-large a buffer size, it\u0027s possible for GBL to iterate over array entries that don\u0027t actually exist. This could be used to e.g. modify a key on the stack, or modify a saved register.",
       "revId": "d25756ebe13879fa95acf864aeddd93a28f977e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9a64fa_68949656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-06T19:31:19Z",
+      "side": 1,
+      "message": "That\u0027s a good point. In general I think GBL itself is fairly well protected against this since our backing data is actually Rust e.g.:\n\n```\nlet buffer: \u0026[u8] \u003d ...;\nlet mut size \u003d buffer.len();\nefi_call!(@bufsize size, foo_func, \u0026mut size)?;\n\n// If only `size` is corrupted, it\u0027s ok because buffer[size]\n// will panic anyway\n```\n\nBut it\u0027s true that if we\u0027re doing anything unsafe with the resulting buffer then this does provide material protection in this case as well. I\u0027ll update the commit message thanks!",
+      "parentUuid": "214b12de_a81d258f",
+      "revId": "d25756ebe13879fa95acf864aeddd93a28f977e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
