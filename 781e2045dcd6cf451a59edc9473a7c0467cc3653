@@ -316,6 +316,30 @@
       },
       "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49fabb0_341df893",
+        "filename": "gbl/libefi/src/protocol/gbl_efi_avb.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-06T19:44:50Z",
+      "side": 1,
+      "message": "Added in https://r.android.com/3941283, removed now-duplicate logic from this CL",
+      "parentUuid": "68445580_3b0743e6",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "781e2045dcd6cf451a59edc9473a7c0467cc3653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
