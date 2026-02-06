@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "214b12de_a81d258f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-02-06T19:23:51Z",
+      "side": 1,
+      "message": "I think the security case is stronger than the commit message indicates: it prevents the caller (GBL) from modifying memory in an invalid manner and violating aliasing rules.\n\nIf the callee is well behaved except for returning too-large a buffer size, it\u0027s possible for GBL to iterate over array entries that don\u0027t actually exist. This could be used to e.g. modify a key on the stack, or modify a saved register.",
+      "revId": "d25756ebe13879fa95acf864aeddd93a28f977e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
