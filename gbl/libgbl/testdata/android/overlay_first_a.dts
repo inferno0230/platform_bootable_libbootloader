@@ -4,17 +4,16 @@
 / {
     chosen {
         // To be appended by GBL.
-        bootargs_ext = "overlay_bootargs_ext";
+        bootargs_ext = "top_level_overlay_bootargs_ext";
     };
 
-    // add a new node at the root level
-    fragment@0 {
-        target-path = "/chosen";
-        __overlay__ {
-            // Add the node with property to this sub-node
-            first_overlay {
-                overlay_a_property = "overlay_a_val";
-            };
+fragment@0 {
+    target-path = "/chosen";
+    __overlay__ {
+        bootargs_ext = "fragment_overlay_bootargs_ext_ignored";
+        first_overlay {
+            overlay_a_property = "overlay_a_val";
         };
     };
+};
 };
