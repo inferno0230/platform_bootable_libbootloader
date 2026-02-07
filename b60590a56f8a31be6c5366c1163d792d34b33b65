@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b403054c_79d71576",
+        "filename": "gbl/libgbl/testdata/android/overlay_first_a.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-07T08:27:56Z",
+      "side": 1,
+      "message": "Actual change",
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1deded26_e2a6d70a",
+        "filename": "gbl/libgbl/testdata/android/overlay_first_b.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-07T08:27:56Z",
+      "side": 1,
+      "message": "Actual change",
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3fc607_b00d1a06",
+        "filename": "gbl/libgbl/testdata/android/overlay_second_a.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-07T08:27:56Z",
+      "side": 1,
+      "message": "Actual change",
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e2822b_41525dfe",
+        "filename": "gbl/libgbl/testdata/android/overlay_second_b.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-07T08:27:56Z",
+      "side": 1,
+      "message": "Actual change",
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
