@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d3e4a5_01c74ba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-09T22:30:02Z",
+      "side": 1,
+      "message": "@dimorinny@google.com is there anyone you know of currently using the custom partition API we should notify? This will be backwards-compatible for anyone not using the old ReadPartitionsToVerify() API.",
+      "revId": "77d4971f8d874b171b562ceb6fc60c58cf32d88f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
