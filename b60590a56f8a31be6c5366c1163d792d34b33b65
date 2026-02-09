@@ -3,6 +3,114 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db7dd6f2_7879113b",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-09T17:26:57Z",
+      "side": 1,
+      "message": "optional: I would lean towards just making `dst_len` mutable in the first place rather than re-declaring it as a separate variable here, to avoid any potential bugs or confusion with using the wrong one.\n\nAlternatively we could shadow the variable directly here to avoid introducing a second name:\n\n```\nlet mut dst_len \u003d dst_len;\n```",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 38
+      },
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788f3e1d_c3678a3a",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-09T17:26:57Z",
+      "side": 1,
+      "message": "optional: do you think it\u0027s worth deleting the source property from the tree to free up that space now that it\u0027s been copied into the destination?",
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5822a478_4f18278d",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-09T17:26:57Z",
+      "side": 1,
+      "message": "optional: may also be worthwhile to test a case where attempting to concatenate runs out of space and fails",
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431b716b_dcba9c0d",
+        "filename": "gbl/libgbl/testdata/android/overlay_first_a.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-09T17:26:57Z",
+      "side": 1,
+      "message": "nit: is this the correct indentation? Looks like this block is still under `/` so should also be indented",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4c5b9dc_99b7d49a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/testdata/android/overlay_first_a.dts",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "    fragment@0 {\n        target-path \u003d \"/chosen\";\n        __overlay__ {\n            bootargs_ext \u003d \"fragment_overlay_bootargs_ext_ignored\";\n            first_overlay {\n                overlay_a_property \u003d \"overlay_a_val\";\n            };\n"
+            },
+            {
+              "path": "gbl/libgbl/testdata/android/overlay_first_a.dts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b403054c_79d71576",
         "filename": "gbl/libgbl/testdata/android/overlay_first_a.dts",
         "patchSetId": 2
@@ -14,6 +122,24 @@
       "writtenOn": "2026-02-07T08:27:56Z",
       "side": 1,
       "message": "Actual change",
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31c7f8b_2730f582",
+        "filename": "gbl/libgbl/testdata/android/overlay_first_a.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-09T17:26:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b403054c_79d71576",
       "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -35,6 +161,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a367c89b_c0a803c3",
+        "filename": "gbl/libgbl/testdata/android/overlay_first_b.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-09T17:26:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1deded26_e2a6d70a",
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee3fc607_b00d1a06",
@@ -52,6 +196,47 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4630af6_23a43ec5",
+        "filename": "gbl/libgbl/testdata/android/overlay_second_a.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-09T17:26:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ee3fc607_b00d1a06",
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271765e7_56cf7ae2",
+        "filename": "gbl/libgbl/testdata/android/overlay_second_a.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-09T17:26:57Z",
+      "side": 1,
+      "message": "Why is `overlay_first_a.dts` ignored but this one not?",
+      "range": {
+        "startLine": 9,
+        "startChar": 28,
+        "endLine": 9,
+        "endChar": 57
+      },
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16e2822b_41525dfe",
@@ -65,6 +250,24 @@
       "writtenOn": "2026-02-07T08:27:56Z",
       "side": 1,
       "message": "Actual change",
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85409ce2_ff2a4dff",
+        "filename": "gbl/libgbl/testdata/android/overlay_second_b.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-09T17:26:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "16e2822b_41525dfe",
       "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
