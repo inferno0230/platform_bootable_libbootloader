@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5d5c2c_3d4ff405",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-10T23:56:23Z",
+      "side": 1,
+      "message": "I\u0027m agree, made it `mut`.",
+      "parentUuid": "db7dd6f2_7879113b",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 38
+      },
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "788f3e1d_c3678a3a",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7de7e156_723517e2",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-10T23:56:23Z",
+      "side": 1,
+      "message": "I thought about it, but I don\u0027t think it\u0027s worth deleting the source property. `bootargs_ext` isn\u0027t supposed to take up a significant amount of memory, so shifting data within the FDT (potentially the entire tree in the worst case) isn\u0027t worth it from a performance perspective.\n\n`fdt_nop_property` is an interesting way to remove the property without shifting, so I would consider that option, but again, I don\u0027t think it\u0027s necessary. Since neither `bootargs` nor `bootargs_ext` should contain sensitive information, keeping them for debugging purposes sounds reasonable to me. That\u0027s also what current ABLs (who use `bootargs_ext` mechanism) do at this moment.",
+      "parentUuid": "788f3e1d_c3678a3a",
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5822a478_4f18278d",
         "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
         "patchSetId": 2
@@ -54,6 +96,24 @@
       "writtenOn": "2026-02-09T17:26:57Z",
       "side": 1,
       "message": "optional: may also be worthwhile to test a case where attempting to concatenate runs out of space and fails",
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f68f3e7_b08ea218",
+        "filename": "gbl/libgbl/src/android_boot/device_tree.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-10T23:56:23Z",
+      "side": 1,
+      "message": "Added logic to the test utility to control whether we shrink the resulting DT to disallow DT extension, which allowed me to verify this case via new-added `test_fdt_concat_bootargs_properties_no_space`. Thanks for the pointer.",
+      "parentUuid": "5822a478_4f18278d",
       "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -105,6 +165,30 @@
           ]
         }
       ],
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e725cc18_6bb91c75",
+        "filename": "gbl/libgbl/testdata/android/overlay_first_a.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-10T23:56:23Z",
+      "side": 1,
+      "message": "Shifted it to copy into bug description. Thanks for catching this. Fixed.",
+      "parentUuid": "431b716b_dcba9c0d",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 12
+      },
       "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -227,6 +311,30 @@
       "writtenOn": "2026-02-09T17:26:57Z",
       "side": 1,
       "message": "Why is `overlay_first_a.dts` ignored but this one not?",
+      "range": {
+        "startLine": 9,
+        "startChar": 28,
+        "endLine": 9,
+        "endChar": 57
+      },
+      "revId": "b60590a56f8a31be6c5366c1163d792d34b33b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4046e8ea_4778d97a",
+        "filename": "gbl/libgbl/testdata/android/overlay_second_a.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-10T23:56:23Z",
+      "side": 1,
+      "message": "It\u0027s part of the GBL [contract](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/docs/gbl_efi_os_configuration_protocol.md;l\u003d292) that we always apply overlays following the order in the `dttable` structure (from the `dtbo` partition). If multiple overlays override `bootargs_ext`, only the latest value is applied. I’ve extended the comments to make this behavior clear.",
+      "parentUuid": "271765e7_56cf7ae2",
       "range": {
         "startLine": 9,
         "startChar": 28,
