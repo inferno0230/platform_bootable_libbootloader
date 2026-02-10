@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "823653fe_c6bf03f6",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-10T08:31:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "05b82f25_4d6a6074",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "535e3268_a1ef73e0",
@@ -105,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4edc1b1_6136c73a",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-10T08:31:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cd0330f7_a8e20510",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98b22522_f591b1fe",
@@ -142,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78420a10_9f95542c",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-10T08:31:58Z",
+      "side": 1,
+      "message": "Sure, let me look more into it and raise another CL if required.",
+      "parentUuid": "8eb132ca_dbbf0c0c",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f2a1163_9f539b6c",
         "filename": "gbl/libfdt/src/lib.rs",
         "patchSetId": 4
@@ -153,6 +207,24 @@
       "writtenOn": "2026-02-04T05:16:14Z",
       "side": 1,
       "message": "This is actually the reason you are seeing a merge conflict right now. We must ensure that we don\u0027t use the `\u0027a` lifetime for the returned value. Otherwise, a mutable `\u00271` reference could modify the underlying FDT, which would invalidate any previously returned buffers. To prevent this, we have to tie the lifetime of the returned buffer to `\u00271`.",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7d8298_656f5efe",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-10T08:31:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2f2a1163_9f539b6c",
       "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -210,6 +282,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7d318f_19a81c5a",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-10T08:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ead13b65_a87a90f6",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63ac945e_dcefda63",
@@ -263,6 +353,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a1fd8c_ef9404d2",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-10T08:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8109b54d_03e564b2",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d3385b9_a4d31f26",
@@ -294,6 +402,24 @@
           ]
         }
       ],
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc29a48_e460a38d",
+        "filename": "gbl/libfit/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-10T08:31:58Z",
+      "side": 1,
+      "message": "Dropped.",
+      "parentUuid": "4d3385b9_a4d31f26",
       "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -403,6 +529,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe99749_801cc111",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-10T08:31:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "86469d1d_b3c5140d",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8502a7c_7334b836",
@@ -434,6 +578,24 @@
           ]
         }
       ],
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12e120fb_d0c3a888",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-10T08:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8502a7c_7334b836",
       "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -653,6 +815,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "536f4965_501d95c3",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-10T08:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be30b08_b515b4c8",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa3b1bd1_0364eac2",
@@ -718,6 +898,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b496a7_92c556e9",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-10T08:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa3b1bd1_0364eac2",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06aad331_f31566a6",
@@ -759,6 +957,24 @@
           ]
         }
       ],
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16cb3d3_18a2419c",
+        "filename": "gbl/libfit/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-02-10T08:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06aad331_f31566a6",
       "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
