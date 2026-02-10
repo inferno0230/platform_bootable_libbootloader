@@ -16,6 +16,24 @@
       "message": "@dimorinny@google.com is there anyone you know of currently using the custom partition API we should notify? This will be backwards-compatible for anyone not using the old ReadPartitionsToVerify() API.",
       "revId": "77d4971f8d874b171b562ceb6fc60c58cf32d88f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ec7325_ff941c24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-10T00:29:03Z",
+      "side": 1,
+      "message": "Thanks for checking, David. This API was originally introduced for Q to ensure QTVM support. Since we\u0027ve already broken some protocols in a \"brutal\" way recently, I\u0027m not too concerned about breaking this one as part of the pre-freeze. \n\nI think you should go ahead with the change, and I’ll notify them during our next sync tomorrow. Also, please link `Bug: 438142208` to the CL so this change is propagated to the related discussion.",
+      "parentUuid": "d4d3e4a5_01c74ba9",
+      "revId": "77d4971f8d874b171b562ceb6fc60c58cf32d88f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
