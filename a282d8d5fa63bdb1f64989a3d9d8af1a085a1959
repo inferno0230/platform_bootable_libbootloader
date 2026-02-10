@@ -35,6 +35,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26868cce_59f036a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-10T14:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e642534_6a777923",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5e3dbd_cfaf0dbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-10T14:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46bc766c_7eb094fd",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05b82f25_4d6a6074",
@@ -190,6 +226,24 @@
       "side": 1,
       "message": "Sure, let me look more into it and raise another CL if required.",
       "parentUuid": "8eb132ca_dbbf0c0c",
+      "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ec7f13_11c1765c",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-10T14:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78420a10_9f95542c",
       "revId": "a282d8d5fa63bdb1f64989a3d9d8af1a085a1959",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2904659a_d8f08615",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-10T14:09:11Z",
+      "side": 1,
+      "message": "nit: We usually use `ffi` to identify C counterparts. Could we use `find_node_offset_ffi` here?",
+      "revId": "1e92505c9690f1d7ee7f5fde266ac1cd8397f9cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4972dd2_ca0954e7",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-10T14:09:11Z",
+      "side": 1,
+      "message": "nit: let\u0027s use `get_property_stringlist_by_node_offset` to be inline with `get_property_by_node_offset`?",
+      "revId": "1e92505c9690f1d7ee7f5fde266ac1cd8397f9cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a692ea54_0a7dd223",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-10T14:09:11Z",
+      "side": 1,
+      "message": "We split the property by the null terminator, so we already know for sure that the provided buffers are null-terminated, so we can use `from_bytes_with_nul` here for better performance.",
+      "range": {
+        "startLine": 362,
+        "startChar": 59,
+        "endLine": 362,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "caaa30e9_6b588dd3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libfdt/src/lib.rs",
+              "range": {
+                "startLine": 362,
+                "startChar": 0,
+                "endLine": 363,
+                "endChar": 0
+              },
+              "replacement": "        Ok(prop.split_inclusive(|v| *v \u003d\u003d 0).map(|v| CStr::from_bytes_with_nul(v).unwrap()))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1e92505c9690f1d7ee7f5fde266ac1cd8397f9cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
