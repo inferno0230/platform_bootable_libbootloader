@@ -38,6 +38,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecd75330_c584a207",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-12T16:41:42Z",
+      "side": 1,
+      "message": "Thanks for considering Fuchsia boot! Default implementation for `feature \u003d \"fuchsia\"` sounds like a good approach, I\u0027ll file a separate bug to look into it, for now it\u0027s OK to break.",
+      "parentUuid": "83be3583_2b0e928e",
+      "revId": "7f346a8c457fe2a0f7fe96d426f75d7e90bbd1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a55d003c_379f8ca8",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-12T16:41:42Z",
+      "side": 1,
+      "message": "This error message can now be updated since it\u0027s properly gated behind dev mode",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 79
+      },
+      "revId": "7f346a8c457fe2a0f7fe96d426f75d7e90bbd1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50568d89_8a506dc3",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-12T16:41:42Z",
+      "side": 1,
+      "message": "Should this portion of the message be removed now or are we still planning further changes?",
+      "range": {
+        "startLine": 252,
+        "startChar": 78,
+        "endLine": 253,
+        "endChar": 53
+      },
+      "revId": "7f346a8c457fe2a0f7fe96d426f75d7e90bbd1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9233a019_ae974625",
         "filename": "gbl/libgbl/src/fastboot/vars.rs",
         "patchSetId": 10
