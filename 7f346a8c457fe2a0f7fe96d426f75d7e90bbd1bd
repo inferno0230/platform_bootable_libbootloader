@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0200273_731e8fda",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-12T00:02:22Z",
+      "side": 1,
+      "message": "This CL potentially breaks this logic. Let\u0027s also cover `Error::NotFound` here to avoid breaking Fuchsia fastboot?\n\nAn alternative approach would be to move this Fuchsia-specific check into the fastboot logic to keep `GblOps` unaware of this detail, but I don\u0027t think that needs to be done in this CL. A TODO or a separate CL both work for me.",
+      "revId": "7f346a8c457fe2a0f7fe96d426f75d7e90bbd1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9233a019_ae974625",
         "filename": "gbl/libgbl/src/fastboot/vars.rs",
         "patchSetId": 10
@@ -14,6 +31,30 @@
       "writtenOn": "2026-02-03T01:13:41Z",
       "side": 1,
       "message": "we might want to improve this in the future. Instead of just returning early, we should continue printing the rest of the variables, and only report error in the end.",
+      "range": {
+        "startLine": 256,
+        "startChar": 12,
+        "endLine": 256,
+        "endChar": 43
+      },
+      "revId": "7f346a8c457fe2a0f7fe96d426f75d7e90bbd1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c4c380_dd2861eb",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-12T00:02:22Z",
+      "side": 1,
+      "message": "Yeah, what we can do is add a note to this [bug](https://b.corp.google.com/issues/465769208) so we can eventually agree on the expected `getvar all` behavior for production GBL if a variable fails to be retrieved. \n\nAs we discussed, I think the best option is to attempt to retrieve all variables and return them, while tracking errors to fail only after everything has been processed. However, I don\u0027t think we need to decide right now since this is an unrelated CL. Suppressing `Error::Unsupported | Error::NotFound` sounds reasonable to me for now.",
+      "parentUuid": "9233a019_ae974625",
       "range": {
         "startLine": 256,
         "startChar": 12,
