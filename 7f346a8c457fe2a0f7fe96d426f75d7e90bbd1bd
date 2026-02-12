@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83be3583_2b0e928e",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-02-12T03:29:55Z",
+      "side": 1,
+      "message": "we discussed about this last last week. TL;DR It\u0027s intentional to fail here.\n\nThe reasoning are, BOOT_CONTROL is mandatory, so NotFound should be an actual error. IMO it\u0027s better that we fail loudly, rather then to fail silently and hide the error with a default value.\n\nAlso, if BOOT_CONTROL is not found, then other parts of fastboot (such as getvar current-slot) would be broken anyway. Unless we can provide a default implementation for the entire BOOT_CONTROL protocol for fuchsia, it\u0027s no point only providing a default value for slot-count.",
+      "parentUuid": "a0200273_731e8fda",
+      "revId": "7f346a8c457fe2a0f7fe96d426f75d7e90bbd1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9233a019_ae974625",
         "filename": "gbl/libgbl/src/fastboot/vars.rs",
         "patchSetId": 10
