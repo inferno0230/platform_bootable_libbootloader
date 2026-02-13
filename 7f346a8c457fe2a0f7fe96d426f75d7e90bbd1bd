@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9cfde5b_ce57d79e",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-13T17:26:35Z",
+      "side": 1,
+      "message": "Thanks Yi-Yo, David. Keeping it as-is (falling back only in case of explicit `Unsupported`) for now.",
+      "parentUuid": "ecd75330_c584a207",
+      "revId": "7f346a8c457fe2a0f7fe96d426f75d7e90bbd1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a55d003c_379f8ca8",
@@ -77,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76554418_def545a9",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-13T17:26:35Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "a55d003c_379f8ca8",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 79
+      },
+      "revId": "7f346a8c457fe2a0f7fe96d426f75d7e90bbd1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50568d89_8a506dc3",
@@ -90,6 +132,30 @@
       "writtenOn": "2026-02-12T16:41:42Z",
       "side": 1,
       "message": "Should this portion of the message be removed now or are we still planning further changes?",
+      "range": {
+        "startLine": 252,
+        "startChar": 78,
+        "endLine": 253,
+        "endChar": 53
+      },
+      "revId": "7f346a8c457fe2a0f7fe96d426f75d7e90bbd1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4dcdc1_03ebf0f1",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-13T17:26:35Z",
+      "side": 1,
+      "message": "Removed this part and moved this logging into `Err(e)` branch due to the reasons mentioned in the separate [thread](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3788787/comment/9233a019_ae974625/).",
+      "parentUuid": "50568d89_8a506dc3",
       "range": {
         "startLine": 252,
         "startChar": 78,
@@ -137,6 +203,30 @@
       "side": 1,
       "message": "Yeah, what we can do is add a note to this [bug](https://b.corp.google.com/issues/465769208) so we can eventually agree on the expected `getvar all` behavior for production GBL if a variable fails to be retrieved. \n\nAs we discussed, I think the best option is to attempt to retrieve all variables and return them, while tracking errors to fail only after everything has been processed. However, I don\u0027t think we need to decide right now since this is an unrelated CL. Suppressing `Error::Unsupported | Error::NotFound` sounds reasonable to me for now.",
       "parentUuid": "9233a019_ae974625",
+      "range": {
+        "startLine": 256,
+        "startChar": 12,
+        "endLine": 256,
+        "endChar": 43
+      },
+      "revId": "7f346a8c457fe2a0f7fe96d426f75d7e90bbd1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a25df1e_c23b6baa",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-13T17:26:35Z",
+      "side": 1,
+      "message": "I\u0027ve added a related [note](https://b.corp.google.com/issues/465769208#comment2) and updated the logic to handle errors via logging rather than failing the remaining variables for now. I think this is reasonable, especially during development when not all protocols may be available/finalized yet.",
+      "parentUuid": "07c4c380_dd2861eb",
       "range": {
         "startLine": 256,
         "startChar": 12,
