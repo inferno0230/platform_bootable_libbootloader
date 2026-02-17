@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee082d0_24d7d442",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-02-17T19:59:55Z",
+      "side": 1,
+      "message": "Old implementation seems to ignore no-verify partitions from the beginning when calling EFI inside avb_read_partition_attributes. But we carry it until here, is that info going to be needed elsewhere?",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 70
+      },
+      "revId": "e5b17a52a379e88ad3761556de928a0f3d85ba7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
