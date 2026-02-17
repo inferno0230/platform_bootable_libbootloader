@@ -22,6 +22,30 @@
       },
       "revId": "e5b17a52a379e88ad3761556de928a0f3d85ba7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a70ab2e_f4cceb58",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-17T20:35:38Z",
+      "side": 1,
+      "message": "Yeah the idea is that follow-up CLs will add usage for the other fields (FDR partition and critically-locked partition), so it will be up to the caller to filter based on what flags they care about.\n\nDo you think it would be clearer to pass the filter function as a closure input to `avb_read_partition_attributes()` instead and have the function do the filtering?",
+      "parentUuid": "0ee082d0_24d7d442",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 70
+      },
+      "revId": "e5b17a52a379e88ad3761556de928a0f3d85ba7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
