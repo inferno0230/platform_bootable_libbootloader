@@ -46,6 +46,30 @@
       },
       "revId": "e5b17a52a379e88ad3761556de928a0f3d85ba7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9292cea_c8ed9ca2",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-02-17T20:48:57Z",
+      "side": 1,
+      "message": "I can only think of saving a few array spaces upfront. But I think that shouldn\u0027t be a problem unless firmware has tons of critical/userdata partitions. We can see how it goes.",
+      "parentUuid": "7a70ab2e_f4cceb58",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 70
+      },
+      "revId": "e5b17a52a379e88ad3761556de928a0f3d85ba7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
