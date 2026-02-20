@@ -108,7 +108,7 @@ then use `fastboot flash vendor_boot_a:<part size>` normally.
 GBL supports the following syntaxes for updating GPT partition table on a
 storage device:
 
-```
+```sh
 fastboot flash gpt <path to MBR+primary GPT blob file>
 fastboot flash gpt/<storage_id> <path to MBR+primary GPT blob file>
 fastboot flash gpt/[<storage_id>][/resize] <path to MBR+primary GPT blob file>
@@ -134,7 +134,7 @@ Examples:
 
 To erase existing GPT partition table on a storage device, use:
 
-```
+```sh
 fastboot erase gpt
 fastboot erase gpt/<storage_id>
 ```
@@ -159,7 +159,7 @@ continue to listen for the next Fastboot command from the host, including a new
 `fastboot flash` command. This provides some paralellism between downloading and
 flashing when the host is flashing multiple images. Example:
 
-```
+```sh
 fastboot oem gbl-enable-async-task
 fastboot flash boot_a <image>
 fastboot flash boot_b <image>
@@ -244,13 +244,13 @@ defined as follows:
 
 ```c
 typedef struct _GblEfiFastbootTransportProtocol {
-  UINT64                                       Revision;
-  CONST CHAR8                                  *Description;
-  GBL_EFI_FASTBOOT_TRANSPORT_INTERFACE_START   Start;
-  GBL_EFI_FASTBOOT_TRANSPORT_INTERFACE_STOP    Stop;
-  GBL_EFI_FASTBOOT_TRANSPORT_RECEIVE           Receive;
-  GBL_EFI_FASTBOOT_TRANSPORT_SEND              Send;
-  GBL_EFI_FASTBOOT_TRANSPORT_FLUSH             Flush;
+  UINT64                                     Revision;
+  CONST CHAR8                                *Description;
+  GBL_EFI_FASTBOOT_TRANSPORT_INTERFACE_START Start;
+  GBL_EFI_FASTBOOT_TRANSPORT_INTERFACE_STOP  Stop;
+  GBL_EFI_FASTBOOT_TRANSPORT_RECEIVE         Receive;
+  GBL_EFI_FASTBOOT_TRANSPORT_SEND            Send;
+  GBL_EFI_FASTBOOT_TRANSPORT_FLUSH           Flush;
 } GblEfiFastbootTransportProtocol;
 ```
 
