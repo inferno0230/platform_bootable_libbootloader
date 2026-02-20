@@ -32,7 +32,10 @@ test_suite(
 build_and_run_tests(
     name = "build_and_run_tests",
     # We need to re-specify the runtime data needed by tests.
-    data = ["@gbl//libgbl/testdata"],
+    data = [
+        "@gbl//libgbl/testdata",
+        "@gbl//qemu_tests:qemu_test",
+    ],
     tests = [
         "@gbl//:readme_test",
         "@gbl//efi:test",
