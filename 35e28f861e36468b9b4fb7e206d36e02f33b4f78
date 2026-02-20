@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87999c1e_e24aa312",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-20T23:58:53Z",
+      "side": 1,
+      "message": "@dpursell@google.com\n\nI’ve been using Gemini to fix some obvious typos and formatting across our EDK2-style code blocks, but at some point, it went a bit too far 😊.\n\nAfter manually reviewing and adjusting these changes, I believe they genuinely improve our protocol documentation. However, I understand if you feel this is excessive or that I shouldn\u0027t obscure the git history with such modifications. I also feel a bit guilty asking you to review a change like this, so please feel free to reject it; I’m happy to rework it to fix only the most glaring issues.",
+      "revId": "35e28f861e36468b9b4fb7e206d36e02f33b4f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
