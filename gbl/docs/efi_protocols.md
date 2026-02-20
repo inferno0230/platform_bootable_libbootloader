@@ -85,7 +85,7 @@ This logging requires all three of:
 - [`EFI_SERVICE_BINDING_PROTOCOL`](https://uefi.org/specs/UEFI/2.11/11_Protocols_UEFI_Driver_Model.html#efi-service-binding-protocol)
 - optional: used to create bound handles for certain protocols.
 
-The ServiceBindingProtocol provides functionality to create and destry child
+The ServiceBindingProtocol provides functionality to create and destroy child
 handles with new protocols installed on them.
 
 Note: the ServiceBindingProtocol does not have its own GUID. Drivers for
