@@ -657,11 +657,28 @@ where
     }
 
     /// Parses and resolves partition and wait until the corresponding IO can be obtained.
+    /// Also enforces security checks for raw block device access.
     pub(crate) async fn parse_and_get_partition_io<'s>(
         &mut self,
         part: &'s str,
+        is_fetch: bool,
     ) -> CommandResult<MultiPartitionIo<'a, B, MAX_IO_PARTS>> {
         let (part, blk_id, off, sz) = self.parse_partition_arg(part)?;
+
+        if part.is_none() && cfg!(not(feature = "gbl_dev")) {
+            if is_fetch {
+                let is_unlocked = matches!(
+                    self.gbl_ops.fastboot_read_lock_state(LockType::Device),
+                    Ok(LockState::Unlocked)
+                );
+                if !is_unlocked {
+                    return Err("fetching a raw partition is restricted to unlocked devices".into());
+                }
+            } else {
+                return Err("partition name is required".into());
+            }
+        }
+
         let mut parts_info = ArrayVec::new();
         for (id, p) in self.resolve_slotted_partitions(part, blk_id)? {
             let (start, end) = p.sub(off, sz)?;
@@ -1070,7 +1087,7 @@ where
             };
         }
 
-        let part_io = self.parse_and_get_partition_io(part).await?;
+        let part_io = self.parse_and_get_partition_io(part, false).await?;
         let (data, sz) = self.take_download().ok_or("No download")?;
         let mut task = Task::new(match is_sparse_image(&data) {
             Ok(v) => TaskWorkload::FlashSparse(part_io.sub(0, v.data_size())?, data),
@@ -1093,7 +1110,7 @@ where
             };
         }
 
-        let part_io = self.parse_and_get_partition_io(part).await?;
+        let part_io = self.parse_and_get_partition_io(part, false).await?;
         let mut task =
             Task::new(TaskWorkload::Erase(part_io, self.take_or_allocate_download_buffer().await));
         task.set_context(|f| write!(f, "erase:{part}"));
@@ -1193,7 +1210,7 @@ where
         size: u32,
         mut responder: impl UploadBuilder + InfoSender,
     ) -> CommandResult<()> {
-        let mut part_io = self.parse_and_get_partition_io(part).await?;
+        let mut part_io = self.parse_and_get_partition_io(part, true).await?;
         let buffer = self.get_download_buffer().await;
         // 4MB batches (chosen empirically) or as large as the download buffer permits.
         let batch_sz = min(4 * 1024 * 1024, buffer.len() / 2);
@@ -1328,7 +1345,7 @@ where
         command: StreamCommand<&'d str>,
         mut responder: impl InfoSender,
     ) -> CommandResult<()> {
-        let part_io = self.parse_and_get_partition_io(command.partition.as_ref()).await?;
+        let part_io = self.parse_and_get_partition_io(command.partition.as_ref(), false).await?;
         let mut task = match command.operation {
             StreamOperation::Fill { size, payload } => {
                 let buffer = self.take_or_allocate_download_buffer().await;
@@ -2111,6 +2128,60 @@ pub(crate) mod test {
         );
     }
 
+    #[test]
+    fn test_flash_invalid_partition_arg() {
+        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        let tasks = vec![].into();
+        let parts = gbl_ops.disks();
+        let boot_buffer = Default::default();
+        let mut gbl_fb =
+            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let resp: TestResponder = Default::default();
+
+        // Flashing 1 byte.
+        set_download(&mut gbl_fb, &[0u8; 1]);
+        // Offset overflows
+        assert!(block_on(gbl_fb.flash("boot_a//0x2001", &resp)).is_err());
+        assert!(block_on(gbl_fb.flash("boot_a//0x2000", &resp)).is_err());
+
+        // Size overflows
+        assert!(block_on(gbl_fb.flash("boot_a//0/0x2001", &resp)).is_err());
+
+        // Offset + size overflows.
+        assert!(block_on(gbl_fb.flash("boot_a//0x1FFF/2", &resp)).is_err());
+
+        // Download size overflows partition size
+        set_download(&mut gbl_fb, &[0u8; 0x2001]);
+        assert!(block_on(gbl_fb.flash("boot_a", &resp)).is_err());
+    }
+
+    #[test]
+    fn test_erase_invalid_partition_arg() {
+        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        let tasks = vec![].into();
+        let parts = gbl_ops.disks();
+        let boot_buffer = Default::default();
+        let mut gbl_fb =
+            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let resp: TestResponder = Default::default();
+
+        // Offset overflows
+        assert!(block_on(gbl_fb.erase("boot_a//0x2001", &resp)).is_err());
+        assert!(block_on(gbl_fb.erase("boot_a//0x2000/1", &resp)).is_err());
+
+        // Size overflows from offset 0
+        assert!(block_on(gbl_fb.erase("boot_a//0/0x2001", &resp)).is_err());
+
+        // Offset + erase size overflows
+        assert!(block_on(gbl_fb.erase("boot_a//0x1FFF/2", &resp)).is_err());
+    }
+
     /// A helper for fetching partition from a `GblFastboot`
     fn fetch<EOff: core::fmt::Debug, ESz: core::fmt::Debug>(
         fb: &mut impl FastbootImplementation,
@@ -2158,6 +2229,22 @@ pub(crate) mod test {
         assert!(fetch(&mut gbl_fb, "boot_a".into(), 0, 0x2001).is_err());
     }
 
+    /// A helper for checking the fetch result when no partition name is provided
+    fn check_fetch_no_part_name_result(
+        result: &CommandResult<Vec<u8>>,
+        expected: &[u8],
+        part: Option<&str>,
+    ) {
+        if cfg!(feature = "gbl_dev") || part.unwrap_or("") != "" {
+            assert_eq!(result.as_ref().unwrap(), expected);
+        } else {
+            assert!(matches!(
+                result.as_ref().unwrap_err().as_str(),
+                "fetching a raw partition is restricted to unlocked devices"
+            ));
+        }
+    }
+
     /// A helper for testing raw block upload. It verifies that data read from block device
     /// `blk_id` in range [`off`, `off`+`size`) is the same as `disk[off..][..size]`
     fn check_blk_upload(
@@ -2170,10 +2257,12 @@ pub(crate) mod test {
         let expected = disk[off.try_into().unwrap()..][..size.try_into().unwrap()].to_vec();
         // offset/size as part of the partition string.
         let part = format!("/{:#x}/{:#x}/{:#x}", blk_id, off, size);
-        assert_eq!(fetch(fb, part, 0, size).unwrap(), expected);
+        let result = fetch(fb, part, 0, size);
+        check_fetch_no_part_name_result(&result, &expected, None);
         // offset/size as separate fetch arguments.
         let part = format!("/{:#x}", blk_id);
-        assert_eq!(fetch(fb, part, off, size).unwrap(), expected);
+        let result = fetch(fb, part, off, size);
+        check_fetch_no_part_name_result(&result, &expected, None);
     }
 
     #[test]
@@ -2197,6 +2286,38 @@ pub(crate) mod test {
         check_blk_upload(&mut gbl_fb, 1, off, size, disk_1);
     }
 
+    #[test]
+    fn test_fetch_raw_block_unlocked() {
+        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
+        let mut storage = FakeGblOpsStorage::default();
+        let disk_0 = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
+        let disk_1 = include_bytes!("../../../libstorage/test/gpt_test_2.bin");
+        storage.add_gpt_device(disk_0);
+        storage.add_gpt_device(disk_1);
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        gbl_ops.avb_device_status.is_unlocked = true;
+        let tasks = vec![].into();
+        let parts = gbl_ops.disks();
+        let boot_buffer = Default::default();
+        let mut gbl_fb =
+            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+
+        let off = 512;
+        let size = 512;
+
+        let expected_0 = disk_0[off.try_into().unwrap()..][..size.try_into().unwrap()].to_vec();
+        let expected_1 = disk_1[off.try_into().unwrap()..][..size.try_into().unwrap()].to_vec();
+
+        let part_arg_0 = format!("/0/{:#x}/{:#x}", off, size);
+        let part_arg_1 = format!("/1/{:#x}/{:#x}", off, size);
+
+        let res_unlocked_0 = fetch(&mut gbl_fb, part_arg_0, 0, size);
+        let res_unlocked_1 = fetch(&mut gbl_fb, part_arg_1, 0, size);
+
+        assert_eq!(res_unlocked_0.unwrap(), expected_0);
+        assert_eq!(res_unlocked_1.unwrap(), expected_1);
+    }
+
     /// A helper for testing uploading GPT partition. It verifies that data read from GPT partition
     /// `part` at disk `blk_id` in range [`off`, `off`+`size`) is the same as
     /// `partition_data[off..][..size]`.
@@ -2213,10 +2334,12 @@ pub(crate) mod test {
         let blk_id = blk_id.map_or("".to_string(), |v| format!("{:#x}", v));
         // offset/size as part of the partition string.
         let gpt_part = format!("{}/{}/{:#x}/{:#x}", part, blk_id, off, size);
-        assert_eq!(fetch(fb, gpt_part, 0, size).unwrap(), expected);
+        let result = fetch(fb, gpt_part, 0, size);
+        check_fetch_no_part_name_result(&result, &expected, Some(part));
         // offset/size as separate fetch arguments.
         let gpt_part = format!("{}/{}", part, blk_id);
-        assert_eq!(fetch(fb, gpt_part, off, size).unwrap(), expected);
+        let result = fetch(fb, gpt_part, off, size);
+        check_fetch_no_part_name_result(&result, &expected, Some(part));
     }
 
     #[test]
@@ -2321,7 +2444,9 @@ pub(crate) mod test {
         check_flash_part(&mut gbl_fb, "boot_b", expect_boot_b);
         check_flash_part(&mut gbl_fb, "raw_0", &[0xaau8; KiB!(4)]);
         check_flash_part(&mut gbl_fb, "raw_1", &[0x55u8; KiB!(8)]);
+        #[cfg(feature = "gbl_dev")]
         check_flash_part(&mut gbl_fb, "/0", disk_0);
+        #[cfg(feature = "gbl_dev")]
         check_flash_part(&mut gbl_fb, "/1", disk_1);
         check_flash_multi_part(&mut gbl_fb, "boot_ab", &["boot_a", "boot_b"], expect_boot_a);
         check_flash_multi_part(&mut gbl_fb, "boot", &["boot_b"], expect_boot_a);
@@ -2344,7 +2469,9 @@ pub(crate) mod test {
             &["boot_b//200"],
             &expect_boot_a[range.clone()],
         );
+        #[cfg(feature = "gbl_dev")]
         check_flash_part(&mut gbl_fb, "/0/200", &disk_0[range.clone()]);
+        #[cfg(feature = "gbl_dev")]
         check_flash_part(&mut gbl_fb, "/1/200", &disk_1[range.clone()]);
     }
 
@@ -2369,7 +2496,9 @@ pub(crate) mod test {
         let download = sparse.to_vec();
         let resp: TestResponder = Default::default();
         set_download(&mut gbl_fb, &download[..]);
+        #[cfg(feature = "gbl_dev")]
         block_on(gbl_fb.flash("/0", &resp)).unwrap();
+        #[cfg(feature = "gbl_dev")]
         assert_eq!(fetch(&mut gbl_fb, "/0".into(), 0, raw.len()).unwrap(), raw);
 
         // Maps to both slots
@@ -2401,6 +2530,25 @@ pub(crate) mod test {
         // of exact match.
         check_flash_part(&mut gbl_fb, "boot_ab", &[0x55u8; KiB!(4)]);
         check_flash_part(&mut gbl_fb, "boot", &[0x55u8; KiB!(4)]);
+    }
+
+    #[cfg(not(feature = "gbl_dev"))]
+    #[test]
+    fn test_flash_rejects_missing_partition() {
+        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
+        let storage = FakeGblOpsStorage::default();
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        let tasks = vec![].into();
+        let parts = gbl_ops.disks();
+        let boot_buffer = Default::default();
+        let mut gbl_fb =
+            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let listener: SharedTestListener = Default::default();
+        listener.add_transport_input(b"flash:");
+        use fastboot::process_next_command;
+        let _ = block_on(process_next_command(&mut &listener, &mut gbl_fb));
+        let out = listener.transport_out_queue();
+        assert_eq!(out[0], b"FAILpartition name is required");
     }
 
     /// A helper to invoke OEM commands.
