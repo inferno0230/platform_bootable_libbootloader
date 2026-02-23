@@ -834,6 +834,20 @@ pub(crate) mod test {
     }
 
     #[test]
+    fn test_partition_sub() {
+        let raw = Partition::Raw(RawName::try_from("raw").unwrap(), 1024);
+        assert_eq!(raw.sub(None, None), Ok((0, 1024)));
+        assert_eq!(raw.sub(Some(256), None), Ok((256, 1024)));
+        assert_eq!(raw.sub(None, Some(512)), Ok((0, 512)));
+        assert_eq!(raw.sub(Some(256), Some(512)), Ok((256, 768)));
+        assert_eq!(raw.sub(Some(512), Some(512)), Ok((512, 1024)));
+        assert_eq!(raw.sub(Some(1024), Some(1)), Err(Error::OutOfRange));
+        assert_eq!(raw.sub(Some(512), Some(1024)), Err(Error::OutOfRange));
+        assert!(raw.sub(Some(2048), None).is_err());
+        assert!(raw.sub(Some(0), Some(u64::MAX)).is_err());
+    }
+
+    #[test]
     fn test_sub_overflow_multi_part() {
         let mut devs = FakeGblOpsStorage::default();
         devs.add_gpt_device(include_bytes!("../../libstorage/test/gpt_test_1.bin"));
