@@ -12,6 +12,24 @@ specific channels such as USB, the
 protocol is required. GBL automatically establishes the corresponding transport
 channel if the required protocol is available.
 
+## Common Target Variables
+
+GBL fastboot supports complex target addressing. The following variables are
+used to construct targets across various commands:
+
+* `<part>` (Required: production builds, Optional: dev builds): The name of the partition to operate on. This must be a valid,
+  non-empty partition name on production builds.
+* `<storage_id>` (Optional): A hex string representing a unique integer ID assigned to
+  each storage device detected by GBL. If `storage_id` is not given, GBL will
+  check if a default storage ID is set via
+  `fastboot oem gbl-set-default-block <storage_id>` and use the default ID if
+  set. If the default ID is not set, GBL will check that `part` can match to a
+  unique partition. Otherwise, it will be rejected. The default ID can be unset
+  via `fastboot oem gbl-unset-default-block`.
+* `<offset>` (Optional): A 64-bit integer hex string which defaults to 0 if not given.
+* `<size>` (Optional): A 64-bit integer that defaults to the rest of the partition after
+  `offset` if not given.
+
 ## The Partition Argument
 
 Fastboot commands such as `fastboot flash`, `fastboot fetch` and
@@ -21,48 +39,42 @@ partitions on storage devices. The information of detected storage devices is
 included in the output of `getvar all`. The partition layout for each of them
 can be displayed by `oem gbl-partition-info`.
 
-GBL fastboot additionaly supports accessing sub ranges of partitions and
-disambiguating betweeen same name partitions on multiple storage devices (i.e.
+GBL fastboot additionally supports accessing sub ranges of partitions and
+disambiguating between same name partitions on multiple storage devices (i.e.
 in the presence of external or removable boot storage). The following summarizes
 the supported syntaxes for partition name argument in fastboot.
 
 - Partition
 
-  ```sh
-  <part>[/<storage_id>]
-  <part>/[<storage_id>][/<offset>]
-  <part>/[<storage_id>]/[<offset>][/<size>]
-  ```
+```sh
+<part>[/<storage_id>]
+<part>/[<storage_id>][/<offset>]
+<part>/[<storage_id>]/[<offset>][/<size>]
+```
 
-  This specifies range `[offset, offset+size)` in partition `part` on the
-  storage device with ID `storage_id`. `storage_id` is a hex string and
-  represents a unique integer ID assigned to each storage device detected by
-  GBL. The integer ID is for disambiguation purpose in case multiple storage
-  devices have same name partitions. If `storage_id` is not given, GBL will
-  check if a default storage ID is set via
-  `fastboot oem gbl-set-default-block <storage_id>` and use the default ID if
-  set. If the default ID is not set, GBL will check that `part` can match to a
-  unique parition. Otherwise, it will be rejected. The default ID can be unset
-  via `fastboot oem gbl-unset-default-block`. `offset` and `size` must be a
-  64bit integer hex string. `offset` defaults to 0 if not given. `size` defaults
-  to the rest of the partition after `offset` if not given.
+This specifies the range `[offset, offset+size)` in partition `part` on the
+storage device with ID `storage_id`.
 
-  Examples:
-  - `fastboot flash boot_a` -- If there is only one storage or a default storage
-    ID is set via `fastboot oem gbl-set-default-block <default ID>`, flashes in
-    the entire range of the storage. If not, checks that `boot_a` can match to a
-    unique partition among all storage devices and flashes to it.
-  - `fastboot flash boot_a/0x0` or `boot_a/0` -- Flashes in the entire range of
-    partition "boot_a" on storage device 0.
-  - `fastboot flash boot_a/0/200` -- Flashes only in range `[512, end)` of
-    partition "boot_a" on storage device 0.
-  - `fastboot flash boot_a/0/200/200` -- Flashes only in range `[512, 1024)` of
-    partition "boot_a" on storage device 0.
-  - `fastboot flash boot_a///` -- Same as `"fastboot flash boot_a"`.
-  - `fastboot flash boot_a//200/200` -- Same as `"fastboot flash boot_a///"`,
-    except that it only flashes in range `[512, 1024)`
+Examples:
+- `fastboot flash boot_a` -- If there is only one storage or a default storage
+  ID is set via `fastboot oem gbl-set-default-block <default ID>`, flashes in
+  the entire range of the storage. If not, checks that `boot_a` can match to a
+  unique partition among all storage devices and flashes to it.
+- `fastboot flash boot_a/0x0` or `boot_a/0` -- Flashes in the entire range of
+  partition "boot_a" on storage device 0.
+- `fastboot flash boot_a/0/200` -- Flashes only in range `[512, end)` of
+  partition "boot_a" on storage device 0.
+- `fastboot flash boot_a/0/200/200` -- Flashes only in range `[512, 1024)` of
+  partition "boot_a" on storage device 0.
+- `fastboot flash boot_a///` -- Same as `"fastboot flash boot_a"`.
+- `fastboot flash boot_a//200/200` -- Same as `"fastboot flash boot_a///"`,
+  except that it only flashes in range `[512, 1024)`
 
 - Raw storage devices by ID
+
+  Note: Omitting the partition name is restricted to development builds compiled
+  with the `gbl_dev` feature enabled. Production builds will reject these
+  queries with a "partition name is required" error.
 
   ```
   /[<storage_id>]
@@ -71,14 +83,10 @@ the supported syntaxes for partition name argument in fastboot.
   ```
 
   This is similar to the case of partition except that `part` is an empty
-  string. It specifies range`[offset, offset+size)` of the raw data on the
-  storage device with ID `storage_id`. If `storage_id` is not given, GBL will
-  check if a default storage ID is set via
-  `fastboot oem gbl-set-default-block <storage_id>` and use the default ID if
-  set. Otherwise it is rejected. `offset` defaults to 0 if not given. `size`
-  defaults to the rest of the block after `offset` if not given. This semantic
-  applies to all storage devcies that can detected by GBL, whether or not it is
-  a raw storage partition or GPT device.
+  string. It specifies the range `[offset, offset+size)` of the raw data on the
+  storage device with ID `storage_id`. This semantic applies to all storage
+  devices that can be detected by GBL, whether or not it is a raw storage
+  partition or GPT device.
 
   Examples:
   - `fastboot flash /` -- If there is only one storage or a default storage ID
