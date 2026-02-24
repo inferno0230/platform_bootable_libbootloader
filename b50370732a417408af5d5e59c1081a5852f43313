@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14207abe_be49310b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-24T01:27:20Z",
+      "side": 1,
+      "message": "In git commit messages the common style is to put a blank line between the subject one-liner and the rest of the commit message\n\nEach project has slightly different expectations for commit messages but https://source.android.com/docs/setup/contribute/submit-patches#commit-your-change has a good overview of Android\u0027s style guidelines for commit messages",
+      "revId": "b50370732a417408af5d5e59c1081a5852f43313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3f09ed_420709f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-24T01:27:20Z",
+      "side": 1,
+      "message": "Typically the description lines should wrap at 72 characters max",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 221
+      },
+      "revId": "b50370732a417408af5d5e59c1081a5852f43313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9d8563_1eb2082d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-24T01:27:20Z",
+      "side": 1,
+      "message": "Add the bug tag to the footer section as well, we have bots that will automatically sync this CL to the linked bug which is super handy for tracking work\n\n```\nBug: b/483149623\n```",
+      "revId": "b50370732a417408af5d5e59c1081a5852f43313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "532a3fe1_946ce4b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-24T01:27:20Z",
+      "side": 1,
+      "message": "A few initial notes, looks good though! Some of these were written prior to our chat so may not be as relevant, I\u0027ll take a look at the latest patch tomorrow as well.",
+      "revId": "b50370732a417408af5d5e59c1081a5852f43313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c96ea3_8c8cff46",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-24T01:27:20Z",
+      "side": 1,
+      "message": "I like the breakout of the individual components here, that\u0027s helpful. I think it might be useful to also give the full expression here at the top so that readers can easily associate these variables with the syntax e.g. something like:\n\n```\nGBL fastboot supports flexible access to storage using this format:\n\n``\nfastboot {flash,erase,fetch} part/storage_id/offset/size\n``\n\n* `part`: ...\n* ..etc.. \n\nExamples\n```",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "b50370732a417408af5d5e59c1081a5852f43313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c72d98f_567a2503",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-24T01:27:20Z",
+      "side": 1,
+      "message": "nit: line length\n\nIt\u0027s a bit hidden but https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/docs/README.md has instructions on how to use `prettier` to auto-format our markdown files, it\u0027s very convenient. You can also install the vscode prettier extension and use it from vscode if you prefer, that\u0027s what I do.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 126
+      },
+      "revId": "b50370732a417408af5d5e59c1081a5852f43313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c77f51d8_eefd757a",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-24T01:27:20Z",
+      "side": 1,
+      "message": "One thing to check is whether this error actually makes it out to the fastboot user or is just logged to the console - ideally we should let the user know otherwise it will likely be some generic \"Unknown error\" message which might not be super helpful.\n\nIdeally we would verify this in a unittest e.g. one that simulates a full fastboot session like https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libfastboot/src/lib.rs;l\u003d1885, but if that seems really tricky manually checking on a real device would be OK too",
+      "range": {
+        "startLine": 584,
+        "startChar": 23,
+        "endLine": 584,
+        "endChar": 58
+      },
+      "revId": "b50370732a417408af5d5e59c1081a5852f43313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac81afbb_c3c5fc83",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-24T01:27:20Z",
+      "side": 1,
+      "message": "We do this often enough that I think it would be worth a small helper function to avoid this duplication.\n\nMaybe something like this?\n\n```\nfn check_fetch_no_part_name_result(result, expected) {\n  if dev {\n    assert_eq!(result, expected);\n  } else {\n    assert!(...);\n  }\n}\n```",
+      "range": {
+        "startLine": 2178,
+        "startChar": 0,
+        "endLine": 2182,
+        "endChar": 9
+      },
+      "revId": "b50370732a417408af5d5e59c1081a5852f43313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
