@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b8bc8d_7dc83ec9",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-02-24T01:04:36Z",
+      "side": 1,
+      "message": "@dpursell@google.com per our conversation if we wanted to return out to the user that an offset was larger than the partition we could add an explicit error like\n\nIf off \u003e end - start {\n            return Err(Error::OutOfRange);\n        }\n\nwhich would be more clear than Error::ArithmeticOverflow",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 123,
+        "endChar": 51
+      },
+      "revId": "bf410246e26bea13c5adafb3d98c304cf55332e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
