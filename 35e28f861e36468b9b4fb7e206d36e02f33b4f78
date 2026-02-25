@@ -34,6 +34,29 @@
       "parentUuid": "87999c1e_e24aa312",
       "revId": "35e28f861e36468b9b4fb7e206d36e02f33b4f78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b2e5553_cdf83e5d",
+        "filename": "gbl/docs/gbl_efi_os_configuration_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-02-25T06:49:17Z",
+      "side": 1,
+      "message": "all of these links are broken. They\u0027re missing an underscore between the protocol name and the function name.\n```suggestion\n\n[fixupbootconfig]: #gbl_efi_os_configuration_protocol_fixupbootconfig\n[selectdevicetrees]: #gbl_efi_os_configuration_protocol_selectdevicetrees\n[selectfitconfiguration]:\n  #gbl_efi_os_configuration_protocol_selectfitconfiguration\n[fixupzbi]: #gbl_efi_os_configuration_protocol_fixupzbi\n```",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 54
+      },
+      "revId": "35e28f861e36468b9b4fb7e206d36e02f33b4f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
