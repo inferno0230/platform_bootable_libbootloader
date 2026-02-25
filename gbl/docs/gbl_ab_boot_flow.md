@@ -2,7 +2,7 @@
 
 This document explains the A/B boot flows implemented by GBL and its interaction
 with EFI protocol
-[GBL_EFI_BOOT_CONTROL_PROTOCOL](./gbl_efi_boot_control_protocol.md).
+[GBL_EFI_BOOT_CONTROL_PROTOCOL][gbl_efi_boot_control_protocol].
 
 | **Status**  | Work in progress |
 | :---------- | ---------------: |
@@ -19,23 +19,23 @@ illustration.
 
 This configuration corresponds to the following platform setup.
 
-![Diagram showing a device that uses A/B slots for GBL and OS partitions](./resources/ab-bl-ab-android.png)
+![Diagram showing a device that uses A/B slots for GBL and OS partitions][ab_bl_ab_android_img]
 
 Device has A/B GBL bootloader and A/B Android OS. Vendor firmware makes A/B slot
-decision and boots to the correponding GBL slot. GBL simply continues to boot
+decision and boots to the corresponding GBL slot. GBL simply continues to boot
 the same Android OS slot.
 
 ### Boot Flow
 
 The boot flow is summarized in the following diagram.
 
-![Flowchart of a device booting with A/B slots](./resources/ab-bl-ab-android-flow.png)
+![Flowchart of a device booting with A/B slots][ab_bl_ab_android_flow_img]
 
 GBL queries the current boot slot by calling
-[`GBL_EFI_BOOT_CONTROL_PROTOCOL.GetCurrentSlot()`](./gbl_efi_boot_control_protocol.md#gbl_efi_boot_control_protocol_getcurrentslot).
-It also tracks whether
-[`GBL_EFI_BOOT_CONTROL_PROTOCOL.SetActiveSlot()`](./gbl_efi_boot_control_protocol.md#gbl_efi_boot_control_protocol_setactiveslot)
-has been called to change the next active slot to a different slot, i.e. by
+[`GBL_EFI_BOOT_CONTROL_PROTOCOL.GetCurrentSlot()`][get_current_slot]. It also
+tracks whether
+[`GBL_EFI_BOOT_CONTROL_PROTOCOL.SetActiveSlot()`][set_active_slot] has been
+called to change the next active slot to a different slot, i.e. by
 `fastboot set_active`. If it has, GBL considers that the user intends to boot to
 a different slot than the current one and will trigger a reboot. If not, GBL
 proceeds to load and verify the same slot Android OS. If all operations are
@@ -46,3 +46,11 @@ decrementing retry counters before booting GBL.
 ## Fuchsia
 
 TBD
+
+[gbl_efi_boot_control_protocol]: ./gbl_efi_boot_control_protocol.md
+[ab_bl_ab_android_img]: ./resources/ab-bl-ab-android.png
+[ab_bl_ab_android_flow_img]: ./resources/ab-bl-ab-android-flow.png
+[get_current_slot]:
+  ./gbl_efi_boot_control_protocol.md#gbl_efi_boot_control_protocol_getcurrentslot
+[set_active_slot]:
+  ./gbl_efi_boot_control_protocol.md#gbl_efi_boot_control_protocol_setactiveslot
