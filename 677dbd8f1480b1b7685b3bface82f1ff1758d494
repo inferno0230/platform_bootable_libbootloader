@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dadaf00_0ec0815d",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-02-25T07:05:21Z",
+      "side": 0,
+      "message": "these links use to work. The AI \"fixed\" it by breaking them. please fix. (or unfix?)",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 98
+      },
+      "revId": "677dbd8f1480b1b7685b3bface82f1ff1758d494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
