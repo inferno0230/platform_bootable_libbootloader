@@ -22,6 +22,30 @@
       },
       "revId": "677dbd8f1480b1b7685b3bface82f1ff1758d494",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3322bd70_b17c53d9",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-02-25T18:14:16Z",
+      "side": 0,
+      "message": "I see. The Markdown specification isn\u0027t clear on how anchor links should be generated. I assume you\u0027re testing this with Gitiles; it does indeed turn \".\" into \"_\" for generated links, but that isn\u0027t the case for other interpreters. I used the VS Code Markdown plugin and GitHub Gists to test the links, and they both drop the \".\", so the proposed approach worked there but failed in Gitiles.\n\nAfter some quick research, it seems the most reliable way is to use inline HTML with `id` attributes, but that looks messy. Therefore, I think we should prioritize Gitiles since it’s our primary UI. I\u0027ve updated all the links following your proposal.\n\n---\n\nNote: The UEFI specification usually uses reST, but I don\u0027t think there\u0027s much value in migrating to it since we don\u0027t plan to upstream GBL protocols into the UEFI spec itself.",
+      "parentUuid": "9dadaf00_0ec0815d",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 98
+      },
+      "revId": "677dbd8f1480b1b7685b3bface82f1ff1758d494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
