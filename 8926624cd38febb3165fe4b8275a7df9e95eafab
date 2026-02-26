@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "095ece06_b56302d9",
+        "filename": "gbl/docs/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-02-26T09:16:46Z",
+      "side": 1,
+      "message": "how about just inlining these links? These are all only used once, and the link name is almost the same as the link text, so I think making these labeled-links just doubles the number of lines and making it less readable.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "8926624cd38febb3165fe4b8275a7df9e95eafab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb148cf_5f640b3a",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-02-26T09:16:46Z",
+      "side": 1,
+      "message": "*self\n\n(I wonder why it decide to leave all the other \"*Self\" alone, but decided to replace this one to \"*This\" ???)",
+      "revId": "8926624cd38febb3165fe4b8275a7df9e95eafab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4832070d_24ac1a7e",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-02-26T09:16:46Z",
+      "side": 1,
+      "message": "```suggestion\n[read_partition_attributes]: #gbl_efi_avb_protocol_readpartitionattributes\n```",
+      "range": {
+        "startLine": 1150,
+        "startChar": 0,
+        "endLine": 1150,
+        "endChar": 72
+      },
+      "revId": "8926624cd38febb3165fe4b8275a7df9e95eafab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96abddb5_7de7952a",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-02-26T09:16:46Z",
+      "side": 1,
+      "message": "make these links snake_case for consistent style",
+      "range": {
+        "startLine": 1150,
+        "startChar": 0,
+        "endLine": 1160,
+        "endChar": 19
+      },
+      "revId": "8926624cd38febb3165fe4b8275a7df9e95eafab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
