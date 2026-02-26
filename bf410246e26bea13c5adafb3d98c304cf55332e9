@@ -22,6 +22,30 @@
       },
       "revId": "bf410246e26bea13c5adafb3d98c304cf55332e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504ec6a7_92e213e9",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-26T00:40:50Z",
+      "side": 1,
+      "message": "Ah right I see thanks. Yeah I think OutOfRange is probably more appropriate here, I\u0027m trying to think of the best way to do that without having to remember to map the error in a bunch of different places. Maybe a small inner function like this?\n\n```\npub fn sub(...) {\n  fn sub_inner(...) {\n    ... do the work here, don\u0027t care about error type ...\n  }\n  \n  // Convert any error returned by the inner function to OutOfRange\n  sub_inner(...).or(Err(Error::OutOfRange))\n```\n\nIf it seems too messy though it\u0027s a pretty minor thing, I would also be OK just leaving it as-is.",
+      "parentUuid": "e7b8bc8d_7dc83ec9",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 123,
+        "endChar": 51
+      },
+      "revId": "bf410246e26bea13c5adafb3d98c304cf55332e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

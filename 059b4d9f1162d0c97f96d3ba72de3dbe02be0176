@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0841ebc1_ce6e3274",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-26T00:40:50Z",
+      "side": 1,
+      "message": "nit: there\u0027s a bit of duplication with the above test case here, though this one has more success cases instead of just error cases above.\n\nLet\u0027s maybe either 1) rename this and `test_sub_overflow()` to better indicate what differentiates them or 2) refactor these two tests into all the \"success\" cases in one and all the \"fail\" cases in another",
+      "range": {
+        "startLine": 837,
+        "startChar": 7,
+        "endLine": 837,
+        "endChar": 25
+      },
+      "revId": "059b4d9f1162d0c97f96d3ba72de3dbe02be0176",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd80697e_e646a78c",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-26T00:40:50Z",
+      "side": 1,
+      "message": "It would also be good to have a few more full fastboot tests that ensures the partition boundaries are being respected (e.g. by using this function rather than trying to do any manual math).\n\nI see some tests for \"fetch\" overflow at https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libgbl/src/fastboot/mod.rs;l\u003d2152, maybe it would be worth adding a few similar tests for \"flash\" and \"erase\" to make sure we are properly restricting access in all cases?",
+      "revId": "059b4d9f1162d0c97f96d3ba72de3dbe02be0176",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -278,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d55e545e_d1511495",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-02-26T00:40:50Z",
+      "side": 1,
+      "message": "Oops yep I think you\u0027re right thanks, sorry for the confusion!\n\nI asked Gemini if anything like this already existed that we could use, here\u0027s what it said, does it looks like `SharedTestListener` might do the trick here rather than the code I was pointing to?\n\n```\n✦ There is an existing test fixture called SharedTestListener in\n  bootable/libbootloader/gbl/libgbl/src/fastboot/mod.rs that is designed for exactly this kind of\n  end-to-end testing.\n\n\n  It implements the GblGenericTransport trait and allows you to:\n   1. Queue input commands using add_transport_input.\n   2. Run the fastboot loop using run_gbl_fastboot_stack.\n   3. Inspect the responses using transport_out_queue.\n\n\n  Here is a conceptual example of how you can use it to verify a FAIL response from parse_partition_arg:\n\n\n    1 #[test]\n    2 fn test_invalid_partition_arg_fail_message() {\n    3     let storage \u003d FakeGblOpsStorage::default();\n    4     // ... setup storage ...\n    5     let mut gbl_ops \u003d FakeGblOps::new(\u0026storage);\n    6     let listener: SharedTestListener \u003d Default::default();\n    7     let (transports, tcp) \u003d (\u0026mut [\u0026listener], \u0026listener);\n    8\n    9     // Send a command with an argument that will cause parse_partition_arg to fail.\n   10     // For example, an invalid block ID (if more than 1 block device exists).\n   11     listener.add_transport_input(b\"erase:some_part/99\");\n   12\n   13     block_on(run_gbl_fastboot_stack::\u003c1\u003e(\n   14         \u0026mut gbl_ops,\n   15         Default::default(), // buffer pool\n   16         transports,\n   17         None,               // tcp\n   18         Default::default(), // GblFbData\n   19     ));\n   20\n   21     // Verify that the expected FAIL message was sent back.\n   22     assert_eq!(\n   23         listener.transport_out_queue(),\n   24         make_expected_transport_out(\u0026[b\"FAILInvalid block ID\"]),\n   25     );\n   26 }\n\n\n  Key Components:\n   * `SharedTestListener`: The mock transport fixture.\n   * `run_gbl_fastboot_stack`: The helper function to run a GBL fastboot session in tests.\n   * `make_expected_transport_out`: A helper to format the expected response sequence for comparison.\n\n\n  You can find many examples of this pattern in the #[cfg(test)] section of\n  bootable/libbootloader/gbl/libgbl/src/fastboot/mod.rs (starting around line 3000).\n```",
+      "parentUuid": "8138a6c9_23451754",
+      "range": {
+        "startLine": 584,
+        "startChar": 23,
+        "endLine": 584,
+        "endChar": 58
+      },
+      "revId": "b50370732a417408af5d5e59c1081a5852f43313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac81afbb_c3c5fc83",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 1
