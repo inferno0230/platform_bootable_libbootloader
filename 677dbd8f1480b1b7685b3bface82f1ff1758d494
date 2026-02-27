@@ -94,6 +94,30 @@
       },
       "revId": "677dbd8f1480b1b7685b3bface82f1ff1758d494",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b7dba51_d03b3d01",
+        "filename": "gbl/docs/gbl_efi_boot_control_protocol.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-02-27T15:01:26Z",
+      "side": 0,
+      "message": "Ah too bad. Sad that Markdown don\u0027t have a canonical way to insert anchors, and the `{#id-name}` dialect is not widely available. \n\nIn this case yeah I think your proposal is the most sensible.",
+      "parentUuid": "28121f0e_ef4a1918",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 98
+      },
+      "revId": "677dbd8f1480b1b7685b3bface82f1ff1758d494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

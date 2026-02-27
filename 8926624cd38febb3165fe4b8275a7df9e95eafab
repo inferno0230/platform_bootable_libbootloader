@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5099511_23a97e3e",
+        "filename": "gbl/docs/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-02-27T15:01:26Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "1207faac_ed35661a",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "8926624cd38febb3165fe4b8275a7df9e95eafab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cb148cf_5f640b3a",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "It wasn\u0027t an intentional decision 😊. It was overlooked by Gemini and then by me. Thanks for the heads-up it\u0027s fixed now.\n\nBy the way, do you know why we prefer `Self` over `This` for GBL protocol headers? Based on what I\u0027ve seen in the UEFI spec, it seems that `This` is the preferred naming convention.",
       "parentUuid": "3cb148cf_5f640b3a",
+      "revId": "8926624cd38febb3165fe4b8275a7df9e95eafab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf80f41b_50fcb39c",
+        "filename": "gbl/docs/gbl_efi_avb_protocol.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-02-27T15:01:26Z",
+      "side": 1,
+      "message": "`this` is a reserved word in cpp. Makes these headers unusable with cpp toolchain.",
+      "parentUuid": "96cfa2fd_0da46bc4",
       "revId": "8926624cd38febb3165fe4b8275a7df9e95eafab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
