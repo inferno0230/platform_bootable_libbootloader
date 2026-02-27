@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "845a4edf_aadddc37",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-02-27T15:10:00Z",
+      "side": 1,
+      "message": "redundant word, remove second \"protocol\"?",
+      "range": {
+        "startLine": 9,
+        "startChar": 20,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "c202f69c962b4deafb5360f36c3b875315d2c5bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5b1c04_b3976dcc",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-02-27T15:10:00Z",
+      "side": 1,
+      "message": "protocol protocol",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "c202f69c962b4deafb5360f36c3b875315d2c5bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
