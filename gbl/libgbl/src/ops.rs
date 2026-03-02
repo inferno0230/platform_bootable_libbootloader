@@ -635,6 +635,9 @@ pub trait GblOps<'a> {
 
     /// Provides backend specific hooks for profiling.
     fn get_profiling_backend(&self) -> impl ProfileBackend;
+
+    /// Gets the firmware api level.
+    fn get_fw_api_level(&self) -> Result<u64, Error>;
 }
 
 /// Prints the stack usage at the callsite.
@@ -1003,6 +1006,10 @@ impl<'a, T: GblOps<'a>> GblOps<'a> for RambootOps<'_, T> {
 
     fn get_profiling_backend(&self) -> impl ProfileBackend {
         self.ops.get_profiling_backend()
+    }
+
+    fn get_fw_api_level(&self) -> Result<u64, Error> {
+        self.ops.get_fw_api_level()
     }
 }
 
@@ -1761,6 +1768,10 @@ pub(crate) mod test {
         fn get_profiling_backend(&self) -> impl ProfileBackend {
             NullProfiler {}
         }
+
+        fn get_fw_api_level(&self) -> Result<u64, Error> {
+            Err(Error::Unsupported)
+        }
     }
 
     /// Helper for creating a slot object.
@@ -2055,6 +2066,10 @@ pub(crate) mod test {
 
         fn get_profiling_backend(&self) -> impl ProfileBackend {
             NullProfiler {}
+        }
+
+        fn get_fw_api_level(&self) -> Result<u64, Error> {
+            Err(Error::Unsupported)
         }
     }
 
