@@ -224,6 +224,11 @@ pub fn android_load_verify_fixup<'a, 'b>(
     bootconfig_builder.add("androidboot.gbl.version=0\n")?;
     write!(bootconfig_builder, "androidboot.gbl.build_number={BUILD_NUMBER}\n")
         .map_err(Error::from)?;
+    // TODO(b/484066914): If this var is missing, error.
+    if let Ok(fw_api_level) = ops.get_fw_api_level() {
+        write!(bootconfig_builder, "androidboot.gbl.fw.api_level={fw_api_level}\n")
+            .map_err(Error::from)?
+    }
     // Add bootconfig from vendor_boot
     bootconfig_builder.add_with(|_, out| {
         out.get_mut(..images.vendor_bootconfig.len())
