@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f639c1e_56be36b1",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-02T18:34:28Z",
+      "side": 1,
+      "message": "optional: I might list the exact format rather than tying it to `ro.board.api_level`, unless we want to make this format another stable ABI dependency - e.g. what happens if Android build changes this format? Is the OEM expected to come back here and update their variable to match, and does that constitute a breaking change where GBL can\u0027t boot across this format change?\n\nSimpler IMO to just declare our own format that for the time being happens to be the same, and we can diverge later if necessary.",
+      "range": {
+        "startLine": 201,
+        "startChar": 42,
+        "endLine": 201,
+        "endChar": 60
+      },
+      "revId": "4655c92c346c4bab13fdb0d26d9b7ab445b25f88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ac06198_42f0f843",
         "filename": "gbl/libefi/src/lib.rs",
         "patchSetId": 2
@@ -14,6 +37,24 @@
       "writtenOn": "2026-03-02T18:01:25Z",
       "side": 1,
       "message": "Since this is part of the firmware requirements, we should document it. My proposal is to extend `docs/efi_protocols.md` (may be we can re-name it into `efi_integration.md` since it already cover boot services / memory allocations) with descriptions of why it was introduced and how it will be used by GBL\u0027s protocol discovery logic. \n\nAlso, since this will be a strong requirement for production GBL, what do you think about making it part of the `protocols_integration` tests? This would allow vendors to easily identify the lack of this property.",
+      "revId": "4655c92c346c4bab13fdb0d26d9b7ab445b25f88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4fc979_8d548067",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-02T18:34:28Z",
+      "side": 1,
+      "message": "+1 to documentation. We should also indicate the mutability of this variable, I assume that the firmware should set it during startup and disallow any attempt to modify it?",
+      "parentUuid": "7ac06198_42f0f843",
       "revId": "4655c92c346c4bab13fdb0d26d9b7ab445b25f88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
