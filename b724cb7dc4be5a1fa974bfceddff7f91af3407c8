@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf76e35_36ac4934",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-03-03T13:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d108651d_6474f5f7",
+      "revId": "b724cb7dc4be5a1fa974bfceddff7f91af3407c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "136ffe84_f3d481ef",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-03-03T12:58:02Z",
       "side": 1,
       "message": "`platoform` -\u003e `platform`",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 0
+      },
+      "revId": "b724cb7dc4be5a1fa974bfceddff7f91af3407c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1aa0e8d_58f43cae",
+        "filename": "gbl/docs/efi_integration.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-03-03T13:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "136ffe84_f3d481ef",
       "range": {
         "startLine": 346,
         "startChar": 0,
