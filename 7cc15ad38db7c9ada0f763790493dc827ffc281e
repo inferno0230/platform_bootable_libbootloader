@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ca211f_476d1070",
+        "filename": "gbl/docs/efi_integration.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-03-03T15:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be413733_15ae139f",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 19
+      },
+      "revId": "7cc15ad38db7c9ada0f763790493dc827ffc281e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0019bed_b94aaee4",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-03-03T13:42:00Z",
       "side": 1,
       "message": "must be read-only and only updated along with the rest of FW?",
+      "revId": "7cc15ad38db7c9ada0f763790493dc827ffc281e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8cb03f7_6cad00cc",
+        "filename": "gbl/docs/efi_integration.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-03-03T15:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0019bed_b94aaee4",
       "revId": "7cc15ad38db7c9ada0f763790493dc827ffc281e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
