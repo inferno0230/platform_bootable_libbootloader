@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48d75e64_15069c0a",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-03-03T09:08:56Z",
+      "side": 1,
+      "message": "\u003e what happens if Android build changes this format?\n\nthen we change accordingly. We are already adding new requirements / amending old requirements text each year, so changing isn\u0027t really an issue, not a bad thing. IMO it\u0027s worse if we invent our own version string and decouple from the ecosystem.\n\n\u003e Is the OEM expected to come back here and update their variable to match\n\nIf the format of `ro.board.api_level` changes, then the change must only apply to device upgrading to / launched with the new vendor requirements. In this case, they would need to change their vendor implementation anyway. Updating the version variable would just be one of the many steps of upgrading to new vendor version.\n\nOld version strings from old vendor software should always still work. \nWe (android) only allow changes if the changes are backwards compatible. For example the `ro.board.api_level` used to be numbered according to Android SDK versions like 30, 31, 32. But since Android W, the format changes to `YYYYMM`. \n\nRelated read: \n* https://cs.android.com/android/platform/superproject/main/+/main:system/core/libvendorsupport/version_props.cpp;l\u003d23\n* https://source.android.com/docs/core/architecture/api-flags\n\n\u003e Simpler IMO to just declare our own format that for the time being happens to be the same, and we can diverge later if necessary.\n\nI would strongly go against diverging with out own format. We (Android) had been inventing and deprecating all these version flags for the past few years, and we\u0027ve finally reached the point that `ro.board.api_level`, VSR level, sepolicy level and VINTF level (https://cs.android.com/android/platform/superproject/main/+/main:system/libvintf/include/vintf/Level.h;l\u003d46?q\u003d202504%20f:h$\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain) ...etc all converges to the same `YYYYMM` format. I think just roll with it and follow the existing convention would save us the most trouble in the long run.",
+      "parentUuid": "4f639c1e_56be36b1",
+      "range": {
+        "startLine": 201,
+        "startChar": 42,
+        "endLine": 201,
+        "endChar": 60
+      },
+      "revId": "4655c92c346c4bab13fdb0d26d9b7ab445b25f88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ac06198_42f0f843",
         "filename": "gbl/libefi/src/lib.rs",
         "patchSetId": 2
