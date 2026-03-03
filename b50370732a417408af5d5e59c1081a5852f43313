@@ -326,6 +326,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e88c0cc_96d559dc",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-03-03T05:59:07Z",
+      "side": 1,
+      "message": "test_flash_rejects_missing_partition()",
+      "parentUuid": "5df69a69_673dde83",
+      "range": {
+        "startLine": 584,
+        "startChar": 23,
+        "endLine": 584,
+        "endChar": 58
+      },
+      "revId": "b50370732a417408af5d5e59c1081a5852f43313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac81afbb_c3c5fc83",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 1
