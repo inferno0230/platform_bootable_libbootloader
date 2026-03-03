@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a94f03_4649071f",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-03-03T12:11:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "48d75e64_15069c0a",
+      "range": {
+        "startLine": 201,
+        "startChar": 42,
+        "endLine": 201,
+        "endChar": 60
+      },
+      "revId": "4655c92c346c4bab13fdb0d26d9b7ab445b25f88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ac06198_42f0f843",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "+1 to documentation. We should also indicate the mutability of this variable, I assume that the firmware should set it during startup and disallow any attempt to modify it?",
       "parentUuid": "7ac06198_42f0f843",
+      "revId": "4655c92c346c4bab13fdb0d26d9b7ab445b25f88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab19309d_017028ef",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-03-03T12:11:35Z",
+      "side": 1,
+      "message": "Done. Added tests and docs.",
+      "parentUuid": "9a4fc979_8d548067",
       "revId": "4655c92c346c4bab13fdb0d26d9b7ab445b25f88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
