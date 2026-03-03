@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d108651d_6474f5f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-03-03T12:58:02Z",
+      "side": 1,
+      "message": "presubmit note: We have [readme_test](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/BUILD;l\u003d21) which verifies all GBL protocols are covered with high level documentation. Please update it to use new file name.",
+      "revId": "b724cb7dc4be5a1fa974bfceddff7f91af3407c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136ffe84_f3d481ef",
+        "filename": "gbl/docs/efi_integration.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-03-03T12:58:02Z",
+      "side": 1,
+      "message": "`platoform` -\u003e `platform`",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 0
+      },
+      "revId": "b724cb7dc4be5a1fa974bfceddff7f91af3407c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
