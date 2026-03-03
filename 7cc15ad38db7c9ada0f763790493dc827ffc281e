@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be413733_15ae139f",
+        "filename": "gbl/docs/efi_integration.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-03-03T13:42:00Z",
+      "side": 1,
+      "message": "nit: add link to https://source.android.com/docs/core/architecture/api-flags?",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 19
+      },
+      "revId": "7cc15ad38db7c9ada0f763790493dc827ffc281e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0019bed_b94aaee4",
+        "filename": "gbl/docs/efi_integration.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-03-03T13:42:00Z",
+      "side": 1,
+      "message": "must be read-only and only updated along with the rest of FW?",
+      "revId": "7cc15ad38db7c9ada0f763790493dc827ffc281e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
