@@ -46,6 +46,30 @@
       },
       "revId": "bf410246e26bea13c5adafb3d98c304cf55332e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4413927_e78d67fe",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-03-03T04:49:12Z",
+      "side": 1,
+      "message": "I think you have a good point. I think it might make the most sense to just update the match statement though to handle this as its already returning the Error:OutOfRange. Will include this in my next patchset",
+      "parentUuid": "504ec6a7_92e213e9",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 123,
+        "endChar": 51
+      },
+      "revId": "bf410246e26bea13c5adafb3d98c304cf55332e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
