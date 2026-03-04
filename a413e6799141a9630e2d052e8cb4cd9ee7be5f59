@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469d5d75_0f4107e2",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-03-04T23:00:20Z",
+      "side": 1,
+      "message": "Is it ok to make an exemption for \"fetch\"? Reading should be a safe operation. This will also be critical for diagnosing RMA devices that have corrupted GPT (in which case reading by partition won\u0027t work).",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 52
+      },
+      "revId": "a413e6799141a9630e2d052e8cb4cd9ee7be5f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
