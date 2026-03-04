@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac52a2f_18931718",
+        "filename": "gbl/libbootparams/src/bootconfig.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-04T19:21:31Z",
+      "side": 1,
+      "message": "optional: IMO this is a bit trickier than necessary, at this point we already know at least one item exists so something like this might be more readable:\n\n```\nwrite!(writer, \"{}\u003d{}\", key, iter.next()).map_err(...);\nfor item in iter {\n  write!(writer, \",{}\", item).map_err(...);\n}\n```",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 13
+      },
+      "revId": "160bca2641ffafc1cad7a379a8ff6a9ed11ba211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ddcccb1_e93bfdc1",
+        "filename": "gbl/libbootparams/src/slice.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-04T19:21:31Z",
+      "side": 1,
+      "message": "optional: since `len` is internally-maintained we should be able to guarantee that it\u0027s always valid and just return a slice directly for simplicity",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 66
+      },
+      "revId": "160bca2641ffafc1cad7a379a8ff6a9ed11ba211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc1c604_a6e3d384",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-04T19:21:31Z",
+      "side": 1,
+      "message": "optional: may also be worth writing a quick unit test for all these since they\u0027re now load-bearing",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 59
+      },
+      "revId": "160bca2641ffafc1cad7a379a8ff6a9ed11ba211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce6af78_85398623",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-04T19:21:31Z",
+      "side": 1,
+      "message": "optional: it\u0027s a bit odd to have this sort of duplicated struct, would it be any cleaner to make it a generic? e.g.\n\n```\npub struct SelectedDtComponents\u003cT\u003e {\n  pub base_dt: T,\n  pub vmdtbo: Option\u003cT\u003e,\n  pub overlays: ArrayVec\u003cT, MAXIMUM_OVERLAYS_TO_APPLY\u003e\n}\n\n// Specific implementation to extract just metadata.\nimpl\u003c\u0027a\u003e SelectedDtComponents\u003cSelectedDtComponent\u003c\u0027a\u003e\u003e {\n  pub fn metadata(\u0026self) -\u003e SelectedDtComponents\u003cDtComponentSourceMetadata\u003e\n}\n```\n\nIf that doesn\u0027t really help anything though, it\u0027s OK to leave as-is.",
+      "range": {
+        "startLine": 128,
+        "startChar": 11,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "160bca2641ffafc1cad7a379a8ff6a9ed11ba211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c84d0a_07b5bcfb",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-04T19:21:31Z",
+      "side": 1,
+      "message": "optional: it looks like the only use case is to transform rather than make a duplicate, wdyt about making this take `Self` instead? I think that might allow Rust to be a bit more stack-efficient since it knows it can overwrite the old object.",
+      "range": {
+        "startLine": 139,
+        "startChar": 20,
+        "endLine": 139,
+        "endChar": 25
+      },
+      "revId": "160bca2641ffafc1cad7a379a8ff6a9ed11ba211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79282066_035ab194",
+        "filename": "gbl/libgbl/src/device_tree.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-04T19:21:31Z",
+      "side": 1,
+      "message": "Some documentation of this parameter might be useful - e.g. I don\u0027t quite understand just looking here whether it\u0027s the responsibility of the caller to ensure this value is the next index in `self`, or is it independent and OK to have repeating or decreasing indices?",
+      "range": {
+        "startLine": 248,
+        "startChar": 8,
+        "endLine": 248,
+        "endChar": 26
+      },
+      "revId": "160bca2641ffafc1cad7a379a8ff6a9ed11ba211",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
