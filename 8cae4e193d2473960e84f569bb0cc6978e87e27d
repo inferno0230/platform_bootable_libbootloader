@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb4fb37_e48148f5",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-03-04T00:43:02Z",
+      "side": 1,
+      "message": "FYI: currently working on this, will be applied as a separate patch once we agreed here.",
+      "revId": "8cae4e193d2473960e84f569bb0cc6978e87e27d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
