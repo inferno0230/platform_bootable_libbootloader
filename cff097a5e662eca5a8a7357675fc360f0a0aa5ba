@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7bb060d_5f406638",
+        "filename": "gbl/libbootparams/src/slice.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-05T17:04:25Z",
+      "side": 1,
+      "message": "nit: can remove this part now",
+      "range": {
+        "startLine": 34,
+        "startChar": 50,
+        "endLine": 34,
+        "endChar": 86
+      },
+      "revId": "cff097a5e662eca5a8a7357675fc360f0a0aa5ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
