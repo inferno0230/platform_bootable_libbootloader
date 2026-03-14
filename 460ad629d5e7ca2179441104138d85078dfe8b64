@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d86ba97_dbbaa860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-03-14T02:02:30Z",
+      "side": 1,
+      "message": "@dpursell@google.com, sorry for such CL to review. I just played around with Gemini to fix some obvious English issues within comments, logs, and other strings across the GBL codebase.",
+      "revId": "460ad629d5e7ca2179441104138d85078dfe8b64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
