@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb439b9_5bad3194",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-03-18T00:44:16Z",
+      "side": 0,
+      "message": "@dpursell@google.com, I guess we don\u0027t have any particular plans for that anymore? In the future, with DRTM, we will have to migrate from `DT_FIXUP` to a static, serializable fixup syntax that we can actually verify. However, I don’t think we should implement verification with the current approach. Please let me know your thoughts.",
+      "revId": "460ad629d5e7ca2179441104138d85078dfe8b64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
