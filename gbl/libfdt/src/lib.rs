@@ -471,6 +471,9 @@ impl<T: AsMut<[u8]> + AsRef<[u8]>> Fdt<T> {
         len: usize,
     ) -> Result<&mut [u8]> {
         let node = self.find_or_add_node(path)?;
+        let old_len =
+            self.get_property_by_node_offset(node as usize, name).map(|b| b.len()).unwrap_or(0);
+
         let mut out_ptr: *mut u8 = core::ptr::null_mut();
         // SAFETY: API from libfdt_c.
         map_result(unsafe {
@@ -483,8 +486,15 @@ impl<T: AsMut<[u8]> + AsRef<[u8]>> Fdt<T> {
             )
         })?;
         assert!(!out_ptr.is_null());
+
         // SAFETY: Buffer returned by API from libfdt_c.
-        Ok(unsafe { from_raw_parts_mut(out_ptr, len) })
+        let buffer = unsafe { from_raw_parts_mut(out_ptr, len) };
+
+        // Zero-fill the newly allocated space.
+        if len > old_len {
+            buffer[old_len..].fill(0);
+        }
+        Ok(buffer)
     }
 
     /// Delete property by `path` and `name`. Fail if property doesn't exist.
@@ -801,10 +811,19 @@ mod test {
         let init = include_bytes!("../test/data/base.dtb").to_vec();
         let mut fdt_buf = vec![0u8; init.len() + 512];
         let mut fdt = Fdt::new_from_init(&mut fdt_buf[..], &init[..]).unwrap();
+
+        // First set a property with some data.
         let data = vec![0x11u8, 0x22u8, 0x33u8, 0x44u8, 0x55u8];
         let payload = fdt.set_property_placeholder("/new-node", c"custom", data.len()).unwrap();
         payload.clone_from_slice(&data[..]);
-        assert_eq!(fdt.get_property("/new-node", c"custom").unwrap().to_vec(), data);
+
+        // Extend it.
+        let extended_len = 10;
+        let tail_len = extended_len - data.len();
+        let payload = fdt.set_property_placeholder("/new-node", c"custom", extended_len).unwrap();
+
+        assert_eq!(payload[..data.len()], data[..]);
+        assert_eq!(payload[data.len()..extended_len], vec![0u8; tail_len]);
     }
 
     #[test]
