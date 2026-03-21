@@ -16,6 +16,24 @@
       "message": "@dpursell@google.com\n\nThe actual problem I encountered is that `CommandlineBuilder::new_from_prefix` treats the garbage data as an actual kernel command line when we attempt to append a command line to a base DT that lacks a built-in `/chosen/bootargs` [here](https://cs.android.com/android/kernel/superproject/+/6dc2773550378e4439117d7cc77653906344dc8c:bootable/libbootloader/gbl/libgbl/src/android_boot/device_tree.rs;l\u003d179).\n\nWhile we could fix this specific instance and avoid the slight overhead (extra lookup and zeroing) introduced by this CL, I believe a generic solution is worth it to prevent these kinds of annoying issues in the future—though I\u0027m a bit torn. 😊 Please let me know your thoughts.",
       "revId": "1095867e10014f87527789417ecebfde614bef69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f922c99_8bf3594f",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-21T00:08:56Z",
+      "side": 1,
+      "message": "IMO it is technically more correct to leave it as-is without zeroing it here. `fdt_append_bootargs()` is mis-using this API by reserving space and then expecting it to be already in a particular format.\n\nActually, looking at `fdt_setprop_placeholder()` and asking Gemini, I\u0027m not sure that API even guarantees it will retain any existing data if the property has to be moved to a different part of the buffer. It looks like it currently does, but there\u0027s no API guarantee - the intent of this API seems to be that the caller will shortly overwrite the entire property without relying on any existing contents.\n\nI don\u0027t think there\u0027s any good way to avoid using it though, and I can\u0027t imagine it will change in the future, so we\u0027ll have to continue to rely on this behavior - it\u0027s good you added this additional unittests logic to verify that any pre-existing contents stay though. We may also want another unittest to cover the case when the property size shrinks.\n\nSorry I didn\u0027t answer your question really, just made things harder haha. Here\u0027s a TL;DR what I would suggest:\n\n1. Expand unittests in this file to make sure libfdt retains existing property info when shrinking or growing properties with `fdt_setprop_placeholder()`\n2. Explicitly add this guarantee to this `set_property_placeholder()` wrapper documentation\n3. Don\u0027t auto-zero; leave it up to callers to make sure any existing data looks like they expect\n\nHowever, if we think #3 is a common mistake we might make in the code and the cost of auto-zeroing is low, I would also be OK with this implementation. It makes for a slightly less efficient API, but might be worth it if it prevents a common bug.",
+      "parentUuid": "73aed958_0f56b807",
+      "revId": "1095867e10014f87527789417ecebfde614bef69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
