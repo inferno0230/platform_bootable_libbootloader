@@ -22,6 +22,30 @@
       },
       "revId": "ae14590c2271af19bc61717dec45f5992262db2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1edf1f60_bc8a846f",
+        "filename": "gbl/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-03-23T23:27:02Z",
+      "side": 0,
+      "message": "Done. yes i think so. it should use prebuilt from the repo.",
+      "parentUuid": "79ad0530_67fe0075",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "ae14590c2271af19bc61717dec45f5992262db2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
