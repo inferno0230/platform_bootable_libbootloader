@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e83f573_5cb2c77b",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-03-26T17:50:28Z",
+      "side": 1,
+      "message": "this would stop `gbl_remove` and `gbl_sign_one` to fail if the footer is corrupt, and in that case we lose the ability to remove the corrupted footer. \n\nWhy problem is this check solving?",
+      "revId": "faf2b921a851d73d5e0cef5126eb74157cccdae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
