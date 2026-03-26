@@ -53,7 +53,7 @@ use efi::{
         timestamp::TimestampProtocol,
         Protocol, ProtocolImpl,
     },
-    EfiEntry,
+    EfiEntry, GBL_EFI_FW_API_LEVEL, GBL_EFI_VENDOR_GUID,
 };
 use liberror::{Error, Result};
 use libgbl::{
@@ -241,11 +241,12 @@ fn test_gbl_uefi_variables(entry: &EfiEntry) -> Result<()> {
     entry
         .system_table()
         .runtime_services()
-        .get_variable(&efi::GBL_EFI_VENDOR_GUID, efi::GBL_EFI_FW_API_LEVEL, &mut buf)
+        .get_variable(&GBL_EFI_VENDOR_GUID, GBL_EFI_FW_API_LEVEL, &mut buf)
         .and_then(|size| Ok(str::from_utf8(&buf[..size])?))
+        .and_then(|s| Ok(s.trim_matches(|c: char| c == '\0' || c.is_whitespace())))
         .and_then(|s| Ok(s.parse::<u64>()?))
-        .inspect_err(|_| {
-            efi_println!(entry, "Failed to get UEFI variable {}", efi::GBL_EFI_FW_API_LEVEL)
+        .inspect_err(|e| {
+            efi_println!(entry, "Failed to get/parse UEFI variable {GBL_EFI_FW_API_LEVEL}: {e}")
         })?;
 
     Ok(())

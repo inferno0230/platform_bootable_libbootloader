@@ -993,7 +993,9 @@ impl<'a, 'b> GblOps<'b> for Ops<'a, 'b> {
             efi::GBL_EFI_FW_API_LEVEL,
             &mut buf,
         )?;
-        Ok(str::from_utf8(&buf[..size])?.parse()?)
+        let trimmed =
+            str::from_utf8(&buf[..size])?.trim_matches(|c: char| c == '\0' || c.is_whitespace());
+        Ok(trimmed.parse()?)
     }
 }
 
