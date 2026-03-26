@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b850d6_ea898881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1102554
+      },
+      "writtenOn": "2026-03-26T17:54:01Z",
+      "side": 1,
+      "message": "This tripped the unsafe sensor but it doesn\u0027t seem all that necessary so: unsafe rubber stamp lgtm",
+      "revId": "dd29a333171b09d2e86608ee96f0ec80858e1bd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
