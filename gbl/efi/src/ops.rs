@@ -993,7 +993,7 @@ impl<'a, 'b> GblOps<'b> for Ops<'a, 'b> {
             efi::GBL_EFI_FW_API_LEVEL,
             &mut buf,
         )?;
-        Ok(str::from_utf8(&buf[..size])?.parse()?)
+        Ok(str::from_utf8(&buf[..size])?.trim_end_matches('\0').trim().parse()?)
     }
 }
 
