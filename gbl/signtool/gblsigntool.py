@@ -26,7 +26,7 @@ import shutil
 import struct
 import tempfile
 
-from avbtool import (AvbFooter, AvbTool)
+from avbtool import (AvbError, AvbFooter, AvbTool, AvbVBMetaHeader)
 
 
 # Source of truth is winnt.h
@@ -190,8 +190,13 @@ class PEImage:
   def get_avb_footer(self):
     if len(self._buf) >= AvbFooter.SIZE:
       try:
-        return AvbFooter(self._buf[-AvbFooter.SIZE:])
-      except (LookupError, struct.error):
+        avb_footer = AvbFooter(self._buf[-AvbFooter.SIZE:])
+        vbmeta_header_start = avb_footer.vbmeta_offset
+        vbmeta_header_end = vbmeta_header_start + AvbVBMetaHeader.SIZE
+        # Check avb footer points to a valid vbmeta header.
+        AvbVBMetaHeader(self._buf[vbmeta_header_start:vbmeta_header_end])
+        return avb_footer
+      except (AvbError, LookupError, struct.error):
         pass
     return None
 
