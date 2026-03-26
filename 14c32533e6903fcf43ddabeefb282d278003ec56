@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b483e0ae_f82f9f8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-03-26T17:33:34Z",
+      "side": 1,
+      "message": "Did https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/4008933 on gbl-16 branch by mistake. Should be fine to keep it since gbl-16 not in use anymore.",
+      "revId": "14c32533e6903fcf43ddabeefb282d278003ec56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
