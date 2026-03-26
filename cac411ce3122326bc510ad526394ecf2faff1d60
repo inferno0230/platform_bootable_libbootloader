@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d826f2_d132232f",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-03-26T17:00:07Z",
+      "side": 0,
+      "message": "@yochiang@google.com FYI: I believe this was actually why the warning was triggered. We were searching for the AVB footer after the cert table, which is incorrect.",
+      "revId": "cac411ce3122326bc510ad526394ecf2faff1d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
