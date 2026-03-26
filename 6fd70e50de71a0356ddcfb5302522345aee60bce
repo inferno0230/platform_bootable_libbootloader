@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba59a59_210b8b13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-03-26T17:25:32Z",
+      "side": 1,
+      "message": "oh I didn\u0027t notice this was for the android16 branch. perhaps we should only revert on the mainline branch and ignore this one... Welp what\u0027s done is done",
+      "revId": "6fd70e50de71a0356ddcfb5302522345aee60bce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
