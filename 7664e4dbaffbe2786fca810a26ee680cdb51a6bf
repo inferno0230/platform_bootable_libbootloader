@@ -16,6 +16,23 @@
       "message": "o",
       "revId": "7664e4dbaffbe2786fca810a26ee680cdb51a6bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "901741a1_4a89dd9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2026-03-27T18:12:21Z",
+      "side": 1,
+      "message": "unsafe+1 since this is a slight refactor (despite not knowing where my towel is)",
+      "revId": "7664e4dbaffbe2786fca810a26ee680cdb51a6bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
