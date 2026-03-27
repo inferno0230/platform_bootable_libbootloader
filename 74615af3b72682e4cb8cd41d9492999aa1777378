@@ -94,6 +94,30 @@
       },
       "revId": "74615af3b72682e4cb8cd41d9492999aa1777378",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833b197b_b0e9d007",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2777,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-03-27T18:10:15Z",
+      "side": 1,
+      "message": "Oh, yes. You are right. Yeah unit tests harness uses custom hook to extract assert messages. So there is a slight window that panic! from other thread could still be swallowed D:",
+      "parentUuid": "af41bdff_f050205c",
+      "range": {
+        "startLine": 2777,
+        "startChar": 52,
+        "endLine": 2777,
+        "endChar": 63
+      },
+      "revId": "74615af3b72682e4cb8cd41d9492999aa1777378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
