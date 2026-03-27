@@ -16,6 +16,24 @@
       "message": "nit: This `and_then` call never actually returns an `Err`. What do you think about merging all three `and_then` calls into a single block?\n\n```\n...\n.and_then(|size| {\n    Ok(str::from_utf8(\u0026buf[..size])?\n        .trim_matches(|c: char| c \u003d\u003d \u0027\\0\u0027 || c.is_whitespace())\n        .parse::\u003cu64\u003e()?)\n})\n...\n```",
       "revId": "4a6e8587e23bf4dce15445516eebec8d4604f07f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "392317c9_2adf7a9d",
+        "filename": "gbl/protocol_integration/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-03-27T13:15:42Z",
+      "side": 1,
+      "message": "Good catch. Done. Also reworked it a bit",
+      "parentUuid": "f98b787a_d837a9a1",
+      "revId": "4a6e8587e23bf4dce15445516eebec8d4604f07f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
