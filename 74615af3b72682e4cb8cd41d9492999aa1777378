@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9661152e_7b7860d6",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2777,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-27T17:20:25Z",
+      "side": 1,
+      "message": "This does leave a small window where the test hook is unregistered, but it\u0027s definitely better than the current approach.\n\nI think right now the only ways to solve this would be 1) move this test into its own test binary or 2) pass an arg to run this entire test binary single-threaded, which may not be worth it. But let\u0027s add a comment here that we should switch to `update_hook()` instead once it\u0027s stable (https://doc.rust-lang.org/std/panic/fn.update_hook.html) since that seems to be exactly what we want.",
+      "range": {
+        "startLine": 2777,
+        "startChar": 52,
+        "endLine": 2777,
+        "endChar": 63
+      },
+      "revId": "74615af3b72682e4cb8cd41d9492999aa1777378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
