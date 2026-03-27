@@ -34,6 +34,24 @@
       "parentUuid": "73aed958_0f56b807",
       "revId": "1095867e10014f87527789417ecebfde614bef69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4576edd_69c49b8e",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-03-27T18:31:24Z",
+      "side": 1,
+      "message": "Thanks for sharing your thoughts. I agree that given the \"wrapper\" nature of our `libfdt`, we should avoid over-complicating it with clever internal logic. Furthermore, after thinking a bit more about it I don\u0027t believe it would suffice for this bootargs scenario anyway, since the base device tree might contain malformed data that requires handling on the caller side regardless.\n\n\u003e I don\u0027t think there\u0027s any good way to avoid using it though, and I can\u0027t imagine it will change in the future,\n\nYes, losing this guarantee would make our DT manipulations significantly more complex and less performant. We should be able to enforce this guarantee more formally once we migrate to a Google-owned native Rust FDT library (see [bug 467963673](https://b.corp.google.com/issues/467963673)).\n\n---\n\nI\u0027ve added a note clarifying this, extended the unit tests, and moved the command-line length handling to the caller side. Please take another look.",
+      "parentUuid": "6f922c99_8bf3594f",
+      "revId": "1095867e10014f87527789417ecebfde614bef69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
