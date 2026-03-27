@@ -33,6 +33,24 @@
       "message": "@dpursell@google.com: Both changes are co-dependent. Unfortunately, we don\u0027t have a better approach at the moment rather then bypass and merge both at the same time.\n\nI am planning to merge the GBL and U-Boot manifests again in the near future so that we can perform atomic changes to both.",
       "revId": "9adba3c4ef90eaa7c6506fdf224850c1a994595d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9f3c63_c69cf5f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-27T23:23:39Z",
+      "side": 1,
+      "message": "Ack np, thanks for the heads up",
+      "parentUuid": "550ef6d5_a6cb27eb",
+      "revId": "9adba3c4ef90eaa7c6506fdf224850c1a994595d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
