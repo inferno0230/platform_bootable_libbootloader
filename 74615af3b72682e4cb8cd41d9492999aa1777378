@@ -70,6 +70,30 @@
       },
       "revId": "74615af3b72682e4cb8cd41d9492999aa1777378",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af41bdff_f050205c",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2777,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-27T17:52:56Z",
+      "side": 1,
+      "message": "Oh I was assuming that unittests installed their own custom panic handlers for logging failures, so `take_hook()` would unregister the test panic handler and fall back to the default panic handler. But maybe I am mistaken and tests just use the default handler, if so then I think you\u0027re right this is fine.",
+      "parentUuid": "426be0e7_aae25a0a",
+      "range": {
+        "startLine": 2777,
+        "startChar": 52,
+        "endLine": 2777,
+        "endChar": 63
+      },
+      "revId": "74615af3b72682e4cb8cd41d9492999aa1777378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
