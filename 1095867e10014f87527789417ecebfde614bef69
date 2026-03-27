@@ -52,6 +52,24 @@
       "parentUuid": "6f922c99_8bf3594f",
       "revId": "1095867e10014f87527789417ecebfde614bef69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85b0295_abed214b",
+        "filename": "gbl/libfdt/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-27T18:49:41Z",
+      "side": 1,
+      "message": "Yeah this looks great, thank you!",
+      "parentUuid": "c4576edd_69c49b8e",
+      "revId": "1095867e10014f87527789417ecebfde614bef69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
