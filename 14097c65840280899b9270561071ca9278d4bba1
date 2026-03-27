@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8bed36f_f06d69b3",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-03-27T11:58:34Z",
+      "side": 1,
+      "message": "Hi @dimorinny@google.com. After introduction of the new helper function (fdt_select), the FIT struct and get_devicetrees_from_selected_configuration definition is such that RUST compiler is tying the lifetime of returned DTBs with fit_image. Since fit_image will be dropped once fdt_select returns, it is not allowing base and overlay_res to be returned.\n\nTo resolve this issue, I\u0027m thinking of adding FIT to LoadedImages. In this implementation, FIT would have to be extracted when LoadedImages is created in android_load_verified.\n\n@@ -267,6 +268,10 @@ pub struct LoadedImages\u003c\u0027a\u003e {\n     pub kernel: \u0026\u0027a [u8],\n     /// ramdisks to be concatenated (vendor_boot+vendor_kernel_boot+init_boot/boot)\n     pub ramdisks: arrayvec::ArrayVec\u003c\u0026\u0027a [u8], RAMDISK_MAX_ENTRIES\u003e,\n+    /// FIT image if DTBO or DTB partition contains one\n+    pub fit_image: Option\u003cFit\u003c\u0027a\u003e\u003e,\n+    /// Source of the FIT image (Dtbo or Dtb)\n+    pub fit_source: Option\u003cDtComponentSource\u003e,\n }\n  \n \n impl LoadedImages\u003c\u0027_\u003e {\n@@ -361,10 +366,31 @@ pub(super) fn android_load_verified\u003c\u0027a, \u0027b\u003e(\n     verify_data: \u0026\u0027b SlotVerifyData,\n ) -\u003e Result\u003cLoadedImages\u003c\u0027b\u003e, Error\u003e {\n     let mut images \u003d LoadedImages::default();\n+\n+    // Load DTBO and DTB partitions\n     images.dtb_part \u003d\n         get_verified_partition(ops, LoadPartition::Dtb, slot, unlocked, true, verify_data)?;\n     images.dtbo \u003d\n         get_verified_partition(ops, LoadPartition::Dtbo, slot, unlocked, true, verify_data)?;\n+\n+    // Detect FIT in DTBO partition first\n+    if images.dtbo.len() \u003e 0 {\n+        if let Ok(fit) \u003d Fit::from_bytes(images.dtbo) {\n+            gbl_println!(ops, \"FIT image detected in DTBO partition\");\n+            images.fit_image \u003d Some(fit);\n+            images.fit_source \u003d Some(DtComponentSource::Dtbo);\n+        }\n+    }\n+\n+    // Check DTB partition if DTBO doesn\u0027t have FIT\n+    if images.fit_image.is_none() \u0026\u0026 images.dtb_part.len() \u003e 0 {\n+        if let Ok(fit) \u003d Fit::from_bytes(images.dtb_part) {\n+            gbl_println!(ops, \"FIT image detected in DTB partition\");\n+            images.fit_image \u003d Some(fit);\n+            images.fit_source \u003d Some(DtComponentSource::Dtb);\n+        }\n+    }\n\nAlternative method would be to copy the DTBs after FIT configuration selection and returning the copied buffer. \n\nPlease let me know your thoughts on these approaches.",
+      "revId": "14097c65840280899b9270561071ca9278d4bba1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
