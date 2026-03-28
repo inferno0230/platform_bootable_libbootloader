@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9bf64b_ae2580f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-03-28T11:07:53Z",
+      "side": 1,
+      "message": "Document GEMINI findings back into GEMINI.md",
+      "revId": "bfd8b4b4ee7c830df68893f0bbd8f4305177dae8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
