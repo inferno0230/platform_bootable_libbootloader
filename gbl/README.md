@@ -86,8 +86,8 @@ reason. Should targets get moved around in the future, this path spec also needs
 to be updated.
 
 After generating `rust-project.json`, you would notice that your IDE still
-doesn't offer auto completion. This is because some source file paths point
-to bazel-output dir, and you are most likely editing source files in
+doesn't offer auto completion. This is because some source file paths point to
+bazel-output dir, and you are most likely editing source files in
 `bootable/libbootloader/gbl`. In addition, the generated rust-project.json sets
 "cfg=test" for all targets, which causes certain dependency graph to resolve
 incorrectly. To fix this, run
