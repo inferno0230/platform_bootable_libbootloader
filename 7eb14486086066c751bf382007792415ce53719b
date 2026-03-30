@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8840c84_1dd0dc53",
+        "filename": "gbl/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-30T15:47:54Z",
+      "side": 1,
+      "message": "optional: IMO running your updated bazel.sh from the `gbl` subdir is usually more convenient, should we update this to make that the default recommended workflow for build \u0026 test?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "7eb14486086066c751bf382007792415ce53719b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
