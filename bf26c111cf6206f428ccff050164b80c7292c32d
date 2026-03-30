@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409c54d4_5a964df4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-30T15:44:27Z",
+      "side": 1,
+      "message": "Thank you! So nice to be able to build from the development directory",
+      "revId": "bf26c111cf6206f428ccff050164b80c7292c32d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
