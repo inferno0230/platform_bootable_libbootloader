@@ -16,6 +16,24 @@
       "message": "this would stop `gbl_remove` and `gbl_sign_one` to fail if the footer is corrupt, and in that case we lose the ability to remove the corrupted footer. \n\nWhy problem is this check solving?",
       "revId": "faf2b921a851d73d5e0cef5126eb74157cccdae9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee61ddb_efa4e845",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-03-30T17:28:00Z",
+      "side": 1,
+      "message": "\u003e Why problem is this check solving?\n\nI considered carrying it over from the reverted patch to ensure we are always working with a valid AVB footer. However, I agree that if something goes wrong, `verify` will fail appropriately anyway, whereas blocking `gbl_remove` and `gbl_sign` is a more significant issue. While this approach made more sense with dynamic footer discovery, it is less useful now.\n\nThanks for the pointer—I have reduced this CL to only enable `gblsigntool_test` for local unit test runs.",
+      "parentUuid": "9e83f573_5cb2c77b",
+      "revId": "faf2b921a851d73d5e0cef5126eb74157cccdae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
