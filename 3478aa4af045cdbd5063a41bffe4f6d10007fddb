@@ -16,6 +16,24 @@
       "message": "Related discussion: https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3664831/comment/e8bed36f_f06d69b3/",
       "revId": "3478aa4af045cdbd5063a41bffe4f6d10007fddb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "630f3fbe_be08d16e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-31T23:43:04Z",
+      "side": 1,
+      "message": "This makes sense to me, seems like a nice simplification as long as it still meets the needs of our users (which it seems like it should based on this link). Thanks!",
+      "parentUuid": "0b1b24bf_207f52aa",
+      "revId": "3478aa4af045cdbd5063a41bffe4f6d10007fddb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
