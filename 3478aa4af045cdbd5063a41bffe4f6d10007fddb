@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1b24bf_207f52aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-03-31T14:49:52Z",
+      "side": 1,
+      "message": "Related discussion: https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3664831/comment/e8bed36f_f06d69b3/",
+      "revId": "3478aa4af045cdbd5063a41bffe4f6d10007fddb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
