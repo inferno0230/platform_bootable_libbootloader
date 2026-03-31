@@ -22,6 +22,30 @@
       },
       "revId": "7eb14486086066c751bf382007792415ce53719b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee575f5c_50eee150",
+        "filename": "gbl/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-03-31T07:37:24Z",
+      "side": 1,
+      "message": "Done.\n\nLeft the \"IDE Setup\" part unchanged because those commands are supposed to be run from repo root.",
+      "parentUuid": "d8840c84_1dd0dc53",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "7eb14486086066c751bf382007792415ce53719b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
