@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0eddbdb_6d1a8496",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-03-31T01:14:26Z",
+      "side": 1,
+      "message": "@dpursell@google.com, while this duplicates some information from README.md, I believe we should avoid linking to the README from the Gemini context for the following reasons:\n\n1. Reliability: In my experience, AI agents don\u0027t always reliably follow such links within a context file.\n2. Context Efficiency: It prevents bloating the prompt with unrelated or only conditionally relevant information.\n\nInstead, we should modularize this into skills as proposed in b/497925322.",
+      "revId": "9ff06ec326db4eb803412ebda5d5c2887aaa74cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
