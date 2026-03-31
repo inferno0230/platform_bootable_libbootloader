@@ -37,26 +37,13 @@ directory).
 
 ## Code Style and Formatting
 
-Before committing, please ensure your code is formatted according to the
-project's standards.
+To ensure consistent code style across the project, please use the following
+formatting tools:
 
-- **Rust:** Use `rustfmt` to format Rust code.
-
-  ```bash
-  cargo fmt --all
-  ```
-
-- **Python:** Use the `black` formatter.
-
-  ```bash
-  black .
-  ```
-
-- **C++:** Adhere to the Google C++ Style Guide. Use `clang-format` to format
-  C++ code.
-  ```bash
-  clang-format -i $(find . -name "*.h" -o -name "*.cpp")
-  ```
+- **Rust:** `cargo fmt --all`
+- **Python:** `autopep8 --in-place --recursive .`
+- **C++:** `clang-format -i $(find . -name "*.h" -o -name "*.cpp")`
+- **Markdown:** `prettier --write .`
 
 ## Contribution Workflow
 

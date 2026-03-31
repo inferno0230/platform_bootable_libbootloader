@@ -111,6 +111,16 @@ to make sure all generated sources(bindgen) are populated.
 
 And reload your IDE.
 
+## Code Style and Formatting
+
+To ensure consistent code style across the project, please use the following
+formatting tools:
+
+- **Rust:** `cargo fmt --all`
+- **Python:** `autopep8 --in-place --recursive .`
+- **C++:** `clang-format -i $(find . -name "*.h" -o -name "*.cpp")`
+- **Markdown:** `prettier --write .`
+
 ## Gemini CLI
 
 This repo can be used with
