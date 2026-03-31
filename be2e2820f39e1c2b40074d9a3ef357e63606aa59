@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f20b42_e9831f25",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-03-31T16:54:16Z",
+      "side": 1,
+      "message": "Most Google projects and guidelines seem to prefer `black` (or Google-specific forks which closely mirror it), WDYT about standardizing on black instead?",
+      "range": {
+        "startLine": 63,
+        "startChar": 27,
+        "endLine": 63,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d0e67f0e_d12a949e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/GEMINI.md",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "- **Python:** Format with `black`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "be2e2820f39e1c2b40074d9a3ef357e63606aa59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
