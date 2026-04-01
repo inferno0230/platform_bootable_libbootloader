@@ -87,6 +87,54 @@
       },
       "revId": "be2e2820f39e1c2b40074d9a3ef357e63606aa59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1b926b_b20a1d88",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-01T19:14:27Z",
+      "side": 1,
+      "message": "I checked the Python code across the Android projects GBL depends on, and there doesn\u0027t seem to be a clear unified standard. For example, libavb [uses](https://cs.android.com/android/platform/superproject/+/android-latest-release:external/avb/avbtool.py) 2-space indentation (so it definitely isn\u0027t using `black`), while libufdt [uses](https://cs.android.com/android/platform/superproject/+/android-latest-release:system/libufdt/utils/src/mkdtboimg.py) 4-space indentation (which might be `black`).\n\nI believe we should migrate to `pyink`, as mentioned in the separate [thread](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/4014266/comment/1b51990e_d7e6923c/). The main rationale is to adopt a Google-provided tool that aligns with our internal preferences.",
+      "parentUuid": "6c728407_0e534353",
+      "range": {
+        "startLine": 63,
+        "startChar": 27,
+        "endLine": 63,
+        "endChar": 35
+      },
+      "revId": "be2e2820f39e1c2b40074d9a3ef357e63606aa59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7980bb_401a97ef",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-01T19:14:27Z",
+      "side": 1,
+      "message": "\u003e Also why are we changing all the tab width from 4 to 2 spaces?\n\nWe have been using 2-space indentation for GBL signtool and already have a [setup.cfg](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/setup.cfg) in the GBL root with this configuration.\n\n\u003e Google python style calls for 2 spaces. (I actually prefer 2-space indent so the code is laptop friendly)\n\nI completely agree; that is why I am not considering the standard `black` formatter, as it cannot be configured to use 2-space indents.\n\n\u003e or pyink / autopep8 / ruff (with config file if want 2-space indent).\n\nI don\u0027t think it is a major issue which one we choose, as long as it supports 2-space indentation. However, it makes sense to stick with a Google-provided tool. I evaluated two options:\n\n1. [`yapf`](https://github.com/google/yapf)\n2. [`pyink`](https://github.com/google/pyink)\n\nBased on internal documentation, `pyink` is the preferred option nowadays; for example, Pyformat has migrated from `yapf` to `pyink`. It also should have a better IDE integration since from API perspective compatible with `black`. Additionally, after testing both to reformat the codebase, I am more in favor of `pyink`. \n\nI have uploaded the updated configuration and reformatted all files in the following change.",
+      "parentUuid": "1b51990e_d7e6923c",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 10
+      },
+      "revId": "be2e2820f39e1c2b40074d9a3ef357e63606aa59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

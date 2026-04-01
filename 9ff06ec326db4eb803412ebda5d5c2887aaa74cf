@@ -52,6 +52,24 @@
       "parentUuid": "2602cc23_7236534b",
       "revId": "9ff06ec326db4eb803412ebda5d5c2887aaa74cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "101949be_d142d1a9",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-01T19:14:27Z",
+      "side": 1,
+      "message": "Yeah, this is a tricky topic. Based on the guidelines I\u0027ve read regarding agent configuration, we should avoid bloating the initial context. Furthermore, in my experiments with smaller projects, agents don\u0027t typically follow those types of links or guidelines by default.\n\nFYI: I have created a separate [bug](https://b.corp.google.com/issues/497925322) to discuss GBL AI agent configuration, so I think we can move the discussion there.",
+      "parentUuid": "1d081965_3ab55620",
+      "revId": "9ff06ec326db4eb803412ebda5d5c2887aaa74cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
