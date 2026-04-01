@@ -22,6 +22,7 @@ use liberror::Error;
 use safemath::SafeNum;
 
 /// `RamBlockIo` implements [BlockIo] backed by user provided buffer.
+#[derive(Clone)]
 pub struct RamBlockIo<T> {
     /// The storage block size in bytes.
     pub block_size: u64,

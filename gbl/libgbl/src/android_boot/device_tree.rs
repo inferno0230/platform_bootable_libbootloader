@@ -310,7 +310,7 @@ fn fdt_propagate_random_seed<'a>(
 #[cfg(test)]
 mod test {
     use super::*;
-    use libtestutils::AlignedBuffer;
+    use libtestutils::AlignedTestBuffer;
 
     enum BootargsConcatResult<'a> {
         Ok(&'a [u8]),
@@ -328,7 +328,7 @@ mod test {
         capacity: FdtCapacity,
         expected: BootargsConcatResult<'a>,
     ) {
-        let mut buffer = AlignedBuffer::new(1024, 8);
+        let mut buffer = AlignedTestBuffer::new(1024, 8);
         let mut fdt = Fdt::new_empty(&mut buffer[..]).unwrap();
 
         if let Some(val) = dst {
