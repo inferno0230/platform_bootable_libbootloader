@@ -22,7 +22,9 @@ use crate::{
 use alloc::{vec, vec::Vec};
 use arrayvec::ArrayString;
 use core::{
+    cmp::max,
     mem::take,
+    num::NonZeroUsize,
     ops::{Deref, DerefMut},
     ptr::null_mut,
     slice::from_raw_parts_mut,
@@ -305,8 +307,8 @@ fn boot_buf_info(buf_type: GblEfiBootBufferType) -> (&'static str, usize) {
 // the pool object (`BOOT_BUFFER_POOL`) to the module level, which might get accidentally accessed
 // by other code and violate safety constraint.
 enum BootBufferOp {
-    /// (Buffer type, default alloc size)
-    Get(GblEfiBootBufferType, usize),
+    /// (Buffer type, default alloc size, alignment hint)
+    Get(GblEfiBootBufferType, usize, Option<NonZeroUsize>),
     /// Releases the buffer.
     Clear(GblEfiBootBufferType),
 }
@@ -317,8 +319,9 @@ fn boot_buffer_op(entry: &EfiEntry, op: BootBufferOp) -> Result<Option<GblVendor
     // accessed by code outside of this function.
     static BOOT_BUFFER_POOL: BufferPool<'static, BUFFER_TYPE_NUM> = BufferPool::new();
     match op {
-        BootBufferOp::Get(buf_type, default_alloc) => {
+        BootBufferOp::Get(buf_type, default_alloc, alignment_hint) => {
             let (name, align) = boot_buf_info(buf_type);
+            let align = max(align, alignment_hint.unwrap_or(NonZeroUsize::MIN).get());
             // Checks if the memory is already registered in the pool.
             match BOOT_BUFFER_POOL.get(name, false) {
                 Err(Error::NotFound) => {}
@@ -391,8 +394,9 @@ pub fn gbl_get_boot_buffer(
     entry: &EfiEntry,
     buf_type: GblEfiBootBufferType,
     default: usize,
+    alignment_hint: Option<NonZeroUsize>,
 ) -> Result<GblVendorReservedMemory> {
-    boot_buffer_op(entry, BootBufferOp::Get(buf_type, default)).map(|v| v.unwrap())
+    boot_buffer_op(entry, BootBufferOp::Get(buf_type, default, alignment_hint)).map(|v| v.unwrap())
 }
 
 /// Releases the buffer identified by the given type.

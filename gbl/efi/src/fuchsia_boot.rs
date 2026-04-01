@@ -64,7 +64,15 @@ pub fn is_fuchsia_gpt(disks: &[EfiGblDisk]) -> Result<()> {
 pub fn efi_fuchsia_load<'a>(ops: &mut Ops, load: &'a mut [u8]) -> Result<LoadedVerifiedZircon<'a>> {
     let entry = ops.efi_entry;
     gbl_println!(ops, "Try booting as Fuchsia/Zircon");
-    Ok(zircon_main(ops, load, |fb| efi_gbl_fastboot_entry(entry, fb))?)
+    let alignment = ops
+        .disks
+        .iter()
+        .map(|d| d.block_info().alignment as usize)
+        .max()
+        // It is convenient to at least be aligned for u32.
+        .unwrap_or(core::mem::size_of::<u32>());
+    let block_size = ops.disks.iter().map(|d| d.block_info().alignment).max().unwrap_or(1);
+    Ok(zircon_main(ops, load, |fb| efi_gbl_fastboot_entry(entry, alignment, block_size, fb))?)
 }
 
 /// Exits boot services and boots loaded fuchsia images.

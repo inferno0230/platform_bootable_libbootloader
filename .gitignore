@@ -5,3 +5,5 @@ gbl/bazel-out
 gbl/bazel-testlogs
 
 MODULE.bazel.lock
+.gdbinit
+bazel.bazelrc

@@ -458,7 +458,10 @@ pub mod gbl_efi_boot_control {
 pub mod gbl_efi_boot_memory {
     use super::*;
     use crate::EfiEntry;
-    use core::ops::{Deref, DerefMut};
+    use core::{
+        num::NonZeroUsize,
+        ops::{Deref, DerefMut},
+    };
     use efi_types::GblEfiBootBufferType;
 
     /// Mock GblVendorReservedMemory
@@ -500,6 +503,7 @@ pub mod gbl_efi_boot_memory {
         _: &EfiEntry,
         _: GblEfiBootBufferType,
         _: usize,
+        _: Option<NonZeroUsize>,
     ) -> Result<GblVendorReservedMemory> {
         unimplemented!();
     }

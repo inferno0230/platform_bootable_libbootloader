@@ -279,11 +279,11 @@ parsable_int!(usize);
 #[cfg(test)]
 mod test {
     use super::*;
-    use libtestutils::AlignedBuffer;
+    use libtestutils::AlignedTestBuffer;
 
     #[test]
     fn aligned_subslice_already_aligned() {
-        let mut bytes = AlignedBuffer::new(16, 8);
+        let mut bytes = AlignedTestBuffer::new(16, 8);
 
         // bytes is `align(8)`, so must be 1/2/4/8-aligned.
         assert_eq!(aligned_subslice(&mut bytes, 1).unwrap().as_ptr_range(), bytes.as_ptr_range());
@@ -294,7 +294,7 @@ mod test {
 
     #[test]
     fn aligned_subslice_unaligned() {
-        let mut bytes = AlignedBuffer::new(16, 8);
+        let mut bytes = AlignedTestBuffer::new(16, 8);
 
         // bytes is 8-aligned, so offsetting by <8 should snap to the next 8-alignment.
         assert_eq!(
@@ -313,7 +313,7 @@ mod test {
 
     #[test]
     fn aligned_subslice_empty_slice() {
-        let mut bytes = AlignedBuffer::new(16, 8);
+        let mut bytes = AlignedTestBuffer::new(16, 8);
 
         // If the next alignment is just past the input, return the empty slice.
         assert_eq!(
@@ -324,7 +324,7 @@ mod test {
 
     #[test]
     fn aligned_subslice_buffer_overflow() {
-        let mut bytes = AlignedBuffer::new(7, 8); // 7 bytes; can't reach the next 8-alignment.
+        let mut bytes = AlignedTestBuffer::new(7, 8); // 7 bytes; can't reach the next 8-alignment.
 
         assert_eq!(aligned_subslice(&mut bytes[1..], 8), Err(Error::BufferTooSmall(Some(7))));
         assert_eq!(aligned_subslice(&mut bytes[6..], 8), Err(Error::BufferTooSmall(Some(2))));
@@ -332,7 +332,7 @@ mod test {
 
     #[test]
     fn aligned_subslice_alignment_overflow() {
-        let mut bytes = AlignedBuffer::new(16, 8);
+        let mut bytes = AlignedTestBuffer::new(16, 8);
 
         assert!(matches!(
             aligned_subslice(&mut bytes, SafeNum::MAX),

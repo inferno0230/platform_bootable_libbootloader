@@ -155,6 +155,12 @@ impl<C: 'static + Identified> Client<C> {
     }
 }
 
+impl<C: 'static + Identified> Clone for Client<C> {
+    fn clone(&self) -> Self {
+        Self(self.0)
+    }
+}
+
 /// A UEFI protocol provider.
 ///
 /// This wraps the Rust API and exposes the protocol C struct, so that calls on
@@ -436,6 +442,7 @@ pub(crate) mod test {
     /// Normally this would be defined in C and bindgen would convert it to
     /// Rust, but here we just define the Rust struct directly for simplicity.
     #[repr(C)]
+    #[derive(Clone)]
     struct CInterface {
         /// A raw value.
         pub value: u64,

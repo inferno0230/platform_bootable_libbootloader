@@ -25,8 +25,8 @@ use core::{
 };
 use gbl_async::block_on;
 use gbl_storage::{
-    BlockInfo, BlockIo, BlockIoSync, Disk, Gpt, GptBuilder, GptSyncResult,
-    Partition as GptPartition,
+    AlignedBlockWriter, BlockInfo, BlockIo, BlockIoSync, Disk, Gpt, GptBuilder, GptSyncResult,
+    IoAlignedBuffer, Partition as GptPartition,
 };
 use liberror::Error;
 use libutils::FormattedBytes;
@@ -362,6 +362,133 @@ where
     }
 }
 
+/// An aligned writer and the block offsets for a single partition write.
+pub struct AlignedWriter<A: AlignedBlockWriter> {
+    // A single aligned writer for the underlying storage device.
+    aligned_writer: A,
+    // Inclusive start block.
+    start_block: u64,
+    // Inclusive end block.
+    end_block: u64,
+}
+
+impl<A: AlignedBlockWriter> AlignedWriter<A> {
+    /// Write the aligned buffer starting at the given offset block.
+    pub async fn write(
+        &mut self,
+        offset_block: u64,
+        buffer: &mut IoAlignedBuffer<'_>,
+    ) -> Result<(), Error> {
+        // buffer.len() + offset < end - start,
+        // so therefore
+        // buffer.len() < end - start - offset
+        let bounds = (((SafeNum::from(self.end_block) - self.start_block) - offset_block)
+            * self.aligned_writer.block_info().block_size)
+            .try_into()?;
+        if offset_block <= self.end_block && buffer.as_ref().len() > bounds {
+            return Err(Error::InvalidInput);
+        }
+
+        self.aligned_writer.write_blocks_aligned(self.start_block + offset_block, buffer).await
+    }
+
+    /// Create an AlignedWriter and return Ok if the start and end block are valid.
+    pub fn create(aligned_writer: A, start_block: u64, end_block: u64) -> Result<Self, Error> {
+        let info = aligned_writer.block_info();
+        if start_block > end_block || info.num_blocks < start_block || info.num_blocks < end_block {
+            Err(Error::InvalidInput)
+        } else {
+            Ok(Self { aligned_writer, start_block, end_block })
+        }
+    }
+
+    /// Create a subrange AlignedWriter using an offset and size in bytes.
+    pub fn sub(mut self, offset_bytes: u64, size_bytes: u64) -> Result<Self, Error> {
+        let info = self.aligned_writer.block_info();
+        if u64::try_from(SafeNum::from(offset_bytes) + size_bytes)?
+            > u64::try_from((SafeNum::from(self.end_block) - self.start_block) * info.block_size)?
+        {
+            return Err(Error::BadBufferSize);
+        }
+        if offset_bytes % info.block_size != 0 || size_bytes % info.block_size != 0 {
+            return Err(Error::InvalidInput);
+        }
+
+        self.start_block += offset_bytes / info.block_size;
+        self.end_block = self.start_block + size_bytes / info.block_size;
+
+        Ok(self)
+    }
+
+    #[cfg(test)]
+    fn writer(&mut self) -> &mut A {
+        &mut self.aligned_writer
+    }
+}
+
+/// An array of AlignedBlockWriters to handle slotted partition flashes.
+pub struct AlignedMultiWriter<A: AlignedBlockWriter, const N: usize> {
+    writers: ArrayVec<AlignedWriter<A>, N>,
+}
+
+impl<A: AlignedBlockWriter, const N: usize> AlignedMultiWriter<A, N> {
+    /// Create a new AlignedMultiWriter
+    pub fn new(writers: ArrayVec<AlignedWriter<A>, N>) -> Self {
+        Self { writers }
+    }
+
+    /// Write the aligned buffer for each writer.
+    pub async fn write(
+        &mut self,
+        offset: u64,
+        buffer: &mut IoAlignedBuffer<'_>,
+    ) -> Result<(), Error> {
+        for w in self.writers.iter_mut() {
+            w.write(offset, buffer).await?;
+        }
+
+        Ok(())
+    }
+
+    /// Create a subrange AlignedMultiWriter using an offset and size in bytes.
+    pub fn sub(self, offset_bytes: u64, size_bytes: u64) -> Result<Self, Error> {
+        let mut writers = ArrayVec::new();
+        for w in self.writers {
+            writers.push(w.sub(offset_bytes, size_bytes)?);
+        }
+
+        Ok(Self { writers })
+    }
+
+    /// Calculate the maximum block size of all the writers.
+    ///
+    /// For aligned access, the buffer must be a multiple of this size.
+    /// It is an invariant that all block sizes should be multiples of 2, so
+    /// a larger block size is valid for all writers with smaller required sizes.
+    pub fn max_block_size(&self) -> u64 {
+        self.writers
+            .iter()
+            .map(|w| w.aligned_writer.block_info().block_size)
+            .max()
+            // A block size of 1 means byte access is allowed.
+            .unwrap_or(1)
+    }
+
+    /// Calculate the maximum buffer alignment required by all the writers.
+    ///
+    /// It is a requirement that all buffers be aligned.
+    /// It is an invariant that all alignments are a multiple of 2,
+    /// so a larger alignment is valid for all writers with smaller alignment requirements.
+    pub fn max_align_req(&self) -> u64 {
+        self.writers
+            .iter()
+            .map(|w| w.aligned_writer.block_info().alignment)
+            .max()
+            // Alignment on u32 is nice to have.
+            .unwrap_or(align_of::<u32>() as u64)
+    }
+}
+
 /// An alias to `MultiPartitionIo` with `N = 1`.
 pub type PartitionIo<'a, B> = MultiPartitionIo<'a, B, 1>;
 
@@ -621,6 +748,8 @@ pub(crate) mod test {
     use crate::ops::test::{FakeGblOpsStorage, TestGblDisk};
     use core::fmt::Debug;
     use gbl_async::block_on;
+    use gbl_storage::ram_block::RamBlockIo;
+    use libtestutils::aligned_array;
 
     /// Absolute start/end offset and size of "boot_a/b" partitions in
     /// "../../libstorage/test/gpt_test_1.bin"
@@ -1060,5 +1189,54 @@ pub(crate) mod test {
         assert_eq!(split_partition_suffix("boot_0"), None);
         assert_eq!(split_partition_suffix("boot_"), None);
         assert_eq!(split_partition_suffix("boot__"), None);
+    }
+
+    #[test]
+    fn test_aligned_writer_create() {
+        let io = RamBlockIo::new(1, 1, vec![0u8; 32]);
+        // start > end
+        assert!(AlignedWriter::create(io.clone(), 21, 12).is_err());
+        // start > last block
+        assert!(AlignedWriter::create(io.clone(), 200, 210).is_err());
+        // end > last block
+        assert!(AlignedWriter::create(io.clone(), 0, 210).is_err());
+    }
+
+    #[test]
+    fn test_aligned_writer() {
+        aligned_array!(Block, 32, 512);
+
+        let io = RamBlockIo::new(
+            size_of::<Block>() as u64,
+            align_of::<Block>() as u64,
+            vec![0u8; size_of::<Block>() * 128],
+        );
+
+        aligned_array!(DoubleBlock, 32, 1024);
+        let mut buffer: Box<DoubleBlock> = Box::default();
+        buffer.deref_mut().fill(0xFF);
+        let mut b = IoAlignedBuffer::create(
+            buffer.deref_mut(),
+            io.info().block_size,
+            io.info().alignment as usize,
+        )
+        .unwrap();
+
+        let mut writer = AlignedWriter::create(io, 10, 14).unwrap();
+
+        // End is out of bounds
+        assert!(block_on(async { writer.write(13, &mut b).await }).is_err());
+
+        // Start is out of bounds
+        assert!(block_on(async { writer.write(20, &mut b).await }).is_err());
+
+        // Valid write
+        assert!(block_on(async { writer.write(0, &mut b).await }).is_ok());
+        let mut res: Box<DoubleBlock> = Box::default();
+
+        let start = writer.start_block;
+        block_on(async { writer.writer().read_blocks(start, res.deref_mut().deref_mut()).await })
+            .unwrap();
+        assert_eq!(res, buffer);
     }
 }

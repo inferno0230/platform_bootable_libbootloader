@@ -38,6 +38,7 @@ use safemath::SafeNum;
 /// `BlockIoProtocol` is always required and used for implementation of `read_blocks_sync` and
 /// `write_blocks_sync`. When `BlockIo2Protocol` is provided, it will be used to implement
 /// `read_blocks` and `write_blocks`, otherwise they fall back to `BlockIoProtocol`.
+#[derive(Clone)]
 pub struct EfiBlockDeviceIo<'a> {
     block_io: Protocol<'a, BlockIoProtocol>,
     block_io2: Option<Protocol<'a, BlockIo2Protocol>>,
@@ -53,7 +54,7 @@ pub struct EfiBlockDeviceIo<'a> {
 // `read_blocks()` uses EFI protocol that guarantees to read exact number of blocks that were
 // requested, or return error.
 // For async `read_blocks_ex()` blocking wait guarantees that read finishes.
-unsafe impl BlockIo for EfiBlockDeviceIo<'_> {
+unsafe impl<'b> BlockIo for EfiBlockDeviceIo<'b> {
     fn info(&self) -> BlockInfo {
         self.block_info
     }
@@ -103,6 +104,15 @@ unsafe impl BlockIo for EfiBlockDeviceIo<'_> {
 
     fn write_blocks_sync(&mut self, blk_offset: u64, data: &mut [u8]) -> Result<(), Error> {
         self.block_io.write_blocks(self.media_id, blk_offset, data).or(Err(Error::BlockIoError))
+    }
+
+    /// Create a copy of `self` as an AlignedBlockWriter.
+    ///
+    /// This is safe because EFI protocols must expect to be opened multiple times.
+    // Note: this is temporary in the patch chain.
+    #[allow(refining_impl_trait)]
+    fn create_aligned_writer(&self) -> Self {
+        self.clone()
     }
 }
 
